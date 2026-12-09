@@ -35,3 +35,10 @@
 - The editor only offers globally published modules. Choosing a module sets that student's assignment to `active` and pauses other existing assignments; prior assignment rows are retained. MPIN remains a separate protected workflow.
 - All writes require server-verified Admin role and same-origin requests. No schema migration or live data update is part of this source implementation.
 - Status: code committed to `preview`; build/tests/CI/browser verification/deployment not run. Review atomicity and concurrent update behavior before production acceptance.
+
+## 2026-12-09 — Phase 6 branch and infrastructure decision
+
+- Pengembangan Bits2Bytes v6 dilakukan hanya di branch `preview`. Branch `v6` tidak dibuat, sesuai `AGENTS.md`; branch yang dipertahankan hanya `main` dan `preview`.
+- Supabase ref yang dipertahankan adalah `enfqoofluceqrlcjemfu`; domain yang dipertahankan adalah `https://bits2bytes.vercel.app`. Tidak dibuat project Supabase/Vercel pengganti dan tidak ada perubahan linkage, domain, schema, migrasi remote, atau data Supabase.
+- Delapan file Fase 6 yang diminta telah diverifikasi sudah ada pada `preview`; tidak dibuat ulang.
+- Catatan ini hanya mendokumentasikan keputusan. Status typecheck, unit test, build, migration smoke, E2E, dan Preview harus mengikuti hasil CI/deployment yang benar-benar diamati untuk commit terbaru. E2E pada workflow saat ini hanya berjalan untuk `pull_request`, bukan push ke `preview`; `ci.yml` tidak diubah.

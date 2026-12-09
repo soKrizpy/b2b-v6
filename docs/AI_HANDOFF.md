@@ -12,6 +12,19 @@
 
 ---
 
+## 2026-12-09 — Phase 6 verification handoff (documentation checkpoint)
+
+- Repository: `soKrizpy/b2b-v6`; implementation branch: `preview`. Only `main` and `preview` are present. No `v6` branch was created.
+- Branch heads before this documentation commit: `main` = `23c6a0c968920c9fc7149436eadbab1b0d16044b`; `preview` = `a66f6fab604ec772af124324ab4ca395b02d5b1b`.
+- Phase 6 file inventory on `preview`: all requested files are present: `src/styles/v6-tokens.css`, `src/lib/perf-log.ts`, `src/components/performance-probe.tsx`, `playwright.config.ts`, `tests/e2e/core-learning-flow.spec.ts`, `docs/v6/PERFORMANCE.md`, `src/app/dev/v6-ui/page.tsx`, and `src/app/akses-ditolak/page.tsx`. No files were recreated.
+- This task changes documentation only. No MPIN files, application source, `ci.yml`, Vercel project/settings/domain, Supabase project/schema/data, or `main` were changed. Existing Supabase ref remains `enfqoofluceqrlcjemfu`; existing domain remains `https://bits2bytes.vercel.app`. No replacement project was created and no remote migration/data write was run.
+- Local command execution status: `npm install`, `npm run typecheck`, `npx vitest run`, and `npm run build` were **not run locally** in this session because no checked-out working tree/runtime for this private repository was available. Do not report them as local passes. The push-triggered GitHub Actions `validate` and `migration-smoke` jobs are the authoritative verification to inspect for the new commit.
+- CI workflow note: `validate` runs dependency installation, typecheck, unit tests, and production build; `migration-smoke` runs against a disposable PostgreSQL service, not the owner's Supabase project. The `e2e` job is gated to `pull_request` and therefore does not run on a push to `preview`. `ci.yml` was not changed.
+- Owner follow-up: provide GitHub Actions E2E secrets by name only (`E2E_STUDENT_PHONE`, `E2E_STUDENT_MPIN`, `E2E_TUTOR_EMAIL`, `E2E_TUTOR_PASSWORD`, `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD`); decide whether E2E should also run on pushes to `preview`; perform Lighthouse and axe measurements on the Preview URL.
+- Preview deployment URL/status and exact CI job results must be appended after they are observed; do not infer success from the push itself.
+
+---
+
 ## Historical handoff archive — Bits2Bytes v5 predecessor
 
 ## 2026-12-08 — Bulk Monthly Progress Report draft generation
