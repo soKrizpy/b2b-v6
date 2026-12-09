@@ -6,7 +6,7 @@
 - Default/stable branch: `main`, initial HEAD observed: `23c6a0c968920c9fc7149436eadbab1b0d16044b`.
 - Development branch: `preview`, created from `main` for the v6 workflow.
 - This documentation alignment is the first setup slice. No application source, Supabase schema/data, Vercel project/domain/environment, or deployment was changed.
-- Documentation push triggered GitHub Actions run [48292600679](https://github.com/soKrizpy/b2b-v6/actions/runs/48292600679) on `preview`; it was **pending** at the time of this note. Re-check its final result before treating CI as passed. Do not infer that v5 test results or Preview deployments apply to v6.
+- Documentation-only pushes have triggered GitHub Actions on `preview`. Always inspect the latest run for the exact current HEAD before treating CI as passed. Do not infer that v5 test results or Preview deployments apply to v6.
 - Current branch and commit must be re-read before every task. Keep `main` stable; work on `preview`; no force-push or production deployment without explicit owner approval.
 - Several documents below are imported v5 handoff records. Their dated entries, commit SHAs, CI runs, and Preview URLs are historical evidence for the predecessor only; do not treat them as current v6 status.
 
