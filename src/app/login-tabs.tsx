@@ -53,7 +53,6 @@ export default function LoginTabs({
 </svg><p className="v6-auth-art-caption">Belajar coding itu seru!</p></div>
         <Card className="v6-auth-card" padding="lg">
           <header className="v6-auth-header">
-            <p className="v6-dev-eyebrow">PLATFORM PEMBELAJARAN CODING</p>
             <img src="/logo/b2b-green-128.webp" width="72" height="72" alt="" decoding="async" className="v6-auth-logo" />
             <h1>Bits2Bytes</h1>
           </header>
@@ -107,6 +106,64 @@ export default function LoginTabs({
           )}
         </Card>
       </main>
+      <style jsx global>{`
+        .v6-auth-main {
+          box-sizing: border-box;
+          min-height: 100svh;
+          height: 100svh;
+          overflow: hidden;
+          padding: clamp(8px, 2vh, 20px) clamp(12px, 3vw, 24px);
+          gap: clamp(8px, 1.5vh, 16px);
+        }
+        .v6-auth-card {
+          box-sizing: border-box;
+          width: min(100%, 500px);
+          max-height: calc(100svh - 16px);
+          overflow-y: auto;
+          overscroll-behavior: contain;
+          padding: clamp(12px, 2.2vh, 24px) !important;
+        }
+        .v6-auth-header {
+          gap: clamp(2px, .6vh, 8px);
+        }
+        .v6-auth-logo {
+          width: clamp(42px, 7vh, 64px);
+          height: clamp(42px, 7vh, 64px);
+          object-fit: contain;
+        }
+        .v6-tabs {
+          margin-top: clamp(8px, 1.5vh, 16px);
+          margin-bottom: clamp(8px, 1.5vh, 16px);
+        }
+        .v6-form {
+          gap: clamp(8px, 1.4vh, 16px);
+          margin-top: clamp(8px, 1.4vh, 16px);
+        }
+        .v6-field {
+          gap: clamp(3px, .6vh, 8px);
+        }
+        .v6-input,
+        .v6-tab {
+          min-height: clamp(40px, 6vh, 48px);
+        }
+        .v6-auth-panel-title {
+          font-size: clamp(1rem, 2.2vh, 1.25rem);
+        }
+        @media (max-height: 700px) {
+          .v6-auth-art { display: none; }
+          .v6-auth-main { grid-template-rows: minmax(0, 1fr); }
+          .v6-auth-card { align-self: center; }
+        }
+        @media (max-height: 560px) {
+          .v6-auth-main { padding-block: 6px; }
+          .v6-auth-card { padding: 10px !important; }
+          .v6-auth-header h1 { font-size: 1.2rem; }
+          .v6-auth-logo { width: 36px; height: 36px; }
+          .v6-tabs { margin-block: 6px; }
+          .v6-form { gap: 6px; margin-top: 6px; }
+          .v6-input, .v6-tab { min-height: 36px; }
+        }
+      `}</style>
     </div>
   );
 }
