@@ -1,3 +1,19 @@
+# AI Handoff — Bits2Bytes v6
+
+## Current v6 repository state — 2026-12-09
+
+- Authoritative repository: `soKrizpy/b2b-v6` (private).
+- Default/stable branch: `main`, initial HEAD observed: `23c6a0c968920c9fc7149436eadbab1b0d16044b`.
+- Development branch: `preview`, created from `main` for the v6 workflow.
+- This documentation alignment is the first setup slice. No application source, Supabase schema/data, Vercel project/domain/environment, or deployment was changed.
+- CI has not yet been observed running for this repository. Do not infer that v5 test results or Preview deployments apply to v6.
+- Current branch and commit must be re-read before every task. Keep `main` stable; work on `preview`; no force-push or production deployment without explicit owner approval.
+- Several documents below are imported v5 handoff records. Their dated entries, commit SHAs, CI runs, and Preview URLs are historical evidence for the predecessor only; do not treat them as current v6 status.
+
+---
+
+## Historical handoff archive — Bits2Bytes v5 predecessor
+
 ## 2026-12-08 — Bulk Monthly Progress Report draft generation
 
 - Added a period-wide **Generate Semua Draf dengan Gemini AI** control to the Admin Monthly Progress Report workspace on `preview`.
@@ -138,7 +154,7 @@
 - Latest Quest Map source commit before this handoff update: `67b1604d2f4de892284e8e8cabac369b06effa7d`; docs are updated on the same `preview` branch. No tests/build/CI/deployment were run. The Final Boss assessment route and submission integration remain implementation work.
 - Last known branch head before this checkpoint: `08aa5c3769c775477fc0cac526a1a41ce50cec82`. Vercel Preview deployment quota previously returned HTTP 402 with a 24-hour retry window; latest READY deployment is still commit `4986e073feb35a266a3469bcdd1dae2233b9a1cb`, not the latest branch head.
 
-# AI Handoff — Bits2Bytes v5
+# AI Handoff — Bits2Bytes v5 (historical archive)
 
 ## Current checkpoint — 2026-12-04
 
