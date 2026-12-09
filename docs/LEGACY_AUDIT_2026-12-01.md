@@ -1,5 +1,7 @@
 # Legacy System Audit — 2026-12-01
 
+> Historical audit prepared for the v5 predecessor. It records the legacy system state observed on that date; it is not a current audit of `soKrizpy/b2b-v6`, Supabase, or Vercel.
+
 > Read-only inventory of the existing Bits2Bytes Supabase and Vercel systems. No database, account, MPIN, function, domain, or deployment changes were made during this audit.
 
 ## Executive summary
