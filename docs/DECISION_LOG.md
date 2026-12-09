@@ -1,3 +1,5 @@
+<!-- Historical decision log imported from the Bits2Bytes v5 predecessor. Dates and branch names refer to that historical repository unless a later v6 entry explicitly says otherwise. -->
+
 
 ## 2026-12-07 — Quest Map first implementation slice
 - **Student map:** `/student/lessons` is now a one-island Scratch Forest with a winding path and 16 topic nodes. It derives Locked/Available/In Progress/Completed from server-side module assignment, explicit release events, and Lesson Engine progress.
