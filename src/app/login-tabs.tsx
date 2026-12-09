@@ -32,13 +32,24 @@ export default function LoginTabs({
       </a>
       <main id="main-content" className="v6-auth-main" tabIndex={-1}>
         <div className="v6-auth-art" aria-hidden="true">
-<svg className="v6-mascot" viewBox="0 0 200 200" width="200" height="200">
-<path d="M31 132 Q8 112 19 96 Q29 85 43 105 M169 132 Q192 112 181 96 Q171 85 157 105" fill="none" stroke="#174C68" strokeWidth="11" strokeLinecap="round"/>
-<circle cx="100" cy="94" r="67" fill="#FFFDF4" stroke="#174C68" strokeWidth="7"/>
-<path className="v6-mascot-eye" d="M70 86 Q78 75 86 86 M114 86 Q122 75 130 86" fill="none" stroke="#174C68" strokeWidth="7" strokeLinecap="round"/>
-<path className="v6-mascot-smile" d="M79 112 Q100 132 121 112" fill="none" stroke="#E87942" strokeWidth="7" strokeLinecap="round"/>
-<path className="v6-mascot-hands" d="M45 145 Q31 157 43 168 M155 145 Q169 157 157 168" fill="none" stroke="#174C68" strokeWidth="10" strokeLinecap="round"/>
-<circle cx="53" cy="108" r="7" fill="#F5A18A" opacity=".75"/><circle cx="147" cy="108" r="7" fill="#F5A18A" opacity=".75"/>
+<svg className="v6-mascot" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Maskot tarsius Bits2Bytes">
+  <path d="M54 164C17 173 15 213 43 217c18 3 29-14 18-25" fill="none" stroke="#102B55" strokeWidth="13" strokeLinecap="round"/>
+  <path d="M186 164c37 9 39 49 11 53-18 3-29-14-18-25" fill="none" stroke="#102B55" strokeWidth="13" strokeLinecap="round"/>
+  <path d="M73 151c-29 14-34 38-21 49 11 9 29 4 39-9M167 151c29 14 34 38 21 49-11 9-29 4-39-9" fill="#102B55" stroke="#102B55" strokeWidth="7" strokeLinejoin="round"/>
+  <path d="M46 77C24 38 44 17 75 37c14 9 20 25 19 43M194 77c22-39 2-60-29-40-14 9-20 25-19 43" fill="#102B55" stroke="#102B55" strokeWidth="8" strokeLinejoin="round"/>
+  <path d="M54 69C44 48 55 39 72 52c8 6 12 15 12 25M186 69c10-21-1-30-18-17-8 6-12 15-12 25" fill="#B7E432"/>
+  <path d="M42 112c0-45 35-77 78-77s78 32 78 77c0 48-33 78-78 78s-78-30-78-78Z" fill="#102B55" stroke="#0A1D3B" strokeWidth="7"/>
+  <ellipse cx="87" cy="106" rx="31" ry="36" fill="#B7E432"/>
+  <ellipse cx="153" cy="106" rx="31" ry="36" fill="#B7E432"/>
+  <ellipse cx="89" cy="108" rx="20" ry="26" fill="#071A36"/>
+  <ellipse cx="151" cy="108" rx="20" ry="26" fill="#071A36"/>
+  <circle cx="96" cy="96" r="7" fill="#FFFFFF"/>
+  <circle cx="158" cy="96" r="7" fill="#FFFFFF"/>
+  <path d="M111 139q9-8 18 0" fill="none" stroke="#B7E432" strokeWidth="6" strokeLinecap="round"/>
+  <path d="M108 148q12 18 24 0" fill="none" stroke="#B7E432" strokeWidth="6" strokeLinecap="round"/>
+  <path d="M72 180q-5 17 8 23M168 180q5 17-8 23" fill="none" stroke="#B7E432" strokeWidth="9" strokeLinecap="round"/>
+  <path d="M108 197h24" stroke="#102B55" strokeWidth="9" strokeLinecap="round"/>
+  <path d="M64 215q36 13 72 0" fill="none" stroke="#B7E432" strokeWidth="7" strokeLinecap="round"/>
 </svg><p className="v6-auth-art-caption">Belajar coding itu seru!</p></div>
         <Card className="v6-auth-card" padding="lg">
           <header className="v6-auth-header">
