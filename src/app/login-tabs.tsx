@@ -48,8 +48,9 @@ export default function LoginTabs({
         onClickCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen((open) => !open); }}
         onSubmitCapture={() => { setIsLaughing(true); setEyeOpen(false); }}
       >
-        <div className={`v6-auth-art b2b-tarsier ${isTyping ? "is-typing" : ""} ${isPassword ? "is-password" : ""} ${eyeOpen ? "eye-open" : ""} ${isLaughing ? "is-laughing" : ""}`} aria-hidden="true">
-          <svg className="v6-mascot" viewBox="0 0 320 300" role="img" aria-label="Tarsius Bits2Bytes sedang menggunakan laptop">
+        <div className="v6-auth-art" aria-hidden="true">
+          <div className={`b2b-tarsier ${isTyping ? "is-typing" : ""} ${isPassword ? "is-password" : ""} ${eyeOpen ? "eye-open" : ""} ${isLaughing ? "is-laughing" : ""}`}>
+          <svg className="v6-mascot" viewBox="0 0 320 300">
             <ellipse cx="160" cy="270" rx="112" ry="13" fill="#102B55" opacity=".12"/>
             <path className="tarsier-tail" d="M88 198C35 213 31 258 65 262c25 3 36-19 18-31 31 2 46-18 35-37" fill="none" stroke="#102B55" strokeWidth="13" strokeLinecap="round"/>
             <path d="M116 188c-26 10-35 35-23 51 10 13 29 9 39-5M204 188c26 10 35 35 23 51-10 13-29 9-39-5" fill="#102B55" stroke="#102B55" strokeWidth="8"/>
@@ -66,6 +67,7 @@ export default function LoginTabs({
             <path d="M120 221h80l10 23h-100l10-23Z" fill="#173D70"/><path d="M151 230h18" stroke="#B7E432" strokeWidth="4" strokeLinecap="round"/>
           </svg>
           <p className="v6-auth-art-caption">Belajar coding itu seru!</p>
+          </div>
         </div>
         <Card className="v6-auth-card" padding="lg">
           <header className="v6-auth-header">
