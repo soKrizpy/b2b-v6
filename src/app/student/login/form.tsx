@@ -60,26 +60,17 @@ export default function StudentLoginForm() {
       </div>
       <div className="v6-field">
         <label htmlFor="student-mpin">MPIN enam digit</label>
-        <input
-          id="student-mpin"
-          className="v6-input v6-input--pin"
-          type="password"
-          inputMode="numeric"
-          autoComplete="current-password"
-          required
-          pattern="[0-9]{6}"
-          minLength={6}
-          maxLength={6}
-          value={mpin}
-          onChange={(event) => setMpin(event.target.value.replace(/\D/g, "").slice(0, 6))}
-          placeholder="••••••"
-        />
+<div className="v6-input-wrap">
+<input id="student-mpin" className="v6-input v6-input--pin" type="password" inputMode="numeric" autoComplete="current-password" required pattern="[0-9]{6}" minLength={6} maxLength={6} value={mpin} onChange={(event) => setMpin(event.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="••••••"/>
+<button className="v6-eye-toggle" type="button" aria-label="Tahan untuk melihat MPIN" onPointerDown={() => document.getElementById("student-mpin")?.setAttribute("type", "text")} onPointerUp={() => document.getElementById("student-mpin")?.setAttribute("type", "password")} onPointerLeave={() => document.getElementById("student-mpin")?.setAttribute("type", "password")} onBlur={() => document.getElementById("student-mpin")?.setAttribute("type", "password")}>
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="1.8"/></svg></button></div>
       </div>
       <Button
         type="submit"
         variant="primary"
         fullWidth
         loading={busy}
+        className={busy ? "is-loading" : undefined}
         disabled={busy || !phone.trim() || mpin.length !== 6}
       >
         Masuk ke Ruang Belajar

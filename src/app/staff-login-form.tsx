@@ -16,6 +16,7 @@ export default function StaffLoginForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -82,22 +83,17 @@ export default function StaffLoginForm() {
       </div>
       <div className="v6-field">
         <label htmlFor="staff-password">Kata sandi</label>
-        <input
-          id="staff-password"
-          className="v6-input"
-          type="password"
-          autoComplete="current-password"
-          required
-          maxLength={256}
-          value={password}
-          onChange={(event) => setPassword(event.target.value)}
-        />
+<div className="v6-input-wrap">
+<input id="staff-password" className="v6-input" type={showPassword ? "text" : "password"} autoComplete="current-password" required maxLength={256} value={password} onChange={(event) => setPassword(event.target.value)}/>
+<button className="v6-eye-toggle" type="button" aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"} aria-pressed={showPassword} onClick={() => setShowPassword((visible) => !visible)}>
+<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="1.8"/></svg></button></div>
       </div>
       <Button
         type="submit"
         variant="primary"
         fullWidth
         loading={busy}
+        className={busy ? "is-loading" : undefined}
         disabled={busy || !email.trim() || !password}
       >
         Masuk sebagai Staf

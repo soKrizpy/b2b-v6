@@ -31,6 +31,15 @@ export default function LoginTabs({
         Lewati ke konten utama
       </a>
       <main id="main-content" className="v6-auth-main" tabIndex={-1}>
+        <div className="v6-auth-art" aria-hidden="true">
+<svg className="v6-mascot" viewBox="0 0 200 200" width="200" height="200">
+<path d="M31 132 Q8 112 19 96 Q29 85 43 105 M169 132 Q192 112 181 96 Q171 85 157 105" fill="none" stroke="#174C68" strokeWidth="11" strokeLinecap="round"/>
+<circle cx="100" cy="94" r="67" fill="#FFFDF4" stroke="#174C68" strokeWidth="7"/>
+<path className="v6-mascot-eye" d="M70 86 Q78 75 86 86 M114 86 Q122 75 130 86" fill="none" stroke="#174C68" strokeWidth="7" strokeLinecap="round"/>
+<path className="v6-mascot-smile" d="M79 112 Q100 132 121 112" fill="none" stroke="#E87942" strokeWidth="7" strokeLinecap="round"/>
+<path className="v6-mascot-hands" d="M45 145 Q31 157 43 168 M155 145 Q169 157 157 168" fill="none" stroke="#174C68" strokeWidth="10" strokeLinecap="round"/>
+<circle cx="53" cy="108" r="7" fill="#F5A18A" opacity=".75"/><circle cx="147" cy="108" r="7" fill="#F5A18A" opacity=".75"/>
+</svg><p className="v6-auth-art-caption">Belajar coding itu seru!</p></div>
         <Card className="v6-auth-card" padding="lg">
           <header className="v6-auth-header">
             <p className="v6-dev-eyebrow">PLATFORM PEMBELAJARAN CODING</p>

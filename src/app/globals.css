@@ -3222,4 +3222,45 @@ html[data-theme][data-mode="dark"] :is(
 }
 
 /* Login page (/) */
-.v6-auth-logo { display: block; margin: 0 auto 8px; height: auto; max-width: 72px; }
+/* Background and split layout */
+body:has(.v6-auth-main){min-height:100dvh;background:linear-gradient(135deg,#dceeff 0%,#fff2cf 52%,#ffe0df 100%)}
+.v6-auth-main{display:grid;grid-template-columns:1fr;align-items:center;justify-items:center;gap:28px;min-height:100dvh;padding:28px 18px}
+.v6-auth-art{display:none}
+@media(min-width:900px){.v6-auth-main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,76px);padding:48px clamp(28px,5vw,84px)}.v6-auth-art{display:grid;justify-items:center;align-content:center;gap:20px;min-width:0;width:100%}}
+.v6-auth-art-caption{margin:0;color:#17445d;font-size:clamp(22px,2.5vw,32px);font-weight:800;letter-spacing:-.03em;text-align:center}
+/* Form card and header */
+.v6-auth-card{width:min(100%,520px);margin-inline:auto;border:1px solid #fff;border-radius:28px;background:rgba(255,255,255,.96);box-shadow:0 24px 70px rgba(34,62,86,.14);color:#172d3d}
+.v6-auth-header{text-align:center}
+.v6-auth-header h1{margin:4px 0 8px;color:#17384c;font-size:clamp(28px,4vw,36px);letter-spacing:-.04em}
+.v6-auth-header p:last-child{margin:0;color:#40576a;line-height:1.55}
+.v6-auth-logo{display:block;width:72px;height:72px;max-width:72px;margin:0 auto 8px;object-fit:contain}
+.v6-dev-eyebrow{margin:0 0 8px;color:#43596b;font-size:10px;font-weight:800;letter-spacing:.13em}
+.v6-dev-muted{color:#40576a;font-size:13px;line-height:1.55}
+.v6-auth-panel-title{margin:22px 0 5px;color:#18394e;font-size:18px}
+.v6-auth-alert{margin-top:14px}
+/* Tabs and form controls */
+.v6-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:24px 0 20px;padding:5px;border:1px solid #d7e1e8;border-radius:999px;background:#edf3f7}
+.v6-tab{min-height:46px;border:0;border-radius:999px;background:transparent;color:#344e60;font:inherit;font-weight:750;cursor:pointer}
+.v6-tab[aria-selected="true"]{background:#fff;color:#173e56;box-shadow:0 2px 8px rgba(25,57,77,.12)}
+.v6-form{display:grid;gap:16px;margin-top:18px}
+.v6-field{position:relative;display:grid;gap:7px}
+.v6-field label{color:#243f52;font-size:13px;font-weight:750}
+.v6-input-wrap{position:relative}
+.v6-input{display:block;width:100%;height:52px;padding:0 58px 0 16px;border:1px solid #bdcbd5;border-radius:16px;background:#fff;color:#172d3d;font:inherit;font-size:16px}
+.v6-input::placeholder{color:#607485}
+.v6-input:focus-visible{border-color:#245d7c;outline:3px solid #327da5;outline-offset:2px}
+.v6-eye-toggle{position:absolute;top:2px;right:2px;display:grid;width:48px;height:48px;place-items:center;border:0;border-radius:14px;background:transparent;color:#294e64;cursor:pointer}
+.v6-eye-toggle:focus-visible{outline:3px solid #327da5;outline-offset:-3px;background:#edf6fb}
+.v6-btn--primary{min-height:56px!important;border:0;border-radius:999px!important;background:linear-gradient(100deg,#f28a42,#e96b38)!important;color:#24190f!important;font-weight:800;box-shadow:0 8px 18px rgba(194,91,43,.2)}
+.v6-btn--primary:focus-visible{outline:3px solid #245d7c;outline-offset:3px}
+.v6-btn--primary:disabled{cursor:not-allowed;opacity:.75}
+.v6-btn.is-loading{pointer-events:none}
+.v6-btn.is-loading::before{content:"";display:inline-block;width:15px;height:15px;margin-right:9px;vertical-align:-2px;border:2px solid rgba(36,25,15,.3);border-top-color:#24190f;border-radius:50%;animation:v6-login-spin .7s linear infinite}
+@keyframes v6-login-spin{to{transform:rotate(360deg)}}
+/* Mascot expressions */
+.v6-mascot{width:min(100%,240px);height:auto;overflow:visible}
+.v6-mascot-eye,.v6-mascot-smile,.v6-mascot-hands{transition:transform .18s ease,opacity .18s ease;transform-box:fill-box;transform-origin:center}
+.v6-auth-main:has(input[type="password"]:focus) .v6-mascot-eye{opacity:.12;transform:scaleY(.12)}
+.v6-auth-main:has(input[type="password"]:focus) .v6-mascot-smile{opacity:.35;transform:translateY(4px) scaleX(.7)}
+.v6-auth-main:has(input:not([type="password"]):focus) .v6-mascot-hands{opacity:.45;transform:translateY(-5px)}
+@media(prefers-reduced-motion:reduce){.v6-mascot-eye,.v6-mascot-smile,.v6-mascot-hands{transition:none}.v6-btn.is-loading::before{animation:none}}
