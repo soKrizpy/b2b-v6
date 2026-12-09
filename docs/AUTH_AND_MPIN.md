@@ -1,5 +1,7 @@
 # Authentication, Roles, and Student MPIN
 
+> Security and migration decisions in this document were recorded during the v5 predecessor work. Preserve them as historical context, but verify current v6 code, schema, flags, and owner approvals before performing any operation.
+
 ## Critical invariant
 Student login uses an application-level **six-digit MPIN**. Do not silently replace this with a Supabase Auth password, random code, or a different credential model.
 
