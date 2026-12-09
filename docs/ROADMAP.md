@@ -1,9 +1,11 @@
-# Bits2Bytes v5 Roadmap
+# Bits2Bytes v6 Roadmap
 
 Work sequentially. Each stage requires explicit acceptance criteria and verified results before scope expands.
 
+> **Provenance:** This roadmap was inherited from the v5 predecessor. The detailed stage notes and percentages below are historical v5 implementation records, not verified v6 completion status. Re-audit the current v6 source, database baseline, and acceptance evidence before carrying any stage status forward.
+
 ## Stage 0 — Audit and protect
-- Inventory legacy repositories and current v5 repository.
+- Inventory legacy repositories and the current v6 repository.
 - Read-only audit of Supabase schema, Auth, MPIN, RLS, functions, triggers, Storage, and Edge Functions.
 - Verify Vercel project, environment-variable names (never values), deployment state, and domain mapping.
 - Document backup, recovery, and migration options.
