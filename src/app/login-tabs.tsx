@@ -15,6 +15,10 @@ export default function LoginTabs({
   configWarning?: string;
 }) {
   const [activeTab, setActiveTab] = useState<LoginTab>(initialTab);
+  const [isTyping, setIsTyping] = useState(false);
+  const [isPassword, setIsPassword] = useState(false);
+  const [eyeOpen, setEyeOpen] = useState(false);
+  const [isLaughing, setIsLaughing] = useState(false);
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -30,27 +34,39 @@ export default function LoginTabs({
       <a className="v6-skip-link" href="#main-content">
         Lewati ke konten utama
       </a>
-      <main id="main-content" className="v6-auth-main" tabIndex={-1}>
-        <div className="v6-auth-art" aria-hidden="true">
-<svg className="v6-mascot" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Maskot tarsius Bits2Bytes">
-  <path d="M54 164C17 173 15 213 43 217c18 3 29-14 18-25" fill="none" stroke="#102B55" strokeWidth="13" strokeLinecap="round"/>
-  <path d="M186 164c37 9 39 49 11 53-18 3-29-14-18-25" fill="none" stroke="#102B55" strokeWidth="13" strokeLinecap="round"/>
-  <path d="M73 151c-29 14-34 38-21 49 11 9 29 4 39-9M167 151c29 14 34 38 21 49-11 9-29 4-39-9" fill="#102B55" stroke="#102B55" strokeWidth="7" strokeLinejoin="round"/>
-  <path d="M46 77C24 38 44 17 75 37c14 9 20 25 19 43M194 77c22-39 2-60-29-40-14 9-20 25-19 43" fill="#102B55" stroke="#102B55" strokeWidth="8" strokeLinejoin="round"/>
-  <path d="M54 69C44 48 55 39 72 52c8 6 12 15 12 25M186 69c10-21-1-30-18-17-8 6-12 15-12 25" fill="#B7E432"/>
-  <path d="M42 112c0-45 35-77 78-77s78 32 78 77c0 48-33 78-78 78s-78-30-78-78Z" fill="#102B55" stroke="#0A1D3B" strokeWidth="7"/>
-  <ellipse cx="87" cy="106" rx="31" ry="36" fill="#B7E432"/>
-  <ellipse cx="153" cy="106" rx="31" ry="36" fill="#B7E432"/>
-  <ellipse cx="89" cy="108" rx="20" ry="26" fill="#071A36"/>
-  <ellipse cx="151" cy="108" rx="20" ry="26" fill="#071A36"/>
-  <circle cx="96" cy="96" r="7" fill="#FFFFFF"/>
-  <circle cx="158" cy="96" r="7" fill="#FFFFFF"/>
-  <path d="M111 139q9-8 18 0" fill="none" stroke="#B7E432" strokeWidth="6" strokeLinecap="round"/>
-  <path d="M108 148q12 18 24 0" fill="none" stroke="#B7E432" strokeWidth="6" strokeLinecap="round"/>
-  <path d="M72 180q-5 17 8 23M168 180q5 17-8 23" fill="none" stroke="#B7E432" strokeWidth="9" strokeLinecap="round"/>
-  <path d="M108 197h24" stroke="#102B55" strokeWidth="9" strokeLinecap="round"/>
-  <path d="M64 215q36 13 72 0" fill="none" stroke="#B7E432" strokeWidth="7" strokeLinecap="round"/>
-</svg><p className="v6-auth-art-caption">Belajar coding itu seru!</p></div>
+      <main id="main-content" className="v6-auth-main" tabIndex={-1}
+        onFocusCapture={(event) => {
+          const target = event.target as HTMLInputElement;
+          if (target.type === "email" || target.type === "tel") { setIsTyping(true); setIsPassword(false); setIsLaughing(false); }
+          if (target.type === "password") { setIsPassword(true); setIsTyping(false); setIsLaughing(false); }
+        }}
+        onChangeCapture={(event) => {
+          const target = event.target as HTMLInputElement;
+          if (target.type === "email" || target.type === "tel") { setIsTyping(true); setIsPassword(false); }
+          if (target.id === "staff-password" || target.id === "student-mpin") { setIsPassword(true); setIsTyping(false); }
+        }}
+        onClickCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen((open) => !open); }}
+        onSubmitCapture={() => { setIsLaughing(true); setEyeOpen(false); }}
+      >
+        <div className={`v6-auth-art b2b-tarsier ${isTyping ? "is-typing" : ""} ${isPassword ? "is-password" : ""} ${eyeOpen ? "eye-open" : ""} ${isLaughing ? "is-laughing" : ""}`} aria-hidden="true">
+          <svg className="v6-mascot" viewBox="0 0 320 300" role="img" aria-label="Tarsius Bits2Bytes sedang menggunakan laptop">
+            <ellipse cx="160" cy="270" rx="112" ry="13" fill="#102B55" opacity=".12"/>
+            <path className="tarsier-tail" d="M88 198C35 213 31 258 65 262c25 3 36-19 18-31 31 2 46-18 35-37" fill="none" stroke="#102B55" strokeWidth="13" strokeLinecap="round"/>
+            <path d="M116 188c-26 10-35 35-23 51 10 13 29 9 39-5M204 188c26 10 35 35 23 51-10 13-29 9-39-5" fill="#102B55" stroke="#102B55" strokeWidth="8"/>
+            <path d="M111 91c-25-48-2-69 29-39l13 28M209 91c25-48 2-69-29-39l-13 28" fill="#102B55" stroke="#102B55" strokeWidth="9"/>
+            <path d="M118 82c-12-25-1-34 17-17l8 19M202 82c12-25 1-34-17-17l-8 19" fill="#B7E432"/>
+            <path d="M91 136c0-51 30-83 69-83s69 32 69 83c0 48-29 76-69 76s-69-28-69-76Z" fill="#102B55" stroke="#0A1D3B" strokeWidth="8"/>
+            <ellipse cx="132" cy="128" rx="28" ry="32" fill="#B7E432"/><ellipse cx="188" cy="128" rx="28" ry="32" fill="#B7E432"/>
+            <ellipse cx="134" cy="130" rx="17" ry="23" fill="#071A36"/><ellipse cx="186" cy="130" rx="17" ry="23" fill="#071A36"/>
+            <circle cx="140" cy="119" r="6" fill="white"/><circle cx="192" cy="119" r="6" fill="white"/>
+            <path className="tarsier-smile" d="M143 166q17 15 34 0" fill="none" stroke="#B7E432" strokeWidth="6" strokeLinecap="round"/>
+            <path className="tarsier-laugh" d="M143 160q17 32 34 0" fill="#B7E432" stroke="#B7E432" strokeWidth="4"/>
+            <path className="tarsier-cover-tail" d="M111 104C132 76 185 76 207 105c-16 7-27 20-39 27-18-13-37-21-57-28Z" fill="#B7E432" stroke="#102B55" strokeWidth="7"/>
+            <path d="M110 214h100l25 39H85l25-39Z" fill="#102B55"/><path d="M79 252h162l-12 13H91l-12-13Z" fill="#B7E432" stroke="#102B55" strokeWidth="5"/>
+            <path d="M120 221h80l10 23h-100l10-23Z" fill="#173D70"/><path d="M151 230h18" stroke="#B7E432" strokeWidth="4" strokeLinecap="round"/>
+          </svg>
+          <p className="v6-auth-art-caption">Belajar coding itu seru!</p>
+        </div>
         <Card className="v6-auth-card" padding="lg">
           <header className="v6-auth-header">
             <img src="/logo/b2b-green-128.webp" width="72" height="72" alt="" decoding="async" className="v6-auth-logo" />
@@ -150,7 +166,7 @@ export default function LoginTabs({
           font-size: clamp(1rem, 2.2vh, 1.25rem);
         }
         @media (max-height: 700px) {
-          .v6-auth-art { display: none; }
+          .v6-auth-art { transform: scale(.72); transform-origin: center; }
           .v6-auth-main { grid-template-rows: minmax(0, 1fr); }
           .v6-auth-card { align-self: center; }
         }
