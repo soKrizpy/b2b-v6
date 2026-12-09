@@ -3,7 +3,7 @@
 > A structured coding-learning platform for children and teenagers, built around **Learn → Practice → Create → Level Up**.
 
 **Repository:** https://github.com/soKrizpy/b2b-v6  
-**Production domain (existing):** https://bits2bytes.vercel.app  
+**Existing production domain (legacy; no v6 linkage implied):** https://bits2bytes.vercel.app  
 **Status:** Repository v6 telah ditetapkan sebagai sumber kerja utama. `main` adalah baseline awal dan branch `preview` dibuat dari `main` untuk pengembangan. Belum ada hasil CI atau deployment yang diverifikasi untuk baseline v6. Lihat `docs/AI_HANDOFF.md` untuk status v6 terkini; catatan v5 di bawah dipertahankan sebagai arsip historis, bukan bukti status v6.
 **Primary language:** Bahasa Indonesia (code, identifiers, and technical docs may use English)
 
