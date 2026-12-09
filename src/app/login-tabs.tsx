@@ -34,6 +34,7 @@ export default function LoginTabs({
         <Card className="v6-auth-card" padding="lg">
           <header className="v6-auth-header">
             <p className="v6-dev-eyebrow">PLATFORM PEMBELAJARAN CODING</p>
+            <img src="/logo/b2b-green-128.webp" width="72" height="72" alt="" decoding="async" className="v6-auth-logo" />
             <h1>Bits2Bytes</h1>
             <p>Belajar, berlatih, berkarya, dan berkembang bersama.</p>
           </header>

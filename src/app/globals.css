@@ -3221,3 +3221,5 @@ html[data-theme][data-mode="dark"] :is(
   outline-offset: 2px;
 }
 
+/* Login page (/) */
+.v6-auth-logo { display: block; margin: 0 auto 8px; height: auto; max-width: 72px; }
