@@ -1,8 +1,10 @@
 # Stage 3 — Lesson Engine implementation contract
 
+> Contract inherited from the v5 predecessor and retargeted to `soKrizpy/b2b-v6`. Historical audit findings and completion gates must be revalidated against v6 before being treated as current.
+
 **Status:** Approved design baseline; implementation on Preview; release acceptance gates pending (see Section 15)  
 **Date:** 2026-12-02  
-**Target repository:** `soKrizpy/bits2bytes-v5`  
+**Target repository:** `soKrizpy/b2b-v6`  
 **Target branch:** `preview` only  
 **First curriculum:** `Begin to Scratch` — module ID `11`, 16 topics  
 **Database:** existing Bits2Bytes Supabase project; this document is a contract, not permission to apply migrations or change Production.
@@ -17,7 +19,7 @@ Out of scope for this stage: parent login, a new Parent Hub authentication flow,
 
 ## 2. Verified starting point
 
-Repository audit on `preview` found Next.js App Router with server-side Supabase SSR patterns. No Lesson, Tutor Report, or Quiz application routes/components currently exist in v5.
+Historical v5 starting-point audit (2026-12-02): repository used Next.js App Router with server-side Supabase SSR patterns, and Lesson/Tutor Report/Quiz routes were not yet present at that point. This is not a statement about the current v6 tree; inspect current source before implementation.
 
 Read-only database inspection confirmed:
 
