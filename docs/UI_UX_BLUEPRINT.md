@@ -1,4 +1,6 @@
-# UI/UX Blueprint — Bits2Bytes v5
+# UI/UX Blueprint — Bits2Bytes v6
+
+> UX baseline inherited from the v5 predecessor. Use it as design guidance, not as proof that every listed UI behavior is present in v6.
 
 **Status:** Design direction; not yet implemented.  
 **Scope:** Shared design system and four role-specific experiences.
