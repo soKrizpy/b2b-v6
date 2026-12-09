@@ -1,0 +1,198 @@
+name: Bits2Bytes CI
+
+on:
+  push:
+    branches: [preview, v6]
+  pull_request:
+    branches: [preview, v6]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: bits2bytes-ci-operational-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Production build
+        run: npm run build
+
+  e2e:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      MPIN_KEK_ACTIVE_KEY_ID: ${{ secrets.MPIN_KEK_ACTIVE_KEY_ID }}
+      MPIN_KEK_KEYRING: ${{ secrets.MPIN_KEK_KEYRING }}
+      MPIN_V5_LOGIN_ENABLED: ${{ secrets.MPIN_V5_LOGIN_ENABLED }}
+      MPIN_V5_ADMIN_ENABLED: ${{ secrets.MPIN_V5_ADMIN_ENABLED }}
+      INVOICE_SHARE_SECRET: ${{ secrets.INVOICE_SHARE_SECRET }}
+      LESSON_ENGINE_OPERATIONAL_TABLES_ENABLED: ${{ secrets.LESSON_ENGINE_OPERATIONAL_TABLES_ENABLED }}
+      E2E_BASE_URL: ${{ secrets.E2E_BASE_URL }}
+      E2E_STUDENT_PHONE: ${{ secrets.E2E_STUDENT_PHONE }}
+      E2E_STUDENT_MPIN: ${{ secrets.E2E_STUDENT_MPIN }}
+      E2E_TUTOR_EMAIL: ${{ secrets.E2E_TUTOR_EMAIL }}
+      E2E_TUTOR_PASSWORD: ${{ secrets.E2E_TUTOR_PASSWORD }}
+      E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+      E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Build app for E2E
+        if: ${{ env.E2E_BASE_URL == '' }}
+        run: npm run build
+
+      - name: Run Playwright E2E
+        run: npm run test:e2e
+
+  migration-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: bits2bytes_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d bits2bytes_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGHOST: 127.0.0.1
+      PGPORT: 5432
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      PGDATABASE: bits2bytes_test
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Create disposable schema fixture
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/mpin_v5_fixture.sql
+
+      - name: Apply MPIN schema migration to disposable PostgreSQL
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261201130000_student_mpin_v5.sql
+
+      - name: Apply MPIN DEK rewrap migration to disposable PostgreSQL
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261201170000_student_mpin_v5_rewrap.sql
+
+      - name: Verify MPIN RPCs, audit, grants, and legacy isolation
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/mpin_v5_smoke.sql
+
+      - name: Create disposable Stage 4 schema fixture
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage4_project_review_fixture.sql
+
+      - name: Apply Stage 4 project review migrations
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261204103945_stage4_project_review_test_tables.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261204104933_stage4_project_review_concurrency_hardening.sql
+
+      - name: Verify Stage 4 submission, review, RLS, and append-only workflow
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage4_project_review_smoke.sql
+
+      - name: Create operational Lesson Engine schema fixture
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/lesson_engine_operational_fixture.sql
+
+      - name: Apply operational Lesson Engine schema
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205132755_lesson_engine_operational_schema.sql
+
+      - name: Apply operational Quiz feedback progress migration
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205132814_lesson_engine_quiz_feedback_progress.sql
+
+      - name: Apply operational Lesson Engine Quiz RPCs
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205132837_lesson_engine_operational_quiz_rpcs.sql
+
+      - name: Apply operational project submission and review RPCs
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205155308_lesson_engine_operational_project_rpcs.sql
+
+      - name: Apply operational Lesson Engine foreign-key indexes
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205155347_lesson_engine_operational_fk_indexes.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/tests/lesson_engine_operational_indexes_smoke.sql
+
+      - name: Verify operational Lesson Engine schema and archive isolation
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/lesson_engine_operational_smoke.sql
+
+      - name: Create disposable billing schema fixture
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/billing_draft_generation_fixture.sql
+
+      - name: Apply monthly draft invoice migration
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205080000_admin_generate_monthly_draft_invoices.sql
+
+      - name: Verify billing eligibility, duplicate protection, and Admin guard
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/billing_draft_generation_smoke.sql
+
+      - name: Create disposable Stage 7 operations fixture
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage7_operations_fixture.sql
+
+      - name: Apply Stage 7 meeting lifecycle migration
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205100000_admin_meeting_lifecycle_controls.sql
+
+      - name: Apply Stage 7 Final Boss seed migration
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205100100_seed_begin_to_scratch_final_boss.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205100100_seed_begin_to_scratch_final_boss.sql
+
+      - name: Verify Stage 7 meeting lifecycle and Final Boss seed
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage7_operations_smoke.sql
+
+      - name: Apply Stage 7 invoice and monthly report migrations
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205120000_harden_draft_invoice_edit_rules.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205140000_separate_monthly_report_drafts.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205160000_stage7_operations_hardening.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205155338_lesson_engine_monthly_report_source_cutover.sql
+
+      - name: Verify operational monthly report source
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/lesson_engine_monthly_report_source_smoke.sql
+
+      - name: Verify Stage 7 share-token registry and atomic monthly reports
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage7_operations_hardening_smoke.sql

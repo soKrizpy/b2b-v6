@@ -1,0 +1,156 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { AuthorizationError } from "@/lib/auth/require-admin";
+
+const mocks = vi.hoisted(() => ({
+  requireStudent: vi.fn(),
+  createSupabaseServerClient: vi.fn(),
+  getBeginToScratchTopicList: vi.fn(),
+  getStudentUpcomingMeetings: vi.fn(),
+  redirect: vi.fn((path: string) => { throw new Error("REDIRECT:" + path); }),
+}));
+
+vi.mock("@/lib/auth/require-admin", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/auth/require-admin")>();
+  return { ...actual, requireStudent: mocks.requireStudent };
+});
+vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: mocks.createSupabaseServerClient }));
+vi.mock("@/lib/lesson-engine/student", () => ({ BEGIN_TO_SCRATCH_MODULE_ID: 11, getBeginToScratchTopicList: mocks.getBeginToScratchTopicList }));
+vi.mock("@/lib/student/upcoming-meetings", () => ({ getStudentUpcomingMeetings: mocks.getStudentUpcomingMeetings }));
+vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
+vi.mock("next/link", () => ({ default: "a" }));
+vi.mock("./logout-button", () => ({ default: () => null }));
+
+import StudentHomePage from "./page";
+import { summarizeStudentDashboard } from "@/lib/student/dashboard";
+
+beforeEach(() => {
+  vi.clearAllMocks();
+  const maybeSingle = vi.fn().mockResolvedValue({ data: { full_name: "Student One" }, error: null });
+  const eq = vi.fn().mockReturnValue({ maybeSingle });
+  const select = vi.fn().mockReturnValue({ eq });
+  const from = vi.fn().mockReturnValue({ select });
+  mocks.createSupabaseServerClient.mockResolvedValue({ from });
+  mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 11, title: "Begin to Scratch", level: "Beginner" }, topics: [] });
+  mocks.getStudentUpcomingMeetings.mockResolvedValue([]);
+});
+
+describe("Student dashboard server-page authorization", () => {
+  it.each([401, 403])("redirects authorization status %i to the role login", async (status) => {
+    mocks.requireStudent.mockRejectedValue(new AuthorizationError(status === 401 ? "Unauthenticated" : "Forbidden", status as 401 | 403));
+    await expect(StudentHomePage()).rejects.toThrow("REDIRECT:/student/login");
+    expect(mocks.createSupabaseServerClient).not.toHaveBeenCalled();
+  });
+
+  it("propagates authorization infrastructure failures instead of redirecting", async () => {
+    mocks.requireStudent.mockRejectedValue(new Error("database unavailable"));
+    await expect(StudentHomePage()).rejects.toThrow("database unavailable");
+    expect(mocks.createSupabaseServerClient).not.toHaveBeenCalled();
+    expect(mocks.redirect).not.toHaveBeenCalled();
+  });
+
+  it("loads the Student profile only after the trusted student-role guard succeeds", async () => {
+    mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
+    await expect(StudentHomePage()).resolves.toBeTruthy();
+    expect(mocks.requireStudent).toHaveBeenCalledOnce();
+    expect(mocks.createSupabaseServerClient).toHaveBeenCalledOnce();
+    expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-1");
+    expect(mocks.getStudentUpcomingMeetings).toHaveBeenCalledWith("student-1");
+  });
+});
+
+
+describe("Student dashboard summary", () => {
+  const topic=(overrides:Partial<{id:number;title:string;order_index:number;status:string;stageCount:number;attemptCount:number;tutorNote:string|null;tutorReportSubmittedAt:string|null}>={})=>({
+    id:1,title:"Topik 1",order_index:1,status:"Belum dimulai",stageCount:0,attemptCount:0,tutorNote:null,tutorReportSubmittedAt:null,...overrides,
+  });
+  it("returns an empty summary when no released topics exist",()=>{
+    expect(summarizeStudentDashboard([])).toMatchObject({totalTopics:0,completedTopics:0,progressPercent:0,nextTopic:null,latestFeedback:null});
+  });
+  it("derives progress and next work only from released topic rows",()=>{
+    const result=summarizeStudentDashboard([topic({status:"Evaluasi selesai"}),topic({id:2,title:"Topik 2",status:"Sedang dipelajari",stageCount:3}),topic({id:3,status:"Menunggu laporan tutor"})]);
+    expect(result).toMatchObject({totalTopics:3,completedTopics:1,inProgressTopics:1,waitingTutorTopics:1,progressPercent:33,nextTopic:{id:2,title:"Topik 2"}});
+  });
+  it("selects the most recent non-empty Tutor note and does not invent badge records",()=>{
+    const result=summarizeStudentDashboard([topic({tutorNote:"Catatan lama",tutorReportSubmittedAt:"2026-12-01T10:00:00Z"}),topic({id:2,title:"Topik 2",tutorNote:"Catatan terbaru",tutorReportSubmittedAt:"2026-12-03T10:00:00Z"})]);
+    expect(result.latestFeedback).toMatchObject({topicId:2,note:"Catatan terbaru"});
+    expect(result.completedTopics).toBe(0);
+  });
+  it("keeps the second Quiz attempt available and counts it as in progress",()=>{
+    const result=summarizeStudentDashboard([topic({status:"Quiz kesempatan kedua",attemptCount:1})]);
+    expect(result).toMatchObject({completedTopics:0,inProgressTopics:1,progressPercent:0,nextTopic:{status:"Quiz kesempatan kedua",attemptCount:1}});
+  });
+  it("counts completion only when the Lesson Engine marks evaluation complete",()=>{
+    const result=summarizeStudentDashboard([topic({status:"Quiz tersedia"}),topic({id:2,status:"Menunggu laporan tutor"})]);
+    expect(result.completedTopics).toBe(0);
+    expect(result.progressPercent).toBe(0);
+  });
+});
+
+
+describe("Student dashboard upcoming schedule", () => {
+  it("shows only the next three scheduled classes and removes the retired dashboard sections", async () => {
+    mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
+    mocks.getStudentUpcomingMeetings.mockResolvedValue([
+      { id: 31, title: "Scratch: Animasi", meetingDate: "2026-12-08T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor A" },
+      { id: 32, title: "Scratch: Variabel", meetingDate: "2026-12-09T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor B" },
+      { id: 33, title: "Scratch: Kondisi", meetingDate: "2026-12-10T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor A" },
+    ]);
+    const html = renderToStaticMarkup(await StudentHomePage());
+
+    expect(html).toContain("Jadwal Mendatang");
+    expect(html).toContain("Scratch: Animasi");
+    expect(html).toContain("Scratch: Variabel");
+    expect(html).toContain("Scratch: Kondisi");
+    expect(html).not.toContain("Topik tersedia");
+    expect(html).not.toContain("Topik tuntas");
+    expect(html).not.toContain("Dalam proses");
+    expect(html).not.toContain("Menunggu Tutor");
+    expect(html).not.toContain("FEEDBACK TUTOR");
+    expect(html).not.toContain("PENCAPAIAN BELAJAR");
+  });
+
+  it("shows a clear empty state when the student has no upcoming classes", async () => {
+    mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
+    mocks.getStudentUpcomingMeetings.mockResolvedValue([]);
+    const html = renderToStaticMarkup(await StudentHomePage());
+    expect(html).toContain("Belum ada jadwal kelas mendatang");
+  });
+
+  it("renders a single clear Langkah berikutnya action pointing to the active or next topic", async () => {
+    mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
+    mocks.getBeginToScratchTopicList.mockResolvedValue({
+      module: { id: 11, title: "Begin to Scratch", level: "Beginner" },
+      topics: [
+        {
+          id: 28,
+          title: "Kucing Berjalan",
+          order_index: 1,
+          status: "Evaluasi selesai",
+          stageCount: 6,
+          attemptCount: 2,
+          tutorNote: null,
+          tutorReportSubmittedAt: null,
+        },
+        {
+          id: 29,
+          title: "Kartu Digital",
+          order_index: 2,
+          status: "Sedang dipelajari",
+          stageCount: 2,
+          attemptCount: 0,
+          tutorNote: null,
+          tutorReportSubmittedAt: null,
+        },
+      ],
+    });
+
+    const html = renderToStaticMarkup(await StudentHomePage());
+    expect(html).toContain("LANGKAH BERIKUTNYA");
+    expect(html).toContain("Lanjutkan Topik: Kartu Digital");
+    expect(html).toContain('href="/student/lessons/29"');
+    expect(html).toContain('role="progressbar"');
+    expect(html).toContain('aria-valuenow="50"');
+  });
+});
+

@@ -1,0 +1,35 @@
+
+## 2026-12-07 — Quest Map first implementation slice
+- **Student map:** `/student/lessons` is now a one-island Scratch Forest with a winding path and 16 topic nodes. It derives Locked/Available/In Progress/Completed from server-side module assignment, explicit release events, and Lesson Engine progress.
+- **Tutor release:** add `Buka Topik Ini` to the Tutor class roster and a same-origin protected endpoint. It verifies the current Tutor owns the meeting, the student attends it, the Begin to Scratch topic is published, the module is active, and the student has an active module assignment. Release event writes are idempotent and use the existing test/operational event table selected by the existing feature flag.
+- **Unlock invariant:** elapsed meeting time no longer auto-releases a topic. Only a persisted Tutor-triggered release event opens a node; subsequent nodes remain locked until separately opened. Explicit events use `release_source='meeting'` and `source_ref='tutor:<meetingId>'`; legacy auto-generated meeting rows without this marker are ignored.
+- **Topic completion:** a node becomes Completed only after all required stages (Brief, Materials, Practice, Check, Submission), a complete submitted Tutor report, and both allowed Quiz attempts are consumed.
+- **Final Boss gate:** computed true only for exactly 16 topics with state Completed. The assessment seed (20 questions) exists, but the student assessment route is not yet implemented/connected.
+- **Verification:** state and API tests authored; no test, typecheck, build, CI, or deployment was run. No Supabase schema/data mutation, MPIN/Auth change, `main`, or Production change.
+
+
+## 2026-12-07 — Admin Pengguna and assignment model
+- Owner approved replacing the Admin **Siswa** tab with **Pengguna**, containing **Kelola Siswa** and **Kelola Tutor**.
+- Tutor assignment is subject-scoped: at most one Tutor per student per subject; one Tutor may serve many students. Current subject is Coding, while the model must support multiple future subjects and different Tutors per subject.
+- Student module assignment supports multiple modules but exactly one Active module. Other assigned modules are Paused and remain visible as locked destinations on the Student dashboard/Quest Map until activated.
+- Admin can create/manage Students and Tutors, assign modules to Students, and manage Tutor–Student assignments from either relevant profile. A single underlying student+subject assignment must represent both views.
+- Prefer dialogs for focused create/edit tasks and a full page or spacious panel for roster/assignment workflows.
+- Security invariant: Tutor data access must be enforced server-side and by RLS, scoped to the assigned student and subject. UI hiding is not authorization.
+- Status: design decision only. No schema, application implementation, build, test, CI, deployment, or Supabase mutation is implied.
+
+## 2026-12-07 — Admin Pengguna initial UI slice
+- Implemented the first non-mutating UI slice on `preview`: Admin nav now opens **Pengguna**; the hub links to Kelola Siswa and Kelola Tutor; Tutor roster displays current active student relationships.
+- Existing `/admin/students` and MPIN management path are preserved. Existing Tutor Assignment write workflow remains under Operasional and still reflects the current global schema; it is not yet multi-subject capable.
+- This UI slice does not imply create/edit, subject-scoped assignment, module assignment, or Quest Map paused-module support is complete.
+- No live Supabase/Auth/MPIN/data change; no build, tests, CI, or deployment.
+
+## 2026-12-07 — Keputusan rekonsiliasi modul masih tertunda
+- Audit read-only menemukan lima siswa dengan dua modul Active; daftar lengkap ada di `docs/STUDENT_ACTIVE_MODULE_RECONCILIATION_2026-12-07.md`.
+- Tidak menetapkan modul Active berdasarkan created_at. Pemilihan membutuhkan review progres/konteks belajar dan persetujuan owner.
+- Tidak ada perubahan data. Aturan satu modul aktif belum boleh dipaksakan melalui constraint sebelum kelima kasus diselesaikan.
+
+## 2026-12-07 — Admin can manually edit student details and module assignment
+- Admin student roster now links to an editor for full name, grade/level, WhatsApp, and active module selection.
+- The editor only offers globally published modules. Choosing a module sets that student's assignment to `active` and pauses other existing assignments; prior assignment rows are retained. MPIN remains a separate protected workflow.
+- All writes require server-verified Admin role and same-origin requests. No schema migration or live data update is part of this source implementation.
+- Status: code committed to `preview`; build/tests/CI/browser verification/deployment not run. Review atomicity and concurrent update behavior before production acceptance.

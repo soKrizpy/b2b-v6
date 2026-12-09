@@ -1,0 +1,56 @@
+# Sistem Desain Bits2Bytes v6
+
+Dokumen ini menjelaskan token tampilan, komponen dasar, dan aturan pemakaian antarmuka Bits2Bytes v6.
+
+## 1. Prinsip Utama
+
+- **Kontras teks minimal 4.5:1** pada mode terang (`light`) maupun mode gelap (`dark`).
+- **Area sentuh minimal 48 x 48 px** untuk seluruh tombol dan kontrol interaktif.
+- **Satu keluarga font Google Fonts**: `Nunito` (`font-display: swap`) dengan fallback sistem (`ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif`).
+- **Sudut membulat 16–24 px** dengan bayangan lembut agar terasa ramah untuk anak.
+- **Umpan balik positif**: jawaban yang belum tepat **tidak** memakai merah menyala; gunakan warna semangat (`encourage`) dan pesan yang menyemangati.
+- **Transisi singkat & aksesibel**: hanya memakai transisi CSS ringan dan menghormati `prefers-reduced-motion: reduce`.
+- **Aset ringan**: ikon dan avatar memakai SVG inline (tanpa gambar besar dan tanpa karakter peliharaan).
+
+## 2. Daftar Token (`src/styles/v6-tokens.css`)
+
+Mode tema dikendalikan lewat atribut `data-theme` pada elemen `html` (`html[data-theme="light"]` dan `html[data-theme="dark"]`).
+
+### Warna
+
+| Kategori | Token | Kegunaan |
+|---|---|---|
+| Utama | `--v6-color-primary`, `--v6-color-primary-hover`, `--v6-color-primary-active`, `--v6-color-on-primary`, `--v6-color-primary-soft`, `--v6-color-primary-text` | Aksi utama, tautan fokus, sorotan aktif |
+| Sekunder | `--v6-color-secondary`, `--v6-color-secondary-hover`, `--v6-color-secondary-active`, `--v6-color-on-secondary`, `--v6-color-secondary-soft`, `--v6-color-secondary-text` | Aksi pendamping dan variasi progres |
+| Netral | `--v6-color-bg`, `--v6-color-surface`, `--v6-color-surface-muted`, `--v6-color-text`, `--v6-color-text-muted`, `--v6-color-border`, `--v6-color-border-strong`, `--v6-color-focus-ring` | Latar halaman, kartu, teks, garis batas, fokus keyboard |
+| Sukses | `--v6-color-success`, `--v6-color-on-success`, `--v6-color-success-soft`, `--v6-color-success-border`, `--v6-color-success-text` | Pencapaian dan misi yang sudah tuntas |
+| Semangat | `--v6-color-encourage`, `--v6-color-on-encourage`, `--v6-color-encourage-soft`, `--v6-color-encourage-border`, `--v6-color-encourage-text` | Pengingat lembut dan umpan balik jawaban yang belum tepat |
+| Bintang | `--v6-color-star-filled`, `--v6-color-star-empty` | Warna ikon bintang penilaian |
+
+### Tipografi, Jarak, Radius, dan Bayangan
+
+- **Font & ukuran**: `--v6-font-sans`, `--v6-text-xs` (`0.75rem`) hingga `--v6-text-2xl` (`1.75rem`), `--v6-leading-tight`, `--v6-leading-normal`, `--v6-leading-relaxed`.
+- **Jarak & sentuh**: `--v6-space-1` (`0.25rem`) hingga `--v6-space-10` (`2.5rem`), `--v6-touch-min` (`48px`).
+- **Radius**: `--v6-radius-sm` / `--v6-radius-md` (`16px`), `--v6-radius-lg` (`20px`), `--v6-radius-xl` (`24px`), `--v6-radius-pill` (`9999px`).
+- **Bayangan**: `--v6-shadow-sm`, `--v6-shadow-md`, `--v6-shadow-lg`.
+- **Transisi**: `--v6-transition-fast` (`150ms`), `--v6-transition-base` (`220ms`), dinonaktifkan otomatis saat `prefers-reduced-motion: reduce`.
+
+## 3. Komponen Dasar (`src/components/ui/`)
+
+| Komponen | Kegunaan | Props Utama |
+|---|---|---|
+| `Button` | Tombol interaktif minimal 48x48 px | `variant` (`"primary" \| "secondary" \| "ghost"`), `size` (`"md" \| "lg"`), `fullWidth`, `loading`, `disabled` |
+| `Card` | Kontainer konten membulat | `as` (`"section" \| "article" \| "div"`), `tone` (`"default" \| "muted" \| "highlight" \| "encourage"`), `padding` (`"sm" \| "md" \| "lg"`), `interactive` |
+| `Badge` | Lencana pencapaian atau status | `tone` (`"primary" \| "secondary" \| "success" \| "encourage" \| "neutral"`), `icon` |
+| `ProgressBar` | Indikator progres aksesibel (`role="progressbar"`) | `value`, `max` (default `100`), `label`, `showValueText`, `tone` |
+| `StarRating` | Penilaian bintang dengan dukungan screen reader | `value` (`number \| null \| undefined`), `max` (default `5`), `label`, `emptyText` (default `"Belum dinilai"`) |
+| `EmptyState` | Tampilan ramah saat data masih kosong | `title`, `description`, `icon`, `action`, `tone` (`"neutral" \| "encourage"`) |
+| `AvatarSvg` | Avatar SVG inline dengan 6 karakter dasar & 6 warna | `character` (`"robot" \| "astronot" \| "penjelajah" \| "ilmuwan" \| "seniman" \| "pembangun"`), `color` (`"biru" \| "toska" \| "ungu" \| "kuning" \| "hijau" \| "karang"`), `size`, `label` |
+
+## 4. Aturan Pemakaian
+
+1. **Jangan tampilkan angka `0` untuk nilai bintang kosong**: komponen `StarRating` otomatis menampilkan `"Belum dinilai"` saat `value` bernilai `null`, `undefined`, atau `<= 0`.
+2. **Gunakan `tone="encourage"` untuk kesalahan belajar**: hindari warna merah menyala dan kalimat menghakimi di ruang belajar siswa.
+3. **Pastikan fokus keyboard selalu terlihat**: jangan hapus `:focus-visible` pada elemen interaktif.
+4. **Halaman pratinjau `/dev/v6-ui`**: hanya untuk lingkungan development dan otomatis memanggil `notFound()` (HTTP 404) saat `process.env.NODE_ENV === "production"`.
+5. **Karakter avatar**: hanya gunakan 6 karakter dasar yang tersedia di `AvatarSvg` (tanpa karakter peliharaan).

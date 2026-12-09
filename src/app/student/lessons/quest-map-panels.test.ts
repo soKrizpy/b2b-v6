@@ -1,0 +1,151 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+vi.mock("next/link", () => ({
+  default: ({ href, children, ...props }: { href: string; children: React.ReactNode; [key: string]: unknown }) =>
+    createElement("a", { href, ...props }, children),
+}));
+
+import QuestMapPanel from "./quest-map-dialog";
+import ModuleEnrollmentPanel from "./module-enrollment-panel";
+import type { StudentEnrolledModule } from "@/lib/student/enrolled-modules";
+import type { StudentQuestNode } from "@/lib/lesson-engine/quest-map";
+
+const topic = (id: number, state: StudentQuestNode["state"]): StudentQuestNode => ({
+  id,
+  orderIndex: id,
+  title: `Topik ${id}`,
+  engineTopicId: `engine-${id}`,
+  state,
+  stageCount: state === "completed" ? 5 : 0,
+});
+
+const modules: StudentEnrolledModule[] = [
+  {
+    id: "11",
+    title: "Begin to Scratch",
+    status: "active",
+    completedCount: 1,
+    totalTopics: 16,
+    progressPercent: 6,
+    topics: [
+      { id: 101, title: "Topik 1", orderIndex: 1, state: "available" },
+      { id: 102, title: "Topik 2", orderIndex: 2, state: "locked" },
+    ],
+  },
+  {
+    id: "12",
+    title: "Python Dasar",
+    status: "paused",
+    completedCount: 0,
+    totalTopics: 4,
+    progressPercent: 0,
+    topics: [{ id: 201, title: "Variabel Python", orderIndex: 1, state: "locked" }],
+  },
+];
+
+describe("QuestMapPanel", () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it("defaults to the active module and exposes each enrolled module in the selector", () => {
+    const html = renderToStaticMarkup(createElement(QuestMapPanel, {
+      modules,
+      questNodes: [topic(101, "available")],
+      finalBossUnlocked: false,
+    }));
+
+    expect(html).toContain("Scratch Archipelago");
+    expect(html).toContain("Begin to Scratch");
+    expect(html).toContain("Python Dasar · Pause");
+    expect(html).toContain("value=\"11\" selected");
+    expect(html).toContain("id=\"quest-map-module-select\"");
+    expect(html).toContain("value=\"12\"");
+  });
+
+  it("shows a paused-state explanation and does not render navigable topic links", () => {
+    const html = renderToStaticMarkup(createElement(QuestMapPanel, {
+      modules: [modules[1]],
+      questNodes: [],
+      finalBossUnlocked: false,
+    }));
+
+    expect(html).toContain("Modul sedang dijeda");
+    expect(html).toContain("topik tidak dapat dibuka");
+    expect(html).not.toContain('href="/student/lessons/201"');
+  });
+
+  it("links only released nodes and keeps locked nodes non-interactive", () => {
+    const html = renderToStaticMarkup(createElement(QuestMapPanel, {
+      modules: [modules[0]],
+      questNodes: [
+        topic(1, "available"),
+        topic(2, "in_progress"),
+        topic(3, "completed"),
+        topic(4, "locked"),
+      ],
+      finalBossUnlocked: false,
+    }));
+
+    expect(html).toContain('href="/student/lessons/1"');
+    expect(html).toContain('aria-label="Topik 1: Topik 1, Tersedia"');
+    expect(html).toContain('role="img" aria-label="Topik 4: Topik 4, Terkunci"');
+    expect(html).toContain('href="/student/lessons/2"');
+    expect(html).toContain('href="/student/lessons/3"');
+    expect(html).not.toContain('href="/student/lessons/4"');
+    expect(html).toContain("Terkunci");
+    expect(html).toContain("Sedang dikerjakan");
+    expect(html).toContain("Selesai");
+  });
+
+  it("renders Final Boss as a link only when the server says it is unlocked", () => {
+    const locked = renderToStaticMarkup(createElement(QuestMapPanel, {
+      modules: [modules[0]],
+      questNodes: [topic(1, "available")],
+      finalBossUnlocked: false,
+    }));
+    const unlocked = renderToStaticMarkup(createElement(QuestMapPanel, {
+      modules: [modules[0]],
+      questNodes: [topic(1, "completed")],
+      finalBossUnlocked: true,
+    }));
+
+    expect(locked).toContain("Selesaikan 16 pulau");
+    expect(locked).not.toContain('href="/student/lessons/final-boss"');
+    expect(unlocked).toContain('href="/student/lessons/final-boss"');
+    expect(unlocked).toContain("Ujian modul terbuka");
+  });
+
+  it("shows an explicit empty state when the student has no module enrollment", () => {
+    const html = renderToStaticMarkup(createElement(QuestMapPanel, {
+      modules: [],
+      questNodes: [],
+      finalBossUnlocked: false,
+    }));
+
+    expect(html).toContain("Belum ada modul");
+    expect(html).toContain("Admin menambahkan enrollment");
+  });
+});
+
+describe("ModuleEnrollmentPanel", () => {
+  it("lists each assigned module with its independent active or paused status", () => {
+    const html = renderToStaticMarkup(createElement(ModuleEnrollmentPanel, { modules }));
+
+    expect(html).toContain("Modul Saya");
+    expect(html).toContain("2 modul");
+    expect(html).toContain("Begin to Scratch");
+    expect(html).toContain("Python Dasar");
+    expect(html).toContain("Aktif");
+    expect(html).toContain("Pause");
+    expect(html).toContain("Progres Begin to Scratch");
+    expect(html).toContain("aria-expanded=\"false\"");
+    expect(html).toContain("aria-valuenow=\"6\"");
+  });
+
+  it("shows a clear empty state when the student has no assigned modules", () => {
+    const html = renderToStaticMarkup(createElement(ModuleEnrollmentPanel, { modules: [] }));
+
+    expect(html).toContain("Belum ada modul yang di-enroll untukmu");
+  });
+});

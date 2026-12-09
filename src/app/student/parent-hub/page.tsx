@@ -1,0 +1,236 @@
+import Link from "next/link";
+import { redirect } from "next/navigation";
+import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
+import { getBeginToScratchTopicList } from "@/lib/lesson-engine/student";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { attachParentHubProjectReviews } from "@/lib/student/parent-hub";
+import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
+import { logPerf } from "@/lib/perf-log";
+
+export const dynamic = "force-dynamic";
+
+function safeHttpUrl(value: string | null): string | null {
+  if (!value) return null;
+  const trimmed = value.trim();
+  if (!trimmed) return null;
+  try {
+    const url = new URL(trimmed);
+    return url.protocol === "https:" || url.protocol === "http:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
+
+function formatDate(value: string): string {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "Tanggal tidak tersedia" : date.toLocaleDateString("id-ID", {
+    day: "numeric", month: "long", year: "numeric",
+  });
+}
+
+export default async function StudentParentHubPage() {
+  let user;
+  try {
+    ({ user } = await requireStudent());
+  } catch (error) {
+    if (error instanceof AuthorizationError) redirect("/student/login");
+    throw error;
+  }
+
+  const data = await getBeginToScratchTopicList(user.id);
+  const topicIds = data.topics.map((topic) => Number(topic.id)).filter(Number.isSafeInteger);
+  let projectHistory: ReturnType<typeof attachParentHubProjectReviews> = [];
+
+  if (topicIds.length) {
+    const historyStartedAt = performance.now();
+    const admin = createSupabaseAdminClient();
+    const operational = isOperationalLessonEngineEnabled();
+    const [submissionsResult, reviewsResult] = await Promise.all([
+      admin.from(operational ? "lesson_engine_project_submissions" : "stage4_test_project_submissions")
+        .select("id,topic_id,version,submission_url,submission_note,submitted_at")
+        .eq("student_id", user.id).in("topic_id", topicIds)
+        .order("submitted_at", { ascending: false }).limit(100),
+      admin.from(operational ? "lesson_engine_project_reviews" : "stage4_test_project_reviews")
+        .select("submission_version_id,decision,feedback,reviewed_at")
+        .eq("student_id", user.id).in("topic_id", topicIds)
+        .order("reviewed_at", { ascending: false }).limit(100),
+    ]);
+    if (submissionsResult.error || reviewsResult.error) {
+      throw new Error("Unable to load Parent Hub project history.");
+    }
+    logPerf({
+      event: "b2b_perf", route: "/student/parent-hub", phase: "project_history_queries",
+      duration_ms: Math.round(performance.now() - historyStartedAt),
+      submission_rows: submissionsResult.data?.length ?? 0,
+      review_rows: reviewsResult.data?.length ?? 0,
+    });
+    projectHistory = attachParentHubProjectReviews(
+      (submissionsResult.data ?? []).map((row) => ({
+        id: String(row.id),
+        topic_id: Number(row.topic_id),
+        version: Number(row.version),
+        submission_url: typeof row.submission_url === "string" ? row.submission_url : null,
+        submission_note: typeof row.submission_note === "string" ? row.submission_note : null,
+        submitted_at: String(row.submitted_at),
+      })),
+      (reviewsResult.data ?? []).map((row) => ({
+        submission_version_id: String(row.submission_version_id),
+        decision: String(row.decision),
+        feedback: String(row.feedback ?? ""),
+        reviewed_at: String(row.reviewed_at),
+      })),
+    );
+  }
+
+  const completedTopicCount = data.topics.filter((topic) => topic.status === "Evaluasi selesai").length;
+  const waitingTutorCount = data.topics.filter((topic) => topic.hasSubmission && topic.reportStatus !== "submitted").length;
+  const approvedVersionCount = projectHistory.filter((project) => project.review?.decision === "approved").length;
+  const revisionVersionCount = projectHistory.filter((project) => project.review?.decision === "revision_requested").length;
+
+  const projectsByTopic = new Map<number, typeof projectHistory>();
+  for (const project of projectHistory) {
+    const rows = projectsByTopic.get(project.topic_id) ?? [];
+    rows.push(project);
+    projectsByTopic.set(project.topic_id, rows);
+  }
+
+  return (
+    <main className="page student-parent-hub">
+      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+        <div>
+          <p className="mpin-eyebrow">BITS2BYTES · PARENT HUB</p>
+          <h1 style={{ margin: "6px 0" }}>Ringkasan Belajar</h1>
+          <p style={{ opacity: .75 }}>Ringkasan read-only ini berada di dalam akun siswa dan dapat dibuka kembali kapan saja.</p>
+        </div>
+      </header>
+      <section style={{ marginTop: 22, padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14 }}>
+        <h2 style={{ marginTop: 0 }}>{data.module.title}</h2>
+        <p>{data.topics.length} topik tersedia untuk dipelajari.</p>
+        <p style={{ marginBottom: 0 }}>Laporan ini hanya menampilkan data pembelajaran milik akun yang sedang masuk.</p>
+      </section>
+      <section aria-label="Ringkasan perkembangan" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(155px,1fr))", gap: 10, marginTop: 14 }}>
+        {[
+          ["Topik tuntas", String(completedTopicCount)],
+          ["Menunggu laporan Tutor", String(waitingTutorCount)],
+          ["Versi proyek disetujui", String(approvedVersionCount)],
+          ["Versi perlu revisi", String(revisionVersionCount)],
+        ].map(([label, value]) => (
+          <div key={label} style={{ padding: 14, border: "1px solid var(--border, #e5e7eb)", borderRadius: 12, background: "var(--card, #fff)" }}>
+            <small style={{ opacity: .7 }}>{label}</small>
+            <p style={{ margin: "5px 0 0", fontSize: 24, fontWeight: 700 }}>{value}</p>
+          </div>
+        ))}
+      </section>
+      {data.topics.length === 0 ? (
+        <section style={{ marginTop: 16, padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14 }}>
+          Belum ada topik yang dirilis untuk akun ini.
+        </section>
+      ) : (
+        <section style={{ display: "grid", gap: 12, marginTop: 16 }}>
+          {data.topics.map((topic) => {
+            const topicProjects = projectsByTopic.get(Number(topic.id)) ?? [];
+            const evaluation = topic.tutorEvaluation as Record<string, unknown> | null;
+            return (
+              <article key={topic.id} style={{ padding: 18, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14, background: "var(--card, #fff)" }}>
+                <p className="mpin-eyebrow">TOPIK {topic.order_index}</p>
+                <h2 style={{ margin: "5px 0 12px" }}>{topic.title}</h2>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 12 }}>
+                  <div>
+                    <small style={{ opacity: .65 }}>PROGRES</small>
+                    <p style={{ margin: "4px 0" }}>{topic.stageCount}/6 tahap · {topic.status}</p>
+                  </div>
+                  <div>
+                    <small style={{ opacity: .65 }}>PROYEK UTAMA</small>
+                    <p style={{ margin: "4px 0" }}>{topic.hasSubmission ? "Sudah dikumpulkan" : "Belum dikumpulkan"}</p>
+                  </div>
+                  <div>
+                    <small style={{ opacity: .65 }}>LAPORAN TUTOR</small>
+                    <p style={{ margin: "4px 0" }}>{topic.reportStatus === "submitted" ? "Sudah dikirim" : topic.hasSubmission ? "Menunggu Tutor" : "Belum ada laporan"}</p>
+                  </div>
+                  <div>
+                    <small style={{ opacity: .65 }}>NILAI TERBAIK QUIZ</small>
+                    <p style={{ margin: "4px 0", fontSize: 20, fontWeight: 700 }}>{topic.bestScore === null ? "Belum dinilai" : `${topic.bestScore}/100`}</p>
+                    <small style={{ opacity: .65 }}>{topic.attemptCount}/2 kesempatan digunakan</small>
+                  </div>
+                </div>
+
+                {(topic.reportStatus === "submitted" && (topic.tutorNote || evaluation)) && (
+                  <section style={{ marginTop: 14, padding: 14, borderRadius: 12, background: "var(--muted, #f3f4f6)" }}>
+                    <h3 style={{ margin: "0 0 10px" }}>Penilaian Tutor</h3>
+                    {([
+                      ["participation", "Keaktifan"],
+                      ["problem_solving", "Problem Solving"],
+                      ["understanding", "Pemahaman Materi"],
+                      ["creativity", "Kreativitas"],
+                      ["independence", "Kemandirian"],
+                    ] as const).map(([key, label]) => {
+                      const rawScore = evaluation?.[key];
+                      const score = typeof rawScore === "number" && Number.isFinite(rawScore) && rawScore >= 1 && rawScore <= 5
+                        ? Math.round(rawScore) : null;
+                      return (
+                        <div key={key} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "4px 0" }}>
+                          <span>{label}</span>
+                          {score === null ? <span style={{ opacity: .65 }}>Belum dinilai</span> : (
+                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "#D99A18", whiteSpace: "nowrap" }}>
+                              {"★".repeat(score)}{"☆".repeat(5 - score)} <small>({score}/5)</small>
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                    <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid var(--border, #d1d5db)" }}>
+                      <strong>Catatan Tutor</strong>
+                      <p style={{ margin: "6px 0 0", whiteSpace: "pre-wrap" }}>{topic.tutorNote || "Belum ada catatan tertulis dari Tutor."}</p>
+                    </div>
+                  </section>
+                )}
+
+                {topic.attemptHistory.length > 0 && (
+                  <div style={{ marginTop: 12 }}>
+                    <strong style={{ fontSize: 13 }}>Riwayat Quiz</strong>
+                    <ul style={{ margin: "6px 0" }}>
+                      {topic.attemptHistory.map((attempt) => (
+                        <li key={attempt.attemptNumber}>Percobaan {attempt.attemptNumber}: {attempt.score}/100</li>
+                      ))}
+                    </ul>
+                    {topic.attemptCount === 1 && <small style={{ opacity: .7 }}>Nilai di atas adalah nilai terbaik sementara.</small>}
+                  </div>
+                )}
+
+                <section style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid var(--border, #e5e7eb)" }}>
+                  <h3 style={{ margin: "0 0 8px" }}>Riwayat Proyek</h3>
+                  {topicProjects.length === 0 ? <p style={{ margin: 0, opacity: .7 }}>Belum ada riwayat proyek yang tercatat.</p> : (
+                    <div style={{ display: "grid", gap: 10 }}>
+                      {topicProjects.map((project) => (
+                        <div key={project.id} style={{ padding: 12, border: "1px solid var(--border, #e5e7eb)", borderRadius: 10 }}>
+                          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+                            <strong>Versi {project.version}</strong>
+                            <small style={{ opacity: .7 }}>Dikirim {formatDate(project.submitted_at)}</small>
+                          </div>
+                          {project.submission_note && <p style={{ margin: "8px 0" }}>{project.submission_note}</p>}
+                          {safeHttpUrl(project.submission_url) && (
+                            <p style={{ margin: "6px 0" }}>
+                              <a href={safeHttpUrl(project.submission_url)!} target="_blank" rel="noreferrer">Buka hasil proyek</a>
+                            </p>
+                          )}
+                          {project.review ? (
+                            <div style={{ marginTop: 8 }}>
+                              <strong>{project.review.decision === "approved" ? "Disetujui Tutor" : "Perlu revisi"}</strong>
+                              <p style={{ margin: "4px 0" }}>{project.review.feedback}</p>
+                              <small style={{ opacity: .7 }}>Ditinjau {formatDate(project.review.reviewed_at)}</small>
+                            </div>
+                          ) : <p style={{ margin: "8px 0 0", opacity: .7 }}>Menunggu review Tutor.</p>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </section>
+                <Link href={`/student/lessons/${topic.id}`} style={{ display: "inline-block", marginTop: 12 }}>Buka kembali materi</Link>
+              </article>
+            );
+          })}
+        </section>
+      )}
+    </main>
+  );
+}

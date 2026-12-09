@@ -1,0 +1,34 @@
+import Link from "next/link";
+import StudentLogoutButton from "@/app/student/logout-button";
+import WorkspaceNav from "@/components/workspace-nav";
+import ThemeSwitcher from "@/components/theme-switcher";
+
+const navigation = [
+  { href: "/student", label: "Beranda", description: "Progres dan langkah berikutnya" },
+  { href: "/student/lessons", label: "Quest Map", description: "Peta petualangan dan topik coding" },
+  { href: "/student/parent-hub", label: "Parent Hub", description: "Ringkasan progres dan hasil belajar" },
+];
+
+export default function StudentShell({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <div className="student-shell">
+      <a className="v6-skip-link" href="#main-content">Lewati ke konten utama</a>
+      <aside className="student-sidebar" aria-label="Navigasi belajar">
+        <Link className="student-brand" href="/student">
+          <span className="student-brand-mark" aria-hidden="true">B2</span>
+          <span><strong>Bits2Bytes</strong><small>LEARNING SPACE</small></span>
+        </Link>
+        <p className="student-nav-label">RUANG BELAJAR</p>
+        <WorkspaceNav items={navigation} className="student-sidebar-nav" />
+        <div className="student-sidebar-footer">
+          <span>AKUN SISWA</span>
+          <StudentLogoutButton />
+        </div>
+      </aside>
+      <div className="student-main-column">
+        <header className="student-topbar"><span>Ruang Belajar</span><div className="workspace-topbar-tools"><span>Belajar · Praktik · Berkarya</span><ThemeSwitcher /></div></header>
+        <div id="main-content" className="student-content" tabIndex={-1}>{children}</div>
+      </div>
+    </div>
+  );
+}

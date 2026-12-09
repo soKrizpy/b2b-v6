@@ -1,0 +1,55 @@
+# Agent Instructions — Bits2Bytes v5
+
+Read this file and `README.md` before every task. README is the project authority; this file defines the operational routine.
+
+## Before changing anything
+1. Confirm repository and active branch. Only `main` and `preview` may exist.
+2. All implementation work belongs on `preview`. Never create another branch.
+3. Inspect Git status, recent commits, and affected files. Preserve uncommitted work.
+4. Read relevant files in `docs/`; check `docs/AI_HANDOFF.md` and `docs/DECISION_LOG.md`.
+5. For database/auth work, read `docs/AUTH_AND_MPIN.md` and `docs/DATABASE_MAP.md`.
+6. For a task with risk to user data, credentials, production, or schema, first produce a read-only audit and plan. Wait for explicit approval before destructive or irreversible action.
+
+## Non-negotiable safety
+- Never change, reset, regenerate, expose, or migrate student MPINs without explicit approval.
+- Never expose Supabase service-role secrets to client code.
+- Never use mock/demo/localStorage fallback as production truth.
+- Enforce role, ownership, validation, and authorization on the server and with RLS.
+- Never modify the legacy Supabase project, Auth users, student data, functions, triggers, policies, or Storage without explicit approval.
+- Never relink Vercel or alter the production domain/environment without explicit approval.
+- Never delete files or overwrite user work as a shortcut.
+- Never claim a test, build, deployment, or migration passed unless its result was observed.
+
+## Git rules
+- `main` is the stable baseline.
+- `preview` is the only development branch.
+- No feature/AI/experiment branches.
+- No force push, reset, rebase rewrite, merge to main, or production deploy without explicit approval.
+- Report branch and commit SHA before and after work.
+
+## Implementation routine
+1. Restate the exact scope and acceptance criteria.
+2. Inspect existing implementation before designing a replacement.
+3. Make the smallest coherent change.
+4. Add/update tests for behavior and failure paths.
+5. Run targeted tests, typecheck, lint, and build as applicable.
+6. Review the diff for secrets, accidental data changes, and unrelated edits.
+7. Update docs and AI handoff.
+8. Report changed files, commands/results, known gaps, branch, and commit SHA.
+
+## Cross-agent handoff
+Any AI may continue work, but must read repository docs rather than relying on chat memory. Keep `docs/AI_HANDOFF.md` factual and current. Record decisions in `docs/DECISION_LOG.md`. If two instructions conflict, stop and ask the project owner; do not silently choose a risky interpretation.
+
+## Communication
+Use clear Indonesian for user-facing explanations. Be concise but specific. Do not ask the user to repeat facts already recorded. Ask one focused question only when a required decision is missing.
+
+
+## FINAL owner-approved MPIN rules for v5
+- Six-digit MPIN is stored using AES-256-GCM envelope encryption (random per-record DEK wrapped by server-side KEK), never plaintext.
+- One-way MPIN hashing is explicitly prohibited for v5.
+- Authorized Admin must be able to reveal the current MPIN repeatedly and update it through separate backend operations.
+- Decryption is server-only after authorization. Do not expose MPIN/ciphertext/key material in client props, general APIs, logs, or analytics.
+- Persistent server-side rate limiting/lockout and separate secret-free audit events are mandatory.
+- Do not change legacy bcrypt hashes or any legacy Auth/database objects.
+- Remote Supabase SQL/migrations/data writes require separate operation-specific owner approval. Creating source code and local migration files on `preview` is allowed.
+- Existing Supabase ref `enfqoofluceqrlcjemfu` and Vercel domain `https://bits2bytes.vercel.app` are FINAL infrastructure decisions; do not create replacement projects or change linkage/domain.

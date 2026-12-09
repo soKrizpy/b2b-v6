@@ -1,0 +1,62 @@
+import { notFound } from "next/navigation";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+
+export const dynamic = "force-dynamic";
+export const revalidate = 0;
+export const metadata = {
+  title: "Verifikasi Sertifikat | Bits2Bytes",
+  robots: { index: false, follow: false },
+};
+
+const tierLabel = (tier: string) => ({
+  excellent: "Excellent",
+  achievement: "Achievement",
+  completion: "Completion",
+  participant: "Participant",
+}[tier] ?? "Tidak diketahui");
+
+const dateLabel = (value: string) => new Date(value).toLocaleDateString("id-ID", {
+  day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta",
+});
+
+export default async function VerifyCertificatePage({ params }: { params: Promise<{ token: string }> }) {
+  const { token } = await params;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(token)) notFound();
+
+  const admin = createSupabaseAdminClient();
+  const { data: certificate, error } = await admin
+    .from("certificates")
+    .select("student_id,module_id,score,tier,certificate_number,issued_at")
+    .eq("verification_token", token)
+    .maybeSingle();
+
+  if (error || !certificate) notFound();
+
+  const [profileResult, moduleResult] = await Promise.all([
+    admin.from("profiles").select("full_name").eq("id", certificate.student_id).maybeSingle(),
+    admin.from("modules").select("title").eq("id", certificate.module_id).maybeSingle(),
+  ]);
+  if (profileResult.error || moduleResult.error || !moduleResult.data) notFound();
+
+  return (
+    <main className="page" style={{ maxWidth: 760, margin: "0 auto", padding: "32px 18px" }}>
+      <section className="admin-meeting-card">
+        <p className="mpin-eyebrow">BITS2BYTES · VERIFIKASI SERTIFIKAT</p>
+        <h1 style={{ margin: "8px 0 4px" }}>Sertifikat Valid</h1>
+        <p>Sertifikat ini tercatat dalam sistem Bits2Bytes.</p>
+        <div className="admin-billing-totals">
+          <div><span>Nomor sertifikat</span><strong>{certificate.certificate_number}</strong></div>
+          <div><span>Nama penerima</span><strong>{profileResult.data?.full_name?.trim() || "Nama belum tersedia"}</strong></div>
+          <div><span>Program</span><strong>{moduleResult.data.title}</strong></div>
+          <div>
+            <span>Nilai</span>
+            <strong>{typeof certificate.score === "number" && Number.isFinite(certificate.score) ? `${certificate.score}/100` : "Belum dinilai"}</strong>
+          </div>
+          <div><span>Predikat</span><strong>{tierLabel(certificate.tier)}</strong></div>
+          <div><span>Tanggal terbit</span><strong>{dateLabel(certificate.issued_at)}</strong></div>
+        </div>
+        <p style={{ marginBottom: 0, color: "#64748b", fontSize: 13 }}>Verifikasi dilakukan langsung terhadap catatan sertifikat Bits2Bytes. Data akun dan informasi internal siswa tidak ditampilkan.</p>
+      </section>
+    </main>
+  );
+}

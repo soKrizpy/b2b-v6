@@ -1,0 +1,10 @@
+export const BEGIN_TO_SCRATCH_MODULE_ID = 11;
+export const BEGIN_TO_SCRATCH_ASSESSMENT_ID = 2;
+export const BEGIN_TO_SCRATCH_TOTAL_TOPICS = 16;
+
+export const QUIZ_QUESTION_COUNT = 5;
+export const QUIZ_OPTION_COUNT = 4;
+export const QUIZ_MAX_ATTEMPTS = 2;
+
+export const FINAL_BOSS_QUESTION_COUNT = 20;
+export const FINAL_BOSS_MAX_ATTEMPTS = 2;

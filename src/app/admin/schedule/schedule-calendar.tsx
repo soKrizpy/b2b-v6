@@ -1,0 +1,131 @@
+"use client";
+import { useMemo, useState, type FormEvent } from "react";
+import { useRouter } from "next/navigation";
+import type { ScheduleCalendarEvent, SchedulePerson } from "@/lib/admin/schedule-calendar";
+
+type Props = { month: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[] };
+type Draft = { title: string; date: string; time: string; duration: string; tutorId: string; studentIds: string[] };
+const emptyDraft = (date: string): Draft => ({ title: "", date, time: "09:00", duration: "60", tutorId: "", studentIds: [] });
+const dateKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
+const timeLabel = (iso: string) => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
+const monthLabel = (month: string) => new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(month + "-01T00:00:00Z"));
+const statusLabel = (status: string | null) => status === "scheduled" ? "Terjadwal" : status === "selesai" ? "Selesai" : status === "terlewat" ? "Terlewat" : status === "cancelled" ? "Dibatalkan" : status ?? "—";
+const makeLocalDateTime = (date: string, time: string) => new Date(date + "T" + time + ":00+07:00").toISOString();
+
+export default function ScheduleCalendar({ month, events, tutors, students }: Props) {
+  const router = useRouter();
+  const [selectedDate, setSelectedDate] = useState(() => { const today = dateKey(new Date().toISOString()); return today.startsWith(month) ? today : month + "-01"; });
+  const [editing, setEditing] = useState<ScheduleCalendarEvent | null>(null);
+  const [draft, setDraft] = useState<Draft>(() => emptyDraft(selectedDate));
+  const [formOpen, setFormOpen] = useState(false);
+  const [pendingRemove, setPendingRemove] = useState<ScheduleCalendarEvent | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
+  const days = useMemo(() => {
+    const [year, m] = month.split("-").map(Number);
+    const first = new Date(Date.UTC(year, m - 1, 1));
+    const offset = (first.getUTCDay() + 6) % 7;
+    const count = new Date(Date.UTC(year, m, 0)).getUTCDate();
+    const cells: Array<{ date: string; inMonth: boolean }> = [];
+    for (let i = 0; i < offset; i++) {
+      const d = new Date(Date.UTC(year, m - 1, 1 - (offset - i)));
+      cells.push({ date: d.toISOString().slice(0, 10), inMonth: false });
+    }
+    for (let d = 1; d <= count; d++) cells.push({ date: month + "-" + String(d).padStart(2, "0"), inMonth: true });
+    while (cells.length % 7) {
+      const d = new Date(Date.UTC(year, m, cells.length - offset - count + 1));
+      cells.push({ date: d.toISOString().slice(0, 10), inMonth: false });
+    }
+    return cells;
+  }, [month]);
+  const selectedEvents = events.filter(e => dateKey(e.meetingDate) === selectedDate);
+  const shiftMonth = (delta: number) => {
+    const [y, m] = month.split("-").map(Number);
+    const next = new Date(Date.UTC(y, m - 1 + delta, 1));
+    router.push("/admin/schedule?month=" + next.toISOString().slice(0, 7));
+  };
+  const startCreate = (date = selectedDate) => {
+    setEditing(null); setPendingRemove(null); setDraft(emptyDraft(date)); setError(""); setNotice(""); setFormOpen(true);
+  };
+  const startEdit = (item: ScheduleCalendarEvent) => {
+    setEditing(item); setPendingRemove(null);
+    setDraft({ title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds] });
+    setError(""); setNotice(""); setFormOpen(true);
+  };
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault(); setBusy(true); setError(""); setNotice("");
+    try {
+      const payload = { title: draft.title.trim(), meetingDate: makeLocalDateTime(draft.date, draft.time), durationMinutes: Number(draft.duration), tutorId: draft.tutorId, studentIds: draft.studentIds };
+      const response = await fetch("/api/admin/schedule", { method: editing ? "PATCH" : "POST", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(editing ? { ...payload, meetingId: editing.id, expectedVersion: editing.version } : payload) });
+      const result = await response.json() as { success?: boolean; error?: string };
+      if (!response.ok || !result.success) { setError(result.error || "Jadwal belum dapat disimpan."); return; }
+      setNotice(editing ? "Jadwal berhasil diperbarui." : "Jadwal berhasil ditambahkan.");
+      setFormOpen(false); setEditing(null); router.refresh();
+    } catch { setError("Jadwal belum dapat disimpan. Periksa koneksi lalu coba lagi."); }
+    finally { setBusy(false); }
+  }
+  async function confirmRemove(item: ScheduleCalendarEvent) {
+    setBusy(true); setError(""); setNotice("");
+    try {
+      const response = await fetch("/api/admin/schedule", { method: "DELETE", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ meetingId: item.id, expectedVersion: item.version }) });
+      const result = await response.json() as { success?: boolean; error?: string };
+      if (!response.ok || !result.success) { setError(result.error || "Jadwal belum dapat dihapus."); return; }
+      setPendingRemove(null);
+      setNotice("Jadwal berhasil dihapus dan diarsipkan."); router.refresh();
+    } catch { setError("Jadwal belum dapat dihapus. Periksa koneksi lalu coba lagi."); }
+    finally { setBusy(false); }
+  }
+  return <div className="admin-schedule-workspace">
+    <section className="admin-schedule-calendar" aria-label="Kalender jadwal">
+      <div className="admin-schedule-calendar-header">
+        <div><p className="mpin-eyebrow">KALENDER KELAS</p><h2>{monthLabel(month)}</h2></div>
+        <div className="admin-schedule-month-actions"><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(-1)} aria-label="Bulan sebelumnya">‹</button><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(1)} aria-label="Bulan berikutnya">›</button><button type="button" className="mpin-button" onClick={() => startCreate()}>+ Tambah jadwal</button></div>
+      </div>
+      <div className="admin-schedule-grid">
+        {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(day => <div className="admin-schedule-weekday" key={day}>{day}</div>)}
+        {days.map(cell => {
+          const count = events.filter(e => dateKey(e.meetingDate) === cell.date).length;
+          return <button key={cell.date} type="button" disabled={!cell.inMonth} aria-label={new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeZone: "UTC" }).format(new Date(cell.date + "T12:00:00Z")) + (count ? `, ${count} kelas` : "")} aria-pressed={selectedDate === cell.date} className={"admin-schedule-day" + (cell.inMonth ? "" : " is-outside") + (selectedDate === cell.date ? " is-selected" : "")} onClick={() => { setSelectedDate(cell.date); setFormOpen(false); setPendingRemove(null); }}>
+            <span>{Number(cell.date.slice(-2))}</span>{count ? <small>{count} kelas</small> : null}
+          </button>;
+        })}
+      </div>
+      <p className="admin-operations-note">Pilih tanggal untuk melihat kelas. Sesi yang sudah memiliki presensi atau berstatus final tidak dapat diedit/dihapus.</p>
+    </section>
+    {formOpen ? <section className="admin-schedule-form-card">
+      <div className="admin-schedule-section-heading"><div><p className="mpin-eyebrow">{editing ? "EDIT JADWAL" : "JADWAL BARU"}</p><h2>{editing ? "Perbarui jadwal" : "Tambah jadwal kelas"}</h2></div><button type="button" className="mpin-button mpin-button-secondary" onClick={() => setFormOpen(false)}>Tutup</button></div>
+      <form className="admin-schedule-form" onSubmit={submit}>
+        <label>Nama kelas<input required minLength={3} maxLength={120} value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} placeholder="Contoh: Scratch — Kelompok A"/></label>
+        <div className="admin-schedule-form-row"><label>Tanggal<input type="date" required value={draft.date} onChange={e => setDraft({ ...draft, date: e.target.value })}/></label><label>Waktu (WIB)<input type="time" required value={draft.time} onChange={e => setDraft({ ...draft, time: e.target.value })}/></label><label>Durasi<select value={draft.duration} onChange={e => setDraft({ ...draft, duration: e.target.value })}><option value="30">30 menit</option><option value="45">45 menit</option><option value="60">60 menit</option><option value="90">90 menit</option><option value="120">120 menit</option><option value="180">180 menit</option><option value="240">240 menit</option></select></label></div>
+        <label>Tutor<select required value={draft.tutorId} onChange={e => setDraft({ ...draft, tutorId: e.target.value })}><option value="">Pilih Tutor</option>{tutors.map(t => <option value={t.id} key={t.id}>{t.name}</option>)}</select></label>
+        <label>Siswa (pilih satu atau lebih)<select multiple required size={Math.min(6, Math.max(3, students.length))} value={draft.studentIds} onChange={e => setDraft({ ...draft, studentIds: Array.from(e.target.selectedOptions, o => o.value) })}>{students.map(s => <option value={s.id} key={s.id}>{s.name}</option>)}</select><small>Pilih 1–20 siswa. Gunakan Ctrl (Windows) untuk memilih lebih dari satu.</small></label>
+        {error ? <p className="mpin-error" role="alert">{error}</p> : null}
+        <div className="admin-operations-actions"><button className="mpin-button" type="submit" disabled={busy}>{busy ? "Menyimpan..." : editing ? "Simpan perubahan" : "Buat jadwal"}</button><button className="mpin-button mpin-button-secondary" type="button" onClick={() => setFormOpen(false)} disabled={busy}>Batal</button></div>
+      </form>
+    </section> : null}
+    <section className="admin-schedule-day-panel">
+      <div className="admin-schedule-section-heading"><div><p className="mpin-eyebrow">AGENDA HARIAN</p><h2>{new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeZone: "UTC" }).format(new Date(selectedDate + "T12:00:00Z"))}</h2></div><button type="button" className="mpin-button mpin-button-secondary" onClick={() => startCreate()}>+ Tambah di tanggal ini</button></div>
+      {pendingRemove ? (
+        <div className="mpin-warning" role="alertdialog" aria-label="Konfirmasi arsipkan jadwal" style={{ marginBottom: 12 }}>
+          <p style={{ margin: "0 0 8px" }}>Hapus jadwal “{pendingRemove.title}”? Data akan diarsipkan, bukan dihapus permanen.</p>
+          <div className="admin-operations-actions">
+            <button type="button" className="mpin-button" disabled={busy} onClick={() => void confirmRemove(pendingRemove)}>
+              {busy ? "Menghapus..." : "Ya, Hapus & Arsipkan"}
+            </button>
+            <button type="button" className="mpin-button mpin-button-secondary" disabled={busy} onClick={() => setPendingRemove(null)}>
+              Batal
+            </button>
+          </div>
+        </div>
+      ) : null}
+      {selectedEvents.length ? <div className="admin-schedule-event-list">{selectedEvents.map(item => <article className="admin-schedule-event" key={item.id}>
+        <div className="admin-schedule-event-time"><strong>{timeLabel(item.meetingDate)}</strong><small>{item.durationMinutes} menit</small></div>
+        <div className="admin-schedule-event-details"><h3>{item.title}</h3><p>Tutor: {item.tutorName}</p><p>Siswa: {item.studentNames.join(", ") || "Belum ada siswa"}</p><span className="admin-operations-live">{statusLabel(item.status)}</span></div>
+        {item.status === "scheduled" && !item.hasAttendance ? <div className="admin-schedule-event-actions"><button type="button" className="mpin-button mpin-button-secondary" onClick={() => startEdit(item)} disabled={busy}>Edit</button><button type="button" className="mpin-button mpin-button-secondary" onClick={() => { setError(""); setNotice(""); setPendingRemove(item); }} disabled={busy}>Hapus</button></div> : <small className="admin-operations-note">Terkunci · data sesi dipertahankan</small>}
+      </article>)}</div> : <div className="admin-operations-empty">Tidak ada kelas pada tanggal ini.</div>}
+    </section>
+    {error && !formOpen ? <p className="mpin-error" role="alert">{error}</p> : null}
+    {notice ? <p className="mpin-message" role="status">{notice}</p> : null}
+  </div>;
+}

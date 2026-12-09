@@ -1,0 +1,20 @@
+import {beforeEach,describe,expect,it,vi} from "vitest";
+const {requireAdmin,createSupabaseServerClient,rpc}=vi.hoisted(()=>({requireAdmin:vi.fn(),createSupabaseServerClient:vi.fn(),rpc:vi.fn()}));
+vi.mock("@/lib/auth/require-admin",()=>({AuthorizationError:class extends Error{constructor(message:string,public status:401|403){super(message);}},requireAdmin}));
+vi.mock("@/lib/supabase/server",()=>({createSupabaseServerClient}));
+vi.mock("@/lib/security/request-origin",()=>({isSameOriginRequest:(request:Request)=>request.headers.get("origin")==="https://preview.example"}));
+vi.mock("@/lib/security/read-json-body",()=>({readJsonBody:async(request:Request)=>({ok:true,value:await request.json()})}));
+import {POST} from "./route";
+const invoiceId="10000000-0000-4000-8000-000000000001";
+const body={invoiceId,discountAmount:10000,additionalCharges:5000,adjustmentNote:"Koreksi tagihan"};
+const request=(payload:unknown=body,origin="https://preview.example")=>new Request("https://preview.example/api/admin/operations/billing/edit",{method:"POST",headers:{origin,"content-type":"application/json"},body:JSON.stringify(payload)});
+describe("draft invoice edit endpoint",()=>{
+ beforeEach(()=>{vi.clearAllMocks();requireAdmin.mockResolvedValue({});createSupabaseServerClient.mockResolvedValue({rpc});rpc.mockResolvedValue({data:{id:invoiceId,status:"draft"},error:null});});
+ it("requires same origin",async()=>{expect((await POST(request(body,"https://evil.example"))).status).toBe(403);expect(requireAdmin).not.toHaveBeenCalled();});
+ it("rejects client-selected session IDs",async()=>{expect((await POST(request({...body,meetingIds:[11]}))).status).toBe(400);expect(rpc).not.toHaveBeenCalled();});
+ it("rejects manual total overrides",async()=>{expect((await POST(request({...body,manualTotal:1000}))).status).toBe(400);expect(rpc).not.toHaveBeenCalled();});
+ it("validates non-negative integer amounts",async()=>{expect((await POST(request({...body,discountAmount:-1}))).status).toBe(400);});
+ it("requires Admin and delegates session selection and total calculation to the database",async()=>{expect((await POST(request())).status).toBe(200);expect(rpc).toHaveBeenCalledWith("update_draft_invoice",{p_invoice_id:invoiceId,p_discount_amount:10000,p_additional_charges:5000,p_adjustment_note:"Koreksi tagihan",p_meeting_ids:null,p_manual_total:null});});
+ it("keeps issued invoices immutable",async()=>{rpc.mockResolvedValueOnce({data:null,error:{code:"55000"}});const response=await POST(request());expect(response.status).toBe(409);expect((await response.json()).error).toContain("Draft");});
+ it("rejects non-admin",async()=>{const {AuthorizationError}=await import("@/lib/auth/require-admin");requireAdmin.mockRejectedValueOnce(new AuthorizationError("denied",403));expect((await POST(request())).status).toBe(403);expect(rpc).not.toHaveBeenCalled();});
+});

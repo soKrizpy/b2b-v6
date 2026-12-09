@@ -1,0 +1,83 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { POST } from "./route";
+
+const mocks = vi.hoisted(() => ({
+  sameOrigin: vi.fn(),
+  requireTeacher: vi.fn(),
+  createSupabaseAdminClient: vi.fn(),
+  operational: vi.fn(),
+}));
+
+vi.mock("@/lib/security/request-origin", () => ({ isSameOriginRequest: mocks.sameOrigin }));
+vi.mock("@/lib/auth/require-admin", () => ({
+  requireTeacher: mocks.requireTeacher,
+  AuthorizationError: class AuthorizationError extends Error { status = 403; },
+}));
+vi.mock("@/lib/supabase/admin", () => ({ createSupabaseAdminClient: mocks.createSupabaseAdminClient }));
+vi.mock("@/lib/lesson-engine/storage", () => ({ isOperationalLessonEngineEnabled: mocks.operational }));
+vi.mock("@/lib/lesson-engine/student", () => ({ BEGIN_TO_SCRATCH_MODULE_ID: 11 }));
+
+const studentId = "123e4567-e89b-42d3-a456-426614174000";
+const context = { params: Promise.resolve({ meetingId: "101" }) };
+const request = (body: unknown = { studentId }) => new Request("https://preview.example.test/api/tutor/classes/101/release-topic", {
+  method: "POST",
+  headers: { origin: "https://preview.example.test", "content-type": "application/json" },
+  body: JSON.stringify(body),
+});
+
+function setupDatabase() {
+  const upsert = vi.fn().mockResolvedValue({ error: null });
+  const from = vi.fn((table: string) => {
+    const query: Record<string, any> = {};
+    for (const method of ["select", "eq", "is", "not", "limit"]) query[method] = vi.fn(() => query);
+    query.maybeSingle = vi.fn().mockResolvedValue({
+      data: table === "meetings" ? { id: 101, module_id: 11, topic_id: 28, completion_status: "scheduled" }
+        : table === "meeting_students" ? { student_id: studentId }
+          : table === "topics" ? { id: 28 }
+            : table === "modules" ? { id: 11, is_active: true }
+              : table === "student_modules" ? { id: 7 } : null,
+      error: null,
+    });
+    query.upsert = upsert;
+    return query;
+  });
+  mocks.createSupabaseAdminClient.mockReturnValue({ from });
+  return { from, upsert };
+}
+
+describe("POST Tutor explicit topic release", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.sameOrigin.mockReturnValue(true);
+    mocks.requireTeacher.mockResolvedValue({ user: { id: "tutor-1" } });
+    mocks.operational.mockReturnValue(false);
+  });
+
+  it("rejects cross-origin requests before authorization", async () => {
+    mocks.sameOrigin.mockReturnValue(false);
+    const response = await POST(request(), context);
+    expect(response.status).toBe(403);
+    expect(mocks.requireTeacher).not.toHaveBeenCalled();
+  });
+
+  it("rejects invalid student IDs", async () => {
+    const response = await POST(request({ studentId: "not-a-uuid" }), context);
+    expect(response.status).toBe(400);
+    expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
+  });
+
+  it("records an idempotent release only for the tutor's assigned class attendee", async () => {
+    const { from, upsert } = setupDatabase();
+    const response = await POST(request(), context);
+    const body = await response.json();
+    expect(response.status).toBe(200);
+    expect(body.success).toBe(true);
+    expect(from).toHaveBeenCalledWith("meetings");
+    expect(from).toHaveBeenCalledWith("meeting_students");
+    expect(from).toHaveBeenCalledWith("student_modules");
+    expect(upsert).toHaveBeenCalledWith(expect.objectContaining({
+      student_id: studentId, topic_id: 28, release_source: "meeting",
+      source_ref: "tutor:101", released_by: "tutor-1",
+    }), { onConflict: "student_id,topic_id,release_source,source_ref", ignoreDuplicates: true });
+  });
+});

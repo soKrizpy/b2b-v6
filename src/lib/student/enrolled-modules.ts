@@ -1,0 +1,60 @@
+import "server-only";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
+import { isCompleteTutorReport } from "@/lib/lesson-engine/report-validation";
+import { QUIZ_MAX_ATTEMPTS } from "@/lib/constants/curriculum";
+
+export type EnrolledModuleTopic = { id:number; title:string; orderIndex:number; state:"locked"|"available"|"in_progress"|"completed" };
+export type StudentEnrolledModule = { id:string; title:string; status:"active"|"paused"; completedCount:number; totalTopics:number; progressPercent:number; topics:EnrolledModuleTopic[] };
+
+/** Loads each enrolled module and the student's progress, including topics not yet released. */
+export async function getStudentEnrolledModules(studentId:string):Promise<StudentEnrolledModule[]> {
+  if (!studentId.trim()) throw new Error("Student identity is required.");
+  const admin=createSupabaseAdminClient();
+  const {data:assignments,error:assignmentError}=await admin.from("student_modules").select("module_id,status").eq("student_id",studentId);
+  if (assignmentError) throw new Error("Unable to load student module enrollments.");
+  if (!assignments?.length) return [];
+  const moduleIds=assignments.map(row=>Number(row.module_id)).filter(Number.isSafeInteger);
+  const [{data:modules,error:moduleError},{data:topics,error:topicError}]=await Promise.all([
+    admin.from("modules").select("id,title").in("id",moduleIds).order("title",{ascending:true}),
+    admin.from("topics").select("id,module_id,title,order_index,status,published_at").in("module_id",moduleIds).eq("status","published").not("published_at","is",null).order("order_index",{ascending:true}),
+  ]);
+  if (moduleError||topicError) throw new Error("Unable to load enrolled module curriculum.");
+  const topicRows=topics??[];
+  const topicIds=topicRows.map(row=>Number(row.id));
+  const scope=topicIds.length?topicIds:[-1];
+  const operational=isOperationalLessonEngineEnabled();
+  const [releaseResult,stageResult,submissionResult,reportResult,attemptResult]=await Promise.all([
+    admin.from(operational?"lesson_engine_topic_release_events":"stage3_test_topic_release_events").select("topic_id,release_source,source_ref").eq("student_id",studentId).in("topic_id",scope).eq("release_source","meeting").like("source_ref","tutor:%"),
+    admin.from(operational?"lesson_engine_student_topic_stage_progress":"stage3_test_student_topic_stage_progress").select("topic_id,stage_key,status").eq("student_id",studentId).in("topic_id",scope),
+    admin.from(operational?"lesson_engine_topic_submissions":"stage3_test_student_topic_submissions").select("topic_id,status").eq("student_id",studentId).in("topic_id",scope),
+    admin.from(operational?"session_reports":"stage3_test_session_reports").select("topic_id,status,evaluation,tutor_note,submitted_at").eq("student_id",studentId).in("topic_id",scope),
+    admin.from(operational?"lesson_engine_topic_quiz_attempts":"stage3_test_student_topic_quiz_attempts").select("topic_id,score,attempt_num").eq("student_id",studentId).in("topic_id",scope),
+  ]);
+  if (releaseResult.error||stageResult.error||submissionResult.error||reportResult.error||attemptResult.error) throw new Error("Unable to load enrolled module progress.");
+  const released=new Set((releaseResult.data??[]).map(row=>Number(row.topic_id)));
+  const stagesByTopic=new Map<number,Array<{stage_key:string;status:string}>>();
+  for (const row of stageResult.data??[]) { const id=Number(row.topic_id); const list=stagesByTopic.get(id)??[]; list.push(row); stagesByTopic.set(id,list); }
+  const submitted=new Set((submissionResult.data??[]).filter(row=>["submitted","resubmitted"].includes(String(row.status))).map(row=>Number(row.topic_id)));
+  const reportTopics=new Set((reportResult.data??[]).filter(isCompleteTutorReport).map(row=>Number(row.topic_id)));
+  const attemptsByTopic=new Map<number,number>();
+  for (const row of attemptResult.data??[]) { const id=Number(row.topic_id); attemptsByTopic.set(id,(attemptsByTopic.get(id)??0)+1); }
+  const topicsByModule=new Map<number,EnrolledModuleTopic[]>();
+  for (const topic of topicRows) {
+    const id=Number(topic.id); const rows=stagesByTopic.get(id)??[];
+    const required=["brief","materials","practice","check","submission"];
+    const requiredComplete=required.every(key=>rows.some(row=>row.stage_key===key&&(row.status==="completed"||row.status==="skipped")));
+    const hasSubmission=submitted.has(id); const hasReport=reportTopics.has(id); const attempts=attemptsByTopic.get(id)??0;
+    let state:EnrolledModuleTopic["state"]="locked";
+    if (requiredComplete&&hasReport&&attempts>=QUIZ_MAX_ATTEMPTS) state="completed";
+    else if (released.has(id)) state=rows.length||hasSubmission?"in_progress":"available";
+    const moduleId=Number(topic.module_id); const list=topicsByModule.get(moduleId)??[];
+    list.push({id,title:String(topic.title),orderIndex:Number(topic.order_index),state}); topicsByModule.set(moduleId,list);
+  }
+  const statusByModule=new Map(assignments.map(row=>[String(row.module_id),row.status==="active"?"active" as const:"paused" as const]));
+  return (modules??[]).map(module=>{
+    const moduleTopics=topicsByModule.get(Number(module.id))??[];
+    const completedCount=moduleTopics.filter(topic=>topic.state==="completed").length;
+    return {id:String(module.id),title:String(module.title),status:statusByModule.get(String(module.id))??"paused",completedCount,totalTopics:moduleTopics.length,progressPercent:moduleTopics.length?Math.round(completedCount/moduleTopics.length*100):0,topics:moduleTopics};
+  });
+}

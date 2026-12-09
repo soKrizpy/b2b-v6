@@ -1,0 +1,321 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+
+const mocks = vi.hoisted(() => ({
+  createSupabaseAdminClient: vi.fn(),
+  from: vi.fn(),
+  rpc: vi.fn(),
+  getReleasedBeginToScratchTopicIds: vi.fn(),
+  queries: [] as Array<{ table: string; selectCols?: string }>,
+}));
+
+vi.mock("@/lib/supabase/admin", () => ({
+  createSupabaseAdminClient: mocks.createSupabaseAdminClient,
+}));
+vi.mock("@/lib/lesson-engine/student", () => ({
+  BEGIN_TO_SCRATCH_MODULE_ID: 11,
+  getReleasedBeginToScratchTopicIds: mocks.getReleasedBeginToScratchTopicIds,
+}));
+vi.mock("@/lib/lesson-engine/report-validation", () => ({
+  isCompleteTutorReport: () => true,
+}));
+vi.mock("@/lib/lesson-engine/storage", () => ({
+  isOperationalLessonEngineEnabled: () => false,
+}));
+vi.mock("next/link", () => ({
+  default: ({ href, children, ...props }: { href: string; children: React.ReactNode; [key: string]: unknown }) =>
+    createElement("a", { href, ...props }, children),
+}));
+vi.mock("next/navigation", () => ({
+  useRouter: () => ({ refresh: vi.fn(), push: vi.fn() }),
+}));
+
+import {
+  BEGIN_TO_SCRATCH_MODULE_ID,
+  BEGIN_TO_SCRATCH_TOTAL_TOPICS,
+  FINAL_BOSS_MAX_ATTEMPTS,
+  QUIZ_MAX_ATTEMPTS,
+} from "@/lib/constants/curriculum";
+import { canUnlockFinalBoss, resolveQuestNodeState } from "@/lib/lesson-engine/quest-map-state";
+import { getQuizAttemptSnapshot, getStudentQuizData } from "@/lib/lesson-engine/quiz";
+import { getStudentNextStep, summarizeStudentDashboard } from "@/lib/student/dashboard";
+import QuestMapPanel from "./quest-map-dialog";
+import ModuleEnrollmentPanel from "./module-enrollment-panel";
+import LessonWorkspace from "./[topicId]/workspace";
+import QuizRunner from "./[topicId]/quiz/quiz-runner";
+import FinalBossRunner from "./final-boss/final-boss-runner";
+import StudentDashboardLoading from "../loading";
+import StudentLessonsLoading from "./loading";
+
+function makeQuizBuilder(table: string, attemptCount: number) {
+  const record = { table, selectCols: "" };
+  mocks.queries.push(record);
+  const builder: Record<string, unknown> = {};
+  for (const method of ["eq", "not", "order", "limit", "upsert"]) {
+    builder[method] = () => builder;
+  }
+  builder.select = (cols: string) => {
+    record.selectCols = cols;
+    return builder;
+  };
+  let response: { data: unknown; error: unknown } = { data: null, error: null };
+  if (table === "topics") {
+    response = {
+      data: {
+        id: 28,
+        title: "Kucing Berjalan",
+        lesson_content: {
+          quiz: Array.from({ length: 5 }, (_, idx) => ({
+            question: `Soal ${idx + 1}`,
+            options: ["Opsi A", "Opsi B", "Opsi C", "Opsi D"],
+            answer_index: 2,
+            explanation: "Penjelasan rahasia server",
+          })),
+        },
+      },
+      error: null,
+    };
+  } else if (table === "stage3_test_student_topic_submissions") {
+    response = { data: { id: "sub-1", status: "submitted" }, error: null };
+  } else if (table === "stage3_test_session_reports") {
+    response = { data: { id: "rep-1", status: "submitted", submitted_at: "2026-12-08T10:00:00Z" }, error: null };
+  } else if (table === "stage3_test_topic_quiz_attempts") {
+    const rows = Array.from({ length: attemptCount }, (_, idx) => ({
+      id: `att-${idx + 1}`,
+      topic_id: 28,
+      attempt_num: idx + 1,
+      score: idx === 0 ? 60 : 80,
+      submitted_at: "2026-12-08T10:00:00Z",
+    }));
+    response = { data: rows.length === 1 && attemptCount === 1 ? rows : rows, error: null };
+    if (attemptCount === 1) {
+      builder.maybeSingle = () => Promise.resolve({ data: rows[0], error: null });
+    }
+  } else if (table === "stage3_test_topic_quiz_feedback_progress") {
+    response = {
+      data: {
+        current_question_index: 0,
+        answers: [],
+        last_feedback_question_index: null,
+        last_feedback: null,
+      },
+      error: null,
+    };
+  } else if (table === "stage3_test_topic_quiz_attempt_snapshots") {
+    response = {
+      data: {
+        quiz_snapshot: {
+          quizVersion: 1,
+          questions: Array.from({ length: 5 }, (_, idx) => ({
+            question: `Soal ${idx + 1}`,
+            options: ["A", "B", "C", "D"],
+            answer_index: 3,
+            explanation: "Pembahasan",
+          })),
+        },
+      },
+      error: null,
+    };
+  }
+  if (!builder.maybeSingle) {
+    builder.maybeSingle = () => Promise.resolve(response);
+  }
+  builder.then = (resolve: (value: typeof response) => unknown) => Promise.resolve(response).then(resolve);
+  return builder;
+}
+
+describe("Fase 3 student learning flow", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.queries.length = 0;
+    process.env.SUPABASE_SECRET_KEY = "test-only-signing-secret";
+    mocks.getReleasedBeginToScratchTopicIds.mockResolvedValue([28]);
+    mocks.createSupabaseAdminClient.mockReturnValue({ from: mocks.from, rpc: mocks.rpc });
+  });
+
+  it("derives all 16 island states cleanly and gates Final Boss until all 16 are completed", () => {
+    expect(BEGIN_TO_SCRATCH_MODULE_ID).toBe(11);
+    expect(BEGIN_TO_SCRATCH_TOTAL_TOPICS).toBe(16);
+    expect(resolveQuestNodeState({ released: false })).toBe("locked");
+    expect(resolveQuestNodeState({ released: true, stageCount: 0 })).toBe("available");
+    expect(resolveQuestNodeState({ released: true, stageCount: 2 })).toBe("in_progress");
+    expect(resolveQuestNodeState({ released: true, completed: true })).toBe("completed");
+
+    const fifteenDone = Array.from({ length: 16 }, (_, idx) => (idx < 15 ? "completed" : "in_progress")) as Array<
+      "locked" | "available" | "in_progress" | "completed"
+    >;
+    const sixteenDone = Array.from({ length: 16 }, () => "completed") as Array<
+      "locked" | "available" | "in_progress" | "completed"
+    >;
+    expect(canUnlockFinalBoss(fifteenDone)).toBe(false);
+    expect(canUnlockFinalBoss(sixteenDone)).toBe(true);
+  });
+
+  it("renders 16 Quest Map islands and wires aria-expanded + aria-controls on module cards", () => {
+    const nodes = Array.from({ length: 16 }, (_, idx) => ({
+      id: idx + 100,
+      orderIndex: idx + 1,
+      title: `Pulau ${idx + 1}`,
+      engineTopicId: `scratch-${idx + 1}`,
+      state: idx === 0 ? ("completed" as const) : idx === 1 ? ("available" as const) : ("locked" as const),
+      stageCount: idx === 0 ? 6 : 0,
+    }));
+    const modules = [
+      {
+        id: "11",
+        title: "Begin to Scratch",
+        status: "active" as const,
+        completedCount: 1,
+        totalTopics: 16,
+        progressPercent: 6,
+        topics: nodes.map((n) => ({ id: n.id, title: n.title, orderIndex: n.orderIndex, state: n.state })),
+      },
+    ];
+
+    const mapHtml = renderToStaticMarkup(createElement(QuestMapPanel, { modules, questNodes: nodes, finalBossUnlocked: false }));
+    expect(mapHtml).toContain("16 pulau");
+    expect(mapHtml).toContain('href="/student/lessons/100"');
+    expect(mapHtml).toContain('role="img" aria-label="Topik 3: Pulau 3, Terkunci"');
+    expect(mapHtml).not.toContain('href="/student/lessons/102"');
+
+    const enrollmentHtml = renderToStaticMarkup(createElement(ModuleEnrollmentPanel, { modules }));
+    expect(enrollmentHtml).toContain('aria-expanded="false"');
+    expect(enrollmentHtml).toContain('aria-controls="module-topic-detail-11"');
+    expect(enrollmentHtml).toContain('id="module-topic-detail-11"');
+  });
+
+  it("never sends Quiz answer keys in getStudentQuizData or getQuizAttemptSnapshot", async () => {
+    mocks.from.mockImplementation((table: string) => makeQuizBuilder(table, 1));
+
+    const quizData = await getStudentQuizData("student-a", 28);
+    expect(quizData).not.toBeNull();
+    expect(quizData?.questions).toHaveLength(5);
+    const quizJson = JSON.stringify(quizData);
+    expect(quizJson).not.toMatch(/answer_index|correctAnswerIndex|correctOption|correct_option|correctAnswer/i);
+
+    mocks.from.mockImplementation((table: string) => {
+      const builder = makeQuizBuilder(table, 1);
+      if (table === "stage3_test_topic_quiz_attempts") {
+        builder.maybeSingle = () =>
+          Promise.resolve({
+            data: { id: "att-1", topic_id: 28, score: 80, attempt_num: 1, submitted_at: "2026-12-08T10:00:00Z" },
+            error: null,
+          });
+      }
+      return builder;
+    });
+    const snapshot = await getQuizAttemptSnapshot("student-a", "att-1");
+    expect(snapshot).not.toBeNull();
+    expect(JSON.stringify(snapshot)).not.toMatch(/answer_index|correctAnswerIndex|correctOption|correct_option|correctAnswer/i);
+  });
+
+  it("shows remaining attempts, best score, and limit lock at 2 attempts in QuizRunner & FinalBossRunner", () => {
+    expect(QUIZ_MAX_ATTEMPTS).toBe(2);
+    expect(FINAL_BOSS_MAX_ATTEMPTS).toBe(2);
+
+    const quizOneAttempt = renderToStaticMarkup(
+      createElement(QuizRunner, {
+        topic: { id: 28, title: "Kucing Berjalan" },
+        questions: Array.from({ length: 5 }, (_, idx) => ({
+          id: idx + 1,
+          question: `Soal ${idx + 1}`,
+          options: ["A", "B", "C", "D"],
+        })),
+        attempts: [{ attemptNumber: 1, score: 80, submittedAt: "2026-12-08T10:00:00Z" }],
+        bestScore: 80,
+        feedbackToken: "tok",
+        questionIndex: 0,
+        savedAnswers: [],
+        resumeFeedback: null,
+      }),
+    );
+    expect(quizOneAttempt).toContain("Sisa kesempatan: <strong>1</strong> dari 2");
+    expect(quizOneAttempt).toContain("Nilai terbaik: <strong>80/100</strong>");
+
+    const quizExhausted = renderToStaticMarkup(
+      createElement(QuizRunner, {
+        topic: { id: 28, title: "Kucing Berjalan" },
+        questions: [],
+        attempts: [
+          { attemptNumber: 1, score: 60, submittedAt: "2026-12-08T10:00:00Z" },
+          { attemptNumber: 2, score: 80, submittedAt: "2026-12-08T11:00:00Z" },
+        ],
+        bestScore: 80,
+        feedbackToken: null,
+        questionIndex: 0,
+        savedAnswers: [],
+        resumeFeedback: null,
+      }),
+    );
+    expect(quizExhausted).toContain("Sisa kesempatan: <strong>0</strong> dari 2");
+    expect(quizExhausted).toContain("Kesempatan Quiz sudah selesai");
+
+    const bossExhausted = renderToStaticMarkup(
+      createElement(FinalBossRunner, {
+        title: "Ujian Begin to Scratch",
+        questions: Array.from({ length: 20 }, (_, idx) => ({
+          id: idx + 1,
+          questionText: `Boss ${idx + 1}`,
+          options: ["A", "B", "C", "D"] as [string, string, string, string],
+        })),
+        initialAttempts: [
+          { attemptNumber: 1, score: 75, bestScore: 75, totalQuestions: 20, correctCount: 15, submittedAt: "2026-12-08T10:00:00Z" },
+          { attemptNumber: 2, score: 90, bestScore: 90, totalQuestions: 20, correctCount: 18, submittedAt: "2026-12-08T11:00:00Z" },
+        ],
+      }),
+    );
+    expect(bossExhausted).toContain("Sisa kesempatan: 0 dari 2");
+    expect(bossExhausted).toContain("90/100");
+    expect(bossExhausted).toContain("Luar biasa!");
+  });
+
+  it("renders all 6 workspace stages with completion status and next-step guidance", () => {
+    const html = renderToStaticMarkup(
+      createElement(LessonWorkspace, {
+        topic: { id: 28, title: "Kucing Berjalan", description: "Topik 1", order_index: 1, engine_topic_id: "beginner-scratch-01" },
+        content: { learningPath: [], challenge: [], project: null, estimatedDurationMinutes: 45 },
+        stages: [
+          { stage_key: "brief", status: "completed" },
+          { stage_key: "materials", status: "in_progress" },
+        ],
+        submission: null,
+        projectHistory: [],
+        quizUnlocked: false,
+      }),
+    );
+    expect(html).toContain("1. Brief");
+    expect(html).toContain("2. Materi");
+    expect(html).toContain("3. Latihan");
+    expect(html).toContain("4. Cek");
+    expect(html).toContain("5. Tantangan (Opsional)");
+    expect(html).toContain("6. Kirim tugas");
+    expect(html).toContain("✓ Selesai");
+    expect(html).toContain("Langkah berikutnya");
+  });
+
+  it("derives Final Boss as the next step when all 16 topics are completed", () => {
+    const topics = Array.from({ length: 16 }, (_, idx) => ({
+      id: idx + 28,
+      title: `Topik ${idx + 1}`,
+      order_index: idx + 1,
+      status: "Evaluasi selesai",
+      stageCount: 6,
+      attemptCount: 2,
+      tutorNote: null,
+      tutorReportSubmittedAt: null,
+    }));
+    const summary = summarizeStudentDashboard(topics);
+    expect(getStudentNextStep(summary)).toMatchObject({
+      href: "/student/lessons/final-boss",
+      actionLabel: "Buka Final Boss",
+    });
+  });
+
+  it("renders accessible loading skeletons", () => {
+    const dashSkeleton = renderToStaticMarkup(createElement(StudentDashboardLoading));
+    const mapSkeleton = renderToStaticMarkup(createElement(StudentLessonsLoading));
+    expect(dashSkeleton).toContain('aria-busy="true"');
+    expect(mapSkeleton).toContain('aria-busy="true"');
+  });
+});

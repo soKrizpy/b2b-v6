@@ -1,0 +1,134 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const mocks = vi.hoisted(() => ({
+  createSupabaseAdminClient: vi.fn(),
+  from: vi.fn(),
+  sanitizeStudentLessonContent: vi.fn(),
+  calls: [] as Array<{ table: string; calls: Array<[string, ...unknown[]]> }>,
+  topicReads: 0,
+  released: true,
+  moduleActive: true,
+}));
+
+vi.mock("@/lib/supabase/admin", () => ({
+  createSupabaseAdminClient: mocks.createSupabaseAdminClient,
+}));
+vi.mock("@/lib/lesson-engine/sanitize", () => ({
+  sanitizeStudentLessonContent: mocks.sanitizeStudentLessonContent,
+}));
+vi.mock("@/lib/lesson-engine/report-validation", () => ({
+  isCompleteTutorReport: vi.fn(() => true),
+}));
+vi.mock("@/lib/lesson-engine/storage", () => ({
+  isOperationalLessonEngineEnabled: () => false,
+}));
+
+import { getReleasedTopicWorkspace } from "./student";
+
+const lessonTopic = {
+  id: 101,
+  module_id: 11,
+  title: "Gerak dan Animasi",
+  description: "Belajar animasi",
+  order_index: 1,
+  engine_topic_id: "scratch-101",
+  lesson_content: { learningPath: [] },
+};
+
+function query(table: string) {
+  const record = { table, calls: [] as Array<[string, ...unknown[]]> };
+  mocks.calls.push(record);
+  const builder: Record<string, unknown> = {};
+  for (const method of ["select", "eq", "not", "in", "like", "order", "limit"]) {
+    builder[method] = (...args: unknown[]) => {
+      record.calls.push([method, ...args]);
+      return builder;
+    };
+  }
+
+  let data: unknown = [];
+  if (table === "topics") {
+    mocks.topicReads += 1;
+    data = mocks.topicReads === 1
+      ? [{ id: 101 }]
+      : lessonTopic;
+    if (mocks.topicReads === 1) data = [{ id: 101 }];
+  } else if (table === "student_modules") {
+    data = { id: "assignment-1" };
+  } else if (table === "modules") {
+    data = { id: 11, is_active: mocks.moduleActive };
+  } else if (table === "stage3_test_topic_release_events") {
+    data = mocks.released
+      ? [{ topic_id: 101, release_source: "meeting", source_ref: "tutor:meeting-1" }]
+      : [];
+  } else if (table === "stage3_test_student_topic_submissions") {
+    data = null;
+  }
+
+  const response = { data, error: null };
+  builder.maybeSingle = () => Promise.resolve(response);
+  builder.then = (resolve: (value: typeof response) => unknown, reject?: (reason: unknown) => unknown) =>
+    Promise.resolve(response).then(resolve, reject);
+  return builder;
+}
+
+describe("getReleasedTopicWorkspace", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.calls.length = 0;
+    mocks.topicReads = 0;
+    mocks.released = true;
+    mocks.moduleActive = true;
+    mocks.sanitizeStudentLessonContent.mockReturnValue({ learningPath: [] });
+    mocks.createSupabaseAdminClient.mockReturnValue({ from: mocks.from });
+    mocks.from.mockImplementation((table: string) => query(table));
+  });
+
+  it("loads a released topic using only the authenticated student's progress and project history", async () => {
+    const workspace = await getReleasedTopicWorkspace("student-a", 101);
+
+    expect(workspace).toMatchObject({
+      topic: { id: 101, title: "Gerak dan Animasi" },
+      content: { learningPath: [] },
+    });
+    for (const table of [
+      "stage3_test_student_topic_stage_progress",
+      "stage3_test_student_topic_submissions",
+      "stage4_test_project_submissions",
+      "stage4_test_project_reviews",
+    ]) {
+      expect(mocks.calls.find((entry) => entry.table === table)?.calls).toContainEqual([
+        "eq", "student_id", "student-a",
+      ]);
+      expect(mocks.calls.find((entry) => entry.table === table)?.calls).toContainEqual([
+        "eq", "topic_id", 101,
+      ]);
+    }
+    expect(mocks.calls.find((entry) => entry.table === "topics")?.calls).toContainEqual([
+      "eq", "module_id", 11,
+    ]);
+  });
+
+  it("blocks direct workspace access to a topic that the Tutor has not released", async () => {
+    mocks.released = false;
+
+    await expect(getReleasedTopicWorkspace("student-a", 101)).resolves.toBeNull();
+
+    expect(mocks.calls.some((entry) => entry.table === "stage3_test_student_topic_stage_progress")).toBe(false);
+    expect(mocks.calls.some((entry) => entry.table === "stage4_test_project_submissions")).toBe(false);
+  });
+
+  it("blocks direct workspace access while the module is inactive", async () => {
+    mocks.moduleActive = false;
+
+    await expect(getReleasedTopicWorkspace("student-a", 101)).resolves.toBeNull();
+
+    expect(mocks.calls.some((entry) => entry.table === "stage3_test_student_topic_stage_progress")).toBe(false);
+  });
+
+  it("rejects malformed topic identifiers before any database access", async () => {
+    await expect(getReleasedTopicWorkspace("student-a", 0)).resolves.toBeNull();
+    await expect(getReleasedTopicWorkspace("student-a", 1.5)).resolves.toBeNull();
+    expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
+  });
+});

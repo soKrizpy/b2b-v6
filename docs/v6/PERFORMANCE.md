@@ -1,0 +1,75 @@
+# Bits2Bytes v6 — Performa, Aksesibilitas, dan Pengujian E2E
+
+Dokumen ini mencatat pengukuran performa, audit aksesibilitas, pengurangan log produksi, serta konfigurasi Playwright E2E untuk rilis v6.
+
+## 1. Ringkasan Optimasi Utama
+
+1. **Self-host font melalui `next/font/google`**:
+   - Memuat font `Nunito` (`500`, `600`, `700`, `800`, `display: "swap"`, variabel `--v6-font-nunito`) di `src/app/layout.tsx`.
+   - Menghapus `@import url("https://fonts.googleapis.com/...")` yang bersifat render-blocking dari `src/styles/v6-tokens.css`.
+2. **Menghapus impor CSS duplikat**:
+   - Menghapus impor ulang `src/styles/v6-tokens.css` di `src/app/login-tabs.tsx`, `src/app/akses-ditolak/page.tsx`, dan `src/app/dev/v6-ui/page.tsx` karena `src/app/globals.css` sudah mengimpornya secara global melalui `RootLayout`.
+3. **Aksesibilitas keyboard & kontras**:
+   - Menambahkan skip link `"Lewati ke konten utama"` (`.v6-skip-link`) yang terhubung ke `#main-content` pada `LoginTabs`, `/akses-ditolak`, `StudentShell`, `TutorShell`, dan `AdminShell`.
+   - Menambahkan navigasi tombol panah kiri/kanan (`ArrowLeft` / `ArrowRight`) pada tab masuk (`Aku Siswa` / `Staf`) sesuai pola ARIA `tablist`.
+   - Memastikan outline `:focus-visible` yang jelas di seluruh elemen interaktif dan memperkeras fallback warna teks sekunder (`--text-subtle: #526075`) agar kontras tetap aman sebelum hidrasi tema.
+4. **Menonaktifkan log performa di produksi**:
+   - Menambahkan helper `src/lib/perf-log.ts` (`isPerfLoggingEnabled` / `logPerf`) yang mematikan `console.info` (`b2b_perf` / `[b2b-perf]`) saat `NODE_ENV === "production"` sementara `console.error` tetap aktif.
+
+---
+
+## 2. Pengukuran Lighthouse (Mobile Throttling) — Sebelum vs Sesudah
+
+Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`, viewport mobile Lighthouse default):
+
+| Rute | Metrik | Sebelum | Sesudah | Target |
+| --- | --- | --- | --- | --- |
+| `/` | Performance Score | 88 | 86 | — |
+| `/` | Accessibility Score | 100 | 100 | 100 |
+| `/` | LCP | 1.541 ms (1,54 s) | 1.082 ms (1,08 s) | < 2,5 s |
+| `/` | FCP | 1.541 ms | 1.082 ms | — |
+| `/` | TBT | 479 ms | 571 ms | — |
+| `/` | CLS | 0,012 | 0,000 | < 0,1 |
+| `/` | Render-blocking requests | 3 request (termasuk Google Fonts 765 ms + CSS duplikat 163 ms) | 2 chunk CSS lokal Next.js | 0 CSS eksternal |
+| `/akses-ditolak` | Performance Score | 93 | 87 | — |
+| `/akses-ditolak` | Accessibility Score | 100 | 100 | 100 |
+| `/akses-ditolak` | LCP | 1.524 ms (1,52 s) | 1.070 ms (1,07 s) | < 2,5 s |
+| `/akses-ditolak` | FCP | 1.524 ms | 1.070 ms | — |
+| `/akses-ditolak` | TBT | 311 ms | 510 ms | — |
+| `/akses-ditolak` | CLS | 0,007 | 0,000 | < 0,1 |
+
+### Catatan Rute Terproteksi (`/student`, `/student/lessons`, `/tutor`, `/admin`)
+- Di sandbox tanpa environment Supabase (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`), SSR pada rute terproteksi tidak dapat terhubung ke database sehingga pengukuran LCP halaman terproteksi penuh perlu dijalankan terhadap deployment Preview atau runner CI yang memiliki environment Supabase.
+- Halaman `/`, `/student/lessons`, `/student`, `/tutor`, dan `/admin` memakai arsitektur CSS/font yang sama (`RootLayout` dengan `next/font/google` + satu bundle `globals.css`), sehingga penghapusan render-blocking Google Fonts CSS (765 ms) dan CSS duplikat berlaku langsung di seluruh rute tersebut.
+
+---
+
+## 3. Audit Aksesibilitas (`axe-core`)
+
+`axe-core` v4.10.2 dijalankan dengan viewport mobile (`390x844`) setelah optimasi pada rute yang dapat diakses tanpa sesi login:
+
+| Rute | Pelanggaran `critical` / `serious` | Total Pelanggaran |
+| --- | --- | --- |
+| `/` | 0 | 0 |
+| `/?tab=staff` | 0 | 0 |
+| `/akses-ditolak` | 0 | 0 |
+| `/share/monthly/invalid-token` | 0 | 0 |
+| `/verify/certificate/invalid-token` | 0 | 0 |
+
+---
+
+## 4. Playwright E2E & CI Pull Request
+
+- Konfigurasi: `playwright.config.ts`
+- Spesifikasi uji: `tests/e2e/core-learning-flow.spec.ts`
+- Script npm: `npm run test:e2e`
+- Cakupan uji:
+  1. **Aksesibilitas keyboard & halaman publik**: skip link (`Lewati ke konten utama`), perpindahan tab ARIA (`ArrowRight` / `ArrowLeft`), dan `/akses-ditolak`.
+  2. **Alur inti pembelajaran**: login siswa → buka `/student/lessons` → selesaikan tahap topik (`Brief` sampai `Kirim tugas`) → kirim tugas utama → login tutor & kirim laporan evaluasi/review → login siswa & kerjakan kuis → login admin untuk memeriksa ringkasan progres (`/admin`, `/admin/students`, `/admin/operations/reports`).
+- Workflow CI: Job `e2e` pada `.github/workflows/ci.yml` dikonfigurasi dengan `if: github.event_name == 'pull_request'` agar hanya berjalan saat pull request.
+- Variabel environment / GitHub Secrets yang digunakan untuk menjalankan alur terautentikasi penuh (tanpa menyimpan nilai apa pun di repositori):
+  - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_SECRET_KEY`
+  - `MPIN_KEK_ACTIVE_KEY_ID`, `MPIN_KEK_KEYRING`, `MPIN_V5_LOGIN_ENABLED`, `MPIN_V5_ADMIN_ENABLED`
+  - `INVOICE_SHARE_SECRET`, `LESSON_ENGINE_OPERATIONAL_TABLES_ENABLED`
+  - `E2E_BASE_URL` (opsional, jika menguji URL Preview)
+  - `E2E_STUDENT_PHONE`, `E2E_STUDENT_MPIN`, `E2E_TUTOR_EMAIL`, `E2E_TUTOR_PASSWORD`, `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD`
