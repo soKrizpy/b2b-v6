@@ -1,10 +1,10 @@
-# Bits2Bytes v5
+# Bits2Bytes v6
 
 > A structured coding-learning platform for children and teenagers, built around **Learn → Practice → Create → Level Up**.
 
-**Repository:** https://github.com/soKrizpy/bits2bytes-v5  
+**Repository:** https://github.com/soKrizpy/b2b-v6  
 **Production domain (existing):** https://bits2bytes.vercel.app  
-**Status:** Stage 5 Student dashboard + Quest Map implementation is at the 70% checkpoint on `preview`. Server-side Tutor-release enforcement, student-scoped lesson workspace reads, Final Boss gate/data isolation, and regression tests are in place. New tests are authored but not executed; build, CI, deployment, and owner Preview acceptance remain pending. Production and `main` remain protected; no Supabase schema/data or MPIN changes were made.
+**Status:** Repository v6 telah ditetapkan sebagai sumber kerja utama. `main` adalah baseline awal dan branch `preview` dibuat dari `main` untuk pengembangan. Belum ada hasil CI atau deployment yang diverifikasi untuk baseline v6. Lihat `docs/AI_HANDOFF.md` untuk status v6 terkini; catatan v5 di bawah dipertahankan sebagai arsip historis, bukan bukti status v6.
 **Primary language:** Bahasa Indonesia (code, identifiers, and technical docs may use English)
 
 ---
@@ -218,9 +218,11 @@ Sebuah pekerjaan hanya boleh disebut selesai jika:
 
 ---
 
-## 11. Status Awal
+## 11. Status Awal — Arsip Fondasi v5
 
-Repository ini adalah fondasi rebuild Bits2Bytes v5. Pembuatan dokumentasi tidak berarti aplikasi, integrasi Supabase, migrasi data, atau deployment sudah dilakukan.
+**Penting:** Bagian 12 dan seterusnya pada README ini memuat keputusan, status, dan bukti operasional dari pendahulu Bits2Bytes v5. Catatan tersebut dipertahankan untuk provenance dan audit, tetapi bukan konfigurasi aktif atau bukti penerimaan v6. Verifikasi ulang setiap keputusan infrastruktur, status MPIN, branch, CI, dan deployment sebelum menggunakannya untuk v6.
+
+Repository ini merupakan kelanjutan produk Bits2Bytes pada repository v6. Perubahan dokumentasi ini tidak berarti integrasi Supabase, migrasi data, atau deployment telah dilakukan.
 
 Supabase lama dan deployment lama tetap diperlakukan sebagai sistem yang harus dilindungi sampai audit dan rencana migrasi disetujui. Domain `bits2bytes.vercel.app` tidak boleh dipindahkan atau diubah tanpa persetujuan eksplisit.
 
@@ -280,7 +282,7 @@ Supabase lama dan deployment lama tetap diperlakukan sebagai sistem yang harus d
 - Latest verified run: [GitHub Actions 46671646564](https://github.com/soKrizpy/bits2bytes-v5/actions/runs/46671646564). This does not mean production Supabase was migrated or Vercel was deployed.
 
 
-## 17. Current authoritative status — 2026-12-02
+## 17. Arsip status otoritatif Bits2Bytes v5 — 2026-12-02 (bukan status v6)
 
 Bagian ini menjadi ringkasan status terbaru dan mengesampingkan pernyataan status lama pada bagian sebelumnya atau dokumen historis apabila bertentangan. Catatan historis tidak dihapus karena berguna untuk audit perubahan.
 
