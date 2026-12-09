@@ -1,8 +1,10 @@
-# Agent Instructions — Bits2Bytes v5
+# Agent Instructions — Bits2Bytes v6
 
-Read this file and `README.md` before every task. README is the project authority; this file defines the operational routine.
+Read this file and `README.md` before every task. README is the project authority; this file defines the operational routine. This repository is `soKrizpy/b2b-v6`; do not apply old-repository assumptions without verification.
 
 ## Before changing anything
+
+The v5-era notes retained in `docs/` are historical source material. Current v6 code, migrations, branch state, and fresh verification take precedence over any old v5 status or deployment claim.
 1. Confirm repository and active branch. Only `main` and `preview` may exist.
 2. All implementation work belongs on `preview`. Never create another branch.
 3. Inspect Git status, recent commits, and affected files. Preserve uncommitted work.
