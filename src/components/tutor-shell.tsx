@@ -15,6 +15,7 @@ export default function TutorShell({ children }: Readonly<{ children: React.Reac
       <aside className="tutor-sidebar" aria-label="Navigasi Tutor">
         <Link className="tutor-brand" href="/tutor" prefetch>
           <img src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
+          <span className="tutor-brand-mark" aria-hidden="true">B2</span>
           <span><strong>Bits2Bytes</strong><small>TUTOR WORKSPACE</small></span>
         </Link>
         <p className="tutor-nav-label">AREA KERJA</p>

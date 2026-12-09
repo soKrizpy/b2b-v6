@@ -16,6 +16,7 @@ export default function StudentShell({ children }: Readonly<{ children: React.Re
       <aside className="student-sidebar" aria-label="Navigasi belajar">
         <Link className="student-brand" href="/student">
           <img src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
+          <span className="student-brand-mark" aria-hidden="true">B2</span>
           <span><strong>Bits2Bytes</strong><small>LEARNING SPACE</small></span>
         </Link>
         <p className="student-nav-label">RUANG BELAJAR</p>

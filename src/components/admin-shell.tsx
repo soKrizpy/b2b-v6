@@ -18,6 +18,7 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
       <aside className="admin-sidebar" aria-label="Navigasi Admin">
         <Link className="admin-brand" href="/admin">
           <img src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
+          <span className="admin-brand-mark" aria-hidden="true">B2</span>
           <span><strong>Bits2Bytes</strong><small>ADMIN WORKSPACE</small></span>
         </Link>
         <p className="admin-nav-label">AREA KERJA</p>
