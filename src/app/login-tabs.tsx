@@ -56,7 +56,6 @@ export default function LoginTabs({
             <p className="v6-dev-eyebrow">PLATFORM PEMBELAJARAN CODING</p>
             <img src="/logo/b2b-green-128.webp" width="72" height="72" alt="" decoding="async" className="v6-auth-logo" />
             <h1>Bits2Bytes</h1>
-            <p>Belajar, berlatih, berkarya, dan berkembang bersama.</p>
           </header>
 
           {configWarning ? (
@@ -98,13 +97,11 @@ export default function LoginTabs({
           {activeTab === "student" ? (
             <section id="student-login-panel" role="tabpanel" aria-labelledby="student-login-tab">
               <h2 className="v6-auth-panel-title">Masuk sebagai Siswa</h2>
-              <p className="v6-dev-muted">Masukkan nomor WhatsApp terdaftar dan MPIN enam digit.</p>
               <StudentLoginForm />
             </section>
           ) : (
             <section id="staff-login-panel" role="tabpanel" aria-labelledby="staff-login-tab">
               <h2 className="v6-auth-panel-title">Masuk sebagai Staf</h2>
-              <p className="v6-dev-muted">Tutor dan Admin masuk menggunakan email dan kata sandi akun masing-masing.</p>
               <StaffLoginForm />
             </section>
           )}
