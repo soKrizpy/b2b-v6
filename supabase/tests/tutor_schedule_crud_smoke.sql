@@ -44,7 +44,7 @@ begin
   if (select version from public.meetings where id=401) <> 2 then
     raise exception 'Tutor schedule version was not incremented';
   end if;
-end $;
+end $tutor$;
 
 set role authenticated;
 do $
