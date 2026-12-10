@@ -66,7 +66,7 @@ function mapError(error: { code?: string; message?: string }) {
     });
   }
   if (error.code === "23P01") {
-    const date = error.message?.match(/\\b\\d{4}-\\d{2}-\\d{2}\\b/)?.[0];
+    const date = error.message?.match(/[0-9]{4}-[0-9]{2}-[0-9]{2}/)?.[0];
     return json(409, { error: date ? `Bentrok jadwal pada ${date}. Tidak ada sesi yang dibuat; pilih tanggal mulai lain atau kurangi jumlah pertemuan.` : "Jadwal Tutor atau salah satu siswa bentrok. Tidak ada sesi yang dibuat." });
   }
   if (error.code === "22023") return json(400, { error: "Periksa judul, tanggal mulai, jumlah pertemuan (2–52), durasi, Tutor, topik, dan link pertemuan." });
