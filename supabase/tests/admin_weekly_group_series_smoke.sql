@@ -111,3 +111,16 @@ begin
   end if;
 end
 $assert_single$;
+
+do $assert_rpc_grants$
+begin
+  if has_function_privilege('anon','private.admin_create_weekly_group_series(text,timestamptz,integer,integer,uuid,uuid[],text,bigint)','EXECUTE')
+     or has_function_privilege('anon','private.admin_create_scheduled_meeting_impl(text,timestamptz,integer,uuid,uuid[],text,bigint)','EXECUTE') then
+    raise exception 'Anonymous role must not execute private Admin schedule functions';
+  end if;
+  if not has_function_privilege('authenticated','public.admin_create_weekly_group_series(text,timestamptz,integer,integer,uuid,uuid[],text,bigint)','EXECUTE')
+     or not has_function_privilege('authenticated','public.admin_create_scheduled_meeting(text,timestamptz,integer,uuid,uuid[],text,bigint)','EXECUTE') then
+    raise exception 'Authenticated wrappers must remain executable';
+  end if;
+end
+$assert_rpc_grants$;
