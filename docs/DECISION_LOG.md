@@ -52,3 +52,12 @@
 - A multi-session course-creation feature is a separate enhancement. It must create independent meeting records atomically; no partial series may remain if one generated session fails validation. Each meeting must retain independent attendance, report, topic-release, and billing lifecycle.
 - Recurrence interval and handling of dates that conflict with holidays/other sessions require owner confirmation before finalizing the series form. No series schema or RPC is authorized by this decision-log entry alone.
 - Tutor schedule migration `20261210145622_tutor_schedule_crud.sql` is applied to the existing approved Supabase project and its remote migration version was verified. No production deployment or `main` change.
+
+
+## 2026-12-10 — Admin multi-student recurring schedule boundary
+
+- Read-only Supabase inspection found existing meetings.session_count, series_id, and session_number columns, plus a legacy create_recurring_meeting_series RPC.
+- The legacy module-aware RPC is not the Admin calendar's required workflow: it creates 16 sessions for one student/Tutor, requires an active module with exactly 16 published topics, and maps topics sequentially. It must not be called once per selected student because that would create separate individual meetings rather than shared group sessions.
+- Admin calendar currently creates one meeting per submission for a group of 1–20 students. The intended enhancement is a weekly same-weekday series of independent shared meetings, all created atomically in one transaction.
+- Each series meeting should reuse the same Tutor, student group, duration, URL, and initial topic; every session keeps independent attendance/report/topic-release/billing state. Conflicts must fail the whole transaction; no silent date skipping/rescheduling.
+- No new RPC/migration has been applied to Supabase. main, Production, and existing meeting data remain untouched. See docs/SCHEDULE_MANAGEMENT.md.
