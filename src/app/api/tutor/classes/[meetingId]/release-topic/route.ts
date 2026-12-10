@@ -27,8 +27,9 @@ export async function POST(request: Request, context: { params: Promise<{ meetin
     const { meetingId: rawMeetingId } = await context.params;
     const meetingId = Number(rawMeetingId);
     const body = parsed.value as Record<string, unknown> | null;
+    const allStudents = body?.allStudents === true;
     const studentId = typeof body?.studentId === "string" ? body.studentId : "";
-    if (!Number.isSafeInteger(meetingId) || meetingId <= 0 || !UUID.test(studentId)) {
+    if (!Number.isSafeInteger(meetingId) || meetingId <= 0 || (!allStudents && !UUID.test(studentId))) {
       return json(400, { error: "Identitas kelas atau siswa tidak valid." });
     }
 
@@ -42,37 +43,63 @@ export async function POST(request: Request, context: { params: Promise<{ meetin
       return json(404, { error: "Topik tidak tersedia untuk kelas ini." });
     }
 
-    const [{ data: attendee, error: attendeeError }, { data: topic, error: topicError }, { data: module, error: moduleError }, { data: assignment, error: assignmentError }] =
+    const [{ data: attendees, error: attendeeError }, { data: topic, error: topicError }, { data: module, error: moduleError }] =
       await Promise.all([
-        admin.from("meeting_students").select("student_id")
-          .eq("meeting_id", meetingId).eq("student_id", studentId).maybeSingle(),
+        admin.from("meeting_students").select("student_id").eq("meeting_id", meetingId),
         admin.from("topics").select("id").eq("id", meeting.topic_id)
           .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).eq("status", "published")
           .not("published_at", "is", null).maybeSingle(),
         admin.from("modules").select("id,is_active")
           .eq("id", BEGIN_TO_SCRATCH_MODULE_ID).maybeSingle(),
-        admin.from("student_modules").select("id")
-          .eq("student_id", studentId).eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID)
-          .eq("status", "active").limit(1).maybeSingle(),
       ]);
-    if (attendeeError || topicError || moduleError || assignmentError) return json(503, { error: "Akses topik belum dapat diverifikasi." });
-    if (!attendee || !topic || module?.is_active !== true || !assignment) {
-      return json(404, { error: "Siswa atau topik tidak tersedia untuk kelas ini." });
+    if (attendeeError || topicError || moduleError) return json(503, { error: "Akses topik belum dapat diverifikasi." });
+    if (!topic || module?.is_active !== true) return json(404, { error: "Topik tidak tersedia untuk kelas ini." });
+
+    const attendeeIds = [...new Set((attendees ?? []).map((row) => String(row.student_id)))];
+    const requestedIds = allStudents ? attendeeIds : [studentId];
+    if (!allStudents && !attendeeIds.includes(studentId)) {
+      return json(404, { error: "Siswa bukan peserta kelas ini." });
+    }
+    if (requestedIds.length === 0) {
+      return json(200, { success: true, releasedStudents: 0, message: "Topik dibuka untuk Tutor. Belum ada siswa di kelas ini." });
+    }
+
+    const { data: assignments, error: assignmentError } = await admin.from("student_modules")
+      .select("student_id").in("student_id", requestedIds)
+      .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).eq("status", "active");
+    if (assignmentError) return json(503, { error: "Akses modul siswa belum dapat diverifikasi." });
+    const activeStudentIds = new Set((assignments ?? []).map((row) => String(row.student_id)));
+    const eligibleIds = requestedIds.filter((id) => activeStudentIds.has(id));
+    if (!allStudents && eligibleIds.length === 0) {
+      return json(404, { error: "Siswa belum memiliki assignment modul aktif untuk topik ini." });
+    }
+    if (eligibleIds.length === 0) {
+      return json(200, { success: true, releasedStudents: 0, message: "Topik dibuka untuk Tutor. Tidak ada peserta dengan modul aktif untuk menerima rilis." });
     }
 
     const table = isOperationalLessonEngineEnabled()
       ? "lesson_engine_topic_release_events"
       : "stage3_test_topic_release_events";
-    const { error } = await admin.from(table).upsert({
-      student_id: studentId,
+    const releaseRows = eligibleIds.map((id) => ({
+      student_id: id,
       topic_id: Number(meeting.topic_id),
       release_source: "meeting",
       source_ref: `tutor:${meetingId}`,
       released_by: user.id,
       released_at: new Date().toISOString(),
-    }, { onConflict: "student_id,topic_id,release_source,source_ref", ignoreDuplicates: true });
+    }));
+    const { error } = await admin.from(table).upsert(releaseRows, {
+      onConflict: "student_id,topic_id,release_source,source_ref",
+      ignoreDuplicates: true,
+    });
     if (error) return json(503, { error: "Topik belum dapat dibuka. Coba lagi nanti." });
-    return json(200, { success: true, message: "Topik berhasil dibuka untuk siswa." });
+    return json(200, {
+      success: true,
+      releasedStudents: eligibleIds.length,
+      message: allStudents
+        ? `Topik berhasil dibuka untuk ${eligibleIds.length} siswa yang memenuhi syarat di kelas ini.`
+        : "Topik berhasil dibuka untuk siswa.",
+    });
   } catch (error) {
     if (error instanceof AuthorizationError) return json(error.status, { error: "Akses Tutor diperlukan." });
     return json(503, { error: "Layanan pembukaan topik sementara tidak tersedia." });
