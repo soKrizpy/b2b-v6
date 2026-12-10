@@ -6,7 +6,7 @@ import TopicEditor from "./topic-editor";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminLessonsPage({ searchParams }: { searchParams: Promise<{ topicId?: string }> } = { searchParams: Promise.resolve({}) }) {
+export default async function AdminLessonsPage({ searchParams }: { searchParams: Promise<{ topicId?: string }> }) {
   try { await requireAdmin(); }
   catch (error) {
     if (error instanceof AuthorizationError) redirect("/admin/login");
