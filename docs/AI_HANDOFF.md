@@ -2014,3 +2014,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Reduced Quest Map rendering cost by removing the per-node CSS backdrop blur. Existing vector island, theme tokens, and reduced-motion behavior are retained.
 - No Supabase schema/data mutation, migration, Auth/MPIN change, Production deployment, or main-branch change. CI is the next verification gate; owner browser acceptance remains required.
 - The 106 Scratch runtime QA cases remain separate and are not marked complete by this UI integration.
+
+
+## 2026-12-10 — Student meeting access and topic labels
+- Admin schedule create/edit now supports an optional published Lesson Engine topic and a general meeting URL. The URL is not restricted to a provider; basic server/API and RPC validation accepts ordinary HTTP(S) links.
+- Reuses existing `meetings.link_url` and `meetings.topic_id` columns. A new additive migration adds overloads for the Admin schedule RPCs and retains existing signatures for older callers. The migration is committed but has not been applied to Supabase.
+- Student schedule cards display the associated topic title (or “Topik belum ditentukan”), Tutor, date/time and duration. Countdown changes to “Masuk Kelas” 10 minutes before the scheduled start; the link opens in a new tab. 70 minutes after the scheduled start the card displays “Kelas selesai”. If no usable URL exists, the card displays “Link pertemuan belum tersedia”.
+- Student schedule retrieval includes sessions that started within the previous 70 minutes so active/finished state remains visible.
+- Source changes are on `preview` only. No Supabase schema/data mutation, migration execution, `main` change, or deployment. CI/build and browser acceptance remain pending.

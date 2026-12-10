@@ -1,18 +1,18 @@
 "use client";
 import { useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import type { ScheduleCalendarEvent, SchedulePerson } from "@/lib/admin/schedule-calendar";
+import type { ScheduleCalendarEvent, SchedulePerson, ScheduleTopic } from "@/lib/admin/schedule-calendar";
 
-type Props = { month: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[] };
-type Draft = { title: string; date: string; time: string; duration: string; tutorId: string; studentIds: string[] };
-const emptyDraft = (date: string): Draft => ({ title: "", date, time: "09:00", duration: "60", tutorId: "", studentIds: [] });
+type Props = { month: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[] };
+type Draft = { title: string; date: string; time: string; duration: string; tutorId: string; studentIds: string[]; topicId: string; linkUrl: string };
+const emptyDraft = (date: string): Draft => ({ title: "", date, time: "09:00", duration: "60", tutorId: "", studentIds: [], topicId: "", linkUrl: "" });
 const dateKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
 const timeLabel = (iso: string) => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 const monthLabel = (month: string) => new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(month + "-01T00:00:00Z"));
 const statusLabel = (status: string | null) => status === "scheduled" ? "Terjadwal" : status === "selesai" ? "Selesai" : status === "terlewat" ? "Terlewat" : status === "cancelled" ? "Dibatalkan" : status ?? "—";
 const makeLocalDateTime = (date: string, time: string) => new Date(date + "T" + time + ":00+07:00").toISOString();
 
-export default function ScheduleCalendar({ month, events, tutors, students }: Props) {
+export default function ScheduleCalendar({ month, events, tutors, students, topics }: Props) {
   const router = useRouter();
   const [selectedDate, setSelectedDate] = useState(() => { const today = dateKey(new Date().toISOString()); return today.startsWith(month) ? today : month + "-01"; });
   const [editing, setEditing] = useState<ScheduleCalendarEvent | null>(null);
@@ -50,13 +50,13 @@ export default function ScheduleCalendar({ month, events, tutors, students }: Pr
   };
   const startEdit = (item: ScheduleCalendarEvent) => {
     setEditing(item); setPendingRemove(null);
-    setDraft({ title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds] });
+    setDraft({ title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "" });
     setError(""); setNotice(""); setFormOpen(true);
   };
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError(""); setNotice("");
     try {
-      const payload = { title: draft.title.trim(), meetingDate: makeLocalDateTime(draft.date, draft.time), durationMinutes: Number(draft.duration), tutorId: draft.tutorId, studentIds: draft.studentIds };
+      const payload = { title: draft.title.trim(), meetingDate: makeLocalDateTime(draft.date, draft.time), durationMinutes: Number(draft.duration), tutorId: draft.tutorId, studentIds: draft.studentIds, topicId: draft.topicId ? Number(draft.topicId) : null, linkUrl: draft.linkUrl.trim() || null };
       const response = await fetch("/api/admin/schedule", { method: editing ? "PATCH" : "POST", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(editing ? { ...payload, meetingId: editing.id, expectedVersion: editing.version } : payload) });
       const result = await response.json() as { success?: boolean; error?: string };
       if (!response.ok || !result.success) { setError(result.error || "Jadwal belum dapat disimpan."); return; }
@@ -98,7 +98,7 @@ export default function ScheduleCalendar({ month, events, tutors, students }: Pr
       <form className="admin-schedule-form" onSubmit={submit}>
         <label>Nama kelas<input required minLength={3} maxLength={120} value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} placeholder="Contoh: Scratch — Kelompok A"/></label>
         <div className="admin-schedule-form-row"><label>Tanggal<input type="date" required value={draft.date} onChange={e => setDraft({ ...draft, date: e.target.value })}/></label><label>Waktu (WIB)<input type="time" required value={draft.time} onChange={e => setDraft({ ...draft, time: e.target.value })}/></label><label>Durasi<select value={draft.duration} onChange={e => setDraft({ ...draft, duration: e.target.value })}><option value="30">30 menit</option><option value="45">45 menit</option><option value="60">60 menit</option><option value="90">90 menit</option><option value="120">120 menit</option><option value="180">180 menit</option><option value="240">240 menit</option></select></label></div>
-        <label>Tutor<select required value={draft.tutorId} onChange={e => setDraft({ ...draft, tutorId: e.target.value })}><option value="">Pilih Tutor</option>{tutors.map(t => <option value={t.id} key={t.id}>{t.name}</option>)}</select></label>
+        <label>Topik pertemuan<select value={draft.topicId} onChange={e => setDraft({ ...draft, topicId: e.target.value })}><option value="">Pilih topik (opsional)</option>{topics.map(topic => <option value={topic.id} key={topic.id}>{topic.moduleTitle} · {topic.title}</option>)}</select></label>\n        <label>Link pertemuan<input type="url" maxLength={2048} value={draft.linkUrl} onChange={e => setDraft({ ...draft, linkUrl: e.target.value })} placeholder="https://..." /><small>Masukkan tautan kelas dari platform yang digunakan.</small></label>\n        <label>Tutor<select required value={draft.tutorId} onChange={e => setDraft({ ...draft, tutorId: e.target.value })}><option value="">Pilih Tutor</option>{tutors.map(t => <option value={t.id} key={t.id}>{t.name}</option>)}</select></label>
         <label>Siswa (pilih satu atau lebih)<select multiple required size={Math.min(6, Math.max(3, students.length))} value={draft.studentIds} onChange={e => setDraft({ ...draft, studentIds: Array.from(e.target.selectedOptions, o => o.value) })}>{students.map(s => <option value={s.id} key={s.id}>{s.name}</option>)}</select><small>Pilih 1–20 siswa. Gunakan Ctrl (Windows) untuk memilih lebih dari satu.</small></label>
         {error ? <p className="mpin-error" role="alert">{error}</p> : null}
         <div className="admin-operations-actions"><button className="mpin-button" type="submit" disabled={busy}>{busy ? "Menyimpan..." : editing ? "Simpan perubahan" : "Buat jadwal"}</button><button className="mpin-button mpin-button-secondary" type="button" onClick={() => setFormOpen(false)} disabled={busy}>Batal</button></div>

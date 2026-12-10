@@ -2778,6 +2778,15 @@ html[data-theme][data-mode="dark"] :is(
 .student-upcoming-date strong { flex:0 0 auto; color:var(--palette-primary); font-size:15px; font-variant-numeric:tabular-nums; }
 .student-upcoming-card h3 { margin:0; font-size:16px; line-height:1.4; overflow-wrap:anywhere; }
 .student-upcoming-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 12px; margin-top:auto; color:var(--palette-text); opacity:.72; font-size:12px; line-height:1.5; }
+
+.student-upcoming-action { display:flex; align-items:center; min-height:42px; margin-top:2px; }
+.student-meeting-join { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:42px; padding:10px 14px; border-radius:10px; background:var(--theme-accent-strong,var(--palette-primary)); color:#fff; font-size:13px; font-weight:800; text-decoration:none; transition:filter .15s ease,transform .15s ease; }
+.student-meeting-join:hover { filter:brightness(1.06); transform:translateY(-1px); }
+.student-meeting-join:focus-visible { outline:3px solid var(--palette-primary); outline-offset:3px; }
+.student-meeting-countdown,.student-meeting-no-link,.student-meeting-finished { display:block; width:100%; padding:11px 12px; border:1px solid var(--palette-border); border-radius:10px; color:var(--palette-text); font-size:12px; font-weight:750; text-align:center; font-variant-numeric:tabular-nums; }
+.student-meeting-countdown { background:color-mix(in srgb,var(--palette-primary) 8%,var(--palette-surface)); }
+.student-meeting-no-link { background:var(--palette-surface); opacity:.78; }
+.student-meeting-finished { background:color-mix(in srgb,var(--palette-secondary) 12%,var(--palette-surface)); }
 .student-upcoming-empty { padding:20px; border:1px dashed var(--palette-border); border-radius:14px; background:var(--palette-surface); color:var(--palette-text); opacity:.78; font-size:13px; line-height:1.6; }
 @media(max-width:900px) { .student-upcoming-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:560px) {
