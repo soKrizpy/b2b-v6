@@ -50,7 +50,7 @@
 - Admin remains the central calendar manager. Tutor dashboard cards remain limited to the authenticated Tutor's own meetings on the current Jakarta date. Student views remain limited to assigned meetings.
 - Schedule mutations must preserve per-meeting records, server-side role/ownership checks, attendance/final-status locks, optimistic version checks, and soft deletion.
 - A multi-session course-creation feature is a separate enhancement. It must create independent meeting records atomically; no partial series may remain if one generated session fails validation. Each meeting must retain independent attendance, report, topic-release, and billing lifecycle.
-- Recurrence interval and handling of dates that conflict with holidays/other sessions require owner confirmation before finalizing the series form. No series schema or RPC is authorized by this decision-log entry alone.
+- Use a weekly recurrence on the same weekday/time as the first meeting as the initial Admin series default. If any generated date conflicts with a Tutor or student schedule, reject the entire series with the conflicting date; do not silently skip or move a session. No series schema or RPC is authorized by this decision-log entry alone.
 - Tutor schedule migration `20261210145622_tutor_schedule_crud.sql` is applied to the existing approved Supabase project and its remote migration version was verified. No production deployment or `main` change.
 
 
