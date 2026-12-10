@@ -28,7 +28,8 @@ function collectRenderedValues(node: unknown, values: string[] = []): string[] {
     return values;
   }
   if (node && typeof node === "object") {
-    const element = node as { props?: { href?: unknown; children?: unknown } };
+    const element = node as { type?: unknown; props?: { href?: unknown; children?: unknown } };
+    if (typeof element.type === "function" && element.type.name) values.push(element.type.name);
     if (element.props?.href) values.push(String(element.props.href));
     collectRenderedValues(element.props?.children, values);
   }
@@ -53,7 +54,7 @@ beforeEach(() => {
       count: 1,
       data: [{
         id: 42, title: "Scratch Dasar", meeting_date: new Date().toISOString(),
-        duration_minutes: 60, completion_status: "scheduled", module_id: BEGIN_TO_SCRATCH_MODULE_ID, topic_id: 10,
+        duration_minutes: 60, completion_status: "scheduled", module_id: BEGIN_TO_SCRATCH_MODULE_ID, topic_id: 10, version: 1, link_url: "https://meet.example.test/class",
       }],
       error: null,
     });
@@ -87,13 +88,12 @@ describe("Tutor dashboard server-page authorization and schedule", () => {
     expect(rendered).toContain("Jadwal kelas hari ini");
     expect(rendered).toContain("Siswa yang perlu dinilai");
     expect(rendered).toContain("Joni");
-    expect(rendered).toContain("Masuk Kelas");
+    expect(rendered).toContain("TutorScheduleCardActions");
     expect(rendered).toContain("Submit Laporan · Joni");
     expect(rendered).toContain("Nilai Sekarang");
-    expect(rendered).toContain("/tutor/classes/42");
     expect(rendered).toContain("/tutor/reports/42/student-1");
     expect(rendered).not.toContain("/tutor/reports?meetingId=42");
     expect(mocks.requireTeacher).toHaveBeenCalledOnce();
-    expect(mocks.from).toHaveBeenCalledTimes(5);
+    expect(mocks.from).toHaveBeenCalledTimes(6);
   });
 });
