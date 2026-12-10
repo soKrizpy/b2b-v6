@@ -1,62 +1,58 @@
 # Schedule management
 
-## Current Admin calendar
+## Admin calendar behavior
 
-The Admin schedule page is the central calendar for all meetings. It supports:
-- Monthly calendar navigation and daily agenda.
-- Creating one scheduled meeting per submission.
-- Editing or soft-archiving a scheduled meeting when no attendance has been recorded.
-- Assigning one Tutor and 1–20 students.
+The Admin calendar supports:
+- Monthly calendar navigation and a daily agenda.
+- Single-session creation, editing, and soft-archiving.
+- One Tutor with 1–20 students in a shared meeting.
 - Optional published topic and a general HTTP(S) meeting URL.
-- Optimistic version checks and server-side Admin authorization.
+- Server-side Admin authorization, optimistic version checks, and attendance/final-status locks.
 
-The create endpoint currently calls `admin_create_scheduled_meeting` once for one meeting. The form does not yet expose a meeting-count or recurring-series workflow.
+When creating a schedule, **Jumlah pertemuan mingguan** controls the mode:
+- \`1\`: create one ordinary meeting through the existing Admin schedule RPC.
+- \`2–52\`: create a weekly series, every seven days on the same weekday and time as the selected start. All sessions reuse the same Tutor, selected student group, duration, link, and optional topic.
 
-## Existing database series model
+Editing an existing meeting always edits that single meeting only. It never changes the rest of its series.
 
-Read-only inspection of the approved Supabase project `enfqoofluceqrlcjemfu` on 2026-12-10 found these existing `public.meetings` columns:
-- `session_count`
-- `series_id`
-- `session_number`
+## Database model and atomic RPC
 
-The database also contains a legacy `create_recurring_meeting_series` RPC. Its module-aware implementation is specifically designed for one student and one Tutor, requires one active module with exactly 16 published topics, and generates 16 meetings on selected weekdays. It associates one student with each generated meeting and maps the 16 topics in order.
+The feature reuses the existing \`public.meetings\` columns \`session_count\`, \`series_id\`, and \`session_number\`, plus \`public.meeting_students\`. No parallel schedule table is introduced.
 
-That RPC is **not interchangeable** with the Admin calendar's current workflow: Admin can assign 1–20 students to a single meeting, choose an optional topic, and schedule general classes without requiring the legacy 16-topic progression. Do not call the legacy RPC once per selected student; that would create separate parallel meetings per student instead of one shared class session.
+The new additive migration is:
+- \`supabase/migrations/20261210170000_admin_weekly_group_series.sql\`
+- Private implementation: \`private.admin_create_weekly_group_series(...)\`
+- Authenticated wrapper: \`public.admin_create_weekly_group_series(...)\`
 
-## Required Admin series behavior
+One RPC creates every meeting row and all selected student associations in one PostgreSQL transaction. Each meeting has its own ID, attendance, Tutor report, topic release, completion/finalization, and billing lifecycle, while the shared \`series_id\` groups the series. Session numbers run from 1 through the selected count.
 
-The intended enhancement is an optional series mode in the Admin create form:
-- Admin selects a start date/time and a meeting count.
-- The default recurrence is once every week on the same weekday and time as the first session.
-- Each generated session is a separate `meetings` row with its own `meeting_students` rows.
-- Sessions share a `series_id`, with `session_number` from 1 to the selected count and `session_count` set consistently.
-- Each session keeps its own attendance, Tutor report, topic release, completion/finalization, and billing lifecycle.
-- Use one atomic database RPC for the whole series. If any date conflicts or any validation fails, the transaction must roll back all sessions.
-- Reuse the same Tutor, selected student group, duration, meeting URL, and initial topic for every generated session. Admin may edit each future session independently later, subject to the existing attendance/final-status locks.
-- Do not silently skip a conflicting date or move it to another weekday. Return the conflicting date and ask Admin to choose another start date/time or adjust the count.
-- Editing an existing single meeting must remain a single-meeting edit; it must not silently modify an entire series.
+The legacy \`create_recurring_meeting_series\` RPC remains unchanged. It is designed for 16 topic-progression sessions for one student and one Tutor; it is not used for Admin group series.
 
-## Safety and authorization
+## Conflict and safety rules
 
-- Admin role must be verified server-side and again inside the privileged database operation.
-- Validate the Tutor and every selected student.
-- Check both Tutor and each student's schedule conflicts for every generated slot.
-- Serialize conflict checks with the same advisory-lock strategy used by the existing schedule-creation path.
-- Validate all generated dates before commit; all inserts and attendee associations happen in one transaction.
-- Keep the existing HTTP(S) URL validation, published-topic validation, optimistic version checks, attendance locks, final-status locks, and soft-delete lifecycle.
-- Do not create sample or test meetings in the live database. Use a disposable/rolled-back transaction or an isolated test database.
+- Admin authorization is checked by the server route and again inside the privileged database function.
+- The database validates one Tutor and 1–20 distinct student profiles.
+- The RPC takes the established Tutor/student advisory locks in a stable order.
+- Every generated weekly slot is checked against existing non-cancelled/non-archived meetings for the Tutor and every selected student.
+- A conflict returns HTTP 409 and the conflicting Jakarta calendar date. The database transaction rolls back the entire series; no partial meetings remain.
+- The selected start must be in the future; count is 2–52; duration is 15–240 minutes.
+- Link and optional published-topic validation match the existing Admin schedule contract.
+- Existing one-session create/edit/archive behavior remains available. Existing meetings are not rewritten.
 
 ## Verification status — 2026-12-10
 
-- Admin calendar CRUD and the link/topic integration exist in Preview source.
-- Tutor card actions (Masuk, Buka topik, Edit, Hapus) exist in Preview source; live Tutor-session click-through remains a separate acceptance check.
-- The legacy 16-session single-student database RPC exists in the approved Supabase project.
-- The Admin multi-student series form and an atomic group-series RPC are **not implemented**.
-- No new series schema or RPC has been applied to Supabase for this enhancement.
-- `main`, production deployment, and existing schedule data were not changed.
+- [x] Weekly group-series SQL migration authored on \`preview\`.
+- [x] Admin POST route selects the atomic series RPC for counts 2–52; count 1 retains the original single-meeting RPC.
+- [x] Admin calendar form exposes the weekly session count and retains single-meeting edit semantics.
+- [x] API tests added for one-RPC group-series creation and conflict-date handling.
+- [ ] Run GitHub CI, including TypeScript/unit tests and disposable PostgreSQL migration smoke, against the final Preview commit.
+- [ ] Apply the additive migration to the approved Supabase project only after explicit owner approval.
+- [ ] Deploy Preview when deployment quota permits and verify the real Admin flow, including a deliberate conflict test in a disposable/rolled-back context.
+- [ ] Verify Tutor and Student views display all generated shared sessions correctly.
+- \`main\`, Production, existing schedule data, and the live Supabase schema have not been changed by this source implementation.
 
 ## References
 
-- `docs/TUTOR_SCHEDULE_ACTIONS.md`
-- `docs/DECISION_LOG.md`
-- `docs/ROADMAP.md`
+- \`docs/TUTOR_SCHEDULE_ACTIONS.md\`
+- \`docs/DECISION_LOG.md\`
+- \`docs/ROADMAP.md\`
