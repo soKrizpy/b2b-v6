@@ -1,6 +1,8 @@
 -- Tutor schedule RPC regression checks on the disposable Stage 7 fixture.
 alter table public.meetings add column if not exists link_url text;
 
+insert into auth.users(id) values ('10000000-0000-4000-8000-000000000007') on conflict do nothing;
+
 insert into public.profiles(id, role) values
   ('10000000-0000-4000-8000-000000000007','teacher')
 on conflict (id) do nothing;
