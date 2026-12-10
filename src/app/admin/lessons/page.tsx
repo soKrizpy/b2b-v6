@@ -6,12 +6,14 @@ import TopicEditor from "./topic-editor";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminLessonsPage() {
+export default async function AdminLessonsPage({ searchParams }: { searchParams: Promise<{ topicId?: string }> }) {
   try { await requireAdmin(); }
   catch (error) {
     if (error instanceof AuthorizationError) redirect("/admin/login");
     throw error;
   }
+  const params = await searchParams;
+  const requestedTopicId = Number(params.topicId);
   const admin = createSupabaseAdminClient();
   const { data, error } = await admin.from("topics")
     .select("id,title,description,order_index,engine_topic_id,lesson_content")
@@ -35,7 +37,7 @@ export default async function AdminLessonsPage() {
     <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · ADMIN</p><h1>Materi &amp; Proyek</h1><p>Kelola materi, proyek, dan informasi kurikulum tanpa mengubah progres siswa.</p></div></header>
     <section className="admin-lesson-module-card" aria-labelledby="beginner-module-title">
       <div className="admin-lesson-module-heading"><div><p className="mpin-eyebrow">MODUL PEMULA · SCRATCH</p><h2 id="beginner-module-title">Begin to Scratch</h2><p>Satu modul pembelajaran yang berisi seluruh topik dari pengenalan hingga latihan proyek.</p></div><span className="admin-lesson-topic-count">{topics.length} topik</span></div>
-      <TopicEditor topics={topics} />
+      <TopicEditor topics={topics} initialSelectedId={Number.isSafeInteger(requestedTopicId) ? requestedTopicId : undefined} />
     </section>
   </main>;
 }

@@ -1967,3 +1967,11 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - Biome silhouettes now use solid-color polygon facets (forest, desert/cactus, rocky peaks, tropical water, sandstone mesas, snow, volcano, and ruins). This is flat-shaded low-poly geometry, not pixel art, pixel texture, or a flat 2D icon.
 - Kept the 16-island organic archipelago, curved dotted route, topic order/status, module selector, and separate Modul Saya panel. No learning access, enrollment, or Final Boss logic changed.
 - SVG/CSS only; no raster art, 3D runtime, heavy texture, or continuous animation. Branch: preview only.
+
+
+## Admin Overview — tindakan cepat jadwal (2026-12-10)
+
+- Kartu kelas hari ini pada Overview menyediakan tautan Masuk ke link pertemuan yang tersimpan, Buka topik pada editor materi Admin, serta Edit dan Hapus untuk sesi yang masih Terjadwal dan belum memiliki presensi.
+- Hapus menggunakan endpoint Admin yang sudah ada dan mengarsipkan jadwal (soft delete); sesi final atau yang sudah memiliki presensi tetap terkunci.
+- Edit membuka kalender pada bulan terkait dan langsung membuka formulir jadwal yang dipilih.
+- Tombol Masuk dan Buka topik ditampilkan nonaktif bila link/topik belum ditetapkan. Implementasi berada di branch preview; tidak mengubah Supabase, Auth, MPIN, main, atau Production.

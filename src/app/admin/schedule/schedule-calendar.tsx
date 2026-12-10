@@ -3,7 +3,7 @@ import { useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { ScheduleCalendarEvent, SchedulePerson, ScheduleTopic } from "@/lib/admin/schedule-calendar";
 
-type Props = { month: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[] };
+type Props = { month: string; initialEditId?: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[] };
 type Draft = { title: string; date: string; time: string; duration: string; tutorId: string; studentIds: string[]; topicId: string; linkUrl: string };
 const emptyDraft = (date: string): Draft => ({ title: "", date, time: "09:00", duration: "60", tutorId: "", studentIds: [], topicId: "", linkUrl: "" });
 const dateKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
@@ -12,7 +12,7 @@ const monthLabel = (month: string) => new Intl.DateTimeFormat("id-ID", { month: 
 const statusLabel = (status: string | null) => status === "scheduled" ? "Terjadwal" : status === "selesai" ? "Selesai" : status === "terlewat" ? "Terlewat" : status === "cancelled" ? "Dibatalkan" : status ?? "—";
 const makeLocalDateTime = (date: string, time: string) => new Date(date + "T" + time + ":00+07:00").toISOString();
 
-export default function ScheduleCalendar({ month, events, tutors, students, topics }: Props) {
+export default function ScheduleCalendar({ month, initialEditId, events, tutors, students, topics }: Props) {
   const router = useRouter();
   const [selectedDate, setSelectedDate] = useState(() => { const today = dateKey(new Date().toISOString()); return today.startsWith(month) ? today : month + "-01"; });
   const [editing, setEditing] = useState<ScheduleCalendarEvent | null>(null);
@@ -48,6 +48,16 @@ export default function ScheduleCalendar({ month, events, tutors, students, topi
   const startCreate = (date = selectedDate) => {
     setEditing(null); setPendingRemove(null); setDraft(emptyDraft(date)); setError(""); setNotice(""); setFormOpen(true);
   };
+  useMemo(() => {
+    if (!initialEditId) return;
+    const item = events.find((event) => event.id === Number(initialEditId));
+    if (!item) return;
+    setSelectedDate(dateKey(item.meetingDate));
+    setEditing(item);
+    setPendingRemove(null);
+    setDraft({ title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "" });
+    setError(""); setNotice(""); setFormOpen(true);
+  }, [initialEditId, events]);
   const startEdit = (item: ScheduleCalendarEvent) => {
     setEditing(item); setPendingRemove(null);
     setDraft({ title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "" });

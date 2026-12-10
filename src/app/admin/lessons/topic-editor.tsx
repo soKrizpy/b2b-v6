@@ -8,10 +8,10 @@ type Topic = {
   project: { title: string; description: string; instructions: string; referenceUrl: string };
 };
 
-export default function TopicEditor({ topics }: { topics: Topic[] }) {
+export default function TopicEditor({ topics, initialSelectedId }: { topics: Topic[]; initialSelectedId?: number }) {
   const router = useRouter();
   const [topicList, setTopicList] = useState<Topic[]>(topics);
-  const [selectedId, setSelectedId] = useState(topics[0]?.id ?? 0);
+  const [selectedId, setSelectedId] = useState(() => topics.some((topic) => topic.id === initialSelectedId) ? initialSelectedId! : topics[0]?.id ?? 0);
   const selected = topicList.find((topic) => topic.id === selectedId);
   const [title, setTitle] = useState(selected?.title ?? "");
   const [description, setDescription] = useState(selected?.description ?? "");
