@@ -31,8 +31,9 @@ select public.tutor_update_scheduled_meeting(
   401,1,'Tutor edit smoke updated',now() + interval '1 day',60,
   'https://new.example.test/class',28
 );
+reset role;
 
-do $$
+do $
 begin
   if (select title from public.meetings where id=401) <> 'Tutor edit smoke updated' then
     raise exception 'Tutor schedule title update failed';
@@ -43,7 +44,11 @@ begin
   if (select version from public.meetings where id=401) <> 2 then
     raise exception 'Tutor schedule version was not incremented';
   end if;
+end $;
 
+set role authenticated;
+do $
+begin
   begin
     perform public.tutor_update_scheduled_meeting(
       401,1,'Stale edit',now() + interval '2 days',60,null,28
