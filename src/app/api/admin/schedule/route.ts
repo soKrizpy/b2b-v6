@@ -87,8 +87,8 @@ export async function POST(request: Request) {
   const body = parsed.body!;
   if (!validPayload(body)) return json(400, { error: "Lengkapi judul, tanggal, durasi, Tutor, dan 1–20 siswa." });
   try {
-    await requireAdmin();
     const supabase = await createSupabaseServerClient();
+    await requireAdmin(supabase);
     const { data, error } = await supabase.rpc("admin_create_scheduled_meeting", rpcScheduleFields(body));
     if (error) return mapError(error);
     return json(200, { success: true, meeting: data });
@@ -108,8 +108,8 @@ export async function PATCH(request: Request) {
     return json(400, { error: "Data perubahan jadwal tidak valid." });
   }
   try {
-    await requireAdmin();
     const supabase = await createSupabaseServerClient();
+    await requireAdmin(supabase);
     const { data, error } = await supabase.rpc("admin_update_scheduled_meeting", {
       p_meeting_id: body.meetingId,
       p_expected_version: body.expectedVersion,
@@ -132,8 +132,8 @@ export async function DELETE(request: Request) {
     return json(400, { error: "Referensi jadwal tidak valid." });
   }
   try {
-    await requireAdmin();
     const supabase = await createSupabaseServerClient();
+    await requireAdmin(supabase);
     const { data, error } = await supabase.rpc("admin_delete_scheduled_meeting", {
       p_meeting_id: body.meetingId,
       p_expected_version: body.expectedVersion,
