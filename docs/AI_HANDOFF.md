@@ -2022,3 +2022,13 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Student schedule cards display the associated topic title (or “Topik belum ditentukan”), Tutor, date/time and duration. Countdown changes to “Masuk Kelas” 10 minutes before the scheduled start; the link opens in a new tab. 70 minutes after the scheduled start the card displays “Kelas selesai”. If no usable URL exists, the card displays “Link pertemuan belum tersedia”.
 - Student schedule retrieval includes sessions that started within the previous 70 minutes so active/finished state remains visible.
 - Source changes are on `preview` only. No Supabase schema/data mutation, migration execution, `main` change, or deployment. CI/build and browser acceptance remain pending.
+
+
+## 2026-12-10 — Schedule management handoff
+
+- Read-only comparison of `main` and `preview` established that the Admin calendar is the reusable baseline: month navigation, per-day agenda, class counts, create/edit/archive, Tutor/student selection, duration, and topic/link fields in the current Preview form.
+- Preserve the current Preview implementation; do not replace it wholesale with older `main` code. Preview already includes the meeting URL/topic integration and Tutor-specific Masuk/Buka topik/Edit/Hapus actions.
+- Tutor schedule RPC migration is `20261210145622_tutor_schedule_crud.sql`, applied to the existing Supabase project. Its version and transactional behavior were checked. README and `docs/TUTOR_SCHEDULE_ACTIONS.md` now reflect this.
+- Live Tutor UI acceptance remains open: the connected browser is on Admin calendar, so sign in as Tutor on Preview and verify all four card actions without mutating a real schedule.
+- Remaining enhancement: Admin bulk-create of a course series by session count. Each session must remain an independent `meetings` row, created atomically; don't implement a client-side loop of independent POSTs because it can leave partial series. Confirm weekly/biweekly/custom recurrence and holiday/conflict policy before final schema/API decisions.
+- Continue on `preview` only. No merge to `main`, Production deploy, or production-domain changes.
