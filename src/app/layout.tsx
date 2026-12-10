@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Nunito } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+const nunito = localFont({
+  src: "./fonts/nunito-latin.woff2",
+  weight: "500 800",
+  style: "normal",
   display: "swap",
   variable: "--v6-font-nunito",
 });
