@@ -1421,17 +1421,17 @@ Avoid or minimize:
 - Operations remains a separate workspace for operational metrics and modules; today's class cards are not duplicated there.
 
 
-## Admin Schedule Calendar
+## Schedule Management
 
-- Admin sidebar includes a dedicated **Jadwal** workspace at `/admin/schedule` with a Jakarta-time monthly calendar and daily agenda.
-- Admin can create, edit, and soft-delete scheduled meetings with title, date/time, duration, Tutor, and 1–20 students.
-- Changes use Admin-only transactional database functions, optimistic version checks, and the existing `meetings` / `meeting_students` records. No parallel schedule table is introduced.
-- Meetings with recorded attendance or terminal status cannot be edited/deleted. Delete archives the schedule using the existing `soft_deleted` lifecycle state; historical rows are never hard-deleted.
-- Migration: `20261206020207_admin_schedule_calendar_crud.sql`.
-
-- Security hardening follow-up: exposed schedule RPCs are `SECURITY INVOKER`; privileged implementations are isolated in the private schema and callable only through Admin-role checks (`20261206020431_harden_admin_schedule_rpc_wrappers.sql`).
-
-- Private RPC execute grants: authenticated callers can reach the private implementation only through the Admin-checking function path; each implementation revalidates the caller's Admin profile before writing (`20261206020556_grant_admin_schedule_private_rpc_wrappers.sql`).
+- Admin sidebar exposes a dedicated **Jadwal** workspace at `/admin/schedule`: Jakarta-time monthly calendar, per-day agenda, month navigation, and per-date class counts.
+- Admin create/edit supports class title, date/time, duration, optional published Lesson Engine topic, general HTTP(S) meeting URL, Tutor, and 1–20 students. It reuses `meetings` and `meeting_students`; there is no parallel schedule table.
+- Admin and Tutor schedule actions are separate role-guarded workflows. Admin manages all schedules; Tutor manages only meetings where `teacher_id` matches the authenticated Tutor.
+- Tutor dashboard cards show only today's classes and expose **Masuk**, **Buka topik**, **Edit**, and **Hapus**. Buka topik persists an idempotent release for eligible enrolled students; it grants access only and never marks lesson progress complete.
+- Edit/archive is blocked for non-scheduled meetings and meetings with recorded attendance. Updates use optimistic `version` checks. Delete is a soft archive; historical meetings and attendance are retained.
+- Admin schedule CRUD baseline: `20261206020207_admin_schedule_calendar_crud.sql`, followed by the security-wrapper/grant migrations `20261206020431_harden_admin_schedule_rpc_wrappers.sql` and `20261206020556_grant_admin_schedule_private_rpc_wrappers.sql`.
+- Tutor update/archive RPC migration: `20261210145622_tutor_schedule_crud.sql`. This migration was applied to the existing approved Supabase project; its migration history and transactional CRUD/authorization behavior were verified. The source filename matches the recorded remote migration version.
+- **Not yet implemented:** create a course series in one operation (e.g. 16 weekly sessions) with a per-session sequence number and a safe all-or-nothing database transaction. The existing calendar creates one meeting per submission; do not imply a session-count feature exists yet.
+- See `docs/TUTOR_SCHEDULE_ACTIONS.md` and `docs/SCHEDULE_MANAGEMENT.md` for detailed behavior and remaining work.
 
 
 ### Admin Schedule audit — 2026-12-06
