@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getBeginToScratchTopicList } from "@/lib/lesson-engine/student";
-import { getStudentNextStep, summarizeStudentDashboard } from "@/lib/student/dashboard";
+import { summarizeStudentDashboard } from "@/lib/student/dashboard";
 import { getStudentUpcomingMeetings } from "@/lib/student/upcoming-meetings";
 import { ProgressBar } from "@/components/ui";
 import { logPerf } from "@/lib/perf-log";
@@ -46,7 +46,6 @@ export default async function StudentHomePage() {
   ]);
   const upcomingMeetings = upcomingMeetingsRaw.slice(0, 3);
   const summary = summarizeStudentDashboard(learning.topics);
-  const nextStep = getStudentNextStep(summary);
 
   logPerf({
     event: "b2b_perf",
@@ -83,17 +82,6 @@ export default async function StudentHomePage() {
             {summary.completedTopics} dari {summary.totalTopics} topik selesai
           </small>
         </div>
-      </section>
-
-      <section className="student-next-step-card v6-card v6-card--highlight v6-card--md" aria-labelledby="student-next-step-title">
-        <div className="student-next-step-copy">
-          <p className="mpin-eyebrow">LANGKAH BERIKUTNYA</p>
-          <h2 id="student-next-step-title">{nextStep.title}</h2>
-          <p>{nextStep.description}</p>
-        </div>
-        <Link className="v6-btn v6-btn--primary v6-btn--lg student-next-step-cta" href={nextStep.href}>
-          {nextStep.actionLabel} →
-        </Link>
       </section>
 
       <section className="student-upcoming" aria-labelledby="student-upcoming-title">
