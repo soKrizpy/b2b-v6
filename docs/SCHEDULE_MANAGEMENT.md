@@ -41,15 +41,15 @@ The legacy `create_recurring_meeting_series` RPC remains unchanged. It is design
 
 ## Verification status — 2026-12-10
 
-- [x] Weekly group-series SQL migration authored on `preview`.
+- [x] Weekly group-series SQL migration authored on `preview` and applied to the approved Supabase project (migration history version `20261210164844`, name `admin_weekly_group_series`).
 - [x] Admin POST route selects the atomic series RPC for counts 2–52; count 1 retains the original single-meeting RPC.
 - [x] Admin calendar form exposes the weekly session count and retains single-meeting edit semantics.
 - [x] API tests added for one-RPC group-series creation and conflict-date handling.
-- [ ] Run GitHub CI, including TypeScript/unit tests and disposable PostgreSQL migration smoke, against the final Preview commit.
-- [ ] Apply the additive migration to the approved Supabase project only after explicit owner approval.
-- [ ] Deploy Preview when deployment quota permits and verify the real Admin flow, including a deliberate conflict test in a disposable/rolled-back context.
+- [ ] Finish GitHub CI on the latest Preview commit, including production build and E2E.
+- [x] Additive migration applied after explicit owner approval; database function existence and execute grants verified.
+- [ ] Wait for Preview deployment READY, then verify the real Admin flow and Tutor/Student schedule views.
 - [ ] Verify Tutor and Student views display all generated shared sessions correctly.
-- `main`, Production, existing schedule data, and the live Supabase schema have not been changed by this source implementation.
+- `main`, Production, existing schedule data, and the live Supabase schema were unchanged until the separately approved migration application; the new weekly RPC is now applied.
 
 ## References
 
