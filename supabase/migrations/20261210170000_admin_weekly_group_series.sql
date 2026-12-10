@@ -27,6 +27,29 @@ begin
   if p_link_url is not null and (
     length(btrim(p_link_url)) > 2048
     or btrim(p_link_url) !~ '^https?://[^[:space:]]+-- Additive only: reuses meetings, meeting_students, and the existing series columns.
+create or replace function public.admin_create_scheduled_meeting(
+  p_title text,
+  p_meeting_date timestamptz,
+  p_duration_minutes integer,
+  p_teacher_id uuid,
+  p_student_ids uuid[],
+  p_link_url text,
+  p_topic_id bigint
+)
+returns jsonb
+language sql
+security invoker
+set search_path = ''
+as $
+  select private.admin_create_scheduled_meeting_impl(
+    p_title, p_meeting_date, p_duration_minutes,
+    p_teacher_id, p_student_ids, p_link_url, p_topic_id
+  );
+$;
+
+revoke all on function public.admin_create_scheduled_meeting(text,timestamptz,integer,uuid,uuid[],text,bigint) from public, anon;
+grant execute on function public.admin_create_scheduled_meeting(text,timestamptz,integer,uuid,uuid[],text,bigint) to authenticated;
+
 create or replace function private.admin_create_weekly_group_series(
   p_title text,
   p_start_at timestamptz,
