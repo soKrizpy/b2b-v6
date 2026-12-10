@@ -2061,3 +2061,10 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Cards reuse the existing Tutor schedule actions component and report links. Dashboard remains the concise today-only agenda.
 - Verify on Preview with Dwi San: open Jadwal and confirm the Joni weekly test series appears on 14 and 21 Dec 2026. Do not alter existing schedules or clean up the approved test series until acceptance checks are complete.
 - Latest CI and browser acceptance are not yet verified. Continue on `preview`; no Supabase schema/data, `main`, or Production changes.
+
+
+## 2026-12-11 — Tutor Dashboard mobile schedule-card refinement
+- On the Tutor Dashboard, the Jadwal kelas hari ini section now has a dedicated mobile layout: time and meeting details share the top row; status and actions occupy a full-width area below.
+- Action buttons and report links wrap into a two-column grid, with a one-column fallback on very narrow screens. Long labels are allowed to wrap to prevent horizontal overflow.
+- Scope is CSS-only and limited to #jadwal-tutor; Siswa yang perlu dinilai retains its existing card layout. No schedule data, Supabase, Auth, MPIN, main, or Production changes.
+- Preview deployment and visual acceptance are pending; do not claim the mobile layout has been browser-verified until a fresh Preview build is available.
