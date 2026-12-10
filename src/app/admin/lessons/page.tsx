@@ -6,13 +6,13 @@ import TopicEditor from "./topic-editor";
 
 export const dynamic = "force-dynamic";
 
-export default async function AdminLessonsPage({ searchParams }: { searchParams: Promise<{ topicId?: string }> }) {
+export default async function AdminLessonsPage(props: { searchParams?: Promise<{ topicId?: string }> }) {
   try { await requireAdmin(); }
   catch (error) {
     if (error instanceof AuthorizationError) redirect("/admin/login");
     throw error;
   }
-  const params = await searchParams;
+  const params = await (props?.searchParams ?? Promise.resolve({}));
   const requestedTopicId = Number(params.topicId);
   const admin = createSupabaseAdminClient();
   const { data, error } = await admin.from("topics")
