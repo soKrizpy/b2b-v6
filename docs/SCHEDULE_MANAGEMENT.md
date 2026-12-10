@@ -20,7 +20,7 @@ Editing an existing meeting always edits that single meeting only. It never chan
 The feature reuses the existing `public.meetings` columns `session_count`, `series_id`, and `session_number`, plus `public.meeting_students`. No parallel schedule table is introduced.
 
 The new additive migration is:
-- `supabase/migrations/20261210170000_admin_weekly_group_series.sql`
+- `supabase/migrations/20261210164844_admin_weekly_group_series.sql`
 - Private implementation: `private.admin_create_weekly_group_series(...)`
 - Authenticated wrapper: `public.admin_create_weekly_group_series(...)`
 
