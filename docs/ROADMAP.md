@@ -894,8 +894,8 @@ Stage 7 must remain below 100% until every applicable gate above has recorded ev
 
 ## 2026-12-05 — Gemini Free Tier implementation CI result
 - GitHub Actions [#625](https://github.com/soKrizpy/bits2bytes-v5/actions/runs/47493203127) passed both jobs: TypeScript, unit tests, production build, and disposable PostgreSQL migration smoke.
-- A new Vercel Preview deployment was attempted for the Gemini commit, but Vercel rejected deployment creation with HTTP 402 \`api-deployments-free-per-day\` and retry-after 24 hours. The previously READY Preview still points to the prior Ollama commit and does not contain the Gemini switch.
-- Existing Vercel Preview \`GEMINI_API_KEY\` variable is present but empty. Owner must add a Google AI Studio key to Preview only; do not configure Production or enable billing.
+- A new Vercel Preview deployment was attempted for the Gemini commit, but Vercel rejected deployment creation with HTTP 402 `api-deployments-free-per-day` and retry-after 24 hours. The previously READY Preview still points to the prior Ollama commit and does not contain the Gemini switch.
+- Existing Vercel Preview `GEMINI_API_KEY` variable is present but empty. Owner must add a Google AI Studio key to Preview only; do not configure Production or enable billing.
 - Stage 7 is not 100%: wait for the Vercel quota window, deploy the Gemini commit to Preview, then verify Admin browser generation using the configured Free Tier key.
 
 
@@ -1515,3 +1515,7 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Live schema already contains session_count, series_id, and session_number. A legacy 16-session RPC exists, but it is one-student/one-Tutor and topic-progression-specific; it is not suitable for shared Admin group classes.
 - Pending implementation: Admin weekly series creation for a selected group, using one atomic database RPC and independent meeting rows. Any Tutor/student conflict must roll back the entire series.
 - No Supabase migration/RPC was applied for this enhancement. Do not mark series creation complete until the additive RPC, API/UI, tests, and Preview acceptance are verified.
+
+
+- [x] Added an isolated PostgreSQL 17 fixture and smoke test for weekly group-series creation, shared student associations, session numbering, link/topic propagation, conflict-date reporting, and all-or-nothing rollback.
+- [ ] Await the CI run for the exact latest Preview commit; only mark the schedule-series slice verified if TypeScript, unit tests, build, and the new isolated PostgreSQL smoke all pass.
