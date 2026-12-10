@@ -1508,3 +1508,10 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - [ ] Verify all four Tutor card actions in a live Preview session authenticated as Tutor; the connected browser has not yet been switched from Admin.
 - [ ] Add atomic multi-session course creation after owner confirms recurrence cadence and exception policy. Every generated session remains a separate meeting row with independent attendance/report/topic-release/billing lifecycle. Do not use sequential client-side POST requests as a substitute for an atomic transaction.
 - **Production/main gate:** no merge, production deployment, or production-domain change is included.
+
+
+### Stage 7 schedule-series discovery — 2026-12-10
+- Admin calendar already supports one-session CRUD, group assignment (1–20 students), optional published topic, and general meeting URL.
+- Live schema already contains session_count, series_id, and session_number. A legacy 16-session RPC exists, but it is one-student/one-Tutor and topic-progression-specific; it is not suitable for shared Admin group classes.
+- Pending implementation: Admin weekly series creation for a selected group, using one atomic database RPC and independent meeting rows. Any Tutor/student conflict must roll back the entire series.
+- No Supabase migration/RPC was applied for this enhancement. Do not mark series creation complete until the additive RPC, API/UI, tests, and Preview acceptance are verified.
