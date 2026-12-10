@@ -185,7 +185,7 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage7_operations_smoke.sql
 
       - name: Apply Tutor schedule CRUD migration
-        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261210190000_tutor_schedule_crud.sql
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261210145622_tutor_schedule_crud.sql
 
       - name: Verify Tutor schedule ownership, attendance lock, versioning, and soft delete
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/tutor_schedule_crud_smoke.sql
