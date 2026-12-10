@@ -3411,3 +3411,18 @@ body:has(.v6-auth-main){min-height:100dvh;background:linear-gradient(135deg,#dce
 .admin-today-class-actions .mpin-button:disabled { opacity:.55; cursor:not-allowed; }
 .admin-today-class-actions .mpin-error { flex-basis:100%; margin:0; }
 @media(max-width:560px) { .admin-today-class-actions .mpin-button { flex:1 1 auto; justify-content:center; } }
+
+
+/* Tutor topic viewer */
+.tutor-topic-page { display: grid; gap: 1.25rem; }
+.tutor-topic-header, .tutor-topic-node { border: 1px solid var(--border, rgba(120, 140, 170, .24)); border-radius: 18px; background: var(--surface, var(--card, #fff)); padding: clamp(1rem, 2.5vw, 1.5rem); }
+.tutor-topic-header h1 { margin: .25rem 0 .5rem; }
+.tutor-topic-header p { margin: .35rem 0; }
+.tutor-topic-nodes { display: grid; gap: .8rem; }
+.tutor-topic-node-heading { display: flex; align-items: center; gap: .8rem; margin-bottom: .75rem; }
+.tutor-topic-node-heading > span { display: grid; place-items: center; flex: 0 0 2rem; height: 2rem; border-radius: 999px; background: var(--primary, #315ee7); color: white; font-weight: 700; }
+.tutor-topic-node-heading small { color: var(--text-secondary, #64748b); letter-spacing: .08em; }
+.tutor-topic-node h3, .tutor-topic-node h2 { margin: .1rem 0 .35rem; }
+.tutor-topic-node p { white-space: pre-wrap; line-height: 1.65; }
+.tutor-topic-node pre { overflow-x: auto; border-radius: 12px; padding: 1rem; background: var(--canvas, #101827); color: var(--text-inverse, #f8fafc); }
+.tutor-topic-node ul { padding-left: 1.25rem; }
