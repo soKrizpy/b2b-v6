@@ -72,7 +72,7 @@ begin
     raise exception 'Tutor edited another Tutor meeting';
   exception when no_data_found then null;
   end;
-end $$;
+end $tutor$;
 
 select public.tutor_delete_scheduled_meeting(401,2);
 reset role;
