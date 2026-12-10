@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import type { StudentUpcomingMeeting } from "@/lib/student/upcoming-meetings";
+import { getMeetingAccessState } from "@/lib/student/meeting-access";
 
 type Props = { meeting: StudentUpcomingMeeting };
 
@@ -25,11 +26,7 @@ export default function UpcomingMeetingCard({ meeting }: Props) {
     return () => window.clearInterval(interval);
   }, [meeting.serverNow]);
 
-  const start = Date.parse(meeting.meetingDate);
-  const joinOpens = start - 10 * 60 * 1000;
-  const joinCloses = start + 70 * 60 * 1000;
-  const finished = now >= joinCloses;
-  const joinAvailable = now >= joinOpens && !finished;
+  const access = getMeetingAccessState(meeting.meetingDate, now);
 
   return (
     <article className="student-upcoming-card">
@@ -49,16 +46,16 @@ export default function UpcomingMeetingCard({ meeting }: Props) {
         <span>{meeting.durationMinutes} menit</span>
       </div>
       <div className="student-upcoming-action">
-        {finished ? (
+        {access.kind === "finished" ? (
           <span className="student-meeting-finished" role="status">Kelas selesai</span>
-        ) : joinAvailable ? (
+        ) : access.kind === "join" ? (
           meeting.linkUrl ? (
             <a className="student-meeting-join" href={meeting.linkUrl} target="_blank" rel="noopener noreferrer">Masuk Kelas</a>
           ) : (
             <span className="student-meeting-no-link" role="status">Link pertemuan belum tersedia</span>
           )
         ) : (
-          <span className="student-meeting-countdown">Masuk kelas dalam {countdownLabel(joinOpens - now)}</span>
+          <span className="student-meeting-countdown">Masuk kelas dalam {countdownLabel(access.opensAt - now)}</span>
         )}
       </div>
     </article>
