@@ -92,9 +92,9 @@ describe("Student dashboard upcoming schedule", () => {
   it("shows only the next three scheduled classes and removes the retired dashboard sections", async () => {
     mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
     mocks.getStudentUpcomingMeetings.mockResolvedValue([
-      { id: 31, title: "Scratch: Animasi", meetingDate: "2026-12-08T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor A" },
-      { id: 32, title: "Scratch: Variabel", meetingDate: "2026-12-09T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor B" },
-      { id: 33, title: "Scratch: Kondisi", meetingDate: "2026-12-10T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor A" },
+      { id: 31, title: "Class A", topicTitle: "Scratch: Animasi", linkUrl: null, serverNow: "2026-12-07T00:00:00.000Z", meetingDate: "2026-12-08T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor A" },
+      { id: 32, title: "Class B", topicTitle: "Scratch: Variabel", linkUrl: null, serverNow: "2026-12-07T00:00:00.000Z", meetingDate: "2026-12-09T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor B" },
+      { id: 33, title: "Class C", topicTitle: "Scratch: Kondisi", linkUrl: null, serverNow: "2026-12-07T00:00:00.000Z", meetingDate: "2026-12-10T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor A" },
     ]);
     const html = renderToStaticMarkup(await StudentHomePage());
 
