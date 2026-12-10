@@ -3311,3 +3311,94 @@ body:has(.v6-auth-main){min-height:100dvh;background:linear-gradient(135deg,#dce
  .student-topbar .student-brand small { font-size:6px; }
  .student-topbar-title { font-size:11px; }
 }
+
+
+/* Admin and Tutor workspace headers mirror the Student learning-space identity. */
+.admin-topbar,.tutor-topbar {
+  position:sticky;
+  top:0;
+  z-index:100;
+  min-height:68px;
+  gap:18px;
+  color:var(--text-primary,#172033);
+  box-shadow:0 3px 14px rgba(15,23,42,.045);
+}
+.admin-topbar-identity,.tutor-topbar-identity {
+  display:flex;
+  min-width:0;
+  align-items:center;
+  gap:16px;
+}
+.admin-topbar .admin-brand,.tutor-topbar .tutor-brand {
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:0;
+}
+.admin-topbar .admin-brand img,.tutor-topbar .tutor-brand img {
+  display:block;
+  width:30px;
+  height:30px;
+  object-fit:contain;
+}
+.admin-topbar .admin-brand-mark,.tutor-topbar .tutor-brand-mark {
+  display:grid;
+  place-items:center;
+  width:30px;
+  height:30px;
+  border-radius:9px;
+  font-size:12px;
+}
+.admin-topbar .admin-brand strong,.tutor-topbar .tutor-brand strong {
+  color:var(--text-primary,#172033);
+  font-size:14px;
+  line-height:1.2;
+}
+.admin-topbar .admin-brand small,.tutor-topbar .tutor-brand small {
+  margin-top:2px;
+  font-size:8px;
+  line-height:1.2;
+}
+.admin-topbar-divider,.tutor-topbar-divider {
+  width:1px;
+  height:30px;
+  flex:0 0 1px;
+  background:var(--border,#e2e8f0);
+}
+.admin-topbar-title,.tutor-topbar-title {
+  color:var(--text-primary,#172033);
+  font-size:13px;
+  font-weight:750;
+  white-space:nowrap;
+}
+.admin-topbar .workspace-topbar-tools,.tutor-topbar .workspace-topbar-tools {
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+@media(max-width:900px) {
+  .admin-topbar,.tutor-topbar { min-height:64px; }
+  .admin-topbar-identity,.tutor-topbar-identity { gap:12px; }
+}
+@media(max-width:680px) {
+  .admin-topbar,.tutor-topbar { min-height:58px; padding-inline:14px; gap:8px; }
+  .admin-topbar-identity,.tutor-topbar-identity { gap:9px; }
+  .admin-topbar .admin-brand,.tutor-topbar .tutor-brand { gap:6px; }
+  .admin-topbar .admin-brand img,.admin-topbar .admin-brand-mark,
+  .tutor-topbar .tutor-brand img,.tutor-topbar .tutor-brand-mark { width:27px; height:27px; }
+  .admin-topbar .admin-brand strong,.tutor-topbar .tutor-brand strong { font-size:12px; }
+  .admin-topbar .admin-brand small,.tutor-topbar .tutor-brand small { font-size:7px; letter-spacing:.09em; }
+  .admin-topbar-title,.tutor-topbar-title { font-size:12px; }
+  .admin-topbar-divider,.tutor-topbar-divider { height:25px; }
+  .admin-topbar .workspace-topbar-tools,.tutor-topbar .workspace-topbar-tools { gap:8px; }
+  .admin-topbar .workspace-topbar-tools > span,.tutor-topbar .workspace-topbar-tools > span { display:none; }
+}
+@media(max-width:390px) {
+  .admin-topbar,.tutor-topbar { padding-inline:10px; }
+  .admin-topbar-identity,.tutor-topbar-identity { gap:7px; }
+  .admin-topbar .admin-brand,.tutor-topbar .tutor-brand { gap:5px; }
+  .admin-topbar .admin-brand img,.tutor-topbar .tutor-brand img { width:24px; height:24px; }
+  .admin-topbar .admin-brand-mark,.tutor-topbar .tutor-brand-mark { display:none; }
+  .admin-topbar .admin-brand strong,.tutor-topbar .tutor-brand strong { font-size:11px; }
+}
