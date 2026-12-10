@@ -65,7 +65,11 @@ function mapError(error: { code?: string; message?: string }) {
         : "Hanya jadwal berstatus Terjadwal yang dapat diubah.",
     });
   }
-  if (error.code === "22023") return json(400, { error: "Periksa judul, durasi, Tutor, topik, dan link pertemuan." });
+  if (error.code === "23P01") {
+    const date = error.message?.match(/\\b\\d{4}-\\d{2}-\\d{2}\\b/)?.[0];
+    return json(409, { error: date ? `Bentrok jadwal pada ${date}. Tidak ada sesi yang dibuat; pilih tanggal mulai lain atau kurangi jumlah pertemuan.` : "Jadwal Tutor atau salah satu siswa bentrok. Tidak ada sesi yang dibuat." });
+  }
+  if (error.code === "22023") return json(400, { error: "Periksa judul, tanggal mulai, jumlah pertemuan (2–52), durasi, Tutor, topik, dan link pertemuan." });
   return json(503, { error: "Jadwal belum dapat disimpan. Coba lagi." });
 }
 
@@ -89,6 +93,25 @@ export async function POST(request: Request) {
   try {
     const supabase = await createSupabaseServerClient();
     await requireAdmin(supabase);
+    const seriesCount = body.seriesCount ?? 1;
+    if (!Number.isSafeInteger(seriesCount) || Number(seriesCount) < 1 || Number(seriesCount) > 52) {
+      return json(400, { error: "Jumlah pertemuan harus 1–52." });
+    }
+    if (Number(seriesCount) > 1) {
+      const fields = rpcScheduleFields(body);
+      const { data, error } = await supabase.rpc("admin_create_weekly_group_series", {
+        p_title: fields.p_title,
+        p_start_at: fields.p_meeting_date,
+        p_session_count: Number(seriesCount),
+        p_duration_minutes: fields.p_duration_minutes,
+        p_teacher_id: fields.p_teacher_id,
+        p_student_ids: fields.p_student_ids,
+        p_link_url: fields.p_link_url,
+        p_topic_id: fields.p_topic_id,
+      });
+      if (error) return mapError(error);
+      return json(200, { success: true, series: data });
+    }
     const { data, error } = await supabase.rpc("admin_create_scheduled_meeting", rpcScheduleFields(body));
     if (error) return mapError(error);
     return json(200, { success: true, meeting: data });
