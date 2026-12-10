@@ -1497,3 +1497,14 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - [ ] Real Preview interaction acceptance remains blocked. Vercel deployment API returned HTTP 402 because the team's daily deployment API quota was exceeded; retry window reported as 24 hours. No Preview deployment was created for the current commit.
 - [ ] Connected browser currently has no Preview Student session; actual selector/disclosure clicks, keyboard/screen-reader behavior, desktop/mobile layout, and owner acceptance remain unverified.
 - **Progress: 85% implementation.** Do not mark Stage 5 100% until a fresh Preview deployment is available and the real Student interaction/visual acceptance gates are completed. Production, `main`, Supabase, Auth, and MPIN remain untouched.
+
+
+## Stage 7 — Schedule management refinement (2026-12-10)
+
+- [x] Admin monthly calendar and daily agenda with month navigation, date-level class counts, and single-session create/edit/soft-archive.
+- [x] Admin form includes class title, date/time, duration, Tutor, 1–20 students, optional published topic, and general HTTP(S) meeting URL.
+- [x] Tutor dashboard shows only the authenticated Tutor's classes for the current Jakarta date and exposes Masuk, Buka topik, Edit, and Hapus actions.
+- [x] Tutor update/archive RPCs enforce Tutor ownership, scheduled status, no recorded attendance, optimistic versioning, and soft deletion. Migration `20261210145622_tutor_schedule_crud.sql` is applied to the existing approved Supabase project and verified.
+- [ ] Verify all four Tutor card actions in a live Preview session authenticated as Tutor; the connected browser has not yet been switched from Admin.
+- [ ] Add atomic multi-session course creation after owner confirms recurrence cadence and exception policy. Every generated session remains a separate meeting row with independent attendance/report/topic-release/billing lifecycle. Do not use sequential client-side POST requests as a substitute for an atomic transaction.
+- **Production/main gate:** no merge, production deployment, or production-domain change is included.
