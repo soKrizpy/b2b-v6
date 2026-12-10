@@ -17,8 +17,31 @@ type Props = {
 export default function TutorScheduleCardActions(props: Props) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
+  const [opening, setOpening] = useState(false);
   const [error, setError] = useState("");
+  const [topicError, setTopicError] = useState("");
   const editable = props.status === "scheduled" && !props.hasAttendance;
+
+
+  async function openTopic() {
+    if (!props.topicId) return;
+    setOpening(true);
+    setTopicError("");
+    try {
+      const response = await fetch(`/api/tutor/classes/${props.meetingId}/release-topic`, {
+        method: "POST", cache: "no-store", credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ allStudents: true }),
+      });
+      const result = await response.json() as { success?: boolean; error?: string };
+      if (!response.ok || !result.success) throw new Error(result.error || "Topik belum dapat dibuka.");
+      router.push(`/tutor/classes/${props.meetingId}/topic`);
+    } catch (reason) {
+      setTopicError(reason instanceof Error ? reason.message : "Topik belum dapat dibuka.");
+    } finally {
+      setOpening(false);
+    }
+  }
 
   async function remove() {
     if (!window.confirm("Hapus dan arsipkan jadwal ini? Data kelas tidak dihapus permanen.")) return;
@@ -45,7 +68,7 @@ export default function TutorScheduleCardActions(props: Props) {
       ? <a className="mpin-button" href={props.linkUrl} target="_blank" rel="noopener noreferrer">Masuk</a>
       : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Link pertemuan belum ditambahkan">Masuk</button>}
     {props.topicId
-      ? <Link className="mpin-button mpin-button-secondary" href={`/tutor/classes/${props.meetingId}/topic`}>Buka topik</Link>
+      ? <button type="button" className="mpin-button mpin-button-secondary" onClick={() => void openTopic()} disabled={opening}>{opening ? "Membuka topik..." : "Buka topik"}</button>
       : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Topik belum dipilih">Buka topik</button>}
     {editable ? <>
       <Link className="mpin-button mpin-button-secondary" href={`/tutor/schedule/${props.meetingId}`}>Edit</Link>
@@ -53,6 +76,7 @@ export default function TutorScheduleCardActions(props: Props) {
         {busy ? "Menghapus..." : "Hapus"}
       </button>
     </> : <small className="admin-operations-note">Edit/hapus terkunci setelah presensi atau sesi selesai.</small>}
+    {topicError ? <p className="mpin-error" role="alert">{topicError}</p> : null}
     {error ? <p className="mpin-error" role="alert">{error}</p> : null}
   </div>;
 }
