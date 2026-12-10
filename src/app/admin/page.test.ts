@@ -17,6 +17,7 @@ vi.mock("@/lib/admin/list-students", () => ({ countAdminStudents: mocks.countAdm
 vi.mock("@/lib/admin/overview-summary", () => ({ getAdminOverviewSummary: mocks.getAdminOverviewSummary }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
 vi.mock("next/link", () => ({ default: "a" }));
+vi.mock("./overview-meeting-actions", () => ({ default: () => "QUICK_ACTIONS_RENDERED" }));
 
 import AdminOverviewPage from "./page";
 
@@ -80,7 +81,7 @@ describe("Admin default Overview", () => {
     expect(rendered).toContain("Rifki");
     expect(rendered).toContain("Joni");
     expect(rendered).toContain("Gerak dan Suara");
-    expect(rendered).toContain("OverviewMeetingActions");
+    expect(rendered).toContain("QUICK_ACTIONS_RENDERED");
     expect(rendered).not.toContain("Semua jadwal");
   });
 
