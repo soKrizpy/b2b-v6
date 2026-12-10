@@ -17,13 +17,20 @@ vi.mock("@/lib/admin/list-students", () => ({ countAdminStudents: mocks.countAdm
 vi.mock("@/lib/admin/overview-summary", () => ({ getAdminOverviewSummary: mocks.getAdminOverviewSummary }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
 vi.mock("next/link", () => ({ default: "a" }));
-vi.mock("./overview-meeting-actions", () => ({ default: () => "QUICK_ACTIONS_RENDERED" }));
 
 import AdminOverviewPage from "./page";
 
 const today = () => new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit",
 }).format(new Date());
+
+function containsComponent(node: unknown, componentName: string): boolean {
+  if (Array.isArray(node)) return node.some((child) => containsComponent(child, componentName));
+  if (!node || typeof node !== "object") return false;
+  const element = node as { type?: unknown; props?: Record<string, unknown> };
+  if (typeof element.type === "function" && element.type.name === componentName) return true;
+  return element.props ? Object.values(element.props).some((child) => containsComponent(child, componentName)) : false;
+}
 
 beforeEach(() => {
   vi.clearAllMocks();
@@ -81,7 +88,7 @@ describe("Admin default Overview", () => {
     expect(rendered).toContain("Rifki");
     expect(rendered).toContain("Joni");
     expect(rendered).toContain("Gerak dan Suara");
-    expect(rendered).toContain("QUICK_ACTIONS_RENDERED");
+    expect(containsComponent(page, "OverviewMeetingActions")).toBe(true);
     expect(rendered).not.toContain("Semua jadwal");
   });
 
