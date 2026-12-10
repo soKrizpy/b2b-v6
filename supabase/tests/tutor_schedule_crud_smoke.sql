@@ -33,7 +33,7 @@ select public.tutor_update_scheduled_meeting(
 );
 reset role;
 
-do $
+do $tutor$
 begin
   if (select title from public.meetings where id=401) <> 'Tutor edit smoke updated' then
     raise exception 'Tutor schedule title update failed';
@@ -47,7 +47,7 @@ begin
 end $tutor$;
 
 set role authenticated;
-do $
+do $tutor$
 begin
   begin
     perform public.tutor_update_scheduled_meeting(
