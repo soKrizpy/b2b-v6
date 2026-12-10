@@ -2030,7 +2030,7 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Preserve the current Preview implementation; do not replace it wholesale with older `main` code. Preview already includes the meeting URL/topic integration and Tutor-specific Masuk/Buka topik/Edit/Hapus actions.
 - Tutor schedule RPC migration is `20261210145622_tutor_schedule_crud.sql`, applied to the existing Supabase project. Its version and transactional behavior were checked. README and `docs/TUTOR_SCHEDULE_ACTIONS.md` now reflect this.
 - Live Tutor UI acceptance remains open: the connected browser is on Admin calendar, so sign in as Tutor on Preview and verify all four card actions without mutating a real schedule.
-- Remaining enhancement: Admin bulk-create of a course series by session count. Each session must remain an independent `meetings` row, created atomically; don't implement a client-side loop of independent POSTs because it can leave partial series. Confirm weekly/biweekly/custom recurrence and holiday/conflict policy before final schema/API decisions.
+- Remaining enhancement: Admin bulk-create of a course series by session count. Each session must remain an independent `meetings` row, created atomically; don't implement a client-side loop of independent POSTs because it can leave partial series. Use weekly recurrence on the same weekday/time as the first session by default. If a generated date conflicts with a Tutor/student schedule, reject the entire series and report the date; do not skip or move it.
 - Continue on `preview` only. No merge to `main`, Production deploy, or production-domain changes.
 
 
