@@ -48,7 +48,7 @@ export default function TutorScheduleCardActions(props: Props) {
       ? <a className="mpin-button" href={props.linkUrl} target="_blank" rel="noopener noreferrer">Masuk</a>
       : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Link pertemuan belum ditambahkan">Masuk</button>}
     {props.topicId
-      ? <Link className="mpin-button mpin-button-secondary" href={`/tutor/classes/${props.meetingId}#topik`}>Buka topik</Link>
+      ? <Link className="mpin-button mpin-button-secondary" href={`/tutor/classes/${props.meetingId}/topic`}>Buka topik</Link>
       : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Topik belum dipilih">Buka topik</button>}
     {editable ? <>
       <Link className="mpin-button mpin-button-secondary" href={`/tutor/schedule/${props.meetingId}`}>Edit</Link>
