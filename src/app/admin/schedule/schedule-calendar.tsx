@@ -68,9 +68,9 @@ export default function ScheduleCalendar({ month, initialEditId, events, tutors,
     try {
       const payload = { title: draft.title.trim(), meetingDate: makeLocalDateTime(draft.date, draft.time), durationMinutes: Number(draft.duration), tutorId: draft.tutorId, studentIds: draft.studentIds, topicId: draft.topicId ? Number(draft.topicId) : null, linkUrl: draft.linkUrl.trim() || null, seriesCount: editing ? 1 : Number(draft.seriesCount) };
       const response = await fetch("/api/admin/schedule", { method: editing ? "PATCH" : "POST", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(editing ? { ...payload, meetingId: editing.id, expectedVersion: editing.version } : payload) });
-      const result = await response.json() as { success?: boolean; error?: string };
+      const result = await response.json() as { success?: boolean; error?: string; series?: { session_count?: number } };
       if (!response.ok || !result.success) { setError(result.error || "Jadwal belum dapat disimpan."); return; }
-      setNotice(editing ? "Jadwal berhasil diperbarui." : "Jadwal berhasil ditambahkan.");
+      setNotice(editing ? "Jadwal berhasil diperbarui." : result.series ? `Berhasil membuat ${result.series.session_count ?? Number(draft.seriesCount)} sesi mingguan untuk grup siswa yang dipilih.` : "Jadwal berhasil ditambahkan.");
       setFormOpen(false); setEditing(null); router.refresh();
     } catch { setError("Jadwal belum dapat disimpan. Periksa koneksi lalu coba lagi."); }
     finally { setBusy(false); }
