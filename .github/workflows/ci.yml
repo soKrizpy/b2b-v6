@@ -202,3 +202,15 @@ jobs:
 
       - name: Verify Stage 7 share-token registry and atomic monthly reports
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage7_operations_hardening_smoke.sql
+
+      - name: Create isolated Admin weekly schedule database
+        run: createdb admin_weekly_schedule_test
+
+      - name: Create Admin weekly schedule fixture
+        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/tests/admin_weekly_group_series_fixture.sql
+
+      - name: Apply Admin weekly group-series migration
+        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261210170000_admin_weekly_group_series.sql
+
+      - name: Verify Admin weekly group-series atomicity and conflict rollback
+        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/tests/admin_weekly_group_series_smoke.sql
