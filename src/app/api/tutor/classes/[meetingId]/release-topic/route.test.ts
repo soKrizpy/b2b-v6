@@ -18,6 +18,7 @@ vi.mock("@/lib/lesson-engine/storage", () => ({ isOperationalLessonEngineEnabled
 vi.mock("@/lib/lesson-engine/student", () => ({ BEGIN_TO_SCRATCH_MODULE_ID: 11 }));
 
 const studentId = "123e4567-e89b-42d3-a456-426614174000";
+const secondStudentId = "123e4567-e89b-42d3-a456-426614174001";
 const context = { params: Promise.resolve({ meetingId: "101" }) };
 const request = (body: unknown = { studentId }) => new Request("https://preview.example.test/api/tutor/classes/101/release-topic", {
   method: "POST",
@@ -25,19 +26,25 @@ const request = (body: unknown = { studentId }) => new Request("https://preview.
   body: JSON.stringify(body),
 });
 
-function setupDatabase() {
+function setupDatabase({
+  attendees = [studentId],
+  assignments = [studentId],
+}: { attendees?: string[]; assignments?: string[] } = {}) {
   const upsert = vi.fn().mockResolvedValue({ error: null });
   const from = vi.fn((table: string) => {
     const query: Record<string, any> = {};
-    for (const method of ["select", "eq", "is", "not", "limit"]) query[method] = vi.fn(() => query);
+    for (const method of ["select", "eq", "is", "not", "limit", "in"]) query[method] = vi.fn(() => query);
     query.maybeSingle = vi.fn().mockResolvedValue({
       data: table === "meetings" ? { id: 101, module_id: 11, topic_id: 28, completion_status: "scheduled" }
-        : table === "meeting_students" ? { student_id: studentId }
-          : table === "topics" ? { id: 28 }
-            : table === "modules" ? { id: 11, is_active: true }
-              : table === "student_modules" ? { id: 7 } : null,
+        : table === "topics" ? { id: 28 }
+          : table === "modules" ? { id: 11, is_active: true } : null,
       error: null,
     });
+    query.then = (resolve: (value: unknown) => unknown) => Promise.resolve({
+      data: table === "meeting_students" ? attendees.map(id => ({ student_id: id }))
+        : table === "student_modules" ? assignments.map(id => ({ student_id: id })) : [],
+      error: null,
+    }).then(resolve);
     query.upsert = upsert;
     return query;
   });
@@ -75,9 +82,36 @@ describe("POST Tutor explicit topic release", () => {
     expect(from).toHaveBeenCalledWith("meetings");
     expect(from).toHaveBeenCalledWith("meeting_students");
     expect(from).toHaveBeenCalledWith("student_modules");
-    expect(upsert).toHaveBeenCalledWith(expect.objectContaining({
+    expect(upsert).toHaveBeenCalledWith([expect.objectContaining({
       student_id: studentId, topic_id: 28, release_source: "meeting",
       source_ref: "tutor:101", released_by: "tutor-1",
-    }), { onConflict: "student_id,topic_id,release_source,source_ref", ignoreDuplicates: true });
+    })], { onConflict: "student_id,topic_id,release_source,source_ref", ignoreDuplicates: true });
+  });
+
+  it("releases the topic to every eligible student in the owned class in one idempotent write", async () => {
+    const { from, upsert } = setupDatabase({
+      attendees: [studentId, secondStudentId],
+      assignments: [studentId, secondStudentId],
+    });
+    const response = await POST(request({ allStudents: true }), context);
+    const body = await response.json();
+    expect(response.status).toBe(200);
+    expect(body.success).toBe(true);
+    expect(body.releasedStudents).toBe(2);
+    expect(upsert).toHaveBeenCalledWith([
+      expect.objectContaining({ student_id: studentId, topic_id: 28, release_source: "meeting", source_ref: "tutor:101" }),
+      expect.objectContaining({ student_id: secondStudentId, topic_id: 28, release_source: "meeting", source_ref: "tutor:101" }),
+    ], { onConflict: "student_id,topic_id,release_source,source_ref", ignoreDuplicates: true });
+    expect(from).not.toHaveBeenCalledWith("lesson_engine_student_topic_stage_progress");
+  });
+
+  it("does not mark progress complete and still opens the Tutor topic when there are no attendees", async () => {
+    const { from, upsert } = setupDatabase({ attendees: [], assignments: [] });
+    const response = await POST(request({ allStudents: true }), context);
+    const body = await response.json();
+    expect(response.status).toBe(200);
+    expect(body.releasedStudents).toBe(0);
+    expect(upsert).not.toHaveBeenCalled();
+    expect(from).not.toHaveBeenCalledWith("lesson_engine_student_topic_stage_progress");
   });
 });
