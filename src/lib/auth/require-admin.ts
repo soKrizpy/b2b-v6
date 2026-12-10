@@ -20,10 +20,15 @@ export type VerifiedProfile = {
  * the authenticated SSR client. The existing profiles_self_select RLS policy
  * permits this without a service-role key or a database change.
  */
+type SessionClient = Awaited<ReturnType<typeof createSupabaseServerClient>>;
+
 export async function requireRole(
   requiredRole: "admin" | "teacher" | "student",
+  existingSessionClient?: SessionClient,
 ): Promise<{ user: User; profile: VerifiedProfile }> {
-  const sessionClient = await createSupabaseServerClient();
+  // Reuse the request-scoped client for protected RPCs so role verification
+  // and the database operation use the same refreshed SSR session.
+  const sessionClient = existingSessionClient ?? await createSupabaseServerClient();
   const { data: { user }, error: userError } = await sessionClient.auth.getUser();
 
   if (userError || !user) {
@@ -49,8 +54,8 @@ export async function requireRole(
   };
 }
 
-export function requireAdmin(): Promise<{ user: User; profile: VerifiedProfile }> {
-  return requireRole("admin");
+export function requireAdmin(sessionClient?: SessionClient): Promise<{ user: User; profile: VerifiedProfile }> {
+  return requireRole("admin", sessionClient);
 }
 
 export function requireTeacher(): Promise<{ user: User; profile: VerifiedProfile }> {
