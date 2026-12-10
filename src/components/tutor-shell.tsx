@@ -5,6 +5,7 @@ import ThemeSwitcher from "@/components/theme-switcher";
 
 const navigation = [
   { href: "/tutor", label: "Dashboard", description: "Ringkasan aktivitas" },
+  { href: "/tutor/schedule", label: "Jadwal", description: "Semua kelas mendatang" },
   { href: "/tutor/reports", label: "Evaluasi & Penilaian", description: "Laporan sesi dan review proyek" },
 ];
 
