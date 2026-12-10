@@ -104,7 +104,7 @@ export async function DELETE(request: Request) {
 
   try {
     const supabase = await createSupabaseServerClient();
-    await requireTeacher(supabase);
+    await requireTeacher();
     const { data, error } = await supabase.rpc("tutor_delete_scheduled_meeting", {
       p_meeting_id: body.meetingId,
       p_expected_version: body.expectedVersion,
