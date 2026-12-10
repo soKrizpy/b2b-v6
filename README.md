@@ -1984,3 +1984,11 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - **Buka topik** batch-releases the selected node to eligible students with an active assignment for the meeting's module enrolled in that Tutor-owned class, then opens the sanitized topic viewer. Release events are idempotent and do not mark progress complete; the class room keeps its per-student release control.
 - Tutor schedule migration `supabase/migrations/20261210145622_tutor_schedule_crud.sql` is the filename recorded in the approved Supabase project's migration history and is applied there. Tutor API/UI acceptance, latest CI, and the latest Preview deployment must still be verified against the current `preview` HEAD. No `main` or Production change.
 - Details: `docs/TUTOR_SCHEDULE_ACTIONS.md`.
+
+
+## 2026-12-10 — Admin weekly group schedule series
+- Admin can create 2–52 weekly sessions for one Tutor and a shared group of 1–20 students; count 1 keeps single-session creation. Each session is its own meeting row and retains independent attendance/report state.
+- The additive migration `supabase/migrations/20261210164844_admin_weekly_group_series.sql` is applied to the approved existing Supabase project after explicit owner approval. No new table was introduced; existing `meetings` and `meeting_students` are reused.
+- Post-apply verification confirmed both RPCs exist, authenticated execution is granted, and anonymous execution is denied. The Supabase advisor scan also surfaced existing unrelated findings; no unrelated advisor finding was changed.
+- Latest CI and Preview/browser acceptance remain pending. `main`, Production, and existing meeting data were not changed.
+- Details: `docs/SCHEDULE_MANAGEMENT.md`.
