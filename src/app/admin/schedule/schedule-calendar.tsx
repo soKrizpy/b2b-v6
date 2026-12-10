@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { ScheduleCalendarEvent, SchedulePerson, ScheduleTopic } from "@/lib/admin/schedule-calendar";
 
@@ -48,7 +48,7 @@ export default function ScheduleCalendar({ month, initialEditId, events, tutors,
   const startCreate = (date = selectedDate) => {
     setEditing(null); setPendingRemove(null); setDraft(emptyDraft(date)); setError(""); setNotice(""); setFormOpen(true);
   };
-  useMemo(() => {
+  useEffect(() => {
     if (!initialEditId) return;
     const item = events.find((event) => event.id === Number(initialEditId));
     if (!item) return;

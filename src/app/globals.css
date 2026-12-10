@@ -3402,3 +3402,12 @@ body:has(.v6-auth-main){min-height:100dvh;background:linear-gradient(135deg,#dce
   .admin-topbar .admin-brand-mark,.tutor-topbar .tutor-brand-mark { display:none; }
   .admin-topbar .admin-brand strong,.tutor-topbar .tutor-brand strong { font-size:11px; }
 }
+
+
+/* Admin Overview schedule card quick actions. */
+.admin-today-class-topic { margin: 8px 0; color: var(--text-secondary, #526174); font-size: 13px; }
+.admin-today-class-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border, #dbe2ea); }
+.admin-today-class-actions .mpin-button { min-height:38px; padding:8px 13px; font-size:13px; text-decoration:none; }
+.admin-today-class-actions .mpin-button:disabled { opacity:.55; cursor:not-allowed; }
+.admin-today-class-actions .mpin-error { flex-basis:100%; margin:0; }
+@media(max-width:560px) { .admin-today-class-actions .mpin-button { flex:1 1 auto; justify-content:center; } }
