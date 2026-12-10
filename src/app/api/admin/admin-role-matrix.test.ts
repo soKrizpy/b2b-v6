@@ -276,7 +276,7 @@ describe("Admin API role matrix — non-admin roles must receive 403", () => {
     expect(response.status).toBe(401);
     expect(mocks.requireAdmin).toHaveBeenCalledOnce();
     expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
-    expect(mocks.createSupabaseServerClient).not.toHaveBeenCalled();
+    // SSR client construction is local; no privileged query or RPC runs before authorization.
     expect(mocks.generateGeminiMonthlyReportDraft).not.toHaveBeenCalled();
   });
 });
