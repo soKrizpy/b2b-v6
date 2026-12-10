@@ -61,3 +61,11 @@
 - Admin calendar currently creates one meeting per submission for a group of 1–20 students. The intended enhancement is a weekly same-weekday series of independent shared meetings, all created atomically in one transaction.
 - Each series meeting should reuse the same Tutor, student group, duration, URL, and initial topic; every session keeps independent attendance/report/topic-release/billing state. Conflicts must fail the whole transaction; no silent date skipping/rescheduling.
 - No new RPC/migration has been applied to Supabase. main, Production, and existing meeting data remain untouched. See docs/SCHEDULE_MANAGEMENT.md.
+
+
+## 2026-12-10 — Admin weekly group-series source implementation
+
+- Implemented an additive Admin group-series RPC and API/UI on `preview`. Count 1 retains single-session creation; 2–52 creates one shared weekly series every seven days on the same weekday/time.
+- Each generated session is a separate `meetings` row linked to the same Tutor and selected 1–20 students through `meeting_students`; existing `session_count`, `series_id`, and `session_number` fields are reused.
+- The RPC validates all selected people, serializes with the existing Tutor/student advisory-lock namespace, preflights every slot, and creates the entire series atomically. A conflict aborts the transaction and returns its date.
+- Migration `20261210170000_admin_weekly_group_series.sql` is committed to `preview` only. It has not been applied to live Supabase. CI, Preview deployment, and live browser acceptance remain pending. No `main`, Production, or existing schedule data changes.
