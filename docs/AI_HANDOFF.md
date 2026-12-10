@@ -2053,3 +2053,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 
 
 - Added isolated PostgreSQL fixture/smoke files: `supabase/tests/admin_weekly_group_series_fixture.sql` and `supabase/tests/admin_weekly_group_series_smoke.sql`. Updated `.github/workflows/ci.yml` to create a separate disposable database, apply the new migration, and verify weekly cadence, group attendee fan-out, and conflict rollback. Await the latest CI result; do not assume it passed.
+
+
+## 2026-12-11 — Tutor schedule tab
+- Added `/tutor/schedule` and a Tutor sidebar navigation item labelled **Jadwal**.
+- The page lists future meetings from Jakarta today onward, scoped strictly by the authenticated Tutor's `teacher_id`; cancelled/soft-deleted and archived rows are excluded. Student names are resolved through meeting_students and profiles.
+- Cards reuse the existing Tutor schedule actions component and report links. Dashboard remains the concise today-only agenda.
+- Verify on Preview with Dwi San: open Jadwal and confirm the Joni weekly test series appears on 14 and 21 Dec 2026. Do not alter existing schedules or clean up the approved test series until acceptance checks are complete.
+- Latest CI and browser acceptance are not yet verified. Continue on `preview`; no Supabase schema/data, `main`, or Production changes.
