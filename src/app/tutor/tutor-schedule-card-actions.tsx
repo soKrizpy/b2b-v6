@@ -19,9 +19,6 @@ export default function TutorScheduleCardActions(props: Props) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const editable = props.status === "scheduled" && !props.hasAttendance;
-  const month = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit",
-  }).format(new Date(props.meetingDate));
 
   async function remove() {
     if (!window.confirm("Hapus dan arsipkan jadwal ini? Data kelas tidak dihapus permanen.")) return;
