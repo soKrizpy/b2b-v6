@@ -189,7 +189,6 @@ revoke all on function private.tutor_delete_scheduled_meeting_impl(integer, inte
 revoke all on function public.tutor_update_scheduled_meeting(integer, integer, text, timestamptz, integer, text, bigint) from public, anon;
 revoke all on function public.tutor_delete_scheduled_meeting(integer, integer) from public, anon;
 
-grant execute on function private.tutor_assert_schedule_actor() to authenticated;
 grant execute on function private.tutor_update_scheduled_meeting_impl(integer, integer, text, timestamptz, integer, text, bigint) to authenticated;
 grant execute on function private.tutor_delete_scheduled_meeting_impl(integer, integer) to authenticated;
 grant execute on function public.tutor_update_scheduled_meeting(integer, integer, text, timestamptz, integer, text, bigint) to authenticated;
