@@ -4,8 +4,8 @@ Dokumen ini mencatat pengukuran performa, audit aksesibilitas, pengurangan log p
 
 ## 1. Ringkasan Optimasi Utama
 
-1. **Self-host font melalui `next/font/google`**:
-   - Memuat font `Nunito` (`500`, `600`, `700`, `800`, `display: "swap"`, variabel `--v6-font-nunito`) di `src/app/layout.tsx`.
+1. **Self-host font melalui `next/font/local`**:
+   - Memuat font `Nunito` secara lokal dari `src/app/fonts/nunito-latin.woff2` (`500 800`, `display: "swap"`, variabel `--v6-font-nunito`) di `src/app/layout.tsx`, sehingga proses build tidak bergantung pada koneksi eksternal ke Google Fonts.
    - Menghapus `@import url("https://fonts.googleapis.com/...")` yang bersifat render-blocking dari `src/styles/v6-tokens.css`.
 2. **Menghapus impor CSS duplikat**:
    - Menghapus impor ulang `src/styles/v6-tokens.css` di `src/app/login-tabs.tsx`, `src/app/akses-ditolak/page.tsx`, dan `src/app/dev/v6-ui/page.tsx` karena `src/app/globals.css` sudah mengimpornya secara global melalui `RootLayout`.
@@ -40,7 +40,7 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
 
 ### Catatan Rute Terproteksi (`/student`, `/student/lessons`, `/tutor`, `/admin`)
 - Di sandbox tanpa environment Supabase (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`), SSR pada rute terproteksi tidak dapat terhubung ke database sehingga pengukuran LCP halaman terproteksi penuh perlu dijalankan terhadap deployment Preview atau runner CI yang memiliki environment Supabase.
-- Halaman `/`, `/student/lessons`, `/student`, `/tutor`, dan `/admin` memakai arsitektur CSS/font yang sama (`RootLayout` dengan `next/font/google` + satu bundle `globals.css`), sehingga penghapusan render-blocking Google Fonts CSS (765 ms) dan CSS duplikat berlaku langsung di seluruh rute tersebut.
+- Halaman `/`, `/student/lessons`, `/student`, `/tutor`, dan `/admin` memakai arsitektur CSS/font yang sama (`RootLayout` dengan `next/font/local` + satu bundle `globals.css`), sehingga penghapusan render-blocking Google Fonts CSS (765 ms) dan CSS duplikat berlaku langsung di seluruh rute tersebut.
 
 ---
 

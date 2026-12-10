@@ -2,7 +2,7 @@
 html[data-theme="light"] {
   color-scheme: light;
 
-  /* Tipografi — satu keluarga font Google Fonts (next/font) + fallback sistem */
+  /* Tipografi — satu keluarga font Nunito (next/font/local) + fallback sistem */
   --v6-font-sans: var(--v6-font-nunito), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --v6-text-xs: 0.75rem;
   --v6-text-sm: 0.875rem;
