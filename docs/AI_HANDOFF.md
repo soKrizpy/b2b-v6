@@ -1408,8 +1408,8 @@ Next validation: run the `preview` branch CI on the final source/docs commit, in
 
 ## 2026-12-05 — Gemini Free Tier implementation CI result
 - GitHub Actions [#625](https://github.com/soKrizpy/bits2bytes-v5/actions/runs/47493203127) passed both jobs: TypeScript, unit tests, production build, and disposable PostgreSQL migration smoke.
-- A new Vercel Preview deployment was attempted for the Gemini commit, but Vercel rejected deployment creation with HTTP 402 \`api-deployments-free-per-day\` and retry-after 24 hours. The previously READY Preview still points to the prior Ollama commit and does not contain the Gemini switch.
-- Existing Vercel Preview \`GEMINI_API_KEY\` variable is present but empty. Owner must add a Google AI Studio key to Preview only; do not configure Production or enable billing.
+- A new Vercel Preview deployment was attempted for the Gemini commit, but Vercel rejected deployment creation with HTTP 402 `api-deployments-free-per-day` and retry-after 24 hours. The previously READY Preview still points to the prior Ollama commit and does not contain the Gemini switch.
+- Existing Vercel Preview `GEMINI_API_KEY` variable is present but empty. Owner must add a Google AI Studio key to Preview only; do not configure Production or enable billing.
 - Stage 7 is not 100%: wait for the Vercel quota window, deploy the Gemini commit to Preview, then verify Admin browser generation using the configured Free Tier key.
 
 
@@ -2050,3 +2050,6 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Added API regression tests for the one-RPC group-series path and conflict-date response.
 - **Not yet verified:** GitHub CI (typecheck/unit tests/build/disposable PostgreSQL smoke), live Supabase migration application, Preview deployment, and authenticated Admin/Tutor/Student browser acceptance.
 - Migration is committed only; do not apply it to the live Supabase project without separate explicit approval. `main`, Production, and existing meeting records remain untouched.
+
+
+- Added isolated PostgreSQL fixture/smoke files: `supabase/tests/admin_weekly_group_series_fixture.sql` and `supabase/tests/admin_weekly_group_series_smoke.sql`. Updated `.github/workflows/ci.yml` to create a separate disposable database, apply the new migration, and verify weekly cadence, group attendee fan-out, and conflict rollback. Await the latest CI result; do not assume it passed.
