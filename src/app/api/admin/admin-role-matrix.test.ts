@@ -280,3 +280,63 @@ describe("Admin API role matrix — non-admin roles must receive 403", () => {
     expect(mocks.generateGeminiMonthlyReportDraft).not.toHaveBeenCalled();
   });
 });
+
+
+describe("Admin weekly group schedule series", () => {
+  it("creates one shared weekly series through a single atomic RPC", async () => {
+    const rpc = vi.fn().mockResolvedValue({
+      data: { success: true, series_id: "33333333-3333-4333-8333-333333333333", session_count: 4, meeting_ids: [101, 102, 103, 104] },
+      error: null,
+    });
+    mocks.requireAdmin.mockResolvedValue({ user: { id: "admin" } });
+    mocks.createSupabaseServerClient.mockResolvedValue({ rpc });
+
+    const response = await postSchedule(jsonReq("POST", "/api/admin/schedule", {
+      title: "Scratch Kelompok A",
+      meetingDate: "2027-01-04T09:00:00.000+07:00",
+      durationMinutes: 60,
+      tutorId: UUID_1,
+      studentIds: [UUID_2, "44444444-4444-4444-8444-444444444444"],
+      seriesCount: 4,
+      linkUrl: "https://meet.example.test/class",
+      topicId: null,
+    }));
+
+    expect(response.status).toBe(200);
+    expect(rpc).toHaveBeenCalledOnce();
+    expect(rpc).toHaveBeenCalledWith("admin_create_weekly_group_series", {
+      p_title: "Scratch Kelompok A",
+      p_start_at: "2027-01-04T09:00:00.000+07:00",
+      p_session_count: 4,
+      p_duration_minutes: 60,
+      p_teacher_id: UUID_1,
+      p_student_ids: [UUID_2, "44444444-4444-4444-8444-444444444444"],
+      p_link_url: "https://meet.example.test/class",
+      p_topic_id: null,
+    });
+    await expect(response.json()).resolves.toMatchObject({ success: true, series: { session_count: 4 } });
+  });
+
+  it("returns the conflicting date without pretending any session was created", async () => {
+    const rpc = vi.fn().mockResolvedValue({
+      data: null,
+      error: { code: "23P01", message: "Schedule conflict on 2027-01-11" },
+    });
+    mocks.requireAdmin.mockResolvedValue({ user: { id: "admin" } });
+    mocks.createSupabaseServerClient.mockResolvedValue({ rpc });
+
+    const response = await postSchedule(jsonReq("POST", "/api/admin/schedule", {
+      title: "Scratch Kelompok A",
+      meetingDate: "2027-01-04T09:00:00.000+07:00",
+      durationMinutes: 60,
+      tutorId: UUID_1,
+      studentIds: [UUID_2],
+      seriesCount: 3,
+    }));
+
+    expect(response.status).toBe(409);
+    await expect(response.json()).resolves.toMatchObject({
+      error: expect.stringContaining("2027-01-11"),
+    });
+  });
+});
