@@ -29,6 +29,10 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
   if (attendeeError) throw new Error("Unable to load class participants.");
   const studentIds = [...new Set((attendees ?? []).map((row) => String(row.student_id)))];
   const canReport = Number(meeting.module_id) === Number(BEGIN_TO_SCRATCH_MODULE_ID) && Boolean(meeting.topic_id);
+  const { data: selectedTopic, error: selectedTopicError } = meeting.topic_id
+    ? await admin.from("topics").select("id,title").eq("id", meeting.topic_id).maybeSingle()
+    : { data: null, error: null };
+  if (selectedTopicError) throw new Error("Unable to load class topic.");
   const releaseTable = isOperationalLessonEngineEnabled()
     ? "lesson_engine_topic_release_events"
     : "stage3_test_topic_release_events";
@@ -64,10 +68,11 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
       <p>{new Date(meeting.meeting_date).toLocaleString("id-ID", { timeZone: "Asia/Jakarta", dateStyle: "full", timeStyle: "short" })} WIB · {meeting.duration_minutes} menit</p>
       <span className="tutor-class-status">{meeting.completion_status === "selesai" ? "Selesai" : "Terjadwal"}</span>
     </header>
-    <section className="tutor-class-roster">
+    <section className="tutor-class-roster" id="topik">
       <div className="tutor-dashboard-section-heading">
-        <div><p className="mpin-eyebrow">PESERTA KELAS</p><h2>Daftar siswa</h2></div><span>{studentIds.length} siswa</span>
+        <div><p className="mpin-eyebrow">TOPIK & PESERTA KELAS</p><h2>{selectedTopic?.title ?? "Daftar siswa"}</h2></div><span>{studentIds.length} siswa</span>
       </div>
+      {selectedTopic ? <p className="tutor-dashboard-note">Topik yang dipilih untuk kelas ini. Gunakan tombol rilis pada setiap siswa untuk membuka node Quest Map mereka.</p> : <p className="tutor-dashboard-note">Belum ada topik yang dipilih untuk kelas ini.</p>}
       {studentIds.length === 0 ? <div className="tutor-dashboard-empty">Belum ada siswa yang ditambahkan ke kelas ini.</div> : <div className="tutor-class-student-list">
         {studentIds.map((studentId) => <article className="tutor-class-student" key={studentId}>
           <strong>{names.get(studentId) ?? "Siswa"}</strong>
