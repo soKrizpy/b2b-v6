@@ -53,18 +53,6 @@ begin
     raise exception 'Meeting link must be a valid HTTP(S) URL' using errcode = '22023';
   end if;
 
-  if p_topic_id is not null and not exists (
-    select 1
-    from public.topics t
-    join public.modules m on m.id = t.module_id
-    where t.id = p_topic_id
-      and t.status = 'published'
-      and t.published_at is not null
-      and m.is_active is true
-  ) then
-    raise exception 'Selected topic is not published or active' using errcode = '22023';
-  end if;
-
   select * into v_meeting
   from public.meetings
   where id = p_meeting_id
@@ -74,6 +62,19 @@ begin
 
   if not found then
     raise exception 'Schedule not found' using errcode = 'P0002';
+  end if;
+
+  if p_topic_id is not null and not exists (
+    select 1
+    from public.topics t
+    join public.modules m on m.id = t.module_id
+    where t.id = p_topic_id
+      and t.module_id = v_meeting.module_id
+      and t.status = 'published'
+      and t.published_at is not null
+      and m.is_active is true
+  ) then
+    raise exception 'Selected topic must be published in this meeting module' using errcode = '22023';
   end if;
   if v_meeting.completion_status <> 'scheduled' then
     raise exception 'Only scheduled meetings can be edited' using errcode = '55000';
