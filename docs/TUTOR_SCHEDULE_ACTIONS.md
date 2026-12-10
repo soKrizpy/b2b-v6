@@ -19,7 +19,7 @@ The Tutor dashboard's existing "Jadwal kelas hari ini" cards now provide four sc
 - Only `scheduled` meetings without recorded attendance can be edited or archived.
 - Historical rows are not hard-deleted.
 - Topic viewer verifies meeting ownership, topic publication, and active module status. It uses `sanitizeStudentLessonContent`, which excludes the formal Quiz payload and strips answer-key fields from lesson nodes.
-- The dashboard's Buka topik action releases to all eligible attendees in one idempotent batch upsert, persisted through the existing release-event table. Students without an active Begin to Scratch module assignment are skipped. The class room retains its per-student release control. Unlock is access only: it does not mark lesson progress complete.
+- The dashboard's Buka topik action releases to all eligible attendees in one idempotent batch upsert, persisted through the existing release-event table. Students without an active assignment for the meeting's module are skipped. The class room retains its per-student release control. Unlock is access only: it does not mark lesson progress complete.
 
 ## Database migration
 
