@@ -3264,3 +3264,41 @@ body:has(.v6-auth-main){min-height:100dvh;background:linear-gradient(135deg,#dce
 .v6-auth-main:has(input[type="password"]:focus) .v6-mascot-smile{opacity:.35;transform:translateY(4px) scaleX(.7)}
 .v6-auth-main:has(input:not([type="password"]):focus) .v6-mascot-hands{opacity:.45;transform:translateY(-5px)}
 @media(prefers-reduced-motion:reduce){.v6-mascot-eye,.v6-mascot-smile,.v6-mascot-hands{transition:none}.v6-btn.is-loading::before{animation:none}}
+
+
+/* Student header identity and persistent top navigation. */
+.student-topbar { position:sticky; top:0; z-index:100; min-height:68px; gap:18px; color:var(--text-primary,#172033); box-shadow:0 3px 14px rgba(15,23,42,.045); }
+.student-topbar-identity { display:flex; min-width:0; align-items:center; gap:16px; }
+.student-topbar .student-brand { flex:0 0 auto; align-items:center; gap:8px; padding:0; }
+.student-topbar .student-brand img { display:block; width:30px; height:30px; object-fit:contain; }
+.student-topbar .student-brand-mark { width:30px; height:30px; border-radius:9px; font-size:12px; }
+.student-topbar .student-brand-copy { display:block; }
+.student-topbar .student-brand strong { color:var(--text-primary,#172033); font-size:14px; line-height:1.2; }
+.student-topbar .student-brand small { margin-top:2px; font-size:8px; line-height:1.2; }
+.student-topbar-divider { width:1px; height:30px; flex:0 0 1px; background:var(--border,#e2e8f0); }
+.student-topbar-title { color:var(--text-primary,#172033); font-size:13px; font-weight:750; white-space:nowrap; }
+.student-topbar .workspace-topbar-tools { display:flex; align-items:center; gap:14px; }
+@media(max-width:900px) { .student-topbar { min-height:64px; } .student-topbar-identity { gap:12px; } }
+@media(max-width:680px) {
+ .student-sidebar { padding:10px 12px 8px; }
+ .student-topbar { min-height:58px; padding-inline:14px; gap:8px; }
+ .student-topbar-identity { gap:9px; }
+ .student-topbar .student-brand { gap:6px; }
+ .student-topbar .student-brand img,.student-topbar .student-brand-mark { width:27px; height:27px; }
+ .student-topbar .student-brand strong { font-size:12px; }
+ .student-topbar .student-brand small { font-size:7px; letter-spacing:.09em; }
+ .student-topbar-title { font-size:12px; }
+ .student-topbar-divider { height:25px; }
+ .student-topbar .workspace-topbar-tools { gap:8px; }
+ .student-topbar .workspace-topbar-tools > span { display:none; }
+}
+@media(max-width:390px) {
+ .student-topbar { padding-inline:10px; }
+ .student-topbar-identity { gap:7px; }
+ .student-topbar .student-brand { gap:5px; }
+ .student-topbar .student-brand img { width:24px; height:24px; }
+ .student-topbar .student-brand-mark { display:none; }
+ .student-topbar .student-brand strong { font-size:11px; }
+ .student-topbar .student-brand small { font-size:6px; }
+ .student-topbar-title { font-size:11px; }
+}
