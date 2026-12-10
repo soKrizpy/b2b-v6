@@ -1975,3 +1975,11 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - Hapus menggunakan endpoint Admin yang sudah ada dan mengarsipkan jadwal (soft delete); sesi final atau yang sudah memiliki presensi tetap terkunci.
 - Edit membuka kalender pada bulan terkait dan langsung membuka formulir jadwal yang dipilih.
 - Tombol Masuk dan Buka topik ditampilkan nonaktif bila link/topik belum ditetapkan. Implementasi berada di branch preview; tidak mengubah Supabase, Auth, MPIN, main, atau Production.
+
+
+## 2026-12-10 — Tutor dashboard schedule actions
+- Added direct **Masuk**, **Buka topik**, **Edit**, and **Hapus** actions to today's Tutor schedule cards. The topic viewer is restricted to the Tutor who owns the meeting and sanitizes lesson content so the formal Quiz payload/answer keys are not exposed.
+- Tutor edit is limited to class title, date/time, duration, meeting URL, and selected topic. Tutor assignment and attendee list remain unchanged. Database RPCs enforce ownership, scheduled status, no recorded attendance, and optimistic version checks; deletion is a soft archive.
+- Topic viewing does not unlock Quest Map nodes or mark progress complete. The existing per-student Tutor release action remains the only unlock mechanism.
+- Added migration `supabase/migrations/20261210190000_tutor_schedule_crud.sql` and API route tests. The migration is committed to `preview` only and has **not** been applied to Supabase. Route tests, TypeScript, full CI, Preview deployment, and browser acceptance remain pending. No `main`, Production, or live Supabase changes.
+- Details: `docs/TUTOR_SCHEDULE_ACTIONS.md`.
