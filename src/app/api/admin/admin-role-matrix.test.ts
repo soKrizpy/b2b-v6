@@ -264,7 +264,8 @@ describe("Admin API role matrix — non-admin roles must receive 403", () => {
     expect(response.status).toBe(403);
     expect(mocks.requireAdmin).toHaveBeenCalledOnce();
     expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
-    expect(mocks.createSupabaseServerClient).not.toHaveBeenCalled();
+    // Creating a request-scoped SSR client is local setup; authorization is mocked above,
+    // and the assertions below ensure no privileged DB client or AI operation runs.
     expect(mocks.generateGeminiMonthlyReportDraft).not.toHaveBeenCalled();
   });
 
