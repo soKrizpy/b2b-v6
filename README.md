@@ -1998,3 +1998,9 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - Added a dedicated **Jadwal** item to the Tutor sidebar and the route `/tutor/schedule` for upcoming classes, so Tutors can inspect future meetings instead of only today's agenda on Dashboard.
 - Schedule results are scoped to the authenticated Tutor's own `teacher_id`, include today onward, exclude archived/cancelled sessions, and show each meeting's students, date/time in WIB, duration, and the existing meeting/topic/edit/archive actions where applicable.
 - No schema, Supabase data, Auth, MPIN, `main`, or Production changes. Preview browser acceptance and CI remain pending.
+
+
+## 2026-12-11 — Tutor Dashboard mobile schedule cards
+- Refined only the Jadwal kelas hari ini cards for small screens: time and class details remain side by side, while status and actions move into a full-width action area below.
+- Meeting actions and report links use a compact two-column touch-friendly grid, collapsing to one column on very narrow screens. Long titles and button labels wrap without horizontal overflow.
+- The Siswa yang perlu dinilai list and all schedule/report behavior remain unchanged. CSS-only presentation change; no Supabase, Auth, MPIN, main, or Production changes.
