@@ -1506,7 +1506,7 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - [x] Tutor dashboard shows only the authenticated Tutor's classes for the current Jakarta date and exposes Masuk, Buka topik, Edit, and Hapus actions.
 - [x] Tutor update/archive RPCs enforce Tutor ownership, scheduled status, no recorded attendance, optimistic versioning, and soft deletion. Migration `20261210145622_tutor_schedule_crud.sql` is applied to the existing approved Supabase project and verified.
 - [ ] Verify all four Tutor card actions in a live Preview session authenticated as Tutor; the connected browser has not yet been switched from Admin.
-- [ ] Add atomic multi-session course creation after owner confirms recurrence cadence and exception policy. Every generated session remains a separate meeting row with independent attendance/report/topic-release/billing lifecycle. Do not use sequential client-side POST requests as a substitute for an atomic transaction.
+- [ ] Add atomic multi-session course creation using the weekly same-weekday/time default. Every generated session remains a separate meeting row with independent attendance/report/topic-release/billing lifecycle. Any Tutor/student conflict rejects the whole series; do not silently skip or move dates. Do not use sequential client-side POST requests as a substitute for an atomic transaction.
 - **Production/main gate:** no merge, production deployment, or production-domain change is included.
 
 
