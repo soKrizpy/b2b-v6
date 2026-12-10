@@ -1506,15 +1506,15 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - [x] Tutor dashboard shows only the authenticated Tutor's classes for the current Jakarta date and exposes Masuk, Buka topik, Edit, and Hapus actions.
 - [x] Tutor update/archive RPCs enforce Tutor ownership, scheduled status, no recorded attendance, optimistic versioning, and soft deletion. Migration `20261210145622_tutor_schedule_crud.sql` is applied to the existing approved Supabase project and verified.
 - [ ] Verify all four Tutor card actions in a live Preview session authenticated as Tutor; the connected browser has not yet been switched from Admin.
-- [x] Implement Admin weekly group-series creation in Preview source: 2–52 sessions, same weekday/time every seven days, one Tutor, and the same 1–20 selected students in every session. One atomic RPC creates independent meeting rows and attendee links; Tutor/student conflict rejects the entire series and reports the date. Migration `20261210170000_admin_weekly_group_series.sql` is committed but not applied to live Supabase.
+- [x] Implement Admin weekly group-series creation in Preview source: 2–52 sessions, same weekday/time every seven days, one Tutor, and the same 1–20 selected students in every session. One atomic RPC creates independent meeting rows and attendee links; Tutor/student conflict rejects the entire series and reports the date. Migration source `20261210164844_admin_weekly_group_series.sql` is committed and applied to the approved Supabase project (history version `20261210164844`).
 - **Production/main gate:** no merge, production deployment, or production-domain change is included.
 
 
 ### Stage 7 schedule-series discovery — 2026-12-10 (historical; superseded by implementation below)
 - Discovery confirmed that the legacy 16-session RPC is one-student/one-Tutor and topic-progression-specific; it is not suitable for shared Admin group classes.
 - At discovery time, the Admin weekly group-series RPC/API/UI had not yet been implemented. The source implementation is now recorded in the Stage 7 schedule-management checkpoint above.
-- The new migration remains source-only and has not been applied to live Supabase. CI and Preview/browser acceptance are tracked separately.
+- The migration has since been applied to live Supabase with owner approval. CI and Preview/browser acceptance remain separate verification gates.
 
 
 - [x] Added an isolated PostgreSQL 17 fixture and smoke test for weekly group-series creation, shared student associations, session numbering, link/topic propagation, conflict-date reporting, and all-or-nothing rollback.
-- [ ] Await the CI run for the exact latest Preview commit; only mark the schedule-series slice verified if TypeScript, unit tests, build, and the new isolated PostgreSQL smoke all pass.
+- [ ] Await final CI on the latest Preview commit; TypeScript, unit tests, and the isolated PostgreSQL migration smoke have passed on the preceding CI run. Production build and E2E remain pending.
