@@ -2032,3 +2032,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Live Tutor UI acceptance remains open: the connected browser is on Admin calendar, so sign in as Tutor on Preview and verify all four card actions without mutating a real schedule.
 - Remaining enhancement: Admin bulk-create of a course series by session count. Each session must remain an independent `meetings` row, created atomically; don't implement a client-side loop of independent POSTs because it can leave partial series. Confirm weekly/biweekly/custom recurrence and holiday/conflict policy before final schema/API decisions.
 - Continue on `preview` only. No merge to `main`, Production deploy, or production-domain changes.
+
+
+## Schedule management follow-up — 2026-12-10
+- Read docs/SCHEDULE_MANAGEMENT.md before changing the Admin calendar or schedule RPCs.
+- Existing Admin calendar source creates one shared meeting per submission (1–20 students), with optional published topic and general HTTP(S) link. Tutor dashboard actions remain separately scoped to Tutor-owned meetings.
+- Read-only live schema inspection found session_count, series_id, session_number, and a legacy recurring RPC. The legacy RPC is restricted to 16 sessions for one student/Tutor and maps the active module's 16 topics; it is not reusable as-is for Admin group series.
+- Desired Admin enhancement: same weekday/time weekly, selected count, same Tutor/student group/duration/link/topic per generated meeting; each meeting independent; all-or-nothing DB transaction; no auto-skipping conflicts.
+- No series RPC or migration has been applied remotely. Keep work on preview; no main, Production, or existing schedule data changes.
