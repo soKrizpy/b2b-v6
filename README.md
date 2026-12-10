@@ -1,4 +1,4 @@
-# Bits2Bytes v5
+# Bits2Bytes v6
 
 > A structured coding-learning platform for children and teenagers, built around **Learn → Practice → Create → Level Up**.
 
