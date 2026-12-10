@@ -1431,7 +1431,7 @@ Avoid or minimize:
 - Edit/archive is blocked for non-scheduled meetings and meetings with recorded attendance. Updates use optimistic `version` checks. Delete is a soft archive; historical meetings and attendance are retained.
 - Admin schedule CRUD baseline: `20261206020207_admin_schedule_calendar_crud.sql`, followed by the security-wrapper/grant migrations `20261206020431_harden_admin_schedule_rpc_wrappers.sql` and `20261206020556_grant_admin_schedule_private_rpc_wrappers.sql`.
 - Tutor update/archive RPC migration: `20261210145622_tutor_schedule_crud.sql`. This migration was applied to the existing approved Supabase project; its migration history and transactional CRUD/authorization behavior were verified. The source filename matches the recorded remote migration version.
-- **Not yet implemented:** create a course series in one operation (e.g. 16 weekly sessions) with a per-session sequence number and a safe all-or-nothing database transaction. The existing calendar creates one meeting per submission; do not imply a session-count feature exists yet.
+- **Implemented in Preview source:** Admin can request 2–52 weekly sessions for one Tutor and the same selected group of 1–20 students. The new additive RPC creates all independent meeting rows atomically and rejects the entire series on a Tutor/student conflict. Count 1 still uses the existing single-meeting flow. Migration `20261210170000_admin_weekly_group_series.sql` is committed but **not applied** to the live Supabase project.
 - See `docs/TUTOR_SCHEDULE_ACTIONS.md` and `docs/SCHEDULE_MANAGEMENT.md` for detailed behavior and remaining work.
 
 
