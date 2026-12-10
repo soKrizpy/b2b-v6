@@ -184,6 +184,12 @@ jobs:
       - name: Verify Stage 7 meeting lifecycle and Final Boss seed
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage7_operations_smoke.sql
 
+      - name: Apply Tutor schedule CRUD migration
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261210190000_tutor_schedule_crud.sql
+
+      - name: Verify Tutor schedule ownership, attendance lock, versioning, and soft delete
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/tutor_schedule_crud_smoke.sql
+
       - name: Apply Stage 7 invoice and monthly report migrations
         run: |
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205120000_harden_draft_invoice_edit_rules.sql
