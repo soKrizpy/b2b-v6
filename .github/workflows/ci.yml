@@ -210,7 +210,7 @@ jobs:
         run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/tests/admin_weekly_group_series_fixture.sql
 
       - name: Apply Admin weekly group-series migration
-        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261210170000_admin_weekly_group_series.sql
+        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261210164844_admin_weekly_group_series.sql
 
       - name: Verify Admin weekly group-series atomicity and conflict rollback
         run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/tests/admin_weekly_group_series_smoke.sql
