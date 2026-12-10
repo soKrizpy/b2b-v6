@@ -2045,11 +2045,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 ## 2026-12-10 — Admin weekly group-series implementation handoff
 
 - Source implementation is committed on `preview`: Admin form count 1 keeps the original single meeting; counts 2–52 call `admin_create_weekly_group_series` once for a shared weekly series (same weekday/time, Tutor, and selected 1–20 students).
-- New migration: `supabase/migrations/20261210170000_admin_weekly_group_series.sql`. It reuses `meetings` and `meeting_students`, with `series_id`, `session_number`, and `session_count`; no new table is introduced.
+- Migration: `supabase/migrations/20261210164844_admin_weekly_group_series.sql`. It reuses `meetings` and `meeting_students`, with `series_id`, `session_number`, and `session_count`; no new table is introduced.
 - Atomic RPC validates the Admin actor, Tutor/students, optional topic/link, and every weekly slot. It takes the existing Tutor/student advisory locks and rejects the whole transaction on any conflict, returning the conflicting Jakarta date.
 - Added API regression tests for the one-RPC group-series path and conflict-date response.
-- **Not yet verified:** GitHub CI (typecheck/unit tests/build/disposable PostgreSQL smoke), live Supabase migration application, Preview deployment, and authenticated Admin/Tutor/Student browser acceptance.
-- Migration is committed only; do not apply it to the live Supabase project without separate explicit approval. `main`, Production, and existing meeting records remain untouched.
+- **Verified:** the migration is applied to the approved Supabase project; public/private RPC existence and grants are confirmed; security/performance advisors were checked. TypeScript, unit tests, and disposable PostgreSQL migration smoke passed on the preceding CI run. **Pending:** final CI, Preview deployment READY, and authenticated Admin/Tutor/Student browser acceptance.
+- Migration was applied only after explicit owner approval. Do not repeat it. `main`, Production, and existing meeting records remain untouched.
 
 
 - Added isolated PostgreSQL fixture/smoke files: `supabase/tests/admin_weekly_group_series_fixture.sql` and `supabase/tests/admin_weekly_group_series_smoke.sql`. Updated `.github/workflows/ci.yml` to create a separate disposable database, apply the new migration, and verify weekly cadence, group attendee fan-out, and conflict rollback. Await the latest CI result; do not assume it passed.
