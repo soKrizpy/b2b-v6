@@ -187,6 +187,7 @@ Roadmap rinci dan acceptance criteria: `docs/ROADMAP.md`.
 | `docs/DECISION_LOG.md` | Keputusan penting, alasan, tanggal, dan status |
 | `docs/ROADMAP.md` | Tahapan, prioritas, dan acceptance criteria |
 | `docs/AI_HANDOFF.md` | Catatan serah-terima lintas ChatGPT, Kiro, dan Antigravity |
+| `docs/SCHEDULE_MANAGEMENT.md` | Kontrak kalender Admin, recurring series, validasi, dan status verifikasi jadwal |
 | `docs/LEGACY_AUDIT_2026-12-01.md` | Hasil audit read-only Supabase dan Vercel lama |
 
 Instruksi ini sengaja diringkas di README agar semua kontributor langsung melihat aturan terpenting. Dokumen teknis memperluasnya dan tidak boleh bertentangan dengan README.
