@@ -12,7 +12,7 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
     if (error instanceof AuthorizationError) redirect("/admin/login");
     throw error;
   }
-  const params = await (props?.searchParams ?? Promise.resolve({}));
+  const params: { topicId?: string } = await (props?.searchParams ?? Promise.resolve({}));
   const requestedTopicId = Number(params.topicId);
   const admin = createSupabaseAdminClient();
   const { data, error } = await admin.from("topics")
