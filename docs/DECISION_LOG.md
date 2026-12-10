@@ -42,3 +42,13 @@
 - Supabase ref yang dipertahankan adalah `enfqoofluceqrlcjemfu`; domain yang dipertahankan adalah `https://bits2bytes.vercel.app`. Tidak dibuat project Supabase/Vercel pengganti dan tidak ada perubahan linkage, domain, schema, migrasi remote, atau data Supabase.
 - Delapan file Fase 6 yang diminta telah diverifikasi sudah ada pada `preview`; tidak dibuat ulang.
 - Catatan ini hanya mendokumentasikan keputusan. Status typecheck, unit test, build, migration smoke, E2E, dan Preview harus mengikuti hasil CI/deployment yang benar-benar diamati untuk commit terbaru. E2E pada workflow saat ini hanya berjalan untuk `pull_request`, bukan push ke `preview`; `ci.yml` tidak diubah.
+
+
+## 2026-12-10 — Schedule management consolidation
+
+- Treat `main`'s Admin monthly calendar and CRUD workflow as the reference interaction model, while retaining the newer `preview` integration for general meeting URLs, published Lesson Engine topics, Tutor-owned edit/archive actions, and explicit topic release.
+- Admin remains the central calendar manager. Tutor dashboard cards remain limited to the authenticated Tutor's own meetings on the current Jakarta date. Student views remain limited to assigned meetings.
+- Schedule mutations must preserve per-meeting records, server-side role/ownership checks, attendance/final-status locks, optimistic version checks, and soft deletion.
+- A multi-session course-creation feature is a separate enhancement. It must create independent meeting records atomically; no partial series may remain if one generated session fails validation. Each meeting must retain independent attendance, report, topic-release, and billing lifecycle.
+- Recurrence interval and handling of dates that conflict with holidays/other sessions require owner confirmation before finalizing the series form. No series schema or RPC is authorized by this decision-log entry alone.
+- Tutor schedule migration `20261210145622_tutor_schedule_crud.sql` is applied to the existing approved Supabase project and its remote migration version was verified. No production deployment or `main` change.
