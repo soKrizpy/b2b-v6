@@ -3,7 +3,7 @@ import { AuthorizationError } from "@/lib/auth/require-admin";
 
 const mocks = vi.hoisted(() => ({
   requireAdmin: vi.fn(),
-  listAdminMeetings: vi.fn(),
+  getAdminScheduleCalendar: vi.fn(),
   countAdminStudents: vi.fn(),
   getAdminOverviewSummary: vi.fn(),
   redirect: vi.fn((path: string) => { throw new Error("REDIRECT:" + path); }),
@@ -12,7 +12,7 @@ vi.mock("@/lib/auth/require-admin", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/auth/require-admin")>();
   return { ...actual, requireAdmin: mocks.requireAdmin };
 });
-vi.mock("@/lib/admin/meeting-list", () => ({ listAdminMeetings: mocks.listAdminMeetings }));
+vi.mock("@/lib/admin/schedule-calendar", () => ({ getAdminScheduleCalendar: mocks.getAdminScheduleCalendar }));
 vi.mock("@/lib/admin/list-students", () => ({ countAdminStudents: mocks.countAdminStudents }));
 vi.mock("@/lib/admin/overview-summary", () => ({ getAdminOverviewSummary: mocks.getAdminOverviewSummary }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
@@ -20,10 +20,14 @@ vi.mock("next/link", () => ({ default: "a" }));
 
 import AdminOverviewPage from "./page";
 
+const today = () => new Intl.DateTimeFormat("sv-SE", {
+  timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit",
+}).format(new Date());
+
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.requireAdmin.mockResolvedValue({ user: { id: "admin-1" } });
-  mocks.listAdminMeetings.mockResolvedValue({ meetings: [], total: 0, page: 1, pageSize: 20 });
+  mocks.getAdminScheduleCalendar.mockResolvedValue({ events: [], tutors: [], students: [], topics: [] });
   mocks.countAdminStudents.mockResolvedValue(12);
   mocks.getAdminOverviewSummary.mockResolvedValue({
     weeklySessions: 7,
@@ -36,10 +40,11 @@ describe("Admin default Overview", () => {
   it.each([401, 403])("redirects unauthorized status %i before loading overview data", async (status) => {
     mocks.requireAdmin.mockRejectedValue(new AuthorizationError("Unauthorized", status as 401 | 403));
     await expect(AdminOverviewPage()).rejects.toThrow("REDIRECT:/admin/login");
-    expect(mocks.listAdminMeetings).not.toHaveBeenCalled();
+    expect(mocks.getAdminScheduleCalendar).not.toHaveBeenCalled();
     expect(mocks.countAdminStudents).not.toHaveBeenCalled();
     expect(mocks.getAdminOverviewSummary).not.toHaveBeenCalled();
   });
+
   it("shows all four key summary cards and the empty state when there are no classes today", async () => {
     const page = await AdminOverviewPage();
     const rendered = JSON.stringify(page);
@@ -53,22 +58,47 @@ describe("Admin default Overview", () => {
     expect(rendered).toContain("4");
     expect(rendered).toContain("Kelas hari ini");
     expect(rendered).toContain("Tidak ada kelas hari ini.");
-    expect(mocks.listAdminMeetings).toHaveBeenCalledWith(expect.objectContaining({ page: 1 }));
+    expect(mocks.getAdminScheduleCalendar).toHaveBeenCalledWith(today().slice(0, 7));
     expect(mocks.countAdminStudents).toHaveBeenCalledOnce();
     expect(mocks.getAdminOverviewSummary).toHaveBeenCalledOnce();
   });
-  it("renders only today's class data with Tutor and student names", async () => {
-    mocks.listAdminMeetings.mockResolvedValue({
-      meetings: [{ id: 42, title: "Scratch Class", meetingDate: "2026-12-06T03:00:00Z", completionStatus: "scheduled", durationMinutes: 60, version: 1, tutorName: "Rifki", students: [{ id: "student-1", meetingStudentId: 3, name: "Joni", attendanceStatus: "", attendanceRecordedAt: null }] }],
-      total: 1, page: 1, pageSize: 20,
+
+  it("renders today's class data, Tutor, students, and quick actions", async () => {
+    mocks.getAdminScheduleCalendar.mockResolvedValue({
+      events: [{
+        id: 42, title: "Scratch Class", meetingDate: today() + "T12:00:00+07:00",
+        durationMinutes: 60, teacherId: "teacher-1", tutorName: "Rifki",
+        studentIds: ["student-1"], studentNames: ["Joni"], topicId: 9,
+        topicTitle: "Gerak dan Suara", linkUrl: "https://meet.google.com/example",
+        status: "scheduled", version: 1, hasAttendance: false,
+      }],
+      tutors: [], students: [], topics: [],
     });
     const page = await AdminOverviewPage();
     const rendered = JSON.stringify(page);
     expect(rendered).toContain("Scratch Class");
     expect(rendered).toContain("Rifki");
     expect(rendered).toContain("Joni");
+    expect(rendered).toContain("Gerak dan Suara");
+    expect(rendered).toContain("OverviewMeetingActions");
     expect(rendered).not.toContain("Semua jadwal");
   });
+
+  it("filters out classes that are not scheduled for today", async () => {
+    mocks.getAdminScheduleCalendar.mockResolvedValue({
+      events: [{
+        id: 43, title: "Besok", meetingDate: "2099-12-11T12:00:00+07:00",
+        durationMinutes: 60, teacherId: null, tutorName: "Belum ditentukan",
+        studentIds: [], studentNames: [], topicId: null, topicTitle: null,
+        linkUrl: null, status: "scheduled", version: 1, hasAttendance: false,
+      }],
+      tutors: [], students: [], topics: [],
+    });
+    const page = await AdminOverviewPage();
+    expect(JSON.stringify(page)).not.toContain("Besok");
+    expect(JSON.stringify(page)).toContain("Tidak ada kelas hari ini.");
+  });
+
   it("propagates authorization infrastructure failures", async () => {
     mocks.requireAdmin.mockRejectedValue(new Error("profile lookup failed"));
     await expect(AdminOverviewPage()).rejects.toThrow("profile lookup failed");
