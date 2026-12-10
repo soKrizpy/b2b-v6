@@ -236,3 +236,7 @@ revoke all on function private.admin_create_weekly_group_series(text,timestamptz
 grant execute on function private.admin_create_weekly_group_series(text,timestamptz,integer,integer,uuid,uuid[],text,bigint) to authenticated;
 revoke all on function public.admin_create_weekly_group_series(text,timestamptz,integer,integer,uuid,uuid[],text,bigint) from public, anon;
 grant execute on function public.admin_create_weekly_group_series(text,timestamptz,integer,integer,uuid,uuid[],text,bigint) to authenticated;
+
+-- The private SECURITY DEFINER implementation is callable only through the authenticated wrapper.
+revoke all on function private.admin_create_scheduled_meeting_impl(text,timestamptz,integer,uuid,uuid[],text,bigint) from public, anon, authenticated;
+grant execute on function private.admin_create_scheduled_meeting_impl(text,timestamptz,integer,uuid,uuid[],text,bigint) to authenticated;
