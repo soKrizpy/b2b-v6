@@ -1992,3 +1992,9 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - Post-apply verification confirmed both RPCs exist, authenticated execution is granted, and anonymous execution is denied. The Supabase advisor scan also surfaced existing unrelated findings; no unrelated advisor finding was changed.
 - Latest CI and Preview/browser acceptance remain pending. `main`, Production, and existing meeting data were not changed.
 - Details: `docs/SCHEDULE_MANAGEMENT.md`.
+
+
+## 2026-12-11 — Tutor schedule workspace
+- Added a dedicated **Jadwal** item to the Tutor sidebar and the route `/tutor/schedule` for upcoming classes, so Tutors can inspect future meetings instead of only today's agenda on Dashboard.
+- Schedule results are scoped to the authenticated Tutor's own `teacher_id`, include today onward, exclude archived/cancelled sessions, and show each meeting's students, date/time in WIB, duration, and the existing meeting/topic/edit/archive actions where applicable.
+- No schema, Supabase data, Auth, MPIN, `main`, or Production changes. Preview browser acceptance and CI remain pending.
