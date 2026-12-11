@@ -122,7 +122,18 @@ describe("getReleasedTopicWorkspace", () => {
     expect(mocks.calls.find((entry) => entry.table === "student_modules")?.calls).toContainEqual(["eq", "module_id", 11]);
   });
 
-  it("allows the same released topic to be reopened repeatedly without changing saved progress", async () => {\n    const firstVisit = await getReleasedTopicWorkspace("student-a", 101);\n    mocks.topicReads = 0;\n    const secondVisit = await getReleasedTopicWorkspace("student-a", 101);\n\n    expect(firstVisit?.topic).toEqual(secondVisit?.topic);\n    expect(firstVisit?.stages).toEqual(secondVisit?.stages);\n    expect(firstVisit?.submission).toEqual(secondVisit?.submission);\n    expect(mocks.calls.filter((entry) => entry.table === "stage3_test_student_topic_stage_progress")).toHaveLength(2);\n  });\n\n  it("blocks direct workspace access to a topic that the Tutor has not released", async () => {
+  it("allows the same released topic to be reopened repeatedly without changing saved progress", async () => {
+    const firstVisit = await getReleasedTopicWorkspace("student-a", 101);
+    mocks.topicReads = 0;
+    const secondVisit = await getReleasedTopicWorkspace("student-a", 101);
+
+    expect(firstVisit?.topic).toEqual(secondVisit?.topic);
+    expect(firstVisit?.stages).toEqual(secondVisit?.stages);
+    expect(firstVisit?.submission).toEqual(secondVisit?.submission);
+    expect(mocks.calls.filter((entry) => entry.table === "stage3_test_student_topic_stage_progress")).toHaveLength(2);
+  });
+
+  it("blocks direct workspace access to a topic that the Tutor has not released", async () => {
     mocks.released = false;
 
     await expect(getReleasedTopicWorkspace("student-a", 101)).resolves.toBeNull();
