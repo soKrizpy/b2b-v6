@@ -2054,3 +2054,9 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - Existing meetings are not bulk-modified. Admin can edit a scheduled meeting and choose its published topic; saving the schedule will cause the trigger to populate the module relation. Meetings with no topic remain unlinked until Admin explicitly selects one.
 - CI now includes a disposable PostgreSQL smoke test for module derivation on insert/update and rejection of inactive-module topics. The migration is committed to Preview but has NOT been applied to the shared Supabase project.
 - Final Boss remains limited to Begin to Scratch because additional modules do not yet have their own assessment mapping. No main, Production, deployment, live DB data, or Auth accounts were changed.
+
+
+## Scheduled lesson preview behavior
+
+- Admin's schedule **Buka topik** action opens the selected topic in the Admin lesson editor in a new browser tab.
+- Tutor's schedule **Buka topik** action opens the selected class material in a new tab and independently requests the existing Tutor topic-release action for the enrolled students. Opening the material and releasing student access remain distinct effects; student access is still enforced by the server-side release event.
