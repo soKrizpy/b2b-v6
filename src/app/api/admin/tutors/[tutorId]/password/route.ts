@@ -43,12 +43,13 @@ export async function PUT(request:Request,context:{params:Promise<{tutorId:strin
   if(storeError||stored!==true)return json(503,{error:"Password terenkripsi belum dapat disimpan."});
   const {error:authError}=await admin.auth.admin.updateUserById(tutorId,{password});
   if(authError){
-    if(oldEnvelope){
-      await admin.rpc("admin_update_tutor_password_v1",{p_tutor_id:tutorId,p_actor_id:user.id,p_envelope:oldEnvelope});
-    }else{
-      await admin.rpc("admin_delete_tutor_password_v1",{p_tutor_id:tutorId,p_actor_id:user.id});
+    const rollback=oldEnvelope
+      ? await admin.rpc("admin_update_tutor_password_v1",{p_tutor_id:tutorId,p_actor_id:user.id,p_envelope:oldEnvelope})
+      : await admin.rpc("admin_delete_tutor_password_v1",{p_tutor_id:tutorId,p_actor_id:user.id});
+    if(rollback.error || rollback.data!==true){
+      return json(503,{error:"Password login gagal diperbarui dan sinkronisasi kredensial perlu pemeriksaan Admin."});
     }
-    return json(503,{error:"Password login gagal diperbarui. Penyimpanan terenkripsi dikembalikan ke kondisi sebelumnya."});
+    return json(503,{error:"Password login gagal diperbarui. Data terenkripsi berhasil dikembalikan ke kondisi sebelumnya."});
   }
   return json(200,{success:true,tutorId});
  }catch(error){if(error instanceof AuthorizationError)return json(error.status,{error:"Akses Admin diperlukan."});return json(503,{error:"Password Tutor belum dapat diperbarui."});}
