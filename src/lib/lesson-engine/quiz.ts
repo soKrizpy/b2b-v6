@@ -9,7 +9,7 @@ import {
   QUIZ_OPTION_COUNT,
   QUIZ_QUESTION_COUNT,
 } from "@/lib/constants/curriculum";
-import { getReleasedBeginToScratchTopicIds } from "@/lib/lesson-engine/student";
+import { getReleasedTopicIdsForTopic } from "@/lib/lesson-engine/student";
 import { isCompleteTutorReport } from "@/lib/lesson-engine/report-validation";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 
@@ -50,7 +50,7 @@ function fail(message: string): never {
 
 export async function getStudentQuizData(studentId: string, topicId: number) {
   if (!Number.isSafeInteger(topicId) || topicId <= 0) return null;
-  const releasedIds = await getReleasedBeginToScratchTopicIds(studentId);
+  const releasedIds = await getReleasedTopicIdsForTopic(studentId);
   if (!releasedIds.includes(topicId)) return null;
 
   const admin = createSupabaseAdminClient();
