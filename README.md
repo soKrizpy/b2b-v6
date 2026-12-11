@@ -2060,3 +2060,17 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 
 - Admin's schedule **Buka topik** action opens the selected topic in the Admin lesson editor in a new browser tab.
 - Tutor's schedule **Buka topik** action opens the selected class material in a new tab and independently requests the existing Tutor topic-release action for the enrolled students. Opening the material and releasing student access remain distinct effects; student access is still enforced by the server-side release event.
+
+
+## 2026-12-11 — Keputusan akses berulang Quest Map dan alur Buka Topik
+
+Keputusan pemilik proyek untuk alur rilis topik Admin/Tutor dan akses siswa:
+
+- Tombol **Buka Topik** pada jadwal Admin maupun Tutor harus menjalankan dua hasil dalam satu interaksi: membuka materi/topik yang dipilih di tab browser baru untuk Admin/Tutor, sekaligus meminta server merilis topik kepada siswa yang memenuhi syarat pada jadwal tersebut.
+- Membuka materi untuk Admin/Tutor bukan rilis siswa. Rilis harus tercatat melalui operasi server terotorisasi dan tervalidasi terhadap jadwal, topik terpublikasi, modul aktif, peserta kelas, serta enrollment aktif siswa.
+- Jika rilis berhasil, node topik menjadi **Unlocked** di Quest Map siswa. Topik yang sudah Unlocked dapat dibuka dan dipelajari berkali-kali; akses tidak kedaluwarsa atau terkunci kembali karena siswa membuka, meninggalkan, atau mengunjungi ulang halaman.
+- Status akses dan status belajar berbeda: **Locked → Unlocked → In Progress → Completed**. Membuka topik tidak otomatis menyelesaikan tahap belajar; progres disimpan terpisah dan siswa dapat melanjutkan dari progres terakhir.
+- Status **Completed** hanya ditentukan oleh persyaratan penyelesaian Lesson Engine, bukan jumlah kunjungan atau tindakan membuka materi.
+- Klik berulang harus idempoten dan tidak membuat event rilis duplikat. Jika rilis gagal, UI harus menyatakan kegagalan secara jelas.
+- Untuk performa, gunakan satu operasi rilis server yang ringan dengan query terarah; jangan melakukan polling terus-menerus. Quest Map memuat atau memperbarui status saat dibuka atau diminta refresh.
+- **Status:** keputusan dan acceptance criteria disetujui; implementasi gabungan Admin + Tutor, akses berulang, dan regresi masih harus diverifikasi. Catatan perilaku lama yang menyatakan Admin hanya membuka editor adalah status historis, bukan spesifikasi akhir.
