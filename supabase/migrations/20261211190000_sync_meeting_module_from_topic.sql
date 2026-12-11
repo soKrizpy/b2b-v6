@@ -38,6 +38,41 @@ $$;
 
 revoke all on function private.sync_meeting_module_from_topic() from public, anon, authenticated;
 
+-- Keep the existing series guard aligned with the derived module value. An
+-- UPDATE that changes only topic_id must also run the series guard because the
+-- sync trigger assigns NEW.module_id before this alphabetically later trigger.
+create or replace function public.enforce_meeting_series_single_module()
+returns trigger
+language plpgsql
+set search_path = 'pg_catalog'
+as $
+begin
+  if new.series_id is not null
+     and new.module_id is not null
+     and exists (
+       select 1
+       from public.meetings existing
+       where existing.series_id = new.series_id
+         and existing.id is distinct from new.id
+         and existing.module_id is not null
+         and existing.module_id is distinct from new.module_id
+     ) then
+    raise exception 'All assigned meetings in a series must belong to the same module'
+      using errcode = 'check_violation';
+  end if;
+  return new;
+end;
+$;
+
+drop trigger if exists meetings_single_module_per_series on public.meetings;
+create trigger meetings_single_module_per_series
+before insert or update of topic_id, module_id
+on public.meetings
+for each row
+execute function public.enforce_meeting_series_single_module();
+
+revoke all on function public.enforce_meeting_series_single_module() from public, anon, authenticated;
+
 drop trigger if exists meetings_sync_module_from_topic on public.meetings;
 drop trigger if exists meetings_module_from_topic_sync on public.meetings;
 create trigger meetings_module_from_topic_sync
