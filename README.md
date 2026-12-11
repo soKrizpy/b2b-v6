@@ -2021,3 +2021,10 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - Admin, Tutor, and Student workspace logout controls remain accessible on screens up to 760px wide.
 - The existing logout button is shown as a compact floating control above the fixed bottom navigation; the same session endpoint, role redirect, error handling, and desktop sidebar placement are retained.
 - CSS-only presentation change. No Auth/session logic, Supabase data/schema, MPIN, `main`, or Production changes. Git pushes automatically created Preview deployment attempts; they were cancelled before completion at the owner's request, so no successful build or deployment was produced.
+
+
+## 2026-12-11 — Module enrollment access correction
+- Tutor enrollment requests now include the class/meeting ID and are authorized against the authenticated staff role, the meeting owner (for Tutor), and the student's attendee row. This replaces the overly restrictive global Tutor–Student assignment check for a student already present in the Tutor's own class.
+- Admin enrollment remains available from **Admin → Siswa → Edit Data Siswa** and uses the existing Admin-only student API.
+- Both paths continue to use `student_modules`; each module's Active/Paused status remains independent. No schema, Supabase data, Auth, MPIN, `main`, or Production changes.
+- GitHub CI and Preview deployment checks are pending; no manual build or deployment was requested or run.
