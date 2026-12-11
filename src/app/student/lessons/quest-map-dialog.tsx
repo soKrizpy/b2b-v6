@@ -14,7 +14,7 @@ const positions = [
 ] as const;
 
 const labels: Record<EnrolledModuleTopic["state"], string> = {
-  locked: "Terkunci", available: "Tersedia", in_progress: "Sedang dikerjakan", completed: "Selesai",
+  locked: "Terkunci", available: "Terbuka", in_progress: "Sedang dikerjakan", completed: "Selesai",
 };
 
 function IslandArtwork({ index }: { index: number }) {
@@ -131,7 +131,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
       </div> : null}
       {selected?.status === "paused" ? <div className="quest-map-empty"><h3>Modul sedang dijeda</h3><p>Peta tetap dapat dilihat, tetapi topik tidak dapat dibuka sampai modul diaktifkan kembali oleh Admin atau Tutor.</p></div> : topics.length === 0 ? <div className="quest-map-empty"><h3>Belum ada topik terbit</h3><p>Peta akan muncul setelah modul memiliki topik yang diterbitkan.</p></div> : <>
         <div className="quest-map-island-heading"><div><p className="mpin-eyebrow">DUNIA PETUALANGAN</p><h3>{isBeginToScratch ? "🌳 Scratch Archipelago" : "🏝️ Pulau Pembelajaran"}</h3><p>{topics.length} pulau · {topics.length} topik</p></div>
-          <div className="quest-map-legend"><span><i className="is-available" /> Tersedia</span><span><i className="is-progress" /> Berjalan</span><span><i className="is-completed" /> Selesai</span><span><i className="is-locked" /> Terkunci</span></div>
+          <div className="quest-map-legend"><span><i className="is-available" /> Terbuka</span><span><i className="is-progress" /> Berjalan</span><span><i className="is-completed" /> Selesai</span><span><i className="is-locked" /> Terkunci</span></div>
         </div>
         <div className="quest-map-stage quest-map-inline-stage quest-archipelago-stage" role="region" aria-label={`Peta ${selected.title} dengan ${topics.length} pulau topik`}>
           <svg className="quest-archipelago-sea" viewBox="0 0 1000 1100" preserveAspectRatio="none" aria-hidden="true">
