@@ -25,6 +25,8 @@ export default function TutorScheduleCardActions(props: Props) {
 
   async function openTopic() {
     if (!props.topicId) return;
+    // Open synchronously from the click so the browser does not block the new tab.
+    window.open(`/tutor/classes/${props.meetingId}/topic`, "_blank", "noopener,noreferrer");
     setOpening(true);
     setTopicError("");
     try {
@@ -35,7 +37,7 @@ export default function TutorScheduleCardActions(props: Props) {
       });
       const result = await response.json() as { success?: boolean; error?: string };
       if (!response.ok || !result.success) throw new Error(result.error || "Topik belum dapat dibuka.");
-      router.push(`/tutor/classes/${props.meetingId}/topic`);
+      router.refresh();
     } catch (reason) {
       setTopicError(reason instanceof Error ? reason.message : "Topik belum dapat dibuka.");
     } finally {
