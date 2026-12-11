@@ -111,7 +111,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
   const [selectedId, setSelectedId] = useState("");
   const selected = modules.find((module) => module.id === selectedId) ?? activeModules[0] ?? modules[0] ?? null;
   const isBeginToScratch = Number(selected?.id) === BEGIN_TO_SCRATCH_MODULE_ID;
-  const topics: Array<EnrolledModuleTopic | StudentQuestNode> = isBeginToScratch && questNodes.length ? questNodes : selected?.topics ?? [];
+  const topics: Array<EnrolledModuleTopic | StudentQuestNode> = selected?.id === modules.find((module) => module.status === "active")?.id && questNodes.length ? questNodes : selected?.topics ?? [];
   const mapPath = "M140 121 C235 54 340 55 430 88 S670 110 770 165 S940 270 880 374 S720 390 630 341 S390 320 290 418 S55 520 110 605 S290 700 420 627 S650 520 760 583 S960 700 880 803 S720 920 720 847 S500 800 390 880 S190 930 120 858";
 
   return <section className="quest-map-panel" aria-labelledby="quest-map-panel-title">
@@ -140,10 +140,10 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
             <path d="M0 80Q200 40 400 80T800 80T1200 80M-100 650Q100 610 300 650T700 650T1100 650" fill="none" stroke="#E2F5D8" strokeWidth="3" opacity=".3"/>
           </svg>
           <svg className="quest-map-path quest-archipelago-path" viewBox="0 0 1000 1100" preserveAspectRatio="none" aria-hidden="true"><path d={mapPath}/></svg>
-          {topics.slice(0, BEGIN_TO_SCRATCH_TOTAL_TOPICS).map((topic, index) => <Node key={topic.id} topic={topic} index={index} position={positions[index]} canNavigate={selected?.status === "active" && isBeginToScratch} />)}
+          {topics.slice(0, 16).map((topic, index) => <Node key={topic.id} topic={topic} index={index} position={positions[index % positions.length]} canNavigate={selected?.status === "active"} />)}
           {isBeginToScratch && (finalBossUnlocked && selected?.status === "active" ? <Link className="quest-boss-node is-unlocked" href="/student/lessons/final-boss" aria-label="Mulai Ujian Final Boss Begin to Scratch"><span className="quest-boss-icon">🏆</span><strong>FINAL BOSS</strong><small>Ujian modul terbuka</small></Link> : <div className="quest-boss-node is-locked"><span className="quest-boss-icon">👑</span><strong>FINAL BOSS</strong><small>Selesaikan {BEGIN_TO_SCRATCH_TOTAL_TOPICS} pulau</small></div>)}
         </div>
-        {topics.length > BEGIN_TO_SCRATCH_TOTAL_TOPICS ? <p className="quest-map-note">Peta menampilkan {BEGIN_TO_SCRATCH_TOTAL_TOPICS} pulau pertama. {topics.length - BEGIN_TO_SCRATCH_TOTAL_TOPICS} topik tambahan tersedia di panel Modul Saya.</p> : null}
+        {topics.length > 16 ? <p className="quest-map-note">Peta menampilkan 16 pulau pertama. {topics.length - 16} topik tambahan tersedia di panel Modul Saya.</p> : null}
       </>}
     </> : <div className="quest-map-empty"><h3>Belum ada modul</h3><p>Modul akan muncul setelah Admin menambahkan enrollment untukmu.</p></div>}
   </section>;
