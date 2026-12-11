@@ -1556,6 +1556,6 @@ This follow-up extends the Student Quest Map stage. Documentation does not mean 
 - [x] Before topic deletion, count references across release events, progress, submissions, quizzes, reports, meetings, reviews, and legacy/test history. Archive referenced topics; permanently delete only unreferenced topics.
 - [x] Before module deletion, count references across topics, student assignments/enrollments, meetings, certificates, assessments, and unlock records. Archive referenced modules; permanently delete only unreferenced modules.
 - [x] Add explicit confirmation controls to the Admin lesson editor; hide archived topics from the active editor list.
-- [ ] Add automated route-level regression coverage for used vs unused topic/module cases.
+- [x] Add route-level regression coverage for cross-origin rejection, archive-on-reference, and permanent deletion only when no references exist.
 - [ ] Verify final CI and authenticated Admin Preview behavior.
 - **Safety:** implementation source only on preview. No live Supabase data was changed; no deployment, main, or Production action was performed. Do not mark complete until automated and browser checks pass.
