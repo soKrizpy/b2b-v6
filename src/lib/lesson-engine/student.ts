@@ -42,7 +42,7 @@ function fail(message: string): never {
 export async function getReleasedBeginToScratchTopicIds(
   studentId: string,
   knownCurriculum?: { topicIds: number[]; moduleActive: boolean },
-  moduleId = moduleId,
+  moduleId = BEGIN_TO_SCRATCH_MODULE_ID,
 ): Promise<number[]> {
   const functionStartedAt = performance.now();
   const admin = createSupabaseAdminClient();
