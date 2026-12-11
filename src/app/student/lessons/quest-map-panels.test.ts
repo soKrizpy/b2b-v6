@@ -115,7 +115,7 @@ describe("QuestMapPanel", () => {
     expect(locked).toContain("Selesaikan seluruh 16 topik untuk membuka ujian akhir.");
     expect(locked).not.toContain('href="/student/lessons/final-boss"');
     expect(unlocked).toContain('href="/student/lessons/final-boss"');
-    expect(unlocked).toContain("Ujian modul terbuka");
+    expect(unlocked).toContain("Ujian akhir modul sudah terbuka.");
   });
 
   it("shows an explicit empty state when the student has no module enrollment", () => {
