@@ -27,6 +27,7 @@ create table public.meetings(
   meeting_date timestamptz not null,
   duration_minutes integer not null default 60,
   teacher_id uuid not null,
+  module_id bigint,
   completion_status text default 'scheduled',
   deleted_at timestamptz,
   link_url text,
