@@ -76,7 +76,7 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
       {studentIds.length === 0 ? <div className="tutor-dashboard-empty">Belum ada siswa yang ditambahkan ke kelas ini.</div> : <div className="tutor-class-student-list">
         {studentIds.map((studentId) => <article className="tutor-class-student" key={studentId}>
           <strong>{names.get(studentId) ?? "Siswa"}</strong>
-          <StudentModuleControls studentId={studentId} modules={(publishedModules ?? []).map((module) => ({
+          <StudentModuleControls meetingId={meetingId} studentId={studentId} modules={(publishedModules ?? []).map((module) => ({
             id: String(module.id), title: String(module.title), status: statusByStudent.get(studentId)?.get(String(module.id)) ?? null,
           }))} />
           {canReport && <ReleaseTopicButton meetingId={meetingId} studentId={studentId} initialReleased={releasedStudentIds.has(studentId)} />}
