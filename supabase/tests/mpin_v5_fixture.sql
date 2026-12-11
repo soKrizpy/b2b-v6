@@ -10,7 +10,8 @@ create extension pgcrypto with schema extensions;
 
 create table public.profiles (
   id uuid primary key,
-  role text not null check (role in ('admin','teacher','student'))
+  role text not null check (role in ('admin','teacher','student')),
+  email text
 );
 
 create table public.students (
@@ -32,7 +33,8 @@ values(repeat('a',64),2);
 insert into public.profiles(id,role) values
 ('00000000-0000-4000-8000-000000000001','admin'),
 ('00000000-0000-4000-8000-000000000002','student'),
-('00000000-0000-4000-8000-000000000003','student');
+('00000000-0000-4000-8000-000000000003','student'),
+('00000000-0000-4000-8000-000000000004','teacher');
 
 insert into public.students(id,whatsapp,email_or_phone) values
 ('00000000-0000-4000-8000-000000000002','081234567890',null),
