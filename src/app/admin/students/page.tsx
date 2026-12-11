@@ -90,9 +90,9 @@ export default async function AdminStudentsPage({
             <h1>Kelola Siswa</h1>
             <p>Daftar siswa aktif (maksimal {ADMIN_STUDENTS_MAX_PAGE_SIZE} siswa per halaman). Nilai MPIN tidak pernah ditampilkan di daftar ini.</p>
           </div>
-          <span className="admin-students-count">
+          <div className="admin-operations-actions"><Link className="mpin-button" href="/admin/students/new">+ Tambah Siswa</Link><span className="admin-students-count">
             {loadError ? "Data tidak tersedia" : `${total.toLocaleString("id-ID")} siswa · Hal ${page}/${totalPages}`}
-          </span>
+          </span></div>
         </header>
 
         <form method="get" action="/admin/students" className="admin-tariff-form" style={{ marginBottom: 16 }}>
