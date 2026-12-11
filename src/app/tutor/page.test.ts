@@ -60,6 +60,8 @@ beforeEach(() => {
     });
     if (table === "meeting_students") return query({ data: [{ meeting_id: 42, student_id: "student-1" }], error: null });
     if (table === "session_reports" || table === "stage3_test_session_reports") return query({ data: [], error: null });
+    if (table === "topics") return query({ data: [{ id: 10, module_id: BEGIN_TO_SCRATCH_MODULE_ID, status: "published", published_at: "2026-12-01T00:00:00Z" }], error: null });
+    if (table === "modules") return query({ data: [{ id: BEGIN_TO_SCRATCH_MODULE_ID }], error: null });
     if (table === "profiles") return query({ data: [{ id: "student-1", full_name: "Joni" }], error: null });
     throw new Error("Unexpected table: " + table);
   });
@@ -94,6 +96,6 @@ describe("Tutor dashboard server-page authorization and schedule", () => {
     expect(rendered).toContain("/tutor/reports/42/student-1");
     expect(rendered).not.toContain("/tutor/reports?meetingId=42");
     expect(mocks.requireTeacher).toHaveBeenCalledOnce();
-    expect(mocks.from).toHaveBeenCalledTimes(6);
+    expect(mocks.from).toHaveBeenCalledTimes(8);
   });
 });
