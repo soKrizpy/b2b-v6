@@ -4,6 +4,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isSameOriginRequest } from "@/lib/security/request-origin";
 import { readJsonBody } from "@/lib/security/read-json-body";
 import { encryptTutorPassword } from "@/lib/security/tutor-password-envelope";
+import { loadMpinKeyring } from "@/lib/security/mpin-envelope";
 
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -21,13 +22,14 @@ export async function POST(request:Request){
   const whatsapp=typeof body.whatsapp==="string"?body.whatsapp.trim():"";
   const password=typeof body.password==="string"?body.password:"";
   if(!fullName || fullName.length>120 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || password.length<12 || password.length>128 || (whatsapp && !/^[0-9+()\s.-]{8,24}$/.test(whatsapp))) return json(400,{error:"Nama, email, WhatsApp, atau password tidak valid. Password minimal 12 karakter."});
+  const keyring=loadMpinKeyring();
   const admin=createSupabaseAdminClient();
   const {data:created,error:createError}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{full_name:fullName,role:"teacher"}});
   if(createError || !created.user) return json(409,{error:"Akun Tutor tidak dapat dibuat. Pastikan email belum digunakan."});
   const tutorId=created.user.id;
   const {error:profileError}=await admin.from("profiles").insert({id:tutorId,full_name:fullName,email,whatsapp:whatsapp||null,role:"teacher"});
   if(profileError){await admin.auth.admin.deleteUser(tutorId);return json(503,{error:"Profil Tutor gagal dibuat; akun Auth dibatalkan."});}
-  const envelope=encryptTutorPassword({tutorId,password});
+  const envelope=encryptTutorPassword({tutorId,password,keyring});
   const {data:stored,error:storeError}=await admin.rpc("admin_update_tutor_password_v1",{p_tutor_id:tutorId,p_actor_id:user.id,p_envelope:envelope});
   if(storeError || stored!==true){await admin.from("profiles").delete().eq("id",tutorId);await admin.auth.admin.deleteUser(tutorId);return json(503,{error:"Password terenkripsi gagal disimpan; akun Tutor dibatalkan."});}
   return json(201,{success:true,tutorId});
