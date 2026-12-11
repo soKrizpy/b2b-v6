@@ -192,15 +192,15 @@ export default async function TutorHomePage() {
                     topicId={meeting.topic_id == null ? null : Number(meeting.topic_id)}
                   />
                   <div className="tutor-dashboard-class-buttons">
-                    {meeting.module_id && meeting.topic_id && meeting.students.length > 0 ? (
-                      meeting.students.map((student) => (
+                    {meeting.topicReady && meeting.students.some((student) => student.hasActiveEnrollment) ? (
+                      meeting.students.filter((student) => student.hasActiveEnrollment).map((student) => (
                         <Link key={student.id} href={"/tutor/reports/" + meeting.id + "/" + student.id} prefetch className="mpin-button">
                           Submit Laporan · {student.name}
                         </Link>
                       ))
                     ) : (
                       <span className="tutor-class-report-note">
-                        {meeting.students.length === 0 ? "Tambahkan siswa untuk membuat laporan." : "Atur modul dan topik kelas melalui Admin agar laporan dapat dibuat."}
+                        {meeting.students.length === 0 ? "Tambahkan siswa untuk membuat laporan." : meeting.topicReady ? "Siswa belum memiliki enrollment modul aktif." : "Atur modul dan topik kelas melalui Admin agar laporan dapat dibuat."}
                       </span>
                     )}
                   </div>
