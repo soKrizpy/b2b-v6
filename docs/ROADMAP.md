@@ -1548,4 +1548,4 @@ This follow-up extends the Student Quest Map stage. Documentation does not mean 
 - Use one scoped server operation and idempotent persistence. Avoid fetching all modules/topics for each click, duplicate requests, full-page reloads, or polling loops.
 - Open the material tab synchronously from the click interaction; run release independently and surface the confirmed result.
 
-**Current status (2026-12-11):** Owner-approved product decision and documentation. Code-level acceptance is pending. Work remains on the Preview branch; no main, Production, or deployment permission is implied.
+**Implementation status (2026-12-11):** Roadmap items 1–6 are implemented on `preview`. Typecheck, unit tests, production build, Playwright E2E CI, and PostgreSQL migration smoke all passed in run `48752620312`. The remaining final acceptance is live browser verification against the newest Preview deployment. No deployment was manually created for this change; no `main`, Production, or live database changes were made. Do not mark the entire roadmap 100% until that Preview acceptance is completed.
