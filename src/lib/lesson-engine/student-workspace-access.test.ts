@@ -59,7 +59,7 @@ function query(table: string) {
     data = { id: mocks.moduleId, is_active: mocks.moduleActive };
   } else if (table === "stage3_test_topic_release_events") {
     data = mocks.released
-      ? [{ topic_id: 101, release_source: "meeting", source_ref: "meeting:meeting-1" }]
+      ? [{ topic_id: 101, release_source: "meeting", source_ref: "tutor:meeting-1" }]
       : [];
   } else if (table === "stage3_test_student_topic_submissions") {
     data = null;
