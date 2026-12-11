@@ -1559,3 +1559,13 @@ This follow-up extends the Student Quest Map stage. Documentation does not mean 
 - [x] Add route-level regression coverage for cross-origin rejection, archive-on-reference, and permanent deletion only when no references exist.
 - [ ] Verify final CI and authenticated Admin Preview behavior.
 - **Safety:** implementation source only on preview. No live Supabase data was changed; no deployment, main, or Production action was performed. Do not mark complete until automated and browser checks pass.
+
+
+## Quest Map — penggantian island map menjadi kartu (2026-12-11)
+- [x] Ganti ilustrasi pulau, jalur SVG, dan node island dengan kartu topik biasa.
+- [x] Pertahankan status Locked, Terbuka, Sedang dikerjakan, dan Selesai; tautan hanya aktif untuk topik yang dapat diakses pada modul aktif.
+- [x] Pertahankan pemilih modul, ringkasan progres, status modul Pause, akses kunjungan ulang, dan kartu Final Boss dengan aturan unlock yang sama.
+- [x] Tambahkan layout responsif: dua kolom pada layar lebar dan satu kolom pada layar kecil.
+- [ ] Jalankan CI pada commit perubahan kartu dan lakukan pemeriksaan visual/interaksi di Preview.
+- [ ] Lanjutkan pengujian browser Admin untuk alur hapus/arsip topik dan modul setelah Preview tersedia.
+- **Catatan memo:** CI sebelumnya untuk fitur hapus/arsip lulus seluruh job pada run `48768484640`; browser acceptance Admin masih pending. Tidak ada deployment, perubahan `main`, Production, atau mutasi Supabase live dalam checkpoint tersebut.
