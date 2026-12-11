@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import { getTutorAssignmentWorkspace } from "@/lib/admin/tutor-assignments";
+import TutorPasswordControls from "./tutor-password-controls";
 
 export const dynamic = "force-dynamic";
 
@@ -31,6 +32,7 @@ export default async function AdminTutorsPage() {
           <p>Daftar Tutor dan siswa yang sedang berada dalam penugasannya.</p>
         </div>
         <div className="admin-operations-actions">
+          <Link className="mpin-button" href="/admin/users/tutors/new">+ Tambah Tutor</Link>
           <Link className="mpin-button mpin-button-secondary" href="/admin/users">Kembali ke Pengguna</Link>
           <Link className="mpin-button" href="/admin/operations/assignments">Kelola Penugasan</Link>
         </div>
@@ -50,6 +52,7 @@ export default async function AdminTutorsPage() {
                   <div>
                     <h3>{tutor.name}</h3>
                     <p>{students.length} siswa dengan penugasan aktif</p>
+                    <TutorPasswordControls tutorId={tutor.id} />
                     {students.length > 0 ? (
                       <ul>{students.map((item) => <li key={item.id}>{item.studentName}</li>)}</ul>
                     ) : <p>Belum memiliki penugasan aktif.</p>}
