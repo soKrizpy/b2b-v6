@@ -50,9 +50,8 @@ function query(table: string) {
   if (table === "topics") {
     mocks.topicReads += 1;
     data = mocks.topicReads === 1
-      ? [{ id: 101 }]
-      : lessonTopic;
-    if (mocks.topicReads === 1) data = [{ id: 101 }];
+      ? { id: 101, module_id: 11, status: "published", published_at: "2026-12-01T00:00:00Z" }
+      : mocks.topicReads === 2 ? [{ id: 101 }] : lessonTopic;
   } else if (table === "student_modules") {
     data = { id: "assignment-1" };
   } else if (table === "modules") {
