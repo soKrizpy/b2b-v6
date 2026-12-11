@@ -1,9 +1,8 @@
 import "server-only";
 
-import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
 import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
-import { getBeginToScratchTopicList } from "@/lib/lesson-engine/student";
-import { canUnlockFinalBoss, resolveQuestNodeState, type QuestNodeState } from "@/lib/lesson-engine/quest-map-state";
+import { canUnlockFinalBoss, type QuestNodeState } from "@/lib/lesson-engine/quest-map-state";
 
 export type StudentQuestNode = {
   id: number;
@@ -14,55 +13,27 @@ export type StudentQuestNode = {
   stageCount: number;
 };
 
-export async function getStudentQuestMap(studentId: string) {
+/** Builds a map from the student's selected enrollment; no curriculum ID is assumed. */
+export async function getStudentQuestMap(studentId: string, moduleId?: number) {
   if (!studentId.trim()) throw new Error("Student identity is required.");
-
-  const admin = createSupabaseAdminClient();
-  const [learning, { data: curriculum, error: curriculumError }, { data: assignment, error: assignmentError }] =
-    await Promise.all([
-      getBeginToScratchTopicList(studentId),
-      admin.from("topics")
-        .select("id,title,order_index,engine_topic_id")
-        .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID)
-        .eq("status", "published")
-        .not("published_at", "is", null)
-        .order("order_index", { ascending: true }),
-      admin.from("student_modules").select("id")
-        .eq("student_id", studentId)
-        .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID)
-        .eq("status", "active")
-        .limit(1)
-        .maybeSingle(),
-    ]);
-
-  if (curriculumError || assignmentError) {
-    throw new Error("Unable to load the student's Quest Map.");
-  }
-
-  const releasedById = new Map(learning.topics.map((topic) => [Number(topic.id), topic]));
-  const nodes: StudentQuestNode[] = (curriculum ?? []).map((topic) => {
-    const released = releasedById.get(Number(topic.id));
-    const state = resolveQuestNodeState({
-      released: Boolean(released),
-      completed: released?.isCompleted,
-      stageCount: released?.stageCount,
-      hasSubmission: released?.hasSubmission,
-    });
-    return {
-      id: Number(topic.id),
-      orderIndex: Number(topic.order_index),
-      title: String(topic.title),
-      engineTopicId: String(topic.engine_topic_id),
-      state,
-      stageCount: released?.stageCount ?? 0,
-    };
-  });
-
-  const activeModule = Boolean(assignment) && learning.module?.id === BEGIN_TO_SCRATCH_MODULE_ID && learning.module?.is_active === true;
-  const finalBossUnlocked = activeModule && canUnlockFinalBoss(nodes.map((node) => node.state));
-
+  const enrolled = await getStudentEnrolledModules(studentId);
+  const selected = (moduleId ? enrolled.find((item) => Number(item.id) === moduleId) : null)
+    ?? enrolled.find((item) => item.status === "active")
+    ?? enrolled[0]
+    ?? null;
+  const nodes: StudentQuestNode[] = (selected?.topics ?? []).map((topic) => ({
+    id: topic.id,
+    orderIndex: topic.orderIndex,
+    title: topic.title,
+    engineTopicId: "",
+    state: topic.state,
+    stageCount: 0,
+  }));
+  const activeModule = selected?.status === "active";
+  const finalBossUnlocked = activeModule && Number(selected?.id) === BEGIN_TO_SCRATCH_MODULE_ID
+    && canUnlockFinalBoss(nodes.map((node) => node.state));
   return {
-    module: learning.module,
+    module: selected ? { id: Number(selected.id), title: selected.title, is_active: selected.status === "active" } : null,
     activeModule,
     nodes,
     finalBossUnlocked,
