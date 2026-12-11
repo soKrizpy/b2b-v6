@@ -220,3 +220,8 @@ jobs:
 
       - name: Verify Admin weekly group-series atomicity and conflict rollback
         run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/tests/admin_weekly_group_series_smoke.sql
+      - name: Apply meeting module synchronization trigger
+        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261211190000_sync_meeting_module_from_topic.sql
+
+      - name: Verify meeting module synchronization
+        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/tests/admin_meeting_module_sync_smoke.sql
