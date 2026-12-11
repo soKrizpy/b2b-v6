@@ -70,7 +70,6 @@ export async function getTutorReportTargets(tutorId: string) {
     admin.from("meetings")
       .select("id,title,meeting_date,topic_id,completion_status")
       .eq("teacher_id", tutorId)
-      .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID)
       .not("topic_id", "is", null)
       .lte("meeting_date", new Date().toISOString())
       .is("deleted_at", null)
@@ -116,7 +115,7 @@ export async function getTutorReportTargets(tutorId: string) {
     { data: projectReviews, error: projectReviewsError },
   ] = await Promise.all([
     topicIds.length ? admin.from("topics").select("id,title,order_index")
-      .in("id", topicIds).eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).eq("status", "published")
+      .in("id", topicIds).eq("status", "published")
       : Promise.resolve({ data: [], error: null }),
     attendeeRows.length && meetingTopicIds.length
       ? admin.from(operational ? "lesson_engine_topic_submissions" : "stage3_test_student_topic_submissions").select("student_id,topic_id,status")
@@ -211,7 +210,7 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
     .from("meetings")
     .select("id,title,meeting_date,topic_id,teacher_id,module_id,deleted_at,completion_status")
     .eq("id", meetingId).eq("teacher_id", tutorId)
-    .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).maybeSingle();
+    .maybeSingle();
   if (meetingError) fail("Unable to verify tutor meeting.");
   if (!meeting || meeting.deleted_at || !meeting.topic_id ||
       ["cancelled", "soft_deleted"].includes(String(meeting.completion_status ?? "scheduled"))) return null;
@@ -232,7 +231,7 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
   ] = await Promise.all([
     admin.from("students").select("id,full_name").eq("id", studentId).maybeSingle(),
     admin.from("topics").select("id,title,order_index,status").eq("id", meeting.topic_id)
-      .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).eq("status", "published").maybeSingle(),
+      .eq("module_id", meeting.module_id).eq("status", "published").maybeSingle(),
     admin.from(operational ? "session_reports" : "stage3_test_session_reports")
       .select("id,student_id,tutor_id,meeting_id,topic_id,taught_content,competencies,strengths,difficulties,feedback,next_practice,evaluation,tutor_note,status,version,submitted_at")
       .eq("meeting_id", meetingId).eq("student_id", studentId).maybeSingle(),
