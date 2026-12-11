@@ -2095,3 +2095,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Module statuses are independent; activating one module does not pause other modules. No schema migration or live Supabase mutation.
 - Commits on `preview`: `c672115` (client sends meeting context), `a16f360` (server authorization/validation), `1c0e85b` (page passes meeting ID).
 - GitHub CI run 48707982872 was queued at handoff. Vercel Preview check was pending; no manual build/deploy, Production change, or `main` change was made.
+
+
+## 2026-12-11 — Admin add-student/add-tutor and credential management
+- Added `/admin/students/new` and `POST /api/admin/students`. Student creation is gated by `MPIN_V5_ADMIN_ENABLED=true` and `MPIN_V5_LOGIN_ENABLED=true`; it creates Auth/profile/student rows, then stores the six-digit MPIN through the existing encrypted v5 RPC. Failure triggers compensating cleanup of the newly created account rows.
+- Added `/admin/users/tutors/new` and `POST /api/admin/tutors`. Tutor creation stores the login password in a separate AES-256-GCM envelope using Tutor-bound AAD and a server-only keyring.
+- Added Admin-only Tutor reveal/reset endpoints and list controls. Revealed values are no-store and hidden after 15 seconds; audit records contain no plaintext or ciphertext. A legacy Tutor password is not recoverable from Supabase Auth, but Admin can set a new password and establish an encrypted recoverable copy.
+- Added source-only migration `supabase/migrations/20261211170000_tutor_password_v1.sql`; **do not apply it to the shared Supabase project until the owner explicitly approves**. The migration creates private encrypted credential/audit tables and service-role-only wrappers. Runtime gate: `TUTOR_PASSWORD_V1_ENABLED=true` after migration and KEK configuration.
+- No migration was applied, no Supabase data/Auth user was changed, and no real account was created. Preview source changes are on `preview` only. Await CI and Preview readiness, then request an Admin browser acceptance test using a disposable account.
