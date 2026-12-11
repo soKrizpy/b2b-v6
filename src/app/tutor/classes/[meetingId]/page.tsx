@@ -2,7 +2,6 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { AuthorizationError, requireTeacher } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/lesson-engine/student";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import ReleaseTopicButton from "./release-topic-button";
 import StudentModuleControls from "./student-module-controls";
@@ -28,10 +27,11 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
   const { data: attendees, error: attendeeError } = await admin.from("meeting_students").select("student_id").eq("meeting_id", meetingId);
   if (attendeeError) throw new Error("Unable to load class participants.");
   const studentIds = [...new Set((attendees ?? []).map((row) => String(row.student_id)))];
-  const canReport = Number(meeting.module_id) === Number(BEGIN_TO_SCRATCH_MODULE_ID) && Boolean(meeting.topic_id);
-  const { data: selectedTopic, error: selectedTopicError } = meeting.topic_id
-    ? await admin.from("topics").select("id,title").eq("id", meeting.topic_id).maybeSingle()
+  const { data: selectedTopic, error: selectedTopicError } = meeting.topic_id && meeting.module_id
+    ? await admin.from("topics").select("id,title").eq("id", meeting.topic_id).eq("module_id", meeting.module_id)
+      .eq("status", "published").not("published_at", "is", null).maybeSingle()
     : { data: null, error: null };
+  const canReport = Boolean(selectedTopic && meeting.module_id && meeting.topic_id);
   if (selectedTopicError) throw new Error("Unable to load class topic.");
   const releaseTable = isOperationalLessonEngineEnabled()
     ? "lesson_engine_topic_release_events"
@@ -81,10 +81,10 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
           }))} />
           {canReport && <ReleaseTopicButton meetingId={meetingId} studentId={studentId} initialReleased={releasedStudentIds.has(studentId)} />}
           {canReport ? <Link href={"/tutor/reports/" + meetingId + "/" + studentId} prefetch className="mpin-button">Buat / Submit Laporan</Link>
-            : <span className="tutor-class-report-note">Laporan Lesson Engine belum tersedia untuk kelas ini.</span>}
+            : <span className="tutor-class-report-note">Admin perlu mengaitkan jadwal ini dengan modul dan topik terbit terlebih dahulu.</span>}
         </article>)}
       </div>}
     </section>
-    {!canReport && <p className="tutor-dashboard-note">Ruang kelas ini menampilkan peserta dan jadwal. Form laporan individual saat ini tersedia untuk sesi Begin to Scratch yang memiliki topik terpublikasi.</p>}
+    {!canReport && <p className="tutor-dashboard-note">Ruang kelas ini menampilkan peserta dan jadwal. Laporan tersedia setelah Admin mengaitkan jadwal dengan modul dan topik terbit.</p>}
   </main>;
 }
