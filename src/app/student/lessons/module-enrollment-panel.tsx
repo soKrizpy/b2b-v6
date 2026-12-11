@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import type { StudentEnrolledModule, EnrolledModuleTopic } from "@/lib/student/enrolled-modules";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
 
 const labels: Record<EnrolledModuleTopic["state"], string> = {
   locked: "Terkunci",
@@ -116,9 +115,7 @@ export default function ModuleEnrollmentPanel({ modules }: { modules: StudentEnr
               {module.topics.length ? (
                 module.topics.map((topic) => {
                   const canOpen =
-                    module.status === "active" &&
-                    Number(module.id) === BEGIN_TO_SCRATCH_MODULE_ID &&
-                    topic.state !== "locked";
+                    module.status === "active" && topic.state !== "locked";
                   const row = (
                     <>
                       <span className="module-topic-number">
