@@ -25,7 +25,7 @@ export async function POST(request: Request, context: { params: Promise<{ topicI
     const { topicId: rawTopicId } = await context.params;
     const topicId = Number(rawTopicId);
     if (!Number.isSafeInteger(topicId) || topicId <= 0) return json(400, { error: "Topik tidak valid." });
-    if (!(await getReleasedTopicIdsForTopic(user.id)).includes(topicId)) {
+    if (!(await getReleasedTopicIdsForTopic(user.id, topicId)).includes(topicId)) {
       return json(404, { error: "Materi tidak tersedia untuk akun ini." });
     }
 
