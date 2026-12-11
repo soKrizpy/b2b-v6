@@ -104,7 +104,7 @@ describe("getReleasedTopicWorkspace", () => {
       ]);
     }
     expect(mocks.calls.find((entry) => entry.table === "topics")?.calls).toContainEqual([
-      "eq", "module_id", 11,
+      "eq", "id", 101,
     ]);
   });
 
