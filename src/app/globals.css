@@ -3496,3 +3496,37 @@ body:has(.v6-auth-main){min-height:100dvh;background:linear-gradient(135deg,#dce
   #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons,
   #perlu-dinilai .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons { grid-template-columns:1fr; }
 }
+
+/* Mobile logout access — keep the existing session action reachable above the bottom nav. */
+@media (max-width:760px) {
+  .admin-sidebar-footer,.tutor-sidebar-footer,.student-sidebar-footer {
+    position:fixed;
+    right:12px;
+    bottom:calc(82px + env(safe-area-inset-bottom));
+    z-index:59;
+    display:flex !important;
+    width:max-content;
+    max-width:calc(100vw - 24px);
+    flex-direction:column;
+    align-items:stretch;
+    gap:0;
+    margin:0;
+    padding:0;
+    border:0;
+    background:transparent;
+  }
+  .admin-sidebar-footer > span,.tutor-sidebar-footer > span,.student-sidebar-footer > span {
+    display:none;
+  }
+  .admin-sidebar-footer .workspace-logout-button,
+  .tutor-sidebar-footer .workspace-logout-button,
+  .student-sidebar-footer .workspace-logout-button {
+    width:auto;
+    min-width:82px;
+    min-height:40px;
+    padding:9px 12px;
+    border-radius:12px;
+    box-shadow:0 4px 14px rgba(15,23,42,.12);
+  }
+}
+
