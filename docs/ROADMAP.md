@@ -1549,3 +1549,13 @@ This follow-up extends the Student Quest Map stage. Documentation does not mean 
 - Open the material tab synchronously from the click interaction; run release independently and surface the confirmed result.
 
 **Implementation status (2026-12-11):** Roadmap items 1–6 are implemented on `preview`. Typecheck, unit tests, production build, Playwright E2E CI, and PostgreSQL migration smoke all passed in run `48752620312`. The remaining final acceptance is live browser verification against the newest Preview deployment. No deployment was manually created for this change; no `main`, Production, or live database changes were made. Do not mark the entire roadmap 100% until that Preview acceptance is completed.
+
+
+## Admin curriculum cleanup — delete/archive safeguards (2026-12-11)
+- [x] Add Admin-only same-origin delete endpoints for topics and modules.
+- [x] Before topic deletion, count references across release events, progress, submissions, quizzes, reports, meetings, reviews, and legacy/test history. Archive referenced topics; permanently delete only unreferenced topics.
+- [x] Before module deletion, count references across topics, student assignments/enrollments, meetings, certificates, assessments, and unlock records. Archive referenced modules; permanently delete only unreferenced modules.
+- [x] Add explicit confirmation controls to the Admin lesson editor; hide archived topics from the active editor list.
+- [ ] Add automated route-level regression coverage for used vs unused topic/module cases.
+- [ ] Verify final CI and authenticated Admin Preview behavior.
+- **Safety:** implementation source only on preview. No live Supabase data was changed; no deployment, main, or Production action was performed. Do not mark complete until automated and browser checks pass.
