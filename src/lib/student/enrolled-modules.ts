@@ -29,7 +29,7 @@ export async function getStudentEnrolledModules(studentId:string):Promise<Studen
     admin.from(operational?"lesson_engine_student_topic_stage_progress":"stage3_test_student_topic_stage_progress").select("topic_id,stage_key,status").eq("student_id",studentId).in("topic_id",scope),
     admin.from(operational?"lesson_engine_topic_submissions":"stage3_test_student_topic_submissions").select("topic_id,status").eq("student_id",studentId).in("topic_id",scope),
     admin.from(operational?"session_reports":"stage3_test_session_reports").select("topic_id,status,evaluation,tutor_note,submitted_at").eq("student_id",studentId).in("topic_id",scope),
-    admin.from(operational?"lesson_engine_topic_quiz_attempts":"stage3_test_student_topic_quiz_attempts").select("topic_id,score,attempt_num").eq("student_id",studentId).in("topic_id",scope),
+    admin.from(operational?"lesson_engine_topic_quiz_attempts":"stage3_test_topic_quiz_attempts").select("topic_id,score,attempt_num").eq("student_id",studentId).in("topic_id",scope),
   ]);
   if (releaseResult.error||stageResult.error||submissionResult.error||reportResult.error||attemptResult.error) throw new Error("Unable to load enrolled module progress.");
   const released=new Set((releaseResult.data??[]).map(row=>Number(row.topic_id)));

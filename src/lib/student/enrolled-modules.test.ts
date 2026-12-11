@@ -77,7 +77,7 @@ describe("getStudentEnrolledModules", () => {
       ], error: null },
       stage3_test_student_topic_submissions: { data: [{ topic_id: 101, status: "submitted" }], error: null },
       stage3_test_session_reports: { data: [{ topic_id: 101, ...completeReport }], error: null },
-      stage3_test_student_topic_quiz_attempts: { data: [{ topic_id: 101 }, { topic_id: 101 }], error: null },
+      stage3_test_topic_quiz_attempts: { data: [{ topic_id: 101 }, { topic_id: 101 }], error: null },
     };
     mocks.from.mockImplementation((table: string) => query(table, responses[table] ?? { data: [], error: null }));
 
