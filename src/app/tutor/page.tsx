@@ -2,7 +2,6 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthorizationError, requireTeacher } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/lesson-engine/student";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import TutorScheduleCardActions from "./tutor-schedule-card-actions";
 
@@ -82,7 +81,7 @@ export default async function TutorHomePage() {
   }));
 
   const studentsToAssess = classes.flatMap((meeting) => {
-    const canReport = Number(meeting.module_id) === Number(BEGIN_TO_SCRATCH_MODULE_ID) && Boolean(meeting.topic_id);
+    const canReport = Boolean(meeting.module_id && meeting.topic_id);
     return meeting.students
       .filter((student) => student.reportStatus !== "submitted")
       .map((student) => ({
@@ -159,7 +158,7 @@ export default async function TutorHomePage() {
                     topicId={meeting.topic_id == null ? null : Number(meeting.topic_id)}
                   />
                   <div className="tutor-dashboard-class-buttons">
-                    {Number(meeting.module_id) === Number(BEGIN_TO_SCRATCH_MODULE_ID) && meeting.topic_id && meeting.students.length > 0 ? (
+                    {meeting.module_id && meeting.topic_id && meeting.students.length > 0 ? (
                       meeting.students.map((student) => (
                         <Link key={student.id} href={"/tutor/reports/" + meeting.id + "/" + student.id} prefetch className="mpin-button">
                           Submit Laporan · {student.name}
@@ -167,7 +166,7 @@ export default async function TutorHomePage() {
                       ))
                     ) : (
                       <span className="tutor-class-report-note">
-                        {meeting.students.length === 0 ? "Tambahkan siswa untuk membuat laporan." : "Form laporan tersedia untuk sesi Begin to Scratch dengan topik terbit."}
+                        {meeting.students.length === 0 ? "Tambahkan siswa untuk membuat laporan." : "Atur modul dan topik kelas melalui Admin agar laporan dapat dibuat."}
                       </span>
                     )}
                   </div>
