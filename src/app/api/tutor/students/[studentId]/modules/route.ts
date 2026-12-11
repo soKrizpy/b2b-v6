@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { AuthorizationError, requireTeacher } from "@/lib/auth/require-admin";
+import { AuthorizationError, requireStaff } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isSameOriginRequest } from "@/lib/security/request-origin";
 import { readJsonBody } from "@/lib/security/read-json-body";
@@ -13,24 +13,30 @@ export async function POST(request: Request, context: { params: Promise<{ studen
   const parsed = await readJsonBody(request, 1024);
   if (!parsed.ok || !parsed.value || typeof parsed.value !== "object") return json(400, { error: "Permintaan tidak valid." });
   try {
-    const { user } = await requireTeacher();
+    const { user, profile } = await requireStaff();
     const { studentId } = await context.params;
     const body = parsed.value as Record<string, unknown>;
-    const moduleId = Number(typeof body.moduleId === "string" ? body.moduleId : "");
+    const meetingId = Number(typeof body.meetingId === "string" || typeof body.meetingId === "number" ? body.meetingId : "");
+    const moduleId = Number(typeof body.moduleId === "string" || typeof body.moduleId === "number" ? body.moduleId : "");
     const status = body.status === "active" || body.status === "paused" ? body.status : null;
-    if (!UUID.test(studentId) || !Number.isSafeInteger(moduleId) || moduleId < 1 || !status) return json(400, { error: "Siswa, modul, atau status tidak valid." });
+    if (!UUID.test(studentId) || !Number.isSafeInteger(meetingId) || meetingId < 1 || !Number.isSafeInteger(moduleId) || moduleId < 1 || !status) {
+      return json(400, { error: "Siswa, kelas, modul, atau status tidak valid." });
+    }
     const admin = createSupabaseAdminClient();
-    const [{ data: student, error: studentError }, { data: tutorAssignment, error: tutorError }, { data: module, error: moduleError }] = await Promise.all([
+    const [{ data: student, error: studentError }, { data: meeting, error: meetingError }, { data: attendee, error: attendeeError }, { data: module, error: moduleError }] = await Promise.all([
       admin.from("profiles").select("id,role").eq("id", studentId).eq("role", "student").maybeSingle(),
-      admin.from("tutor_student_assignments").select("student_id").eq("student_id", studentId).eq("tutor_id", user.id).eq("status", "active").is("ended_at", null).maybeSingle(),
+      admin.from("meetings").select("id,teacher_id").eq("id", meetingId).is("deleted_at", null).maybeSingle(),
+      admin.from("meeting_students").select("student_id").eq("meeting_id", meetingId).eq("student_id", studentId).maybeSingle(),
       admin.from("modules").select("id").eq("id", moduleId).eq("is_active", true).maybeSingle(),
     ]);
-    if (studentError || tutorError || moduleError) return json(503, { error: "Akses modul belum dapat diverifikasi." });
-    if (!student || !tutorAssignment) return json(403, { error: "Siswa bukan siswa bimbingan aktif Anda." });
+    if (studentError || meetingError || attendeeError || moduleError) return json(503, { error: "Akses kelas atau modul belum dapat diverifikasi." });
+    if (!student || !attendee || !meeting) return json(404, { error: "Siswa atau kelas tidak ditemukan." });
+    if (profile.role === "teacher" && meeting.teacher_id !== user.id) return json(403, { error: "Kelas ini bukan kelas bimbingan Anda." });
+    if (profile.role !== "admin" && profile.role !== "teacher") return json(403, { error: "Akses staf diperlukan." });
     if (!module) return json(404, { error: "Modul tidak ditemukan atau belum dipublikasikan." });
     if (status === "active") {
       const { error } = await admin.from("student_modules").upsert({ student_id: studentId, module_id: moduleId, status: "active" }, { onConflict: "student_id,module_id" });
-      if (error) return json(503, { error: "Modul belum dapat diaktifkan." });
+      if (error) return json(503, { error: "Modul belum dapat di-enroll atau diaktifkan." });
     } else {
       const { data: assignment, error } = await admin.from("student_modules").update({ status: "paused" }).eq("student_id", studentId).eq("module_id", moduleId).select("id").maybeSingle();
       if (error) return json(503, { error: "Modul belum dapat di-pause." });
@@ -38,7 +44,7 @@ export async function POST(request: Request, context: { params: Promise<{ studen
     }
     return json(200, { success: true, moduleId, status });
   } catch (error) {
-    if (error instanceof AuthorizationError) return json(error.status, { error: "Akses Tutor diperlukan." });
+    if (error instanceof AuthorizationError) return json(error.status, { error: error.status === 401 ? "Silakan masuk kembali." : "Akses Admin atau Tutor diperlukan." });
     return json(503, { error: "Status modul belum dapat disimpan." });
   }
 }
