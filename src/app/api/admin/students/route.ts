@@ -27,7 +27,7 @@ export async function POST(request:Request){
     const id=randomUUID();
     const email=`student-${id}@accounts.bits2bytes.invalid`;
     const temporaryPassword=randomBytes(32).toString("base64url");
-    const {data:created,error:createError}=await admin.auth.admin.createUser({id,email,password:temporaryPassword,email_confirm:true,user_metadata:{full_name:fullName,role:"student"}});
+    const {data:created,error:createError}=await admin.auth.admin.createUser({email,password:temporaryPassword,email_confirm:true,user_metadata:{full_name:fullName,role:"student"}});
     if(createError || !created.user) return json(503,{error:"Akun Auth Siswa belum dapat dibuat."});
     const studentId=created.user.id;
     const {error:profileError}=await admin.from("profiles").insert({id:studentId,full_name:fullName,role:"student"});
