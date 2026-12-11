@@ -107,7 +107,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ topi
     if (!topic) return json(404, { error: "Topik tidak ditemukan." });
 
     const checks = await Promise.all(TOPIC_REFERENCE_TABLES.map(async (table) => {
-      const { count, error } = await admin.from(table).select("id", { count: "exact", head: true }).eq("topic_id", topicId);
+      const { count, error } = await admin.from(table).select("topic_id", { count: "exact", head: true }).eq("topic_id", topicId);
       return { table, count: count ?? 0, error };
     }));
     if (checks.some((check) => check.error)) return json(503, { error: "Riwayat topik belum dapat diperiksa. Tidak ada data yang diubah." });
