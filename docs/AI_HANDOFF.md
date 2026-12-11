@@ -2068,3 +2068,9 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Action buttons and report links wrap into a two-column grid, with a one-column fallback on very narrow screens. Long labels are allowed to wrap to prevent horizontal overflow.
 - Scope is CSS-only and limited to #jadwal-tutor; Siswa yang perlu dinilai retains its existing card layout. No schedule data, Supabase, Auth, MPIN, main, or Production changes.
 - Preview deployment and visual acceptance are pending; do not claim the mobile layout has been browser-verified until a fresh Preview build is available.
+
+
+## 2026-12-11 — Tutor Dashboard mobile card consistency
+- Shared the responsive card layout between `#jadwal-tutor` and `#perlu-dinilai`; the two sections retain distinct content/actions.
+- At mobile widths, time/date stays in the left column, class/student details stay beside it, and actions move to a full-width row below. Buttons use two columns, collapsing to one column below 340px.
+- CSS-only change on `preview`. No Supabase schema/data, Auth, MPIN, `main`, or Production changes. Browser verification awaits the next permitted Preview deployment.
