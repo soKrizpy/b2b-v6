@@ -37,6 +37,18 @@ export default async function TutorHomePage() {
 
   const meetings = meetingResult.data ?? [];
   const meetingIds = meetings.map((meeting) => Number(meeting.id));
+  const topicIds = [...new Set(meetings.map((meeting) => Number(meeting.topic_id)).filter(Number.isSafeInteger))];
+  const { data: meetingTopics, error: meetingTopicsError } = topicIds.length
+    ? await admin.from("topics").select("id,module_id,status,published_at").in("id", topicIds)
+    : { data: [], error: null };
+  if (meetingTopicsError) throw new Error("Unable to load Tutor class topics.");
+  const topicById = new Map((meetingTopics ?? []).map((topic) => [Number(topic.id), topic]));
+  const topicModuleIds = [...new Set((meetingTopics ?? []).map((topic) => Number(topic.module_id)).filter(Number.isSafeInteger))];
+  const { data: activeModules, error: activeModulesError } = topicModuleIds.length
+    ? await admin.from("modules").select("id").in("id", topicModuleIds).eq("is_active", true)
+    : { data: [], error: null };
+  if (activeModulesError) throw new Error("Unable to verify Tutor class modules.");
+  const activeModuleIds = new Set((activeModules ?? []).map((module) => Number(module.id)));
   const [{ data: attendees, error: attendeeError }, { data: reports, error: reportError }, { data: attendanceRows, error: attendanceError }] = await Promise.all([
     meetingIds.length
       ? admin.from("meeting_students").select("meeting_id,student_id").in("meeting_id", meetingIds)
@@ -74,14 +86,21 @@ export default async function TutorHomePage() {
     attendeesByMeeting.set(meetingId, rows);
   }
   const attendanceMeetingIds = new Set((attendanceRows ?? []).map((row) => Number(row.meeting_id)));
-  const classes = meetings.map((meeting) => ({
-    ...meeting,
-    students: attendeesByMeeting.get(Number(meeting.id)) ?? [],
-    hasAttendance: attendanceMeetingIds.has(Number(meeting.id)),
-  }));
+  const classes = meetings.map((meeting) => {
+    const topic = meeting.topic_id == null ? null : topicById.get(Number(meeting.topic_id));
+    const topicModuleId = topic ? Number(topic.module_id) : null;
+    const moduleConsistent = topicModuleId !== null && (!meeting.module_id || Number(meeting.module_id) === topicModuleId);
+    return {
+      ...meeting,
+      module_id: moduleConsistent ? topicModuleId : null,
+      topicReady: Boolean(topic && topic.status === "published" && topic.published_at && moduleConsistent && activeModuleIds.has(topicModuleId!)),
+      students: attendeesByMeeting.get(Number(meeting.id)) ?? [],
+      hasAttendance: attendanceMeetingIds.has(Number(meeting.id)),
+    };
+  });
 
   const studentsToAssess = classes.flatMap((meeting) => {
-    const canReport = Boolean(meeting.module_id && meeting.topic_id);
+    const canReport = Boolean(meeting.topicReady && meeting.module_id && meeting.topic_id);
     return meeting.students
       .filter((student) => student.reportStatus !== "submitted")
       .map((student) => ({
