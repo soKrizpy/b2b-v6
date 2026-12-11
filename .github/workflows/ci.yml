@@ -127,6 +127,12 @@ jobs:
       - name: Verify MPIN RPCs, audit, grants, and legacy isolation
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/mpin_v5_smoke.sql
 
+      - name: Apply Tutor password credential migration to disposable PostgreSQL
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261211170000_tutor_password_v1.sql
+
+      - name: Verify Tutor password encryption storage, Admin guard, audit, and grants
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/tutor_password_v1_smoke.sql
+
       - name: Create disposable Stage 4 schema fixture
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage4_project_review_fixture.sql
 
