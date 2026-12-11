@@ -2136,3 +2136,13 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Admin schedule **Buka topik** opens the selected topic editor in a new tab, preserving the current dashboard.
 - Tutor schedule **Buka topik** opens the class topic material in a new tab and continues the existing explicit release request for eligible students. The release remains server-authorized and is not inferred from merely viewing the material.
 - Source-only change on `preview`; no Supabase schema/data, `main`, Production, or deployment changes. Verification is pending until the branch CI runs.
+
+
+## 2026-12-11 — Owner decision: Admin/Tutor topic release and repeatable Quest Map access
+
+- The final required behavior supersedes the earlier provisional note that Admin only opens the lesson editor. Both Admin and Tutor **Buka Topik** actions must open the selected teaching material in a new tab AND trigger the server-side student release for eligible attendees in the same user interaction.
+- The release must be scoped to the current meeting, published topic, active module, meeting attendees, and each student's active enrollment. Admin/Tutor viewing material is not itself authorization to unlock students.
+- After confirmed release, the Quest Map node becomes **Unlocked**. The student may open that same topic repeatedly, including after leaving the workspace and after completion. Revisit must not revoke access, duplicate release events, or reset saved progress.
+- Separate access from learning progress: Locked / Unlocked / In Progress / Completed. Opening a topic does not itself mark it In Progress or Completed; persisted learning activity determines those states. Student can resume from the last saved progress. Completed topics remain revisitable.
+- Performance direction: one narrowly scoped, idempotent release request; open the material tab directly from the click interaction; no full dashboard reload and no continuous polling. Refresh Quest Map on entry/revalidation or explicit refresh.
+- **Status:** owner-approved specification documented in README, docs/ROADMAP.md, and docs/DECISION_LOG.md. This is not a claim that implementation or browser acceptance is complete. Next: audit current Admin/Tutor actions and student workspace access, implement missing behavior on Preview, add regression tests, run CI, then request Preview browser acceptance. No main, Production, deployment, or additional Supabase mutation is authorized by this decision.
