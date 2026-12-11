@@ -50,7 +50,7 @@ function fail(message: string): never {
 
 export async function getStudentQuizData(studentId: string, topicId: number) {
   if (!Number.isSafeInteger(topicId) || topicId <= 0) return null;
-  const releasedIds = await getReleasedTopicIdsForTopic(studentId);
+  const releasedIds = await getReleasedTopicIdsForTopic(studentId, topicId);
   if (!releasedIds.includes(topicId)) return null;
 
   const admin = createSupabaseAdminClient();
