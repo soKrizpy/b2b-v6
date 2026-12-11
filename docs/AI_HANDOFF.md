@@ -2112,3 +2112,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Important remaining work: Admin scheduling still needs a supported way to attach an existing meeting to an enrolled module and published topic. Existing meetings with NULL `module_id`/`topic_id` remain unchanged and cannot release a topic until Admin explicitly associates them. Do not bulk-update meetings or create release events automatically.
 - Final Boss remains scoped to Begin to Scratch because other modules do not yet have an assessment mapping. Admin curriculum management and additional module-specific quiz/final assessment flows require a separate module-aware pass.
 - Changes are on `preview` only. No Supabase data/schema, Auth accounts, `main`, Production, or Vercel deployment was changed. GitHub CI run 48737430040 is pending at this handoff.
+
+
+### Quest Map validation follow-up (latest)
+- TypeScript typecheck passed on CI run 48737954190.
+- The same run reported 459/460 unit tests passing; the sole failure was an obsolete workspace-access assertion expecting a fixed module ID. That assertion was updated to validate the requested topic ID after the helper became module-aware.
+- The run's E2E build step was blocked by that same failing test suite, so no successful production build/E2E result is claimed. Migration smoke passed.
+- A later source-only adjustment also ensures a module marked inactive in `modules.is_active` is presented as paused even if the student's assignment row remains active.
+- Revalidation of the latest Preview commit is still required. No deployment or shared Supabase mutation was performed.
