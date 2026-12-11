@@ -112,15 +112,15 @@ export default function LoginTabs({
           </div>
 
           {activeTab === "student" ? (
-            <section id="student-login-panel" role="tabpanel" aria-labelledby="student-login-tab">
+            <div id="student-login-panel" role="tabpanel" aria-labelledby="student-login-tab">
               <h2 className="v6-auth-panel-title">Masuk sebagai Siswa</h2>
               <StudentLoginForm />
-            </section>
+            </div>
           ) : (
-            <section id="staff-login-panel" role="tabpanel" aria-labelledby="staff-login-tab">
+            <div id="staff-login-panel" role="tabpanel" aria-labelledby="staff-login-tab">
               <h2 className="v6-auth-panel-title">Masuk sebagai Staf</h2>
               <StaffLoginForm />
-            </section>
+            </div>
           )}
         </Card>
       </main>
@@ -158,7 +158,10 @@ export default function LoginTabs({
           margin-top: clamp(8px, 1.4vh, 16px);
         }
         .v6-field {
-          gap: clamp(3px, .6vh, 8px);
+          gap: clamp(6px, 0.9vh, 10px);
+        }
+        .v6-field label {
+          line-height: 1.35;
         }
         .v6-input,
         .v6-tab {

@@ -37,7 +37,8 @@
   - GitHub Actions CI run [48829594941](https://github.com/soKrizpy/b2b-v6/actions/runs/48829594941) completed **success** across `validate`, `migration-smoke` (including `20261211233000_tutor_schedule_conflict_guard.sql` + `tutor_schedule_conflict_smoke.sql`), and `e2e`.
   - Vercel Preview deployment reached **Ready**: `https://bits2bytes-kks8j2lae-sokrizpys-projects.vercel.app` (public routes `/`, `/student/login`, `/admin/login`, `/akses-ditolak` returned HTTP `200`).
   - Owner reported executing `20261211233000_tutor_schedule_conflict_guard.sql` in the Supabase SQL Editor for `enfqoofluceqrlcjemfu`; `20261211170000_tutor_password_v1.sql` remains optional/deferred until `TUTOR_PASSWORD_V1_ENABLED` is enabled.
-  - Remaining owner-gated items: reconciliation of the 5 students with >1 active module, authenticated Preview browser/keyboard/axe/Lighthouse verification, and explicit approval before merging `preview` to `main`.
+  - Preview browser QA (public routes + authenticated Student **Joni** on module `29`) verified zero console/HTTP errors and confirmed multi-module `/student` and `/student/parent-hub` integration; fixed 7 UI/a11y polish items (`ModuleEnrollmentPanel` 1-based numbering, focus-visible ring, and inline DOM order; paused-module non-navigable topic preview; mobile topbar divider & bottom logout padding clearance; `/akses-ditolak` desktop centering; unambiguous `role="tabpanel"` and label spacing in `LoginTabs`), verified locally with `npm run typecheck`, `npm test` (**90 files / 481 tests passed**), and `npm run build`.
+  - Remaining owner-gated items: reconciliation of the 5 students with >1 active module, optional released-topic `/student/lessons/[topicId]` & Tutor/Admin Preview walkthrough, and explicit approval before merging `preview` to `main`.
 
 ---
 

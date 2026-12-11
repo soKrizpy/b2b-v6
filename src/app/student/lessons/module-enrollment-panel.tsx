@@ -31,48 +31,108 @@ export default function ModuleEnrollmentPanel({ modules }: { modules: StudentEnr
             const isExpanded = selectedId === module.id;
             const detailId = `module-topic-detail-${module.id}`;
             return (
-              <button
-                type="button"
-                key={module.id}
-                className={
-                  "quest-enrollment-card " +
-                  (module.status === "paused" ? "is-paused " : "") +
-                  (isExpanded ? "is-selected" : "")
-                }
-                onClick={() => setSelectedId(isExpanded ? "" : module.id)}
-                aria-expanded={isExpanded}
-                aria-controls={detailId}
-              >
-                <span className="quest-enrollment-card-topline">
-                  <span
-                    className={
-                      "quest-enrollment-status " + (module.status === "active" ? "is-active" : "is-paused")
-                    }
-                  >
-                    {module.status === "active" ? "● Aktif" : "Ⅱ Pause"}
-                  </span>
-                  <span className="student-enrolled-module-label">
-                    {isExpanded ? "TUTUP DETAIL" : "LIHAT TOPIK ↓"}
-                  </span>
-                </span>
-                <h3 id={`module-card-title-${module.id}`}>{module.title}</h3>
-                <div
-                  className="quest-enrollment-progress"
-                  role="progressbar"
-                  aria-label={"Progres " + module.title}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={module.progressPercent}
+              <div className="quest-enrollment-item" key={module.id}>
+                <button
+                  type="button"
+                  className={
+                    "quest-enrollment-card " +
+                    (module.status === "paused" ? "is-paused " : "") +
+                    (isExpanded ? "is-selected" : "")
+                  }
+                  onClick={() => setSelectedId(isExpanded ? "" : module.id)}
+                  aria-expanded={isExpanded}
+                  aria-controls={detailId}
                 >
-                  <span style={{ width: `${module.progressPercent}%` }} />
-                </div>
-                <span className="quest-enrollment-card-meta">
-                  <span>
-                    {module.completedCount} dari {module.totalTopics} topik selesai
+                  <span className="quest-enrollment-card-topline">
+                    <span
+                      className={
+                        "quest-enrollment-status " + (module.status === "active" ? "is-active" : "is-paused")
+                      }
+                    >
+                      {module.status === "active" ? "● Aktif" : "Ⅱ Pause"}
+                    </span>
+                    <span className="student-enrolled-module-label">
+                      {isExpanded ? "TUTUP DETAIL" : "LIHAT TOPIK ↓"}
+                    </span>
                   </span>
-                  <strong>{module.progressPercent}%</strong>
-                </span>
-              </button>
+                  <h3 id={`module-card-title-${module.id}`}>{module.title}</h3>
+                  <div
+                    className="quest-enrollment-progress"
+                    role="progressbar"
+                    aria-label={"Progres " + module.title}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={module.progressPercent}
+                  >
+                    <span style={{ width: `${module.progressPercent}%` }} />
+                  </div>
+                  <span className="quest-enrollment-card-meta">
+                    <span>
+                      {module.completedCount} dari {module.totalTopics} topik selesai
+                    </span>
+                    <strong>{module.progressPercent}%</strong>
+                  </span>
+                </button>
+                <div
+                  id={detailId}
+                  className="quest-module-topic-detail"
+                  role="region"
+                  aria-labelledby={`module-card-title-${module.id}`}
+                  hidden={!isExpanded}
+                >
+                  <div className="quest-module-topic-heading">
+                    <div>
+                      <p className="mpin-eyebrow">DAFTAR TOPIK MODUL</p>
+                      <h3>{module.title}</h3>
+                      <p>
+                        {module.status === "active" ? "Modul aktif" : "Modul sedang dijeda"} · {module.completedCount} dari{" "}
+                        {module.totalTopics} topik selesai
+                      </p>
+                    </div>
+                    <button
+                      type="button"
+                      aria-label={`Tutup daftar topik ${module.title}`}
+                      onClick={() => setSelectedId("")}
+                    >
+                      Tutup
+                    </button>
+                  </div>
+                  <div className="module-topics-list">
+                    {module.topics.length ? (
+                      module.topics.map((topic, index) => {
+                        const topicNumber = index + 1;
+                        const canOpen =
+                          module.status === "active" && topic.state !== "locked";
+                        const row = (
+                          <>
+                            <span className="module-topic-number">
+                              {topic.state === "completed" ? "✓" : topicNumber}
+                            </span>
+                            <span className="module-topic-copy">
+                              <strong>{topic.title}</strong>
+                              <small>Topik {topicNumber}</small>
+                            </span>
+                            <span className={"module-topic-state " + (topic.state === "completed" ? "is-completed" : "")}>
+                              {labels[topic.state]}
+                            </span>
+                          </>
+                        );
+                        return canOpen ? (
+                          <Link className="module-topic-row" href={`/student/lessons/${topic.id}`} key={topic.id}>
+                            {row}
+                          </Link>
+                        ) : (
+                          <div className="module-topic-row" key={topic.id}>
+                            {row}
+                          </div>
+                        );
+                      })
+                    ) : (
+                      <div className="module-topics-empty">Belum ada topik terbit pada modul ini.</div>
+                    )}
+                  </div>
+                </div>
+              </div>
             );
           })}
         </div>
@@ -81,72 +141,6 @@ export default function ModuleEnrollmentPanel({ modules }: { modules: StudentEnr
           Belum ada modul yang di-enroll untukmu. Modul akan muncul di sini setelah Admin menambahkannya.
         </div>
       )}
-
-      {modules.map((module) => {
-        const isExpanded = selectedId === module.id;
-        const detailId = `module-topic-detail-${module.id}`;
-        return (
-          <div
-            key={detailId}
-            id={detailId}
-            className="quest-module-topic-detail"
-            role="region"
-            aria-labelledby={`module-card-title-${module.id}`}
-            hidden={!isExpanded}
-          >
-            <div className="quest-module-topic-heading">
-              <div>
-                <p className="mpin-eyebrow">DAFTAR TOPIK MODUL</p>
-                <h3>{module.title}</h3>
-                <p>
-                  {module.status === "active" ? "Modul aktif" : "Modul sedang dijeda"} · {module.completedCount} dari{" "}
-                  {module.totalTopics} topik selesai
-                </p>
-              </div>
-              <button
-                type="button"
-                aria-label={`Tutup daftar topik ${module.title}`}
-                onClick={() => setSelectedId("")}
-              >
-                Tutup
-              </button>
-            </div>
-            <div className="module-topics-list">
-              {module.topics.length ? (
-                module.topics.map((topic) => {
-                  const canOpen =
-                    module.status === "active" && topic.state !== "locked";
-                  const row = (
-                    <>
-                      <span className="module-topic-number">
-                        {topic.state === "completed" ? "✓" : topic.orderIndex}
-                      </span>
-                      <span className="module-topic-copy">
-                        <strong>{topic.title}</strong>
-                        <small>Topik {topic.orderIndex}</small>
-                      </span>
-                      <span className={"module-topic-state " + (topic.state === "completed" ? "is-completed" : "")}>
-                        {labels[topic.state]}
-                      </span>
-                    </>
-                  );
-                  return canOpen ? (
-                    <Link className="module-topic-row" href={`/student/lessons/${topic.id}`} key={topic.id}>
-                      {row}
-                    </Link>
-                  ) : (
-                    <div className="module-topic-row" key={topic.id}>
-                      {row}
-                    </div>
-                  );
-                })
-              ) : (
-                <div className="module-topics-empty">Belum ada topik terbit pada modul ini.</div>
-              )}
-            </div>
-          </div>
-        );
-      })}
     </section>
   );
 }

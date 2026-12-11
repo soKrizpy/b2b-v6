@@ -74,6 +74,7 @@ describe("QuestMapPanel", () => {
 
     expect(html).toContain("Modul sedang dijeda");
     expect(html).toContain("Topik dapat dilihat, tetapi belum bisa dibuka sampai Admin atau Tutor mengaktifkan kembali modul ini.");
+    expect(html).toContain("Variabel Python");
     expect(html).not.toContain('href="/student/lessons/201"');
   });
 
@@ -149,5 +150,21 @@ describe("ModuleEnrollmentPanel", () => {
     const html = renderToStaticMarkup(createElement(ModuleEnrollmentPanel, { modules: [] }));
 
     expect(html).toContain("Belum ada modul yang di-enroll untukmu");
+  });
+
+  it("renders 1-based topic numbers even when database orderIndex starts at zero", () => {
+    const zeroBasedModule: StudentEnrolledModule = {
+      id: "29",
+      title: "Scratch Beginner",
+      status: "active",
+      completedCount: 0,
+      totalTopics: 1,
+      progressPercent: 0,
+      topics: [{ id: 301, title: "Kenalan dengan Scratch", orderIndex: 0, state: "locked" }],
+    };
+    const html = renderToStaticMarkup(createElement(ModuleEnrollmentPanel, { modules: [zeroBasedModule] }));
+
+    expect(html).toContain("Topik 1");
+    expect(html).not.toContain("Topik 0");
   });
 });

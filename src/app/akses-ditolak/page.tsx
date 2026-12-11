@@ -7,7 +7,7 @@ export default function AccessDeniedPage() {
       <a className="v6-skip-link" href="#main-content">
         Lewati ke konten utama
       </a>
-      <main id="main-content" className="v6-auth-main" tabIndex={-1}>
+      <main id="main-content" className="v6-auth-main v6-auth-main-single" tabIndex={-1}>
         <Card className="v6-auth-card" padding="lg" tone="encourage">
           <header className="v6-auth-header">
             <p className="v6-dev-eyebrow">BITS2BYTES · AKSES DIBATASI</p>
