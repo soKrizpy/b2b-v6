@@ -37,7 +37,7 @@ export async function POST(request: Request, context: { params: Promise<{ meetin
       .select("id,module_id,topic_id,completion_status")
       .eq("id", meetingId).eq("teacher_id", user.id).is("deleted_at", null).maybeSingle();
     if (meetingError) return json(503, { error: "Kelas belum dapat diverifikasi." });
-    if (!meeting || !meeting.module_id || !meeting.topic_id ||
+    if (!meeting || !meeting.topic_id ||
         ["cancelled", "soft_deleted"].includes(String(meeting.completion_status))) {
       return json(404, { error: "Topik tidak tersedia untuk kelas ini." });
     }
@@ -45,14 +45,19 @@ export async function POST(request: Request, context: { params: Promise<{ meetin
     const [{ data: attendees, error: attendeeError }, { data: topic, error: topicError }, { data: module, error: moduleError }] =
       await Promise.all([
         admin.from("meeting_students").select("student_id").eq("meeting_id", meetingId),
-        admin.from("topics").select("id").eq("id", meeting.topic_id)
-          .eq("module_id", meeting.module_id).eq("status", "published")
-          .not("published_at", "is", null).maybeSingle(),
+        admin.from("topics").select("id,module_id").eq("id", meeting.topic_id)
+          .eq("status", "published").not("published_at", "is", null).maybeSingle(),
         admin.from("modules").select("id,is_active")
-          .eq("id", meeting.module_id).maybeSingle(),
+          .eq("id", meeting.module_id ?? -1).maybeSingle(),
       ]);
     if (attendeeError || topicError || moduleError) return json(503, { error: "Akses topik belum dapat diverifikasi." });
-    if (!topic || module?.is_active !== true) return json(404, { error: "Topik tidak tersedia untuk kelas ini." });
+    const moduleId = topic ? Number(topic.module_id) : 0;
+    const moduleIsValid = Boolean(topic && (!meeting.module_id || Number(meeting.module_id) === moduleId));
+    const activeModule = moduleIsValid
+      ? await admin.from("modules").select("id,is_active").eq("id", moduleId).maybeSingle()
+      : { data: null, error: null };
+    if (activeModule.error) return json(503, { error: "Modul kelas belum dapat diverifikasi." });
+    if (!topic || !moduleIsValid || activeModule.data?.is_active !== true) return json(404, { error: "Topik tidak tersedia untuk kelas ini." });
 
     const attendeeIds = [...new Set((attendees ?? []).map((row) => String(row.student_id)))];
     const requestedIds = allStudents ? attendeeIds : [studentId];
@@ -65,7 +70,7 @@ export async function POST(request: Request, context: { params: Promise<{ meetin
 
     const { data: assignments, error: assignmentError } = await admin.from("student_modules")
       .select("student_id").in("student_id", requestedIds)
-      .eq("module_id", meeting.module_id).eq("status", "active");
+      .eq("module_id", moduleId).eq("status", "active");
     if (assignmentError) return json(503, { error: "Akses modul siswa belum dapat diverifikasi." });
     const activeStudentIds = new Set((assignments ?? []).map((row) => String(row.student_id)));
     const eligibleIds = requestedIds.filter((id) => activeStudentIds.has(id));
