@@ -51,6 +51,8 @@ export default async function AdminTutorsPage() {
                 <article className="admin-operations-module" key={tutor.id}>
                   <div>
                     <h3>{tutor.name}</h3>
+                    {tutor.email ? <p>{tutor.email}</p> : null}
+                    {tutor.whatsapp ? <p>{tutor.whatsapp}</p> : null}
                     <p>{students.length} siswa dengan penugasan aktif</p>
                     <TutorPasswordControls tutorId={tutor.id} />
                     {students.length > 0 ? (
