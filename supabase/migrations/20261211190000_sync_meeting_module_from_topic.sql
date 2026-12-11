@@ -45,7 +45,7 @@ create or replace function public.enforce_meeting_series_single_module()
 returns trigger
 language plpgsql
 set search_path = 'pg_catalog'
-as $
+as $function$
 begin
   if new.series_id is not null
      and new.module_id is not null
@@ -62,7 +62,7 @@ begin
   end if;
   return new;
 end;
-$;
+$function$;
 
 drop trigger if exists meetings_single_module_per_series on public.meetings;
 create trigger meetings_single_module_per_series
