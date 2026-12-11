@@ -2028,3 +2028,11 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - Admin enrollment remains available from **Admin → Siswa → Edit Data Siswa** and uses the existing Admin-only student API.
 - Both paths continue to use `student_modules`; each module's Active/Paused status remains independent. No schema, Supabase data, Auth, MPIN, `main`, or Production changes.
 - GitHub CI and Preview deployment checks are pending; no manual build or deployment was requested or run.
+
+
+## 2026-12-11 — Admin account creation and recoverable credentials (Preview source)
+- Added Admin-only **Tambah Siswa** and **Tambah Tutor** pages and API routes. Student creation creates a dedicated Auth identity, profile, student row, and encrypted v5 MPIN envelope; Tutor creation creates an Auth identity/profile and encrypted password envelope.
+- Student MPIN reveal/update continues through the existing v5 Admin endpoints. Tutor passwords use a separate AES-256-GCM envelope with Tutor-bound AAD, server-side KEK keyring, no-store responses, Admin-only RPC authorization, and secret-free reveal/update audit events.
+- Added Tutor Admin controls to reveal a stored password for 15 seconds or replace it. Replacing a legacy Tutor password establishes a new recoverable encrypted credential; existing Supabase Auth passwords cannot be read back.
+- Added source migration `20261211170000_tutor_password_v1.sql`. It has **not** been applied to Supabase. Student creation remains gated by both MPIN v5 flags; Tutor creation/credential management is gated by `TUTOR_PASSWORD_V1_ENABLED=true`.
+- Before enabling these flows, review and explicitly approve the Preview database migration and configure the server-only MPIN KEK keyring/active key ID and the Tutor password feature flag. No Supabase migration was applied, no account was created, and no existing account or production setting was changed.
