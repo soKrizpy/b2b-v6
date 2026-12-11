@@ -16,7 +16,7 @@ export async function getStudentEnrolledModules(studentId:string):Promise<Studen
   if (!assignments?.length) return [];
   const moduleIds=assignments.map(row=>Number(row.module_id)).filter(Number.isSafeInteger);
   const [{data:modules,error:moduleError},{data:topics,error:topicError}]=await Promise.all([
-    admin.from("modules").select("id,title").in("id",moduleIds).order("title",{ascending:true}),
+    admin.from("modules").select("id,title,is_active").in("id",moduleIds).order("title",{ascending:true}),
     admin.from("topics").select("id,module_id,title,order_index,status,published_at").in("module_id",moduleIds).eq("status","published").not("published_at","is",null).order("order_index",{ascending:true}),
   ]);
   if (moduleError||topicError) throw new Error("Unable to load enrolled module curriculum.");
@@ -55,6 +55,6 @@ export async function getStudentEnrolledModules(studentId:string):Promise<Studen
   return (modules??[]).map(module=>{
     const moduleTopics=topicsByModule.get(Number(module.id))??[];
     const completedCount=moduleTopics.filter(topic=>topic.state==="completed").length;
-    return {id:String(module.id),title:String(module.title),status:statusByModule.get(String(module.id))??"paused",completedCount,totalTopics:moduleTopics.length,progressPercent:moduleTopics.length?Math.round(completedCount/moduleTopics.length*100):0,topics:moduleTopics};
+    return {id:String(module.id),title:String(module.title),status:module.is_active===true&&statusByModule.get(String(module.id))==="active"?"active":"paused",completedCount,totalTopics:moduleTopics.length,progressPercent:moduleTopics.length?Math.round(completedCount/moduleTopics.length*100):0,topics:moduleTopics};
   });
 }

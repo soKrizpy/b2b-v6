@@ -1,3 +1,5 @@
+> **Provenance:** Preview-only setup notes were written for the v5 deployment. Verify the current v6 Vercel project, branch, and environment before applying them. Never copy secret values into this repository.
+
 # Gemini API Free Tier — Monthly Progress Report
 
 ## Tujuan

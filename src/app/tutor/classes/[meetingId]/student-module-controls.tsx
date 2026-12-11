@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 type ModuleOption = { id: string; title: string; status: "active" | "paused" | null };
-export default function StudentModuleControls({ studentId, modules }: { studentId: string; modules: ModuleOption[] }) {
+export default function StudentModuleControls({ meetingId, studentId, modules }: { meetingId: number; studentId: string; modules: ModuleOption[] }) {
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState("");
   async function update(module: ModuleOption) {
@@ -10,7 +10,7 @@ export default function StudentModuleControls({ studentId, modules }: { studentI
     try {
       const response = await fetch(`/api/tutor/students/${encodeURIComponent(studentId)}/modules`, {
         method: "POST", cache: "no-store", credentials: "same-origin",
-        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ moduleId: module.id, status }),
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify({ meetingId, moduleId: module.id, status }),
       });
       const result = await response.json() as { success?: boolean; error?: string };
       if (!response.ok || !result.success) { setMessage(result.error || "Status modul belum dapat disimpan."); return; }
@@ -24,6 +24,6 @@ export default function StudentModuleControls({ studentId, modules }: { studentI
       <span>{module.title} · {module.status === "active" ? "Aktif" : module.status === "paused" ? "Pause" : "Belum di-enroll"}</span>
       <button type="button" className="mpin-button mpin-button-secondary" disabled={busy !== ""} onClick={() => update(module)}>{busy === module.id ? "Menyimpan..." : module.status === "active" ? "Pause" : module.status === "paused" ? "Aktifkan" : "Enroll & Aktifkan"}</button>
     </div>)}
-    {message ? <span role="status" className="tutor-class-report-note">{message}</span> : null}
+    {message ? <span role="alert" className="tutor-class-report-note">{message}</span> : null}
   </section>;
 }

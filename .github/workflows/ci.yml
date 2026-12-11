@@ -39,7 +39,7 @@ jobs:
         run: npm run build
 
   e2e:
-    if: github.event_name == 'pull_request'
+    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/preview')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -127,6 +127,12 @@ jobs:
       - name: Verify MPIN RPCs, audit, grants, and legacy isolation
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/mpin_v5_smoke.sql
 
+      - name: Apply Tutor password credential migration to disposable PostgreSQL
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261211170000_tutor_password_v1.sql
+
+      - name: Verify Tutor password encryption storage, Admin guard, audit, and grants
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/tutor_password_v1_smoke.sql
+
       - name: Create disposable Stage 4 schema fixture
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage4_project_review_fixture.sql
 
@@ -184,6 +190,12 @@ jobs:
       - name: Verify Stage 7 meeting lifecycle and Final Boss seed
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage7_operations_smoke.sql
 
+      - name: Apply Tutor schedule CRUD migration
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261210145622_tutor_schedule_crud.sql
+
+      - name: Verify Tutor schedule ownership, attendance lock, versioning, and soft delete
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/tutor_schedule_crud_smoke.sql
+
       - name: Apply Stage 7 invoice and monthly report migrations
         run: |
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205120000_harden_draft_invoice_edit_rules.sql
@@ -196,3 +208,20 @@ jobs:
 
       - name: Verify Stage 7 share-token registry and atomic monthly reports
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/stage7_operations_hardening_smoke.sql
+
+      - name: Create isolated Admin weekly schedule database
+        run: createdb admin_weekly_schedule_test
+
+      - name: Create Admin weekly schedule fixture
+        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/tests/admin_weekly_group_series_fixture.sql
+
+      - name: Apply Admin weekly group-series migration
+        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261210164844_admin_weekly_group_series.sql
+
+      - name: Verify Admin weekly group-series atomicity and conflict rollback
+        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/tests/admin_weekly_group_series_smoke.sql
+      - name: Apply meeting module synchronization trigger
+        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261211190000_sync_meeting_module_from_topic.sql
+
+      - name: Verify meeting module synchronization
+        run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/tests/admin_meeting_module_sync_smoke.sql

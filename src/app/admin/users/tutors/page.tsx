@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import { getTutorAssignmentWorkspace } from "@/lib/admin/tutor-assignments";
+import TutorPasswordControls from "./tutor-password-controls";
 
 export const dynamic = "force-dynamic";
 
@@ -14,6 +15,7 @@ export default async function AdminTutorsPage() {
   }
 
   const { tutors, assignments } = await getTutorAssignmentWorkspace();
+  const tutorPasswordEnabled = process.env.TUTOR_PASSWORD_V1_ENABLED === "true";
   const activeByTutor = new Map<string, typeof assignments>();
   for (const assignment of assignments) {
     if (assignment.status !== "active") continue;
@@ -31,6 +33,7 @@ export default async function AdminTutorsPage() {
           <p>Daftar Tutor dan siswa yang sedang berada dalam penugasannya.</p>
         </div>
         <div className="admin-operations-actions">
+          <Link className="mpin-button" href="/admin/users/tutors/new">+ Tambah Tutor</Link>
           <Link className="mpin-button mpin-button-secondary" href="/admin/users">Kembali ke Pengguna</Link>
           <Link className="mpin-button" href="/admin/operations/assignments">Kelola Penugasan</Link>
         </div>
@@ -49,7 +52,10 @@ export default async function AdminTutorsPage() {
                 <article className="admin-operations-module" key={tutor.id}>
                   <div>
                     <h3>{tutor.name}</h3>
+                    {tutor.email ? <p>{tutor.email}</p> : null}
+                    {tutor.whatsapp ? <p>{tutor.whatsapp}</p> : null}
                     <p>{students.length} siswa dengan penugasan aktif</p>
+                    {tutorPasswordEnabled ? <TutorPasswordControls tutorId={tutor.id} /> : <p className="mpin-description">Kelola password akan aktif setelah migrasi kredensial Tutor disetujui dan diaktifkan.</p>}
                     {students.length > 0 ? (
                       <ul>{students.map((item) => <li key={item.id}>{item.studentName}</li>)}</ul>
                     ) : <p>Belum memiliki penugasan aktif.</p>}

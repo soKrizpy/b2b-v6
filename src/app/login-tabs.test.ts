@@ -1,0 +1,9 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+const read=(path:string)=>readFileSync(resolve(process.cwd(),path),"utf8");
+describe("login visual and password controls",()=>{
+it("keeps staff password toggle reversible and outside form submission",()=>{const s=read("src/app/staff-login-form.tsx");expect(s).toContain('type={showPassword ? "text" : "password"}');expect(s).toContain('onClick={() => setShowPassword((visible) => !visible)}');expect(s).toContain('type="button"');expect(s).toContain('aria-pressed={showPassword}');expect(s).toContain('"Tampilkan kata sandi"');expect(s).toContain('"Sembunyikan kata sandi"');});
+it("preserves login copy, empty-alt logo, and decorative panel semantics",()=>{const s=read("src/app/login-tabs.tsx");expect(s).toContain("<h1>Bits2Bytes</h1>");expect(s).toContain("Aku Siswa");expect(s).toContain("Staf");expect(s).toContain("Lewati ke konten utama");expect(s).toContain('src="/logo/b2b-green-128.webp" width="72" height="72" alt=""');expect(s).toContain('className="v6-auth-art" aria-hidden="true"');expect(s).toContain("Belajar coding itu seru!");});
+it("uses pointer hold only to change the existing MPIN input type",()=>{const s=read("src/app/student/login/form.tsx");expect(s).toContain('aria-label="Tahan untuk melihat MPIN"');expect(s).toContain('onPointerDown={() => document.getElementById("student-mpin")?.setAttribute("type", "text")}');expect(s).toContain('onPointerUp={() => document.getElementById("student-mpin")?.setAttribute("type", "password")}');expect(s).toContain('onPointerLeave={() => document.getElementById("student-mpin")?.setAttribute("type", "password")}');expect(s).toContain('onBlur={() => document.getElementById("student-mpin")?.setAttribute("type", "password")}');expect(s).not.toContain("setMpinVisible");});
+});

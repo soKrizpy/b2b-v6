@@ -79,7 +79,7 @@ describe("Fase 4A role matrix — /admin and /tutor pages", () => {
       run: () => AdminSchedulePage({ searchParams: Promise.resolve({}) }),
       redirectTo: "/admin/login",
     },
-    { name: "/admin/lessons", run: () => AdminLessonsPage(), redirectTo: "/admin/login" },
+    { name: "/admin/lessons", run: () => AdminLessonsPage({}), redirectTo: "/admin/login" },
     { name: "/admin/operations", run: () => AdminOperationsPage(), redirectTo: "/admin/login" },
     { name: "/admin/operations/billing", run: () => AdminBillingPage(), redirectTo: "/admin/login" },
     { name: "/admin/operations/billing/tariffs", run: () => AdminBillingTariffsPage(), redirectTo: "/admin/login" },

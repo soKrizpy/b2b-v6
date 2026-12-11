@@ -1,4 +1,6 @@
-# Bits2Bytes v5 — Master Blueprint
+# Bits2Bytes v6 — Master Blueprint
+
+> Product blueprint carried forward from v5. Treat product goals as reference; verify current v6 implementation and owner decisions before assuming feature or infrastructure status.
 
 ## Product vision
 Bits2Bytes is a tutor-supported coding learning platform for children and teenagers (approximately ages 6–16). The learning loop is **Learn → Practice → Create → Level Up**. The platform combines a manageable LMS with a reusable interactive Lesson Engine.

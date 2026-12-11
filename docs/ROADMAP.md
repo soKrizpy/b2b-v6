@@ -1,9 +1,11 @@
-# Bits2Bytes v5 Roadmap
+# Bits2Bytes v6 Roadmap
 
 Work sequentially. Each stage requires explicit acceptance criteria and verified results before scope expands.
 
+> **Provenance:** This roadmap was inherited from the v5 predecessor. The detailed stage notes and percentages below are historical v5 implementation records, not verified v6 completion status. Re-audit the current v6 source, database baseline, and acceptance evidence before carrying any stage status forward.
+
 ## Stage 0 — Audit and protect
-- Inventory legacy repositories and current v5 repository.
+- Inventory legacy repositories and the current v6 repository.
 - Read-only audit of Supabase schema, Auth, MPIN, RLS, functions, triggers, Storage, and Edge Functions.
 - Verify Vercel project, environment-variable names (never values), deployment state, and domain mapping.
 - Document backup, recovery, and migration options.
@@ -892,8 +894,8 @@ Stage 7 must remain below 100% until every applicable gate above has recorded ev
 
 ## 2026-12-05 — Gemini Free Tier implementation CI result
 - GitHub Actions [#625](https://github.com/soKrizpy/bits2bytes-v5/actions/runs/47493203127) passed both jobs: TypeScript, unit tests, production build, and disposable PostgreSQL migration smoke.
-- A new Vercel Preview deployment was attempted for the Gemini commit, but Vercel rejected deployment creation with HTTP 402 \`api-deployments-free-per-day\` and retry-after 24 hours. The previously READY Preview still points to the prior Ollama commit and does not contain the Gemini switch.
-- Existing Vercel Preview \`GEMINI_API_KEY\` variable is present but empty. Owner must add a Google AI Studio key to Preview only; do not configure Production or enable billing.
+- A new Vercel Preview deployment was attempted for the Gemini commit, but Vercel rejected deployment creation with HTTP 402 `api-deployments-free-per-day` and retry-after 24 hours. The previously READY Preview still points to the prior Ollama commit and does not contain the Gemini switch.
+- Existing Vercel Preview `GEMINI_API_KEY` variable is present but empty. Owner must add a Google AI Studio key to Preview only; do not configure Production or enable billing.
 - Stage 7 is not 100%: wait for the Vercel quota window, deploy the Gemini commit to Preview, then verify Admin browser generation using the configured Free Tier key.
 
 
@@ -1495,3 +1497,75 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - [ ] Real Preview interaction acceptance remains blocked. Vercel deployment API returned HTTP 402 because the team's daily deployment API quota was exceeded; retry window reported as 24 hours. No Preview deployment was created for the current commit.
 - [ ] Connected browser currently has no Preview Student session; actual selector/disclosure clicks, keyboard/screen-reader behavior, desktop/mobile layout, and owner acceptance remain unverified.
 - **Progress: 85% implementation.** Do not mark Stage 5 100% until a fresh Preview deployment is available and the real Student interaction/visual acceptance gates are completed. Production, `main`, Supabase, Auth, and MPIN remain untouched.
+
+
+## Stage 7 — Schedule management refinement (2026-12-10)
+
+- [x] Admin monthly calendar and daily agenda with month navigation, date-level class counts, and single-session create/edit/soft-archive.
+- [x] Admin form includes class title, date/time, duration, Tutor, 1–20 students, optional published topic, and general HTTP(S) meeting URL.
+- [x] Tutor dashboard shows only the authenticated Tutor's classes for the current Jakarta date and exposes Masuk, Buka topik, Edit, and Hapus actions.
+- [x] Tutor update/archive RPCs enforce Tutor ownership, scheduled status, no recorded attendance, optimistic versioning, and soft deletion. Migration `20261210145622_tutor_schedule_crud.sql` is applied to the existing approved Supabase project and verified.
+- [ ] Verify all four Tutor card actions in a live Preview session authenticated as Tutor; the connected browser has not yet been switched from Admin.
+- [x] Implement Admin weekly group-series creation in Preview source: 2–52 sessions, same weekday/time every seven days, one Tutor, and the same 1–20 selected students in every session. One atomic RPC creates independent meeting rows and attendee links; Tutor/student conflict rejects the entire series and reports the date. Migration source `20261210164844_admin_weekly_group_series.sql` is committed and applied to the approved Supabase project (history version `20261210164844`).
+- **Production/main gate:** no merge, production deployment, or production-domain change is included.
+
+
+### Stage 7 schedule-series discovery — 2026-12-10 (historical; superseded by implementation below)
+- Discovery confirmed that the legacy 16-session RPC is one-student/one-Tutor and topic-progression-specific; it is not suitable for shared Admin group classes.
+- At discovery time, the Admin weekly group-series RPC/API/UI had not yet been implemented. The source implementation is now recorded in the Stage 7 schedule-management checkpoint above.
+- The migration has since been applied to live Supabase with owner approval. CI and Preview/browser acceptance remain separate verification gates.
+
+
+- [x] Added an isolated PostgreSQL 17 fixture and smoke test for weekly group-series creation, shared student associations, session numbering, link/topic propagation, conflict-date reporting, and all-or-nothing rollback.
+- [ ] Await final CI on the latest Preview commit; TypeScript, unit tests, and the isolated PostgreSQL migration smoke have passed on the preceding CI run. Production build and E2E remain pending.
+
+
+## Stage 5 follow-up — Unified topic release and repeatable student access (owner-approved, implementation pending)
+
+This follow-up extends the Student Quest Map stage. Documentation does not mean the feature is implemented.
+
+### Required behavior
+- Admin and Tutor **Buka Topik** actions both open the selected topic's teaching material in a new browser tab and trigger the server-authorized release for eligible students associated with that meeting.
+- Open the new tab directly from the user interaction to avoid popup blocking. Release status must still be confirmed by the server; a failed release must never be presented as successful.
+- A successful release changes the eligible student's Quest Map node to **Unlocked**. Only students attending that meeting with an active enrollment in the topic's active module receive access.
+- **Unlocked is durable and repeatable:** the student can open the same released topic any number of times, including after leaving the workspace or completing it. Revisit must not create another release event or reset learning progress.
+- Keep access state separate from learning state: **Locked → Unlocked → In Progress → Completed**. Unlocked is the access gate; In Progress and Completed derive from persisted Lesson Engine progress and completion rules. Opening a topic alone never marks it Completed.
+- A student who leaves mid-lesson can revisit and continue from saved progress. Completed topics remain revisitable without reopening the release.
+- Repeated Admin/Tutor clicks must be idempotent for the same meeting/topic/student scope. No duplicate release events.
+- Keep the operation lightweight: one narrowly scoped release request, no full dashboard reload, and no continuous polling. Refresh Quest Map data on entry or explicit refresh/revalidation.
+
+### Implementation and acceptance roadmap
+1. Audit Admin and Tutor action components, release endpoint, topic workspace routing, and Student Quest Map state aggregation.
+2. Unify both role actions without weakening role/meeting ownership checks; preserve Admin/Tutor material permissions and open the exact selected topic in a new tab.
+3. Ensure release is server-confirmed, enrollment-scoped, meeting-scoped, and idempotent; opening the teaching page alone must not create student access.
+4. Ensure successful release becomes visible on the next Quest Map read/revalidation and stays available on every subsequent visit.
+5. Verify independent access/progress states, resume behavior, completed-topic revisit, and no progress reset on repeat visits.
+6. Add regression coverage for Admin and Tutor, single and group meetings, inactive/missing enrollment, unpublished/inactive topic/module, repeated clicks, release failure, and student direct-URL access.
+7. Run relevant unit/typecheck/CI checks and Preview browser acceptance for Admin, Tutor, and Student. Only then mark this follow-up complete.
+
+### Performance constraints
+- Prefer the existing release endpoint if it meets the contract; do not add a second release pipeline.
+- Use one scoped server operation and idempotent persistence. Avoid fetching all modules/topics for each click, duplicate requests, full-page reloads, or polling loops.
+- Open the material tab synchronously from the click interaction; run release independently and surface the confirmed result.
+
+**Implementation status (2026-12-11):** Roadmap items 1–6 are implemented on `preview`. Typecheck, unit tests, production build, Playwright E2E CI, and PostgreSQL migration smoke all passed in run `48752620312`. The remaining final acceptance is live browser verification against the newest Preview deployment. No deployment was manually created for this change; no `main`, Production, or live database changes were made. Do not mark the entire roadmap 100% until that Preview acceptance is completed.
+
+
+## Admin curriculum cleanup — delete/archive safeguards (2026-12-11)
+- [x] Add Admin-only same-origin delete endpoints for topics and modules.
+- [x] Before topic deletion, count references across release events, progress, submissions, quizzes, reports, meetings, reviews, and legacy/test history. Archive referenced topics; permanently delete only unreferenced topics.
+- [x] Before module deletion, count references across topics, student assignments/enrollments, meetings, certificates, assessments, and unlock records. Archive referenced modules; permanently delete only unreferenced modules.
+- [x] Add explicit confirmation controls to the Admin lesson editor; hide archived topics from the active editor list.
+- [x] Add route-level regression coverage for cross-origin rejection, archive-on-reference, and permanent deletion only when no references exist.
+- [ ] Verify final CI and authenticated Admin Preview behavior.
+- **Safety:** implementation source only on preview. No live Supabase data was changed; no deployment, main, or Production action was performed. Do not mark complete until automated and browser checks pass.
+
+
+## Quest Map — penggantian island map menjadi kartu (2026-12-11)
+- [x] Ganti ilustrasi pulau, jalur SVG, dan node island dengan kartu topik biasa.
+- [x] Pertahankan status Locked, Terbuka, Sedang dikerjakan, dan Selesai; tautan hanya aktif untuk topik yang dapat diakses pada modul aktif.
+- [x] Pertahankan pemilih modul, ringkasan progres, status modul Pause, akses kunjungan ulang, dan kartu Final Boss dengan aturan unlock yang sama.
+- [x] Tambahkan layout responsif: dua kolom pada layar lebar dan satu kolom pada layar kecil.
+- [ ] Jalankan CI pada commit perubahan kartu dan lakukan pemeriksaan visual/interaksi di Preview.
+- [ ] Lanjutkan pengujian browser Admin untuk alur hapus/arsip topik dan modul setelah Preview tersedia.
+- **Catatan memo:** CI sebelumnya untuk fitur hapus/arsip lulus seluruh job pada run `48768484640`; browser acceptance Admin masih pending. Tidak ada deployment, perubahan `main`, Production, atau mutasi Supabase live dalam checkpoint tersebut.

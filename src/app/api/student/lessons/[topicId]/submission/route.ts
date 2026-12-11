@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { requireStudent, AuthorizationError } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isSameOriginRequest } from "@/lib/security/request-origin";
-import { getReleasedBeginToScratchTopicIds } from "@/lib/lesson-engine/student";
+import { getReleasedTopicIdsForTopic } from "@/lib/lesson-engine/student";
 import { readJsonBody } from "@/lib/security/read-json-body";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 
@@ -25,7 +25,7 @@ export async function POST(request: Request, context: { params: Promise<{ topicI
     const { topicId: rawTopicId } = await context.params;
     const topicId = Number(rawTopicId);
     if (!Number.isSafeInteger(topicId) || topicId <= 0) return json(400, { error: "Topik tidak valid." });
-    if (!(await getReleasedBeginToScratchTopicIds(user.id)).includes(topicId)) {
+    if (!(await getReleasedTopicIdsForTopic(user.id, topicId)).includes(topicId)) {
       return json(404, { error: "Materi tidak tersedia untuk akun ini." });
     }
 

@@ -42,6 +42,7 @@ function fail(message: string): never {
 export async function getReleasedBeginToScratchTopicIds(
   studentId: string,
   knownCurriculum?: { topicIds: number[]; moduleActive: boolean },
+  moduleId = BEGIN_TO_SCRATCH_MODULE_ID,
 ): Promise<number[]> {
   const functionStartedAt = performance.now();
   const admin = createSupabaseAdminClient();
@@ -57,7 +58,7 @@ export async function getReleasedBeginToScratchTopicIds(
     hasAssignment = false;
     checkAssignmentInParallel = async () => {
       const { data, error } = await admin.from("student_modules").select("id")
-        .eq("student_id", studentId).eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID)
+        .eq("student_id", studentId).eq("module_id", moduleId)
         .eq("status", "active").limit(1).maybeSingle();
       if (error) fail("Unable to verify topic access.");
       return Boolean(data);
@@ -66,13 +67,13 @@ export async function getReleasedBeginToScratchTopicIds(
     const [{ data: topics, error: topicError }, { data: assignment, error: assignmentError },
       { data: module, error: moduleError }] = await Promise.all([
       admin.from("topics").select("id")
-        .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).eq("status", "published")
+        .eq("module_id", moduleId).eq("status", "published")
         .not("published_at", "is", null),
       admin.from("student_modules").select("id")
-        .eq("student_id", studentId).eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID)
+        .eq("student_id", studentId).eq("module_id", moduleId)
         .eq("status", "active").limit(1).maybeSingle(),
       admin.from("modules").select("id,is_active")
-        .eq("id", BEGIN_TO_SCRATCH_MODULE_ID).maybeSingle(),
+        .eq("id", moduleId).maybeSingle(),
     ]);
     if (topicError || assignmentError || moduleError) fail("Unable to verify topic access.");
     topicIds = (topics ?? []).map((row) => Number(row.id)).filter(Number.isSafeInteger);
@@ -87,7 +88,7 @@ export async function getReleasedBeginToScratchTopicIds(
   const historyStartedAt = performance.now();
   const historyPromise = admin.from(operational ? "lesson_engine_topic_release_events" : "stage3_test_topic_release_events")
     .select("topic_id,release_source,source_ref").eq("student_id", studentId).in("topic_id", topicIds)
-    .eq("release_source", "meeting").like("source_ref", "tutor:%");
+    .eq("release_source", "meeting").or("source_ref.like.meeting:%,source_ref.like.tutor:%");
   let historicalRows: Array<{ topic_id: number; release_source: string; source_ref: string | null }>;
   if (checkAssignmentInParallel) {
     const [{ data: historical, error: historyError }, checkedAssignment] =
@@ -104,12 +105,12 @@ export async function getReleasedBeginToScratchTopicIds(
   const released = new Set<number>(historicalRows.map((row) => Number(row.topic_id)));
   perfLog("release_history_explicit_tutor_events", historyStartedAt, {
     released_count: released.size, release_event_count: historicalRows.length,
-    explicit_tutor_events_only: true,
+    meeting_scoped_events_only: true,
   });
   perfLog("release_total", functionStartedAt, { released_count: released.size });
   return [...released];
 }
-export async function getBeginToScratchTopicList(studentId: string) {
+export async function getBeginToScratchTopicList(studentId: string, moduleId = BEGIN_TO_SCRATCH_MODULE_ID) {
   const functionStartedAt = performance.now();
   const admin = createSupabaseAdminClient();
   const operational = isOperationalLessonEngineEnabled();
@@ -117,15 +118,15 @@ export async function getBeginToScratchTopicList(studentId: string) {
   const [{ data: module, error: moduleError }, { data: topics, error: topicsError }] =
     await Promise.all([
       admin.from("modules").select("id,title,level,is_active")
-        .eq("id", BEGIN_TO_SCRATCH_MODULE_ID).maybeSingle(),
+        .eq("id", moduleId).maybeSingle(),
       admin.from("topics")
         .select("id,title,description,order_index,engine_topic_id")
-        .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID)
+        .eq("module_id", moduleId)
         .eq("status", "published")
         .not("published_at", "is", null)
         .order("order_index", { ascending: true }),
     ]);
-  if (moduleError || topicsError) fail("Unable to load Begin to Scratch curriculum.");
+  if (moduleError || topicsError) fail("Unable to load lesson curriculum.");
 
   perfLog("curriculum_module_and_topics", curriculumStartedAt, { topic_count: (topics ?? []).length });
   const topicRows = (topics ?? []) as ReleasedTopic[];
@@ -137,7 +138,7 @@ export async function getBeginToScratchTopicList(studentId: string) {
     getReleasedBeginToScratchTopicIds(studentId, {
       topicIds: publishedTopicIds,
       moduleActive: module?.is_active === true,
-    }),
+    }, moduleId),
     admin.from(operational ? "lesson_engine_student_topic_stage_progress" : "stage3_test_student_topic_stage_progress")
       .select("topic_id,stage_key,status").eq("student_id", studentId).in("topic_id", topicScope),
     admin.from(operational ? "lesson_engine_topic_submissions" : "stage3_test_student_topic_submissions")
@@ -184,7 +185,7 @@ export async function getBeginToScratchTopicList(studentId: string) {
     attemptsByTopic.set(id, rows);
   }
   const result = {
-    module: module ?? { id: BEGIN_TO_SCRATCH_MODULE_ID, title: "Begin to Scratch", level: null, is_active: false },
+    module: module ?? { id: moduleId, title: "Begin to Scratch", level: null, is_active: false },
     topics: visibleTopics.map((topic) => {
       const topicId = Number(topic.id);
       const topicStages = stagesByTopic.get(topicId) ?? [];
@@ -235,9 +236,18 @@ export async function getBeginToScratchTopicList(studentId: string) {
   return result;
 }
 
+export async function getReleasedTopicIdsForTopic(studentId: string, topicId: number): Promise<number[]> {
+  if (!Number.isSafeInteger(topicId) || topicId <= 0) return [];
+  const admin = createSupabaseAdminClient();
+  const { data: topic, error } = await admin.from("topics").select("module_id,status,published_at")
+    .eq("id", topicId).maybeSingle();
+  if (error || !topic || topic.status !== "published" || !topic.published_at) return [];
+  return getReleasedBeginToScratchTopicIds(studentId, undefined, Number(topic.module_id));
+}
+
 export async function getReleasedTopicWorkspace(studentId: string, topicId: number) {
   if (!Number.isSafeInteger(topicId) || topicId <= 0) return null;
-  const releasedIds = await getReleasedBeginToScratchTopicIds(studentId);
+  const releasedIds = await getReleasedTopicIdsForTopic(studentId, topicId);
   if (!releasedIds.includes(topicId)) return null;
 
   const admin = createSupabaseAdminClient();
@@ -253,7 +263,7 @@ export async function getReleasedTopicWorkspace(studentId: string, topicId: numb
   ] = await Promise.all([
     admin.from("topics")
       .select("id,module_id,title,description,order_index,engine_topic_id,lesson_content")
-      .eq("id", topicId).eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID)
+      .eq("id", topicId)
       .eq("status", "published").not("published_at", "is", null).maybeSingle(),
     admin.from(operational ? "lesson_engine_student_topic_stage_progress" : "stage3_test_student_topic_stage_progress")
       .select("stage_key,status,completed_at,check_answers").eq("student_id", studentId).eq("topic_id", topicId),

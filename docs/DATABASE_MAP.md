@@ -1,3 +1,5 @@
+> **Provenance:** Database inventory and counts below were recorded during the v5 predecessor audit. They are historical snapshots, not current v6 database facts. Re-run read-only inspection against the owner-approved project before any migration or operational decision.
+
 # Database Map and Legacy Inventory
 
 ## Status

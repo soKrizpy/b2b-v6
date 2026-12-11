@@ -10,7 +10,7 @@ vi.mock("@/lib/auth/require-admin", () => ({
   requireStudent: mocks.requireStudent,
   AuthorizationError: class AuthorizationError extends Error { status: number; constructor(status = 403) { super("Not authorized"); this.status = status; } },
 }));
-vi.mock("@/lib/lesson-engine/student", () => ({ getReleasedBeginToScratchTopicIds: mocks.released }));
+vi.mock("@/lib/lesson-engine/student", () => ({ getReleasedTopicIdsForTopic: mocks.released }));
 vi.mock("@/lib/supabase/admin", () => ({ createSupabaseAdminClient: mocks.createSupabaseAdminClient }));
 
 const context = { params: Promise.resolve({ topicId: "28" }) };

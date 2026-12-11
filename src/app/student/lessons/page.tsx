@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { getStudentQuestMap } from "@/lib/lesson-engine/quest-map";
 import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
 import ModuleEnrollmentPanel from "./module-enrollment-panel";
 import QuestMapPanel from "./quest-map-dialog";
 import { logPerf } from "@/lib/perf-log";
@@ -19,10 +18,9 @@ export default async function StudentLessonsPage() {
   }
 
   const startedAt = performance.now();
-  const [quest, enrolledModules] = await Promise.all([
-    getStudentQuestMap(user.id),
-    getStudentEnrolledModules(user.id),
-  ]);
+  const enrolledModules = await getStudentEnrolledModules(user.id);
+  const activeModule = enrolledModules.find((module) => module.status === "active") ?? enrolledModules[0] ?? null;
+  const quest = await getStudentQuestMap(user.id, activeModule ? Number(activeModule.id) : undefined);
   logPerf({
     event: "b2b_perf",
     route: "/student/lessons",
@@ -32,10 +30,6 @@ export default async function StudentLessonsPage() {
     completed_count: quest.completedCount,
     active_module: quest.activeModule,
   });
-
-  const activeBeginToScratch = enrolledModules.some(
-    (module) => Number(module.id) === BEGIN_TO_SCRATCH_MODULE_ID && module.status === "active",
-  );
 
   return (
     <main className="page student-lessons-page quest-map-page">
@@ -51,7 +45,7 @@ export default async function StudentLessonsPage() {
         <QuestMapPanel
           modules={enrolledModules}
           questNodes={quest.nodes}
-          finalBossUnlocked={quest.finalBossUnlocked && activeBeginToScratch}
+          finalBossUnlocked={quest.finalBossUnlocked}
         />
         <ModuleEnrollmentPanel modules={enrolledModules} />
       </div>

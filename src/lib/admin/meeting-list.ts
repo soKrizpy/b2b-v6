@@ -4,7 +4,7 @@ export type AdminMeetingListItem={id:number;title:string;meetingDate:string;comp
 export type AdminMeetingFilters={page?:number;status?:string;search?:string;from?:string;to?:string};
 export type AdminMeetingPage={meetings:AdminMeetingListItem[];total:number;page:number;pageSize:number};
 const STATUSES=new Set(["scheduled","selesai","terlewat","cancelled"]);
-const validDate=(v?:string)=>Boolean(v&&/^\\d{4}-\\d{2}-\\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v)));
+const validDate=(v?:string)=>Boolean(v&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!Number.isNaN(Date.parse(v)));
 export async function listAdminMeetings(filters:AdminMeetingFilters={}):Promise<AdminMeetingPage>{
  const admin=createSupabaseAdminClient(),pageSize=20,page=Number.isSafeInteger(filters.page)&&Number(filters.page)>0?Math.min(Number(filters.page),10000):1;
  const status=filters.status&&STATUSES.has(filters.status)?filters.status:"";

@@ -1,5 +1,7 @@
 # Authentication, Roles, and Student MPIN
 
+> Security and migration decisions in this document were recorded during the v5 predecessor work. Preserve them as historical context, but verify current v6 code, schema, flags, and owner approvals before performing any operation.
+
 ## Critical invariant
 Student login uses an application-level **six-digit MPIN**. Do not silently replace this with a Supabase Auth password, random code, or a different credential model.
 
@@ -138,3 +140,11 @@ Owner-approved behavior: one parent/guardian WhatsApp number may be associated w
 - The legacy Edge Function fallback remains unchanged. Therefore shared-number login requires `MPIN_V5_LOGIN_ENABLED=true`; verify that Preview's runtime flag is enabled before owner browser acceptance.
 - Tests cover distinct MPIN selection and reject duplicate-MPIN ambiguity. Browser acceptance for two real sibling accounts is still required; do not claim it has passed until observed.
 
+
+
+## Admin-created accounts and recoverable credentials — 2026-12-11
+- New student accounts use a generated internal Auth email and random Auth password; the student's login credential remains the six-digit MPIN associated with the supplied WhatsApp contact. MPIN is stored only as a v5 AES-256-GCM envelope using the existing student-bound AAD and Admin update RPC.
+- New Tutor accounts use the supplied email/password. The password is stored separately as a Tutor-bound AES-256-GCM envelope; it is never stored in plaintext. Admin-only reveal/update endpoints revalidate the Admin role, use no-store responses, and write secret-free audit events.
+- Supabase Auth does not provide a way to read an existing Tutor password. Existing Tutor accounts can be reset by Admin to a new password, which is then stored encrypted. Existing legacy student bcrypt MPINs cannot be reversed; only a new MPIN can be set through the v5 encrypted credential flow.
+- Student creation requires both `MPIN_V5_ADMIN_ENABLED=true` and `MPIN_V5_LOGIN_ENABLED=true`. Tutor creation and password reveal/update require `TUTOR_PASSWORD_V1_ENABLED=true` plus the Tutor password migration and server-side KEK keyring.
+- Source migration `20261211170000_tutor_password_v1.sql` is not applied. Do not enable the Tutor flow until the owner approves the migration and verifies key backup/recovery. No live account or credential was changed during implementation.

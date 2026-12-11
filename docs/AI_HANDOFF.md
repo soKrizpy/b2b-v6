@@ -1,3 +1,32 @@
+# AI Handoff — Bits2Bytes v6
+
+## Current v6 repository state — 2026-12-09
+
+- Authoritative repository: `soKrizpy/b2b-v6` (private).
+- Default/stable branch: `main`, initial HEAD observed: `23c6a0c968920c9fc7149436eadbab1b0d16044b`.
+- Development branch: `preview`, created from `main` for the v6 workflow.
+- This documentation alignment is the first setup slice. No application source, Supabase schema/data, Vercel project/domain/environment, or deployment was changed.
+- Documentation-only pushes have triggered GitHub Actions on `preview`. Always inspect the latest run for the exact current HEAD before treating CI as passed. Do not infer that v5 test results or Preview deployments apply to v6.
+- Current branch and commit must be re-read before every task. Keep `main` stable; work on `preview`; no force-push or production deployment without explicit owner approval.
+- Several documents below are imported v5 handoff records. Their dated entries, commit SHAs, CI runs, and Preview URLs are historical evidence for the predecessor only; do not treat them as current v6 status.
+
+---
+
+## 2026-12-09 — Phase 6 verification handoff (documentation checkpoint)
+
+- Repository: `soKrizpy/b2b-v6`; implementation branch: `preview`. Only `main` and `preview` are present. No `v6` branch was created.
+- Branch heads before this documentation commit: `main` = `23c6a0c968920c9fc7149436eadbab1b0d16044b`; `preview` = `a66f6fab604ec772af124324ab4ca395b02d5b1b`.
+- Phase 6 file inventory on `preview`: all requested files are present: `src/styles/v6-tokens.css`, `src/lib/perf-log.ts`, `src/components/performance-probe.tsx`, `playwright.config.ts`, `tests/e2e/core-learning-flow.spec.ts`, `docs/v6/PERFORMANCE.md`, `src/app/dev/v6-ui/page.tsx`, and `src/app/akses-ditolak/page.tsx`. No files were recreated.
+- This task changes documentation only. No MPIN files, application source, `ci.yml`, Vercel project/settings/domain, Supabase project/schema/data, or `main` were changed. Existing Supabase ref remains `enfqoofluceqrlcjemfu`; existing domain remains `https://bits2bytes.vercel.app`. No replacement project was created and no remote migration/data write was run.
+- Local command execution status: `npm install`, `npm run typecheck`, `npx vitest run`, and `npm run build` were **not run locally** in this session because no checked-out working tree/runtime for this private repository was available. Do not report them as local passes. The push-triggered GitHub Actions `validate` and `migration-smoke` jobs are the authoritative verification to inspect for the new commit.
+- CI workflow result for commit `3b4895faf63c2fb9af7e8be4849f8961c67f9c0d`: GitHub Actions run [48296938324](https://github.com/soKrizpy/b2b-v6/actions/runs/48296938324) completed **success**. `validate` passed dependency installation, TypeScript typecheck, unit tests (**80 files / 443 tests passed**), and production build. `migration-smoke` passed all disposable PostgreSQL fixture/migration checks; this did not connect to or mutate the owner's Supabase project. `e2e` was **skipped** because the workflow condition is pull_request-only. `ci.yml` was not changed.
+- Owner follow-up: provide GitHub Actions E2E secrets by name only (`E2E_STUDENT_PHONE`, `E2E_STUDENT_MPIN`, `E2E_TUTOR_EMAIL`, `E2E_TUTOR_PASSWORD`, `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD`); decide whether E2E should also run on pushes to `preview`; perform Lighthouse and axe measurements on the Preview URL.
+- Vercel Preview deployment for that same commit reached **READY**: https://bits2bytes-bl78u5642-sokrizpys-projects.vercel.app (branch alias: https://bits2bytes-git-preview-sokrizpys-projects.vercel.app). Lighthouse and axe measurements have not been run; they remain owner follow-up.
+
+---
+
+## Historical handoff archive — Bits2Bytes v5 predecessor
+
 ## 2026-12-08 — Bulk Monthly Progress Report draft generation
 
 - Added a period-wide **Generate Semua Draf dengan Gemini AI** control to the Admin Monthly Progress Report workspace on `preview`.
@@ -138,7 +167,7 @@
 - Latest Quest Map source commit before this handoff update: `67b1604d2f4de892284e8e8cabac369b06effa7d`; docs are updated on the same `preview` branch. No tests/build/CI/deployment were run. The Final Boss assessment route and submission integration remain implementation work.
 - Last known branch head before this checkpoint: `08aa5c3769c775477fc0cac526a1a41ce50cec82`. Vercel Preview deployment quota previously returned HTTP 402 with a 24-hour retry window; latest READY deployment is still commit `4986e073feb35a266a3469bcdd1dae2233b9a1cb`, not the latest branch head.
 
-# AI Handoff — Bits2Bytes v5
+# AI Handoff — Bits2Bytes v5 (historical archive)
 
 ## Current checkpoint — 2026-12-04
 
@@ -1379,8 +1408,8 @@ Next validation: run the `preview` branch CI on the final source/docs commit, in
 
 ## 2026-12-05 — Gemini Free Tier implementation CI result
 - GitHub Actions [#625](https://github.com/soKrizpy/bits2bytes-v5/actions/runs/47493203127) passed both jobs: TypeScript, unit tests, production build, and disposable PostgreSQL migration smoke.
-- A new Vercel Preview deployment was attempted for the Gemini commit, but Vercel rejected deployment creation with HTTP 402 \`api-deployments-free-per-day\` and retry-after 24 hours. The previously READY Preview still points to the prior Ollama commit and does not contain the Gemini switch.
-- Existing Vercel Preview \`GEMINI_API_KEY\` variable is present but empty. Owner must add a Google AI Studio key to Preview only; do not configure Production or enable billing.
+- A new Vercel Preview deployment was attempted for the Gemini commit, but Vercel rejected deployment creation with HTTP 402 `api-deployments-free-per-day` and retry-after 24 hours. The previously READY Preview still points to the prior Ollama commit and does not contain the Gemini switch.
+- Existing Vercel Preview `GEMINI_API_KEY` variable is present but empty. Owner must add a Google AI Studio key to Preview only; do not configure Production or enable billing.
 - Stage 7 is not 100%: wait for the Vercel quota window, deploy the Gemini commit to Preview, then verify Admin browser generation using the configured Free Tier key.
 
 
@@ -1985,3 +2014,150 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Reduced Quest Map rendering cost by removing the per-node CSS backdrop blur. Existing vector island, theme tokens, and reduced-motion behavior are retained.
 - No Supabase schema/data mutation, migration, Auth/MPIN change, Production deployment, or main-branch change. CI is the next verification gate; owner browser acceptance remains required.
 - The 106 Scratch runtime QA cases remain separate and are not marked complete by this UI integration.
+
+
+## 2026-12-10 — Student meeting access and topic labels
+- Admin schedule create/edit now supports an optional published Lesson Engine topic and a general meeting URL. The URL is not restricted to a provider; basic server/API and RPC validation accepts ordinary HTTP(S) links.
+- Reuses existing `meetings.link_url` and `meetings.topic_id` columns. A new additive migration adds overloads for the Admin schedule RPCs and retains existing signatures for older callers. The migration is committed but has not been applied to Supabase.
+- Student schedule cards display the associated topic title (or “Topik belum ditentukan”), Tutor, date/time and duration. Countdown changes to “Masuk Kelas” 10 minutes before the scheduled start; the link opens in a new tab. 70 minutes after the scheduled start the card displays “Kelas selesai”. If no usable URL exists, the card displays “Link pertemuan belum tersedia”.
+- Student schedule retrieval includes sessions that started within the previous 70 minutes so active/finished state remains visible.
+- Source changes are on `preview` only. No Supabase schema/data mutation, migration execution, `main` change, or deployment. CI/build and browser acceptance remain pending.
+
+
+## 2026-12-10 — Schedule management handoff
+
+- Read-only comparison of `main` and `preview` established that the Admin calendar is the reusable baseline: month navigation, per-day agenda, class counts, create/edit/archive, Tutor/student selection, duration, and topic/link fields in the current Preview form.
+- Preserve the current Preview implementation; do not replace it wholesale with older `main` code. Preview already includes the meeting URL/topic integration and Tutor-specific Masuk/Buka topik/Edit/Hapus actions.
+- Tutor schedule RPC migration is `20261210145622_tutor_schedule_crud.sql`, applied to the existing Supabase project. Its version and transactional behavior were checked. README and `docs/TUTOR_SCHEDULE_ACTIONS.md` now reflect this.
+- Live Tutor UI acceptance remains open: the connected browser is on Admin calendar, so sign in as Tutor on Preview and verify all four card actions without mutating a real schedule.
+- Remaining enhancement: Admin bulk-create of a course series by session count. Each session must remain an independent `meetings` row, created atomically; don't implement a client-side loop of independent POSTs because it can leave partial series. Use weekly recurrence on the same weekday/time as the first session by default. If a generated date conflicts with a Tutor/student schedule, reject the entire series and report the date; do not skip or move it.
+- Continue on `preview` only. No merge to `main`, Production deploy, or production-domain changes.
+
+
+## Schedule management follow-up — 2026-12-10
+- Read docs/SCHEDULE_MANAGEMENT.md before changing the Admin calendar or schedule RPCs.
+- Existing Admin calendar source creates one shared meeting per submission (1–20 students), with optional published topic and general HTTP(S) link. Tutor dashboard actions remain separately scoped to Tutor-owned meetings.
+- Read-only live schema inspection found session_count, series_id, session_number, and a legacy recurring RPC. The legacy RPC is restricted to 16 sessions for one student/Tutor and maps the active module's 16 topics; it is not reusable as-is for Admin group series.
+- Desired Admin enhancement: same weekday/time weekly, selected count, same Tutor/student group/duration/link/topic per generated meeting; each meeting independent; all-or-nothing DB transaction; no auto-skipping conflicts.
+- No series RPC or migration has been applied remotely. Keep work on preview; no main, Production, or existing schedule data changes.
+
+
+## 2026-12-10 — Admin weekly group-series implementation handoff
+
+- Source implementation is committed on `preview`: Admin form count 1 keeps the original single meeting; counts 2–52 call `admin_create_weekly_group_series` once for a shared weekly series (same weekday/time, Tutor, and selected 1–20 students).
+- Migration: `supabase/migrations/20261210164844_admin_weekly_group_series.sql`. It reuses `meetings` and `meeting_students`, with `series_id`, `session_number`, and `session_count`; no new table is introduced.
+- Atomic RPC validates the Admin actor, Tutor/students, optional topic/link, and every weekly slot. It takes the existing Tutor/student advisory locks and rejects the whole transaction on any conflict, returning the conflicting Jakarta date.
+- Added API regression tests for the one-RPC group-series path and conflict-date response.
+- **Verified:** the migration is applied to the approved Supabase project; public/private RPC existence and grants are confirmed; security/performance advisors were checked. TypeScript, unit tests, and disposable PostgreSQL migration smoke passed on the preceding CI run. **Pending:** final CI, Preview deployment READY, and authenticated Admin/Tutor/Student browser acceptance.
+- Migration was applied only after explicit owner approval. Do not repeat it. `main`, Production, and existing meeting records remain untouched.
+
+
+- Added isolated PostgreSQL fixture/smoke files: `supabase/tests/admin_weekly_group_series_fixture.sql` and `supabase/tests/admin_weekly_group_series_smoke.sql`. Updated `.github/workflows/ci.yml` to create a separate disposable database, apply the new migration, and verify weekly cadence, group attendee fan-out, and conflict rollback. Await the latest CI result; do not assume it passed.
+
+
+## 2026-12-11 — Tutor schedule tab
+- Added `/tutor/schedule` and a Tutor sidebar navigation item labelled **Jadwal**.
+- The page lists future meetings from Jakarta today onward, scoped strictly by the authenticated Tutor's `teacher_id`; cancelled/soft-deleted and archived rows are excluded. Student names are resolved through meeting_students and profiles.
+- Cards reuse the existing Tutor schedule actions component and report links. Dashboard remains the concise today-only agenda.
+- Verify on Preview with Dwi San: open Jadwal and confirm the Joni weekly test series appears on 14 and 21 Dec 2026. Do not alter existing schedules or clean up the approved test series until acceptance checks are complete.
+- Latest CI and browser acceptance are not yet verified. Continue on `preview`; no Supabase schema/data, `main`, or Production changes.
+
+
+## 2026-12-11 — Tutor Dashboard mobile schedule-card refinement
+- On the Tutor Dashboard, the Jadwal kelas hari ini section now has a dedicated mobile layout: time and meeting details share the top row; status and actions occupy a full-width area below.
+- Action buttons and report links wrap into a two-column grid, with a one-column fallback on very narrow screens. Long labels are allowed to wrap to prevent horizontal overflow.
+- Scope is CSS-only and limited to #jadwal-tutor; Siswa yang perlu dinilai retains its existing card layout. No schedule data, Supabase, Auth, MPIN, main, or Production changes.
+- Preview deployment and visual acceptance are pending; do not claim the mobile layout has been browser-verified until a fresh Preview build is available.
+
+
+## 2026-12-11 — Tutor Dashboard mobile card consistency
+- Shared the responsive card layout between `#jadwal-tutor` and `#perlu-dinilai`; the two sections retain distinct content/actions.
+- At mobile widths, time/date stays in the left column, class/student details stay beside it, and actions move to a full-width row below. Buttons use two columns, collapsing to one column below 340px.
+- CSS-only change on `preview`. No Supabase schema/data, Auth, MPIN, `main`, or Production changes. Browser verification awaits the next permitted Preview deployment.
+
+
+## 2026-12-11 — Tutor schedule test checklist
+- Use `docs/TUTOR_SCHEDULE_TEST_CHECKLIST.md` for the Preview acceptance run after the next permitted build.
+- Checklist covers desktop/mobile dashboard parity, Tutor-owned schedule filtering, topic release, edit/archive restrictions, report ownership, and cross-origin/API checks.
+- Keep testing read-only except explicitly approved disposable test records. Do not retry Vercel deployment while the daily quota block remains active.
+
+## 2026-12-11 — Mobile logout visibility fix
+
+- Root cause: the Admin, Tutor, and Student sidebar footers containing the existing logout buttons were explicitly hidden in the compact/mobile navigation breakpoint (`max-width:760px`).
+- Updated the final mobile CSS override to show each role's existing sidebar footer as a compact fixed control above the bottom navigation. The account label is hidden on mobile; the existing **Keluar** button remains visible and retains its shared danger styling.
+- No component, endpoint, redirect, session, Auth, Supabase, MPIN, or schedule logic changed. Desktop sidebar logout remains unchanged.
+- Updated README. Git pushes automatically triggered three Preview deployment attempts (the CSS commit began building); all were cancelled before completion as soon as detected, honoring the owner's no-build request. No successful build or deployment was produced; no Production deployment occurred. Verify visually on mobile after the next explicitly approved Preview build.
+
+
+## 2026-12-11 — Module enrollment access correction
+- Fixed Tutor module controls to send `meetingId` with each enrollment/status update. The Tutor API now verifies that the target student belongs to the referenced meeting and that a Tutor owns that meeting; Admin role is recognized as staff as well. This avoids requiring a separate global `tutor_student_assignments` row when the student is already an attendee in the Tutor's class.
+- Admin's existing Edit Data Siswa enrollment flow remains Admin-guarded and writes to the same `student_modules` table.
+- Module statuses are independent; activating one module does not pause other modules. No schema migration or live Supabase mutation.
+- Commits on `preview`: `c672115` (client sends meeting context), `a16f360` (server authorization/validation), `1c0e85b` (page passes meeting ID).
+- GitHub CI run 48707982872 was queued at handoff. Vercel Preview check was pending; no manual build/deploy, Production change, or `main` change was made.
+
+
+## 2026-12-11 — Admin add-student/add-tutor and credential management
+- Added `/admin/students/new` and `POST /api/admin/students`. Student creation is gated by `MPIN_V5_ADMIN_ENABLED=true` and `MPIN_V5_LOGIN_ENABLED=true`; it creates Auth/profile/student rows, then stores the six-digit MPIN through the existing encrypted v5 RPC. Failure triggers compensating cleanup of the newly created account rows.
+- Added `/admin/users/tutors/new` and `POST /api/admin/tutors`. Tutor creation stores the login password in a separate AES-256-GCM envelope using Tutor-bound AAD and a server-only keyring.
+- Added Admin-only Tutor reveal/reset endpoints and list controls. Revealed values are no-store and hidden after 15 seconds; audit records contain no plaintext or ciphertext. A legacy Tutor password is not recoverable from Supabase Auth, but Admin can set a new password and establish an encrypted recoverable copy.
+- Added source-only migration `supabase/migrations/20261211170000_tutor_password_v1.sql`; **do not apply it to the shared Supabase project until the owner explicitly approves**. The migration creates private encrypted credential/audit tables and service-role-only wrappers. Runtime gate: `TUTOR_PASSWORD_V1_ENABLED=true` after migration and KEK configuration.
+- No migration was applied, no Supabase data/Auth user was changed, and no real account was created. Preview source changes are on `preview` only. Await CI and Preview readiness, then request an Admin browser acceptance test using a disposable account.
+
+
+## 2026-12-11 — Quest Map enrollment-aware routing (Preview, in progress)
+- Student Quest Map now derives its selected map nodes from the student's active module enrollment rather than querying only the fixed Begin to Scratch module ID. The map and Modul Saya panel allow navigation for any active enrolled module with an explicitly Tutor-released topic.
+- Student topic release validation now resolves the topic's actual module, then requires that module to be active, the student to have an active enrollment, and an explicit Tutor meeting release event. Legacy helper defaults remain compatible with Begin to Scratch callers.
+- Tutor dashboard/class reporting no longer hardcodes module ID 11. Tutor report detail validates that the published topic belongs to the meeting's actual module. Release API continues to verify the meeting-owned published topic and each attendee's active module enrollment.
+- Important remaining work: Admin scheduling still needs a supported way to attach an existing meeting to an enrolled module and published topic. Existing meetings with NULL `module_id`/`topic_id` remain unchanged and cannot release a topic until Admin explicitly associates them. Do not bulk-update meetings or create release events automatically.
+- Final Boss remains scoped to Begin to Scratch because other modules do not yet have an assessment mapping. Admin curriculum management and additional module-specific quiz/final assessment flows require a separate module-aware pass.
+- Changes are on `preview` only. No Supabase data/schema, Auth accounts, `main`, Production, or Vercel deployment was changed. GitHub CI run 48737430040 is pending at this handoff.
+
+
+### Quest Map validation follow-up (latest)
+- TypeScript typecheck passed on CI run 48737954190.
+- The same run reported 459/460 unit tests passing; the sole failure was an obsolete workspace-access assertion expecting a fixed module ID. That assertion was updated to validate the requested topic ID after the helper became module-aware.
+- The run's E2E build step was blocked by that same failing test suite, so no successful production build/E2E result is claimed. Migration smoke passed.
+- A later source-only adjustment also ensures a module marked inactive in `modules.is_active` is presented as paused even if the student's assignment row remains active.
+- Revalidation of the latest Preview commit is still required. No deployment or shared Supabase mutation was performed.
+
+
+## 2026-12-11 — Quest Map module-aware follow-through (Preview)
+- Quest Map now uses the selected student's active module enrollment rather than assuming module ID 11. Student topic pages, progress/submission gates, and Quiz access resolve the topic's actual module and require an active student assignment plus an explicit Tutor release event.
+- Tutor class and report flows resolve the module through the meeting's published topic_id, verify the module is active, and require each student to have an active student_modules enrollment. Tutor release history is scoped to the current meeting reference so a release from a different class does not appear as released here.
+- Admin schedule already offered a published-topic selector, but the database did not populate meetings.module_id from the selected topic. Added migration 20261211190000_sync_meeting_module_from_topic.sql: a private trigger derives module_id on insert/update of topic_id/module_id, rejects unpublished topics or inactive modules, and keeps the topic/module pair consistent for single and weekly schedules.
+- Existing meetings are not bulk-modified. Admin can edit a scheduled meeting and choose its published topic; saving the schedule will cause the trigger to populate the module relation. Meetings with no topic remain unlinked until Admin explicitly selects one.
+- CI now includes a disposable PostgreSQL smoke test for module derivation on insert/update and rejection of inactive-module topics. The migration is committed to Preview but has NOT been applied to the shared Supabase project.
+- Final Boss remains limited to Begin to Scratch because additional modules do not yet have their own assessment mapping. No main, Production, deployment, live DB data, or Auth accounts were changed.
+
+
+## 2026-12-11 — Admin/Tutor schedule topic opening behavior
+
+- Admin schedule **Buka topik** opens the selected topic editor in a new tab, preserving the current dashboard.
+- Tutor schedule **Buka topik** opens the class topic material in a new tab and continues the existing explicit release request for eligible students. The release remains server-authorized and is not inferred from merely viewing the material.
+- Source-only change on `preview`; no Supabase schema/data, `main`, Production, or deployment changes. Verification is pending until the branch CI runs.
+
+
+## 2026-12-11 — Owner decision: Admin/Tutor topic release and repeatable Quest Map access
+
+- The final required behavior supersedes the earlier provisional note that Admin only opens the lesson editor. Both Admin and Tutor **Buka Topik** actions must open the selected teaching material in a new tab AND trigger the server-side student release for eligible attendees in the same user interaction.
+- The release must be scoped to the current meeting, published topic, active module, meeting attendees, and each student's active enrollment. Admin/Tutor viewing material is not itself authorization to unlock students.
+- After confirmed release, the Quest Map node becomes **Unlocked**. The student may open that same topic repeatedly, including after leaving the workspace and after completion. Revisit must not revoke access, duplicate release events, or reset saved progress.
+- Separate access from learning progress: Locked / Unlocked / In Progress / Completed. Opening a topic does not itself mark it In Progress or Completed; persisted learning activity determines those states. Student can resume from the last saved progress. Completed topics remain revisitable.
+- Performance direction: one narrowly scoped, idempotent release request; open the material tab directly from the click interaction; no full dashboard reload and no continuous polling. Refresh Quest Map on entry/revalidation or explicit refresh.
+- **Implementation update (2026-12-11):** Admin and Tutor buttons now open their class topic in a new tab and invoke their role-authorized, meeting-scoped release endpoint for all eligible active-enrolled attendees. The Admin has a dedicated read-only class-material page. Tutor and Admin share the existing `tutor:<meetingId>` event namespace so repeat clicks remain idempotent and legacy releases continue to unlock topics. Student release-history lookup accepts both legacy Tutor and meeting-prefixed events. Quest Map displays released nodes as Terbuka; unlocked and completed nodes remain navigable; workspace reads saved progress on every revisit. CI run `48752620312` passed TypeScript, unit tests, production build, E2E, and disposable PostgreSQL smoke tests. Remaining: deploy this exact `preview` head once and perform authenticated browser acceptance for Admin, Tutor, and Student. Do not merge to `main`, deploy Production, or mutate Supabase live without explicit approval.
+
+
+## 2026-12-11 — Admin curriculum deletion safeguards (Preview)
+- Added Admin-only same-origin DELETE endpoints for topics and modules.
+- Topic deletion checks all known operational, legacy, Stage 3/4 test, quiz, submission, release, progress, report, and meeting references. A topic with any reference is archived (topics.status = archived); only a topic with no references can be permanently deleted.
+- Module deletion checks certificates, enrollments, meetings, assessments, assessment unlocks, student module assignments, and topics. A module with any reference is archived (modules.is_active = false); only an empty, unreferenced module can be permanently deleted.
+- Added confirmation UI in Admin lesson management. Archived topics are hidden from the active topic editor. No database rows were changed by this implementation; no topic/module was deleted or archived during development.
+- **Verification pending:** CI for the final Preview head and authenticated Admin browser acceptance. No deployment, main, Production, or live Supabase mutation was performed.
+
+
+## 2026-12-11 — Memo checkpoint sebelum pengujian Admin
+- CI run `48768484640` pada branch `preview`, commit `7856c08246682fb94b01e4a5b926ebec62181055`, berstatus success untuk TypeScript, unit tests, production build, Playwright E2E, dan PostgreSQL migration smoke.
+- Fitur hapus/arsip topik dan modul sudah ada di source Preview. Pengujian browser Admin belum dilakukan; jangan menyatakan fitur siap produksi.
+- Belum ada deployment untuk perubahan hapus/arsip pada checkpoint ini. Tidak ada perubahan `main`, Production, atau data Supabase live.
+- Permintaan UI berikutnya: ganti island map Quest Map menjadi kartu topik biasa. Pertahankan semua aturan akses, status, progres, navigasi topik, dan syarat Final Boss.

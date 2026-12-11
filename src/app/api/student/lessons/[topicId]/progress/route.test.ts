@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
-import { getReleasedBeginToScratchTopicIds } from "@/lib/lesson-engine/student";
+import { getReleasedTopicIdsForTopic } from "@/lib/lesson-engine/student";
 
 const mocks = vi.hoisted(() => ({
   sameOrigin: vi.fn(),
@@ -22,7 +22,7 @@ vi.mock("@/lib/auth/require-admin", () => ({
   },
 }));
 vi.mock("@/lib/lesson-engine/student", () => ({
-  getReleasedBeginToScratchTopicIds: vi.fn(),
+  getReleasedTopicIdsForTopic: vi.fn(),
   LESSON_STAGE_KEYS: ["brief", "materials", "practice", "check", "challenge", "submission"],
 }));
 vi.mock("@/lib/supabase/admin", () => ({
@@ -43,7 +43,7 @@ describe("POST student lesson progress route negative cases", () => {
     vi.clearAllMocks();
     mocks.sameOrigin.mockReturnValue(true);
     mocks.requireStudent.mockResolvedValue({ user: { id: "student-a" } });
-    vi.mocked(getReleasedBeginToScratchTopicIds).mockResolvedValue([28]);
+    vi.mocked(getReleasedTopicIdsForTopic).mockResolvedValue([28]);
   });
 
   it("rejects cross-origin requests before authentication", async () => {

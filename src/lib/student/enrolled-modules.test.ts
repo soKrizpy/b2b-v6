@@ -62,7 +62,7 @@ describe("getStudentEnrolledModules", () => {
   it("keeps each student's active and paused modules separate and derives topic progress from that student's records", async () => {
     const responses: Record<string, Response> = {
       student_modules: { data: [{ module_id: 11, status: "active" }, { module_id: 12, status: "paused" }], error: null },
-      modules: { data: [{ id: 11, title: "Begin to Scratch" }, { id: 12, title: "Python Dasar" }], error: null },
+      modules: { data: [{ id: 11, title: "Begin to Scratch", is_active: true }, { id: 12, title: "Python Dasar", is_active: true }], error: null },
       topics: { data: [
         { id: 101, module_id: 11, title: "Animasi", order_index: 1 },
         { id: 102, module_id: 11, title: "Variabel", order_index: 2 },

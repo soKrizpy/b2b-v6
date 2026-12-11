@@ -55,7 +55,9 @@ describe("QuestMapPanel", () => {
       finalBossUnlocked: false,
     }));
 
-    expect(html).toContain("Scratch Archipelago");
+    expect(html).toContain("quest-map-card-layout");
+    expect(html).toContain("quest-topic-card-grid");
+    expect(html).not.toContain("Scratch Archipelago");
     expect(html).toContain("Begin to Scratch");
     expect(html).toContain("Python Dasar · Pause");
     expect(html).toContain("value=\"11\" selected");
@@ -71,11 +73,11 @@ describe("QuestMapPanel", () => {
     }));
 
     expect(html).toContain("Modul sedang dijeda");
-    expect(html).toContain("topik tidak dapat dibuka");
+    expect(html).toContain("Topik dapat dilihat, tetapi belum bisa dibuka sampai Admin atau Tutor mengaktifkan kembali modul ini.");
     expect(html).not.toContain('href="/student/lessons/201"');
   });
 
-  it("links only released nodes and keeps locked nodes non-interactive", () => {
+  it("keeps unlocked and completed topics revisitable while locked topics stay non-interactive", () => {
     const html = renderToStaticMarkup(createElement(QuestMapPanel, {
       modules: [modules[0]],
       questNodes: [
@@ -88,8 +90,8 @@ describe("QuestMapPanel", () => {
     }));
 
     expect(html).toContain('href="/student/lessons/1"');
-    expect(html).toContain('aria-label="Topik 1: Topik 1, Tersedia"');
-    expect(html).toContain('role="img" aria-label="Topik 4: Topik 4, Terkunci"');
+    expect(html).toContain('aria-label="Topik 1: Topik 1, Terbuka"');
+    expect(html).toContain('aria-label="Topik 4: Topik 4, Terkunci" aria-disabled="true"');
     expect(html).toContain('href="/student/lessons/2"');
     expect(html).toContain('href="/student/lessons/3"');
     expect(html).not.toContain('href="/student/lessons/4"');
@@ -110,10 +112,10 @@ describe("QuestMapPanel", () => {
       finalBossUnlocked: true,
     }));
 
-    expect(locked).toContain("Selesaikan 16 pulau");
+    expect(locked).toContain("Selesaikan seluruh 16 topik untuk membuka ujian akhir.");
     expect(locked).not.toContain('href="/student/lessons/final-boss"');
     expect(unlocked).toContain('href="/student/lessons/final-boss"');
-    expect(unlocked).toContain("Ujian modul terbuka");
+    expect(unlocked).toContain("Ujian akhir modul sudah terbuka.");
   });
 
   it("shows an explicit empty state when the student has no module enrollment", () => {

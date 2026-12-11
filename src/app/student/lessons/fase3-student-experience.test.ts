@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   createSupabaseAdminClient: vi.fn(),
   from: vi.fn(),
   rpc: vi.fn(),
-  getReleasedBeginToScratchTopicIds: vi.fn(),
+  getReleasedTopicIdsForTopic: vi.fn(),
   queries: [] as Array<{ table: string; selectCols?: string }>,
 }));
 
@@ -15,7 +15,7 @@ vi.mock("@/lib/supabase/admin", () => ({
 }));
 vi.mock("@/lib/lesson-engine/student", () => ({
   BEGIN_TO_SCRATCH_MODULE_ID: 11,
-  getReleasedBeginToScratchTopicIds: mocks.getReleasedBeginToScratchTopicIds,
+  getReleasedTopicIdsForTopic: mocks.getReleasedTopicIdsForTopic,
 }));
 vi.mock("@/lib/lesson-engine/report-validation", () => ({
   isCompleteTutorReport: () => true,
@@ -130,11 +130,11 @@ describe("Fase 3 student learning flow", () => {
     vi.clearAllMocks();
     mocks.queries.length = 0;
     process.env.SUPABASE_SECRET_KEY = "test-only-signing-secret";
-    mocks.getReleasedBeginToScratchTopicIds.mockResolvedValue([28]);
+    mocks.getReleasedTopicIdsForTopic.mockResolvedValue([28]);
     mocks.createSupabaseAdminClient.mockReturnValue({ from: mocks.from, rpc: mocks.rpc });
   });
 
-  it("derives all 16 island states cleanly and gates Final Boss until all 16 are completed", () => {
+  it("derives all 16 topic states cleanly and gates Final Boss until all 16 are completed", () => {
     expect(BEGIN_TO_SCRATCH_MODULE_ID).toBe(11);
     expect(BEGIN_TO_SCRATCH_TOTAL_TOPICS).toBe(16);
     expect(resolveQuestNodeState({ released: false })).toBe("locked");
@@ -152,7 +152,7 @@ describe("Fase 3 student learning flow", () => {
     expect(canUnlockFinalBoss(sixteenDone)).toBe(true);
   });
 
-  it("renders 16 Quest Map islands and wires aria-expanded + aria-controls on module cards", () => {
+  it("renders 16 Quest Map topic cards and wires aria-expanded + aria-controls on module cards", () => {
     const nodes = Array.from({ length: 16 }, (_, idx) => ({
       id: idx + 100,
       orderIndex: idx + 1,
@@ -174,9 +174,9 @@ describe("Fase 3 student learning flow", () => {
     ];
 
     const mapHtml = renderToStaticMarkup(createElement(QuestMapPanel, { modules, questNodes: nodes, finalBossUnlocked: false }));
-    expect(mapHtml).toContain("16 pulau");
+    expect(mapHtml).toContain("16 topik pembelajaran");
     expect(mapHtml).toContain('href="/student/lessons/100"');
-    expect(mapHtml).toContain('role="img" aria-label="Topik 3: Pulau 3, Terkunci"');
+    expect(mapHtml).toContain('aria-label="Topik 3: Pulau 3, Terkunci" aria-disabled="true"');
     expect(mapHtml).not.toContain('href="/student/lessons/102"');
 
     const enrollmentHtml = renderToStaticMarkup(createElement(ModuleEnrollmentPanel, { modules }));

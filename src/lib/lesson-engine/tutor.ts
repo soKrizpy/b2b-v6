@@ -1,7 +1,6 @@
 import "server-only";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/lesson-engine/student";
 import { keepMeetingsWithPublishedTopics } from "@/lib/lesson-engine/tutor-targets";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 
@@ -68,9 +67,8 @@ export async function getTutorReportTargets(tutorId: string) {
     admin.from("tutor_student_assignments").select("student_id")
       .eq("tutor_id", tutorId).eq("status", "active").is("ended_at", null),
     admin.from("meetings")
-      .select("id,title,meeting_date,topic_id,completion_status")
+      .select("id,title,meeting_date,topic_id,module_id,completion_status")
       .eq("teacher_id", tutorId)
-      .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID)
       .not("topic_id", "is", null)
       .lte("meeting_date", new Date().toISOString())
       .is("deleted_at", null)
@@ -115,8 +113,8 @@ export async function getTutorReportTargets(tutorId: string) {
     { data: meetingSubmissions, error: submissionError },
     { data: projectReviews, error: projectReviewsError },
   ] = await Promise.all([
-    topicIds.length ? admin.from("topics").select("id,title,order_index")
-      .in("id", topicIds).eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).eq("status", "published")
+    topicIds.length ? admin.from("topics").select("id,title,order_index,module_id")
+      .in("id", topicIds).eq("status", "published")
       : Promise.resolve({ data: [], error: null }),
     attendeeRows.length && meetingTopicIds.length
       ? admin.from(operational ? "lesson_engine_topic_submissions" : "stage3_test_student_topic_submissions").select("student_id,topic_id,status")
@@ -132,7 +130,21 @@ export async function getTutorReportTargets(tutorId: string) {
   ]);
   if (topicError || submissionError || projectReviewsError) fail("Unable to load tutor project status.");
 
-  const publishedMeetingRows = keepMeetingsWithPublishedTopics(meetingRows, topics ?? []);
+  const topicById = new Map((topics ?? []).map((topic) => [Number(topic.id), topic]));
+  const meetingModuleIds = [...new Set(meetingTopicIds.map((id) => Number(topicById.get(id)?.module_id)).filter(Number.isSafeInteger))];
+  const attendeeStudentIds = [...new Set(attendeeRows.map((row) => String(row.student_id)))];
+  const [{ data: activeModules, error: activeModulesError }, { data: activeEnrollments, error: activeEnrollmentsError }] = await Promise.all([
+    meetingModuleIds.length ? admin.from("modules").select("id").in("id", meetingModuleIds).eq("is_active", true) : Promise.resolve({ data: [], error: null }),
+    meetingModuleIds.length && attendeeStudentIds.length ? admin.from("student_modules").select("student_id,module_id").in("student_id", attendeeStudentIds).in("module_id", meetingModuleIds).eq("status", "active") : Promise.resolve({ data: [], error: null }),
+  ]);
+  if (activeModulesError || activeEnrollmentsError) fail("Unable to verify Tutor module assignments.");
+  const activeModuleIds = new Set((activeModules ?? []).map((row) => Number(row.id)));
+  const activeEnrollmentKeys = new Set((activeEnrollments ?? []).map((row) => `${row.student_id}:${row.module_id}`));
+  const publishedMeetingRows = keepMeetingsWithPublishedTopics(meetingRows, topics ?? []).filter((meeting) => {
+    const topic = topicById.get(Number(meeting.topic_id));
+    const moduleId = Number(topic?.module_id);
+    return Boolean(topic && activeModuleIds.has(moduleId) && (!meeting.module_id || Number(meeting.module_id) === moduleId));
+  });
   const latestProjectByStudentTopic = new Map<string, TutorProjectSubmission>();
   for (const row of projectSubmissions ?? []) {
     const key = `${row.student_id}:${row.topic_id}`;
@@ -141,7 +153,10 @@ export async function getTutorReportTargets(tutorId: string) {
   }
   const reviewBySubmissionId = new Map((projectReviews ?? []).map((row) => [row.submission_version_id, row]));
   const targets: TutorReportTarget[] = publishedMeetingRows.flatMap((meeting) => attendeeRows
-    .filter((attendee) => Number(attendee.meeting_id) === Number(meeting.id))
+    .filter((attendee) => {
+      const topic = topicById.get(Number(meeting.topic_id));
+      return Number(attendee.meeting_id) === Number(meeting.id) && Boolean(topic && activeEnrollmentKeys.has(`${attendee.student_id}:${topic.module_id}`));
+    })
     .map((attendee) => {
       const student = (students ?? []).find((row) => row.id === attendee.student_id);
       const topic = (topics ?? []).find((row) => Number(row.id) === Number(meeting.topic_id));
@@ -211,7 +226,7 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
     .from("meetings")
     .select("id,title,meeting_date,topic_id,teacher_id,module_id,deleted_at,completion_status")
     .eq("id", meetingId).eq("teacher_id", tutorId)
-    .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).maybeSingle();
+    .maybeSingle();
   if (meetingError) fail("Unable to verify tutor meeting.");
   if (!meeting || meeting.deleted_at || !meeting.topic_id ||
       ["cancelled", "soft_deleted"].includes(String(meeting.completion_status ?? "scheduled"))) return null;
@@ -231,8 +246,8 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
     { data: projectReviews, error: projectReviewsError },
   ] = await Promise.all([
     admin.from("students").select("id,full_name").eq("id", studentId).maybeSingle(),
-    admin.from("topics").select("id,title,order_index,status").eq("id", meeting.topic_id)
-      .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).eq("status", "published").maybeSingle(),
+    admin.from("topics").select("id,title,order_index,module_id,status,published_at").eq("id", meeting.topic_id)
+      .eq("status", "published").not("published_at", "is", null).maybeSingle(),
     admin.from(operational ? "session_reports" : "stage3_test_session_reports")
       .select("id,student_id,tutor_id,meeting_id,topic_id,taught_content,competencies,strengths,difficulties,feedback,next_practice,evaluation,tutor_note,status,version,submitted_at")
       .eq("meeting_id", meetingId).eq("student_id", studentId).maybeSingle(),
@@ -251,7 +266,14 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
   if (studentError || topicError || reportError || submissionError || projectSubmissionsError || projectReviewsError) {
     fail("Unable to load tutor report.");
   }
-  if (!student || !topic) return null;
+  if (!student || !topic || (meeting.module_id && Number(meeting.module_id) !== Number(topic.module_id))) return null;
+  const { data: topicModule, error: topicModuleError } = await admin.from("modules").select("id")
+    .eq("id", topic.module_id).eq("is_active", true).maybeSingle();
+  if (topicModuleError || !topicModule) return null;
+  const { data: moduleAssignment, error: moduleAssignmentError } = await admin.from("student_modules").select("id")
+    .eq("student_id", studentId).eq("module_id", topic.module_id).eq("status", "active").limit(1).maybeSingle();
+  if (moduleAssignmentError) fail("Unable to verify student module enrollment.");
+  if (!moduleAssignment) return null;
 
   return {
     meeting: { id: Number(meeting.id), title: String(meeting.title), date: String(meeting.meeting_date) },

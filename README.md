@@ -2,9 +2,9 @@
 
 > A structured coding-learning platform for children and teenagers, built around **Learn → Practice → Create → Level Up**.
 
-**Repository:** https://github.com/soKrizpy/bits2bytes-v5  
-**Production domain (existing):** https://bits2bytes.vercel.app  
-**Status:** Stage 5 Student dashboard + Quest Map implementation is at the 70% checkpoint on `preview`. Server-side Tutor-release enforcement, student-scoped lesson workspace reads, Final Boss gate/data isolation, and regression tests are in place. New tests are authored but not executed; build, CI, deployment, and owner Preview acceptance remain pending. Production and `main` remain protected; no Supabase schema/data or MPIN changes were made.
+**Repository:** https://github.com/soKrizpy/b2b-v6  
+**Existing production domain (legacy; no v6 linkage implied):** https://bits2bytes.vercel.app  
+**Status:** Repository v6 telah ditetapkan sebagai sumber kerja utama. `main` adalah baseline awal dan branch `preview` dibuat dari `main` untuk pengembangan. Belum ada hasil CI atau deployment yang diverifikasi untuk baseline v6. Lihat `docs/AI_HANDOFF.md` untuk status v6 terkini; catatan v5 di bawah dipertahankan sebagai arsip historis, bukan bukti status v6.
 **Primary language:** Bahasa Indonesia (code, identifiers, and technical docs may use English)
 
 ---
@@ -187,6 +187,7 @@ Roadmap rinci dan acceptance criteria: `docs/ROADMAP.md`.
 | `docs/DECISION_LOG.md` | Keputusan penting, alasan, tanggal, dan status |
 | `docs/ROADMAP.md` | Tahapan, prioritas, dan acceptance criteria |
 | `docs/AI_HANDOFF.md` | Catatan serah-terima lintas ChatGPT, Kiro, dan Antigravity |
+| `docs/SCHEDULE_MANAGEMENT.md` | Kontrak kalender Admin, recurring series, validasi, dan status verifikasi jadwal |
 | `docs/LEGACY_AUDIT_2026-12-01.md` | Hasil audit read-only Supabase dan Vercel lama |
 
 Instruksi ini sengaja diringkas di README agar semua kontributor langsung melihat aturan terpenting. Dokumen teknis memperluasnya dan tidak boleh bertentangan dengan README.
@@ -218,9 +219,11 @@ Sebuah pekerjaan hanya boleh disebut selesai jika:
 
 ---
 
-## 11. Status Awal
+## 11. Status Awal — Arsip Fondasi v5
 
-Repository ini adalah fondasi rebuild Bits2Bytes v5. Pembuatan dokumentasi tidak berarti aplikasi, integrasi Supabase, migrasi data, atau deployment sudah dilakukan.
+**Penting:** Bagian 12 dan seterusnya pada README ini memuat keputusan, status, dan bukti operasional dari pendahulu Bits2Bytes v5. Catatan tersebut dipertahankan untuk provenance dan audit, tetapi bukan konfigurasi aktif atau bukti penerimaan v6. Verifikasi ulang setiap keputusan infrastruktur, status MPIN, branch, CI, dan deployment sebelum menggunakannya untuk v6.
+
+Repository ini merupakan kelanjutan produk Bits2Bytes pada repository v6. Perubahan dokumentasi ini tidak berarti integrasi Supabase, migrasi data, atau deployment telah dilakukan.
 
 Supabase lama dan deployment lama tetap diperlakukan sebagai sistem yang harus dilindungi sampai audit dan rencana migrasi disetujui. Domain `bits2bytes.vercel.app` tidak boleh dipindahkan atau diubah tanpa persetujuan eksplisit.
 
@@ -280,7 +283,7 @@ Supabase lama dan deployment lama tetap diperlakukan sebagai sistem yang harus d
 - Latest verified run: [GitHub Actions 46671646564](https://github.com/soKrizpy/bits2bytes-v5/actions/runs/46671646564). This does not mean production Supabase was migrated or Vercel was deployed.
 
 
-## 17. Current authoritative status — 2026-12-02
+## 17. Arsip status otoritatif Bits2Bytes v5 — 2026-12-02 (bukan status v6)
 
 Bagian ini menjadi ringkasan status terbaru dan mengesampingkan pernyataan status lama pada bagian sebelumnya atau dokumen historis apabila bertentangan. Catatan historis tidak dihapus karena berguna untuk audit perubahan.
 
@@ -1419,17 +1422,17 @@ Avoid or minimize:
 - Operations remains a separate workspace for operational metrics and modules; today's class cards are not duplicated there.
 
 
-## Admin Schedule Calendar
+## Schedule Management
 
-- Admin sidebar includes a dedicated **Jadwal** workspace at `/admin/schedule` with a Jakarta-time monthly calendar and daily agenda.
-- Admin can create, edit, and soft-delete scheduled meetings with title, date/time, duration, Tutor, and 1–20 students.
-- Changes use Admin-only transactional database functions, optimistic version checks, and the existing `meetings` / `meeting_students` records. No parallel schedule table is introduced.
-- Meetings with recorded attendance or terminal status cannot be edited/deleted. Delete archives the schedule using the existing `soft_deleted` lifecycle state; historical rows are never hard-deleted.
-- Migration: `20261206020207_admin_schedule_calendar_crud.sql`.
-
-- Security hardening follow-up: exposed schedule RPCs are `SECURITY INVOKER`; privileged implementations are isolated in the private schema and callable only through Admin-role checks (`20261206020431_harden_admin_schedule_rpc_wrappers.sql`).
-
-- Private RPC execute grants: authenticated callers can reach the private implementation only through the Admin-checking function path; each implementation revalidates the caller's Admin profile before writing (`20261206020556_grant_admin_schedule_private_rpc_wrappers.sql`).
+- Admin sidebar exposes a dedicated **Jadwal** workspace at `/admin/schedule`: Jakarta-time monthly calendar, per-day agenda, month navigation, and per-date class counts.
+- Admin create/edit supports class title, date/time, duration, optional published Lesson Engine topic, general HTTP(S) meeting URL, Tutor, and 1–20 students. It reuses `meetings` and `meeting_students`; there is no parallel schedule table.
+- Admin and Tutor schedule actions are separate role-guarded workflows. Admin manages all schedules; Tutor manages only meetings where `teacher_id` matches the authenticated Tutor.
+- Tutor dashboard cards show only today's classes and expose **Masuk**, **Buka topik**, **Edit**, and **Hapus**. Buka topik persists an idempotent release for eligible enrolled students; it grants access only and never marks lesson progress complete.
+- Edit/archive is blocked for non-scheduled meetings and meetings with recorded attendance. Updates use optimistic `version` checks. Delete is a soft archive; historical meetings and attendance are retained.
+- Admin schedule CRUD baseline: `20261206020207_admin_schedule_calendar_crud.sql`, followed by the security-wrapper/grant migrations `20261206020431_harden_admin_schedule_rpc_wrappers.sql` and `20261206020556_grant_admin_schedule_private_rpc_wrappers.sql`.
+- Tutor update/archive RPC migration: `20261210145622_tutor_schedule_crud.sql`. This migration was applied to the existing approved Supabase project; its migration history and transactional CRUD/authorization behavior were verified. The source filename matches the recorded remote migration version.
+- **Implemented in Preview source:** Admin can request 2–52 weekly sessions for one Tutor and the same selected group of 1–20 students. The new additive RPC creates all independent meeting rows atomically and rejects the entire series on a Tutor/student conflict. Count 1 still uses the existing single-meeting flow. Migration `20261210164844_admin_weekly_group_series.sql` is applied to the approved live Supabase project after explicit owner approval; post-apply RPC and grants checks passed.
+- See `docs/TUTOR_SCHEDULE_ACTIONS.md` and `docs/SCHEDULE_MANAGEMENT.md` for detailed behavior and remaining work.
 
 
 ### Admin Schedule audit — 2026-12-06
@@ -1965,3 +1968,125 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - Biome silhouettes now use solid-color polygon facets (forest, desert/cactus, rocky peaks, tropical water, sandstone mesas, snow, volcano, and ruins). This is flat-shaded low-poly geometry, not pixel art, pixel texture, or a flat 2D icon.
 - Kept the 16-island organic archipelago, curved dotted route, topic order/status, module selector, and separate Modul Saya panel. No learning access, enrollment, or Final Boss logic changed.
 - SVG/CSS only; no raster art, 3D runtime, heavy texture, or continuous animation. Branch: preview only.
+
+
+## Admin Overview — tindakan cepat jadwal (2026-12-10)
+
+- Kartu kelas hari ini pada Overview menyediakan tautan Masuk ke link pertemuan yang tersimpan, Buka topik pada editor materi Admin, serta Edit dan Hapus untuk sesi yang masih Terjadwal dan belum memiliki presensi.
+- Hapus menggunakan endpoint Admin yang sudah ada dan mengarsipkan jadwal (soft delete); sesi final atau yang sudah memiliki presensi tetap terkunci.
+- Edit membuka kalender pada bulan terkait dan langsung membuka formulir jadwal yang dipilih.
+- Tombol Masuk dan Buka topik ditampilkan nonaktif bila link/topik belum ditetapkan. Implementasi berada di branch preview; tidak mengubah Supabase, Auth, MPIN, main, atau Production.
+
+
+## 2026-12-10 — Tutor dashboard schedule actions
+- Added direct **Masuk**, **Buka topik**, **Edit**, and **Hapus** actions to today's Tutor schedule cards. The topic viewer is restricted to the Tutor who owns the meeting and sanitizes lesson content so the formal Quiz payload/answer keys are not exposed.
+- Tutor edit is limited to class title, date/time, duration, meeting URL, and selected topic. Tutor assignment and attendee list remain unchanged. Database RPCs enforce ownership, scheduled status, no recorded attendance, and optimistic version checks; deletion is a soft archive.
+- **Buka topik** batch-releases the selected node to eligible students with an active assignment for the meeting's module enrolled in that Tutor-owned class, then opens the sanitized topic viewer. Release events are idempotent and do not mark progress complete; the class room keeps its per-student release control.
+- Tutor schedule migration `supabase/migrations/20261210145622_tutor_schedule_crud.sql` is the filename recorded in the approved Supabase project's migration history and is applied there. Tutor API/UI acceptance, latest CI, and the latest Preview deployment must still be verified against the current `preview` HEAD. No `main` or Production change.
+- Details: `docs/TUTOR_SCHEDULE_ACTIONS.md`.
+
+
+## 2026-12-10 — Admin weekly group schedule series
+- Admin can create 2–52 weekly sessions for one Tutor and a shared group of 1–20 students; count 1 keeps single-session creation. Each session is its own meeting row and retains independent attendance/report state.
+- The additive migration `supabase/migrations/20261210164844_admin_weekly_group_series.sql` is applied to the approved existing Supabase project after explicit owner approval. No new table was introduced; existing `meetings` and `meeting_students` are reused.
+- Post-apply verification confirmed both RPCs exist, authenticated execution is granted, and anonymous execution is denied. The Supabase advisor scan also surfaced existing unrelated findings; no unrelated advisor finding was changed.
+- Latest CI and Preview/browser acceptance remain pending. `main`, Production, and existing meeting data were not changed.
+- Details: `docs/SCHEDULE_MANAGEMENT.md`.
+
+
+## 2026-12-11 — Tutor schedule workspace
+- Added a dedicated **Jadwal** item to the Tutor sidebar and the route `/tutor/schedule` for upcoming classes, so Tutors can inspect future meetings instead of only today's agenda on Dashboard.
+- Schedule results are scoped to the authenticated Tutor's own `teacher_id`, include today onward, exclude archived/cancelled sessions, and show each meeting's students, date/time in WIB, duration, and the existing meeting/topic/edit/archive actions where applicable.
+- No schema, Supabase data, Auth, MPIN, `main`, or Production changes. Preview browser acceptance and CI remain pending.
+
+
+## 2026-12-11 — Tutor Dashboard mobile schedule cards
+- Refined only the Jadwal kelas hari ini cards for small screens: time and class details remain side by side, while status and actions move into a full-width action area below.
+- Meeting actions and report links use a compact two-column touch-friendly grid, collapsing to one column on very narrow screens. Long titles and button labels wrap without horizontal overflow.
+- The Siswa yang perlu dinilai list and all schedule/report behavior remain unchanged. CSS-only presentation change; no Supabase, Auth, MPIN, main, or Production changes.
+
+
+## 2026-12-11 — Tutor Dashboard mobile card consistency
+- Applied the same compact mobile card geometry to both **Jadwal kelas hari ini** and **Siswa yang perlu dinilai**: time/date at left, student/class details beside it, and status/actions in a full-width row below.
+- Buttons and report links use a two-column touch-friendly grid, with a one-column fallback below 340px. Long labels wrap to avoid horizontal overflow.
+- Only dashboard CSS changed; each section retains its own actions and content. No Supabase data/schema, Auth, MPIN, `main`, or Production changes. Preview visual verification remains pending.
+
+
+## 2026-12-11 — Tutor schedule Preview acceptance checklist
+- Added `docs/TUTOR_SCHEDULE_TEST_CHECKLIST.md` covering dashboard/mobile layout, Tutor Jadwal filtering, meeting actions, report ownership, API authorization, and safe test boundaries.
+- Execute only after one permitted Preview build is READY; no `main` or Production deployment and no unrelated Supabase data cleanup.
+
+## 2026-12-11 — Logout on mobile workspaces
+
+- Admin, Tutor, and Student workspace logout controls remain accessible on screens up to 760px wide.
+- The existing logout button is shown as a compact floating control above the fixed bottom navigation; the same session endpoint, role redirect, error handling, and desktop sidebar placement are retained.
+- CSS-only presentation change. No Auth/session logic, Supabase data/schema, MPIN, `main`, or Production changes. Git pushes automatically created Preview deployment attempts; they were cancelled before completion at the owner's request, so no successful build or deployment was produced.
+
+
+## 2026-12-11 — Module enrollment access correction
+- Tutor enrollment requests now include the class/meeting ID and are authorized against the authenticated staff role, the meeting owner (for Tutor), and the student's attendee row. This replaces the overly restrictive global Tutor–Student assignment check for a student already present in the Tutor's own class.
+- Admin enrollment remains available from **Admin → Siswa → Edit Data Siswa** and uses the existing Admin-only student API.
+- Both paths continue to use `student_modules`; each module's Active/Paused status remains independent. No schema, Supabase data, Auth, MPIN, `main`, or Production changes.
+- GitHub CI and Preview deployment checks are pending; no manual build or deployment was requested or run.
+
+
+## 2026-12-11 — Admin account creation and recoverable credentials (Preview source)
+- Added Admin-only **Tambah Siswa** and **Tambah Tutor** pages and API routes. Student creation creates a dedicated Auth identity, profile, student row, and encrypted v5 MPIN envelope; Tutor creation creates an Auth identity/profile and encrypted password envelope.
+- Student MPIN reveal/update continues through the existing v5 Admin endpoints. Tutor passwords use a separate AES-256-GCM envelope with Tutor-bound AAD, server-side KEK keyring, no-store responses, Admin-only RPC authorization, and secret-free reveal/update audit events.
+- Added Tutor Admin controls to reveal a stored password for 15 seconds or replace it. Replacing a legacy Tutor password establishes a new recoverable encrypted credential; existing Supabase Auth passwords cannot be read back.
+- Added source migration `20261211170000_tutor_password_v1.sql`. It has **not** been applied to Supabase. Student creation remains gated by both MPIN v5 flags; Tutor creation/credential management is gated by `TUTOR_PASSWORD_V1_ENABLED=true`.
+- Before enabling these flows, review and explicitly approve the Preview database migration and configure the server-only MPIN KEK keyring/active key ID and the Tutor password feature flag. No Supabase migration was applied, no account was created, and no existing account or production setting was changed.
+
+
+## 2026-12-11 — Quest Map enrollment-aware routing (Preview, in progress)
+- Student Quest Map now derives its selected map nodes from the student's active module enrollment rather than querying only the fixed Begin to Scratch module ID. The map and Modul Saya panel allow navigation for any active enrolled module with an explicitly Tutor-released topic.
+- Student topic release validation now resolves the topic's actual module, then requires that module to be active, the student to have an active enrollment, and an explicit Tutor meeting release event. Legacy helper defaults remain compatible with Begin to Scratch callers.
+- Tutor dashboard/class reporting no longer hardcodes module ID 11. Tutor report detail validates that the published topic belongs to the meeting's actual module. Release API continues to verify the meeting-owned published topic and each attendee's active module enrollment.
+- Important remaining work: Admin scheduling still needs a supported way to attach an existing meeting to an enrolled module and published topic. Existing meetings with NULL `module_id`/`topic_id` remain unchanged and cannot release a topic until Admin explicitly associates them. Do not bulk-update meetings or create release events automatically.
+- Final Boss remains scoped to Begin to Scratch because other modules do not yet have an assessment mapping. Admin curriculum management and additional module-specific quiz/final assessment flows require a separate module-aware pass.
+- Changes are on `preview` only. No Supabase data/schema, Auth accounts, `main`, Production, or Vercel deployment was changed. GitHub CI run 48737430040 is pending at this handoff.
+
+
+## 2026-12-11 — Quest Map module-aware follow-through (Preview)
+- Quest Map now uses the selected student's active module enrollment rather than assuming module ID 11. Student topic pages, progress/submission gates, and Quiz access resolve the topic's actual module and require an active student assignment plus an explicit Tutor release event.
+- Tutor class and report flows resolve the module through the meeting's published topic_id, verify the module is active, and require each student to have an active student_modules enrollment. Tutor release history is scoped to the current meeting reference so a release from a different class does not appear as released here.
+- Admin schedule already offered a published-topic selector, but the database did not populate meetings.module_id from the selected topic. Added migration 20261211190000_sync_meeting_module_from_topic.sql: a private trigger derives module_id on insert/update of topic_id/module_id, rejects unpublished topics or inactive modules, and keeps the topic/module pair consistent for single and weekly schedules.
+- Existing meetings are not bulk-modified. Admin can edit a scheduled meeting and choose its published topic; saving the schedule will cause the trigger to populate the module relation. Meetings with no topic remain unlinked until Admin explicitly selects one.
+- CI now includes a disposable PostgreSQL smoke test for module derivation on insert/update and rejection of inactive-module topics. The migration is committed to Preview but has NOT been applied to the shared Supabase project.
+- Final Boss remains limited to Begin to Scratch because additional modules do not yet have their own assessment mapping. No main, Production, deployment, live DB data, or Auth accounts were changed.
+
+
+## Scheduled lesson preview behavior
+
+- Admin's schedule **Buka topik** action opens the selected topic in the Admin lesson editor in a new browser tab.
+- Tutor's schedule **Buka topik** action opens the selected class material in a new tab and independently requests the existing Tutor topic-release action for the enrolled students. Opening the material and releasing student access remain distinct effects; student access is still enforced by the server-side release event.
+
+
+## 2026-12-11 — Keputusan akses berulang Quest Map dan alur Buka Topik
+
+Keputusan pemilik proyek untuk alur rilis topik Admin/Tutor dan akses siswa:
+
+- Tombol **Buka Topik** pada jadwal Admin maupun Tutor harus menjalankan dua hasil dalam satu interaksi: membuka materi/topik yang dipilih di tab browser baru untuk Admin/Tutor, sekaligus meminta server merilis topik kepada siswa yang memenuhi syarat pada jadwal tersebut.
+- Membuka materi untuk Admin/Tutor bukan rilis siswa. Rilis harus tercatat melalui operasi server terotorisasi dan tervalidasi terhadap jadwal, topik terpublikasi, modul aktif, peserta kelas, serta enrollment aktif siswa.
+- Jika rilis berhasil, node topik menjadi **Unlocked** di Quest Map siswa. Topik yang sudah Unlocked dapat dibuka dan dipelajari berkali-kali; akses tidak kedaluwarsa atau terkunci kembali karena siswa membuka, meninggalkan, atau mengunjungi ulang halaman.
+- Status akses dan status belajar berbeda: **Locked → Unlocked → In Progress → Completed**. Membuka topik tidak otomatis menyelesaikan tahap belajar; progres disimpan terpisah dan siswa dapat melanjutkan dari progres terakhir.
+- Status **Completed** hanya ditentukan oleh persyaratan penyelesaian Lesson Engine, bukan jumlah kunjungan atau tindakan membuka materi.
+- Klik berulang harus idempoten dan tidak membuat event rilis duplikat. Jika rilis gagal, UI harus menyatakan kegagalan secara jelas.
+- Untuk performa, gunakan satu operasi rilis server yang ringan dengan query terarah; jangan melakukan polling terus-menerus. Quest Map memuat atau memperbarui status saat dibuka atau diminta refresh.
+- **Status implementasi (2026-12-11):** alur Admin + Tutor, rilis untuk peserta dengan enrollment aktif, materi tab baru, identitas rilis idempoten yang kompatibel dengan event Tutor lama, serta akses berulang siswa sudah diterapkan di `preview`. Typecheck, unit test, production build, E2E CI, dan migration smoke seluruhnya lulus. Penerimaan browser pada deployment Preview terbaru masih menunggu izin deployment; belum ada perubahan `main`, Production, atau Supabase live untuk pekerjaan ini. Catatan perilaku lama yang menyatakan Admin hanya membuka editor adalah status historis, bukan spesifikasi akhir.
+
+
+## Admin curriculum deletion policy (Preview)
+- Admin may request deletion of a topic or module only after an explicit confirmation.
+- If a topic has any learning, release, submission, quiz, report, review, or meeting references, the server archives it (topics.status = archived) instead of deleting it. Only unreferenced topics may be permanently deleted.
+- If a module has topics, enrollments, student assignments, meetings, certificates, assessment records, or unlock records, the server archives it (modules.is_active = false) instead of deleting it. Only empty and unreferenced modules may be permanently deleted.
+- All checks and writes are server-side and Admin-authorized. Client-side button visibility is not a security boundary.
+- Current implementation is on preview; CI and browser acceptance are pending. No live database rows, main, Production, or deployment were changed.
+
+
+## Quest Map — tampilan kartu topik (2026-12-11)
+- Tampilan island map, jalur penghubung, dan ilustrasi pulau diganti dengan daftar kartu topik biasa yang responsif.
+- Kartu mempertahankan nomor, judul, dan status Locked/Terbuka/Sedang dikerjakan/Selesai. Hanya topik yang sudah mendapat akses pada modul aktif yang dapat dibuka.
+- Topik yang sudah terbuka tetap dapat dikunjungi berulang kali; perubahan ini hanya presentasi UI dan tidak mengubah aturan akses, progres, enrollment, atau penyimpanan data.
+- Final Boss tetap muncul sebagai kartu terpisah dan hanya dapat dimulai ketika syarat pembukaannya terpenuhi.
+- Memo: CI run `48768484640` lulus TypeScript, unit tests, production build, Playwright E2E, dan PostgreSQL migration smoke. Pengujian Admin browser Preview untuk fitur hapus/arsip masih menunggu.

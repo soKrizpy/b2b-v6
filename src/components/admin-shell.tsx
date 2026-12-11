@@ -16,10 +16,6 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
     <div className="admin-shell">
       <a className="v6-skip-link" href="#main-content">Lewati ke konten utama</a>
       <aside className="admin-sidebar" aria-label="Navigasi Admin">
-        <Link className="admin-brand" href="/admin">
-          <span className="admin-brand-mark" aria-hidden="true">B2</span>
-          <span><strong>Bits2Bytes</strong><small>ADMIN WORKSPACE</small></span>
-        </Link>
         <p className="admin-nav-label">AREA KERJA</p>
         <WorkspaceNav items={navigation} className="admin-sidebar-nav" />
         <div className="admin-sidebar-footer">
@@ -29,7 +25,15 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
       </aside>
       <div className="admin-main-column">
         <header className="admin-topbar">
-          <span>Admin / Workspace</span>
+          <div className="admin-topbar-identity">
+            <Link className="admin-brand" href="/admin" aria-label="Bits2Bytes Admin Workspace">
+              <img src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
+              <span className="admin-brand-mark" aria-hidden="true">B2</span>
+              <span><strong>Bits2Bytes</strong><small>ADMIN WORKSPACE</small></span>
+            </Link>
+            <span className="admin-topbar-divider" aria-hidden="true" />
+            <strong className="admin-topbar-title">Ruang Admin</strong>
+          </div>
           <div className="workspace-topbar-tools"><span className="admin-topbar-status"><i aria-hidden="true" /> Sistem operasional</span><ThemeSwitcher /></div>
         </header>
         <div id="main-content" className="admin-content" tabIndex={-1}>{children}</div>

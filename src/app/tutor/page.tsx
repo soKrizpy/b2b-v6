@@ -2,8 +2,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthorizationError, requireTeacher } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/lesson-engine/student";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
+import TutorScheduleCardActions from "./tutor-schedule-card-actions";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +27,7 @@ export default async function TutorHomePage() {
   const [assignmentCount, meetingResult] = await Promise.all([
     admin.from("tutor_student_assignments").select("student_id", { count: "exact", head: true })
       .eq("tutor_id", user.id).eq("status", "active").is("ended_at", null),
-    admin.from("meetings").select("id,title,meeting_date,duration_minutes,completion_status,module_id,topic_id", { count: "exact" })
+    admin.from("meetings").select("id,title,meeting_date,duration_minutes,completion_status,module_id,topic_id,version,link_url", { count: "exact" })
       .eq("teacher_id", user.id).is("deleted_at", null)
       .gte("meeting_date", today + "T00:00:00+07:00").lte("meeting_date", today + "T23:59:59.999+07:00")
       .not("completion_status", "in", '("cancelled","soft_deleted")')
@@ -37,15 +37,30 @@ export default async function TutorHomePage() {
 
   const meetings = meetingResult.data ?? [];
   const meetingIds = meetings.map((meeting) => Number(meeting.id));
-  const [{ data: attendees, error: attendeeError }, { data: reports, error: reportError }] = await Promise.all([
+  const topicIds = [...new Set(meetings.map((meeting) => Number(meeting.topic_id)).filter(Number.isSafeInteger))];
+  const { data: meetingTopics, error: meetingTopicsError } = topicIds.length
+    ? await admin.from("topics").select("id,module_id,status,published_at").in("id", topicIds)
+    : { data: [], error: null };
+  if (meetingTopicsError) throw new Error("Unable to load Tutor class topics.");
+  const topicById = new Map((meetingTopics ?? []).map((topic) => [Number(topic.id), topic]));
+  const topicModuleIds = [...new Set((meetingTopics ?? []).map((topic) => Number(topic.module_id)).filter(Number.isSafeInteger))];
+  const { data: activeModules, error: activeModulesError } = topicModuleIds.length
+    ? await admin.from("modules").select("id").in("id", topicModuleIds).eq("is_active", true)
+    : { data: [], error: null };
+  if (activeModulesError) throw new Error("Unable to verify Tutor class modules.");
+  const activeModuleIds = new Set((activeModules ?? []).map((module) => Number(module.id)));
+  const [{ data: attendees, error: attendeeError }, { data: reports, error: reportError }, { data: attendanceRows, error: attendanceError }] = await Promise.all([
     meetingIds.length
       ? admin.from("meeting_students").select("meeting_id,student_id").in("meeting_id", meetingIds)
       : Promise.resolve({ data: [], error: null }),
     meetingIds.length
       ? admin.from(reportTable).select("meeting_id,student_id,status").in("meeting_id", meetingIds)
       : Promise.resolve({ data: [], error: null }),
+    meetingIds.length
+      ? admin.from("meeting_students").select("meeting_id").in("meeting_id", meetingIds).not("attendance_recorded_at", "is", null)
+      : Promise.resolve({ data: [], error: null }),
   ]);
-  if (attendeeError || reportError) throw new Error("Unable to load tutor class participants.");
+  if (attendeeError || reportError || attendanceError) throw new Error("Unable to load tutor class participants.");
 
   const studentIds = [...new Set((attendees ?? []).map((row) => String(row.student_id)))];
   const { data: students, error: studentError } = studentIds.length
@@ -70,13 +85,37 @@ export default async function TutorHomePage() {
     });
     attendeesByMeeting.set(meetingId, rows);
   }
-  const classes = meetings.map((meeting) => ({
+  const attendanceMeetingIds = new Set((attendanceRows ?? []).map((row) => Number(row.meeting_id)));
+  const classes = meetings.map((meeting) => {
+    const topic = meeting.topic_id == null ? null : topicById.get(Number(meeting.topic_id));
+    const topicModuleId = topic ? Number(topic.module_id) : null;
+    const moduleConsistent = topicModuleId !== null && (!meeting.module_id || Number(meeting.module_id) === topicModuleId);
+    return {
+      ...meeting,
+      module_id: moduleConsistent ? topicModuleId : null,
+      topicReady: Boolean(topic && topic.status === "published" && topic.published_at && moduleConsistent && activeModuleIds.has(topicModuleId!)),
+      students: attendeesByMeeting.get(Number(meeting.id)) ?? [],
+      hasAttendance: attendanceMeetingIds.has(Number(meeting.id)),
+    };
+  });
+
+  const classModuleIds = [...new Set(classes.map((meeting) => Number(meeting.module_id)).filter(Number.isSafeInteger))];
+  const classStudentIds = [...new Set(classes.flatMap((meeting) => meeting.students.map((student) => student.id)))];
+  const { data: activeEnrollments, error: activeEnrollmentError } = classModuleIds.length && classStudentIds.length
+    ? await admin.from("student_modules").select("student_id,module_id").in("student_id", classStudentIds).in("module_id", classModuleIds).eq("status", "active")
+    : { data: [], error: null };
+  if (activeEnrollmentError) throw new Error("Unable to verify student module enrollments.");
+  const activeEnrollmentKeys = new Set((activeEnrollments ?? []).map((row) => `${row.student_id}:${row.module_id}`));
+  const classesWithEligibility = classes.map((meeting) => ({
     ...meeting,
-    students: attendeesByMeeting.get(Number(meeting.id)) ?? [],
+    students: meeting.students.map((student) => ({
+      ...student,
+      hasActiveEnrollment: Boolean(meeting.module_id && activeEnrollmentKeys.has(`${student.id}:${meeting.module_id}`)),
+    })),
   }));
 
-  const studentsToAssess = classes.flatMap((meeting) => {
-    const canReport = Number(meeting.module_id) === Number(BEGIN_TO_SCRATCH_MODULE_ID) && Boolean(meeting.topic_id);
+  const studentsToAssess = classesWithEligibility.flatMap((meeting) => {
+    const canReport = Boolean(meeting.topicReady && meeting.module_id && meeting.topic_id);
     return meeting.students
       .filter((student) => student.reportStatus !== "submitted")
       .map((student) => ({
@@ -86,7 +125,7 @@ export default async function TutorHomePage() {
         studentId: student.id,
         studentName: student.name,
         reportStatus: student.reportStatus,
-        canReport,
+        canReport: canReport && student.hasActiveEnrollment,
       }));
   });
 
@@ -128,7 +167,7 @@ export default async function TutorHomePage() {
           <div className="tutor-dashboard-empty">Tidak ada jadwal mengajar untuk hari ini.</div>
         ) : (
           <div className="tutor-dashboard-class-list">
-            {classes.map((meeting) => (
+            {classesWithEligibility.map((meeting) => (
               <article className="tutor-dashboard-class" key={meeting.id}>
                 <div className="tutor-dashboard-class-date">
                   <strong>{new Date(meeting.meeting_date).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" })}</strong>
@@ -143,17 +182,25 @@ export default async function TutorHomePage() {
                   <span className={"tutor-dashboard-class-status" + (meeting.completion_status === "selesai" ? " is-complete" : "")}>
                     {meeting.completion_status === "selesai" ? "Selesai" : "Terjadwal"}
                   </span>
+                  <TutorScheduleCardActions
+                    meetingId={Number(meeting.id)}
+                    version={Number(meeting.version)}
+                    meetingDate={String(meeting.meeting_date)}
+                    status={meeting.completion_status}
+                    hasAttendance={meeting.hasAttendance}
+                    linkUrl={meeting.link_url}
+                    topicId={meeting.topic_id == null ? null : Number(meeting.topic_id)}
+                  />
                   <div className="tutor-dashboard-class-buttons">
-                    <Link href={"/tutor/classes/" + meeting.id} prefetch className="mpin-button mpin-button-secondary">Masuk Kelas</Link>
-                    {Number(meeting.module_id) === Number(BEGIN_TO_SCRATCH_MODULE_ID) && meeting.topic_id && meeting.students.length > 0 ? (
-                      meeting.students.map((student) => (
+                    {meeting.topicReady && meeting.students.some((student) => student.hasActiveEnrollment) ? (
+                      meeting.students.filter((student) => student.hasActiveEnrollment).map((student) => (
                         <Link key={student.id} href={"/tutor/reports/" + meeting.id + "/" + student.id} prefetch className="mpin-button">
                           Submit Laporan · {student.name}
                         </Link>
                       ))
                     ) : (
                       <span className="tutor-class-report-note">
-                        {meeting.students.length === 0 ? "Tambahkan siswa untuk membuat laporan." : "Form laporan tersedia untuk sesi Begin to Scratch dengan topik terbit."}
+                        {meeting.students.length === 0 ? "Tambahkan siswa untuk membuat laporan." : meeting.topicReady ? "Siswa belum memiliki enrollment modul aktif." : "Atur modul dan topik kelas melalui Admin agar laporan dapat dibuat."}
                       </span>
                     )}
                   </div>

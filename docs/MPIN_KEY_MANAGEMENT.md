@@ -1,5 +1,7 @@
 # MPIN KEK Key Management
 
+> This runbook was authored for the v5 predecessor. Dated Vercel linkage, branch configuration, and rollout statements below are historical snapshots, not confirmation of the current v6 deployment. Never configure or rotate keys based only on those old notes; verify the active project and obtain operation-specific approval.
+
 ## Purpose and scope
 
 The MPIN ciphertext uses AES-256-GCM envelope encryption:

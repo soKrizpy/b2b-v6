@@ -1,28 +1,14 @@
-import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getBeginToScratchTopicList } from "@/lib/lesson-engine/student";
-import { getStudentNextStep, summarizeStudentDashboard } from "@/lib/student/dashboard";
+import { summarizeStudentDashboard } from "@/lib/student/dashboard";
 import { getStudentUpcomingMeetings } from "@/lib/student/upcoming-meetings";
 import { ProgressBar } from "@/components/ui";
 import { logPerf } from "@/lib/perf-log";
+import UpcomingMeetingCard from "@/components/student/upcoming-meeting-card";
 
 export const dynamic = "force-dynamic";
-
-const meetingDate = new Intl.DateTimeFormat("id-ID", {
-  timeZone: "Asia/Jakarta",
-  weekday: "long",
-  day: "numeric",
-  month: "long",
-  year: "numeric",
-});
-const meetingTime = new Intl.DateTimeFormat("id-ID", {
-  timeZone: "Asia/Jakarta",
-  hour: "2-digit",
-  minute: "2-digit",
-  hourCycle: "h23",
-});
 
 export default async function StudentHomePage() {
   const started = performance.now();
@@ -46,7 +32,6 @@ export default async function StudentHomePage() {
   ]);
   const upcomingMeetings = upcomingMeetingsRaw.slice(0, 3);
   const summary = summarizeStudentDashboard(learning.topics);
-  const nextStep = getStudentNextStep(summary);
 
   logPerf({
     event: "b2b_perf",
@@ -85,17 +70,6 @@ export default async function StudentHomePage() {
         </div>
       </section>
 
-      <section className="student-next-step-card v6-card v6-card--highlight v6-card--md" aria-labelledby="student-next-step-title">
-        <div className="student-next-step-copy">
-          <p className="mpin-eyebrow">LANGKAH BERIKUTNYA</p>
-          <h2 id="student-next-step-title">{nextStep.title}</h2>
-          <p>{nextStep.description}</p>
-        </div>
-        <Link className="v6-btn v6-btn--primary v6-btn--lg student-next-step-cta" href={nextStep.href}>
-          {nextStep.actionLabel} →
-        </Link>
-      </section>
-
       <section className="student-upcoming" aria-labelledby="student-upcoming-title">
         <div className="student-upcoming-heading">
           <div>
@@ -108,19 +82,7 @@ export default async function StudentHomePage() {
         {upcomingMeetings.length ? (
           <div className="student-upcoming-grid">
             {upcomingMeetings.map((meeting) => (
-              <article className="student-upcoming-card" key={meeting.id}>
-                <div className="student-upcoming-date">
-                  <span>{meetingDate.format(new Date(meeting.meetingDate))}</span>
-                  <strong>
-                    <time dateTime={meeting.meetingDate}>{meetingTime.format(new Date(meeting.meetingDate))} WIB</time>
-                  </strong>
-                </div>
-                <h3>{meeting.title}</h3>
-                <div className="student-upcoming-meta">
-                  <span>{meeting.tutorName}</span>
-                  <span>{meeting.durationMinutes} menit</span>
-                </div>
-              </article>
+              <UpcomingMeetingCard key={meeting.id} meeting={meeting} />
             ))}
           </div>
         ) : (

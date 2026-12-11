@@ -4,12 +4,11 @@ import { createHmac, timingSafeEqual } from "node:crypto";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
-  BEGIN_TO_SCRATCH_MODULE_ID,
   QUIZ_MAX_ATTEMPTS,
   QUIZ_OPTION_COUNT,
   QUIZ_QUESTION_COUNT,
 } from "@/lib/constants/curriculum";
-import { getReleasedBeginToScratchTopicIds } from "@/lib/lesson-engine/student";
+import { getReleasedTopicIdsForTopic } from "@/lib/lesson-engine/student";
 import { isCompleteTutorReport } from "@/lib/lesson-engine/report-validation";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 
@@ -50,7 +49,7 @@ function fail(message: string): never {
 
 export async function getStudentQuizData(studentId: string, topicId: number) {
   if (!Number.isSafeInteger(topicId) || topicId <= 0) return null;
-  const releasedIds = await getReleasedBeginToScratchTopicIds(studentId);
+  const releasedIds = await getReleasedTopicIdsForTopic(studentId, topicId);
   if (!releasedIds.includes(topicId)) return null;
 
   const admin = createSupabaseAdminClient();
@@ -58,7 +57,7 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
   const [{ data: topic, error: topicError }, { data: submission, error: submissionError },
     { data: report, error: reportError }, { data: attempts, error: attemptsError }] = await Promise.all([
     admin.from("topics").select("id,title,lesson_content")
-      .eq("id", topicId).eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID)
+      .eq("id", topicId)
       .eq("status", "published").not("published_at", "is", null).maybeSingle(),
     admin.from(operational ? "lesson_engine_topic_submissions" : "stage3_test_student_topic_submissions").select("id,status")
       .eq("student_id", studentId).eq("topic_id", topicId).maybeSingle(),

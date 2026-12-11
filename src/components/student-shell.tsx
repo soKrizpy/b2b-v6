@@ -13,12 +13,7 @@ export default function StudentShell({ children }: Readonly<{ children: React.Re
   return (
     <div className="student-shell">
       <a className="v6-skip-link" href="#main-content">Lewati ke konten utama</a>
-      <aside className="student-sidebar" aria-label="Navigasi belajar">
-        <Link className="student-brand" href="/student">
-          <span className="student-brand-mark" aria-hidden="true">B2</span>
-          <span><strong>Bits2Bytes</strong><small>LEARNING SPACE</small></span>
-        </Link>
-        <p className="student-nav-label">RUANG BELAJAR</p>
+      <aside className="student-sidebar" aria-label="Navigasi belajar">        <p className="student-nav-label">RUANG BELAJAR</p>
         <WorkspaceNav items={navigation} className="student-sidebar-nav" />
         <div className="student-sidebar-footer">
           <span>AKUN SISWA</span>
@@ -26,7 +21,18 @@ export default function StudentShell({ children }: Readonly<{ children: React.Re
         </div>
       </aside>
       <div className="student-main-column">
-        <header className="student-topbar"><span>Ruang Belajar</span><div className="workspace-topbar-tools"><span>Belajar · Praktik · Berkarya</span><ThemeSwitcher /></div></header>
+        <header className="student-topbar">
+          <div className="student-topbar-identity">
+            <Link className="student-brand" href="/student" aria-label="Bits2Bytes Learning Space">
+              <img src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
+              <span className="student-brand-mark" aria-hidden="true">B2</span>
+              <span className="student-brand-copy"><strong>Bits2Bytes</strong><small>LEARNING SPACE</small></span>
+            </Link>
+            <span className="student-topbar-divider" aria-hidden="true" />
+            <strong className="student-topbar-title">Ruang Belajar</strong>
+          </div>
+          <div className="workspace-topbar-tools"><span>Belajar · Praktik · Berkarya</span><ThemeSwitcher /></div>
+        </header>
         <div id="main-content" className="student-content" tabIndex={-1}>{children}</div>
       </div>
     </div>

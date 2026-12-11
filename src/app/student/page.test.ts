@@ -92,9 +92,9 @@ describe("Student dashboard upcoming schedule", () => {
   it("shows only the next three scheduled classes and removes the retired dashboard sections", async () => {
     mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
     mocks.getStudentUpcomingMeetings.mockResolvedValue([
-      { id: 31, title: "Scratch: Animasi", meetingDate: "2026-12-08T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor A" },
-      { id: 32, title: "Scratch: Variabel", meetingDate: "2026-12-09T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor B" },
-      { id: 33, title: "Scratch: Kondisi", meetingDate: "2026-12-10T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor A" },
+      { id: 31, title: "Class A", topicTitle: "Scratch: Animasi", linkUrl: null, serverNow: "2026-12-07T00:00:00.000Z", meetingDate: "2026-12-08T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor A" },
+      { id: 32, title: "Class B", topicTitle: "Scratch: Variabel", linkUrl: null, serverNow: "2026-12-07T00:00:00.000Z", meetingDate: "2026-12-09T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor B" },
+      { id: 33, title: "Class C", topicTitle: "Scratch: Kondisi", linkUrl: null, serverNow: "2026-12-07T00:00:00.000Z", meetingDate: "2026-12-10T03:00:00.000Z", durationMinutes: 60, tutorName: "Tutor A" },
     ]);
     const html = renderToStaticMarkup(await StudentHomePage());
 
@@ -117,7 +117,7 @@ describe("Student dashboard upcoming schedule", () => {
     expect(html).toContain("Belum ada jadwal kelas mendatang");
   });
 
-  it("renders a single clear Langkah berikutnya action pointing to the active or next topic", async () => {
+  it("does not render the retired next-step section on the schedule-focused home page", async () => {
     mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
     mocks.getBeginToScratchTopicList.mockResolvedValue({
       module: { id: 11, title: "Begin to Scratch", level: "Beginner" },
@@ -146,11 +146,11 @@ describe("Student dashboard upcoming schedule", () => {
     });
 
     const html = renderToStaticMarkup(await StudentHomePage());
-    expect(html).toContain("LANGKAH BERIKUTNYA");
-    expect(html).toContain("Lanjutkan Topik: Kartu Digital");
-    expect(html).toContain('href="/student/lessons/29"');
-    expect(html).toContain('role="progressbar"');
-    expect(html).toContain('aria-valuenow="50"');
+    expect(html).toContain("Jadwal Mendatang");
+    expect(html).not.toContain("LANGKAH BERIKUTNYA");
+    expect(html).not.toContain("Jelajahi Peta Petualangan");
+    expect(html).not.toContain("Lanjutkan Topik: Kartu Digital");
+    expect(html).not.toContain('href="/student/lessons/29"');
   });
 });
 
