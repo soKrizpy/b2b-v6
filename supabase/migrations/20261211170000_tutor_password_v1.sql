@@ -12,6 +12,8 @@ do $$ begin
   end if;
 end $$;
 
+alter table public.profiles add column if not exists whatsapp text;
+
 create table private.tutor_password_credentials (
   tutor_id uuid primary key references public.profiles(id) on delete cascade,
   envelope jsonb not null,
