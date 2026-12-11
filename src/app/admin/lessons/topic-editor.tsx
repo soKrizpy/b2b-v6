@@ -69,6 +69,27 @@ export default function TopicEditor({ topics, initialSelectedId }: { topics: Top
     } finally { setBusy(false); }
   }
 
+
+  async function removeTopic() {
+    if (!selected || busy) return;
+    const confirmed = window.confirm(`Hapus topik "${selected.title}"? Jika topik memiliki riwayat belajar atau digunakan jadwal, sistem hanya akan mengarsipkannya. Tindakan ini tidak dapat dibatalkan dari halaman ini.`);
+    if (!confirmed) return;
+    setBusy(true); setMessage(""); setError("");
+    try {
+      const response = await fetch(`/api/admin/lessons/${selected.id}`, { method: "DELETE" });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || "Topik belum dapat dihapus.");
+      const remaining = topicList.filter((item) => item.id !== selected.id);
+      setTopicList(remaining);
+      if (remaining.length) choose(remaining[0].id);
+      else setSelectedId(0);
+      setMessage(result.message || (result.action === "archived" ? "Topik diarsipkan." : "Topik dihapus."));
+      router.refresh();
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "Terjadi kesalahan.");
+    } finally { setBusy(false); }
+  }
+
   const field: React.CSSProperties = { width: "100%", padding: 11, border: "1px solid var(--border, #d1d5db)", borderRadius: 9, background: "var(--card, #fff)" };
   if (!topicList.length) return <p>Belum ada topik yang dapat dikelola.</p>;
   return <div className="admin-topic-editor">
@@ -90,7 +111,13 @@ export default function TopicEditor({ topics, initialSelectedId }: { topics: Top
       <label>Deskripsi proyek<textarea rows={3} maxLength={3000} value={projectDescription} onChange={(e) => setProjectDescription(e.target.value)} style={field} placeholder="Jelaskan hasil akhir yang harus dibuat siswa." /></label>
       <label>Instruksi pengerjaan<textarea rows={5} maxLength={6000} value={projectInstructions} onChange={(e) => setProjectInstructions(e.target.value)} style={field} placeholder="Tuliskan langkah, fitur wajib, dan kriteria hasil." /></label>
       <label>Tautan referensi (opsional)<input type="url" maxLength={2048} value={referenceUrl} onChange={(e) => setReferenceUrl(e.target.value)} style={field} placeholder="https://..." /></label>
-      <button type="submit" disabled={busy} className="admin-topic-save">{busy ? "Menyimpan..." : "Simpan Perubahan"}</button>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+        <button type="submit" disabled={busy} className="admin-topic-save">{busy ? "Memproses..." : "Simpan Perubahan"}</button>
+        <button type="button" disabled={busy} onClick={removeTopic}
+          style={{ border: "1px solid #dc2626", color: "#b91c1c", background: "transparent", borderRadius: 9, padding: "10px 14px", fontWeight: 600, cursor: busy ? "not-allowed" : "pointer" }}>
+          {busy ? "Memproses..." : "Hapus / Arsipkan Topik"}
+        </button>
+      </div>
       {error && <p className="mpin-error" role="alert">{error}</p>}
       {message && <p className="mpin-message" role="status" aria-live="polite">{message}</p>}
     </form>}
