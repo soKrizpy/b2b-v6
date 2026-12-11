@@ -52,7 +52,7 @@ function query(table: string) {
     mocks.topicReads += 1;
     data = mocks.topicReads === 1
       ? { id: 101, module_id: mocks.moduleId, status: "published", published_at: "2026-12-01T00:00:00Z" }
-      : mocks.topicReads === 2 ? [{ id: 101 }] : lessonTopic;
+      : mocks.topicReads === 2 ? [{ id: 101 }] : { ...lessonTopic, module_id: mocks.moduleId };
   } else if (table === "student_modules") {
     data = { id: "assignment-1" };
   } else if (table === "modules") {
