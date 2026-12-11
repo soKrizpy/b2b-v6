@@ -1,7 +1,6 @@
 import "server-only";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/lesson-engine/student";
 import { keepMeetingsWithPublishedTopics } from "@/lib/lesson-engine/tutor-targets";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 
