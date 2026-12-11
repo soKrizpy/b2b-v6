@@ -75,7 +75,7 @@ describe("QuestMapPanel", () => {
     expect(html).not.toContain('href="/student/lessons/201"');
   });
 
-  it("links only released nodes and keeps locked nodes non-interactive", () => {
+  it("keeps unlocked and completed topics revisitable while locked topics stay non-interactive", () => {
     const html = renderToStaticMarkup(createElement(QuestMapPanel, {
       modules: [modules[0]],
       questNodes: [
@@ -88,7 +88,7 @@ describe("QuestMapPanel", () => {
     }));
 
     expect(html).toContain('href="/student/lessons/1"');
-    expect(html).toContain('aria-label="Topik 1: Topik 1, Tersedia"');
+    expect(html).toContain('aria-label="Topik 1: Topik 1, Terbuka"');
     expect(html).toContain('role="img" aria-label="Topik 4: Topik 4, Terkunci"');
     expect(html).toContain('href="/student/lessons/2"');
     expect(html).toContain('href="/student/lessons/3"');
