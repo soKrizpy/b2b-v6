@@ -15,6 +15,7 @@ export default async function AdminTutorsPage() {
   }
 
   const { tutors, assignments } = await getTutorAssignmentWorkspace();
+  const tutorPasswordEnabled = process.env.TUTOR_PASSWORD_V1_ENABLED === "true";
   const activeByTutor = new Map<string, typeof assignments>();
   for (const assignment of assignments) {
     if (assignment.status !== "active") continue;
@@ -54,7 +55,7 @@ export default async function AdminTutorsPage() {
                     {tutor.email ? <p>{tutor.email}</p> : null}
                     {tutor.whatsapp ? <p>{tutor.whatsapp}</p> : null}
                     <p>{students.length} siswa dengan penugasan aktif</p>
-                    <TutorPasswordControls tutorId={tutor.id} />
+                    {tutorPasswordEnabled ? <TutorPasswordControls tutorId={tutor.id} /> : <p className="mpin-description">Kelola password akan aktif setelah migrasi kredensial Tutor disetujui dan diaktifkan.</p>}
                     {students.length > 0 ? (
                       <ul>{students.map((item) => <li key={item.id}>{item.studentName}</li>)}</ul>
                     ) : <p>Belum memiliki penugasan aktif.</p>}
