@@ -223,14 +223,16 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
   const [
     { data: student, error: studentError },
     { data: topic, error: topicError },
+    { data: activeModule, error: activeModuleError },
     { data: report, error: reportError },
     { data: submission, error: submissionError },
     { data: projectSubmissions, error: projectSubmissionsError },
     { data: projectReviews, error: projectReviewsError },
   ] = await Promise.all([
     admin.from("students").select("id,full_name").eq("id", studentId).maybeSingle(),
-    admin.from("topics").select("id,title,order_index,status").eq("id", meeting.topic_id)
-      .eq("module_id", meeting.module_id).eq("status", "published").maybeSingle(),
+    admin.from("topics").select("id,title,order_index,module_id,status,published_at").eq("id", meeting.topic_id)
+      .eq("status", "published").not("published_at", "is", null).maybeSingle(),
+    admin.from("modules").select("id").eq("id", meeting.module_id ?? -1).eq("is_active", true).maybeSingle(),
     admin.from(operational ? "session_reports" : "stage3_test_session_reports")
       .select("id,student_id,tutor_id,meeting_id,topic_id,taught_content,competencies,strengths,difficulties,feedback,next_practice,evaluation,tutor_note,status,version,submitted_at")
       .eq("meeting_id", meetingId).eq("student_id", studentId).maybeSingle(),
@@ -246,10 +248,16 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
       .eq("student_id", studentId).eq("topic_id", meeting.topic_id)
       .order("reviewed_at", { ascending: false }).limit(20),
   ]);
-  if (studentError || topicError || reportError || submissionError || projectSubmissionsError || projectReviewsError) {
+  if (studentError || topicError || activeModuleError || reportError || submissionError || projectSubmissionsError || projectReviewsError) {
     fail("Unable to load tutor report.");
   }
-  if (!student || !topic) return null;
+  if (!student || !topic || (meeting.module_id && Number(meeting.module_id) !== Number(topic.module_id))) return null;
+  if (!activeModule && meeting.module_id) return null;
+  if (!activeModule && !meeting.module_id) {
+    const { data: topicModule, error: topicModuleError } = await admin.from("modules").select("id")
+      .eq("id", topic.module_id).eq("is_active", true).maybeSingle();
+    if (topicModuleError || !topicModule) return null;
+  }
 
   return {
     meeting: { id: Number(meeting.id), title: String(meeting.title), date: String(meeting.meeting_date) },
