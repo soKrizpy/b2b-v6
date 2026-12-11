@@ -2020,4 +2020,4 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 
 - Admin, Tutor, and Student workspace logout controls remain accessible on screens up to 760px wide.
 - The existing logout button is shown as a compact floating control above the fixed bottom navigation; the same session endpoint, role redirect, error handling, and desktop sidebar placement are retained.
-- CSS-only presentation change. No Auth/session logic, Supabase data/schema, MPIN, `main`, or Production changes. No build or deployment was run.
+- CSS-only presentation change. No Auth/session logic, Supabase data/schema, MPIN, `main`, or Production changes. Git pushes automatically created Preview deployment attempts; they were cancelled before completion at the owner's request, so no successful build or deployment was produced.
