@@ -3428,22 +3428,30 @@ body:has(.v6-auth-main){min-height:100dvh;background:linear-gradient(135deg,#dce
 .tutor-topic-node ul { padding-left: 1.25rem; }
 
 
-/* Tutor Dashboard — compact, mobile-first layout for today's class cards.
-   Keep the assessment list unchanged; only the "Jadwal kelas hari ini" section is affected. */
-#jadwal-tutor .tutor-dashboard-class { min-width:0; }
-#jadwal-tutor .tutor-dashboard-class-info { min-width:0; overflow-wrap:anywhere; }
-#jadwal-tutor .tutor-dashboard-class-actions { min-width:0; }
-#jadwal-tutor .tutor-dashboard-class-buttons { min-width:0; }
-#jadwal-tutor .tutor-dashboard-class-buttons .mpin-button { min-width:0; white-space:normal; overflow-wrap:anywhere; }
+/* Tutor Dashboard — consistent compact, mobile-first cards for both agenda and assessment lists.
+   Keep each section's distinct actions/content; align only the responsive card geometry. */
+#jadwal-tutor .tutor-dashboard-class,
+#perlu-dinilai .tutor-dashboard-class { min-width:0; }
+#jadwal-tutor .tutor-dashboard-class-info,
+#perlu-dinilai .tutor-dashboard-class-info { min-width:0; overflow-wrap:anywhere; }
+#jadwal-tutor .tutor-dashboard-class-actions,
+#perlu-dinilai .tutor-dashboard-class-actions { min-width:0; }
+#jadwal-tutor .tutor-dashboard-class-buttons,
+#perlu-dinilai .tutor-dashboard-class-buttons { min-width:0; }
+#jadwal-tutor .tutor-dashboard-class-buttons .mpin-button,
+#perlu-dinilai .tutor-dashboard-class-buttons .mpin-button { min-width:0; white-space:normal; overflow-wrap:anywhere; }
 @media(max-width:760px) {
-  #jadwal-tutor .tutor-dashboard-class {
+  #jadwal-tutor .tutor-dashboard-class,
+  #perlu-dinilai .tutor-dashboard-class {
     grid-template-columns:64px minmax(0,1fr);
     align-items:start;
     gap:12px;
     padding:14px;
   }
-  #jadwal-tutor .tutor-dashboard-class-date { min-height:54px; }
-  #jadwal-tutor .tutor-dashboard-class-actions {
+  #jadwal-tutor .tutor-dashboard-class-date,
+  #perlu-dinilai .tutor-dashboard-class-date { min-height:54px; }
+  #jadwal-tutor .tutor-dashboard-class-actions,
+  #perlu-dinilai .tutor-dashboard-class-actions {
     grid-column:1 / -1;
     display:grid;
     justify-items:stretch;
@@ -3451,15 +3459,18 @@ body:has(.v6-auth-main){min-height:100dvh;background:linear-gradient(135deg,#dce
     padding-top:11px;
     border-top:1px solid var(--border, #e2e8f0);
   }
-  #jadwal-tutor .tutor-dashboard-class-actions .tutor-dashboard-class-status { justify-self:start; }
-  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons {
+  #jadwal-tutor .tutor-dashboard-class-actions .tutor-dashboard-class-status,
+  #perlu-dinilai .tutor-dashboard-class-actions .tutor-dashboard-class-status { justify-self:start; }
+  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons,
+  #perlu-dinilai .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons {
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
     justify-content:stretch;
     gap:8px;
     width:100%;
   }
-  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons .mpin-button {
+  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons .mpin-button,
+  #perlu-dinilai .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons .mpin-button {
     width:100%;
     min-height:42px;
     padding:9px 8px;
@@ -3467,14 +3478,21 @@ body:has(.v6-auth-main){min-height:100dvh;background:linear-gradient(135deg,#dce
     white-space:normal;
   }
   #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons small,
-  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons .mpin-error { grid-column:1 / -1; }
+  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons .mpin-error,
+  #perlu-dinilai .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons small,
+  #perlu-dinilai .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons .mpin-error { grid-column:1 / -1; }
 }
 @media(max-width:420px) {
-  #jadwal-tutor .tutor-dashboard-class { grid-template-columns:54px minmax(0,1fr); gap:10px; padding:12px; }
-  #jadwal-tutor .tutor-dashboard-class-info h3 { font-size:13px; }
-  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons { grid-template-columns:1fr 1fr; gap:7px; }
-  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons .mpin-button { min-height:44px; padding:8px 6px; font-size:11px; }
+  #jadwal-tutor .tutor-dashboard-class,
+  #perlu-dinilai .tutor-dashboard-class { grid-template-columns:54px minmax(0,1fr); gap:10px; padding:12px; }
+  #jadwal-tutor .tutor-dashboard-class-info h3,
+  #perlu-dinilai .tutor-dashboard-class-info h3 { font-size:13px; }
+  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons,
+  #perlu-dinilai .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons { grid-template-columns:1fr 1fr; gap:7px; }
+  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons .mpin-button,
+  #perlu-dinilai .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons .mpin-button { min-height:44px; padding:8px 6px; font-size:11px; }
 }
 @media(max-width:340px) {
-  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons { grid-template-columns:1fr; }
+  #jadwal-tutor .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons,
+  #perlu-dinilai .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons { grid-template-columns:1fr; }
 }
