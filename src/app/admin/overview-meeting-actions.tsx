@@ -10,8 +10,34 @@ export default function OverviewMeetingActions({ meetingId, version, meetingDate
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [releaseMessage, setReleaseMessage] = useState("");
+  const [releaseError, setReleaseError] = useState(false);
   const editable = status === "scheduled" && !hasAttendance;
   const month = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit" }).format(new Date(meetingDate));
+
+  async function releaseTopic() {
+    if (busy) return;
+    setBusy(true);
+    setReleaseMessage("");
+    setReleaseError(false);
+    try {
+      const response = await fetch(`/api/admin/meetings/${meetingId}/release-topic`, {
+        method: "POST",
+        cache: "no-store",
+        credentials: "same-origin",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({}),
+      });
+      const result = await response.json() as { success?: boolean; message?: string; error?: string; releasedStudents?: number };
+      if (!response.ok || !result.success) throw new Error(result.error || "Topik belum dapat dirilis untuk siswa.");
+      setReleaseMessage(result.message || `Topik berhasil dirilis untuk ${result.releasedStudents ?? 0} siswa.`);
+    } catch (reason) {
+      setReleaseError(true);
+      setReleaseMessage(reason instanceof Error ? reason.message : "Topik belum dapat dirilis untuk siswa.");
+    } finally {
+      setBusy(false);
+    }
+  }
 
   async function remove() {
     if (!window.confirm("Hapus dan arsipkan jadwal ini? Data kelas tidak dihapus permanen.")) return;
@@ -28,11 +54,12 @@ export default function OverviewMeetingActions({ meetingId, version, meetingDate
 
   return <div className="admin-today-class-actions">
     {linkUrl ? <a className="mpin-button" href={linkUrl} target="_blank" rel="noopener noreferrer">Masuk</a> : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Link pertemuan belum ditambahkan">Masuk</button>}
-    {topicId ? <Link className="mpin-button mpin-button-secondary" href={`/admin/lessons?topicId=${topicId}`} target="_blank" rel="noopener noreferrer">Buka topik</Link> : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Topik belum dipilih">Buka topik</button>}
+    {topicId ? <a className="mpin-button mpin-button-secondary" href={`/admin/lessons/topic/${meetingId}`} target="_blank" rel="noopener noreferrer" onClick={() => void releaseTopic()} aria-label="Buka materi di tab baru dan rilis topik untuk siswa">{busy ? "Membuka topik..." : "Buka topik"}</a> : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Topik belum dipilih">Buka topik</button>}
     {editable ? <>
       <Link className="mpin-button mpin-button-secondary" href={`/admin/schedule?month=${month}&edit=${meetingId}`}>Edit</Link>
       <button type="button" className="mpin-button mpin-button-secondary" onClick={() => void remove()} disabled={busy}>{busy ? "Menghapus..." : "Hapus"}</button>
     </> : <small className="admin-operations-note">Edit/hapus terkunci setelah presensi atau sesi selesai.</small>}
+    {releaseMessage ? <p className={releaseError ? "mpin-error" : "mpin-message"} role={releaseError ? "alert" : "status"}>{releaseMessage}</p> : null}
     {error ? <p className="mpin-error" role="alert">{error}</p> : null}
   </div>;
 }
