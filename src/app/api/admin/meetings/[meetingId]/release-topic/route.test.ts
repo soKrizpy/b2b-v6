@@ -70,7 +70,7 @@ describe("POST Admin meeting topic release", () => {
     expect(from).toHaveBeenCalledWith("student_modules");
     expect(upsert).toHaveBeenCalledWith([expect.objectContaining({
       student_id: "student-a", topic_id: 28, release_source: "meeting",
-      source_ref: "meeting:101", released_by: "admin-1",
+      source_ref: "tutor:101", released_by: "admin-1",
     })], { onConflict: "student_id,topic_id,release_source,source_ref", ignoreDuplicates: true });
   });
 
