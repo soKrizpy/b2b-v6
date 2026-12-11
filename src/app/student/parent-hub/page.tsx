@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { getBeginToScratchTopicList } from "@/lib/lesson-engine/student";
+import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { attachParentHubProjectReviews } from "@/lib/student/parent-hub";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
@@ -37,7 +38,19 @@ export default async function StudentParentHubPage() {
     throw error;
   }
 
-  const data = await getBeginToScratchTopicList(user.id);
+  const enrolledModules = await getStudentEnrolledModules(user.id);
+  const orderedModules = enrolledModules.slice().sort((a, b) => (a.status === b.status ? 0 : a.status === "active" ? -1 : 1));
+  const moduleLists = orderedModules.length
+    ? await Promise.all(orderedModules.map((module) => getBeginToScratchTopicList(user.id, Number(module.id))))
+    : [await getBeginToScratchTopicList(user.id)];
+  const primaryModule = moduleLists.find((item) => item.topics.length > 0)?.module ?? moduleLists[0].module;
+  const moduleTitle = moduleLists.filter((item) => item.topics.length > 0).length > 1
+    ? moduleLists.filter((item) => item.topics.length > 0).map((item) => item.module.title).join(" · ")
+    : primaryModule.title;
+  const data = {
+    module: { ...primaryModule, title: moduleTitle },
+    topics: moduleLists.flatMap((item) => item.topics),
+  };
   const topicIds = data.topics.map((topic) => Number(topic.id)).filter(Number.isSafeInteger);
   let projectHistory: ReturnType<typeof attachParentHubProjectReviews> = [];
 

@@ -24,8 +24,8 @@ export async function POST(request:Request){
     if(!fullName || fullName.length>120 || grade.length>80 || !/^[0-9+()\s.-]{10,24}$/.test(whatsapp) || !/^\d{6}$/.test(mpin)) return json(400,{error:"Nama, kelas, WhatsApp, atau MPIN tidak valid."});
     const keyring=loadMpinKeyring();
     const admin=createSupabaseAdminClient();
-    const id=randomUUID();
-    const email=`student-${id}@accounts.bits2bytes.invalid`;
+    const emailAlias=randomUUID();
+    const email=`student-${emailAlias}@accounts.bits2bytes.invalid`;
     const temporaryPassword=randomBytes(32).toString("base64url");
     const {data:created,error:createError}=await admin.auth.admin.createUser({email,password:temporaryPassword,email_confirm:true,user_metadata:{full_name:fullName,role:"student"}});
     if(createError || !created.user) return json(503,{error:"Akun Auth Siswa belum dapat dibuat."});

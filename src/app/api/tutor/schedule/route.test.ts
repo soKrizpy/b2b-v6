@@ -50,7 +50,7 @@ describe("Tutor schedule API", () => {
       linkUrl: "https://meet.example.test/class", topicId: 28,
     }));
     expect(response.status).toBe(200);
-    expect(mocks.requireTeacher).toHaveBeenCalledOnce();
+    expect(mocks.requireTeacher).toHaveBeenCalledWith({ rpc: mocks.rpc });
     expect(mocks.rpc).toHaveBeenCalledWith("tutor_update_scheduled_meeting", {
       p_meeting_id: 101, p_expected_version: 4, p_title: "Scratch A",
       p_meeting_date: "2026-12-11T02:00:00.000Z", p_duration_minutes: 60,
@@ -64,5 +64,15 @@ describe("Tutor schedule API", () => {
     expect(mocks.rpc).toHaveBeenCalledWith("tutor_delete_scheduled_meeting", {
       p_meeting_id: 101, p_expected_version: 4,
     });
+  });
+
+  it("maps Tutor or student schedule conflict errors to HTTP 409", async () => {
+    mocks.rpc.mockResolvedValue({ data: null, error: { code: "23P01", message: "conflict" } });
+    const response = await PATCH(request("PATCH", {
+      meetingId: 101, expectedVersion: 4, title: "Scratch A",
+      meetingDate: "2026-12-11T02:00:00.000Z", durationMinutes: 60,
+      linkUrl: "https://meet.example.test/class", topicId: 28,
+    }));
+    expect(response.status).toBe(409);
   });
 });

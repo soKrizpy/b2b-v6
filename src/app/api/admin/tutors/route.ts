@@ -25,7 +25,10 @@ export async function POST(request:Request){
   const keyring=loadMpinKeyring();
   const admin=createSupabaseAdminClient();
   const {data:created,error:createError}=await admin.auth.admin.createUser({email,password,email_confirm:true,user_metadata:{full_name:fullName,role:"teacher"}});
-  if(createError || !created.user) return json(409,{error:"Akun Tutor tidak dapat dibuat. Pastikan email belum digunakan."});
+  if(createError || !created.user){
+    const duplicate=(createError as {status?:number}|null)?.status===422||/already|exists|registered/i.test(createError?.message??"");
+    return json(duplicate?409:503,{error:duplicate?"Akun Tutor tidak dapat dibuat. Pastikan email belum digunakan.":"Akun Tutor sementara tidak dapat dibuat. Silakan coba lagi."});
+  }
   const tutorId=created.user.id;
   const {error:profileError}=await admin.from("profiles").insert({id:tutorId,full_name:fullName,email,whatsapp:whatsapp||null,role:"teacher"});
   if(profileError){await admin.auth.admin.deleteUser(tutorId);return json(503,{error:"Profil Tutor gagal dibuat; akun Auth dibatalkan."});}

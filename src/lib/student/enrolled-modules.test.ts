@@ -22,7 +22,7 @@ function query(table: string, response: Response) {
   const record = { table, calls: [] as Array<[string, ...unknown[]]> };
   mocks.queries.push(record);
   const builder: Record<string, unknown> = {};
-  for (const method of ["select", "eq", "in", "not", "order", "like"]) {
+  for (const method of ["select", "eq", "in", "not", "order", "like", "or"]) {
     builder[method] = (...args: unknown[]) => {
       record.calls.push([method, ...args]);
       return builder;
@@ -99,6 +99,40 @@ describe("getStudentEnrolledModules", () => {
     expect(mocks.queries.find((entry) => entry.table === "student_modules")?.calls).toContainEqual(["eq", "student_id", "student-a"]);
     expect(mocks.queries.find((entry) => entry.table === "modules")?.calls).toContainEqual(["in", "id", [11, 12]]);
     expect(mocks.queries.find((entry) => entry.table === "topics")?.calls).toContainEqual(["in", "module_id", [11, 12]]);
+  });
+
+  it("locks paused module topics even if release events exist and requires submission before completed", async () => {
+    const responses: Record<string, Response> = {
+      student_modules: { data: [{ module_id: 11, status: "active" }, { module_id: 12, status: "paused" }], error: null },
+      modules: { data: [{ id: 11, title: "Begin to Scratch", is_active: true }, { id: 12, title: "Python Dasar", is_active: true }], error: null },
+      topics: { data: [
+        { id: 101, module_id: 11, title: "Animasi", order_index: 1 },
+        { id: 201, module_id: 12, title: "Output", order_index: 1 },
+      ], error: null },
+      stage3_test_topic_release_events: { data: [
+        { topic_id: 101, release_source: "meeting", source_ref: "meeting:1" },
+        { topic_id: 201, release_source: "meeting", source_ref: "tutor:2" },
+      ], error: null },
+      stage3_test_student_topic_stage_progress: { data: [
+        ...["brief", "materials", "practice", "check", "submission"].map((stage_key) => ({ topic_id: 101, stage_key, status: "completed" })),
+      ], error: null },
+      stage3_test_student_topic_submissions: { data: [], error: null },
+      stage3_test_session_reports: { data: [{ topic_id: 101, ...completeReport }], error: null },
+      stage3_test_topic_quiz_attempts: { data: [{ topic_id: 101 }, { topic_id: 101 }], error: null },
+    };
+    mocks.from.mockImplementation((table: string) => query(table, responses[table] ?? { data: [], error: null }));
+
+    const result = await getStudentEnrolledModules("student-a");
+    expect(result).toEqual([
+      {
+        id: "11", title: "Begin to Scratch", status: "active", completedCount: 0, totalTopics: 1, progressPercent: 0,
+        topics: [{ id: 101, title: "Animasi", orderIndex: 1, state: "in_progress" }],
+      },
+      {
+        id: "12", title: "Python Dasar", status: "paused", completedCount: 0, totalTopics: 1, progressPercent: 0,
+        topics: [{ id: 201, title: "Output", orderIndex: 1, state: "locked" }],
+      },
+    ]);
   });
 
   it("fails closed when an enrollment or any progress query fails", async () => {

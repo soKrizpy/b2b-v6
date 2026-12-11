@@ -68,7 +68,7 @@ export async function POST(request: Request, context: { params: Promise<{ studen
       if (error) return json(503, { error: "Semua modul belum dapat di-pause." });
       return json(200, { success: true, locked: true });
     }
-    const moduleId = Number(typeof body.moduleId === "string" ? body.moduleId : "");
+    const moduleId = Number(typeof body.moduleId === "string" || typeof body.moduleId === "number" ? body.moduleId : "");
     const status = body.status === "active" || body.status === "paused" ? body.status : null;
     if (!Number.isSafeInteger(moduleId) || moduleId < 1 || !status) return json(400, { error: "Modul dan status yang dipilih tidak valid." });
     const { data: module, error: moduleError } = await admin.from("modules").select("id").eq("id", moduleId).eq("is_active", true).maybeSingle();

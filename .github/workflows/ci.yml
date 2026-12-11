@@ -196,6 +196,12 @@ jobs:
       - name: Verify Tutor schedule ownership, attendance lock, versioning, and soft delete
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/tutor_schedule_crud_smoke.sql
 
+      - name: Apply Tutor schedule conflict guard migration
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261211233000_tutor_schedule_conflict_guard.sql
+
+      - name: Verify Tutor schedule conflict rejection
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/tutor_schedule_conflict_smoke.sql
+
       - name: Apply Stage 7 invoice and monthly report migrations
         run: |
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205120000_harden_draft_invoice_edit_rules.sql

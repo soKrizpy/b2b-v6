@@ -2,6 +2,16 @@ import { fileURLToPath } from "node:url";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
+  plugins: [
+    {
+      name: "strip-node-shebang",
+      transform(code, id) {
+        if (id.endsWith(".mjs") && code.startsWith("#!")) {
+          return { code: code.replace(/^#![^\r\n]*\r?\n/, ""), map: null };
+        }
+      },
+    },
+  ],
   esbuild: {
     // Next.js uses the automatic React JSX runtime; mirror it in Vitest so
     // server-component tests do not require a global React binding.

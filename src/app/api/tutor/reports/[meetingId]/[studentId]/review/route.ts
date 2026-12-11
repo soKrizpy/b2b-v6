@@ -4,7 +4,6 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isSameOriginRequest } from "@/lib/security/request-origin";
 import { readJsonBody } from "@/lib/security/read-json-body";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -38,7 +37,7 @@ export async function POST(
     const admin = createSupabaseAdminClient();
     const { data: meeting, error: meetingError } = await admin.from("meetings")
       .select("id,topic_id").eq("id", meetingId).eq("teacher_id", user.id)
-      .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).is("deleted_at", null).maybeSingle();
+      .is("deleted_at", null).maybeSingle();
     if (meetingError) return json(503, { error: "Sesi Tutor belum dapat diverifikasi." });
     const topicId = Number(meeting?.topic_id);
     if (!meeting || !Number.isSafeInteger(topicId) || topicId <= 0) {

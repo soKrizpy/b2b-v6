@@ -25,6 +25,18 @@
 
 ---
 
+## 2026-12-11 — P0–P3 implementation & re-audit checkpoint (`preview`)
+
+- Base commit checked out on `preview`: `e16c1679d3da5460c6ce4164fde5e821559753d9` (matching `main` and `origin/preview`).
+- Completed **P0–P3** source, test, and local migration updates on `preview` (verified locally with `npm run typecheck`, `npm test` — **90 files / 480 tests passed**, and `npm run build`):
+  - **P0:** `vitest.config.ts` strips leading Node shebangs from `.mjs` modules during test transforms so `scripts/mpin-key-backup.test.mjs` passes on Node `v26.8.2`.
+  - **P1:** `src/lib/student/enrolled-modules.ts` (+ `.test.ts`) now aligns release filters (`meeting:%` / `tutor:%`), submission requirement for completion, and locked topic state for paused modules via `resolveQuestNodeState`. `src/lib/auth/require-admin.ts` (`requireTeacher`/`requireStudent` optional `sessionClient`), `src/app/api/tutor/schedule/route.ts` (+ `.test.ts`), `.github/workflows/ci.yml`, `supabase/migrations/20261211233000_tutor_schedule_conflict_guard.sql`, and `supabase/tests/tutor_schedule_conflict_smoke.sql` add Tutor reschedule conflict (`23P01` / HTTP 409) protection.
+  - **P2:** Removed `BEGIN_TO_SCRATCH_MODULE_ID = 11` hardcoding in `src/app/student/page.tsx`, `src/app/student/parent-hub/page.tsx`, `src/app/api/admin/lessons/[topicId]/route.ts`, and `src/app/api/tutor/reports/[meetingId]/[studentId]/review/route.ts`, with corresponding unit tests.
+  - **P3:** Unified `src/app/api/admin/operations/billing/share/revoke/route.ts` with `billing/revoke/route.ts`, accepted numeric `moduleId` in `src/app/api/admin/students/[studentId]/route.ts`, removed blocking old-envelope decryption on `PUT /api/admin/tutors/[tutorId]/password`, separated `409` vs `503` in `POST /api/admin/tutors`, and renamed `id` -> `emailAlias` in `POST /api/admin/students`.
+- **P4 (Owner-gated / not run locally):** Local environment has no `psql`, `supabase` CLI, or `.env` secrets. Disposable PostgreSQL `migration-smoke` (including `20261211233000_tutor_schedule_conflict_guard.sql`), live Supabase migration (`20261211170000_tutor_password_v1.sql` and `20261211233000_tutor_schedule_conflict_guard.sql`), reconciliation of the 5 students with >1 active module, Playwright E2E, keyboard/axe/Lighthouse checks, and `git push` to `origin/preview` require owner approval/credentials.
+
+---
+
 ## Historical handoff archive — Bits2Bytes v5 predecessor
 
 ## 2026-12-08 — Bulk Monthly Progress Report draft generation
