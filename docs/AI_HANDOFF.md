@@ -2120,3 +2120,12 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - The run's E2E build step was blocked by that same failing test suite, so no successful production build/E2E result is claimed. Migration smoke passed.
 - A later source-only adjustment also ensures a module marked inactive in `modules.is_active` is presented as paused even if the student's assignment row remains active.
 - Revalidation of the latest Preview commit is still required. No deployment or shared Supabase mutation was performed.
+
+
+## 2026-12-11 — Quest Map module-aware follow-through (Preview)
+- Quest Map now uses the selected student's active module enrollment rather than assuming module ID 11. Student topic pages, progress/submission gates, and Quiz access resolve the topic's actual module and require an active student assignment plus an explicit Tutor release event.
+- Tutor class and report flows resolve the module through the meeting's published topic_id, verify the module is active, and require each student to have an active student_modules enrollment. Tutor release history is scoped to the current meeting reference so a release from a different class does not appear as released here.
+- Admin schedule already offered a published-topic selector, but the database did not populate meetings.module_id from the selected topic. Added migration 20261211190000_sync_meeting_module_from_topic.sql: a private trigger derives module_id on insert/update of topic_id/module_id, rejects unpublished topics or inactive modules, and keeps the topic/module pair consistent for single and weekly schedules.
+- Existing meetings are not bulk-modified. Admin can edit a scheduled meeting and choose its published topic; saving the schedule will cause the trigger to populate the module relation. Meetings with no topic remain unlinked until Admin explicitly selects one.
+- CI now includes a disposable PostgreSQL smoke test for module derivation on insert/update and rejection of inactive-module topics. The migration is committed to Preview but has NOT been applied to the shared Supabase project.
+- Final Boss remains limited to Begin to Scratch because additional modules do not yet have their own assessment mapping. No main, Production, deployment, live DB data, or Auth accounts were changed.
