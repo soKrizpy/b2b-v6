@@ -37,7 +37,7 @@ export async function PUT(request:Request,context:{params:Promise<{tutorId:strin
   const {data:oldData,error:oldError}=await admin.rpc("admin_reveal_tutor_password_v1",{p_tutor_id:tutorId,p_actor_id:user.id});
   if(oldError)return json(503,{error:"Password lama belum dapat diperiksa."});
   const oldEnvelope=envelopeOf(oldData);
-  const oldPassword=oldEnvelope?decryptTutorPassword({tutorId,envelope:oldEnvelope}):null;
+  if(oldEnvelope)decryptTutorPassword({tutorId,envelope:oldEnvelope});
   const envelope=encryptTutorPassword({tutorId,password});
   const {data:stored,error:storeError}=await admin.rpc("admin_update_tutor_password_v1",{p_tutor_id:tutorId,p_actor_id:user.id,p_envelope:envelope});
   if(storeError||stored!==true)return json(503,{error:"Password terenkripsi belum dapat disimpan."});
