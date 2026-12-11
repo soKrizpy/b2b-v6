@@ -1518,3 +1518,34 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 
 - [x] Added an isolated PostgreSQL 17 fixture and smoke test for weekly group-series creation, shared student associations, session numbering, link/topic propagation, conflict-date reporting, and all-or-nothing rollback.
 - [ ] Await final CI on the latest Preview commit; TypeScript, unit tests, and the isolated PostgreSQL migration smoke have passed on the preceding CI run. Production build and E2E remain pending.
+
+
+## Stage 5 follow-up — Unified topic release and repeatable student access (owner-approved, implementation pending)
+
+This follow-up extends the Student Quest Map stage. Documentation does not mean the feature is implemented.
+
+### Required behavior
+- Admin and Tutor **Buka Topik** actions both open the selected topic's teaching material in a new browser tab and trigger the server-authorized release for eligible students associated with that meeting.
+- Open the new tab directly from the user interaction to avoid popup blocking. Release status must still be confirmed by the server; a failed release must never be presented as successful.
+- A successful release changes the eligible student's Quest Map node to **Unlocked**. Only students attending that meeting with an active enrollment in the topic's active module receive access.
+- **Unlocked is durable and repeatable:** the student can open the same released topic any number of times, including after leaving the workspace or completing it. Revisit must not create another release event or reset learning progress.
+- Keep access state separate from learning state: **Locked → Unlocked → In Progress → Completed**. Unlocked is the access gate; In Progress and Completed derive from persisted Lesson Engine progress and completion rules. Opening a topic alone never marks it Completed.
+- A student who leaves mid-lesson can revisit and continue from saved progress. Completed topics remain revisitable without reopening the release.
+- Repeated Admin/Tutor clicks must be idempotent for the same meeting/topic/student scope. No duplicate release events.
+- Keep the operation lightweight: one narrowly scoped release request, no full dashboard reload, and no continuous polling. Refresh Quest Map data on entry or explicit refresh/revalidation.
+
+### Implementation and acceptance roadmap
+1. Audit Admin and Tutor action components, release endpoint, topic workspace routing, and Student Quest Map state aggregation.
+2. Unify both role actions without weakening role/meeting ownership checks; preserve Admin/Tutor material permissions and open the exact selected topic in a new tab.
+3. Ensure release is server-confirmed, enrollment-scoped, meeting-scoped, and idempotent; opening the teaching page alone must not create student access.
+4. Ensure successful release becomes visible on the next Quest Map read/revalidation and stays available on every subsequent visit.
+5. Verify independent access/progress states, resume behavior, completed-topic revisit, and no progress reset on repeat visits.
+6. Add regression coverage for Admin and Tutor, single and group meetings, inactive/missing enrollment, unpublished/inactive topic/module, repeated clicks, release failure, and student direct-URL access.
+7. Run relevant unit/typecheck/CI checks and Preview browser acceptance for Admin, Tutor, and Student. Only then mark this follow-up complete.
+
+### Performance constraints
+- Prefer the existing release endpoint if it meets the contract; do not add a second release pipeline.
+- Use one scoped server operation and idempotent persistence. Avoid fetching all modules/topics for each click, duplicate requests, full-page reloads, or polling loops.
+- Open the material tab synchronously from the click interaction; run release independently and surface the confirmed result.
+
+**Current status (2026-12-11):** Owner-approved product decision and documentation. Code-level acceptance is pending. Work remains on the Preview branch; no main, Production, or deployment permission is implied.
