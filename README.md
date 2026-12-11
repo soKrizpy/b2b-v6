@@ -2074,3 +2074,11 @@ Keputusan pemilik proyek untuk alur rilis topik Admin/Tutor dan akses siswa:
 - Klik berulang harus idempoten dan tidak membuat event rilis duplikat. Jika rilis gagal, UI harus menyatakan kegagalan secara jelas.
 - Untuk performa, gunakan satu operasi rilis server yang ringan dengan query terarah; jangan melakukan polling terus-menerus. Quest Map memuat atau memperbarui status saat dibuka atau diminta refresh.
 - **Status implementasi (2026-12-11):** alur Admin + Tutor, rilis untuk peserta dengan enrollment aktif, materi tab baru, identitas rilis idempoten yang kompatibel dengan event Tutor lama, serta akses berulang siswa sudah diterapkan di `preview`. Typecheck, unit test, production build, E2E CI, dan migration smoke seluruhnya lulus. Penerimaan browser pada deployment Preview terbaru masih menunggu izin deployment; belum ada perubahan `main`, Production, atau Supabase live untuk pekerjaan ini. Catatan perilaku lama yang menyatakan Admin hanya membuka editor adalah status historis, bukan spesifikasi akhir.
+
+
+## Admin curriculum deletion policy (Preview)
+- Admin may request deletion of a topic or module only after an explicit confirmation.
+- If a topic has any learning, release, submission, quiz, report, review, or meeting references, the server archives it (topics.status = archived) instead of deleting it. Only unreferenced topics may be permanently deleted.
+- If a module has topics, enrollments, student assignments, meetings, certificates, assessment records, or unlock records, the server archives it (modules.is_active = false) instead of deleting it. Only empty and unreferenced modules may be permanently deleted.
+- All checks and writes are server-side and Admin-authorized. Client-side button visibility is not a security boundary.
+- Current implementation is on preview; CI and browser acceptance are pending. No live database rows, main, Production, or deployment were changed.
