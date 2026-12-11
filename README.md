@@ -2015,3 +2015,9 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 ## 2026-12-11 — Tutor schedule Preview acceptance checklist
 - Added `docs/TUTOR_SCHEDULE_TEST_CHECKLIST.md` covering dashboard/mobile layout, Tutor Jadwal filtering, meeting actions, report ownership, API authorization, and safe test boundaries.
 - Execute only after one permitted Preview build is READY; no `main` or Production deployment and no unrelated Supabase data cleanup.
+
+## 2026-12-11 — Logout on mobile workspaces
+
+- Admin, Tutor, and Student workspace logout controls remain accessible on screens up to 760px wide.
+- The existing logout button is shown as a compact floating control above the fixed bottom navigation; the same session endpoint, role redirect, error handling, and desktop sidebar placement are retained.
+- CSS-only presentation change. No Auth/session logic, Supabase data/schema, MPIN, `main`, or Production changes. No build or deployment was run.
