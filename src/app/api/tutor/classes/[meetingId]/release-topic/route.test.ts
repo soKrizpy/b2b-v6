@@ -29,15 +29,16 @@ const request = (body: unknown = { studentId }) => new Request("https://preview.
 function setupDatabase({
   attendees = [studentId],
   assignments = [studentId],
-}: { attendees?: string[]; assignments?: string[] } = {}) {
+  meetingModuleId = 29,
+}: { attendees?: string[]; assignments?: string[]; meetingModuleId?: number | null } = {}) {
   const upsert = vi.fn().mockResolvedValue({ error: null });
   const from = vi.fn((table: string) => {
     const query: Record<string, any> = {};
     for (const method of ["select", "eq", "is", "not", "limit", "in"]) query[method] = vi.fn(() => query);
     query.maybeSingle = vi.fn().mockResolvedValue({
-      data: table === "meetings" ? { id: 101, module_id: 11, topic_id: 28, completion_status: "scheduled" }
-        : table === "topics" ? { id: 28 }
-          : table === "modules" ? { id: 11, is_active: true } : null,
+      data: table === "meetings" ? { id: 101, module_id: meetingModuleId, topic_id: 28, completion_status: "scheduled" }
+        : table === "topics" ? { id: 28, module_id: 29 }
+          : table === "modules" ? { id: 29, is_active: true } : null,
       error: null,
     });
     query.then = (resolve: (value: unknown) => unknown) => Promise.resolve({
@@ -86,6 +87,14 @@ describe("POST Tutor explicit topic release", () => {
       student_id: studentId, topic_id: 28, release_source: "meeting",
       source_ref: "tutor:101", released_by: "tutor-1",
     })], { onConflict: "student_id,topic_id,release_source,source_ref", ignoreDuplicates: true });
+  });
+
+  it("supports legacy topic-linked meetings whose module_id was not populated", async () => {
+    const { from, upsert } = setupDatabase({ meetingModuleId: null });
+    const response = await POST(request(), context);
+    expect(response.status).toBe(200);
+    expect(upsert).toHaveBeenCalledOnce();
+    expect(from).toHaveBeenCalledWith("student_modules");
   });
 
   it("releases the topic to every eligible student in the owned class in one idempotent write", async () => {
