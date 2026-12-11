@@ -2154,3 +2154,10 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Module deletion checks certificates, enrollments, meetings, assessments, assessment unlocks, student module assignments, and topics. A module with any reference is archived (modules.is_active = false); only an empty, unreferenced module can be permanently deleted.
 - Added confirmation UI in Admin lesson management. Archived topics are hidden from the active topic editor. No database rows were changed by this implementation; no topic/module was deleted or archived during development.
 - **Verification pending:** CI for the final Preview head and authenticated Admin browser acceptance. No deployment, main, Production, or live Supabase mutation was performed.
+
+
+## 2026-12-11 — Memo checkpoint sebelum pengujian Admin
+- CI run `48768484640` pada branch `preview`, commit `7856c08246682fb94b01e4a5b926ebec62181055`, berstatus success untuk TypeScript, unit tests, production build, Playwright E2E, dan PostgreSQL migration smoke.
+- Fitur hapus/arsip topik dan modul sudah ada di source Preview. Pengujian browser Admin belum dilakukan; jangan menyatakan fitur siap produksi.
+- Belum ada deployment untuk perubahan hapus/arsip pada checkpoint ini. Tidak ada perubahan `main`, Production, atau data Supabase live.
+- Permintaan UI berikutnya: ganti island map Quest Map menjadi kartu topik biasa. Pertahankan semua aturan akses, status, progres, navigasi topik, dan syarat Final Boss.
