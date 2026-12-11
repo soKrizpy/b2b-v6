@@ -27,12 +27,17 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
   const { data: attendees, error: attendeeError } = await admin.from("meeting_students").select("student_id").eq("meeting_id", meetingId);
   if (attendeeError) throw new Error("Unable to load class participants.");
   const studentIds = [...new Set((attendees ?? []).map((row) => String(row.student_id)))];
-  const { data: selectedTopic, error: selectedTopicError } = meeting.topic_id && meeting.module_id
-    ? await admin.from("topics").select("id,title").eq("id", meeting.topic_id).eq("module_id", meeting.module_id)
+  const { data: selectedTopic, error: selectedTopicError } = meeting.topic_id
+    ? await admin.from("topics").select("id,title,module_id").eq("id", meeting.topic_id)
       .eq("status", "published").not("published_at", "is", null).maybeSingle()
     : { data: null, error: null };
-  const canReport = Boolean(selectedTopic && meeting.module_id && meeting.topic_id);
-  if (selectedTopicError) throw new Error("Unable to load class topic.");
+  const topicModuleId = selectedTopic ? Number(selectedTopic.module_id) : 0;
+  const moduleConsistent = Boolean(selectedTopic && (!meeting.module_id || Number(meeting.module_id) === topicModuleId));
+  const { data: activeModule, error: activeModuleError } = moduleConsistent
+    ? await admin.from("modules").select("id").eq("id", topicModuleId).eq("is_active", true).maybeSingle()
+    : { data: null, error: null };
+  const canReport = Boolean(selectedTopic && moduleConsistent && activeModule && meeting.topic_id);
+  if (selectedTopicError || activeModuleError) throw new Error("Unable to load class topic.");
   const releaseTable = isOperationalLessonEngineEnabled()
     ? "lesson_engine_topic_release_events"
     : "stage3_test_topic_release_events";
