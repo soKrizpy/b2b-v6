@@ -2,7 +2,7 @@ import "server-only";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
-export type AssignmentPerson = { id: string; name: string };
+export type AssignmentPerson = { id: string; name: string; email?: string; whatsapp?: string };
 export type AdminTutorAssignment = {
   id: string; tutorId: string; tutorName: string; studentId: string; studentName: string;
   status: "active" | "inactive"; createdAt: string; endedAt: string | null;
@@ -13,7 +13,7 @@ export async function getTutorAssignmentWorkspace(): Promise<{
 }> {
   const admin = createSupabaseAdminClient();
   const [profilesResult, assignmentsResult] = await Promise.all([
-    admin.from("profiles").select("id,full_name,role")
+    admin.from("profiles").select("id,full_name,email,whatsapp,role")
       .in("role", ["teacher", "student"]).order("full_name", { ascending: true }),
     admin.from("tutor_student_assignments")
       .select("id,tutor_id,student_id,status,created_at,ended_at")
@@ -27,7 +27,7 @@ export async function getTutorAssignmentWorkspace(): Promise<{
   ]));
   const person = (id: string) => profileMap.get(id)?.name ?? "Profil tidak ditemukan";
   return {
-    tutors: profilesResult.data.filter((p) => p.role === "teacher").map((p) => ({ id: p.id, name: person(p.id) })),
+    tutors: profilesResult.data.filter((p) => p.role === "teacher").map((p) => ({ id: p.id, name: person(p.id), email: p.email ?? undefined, whatsapp: p.whatsapp ?? undefined })),
     students: profilesResult.data.filter((p) => p.role === "student").map((p) => ({ id: p.id, name: person(p.id) })),
     assignments: assignmentsResult.data.map((row) => ({
       id: row.id, tutorId: row.tutor_id, tutorName: person(row.tutor_id),
