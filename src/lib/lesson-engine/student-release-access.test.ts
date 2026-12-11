@@ -74,7 +74,7 @@ describe("getReleasedBeginToScratchTopicIds", () => {
       ["eq", "student_id", "student-a"],
       ["in", "topic_id", [101, 102]],
       ["eq", "release_source", "meeting"],
-      ["like", "source_ref", "tutor:%"],
+      ["or", "source_ref.like.meeting:%,source_ref.like.tutor:%"],
     ]));
   });
 
