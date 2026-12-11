@@ -3,6 +3,7 @@ import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
 import TopicEditor from "./topic-editor";
+import ModuleDeleteButton from "./module-delete-button";
 
 export const dynamic = "force-dynamic";
 
@@ -36,7 +37,7 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
   return <main className="page admin-lessons-page">
     <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · ADMIN</p><h1>Materi &amp; Proyek</h1><p>Kelola materi, proyek, dan informasi kurikulum tanpa mengubah progres siswa.</p></div></header>
     <section className="admin-lesson-module-card" aria-labelledby="beginner-module-title">
-      <div className="admin-lesson-module-heading"><div><p className="mpin-eyebrow">MODUL PEMULA · SCRATCH</p><h2 id="beginner-module-title">Begin to Scratch</h2><p>Satu modul pembelajaran yang berisi seluruh topik dari pengenalan hingga latihan proyek.</p></div><span className="admin-lesson-topic-count">{topics.length} topik</span></div>
+      <div className="admin-lesson-module-heading"><div><p className="mpin-eyebrow">MODUL PEMULA · SCRATCH</p><h2 id="beginner-module-title">Begin to Scratch</h2><p>Satu modul pembelajaran yang berisi seluruh topik dari pengenalan hingga latihan proyek.</p></div><div style={{ display: "grid", justifyItems: "end", gap: 8 }}><span className="admin-lesson-topic-count">{topics.length} topik</span><ModuleDeleteButton moduleId={BEGIN_TO_SCRATCH_MODULE_ID} moduleTitle="Begin to Scratch" /></div></div>
       <TopicEditor topics={topics} initialSelectedId={Number.isSafeInteger(requestedTopicId) ? requestedTopicId : undefined} />
     </section>
   </main>;
