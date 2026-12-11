@@ -28,7 +28,7 @@ export default function OverviewMeetingActions({ meetingId, version, meetingDate
 
   return <div className="admin-today-class-actions">
     {linkUrl ? <a className="mpin-button" href={linkUrl} target="_blank" rel="noopener noreferrer">Masuk</a> : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Link pertemuan belum ditambahkan">Masuk</button>}
-    {topicId ? <Link className="mpin-button mpin-button-secondary" href={`/admin/lessons?topicId=${topicId}`}>Buka topik</Link> : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Topik belum dipilih">Buka topik</button>}
+    {topicId ? <Link className="mpin-button mpin-button-secondary" href={`/admin/lessons?topicId=${topicId}`} target="_blank" rel="noopener noreferrer">Buka topik</Link> : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Topik belum dipilih">Buka topik</button>}
     {editable ? <>
       <Link className="mpin-button mpin-button-secondary" href={`/admin/schedule?month=${month}&edit=${meetingId}`}>Edit</Link>
       <button type="button" className="mpin-button mpin-button-secondary" onClick={() => void remove()} disabled={busy}>{busy ? "Menghapus..." : "Hapus"}</button>
