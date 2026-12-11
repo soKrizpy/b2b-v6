@@ -42,15 +42,13 @@ export async function POST(request: Request, context: { params: Promise<{ meetin
       return json(404, { error: "Topik tidak tersedia untuk kelas ini." });
     }
 
-    const [{ data: attendees, error: attendeeError }, { data: topic, error: topicError }, { data: module, error: moduleError }] =
+    const [{ data: attendees, error: attendeeError }, { data: topic, error: topicError }] =
       await Promise.all([
         admin.from("meeting_students").select("student_id").eq("meeting_id", meetingId),
         admin.from("topics").select("id,module_id").eq("id", meeting.topic_id)
           .eq("status", "published").not("published_at", "is", null).maybeSingle(),
-        admin.from("modules").select("id,is_active")
-          .eq("id", meeting.module_id ?? -1).maybeSingle(),
       ]);
-    if (attendeeError || topicError || moduleError) return json(503, { error: "Akses topik belum dapat diverifikasi." });
+    if (attendeeError || topicError) return json(503, { error: "Akses topik belum dapat diverifikasi." });
     const moduleId = topic ? Number(topic.module_id) : 0;
     const moduleIsValid = Boolean(topic && (!meeting.module_id || Number(meeting.module_id) === moduleId));
     const activeModule = moduleIsValid
