@@ -2074,3 +2074,9 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Shared the responsive card layout between `#jadwal-tutor` and `#perlu-dinilai`; the two sections retain distinct content/actions.
 - At mobile widths, time/date stays in the left column, class/student details stay beside it, and actions move to a full-width row below. Buttons use two columns, collapsing to one column below 340px.
 - CSS-only change on `preview`. No Supabase schema/data, Auth, MPIN, `main`, or Production changes. Browser verification awaits the next permitted Preview deployment.
+
+
+## 2026-12-11 — Tutor schedule test checklist
+- Use `docs/TUTOR_SCHEDULE_TEST_CHECKLIST.md` for the Preview acceptance run after the next permitted build.
+- Checklist covers desktop/mobile dashboard parity, Tutor-owned schedule filtering, topic release, edit/archive restrictions, report ownership, and cross-origin/API checks.
+- Keep testing read-only except explicitly approved disposable test records. Do not retry Vercel deployment while the daily quota block remains active.
