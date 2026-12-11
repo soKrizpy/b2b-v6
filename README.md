@@ -2082,3 +2082,11 @@ Keputusan pemilik proyek untuk alur rilis topik Admin/Tutor dan akses siswa:
 - If a module has topics, enrollments, student assignments, meetings, certificates, assessment records, or unlock records, the server archives it (modules.is_active = false) instead of deleting it. Only empty and unreferenced modules may be permanently deleted.
 - All checks and writes are server-side and Admin-authorized. Client-side button visibility is not a security boundary.
 - Current implementation is on preview; CI and browser acceptance are pending. No live database rows, main, Production, or deployment were changed.
+
+
+## Quest Map — tampilan kartu topik (2026-12-11)
+- Tampilan island map, jalur penghubung, dan ilustrasi pulau diganti dengan daftar kartu topik biasa yang responsif.
+- Kartu mempertahankan nomor, judul, dan status Locked/Terbuka/Sedang dikerjakan/Selesai. Hanya topik yang sudah mendapat akses pada modul aktif yang dapat dibuka.
+- Topik yang sudah terbuka tetap dapat dikunjungi berulang kali; perubahan ini hanya presentasi UI dan tidak mengubah aturan akses, progres, enrollment, atau penyimpanan data.
+- Final Boss tetap muncul sebagai kartu terpisah dan hanya dapat dimulai ketika syarat pembukaannya terpenuhi.
+- Memo: CI run `48768484640` lulus TypeScript, unit tests, production build, Playwright E2E, dan PostgreSQL migration smoke. Pengujian Admin browser Preview untuk fitur hapus/arsip masih menunggu.
