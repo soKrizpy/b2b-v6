@@ -88,7 +88,7 @@ export async function getReleasedBeginToScratchTopicIds(
   const historyStartedAt = performance.now();
   const historyPromise = admin.from(operational ? "lesson_engine_topic_release_events" : "stage3_test_topic_release_events")
     .select("topic_id,release_source,source_ref").eq("student_id", studentId).in("topic_id", topicIds)
-    .eq("release_source", "meeting").like("source_ref", "tutor:%");
+    .eq("release_source", "meeting").or("source_ref.like.meeting:%,source_ref.like.tutor:%");
   let historicalRows: Array<{ topic_id: number; release_source: string; source_ref: string | null }>;
   if (checkAssignmentInParallel) {
     const [{ data: historical, error: historyError }, checkedAssignment] =
@@ -105,7 +105,7 @@ export async function getReleasedBeginToScratchTopicIds(
   const released = new Set<number>(historicalRows.map((row) => Number(row.topic_id)));
   perfLog("release_history_explicit_tutor_events", historyStartedAt, {
     released_count: released.size, release_event_count: historicalRows.length,
-    explicit_tutor_events_only: true,
+    meeting_scoped_events_only: true,
   });
   perfLog("release_total", functionStartedAt, { released_count: released.size });
   return [...released];
