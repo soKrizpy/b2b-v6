@@ -21,7 +21,7 @@ function query(table: string) {
   mocks.queries.push(record);
   const response = mocks.responses[table] ?? { data: null, error: null };
   const builder: Record<string, unknown> = {};
-  for (const method of ["select", "eq", "not", "in", "like", "limit", "order"]) {
+  for (const method of ["select", "eq", "not", "in", "like", "or", "limit", "order"]) {
     builder[method] = (...args: unknown[]) => {
       record.calls.push([method, ...args]);
       return builder;
