@@ -12,12 +12,13 @@ export async function getTutorAssignmentWorkspace(): Promise<{
   tutors: AssignmentPerson[]; students: AssignmentPerson[]; assignments: AdminTutorAssignment[];
 }> {
   const admin = createSupabaseAdminClient();
-  const profileColumns = process.env.TUTOR_PASSWORD_V1_ENABLED === "true"
-    ? "id,full_name,email,whatsapp,role"
-    : "id,full_name,email,role";
+  const profilesPromise = process.env.TUTOR_PASSWORD_V1_ENABLED === "true"
+    ? admin.from("profiles").select("id,full_name,email,whatsapp,role")
+        .in("role", ["teacher", "student"]).order("full_name", { ascending: true })
+    : admin.from("profiles").select("id,full_name,email,role")
+        .in("role", ["teacher", "student"]).order("full_name", { ascending: true });
   const [profilesResult, assignmentsResult] = await Promise.all([
-    admin.from("profiles").select(profileColumns)
-      .in("role", ["teacher", "student"]).order("full_name", { ascending: true }),
+    profilesPromise,
     admin.from("tutor_student_assignments")
       .select("id,tutor_id,student_id,status,created_at,ended_at")
       .order("created_at", { ascending: false }).limit(100),
