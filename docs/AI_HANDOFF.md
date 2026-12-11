@@ -2087,3 +2087,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Updated the final mobile CSS override to show each role's existing sidebar footer as a compact fixed control above the bottom navigation. The account label is hidden on mobile; the existing **Keluar** button remains visible and retains its shared danger styling.
 - No component, endpoint, redirect, session, Auth, Supabase, MPIN, or schedule logic changed. Desktop sidebar logout remains unchanged.
 - Updated README. Git pushes automatically triggered three Preview deployment attempts (the CSS commit began building); all were cancelled before completion as soon as detected, honoring the owner's no-build request. No successful build or deployment was produced; no Production deployment occurred. Verify visually on mobile after the next explicitly approved Preview build.
+
+
+## 2026-12-11 — Module enrollment access correction
+- Fixed Tutor module controls to send `meetingId` with each enrollment/status update. The Tutor API now verifies that the target student belongs to the referenced meeting and that a Tutor owns that meeting; Admin role is recognized as staff as well. This avoids requiring a separate global `tutor_student_assignments` row when the student is already an attendee in the Tutor's class.
+- Admin's existing Edit Data Siswa enrollment flow remains Admin-guarded and writes to the same `student_modules` table.
+- Module statuses are independent; activating one module does not pause other modules. No schema migration or live Supabase mutation.
+- Commits on `preview`: `c672115` (client sends meeting context), `a16f360` (server authorization/validation), `1c0e85b` (page passes meeting ID).
+- GitHub CI run 48707982872 was queued at handoff. Vercel Preview check was pending; no manual build/deploy, Production change, or `main` change was made.
