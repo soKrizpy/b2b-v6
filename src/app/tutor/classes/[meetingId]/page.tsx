@@ -51,7 +51,7 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
     admin.from("modules").select("id,title").eq("is_active", true).order("title", { ascending: true }),
     studentIds.length ? admin.from("student_modules").select("student_id,module_id,status").in("student_id", studentIds) : Promise.resolve({ data: [], error: null }),
     canReport && studentIds.length && meeting.topic_id
-      ? admin.from(releaseTable).select("student_id").eq("topic_id", Number(meeting.topic_id)).eq("release_source", "meeting").eq("source_ref", `tutor:${meetingId}`).in("student_id", studentIds)
+      ? admin.from(releaseTable).select("student_id").eq("topic_id", Number(meeting.topic_id)).eq("release_source", "meeting").in("source_ref", [`meeting:${meetingId}`, `tutor:${meetingId}`]).in("student_id", studentIds)
       : Promise.resolve({ data: [], error: null }),
   ]);
   if (studentError || modulesError || assignmentsError || releaseError) throw new Error("Unable to load class student module assignments.");
@@ -64,6 +64,8 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
     statuses.set(String(assignment.module_id), assignment.status === "active" ? "active" : "paused");
     statusByStudent.set(String(assignment.student_id), statuses);
   }
+  const eligibleStudentIds = studentIds.filter((studentId) => canReport && statusByStudent.get(studentId)?.get(String(topicModuleId)) === "active");
+  const allEligibleReleased = eligibleStudentIds.length > 0 && eligibleStudentIds.every((studentId) => releasedStudentIds.has(studentId));
 
   return <main className="page tutor-class-page">
     <Link href="/tutor" prefetch className="tutor-class-back">← Kembali ke Dashboard</Link>
@@ -77,7 +79,8 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
       <div className="tutor-dashboard-section-heading">
         <div><p className="mpin-eyebrow">TOPIK & PESERTA KELAS</p><h2>{selectedTopic?.title ?? "Daftar siswa"}</h2></div><span>{studentIds.length} siswa</span>
       </div>
-      {selectedTopic ? <p className="tutor-dashboard-note">Topik yang dipilih untuk kelas ini. Gunakan tombol rilis pada setiap siswa untuk membuka node Quest Map mereka.</p> : <p className="tutor-dashboard-note">Belum ada topik yang dipilih untuk kelas ini.</p>}
+      {selectedTopic ? <p className="tutor-dashboard-note">Klik Buka Topik untuk membuka materi di tab baru sekaligus merilisnya kepada seluruh siswa dengan enrollment modul aktif.</p> : <p className="tutor-dashboard-note">Belum ada topik yang dipilih untuk kelas ini.</p>}
+      {selectedTopic && canReport ? <ReleaseTopicButton meetingId={meetingId} initialReleased={allEligibleReleased} /> : null}
       {studentIds.length === 0 ? <div className="tutor-dashboard-empty">Belum ada siswa yang ditambahkan ke kelas ini.</div> : <div className="tutor-class-student-list">
         {studentIds.map((studentId) => {
           const hasActiveEnrollment = Boolean(canReport && statusByStudent.get(studentId)?.get(String(topicModuleId)) === "active");
@@ -86,7 +89,6 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
             <StudentModuleControls meetingId={meetingId} studentId={studentId} modules={(publishedModules ?? []).map((module) => ({
               id: String(module.id), title: String(module.title), status: statusByStudent.get(studentId)?.get(String(module.id)) ?? null,
             }))} />
-            {hasActiveEnrollment ? <ReleaseTopicButton meetingId={meetingId} studentId={studentId} initialReleased={releasedStudentIds.has(studentId)} /> : null}
             {hasActiveEnrollment ? <Link href={"/tutor/reports/" + meetingId + "/" + studentId} prefetch className="mpin-button">Buat / Submit Laporan</Link>
               : <span className="tutor-class-report-note">{canReport ? "Siswa belum memiliki enrollment modul aktif." : "Admin perlu mengaitkan jadwal ini dengan modul dan topik terbit terlebih dahulu."}</span>}
           </article>;
