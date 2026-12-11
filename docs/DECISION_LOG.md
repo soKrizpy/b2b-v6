@@ -69,3 +69,13 @@
 - Each generated session is a separate `meetings` row linked to the same Tutor and selected 1–20 students through `meeting_students`; existing `session_count`, `series_id`, and `session_number` fields are reused.
 - The RPC validates all selected people, serializes with the existing Tutor/student advisory-lock namespace, preflights every slot, and creates the entire series atomically. A conflict aborts the transaction and returns its date.
 - Migration `20261210164844_admin_weekly_group_series.sql` is committed to `preview` and was applied to the approved Supabase project after explicit owner approval. RPC existence and grants were verified. Latest CI, Preview deployment, and live browser acceptance remain pending. No `main`, Production, or existing schedule data changes.
+
+
+## 2026-12-11 — Admin/Tutor unified topic opening, release, and repeatable student access
+
+- **Owner-approved behavior:** Both Admin and Tutor **Buka Topik** actions open the selected teaching material in a new tab and trigger student topic release for eligible attendees in the same click interaction.
+- A successful server-confirmed release makes the topic **Unlocked** in each eligible student's Quest Map. Eligibility requires the current meeting attendee relationship, published topic, active module, and active student enrollment. Role and meeting ownership checks remain server-enforced.
+- A released topic remains accessible repeatedly. Reopening, leaving, revisiting, or completing the topic does not revoke access, create duplicate release events, or reset persisted progress.
+- Access and learning progress are separate states: Locked, Unlocked, In Progress, Completed. Opening the topic alone does not mark it In Progress or Completed. Progress and completion continue to follow Lesson Engine requirements; completed topics remain revisitable.
+- Prefer one scoped, idempotent release operation; no polling loop or full dashboard reload. Open the material tab directly from the click to avoid popup blocking, and surface release failure honestly.
+- This decision supersedes the earlier provisional Admin-only editor behavior documented in the 2026-12-11 schedule topic-opening note. Implementation and Preview acceptance remain pending; no Production or main change is authorized.
