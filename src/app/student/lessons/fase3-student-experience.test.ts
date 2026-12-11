@@ -6,7 +6,7 @@ const mocks = vi.hoisted(() => ({
   createSupabaseAdminClient: vi.fn(),
   from: vi.fn(),
   rpc: vi.fn(),
-  getReleasedBeginToScratchTopicIds: vi.fn(),
+  getReleasedTopicIdsForTopic: vi.fn(),
   queries: [] as Array<{ table: string; selectCols?: string }>,
 }));
 
@@ -15,7 +15,7 @@ vi.mock("@/lib/supabase/admin", () => ({
 }));
 vi.mock("@/lib/lesson-engine/student", () => ({
   BEGIN_TO_SCRATCH_MODULE_ID: 11,
-  getReleasedBeginToScratchTopicIds: mocks.getReleasedBeginToScratchTopicIds,
+  getReleasedTopicIdsForTopic: mocks.getReleasedTopicIdsForTopic,
 }));
 vi.mock("@/lib/lesson-engine/report-validation", () => ({
   isCompleteTutorReport: () => true,
@@ -130,7 +130,7 @@ describe("Fase 3 student learning flow", () => {
     vi.clearAllMocks();
     mocks.queries.length = 0;
     process.env.SUPABASE_SECRET_KEY = "test-only-signing-secret";
-    mocks.getReleasedBeginToScratchTopicIds.mockResolvedValue([28]);
+    mocks.getReleasedTopicIdsForTopic.mockResolvedValue([28]);
     mocks.createSupabaseAdminClient.mockReturnValue({ from: mocks.from, rpc: mocks.rpc });
   });
 
