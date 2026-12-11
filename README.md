@@ -2010,3 +2010,8 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - Applied the same compact mobile card geometry to both **Jadwal kelas hari ini** and **Siswa yang perlu dinilai**: time/date at left, student/class details beside it, and status/actions in a full-width row below.
 - Buttons and report links use a two-column touch-friendly grid, with a one-column fallback below 340px. Long labels wrap to avoid horizontal overflow.
 - Only dashboard CSS changed; each section retains its own actions and content. No Supabase data/schema, Auth, MPIN, `main`, or Production changes. Preview visual verification remains pending.
+
+
+## 2026-12-11 — Tutor schedule Preview acceptance checklist
+- Added `docs/TUTOR_SCHEDULE_TEST_CHECKLIST.md` covering dashboard/mobile layout, Tutor Jadwal filtering, meeting actions, report ownership, API authorization, and safe test boundaries.
+- Execute only after one permitted Preview build is READY; no `main` or Production deployment and no unrelated Supabase data cleanup.
