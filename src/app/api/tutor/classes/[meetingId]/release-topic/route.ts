@@ -86,7 +86,7 @@ export async function POST(request: Request, context: { params: Promise<{ meetin
       student_id: id,
       topic_id: Number(meeting.topic_id),
       release_source: "meeting",
-      source_ref: `tutor:${meetingId}`,
+      source_ref: `meeting:${meetingId}`,
       released_by: user.id,
       released_at: new Date().toISOString(),
     }));
