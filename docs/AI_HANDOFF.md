@@ -2129,3 +2129,10 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Existing meetings are not bulk-modified. Admin can edit a scheduled meeting and choose its published topic; saving the schedule will cause the trigger to populate the module relation. Meetings with no topic remain unlinked until Admin explicitly selects one.
 - CI now includes a disposable PostgreSQL smoke test for module derivation on insert/update and rejection of inactive-module topics. The migration is committed to Preview but has NOT been applied to the shared Supabase project.
 - Final Boss remains limited to Begin to Scratch because additional modules do not yet have their own assessment mapping. No main, Production, deployment, live DB data, or Auth accounts were changed.
+
+
+## 2026-12-11 — Admin/Tutor schedule topic opening behavior
+
+- Admin schedule **Buka topik** opens the selected topic editor in a new tab, preserving the current dashboard.
+- Tutor schedule **Buka topik** opens the class topic material in a new tab and continues the existing explicit release request for eligible students. The release remains server-authorized and is not inferred from merely viewing the material.
+- Source-only change on `preview`; no Supabase schema/data, `main`, Production, or deployment changes. Verification is pending until the branch CI runs.
