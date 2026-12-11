@@ -2004,3 +2004,9 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - Refined only the Jadwal kelas hari ini cards for small screens: time and class details remain side by side, while status and actions move into a full-width action area below.
 - Meeting actions and report links use a compact two-column touch-friendly grid, collapsing to one column on very narrow screens. Long titles and button labels wrap without horizontal overflow.
 - The Siswa yang perlu dinilai list and all schedule/report behavior remain unchanged. CSS-only presentation change; no Supabase, Auth, MPIN, main, or Production changes.
+
+
+## 2026-12-11 — Tutor Dashboard mobile card consistency
+- Applied the same compact mobile card geometry to both **Jadwal kelas hari ini** and **Siswa yang perlu dinilai**: time/date at left, student/class details beside it, and status/actions in a full-width row below.
+- Buttons and report links use a two-column touch-friendly grid, with a one-column fallback below 340px. Long labels wrap to avoid horizontal overflow.
+- Only dashboard CSS changed; each section retains its own actions and content. No Supabase data/schema, Auth, MPIN, `main`, or Production changes. Preview visual verification remains pending.
