@@ -18,7 +18,7 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
   const admin = createSupabaseAdminClient();
   const { data, error } = await admin.from("topics")
     .select("id,title,description,order_index,engine_topic_id,lesson_content")
-    .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).order("order_index", { ascending: true });
+    .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).neq("status", "archived").order("order_index", { ascending: true });
   if (error) throw new Error("Materi belum dapat dimuat.");
   const topics = (data ?? []).map((row) => {
     const content = row.lesson_content && typeof row.lesson_content === "object"
