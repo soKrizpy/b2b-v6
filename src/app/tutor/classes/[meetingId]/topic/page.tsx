@@ -26,13 +26,15 @@ export default async function TutorMeetingTopicPage({ params }: { params: Promis
   if (meetingError) throw new Error("Unable to verify Tutor class.");
   if (!meeting || !meeting.topic_id || ["cancelled", "soft_deleted"].includes(String(meeting.completion_status))) notFound();
 
-  const [{ data: topic, error: topicError }, { data: module, error: moduleError }] = await Promise.all([
-    admin.from("topics").select("id,module_id,title,description,lesson_content")
-      .eq("id", meeting.topic_id).eq("status", "published").not("published_at", "is", null).maybeSingle(),
-    admin.from("modules").select("id,title,is_active").eq("id", meeting.module_id).maybeSingle(),
-  ]);
-  if (topicError || moduleError) throw new Error("Unable to load class topic.");
-  if (!topic || !module || module.is_active !== true || Number(topic.module_id) !== Number(meeting.module_id)) notFound();
+  const { data: topic, error: topicError } = await admin.from("topics")
+    .select("id,module_id,title,description,lesson_content")
+    .eq("id", meeting.topic_id).eq("status", "published").not("published_at", "is", null).maybeSingle();
+  if (topicError) throw new Error("Unable to load class topic.");
+  if (!topic || (meeting.module_id && Number(topic.module_id) !== Number(meeting.module_id))) notFound();
+  const { data: module, error: moduleError } = await admin.from("modules")
+    .select("id,title,is_active").eq("id", Number(topic.module_id)).maybeSingle();
+  if (moduleError) throw new Error("Unable to load class module.");
+  if (!module || module.is_active !== true) notFound();
 
   const content = sanitizeStudentLessonContent((topic.lesson_content ?? {}) as Record<string, unknown>);
   const nodes = Array.isArray(content.learningPath) ? content.learningPath as Array<Record<string, unknown>> : [];
