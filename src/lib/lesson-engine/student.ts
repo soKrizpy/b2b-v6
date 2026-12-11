@@ -126,7 +126,7 @@ export async function getBeginToScratchTopicList(studentId: string, moduleId = B
         .not("published_at", "is", null)
         .order("order_index", { ascending: true }),
     ]);
-  if (moduleError || topicsError) fail("Unable to load Begin to Scratch curriculum.");
+  if (moduleError || topicsError) fail("Unable to load lesson curriculum.");
 
   perfLog("curriculum_module_and_topics", curriculumStartedAt, { topic_count: (topics ?? []).length });
   const topicRows = (topics ?? []) as ReleasedTopic[];
@@ -138,7 +138,7 @@ export async function getBeginToScratchTopicList(studentId: string, moduleId = B
     getReleasedBeginToScratchTopicIds(studentId, {
       topicIds: publishedTopicIds,
       moduleActive: module?.is_active === true,
-    }),
+    }, moduleId),
     admin.from(operational ? "lesson_engine_student_topic_stage_progress" : "stage3_test_student_topic_stage_progress")
       .select("topic_id,stage_key,status").eq("student_id", studentId).in("topic_id", topicScope),
     admin.from(operational ? "lesson_engine_topic_submissions" : "stage3_test_student_topic_submissions")
