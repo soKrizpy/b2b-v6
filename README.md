@@ -2036,3 +2036,12 @@ The Admin workspace's current **Siswa** tab is to be redesigned as **Pengguna**.
 - Added Tutor Admin controls to reveal a stored password for 15 seconds or replace it. Replacing a legacy Tutor password establishes a new recoverable encrypted credential; existing Supabase Auth passwords cannot be read back.
 - Added source migration `20261211170000_tutor_password_v1.sql`. It has **not** been applied to Supabase. Student creation remains gated by both MPIN v5 flags; Tutor creation/credential management is gated by `TUTOR_PASSWORD_V1_ENABLED=true`.
 - Before enabling these flows, review and explicitly approve the Preview database migration and configure the server-only MPIN KEK keyring/active key ID and the Tutor password feature flag. No Supabase migration was applied, no account was created, and no existing account or production setting was changed.
+
+
+## 2026-12-11 — Quest Map enrollment-aware routing (Preview, in progress)
+- Student Quest Map now derives its selected map nodes from the student's active module enrollment rather than querying only the fixed Begin to Scratch module ID. The map and Modul Saya panel allow navigation for any active enrolled module with an explicitly Tutor-released topic.
+- Student topic release validation now resolves the topic's actual module, then requires that module to be active, the student to have an active enrollment, and an explicit Tutor meeting release event. Legacy helper defaults remain compatible with Begin to Scratch callers.
+- Tutor dashboard/class reporting no longer hardcodes module ID 11. Tutor report detail validates that the published topic belongs to the meeting's actual module. Release API continues to verify the meeting-owned published topic and each attendee's active module enrollment.
+- Important remaining work: Admin scheduling still needs a supported way to attach an existing meeting to an enrolled module and published topic. Existing meetings with NULL `module_id`/`topic_id` remain unchanged and cannot release a topic until Admin explicitly associates them. Do not bulk-update meetings or create release events automatically.
+- Final Boss remains scoped to Begin to Scratch because other modules do not yet have an assessment mapping. Admin curriculum management and additional module-specific quiz/final assessment flows require a separate module-aware pass.
+- Changes are on `preview` only. No Supabase data/schema, Auth accounts, `main`, Production, or Vercel deployment was changed. GitHub CI run 48737430040 is pending at this handoff.
