@@ -85,7 +85,7 @@ describe("POST Tutor explicit topic release", () => {
     expect(from).toHaveBeenCalledWith("student_modules");
     expect(upsert).toHaveBeenCalledWith([expect.objectContaining({
       student_id: studentId, topic_id: 28, release_source: "meeting",
-      source_ref: "meeting:101", released_by: "tutor-1",
+      source_ref: "tutor:101", released_by: "tutor-1",
     })], { onConflict: "student_id,topic_id,release_source,source_ref", ignoreDuplicates: true });
   });
 
