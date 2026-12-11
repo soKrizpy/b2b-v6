@@ -33,7 +33,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ modu
     if (!module) return json(404, { error: "Modul tidak ditemukan." });
 
     const checks = await Promise.all(MODULE_REFERENCE_TABLES.map(async (table) => {
-      const { count, error } = await admin.from(table).select("id", { count: "exact", head: true }).eq("module_id", moduleId);
+      const { count, error } = await admin.from(table).select("module_id", { count: "exact", head: true }).eq("module_id", moduleId);
       return { table, count: count ?? 0, error };
     }));
     if (checks.some((check) => check.error)) return json(503, { error: "Relasi modul belum dapat diperiksa. Tidak ada data yang diubah." });
