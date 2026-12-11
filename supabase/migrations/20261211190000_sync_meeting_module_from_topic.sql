@@ -1,7 +1,8 @@
 -- Keep meetings.module_id aligned with the selected published topic.
 -- Admin schedule forms already persist topic_id; Tutor release/report flows also
 -- require module_id. Derive it centrally so single and recurring schedule RPCs
--- cannot create a topic/module mismatch.
+-- cannot create a topic/module mismatch. The trigger name sorts before the existing
+-- meetings_single_module_per_series trigger, so series consistency sees the derived ID.
 
 create or replace function private.sync_meeting_module_from_topic()
 returns trigger
@@ -38,7 +39,8 @@ $$;
 revoke all on function private.sync_meeting_module_from_topic() from public, anon, authenticated;
 
 drop trigger if exists meetings_sync_module_from_topic on public.meetings;
-create trigger meetings_sync_module_from_topic
+drop trigger if exists meetings_module_from_topic_sync on public.meetings;
+create trigger meetings_module_from_topic_sync
 before insert or update of topic_id, module_id
 on public.meetings
 for each row
