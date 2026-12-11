@@ -2080,3 +2080,10 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Use `docs/TUTOR_SCHEDULE_TEST_CHECKLIST.md` for the Preview acceptance run after the next permitted build.
 - Checklist covers desktop/mobile dashboard parity, Tutor-owned schedule filtering, topic release, edit/archive restrictions, report ownership, and cross-origin/API checks.
 - Keep testing read-only except explicitly approved disposable test records. Do not retry Vercel deployment while the daily quota block remains active.
+
+## 2026-12-11 — Mobile logout visibility fix
+
+- Root cause: the Admin, Tutor, and Student sidebar footers containing the existing logout buttons were explicitly hidden in the compact/mobile navigation breakpoint (`max-width:760px`).
+- Updated the final mobile CSS override to show each role's existing sidebar footer as a compact fixed control above the bottom navigation. The account label is hidden on mobile; the existing **Keluar** button remains visible and retains its shared danger styling.
+- No component, endpoint, redirect, session, Auth, Supabase, MPIN, or schedule logic changed. Desktop sidebar logout remains unchanged.
+- Updated README. **No build, CI, Preview deployment, or Production deployment was run**, per owner instruction. Verify visually on mobile after the next explicitly approved Preview build.
