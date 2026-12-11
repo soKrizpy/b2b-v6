@@ -27,7 +27,7 @@ export async function getTutorAssignmentWorkspace(): Promise<{
   ]));
   const person = (id: string) => profileMap.get(id)?.name ?? "Profil tidak ditemukan";
   return {
-    tutors: profilesResult.data.filter((p) => p.role === "teacher").map((p) => ({ id: p.id, name: person(p.id), email: p.email ?? undefined, whatsapp: p.whatsapp ?? undefined })),
+    tutors: profilesResult.data.filter((p) => p.role === "teacher").map((p) => ({ id: p.id, name: person(p.id), email: p.email ?? undefined, whatsapp: "whatsapp" in p && typeof p.whatsapp === "string" ? p.whatsapp : undefined })),
     students: profilesResult.data.filter((p) => p.role === "student").map((p) => ({ id: p.id, name: person(p.id) })),
     assignments: assignmentsResult.data.map((row) => ({
       id: row.id, tutorId: row.tutor_id, tutorName: person(row.tutor_id),
