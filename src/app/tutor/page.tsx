@@ -99,7 +99,22 @@ export default async function TutorHomePage() {
     };
   });
 
-  const studentsToAssess = classes.flatMap((meeting) => {
+  const classModuleIds = [...new Set(classes.map((meeting) => Number(meeting.module_id)).filter(Number.isSafeInteger))];
+  const classStudentIds = [...new Set(classes.flatMap((meeting) => meeting.students.map((student) => student.id)))];
+  const { data: activeEnrollments, error: activeEnrollmentError } = classModuleIds.length && classStudentIds.length
+    ? await admin.from("student_modules").select("student_id,module_id").in("student_id", classStudentIds).in("module_id", classModuleIds).eq("status", "active")
+    : { data: [], error: null };
+  if (activeEnrollmentError) throw new Error("Unable to verify student module enrollments.");
+  const activeEnrollmentKeys = new Set((activeEnrollments ?? []).map((row) => `${row.student_id}:${row.module_id}`));
+  const classesWithEligibility = classes.map((meeting) => ({
+    ...meeting,
+    students: meeting.students.map((student) => ({
+      ...student,
+      hasActiveEnrollment: Boolean(meeting.module_id && activeEnrollmentKeys.has(`${student.id}:${meeting.module_id}`)),
+    })),
+  }));
+
+  const studentsToAssess = classesWithEligibility.flatMap((meeting) => {
     const canReport = Boolean(meeting.topicReady && meeting.module_id && meeting.topic_id);
     return meeting.students
       .filter((student) => student.reportStatus !== "submitted")
@@ -110,7 +125,7 @@ export default async function TutorHomePage() {
         studentId: student.id,
         studentName: student.name,
         reportStatus: student.reportStatus,
-        canReport,
+        canReport: canReport && student.hasActiveEnrollment,
       }));
   });
 
@@ -152,7 +167,7 @@ export default async function TutorHomePage() {
           <div className="tutor-dashboard-empty">Tidak ada jadwal mengajar untuk hari ini.</div>
         ) : (
           <div className="tutor-dashboard-class-list">
-            {classes.map((meeting) => (
+            {classesWithEligibility.map((meeting) => (
               <article className="tutor-dashboard-class" key={meeting.id}>
                 <div className="tutor-dashboard-class-date">
                   <strong>{new Date(meeting.meeting_date).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" })}</strong>
