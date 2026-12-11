@@ -10,7 +10,7 @@ security definer
 set search_path = ''
 as $$
 declare
-  v_module_id integer;
+  v_module_id bigint;
 begin
   if new.topic_id is null then
     return new;
