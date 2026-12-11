@@ -110,7 +110,7 @@ export async function getReleasedBeginToScratchTopicIds(
   perfLog("release_total", functionStartedAt, { released_count: released.size });
   return [...released];
 }
-export async function getBeginToScratchTopicList(studentId: string, moduleId = moduleId) {
+export async function getBeginToScratchTopicList(studentId: string, moduleId = BEGIN_TO_SCRATCH_MODULE_ID) {
   const functionStartedAt = performance.now();
   const admin = createSupabaseAdminClient();
   const operational = isOperationalLessonEngineEnabled();
