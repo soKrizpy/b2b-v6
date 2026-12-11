@@ -92,7 +92,7 @@ end $$;
 
 create function private.admin_delete_tutor_password_v1(p_tutor_id uuid,p_actor_id uuid)
 returns boolean language plpgsql security definer set search_path=pg_catalog,public,private
-as $
+as $$
 begin
   if not exists(select 1 from public.profiles where id=p_actor_id and role='admin')
      or not exists(select 1 from public.profiles where id=p_tutor_id and role='teacher') then
@@ -102,14 +102,14 @@ begin
   insert into private.tutor_password_audit_events(event_type,actor_id,tutor_id,outcome,reason_code)
   values('update',p_actor_id,p_tutor_id,'success','credential_rollback');
   return true;
-end $;
+end $$;
 
 create function public.admin_update_tutor_password_v1(p_tutor_id uuid,p_actor_id uuid,p_envelope jsonb)
 returns boolean language sql security definer set search_path=pg_catalog,public,private
-as $ select private.admin_update_tutor_password_v1(p_tutor_id,p_actor_id,p_envelope); $;
+as $$ select private.admin_update_tutor_password_v1(p_tutor_id,p_actor_id,p_envelope); $$;
 create function public.admin_delete_tutor_password_v1(p_tutor_id uuid,p_actor_id uuid)
 returns boolean language sql security definer set search_path=pg_catalog,public,private
-as $ select private.admin_delete_tutor_password_v1(p_tutor_id,p_actor_id); $;
+as $$ select private.admin_delete_tutor_password_v1(p_tutor_id,p_actor_id); $$;
 create function public.admin_reveal_tutor_password_v1(p_tutor_id uuid,p_actor_id uuid)
 returns table(envelope jsonb) language sql security definer set search_path=pg_catalog,public,private
 as $$ select * from private.admin_reveal_tutor_password_v1(p_tutor_id,p_actor_id); $$;
