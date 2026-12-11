@@ -8,6 +8,7 @@ const mocks = vi.hoisted(() => ({
   topicReads: 0,
   released: true,
   moduleActive: true,
+  moduleId: 29,
 }));
 
 vi.mock("@/lib/supabase/admin", () => ({
@@ -27,7 +28,7 @@ import { getReleasedTopicWorkspace } from "./student";
 
 const lessonTopic = {
   id: 101,
-  module_id: 11,
+  module_id: 29,
   title: "Gerak dan Animasi",
   description: "Belajar animasi",
   order_index: 1,
@@ -50,12 +51,12 @@ function query(table: string) {
   if (table === "topics") {
     mocks.topicReads += 1;
     data = mocks.topicReads === 1
-      ? { id: 101, module_id: 11, status: "published", published_at: "2026-12-01T00:00:00Z" }
+      ? { id: 101, module_id: mocks.moduleId, status: "published", published_at: "2026-12-01T00:00:00Z" }
       : mocks.topicReads === 2 ? [{ id: 101 }] : lessonTopic;
   } else if (table === "student_modules") {
     data = { id: "assignment-1" };
   } else if (table === "modules") {
-    data = { id: 11, is_active: mocks.moduleActive };
+    data = { id: mocks.moduleId, is_active: mocks.moduleActive };
   } else if (table === "stage3_test_topic_release_events") {
     data = mocks.released
       ? [{ topic_id: 101, release_source: "meeting", source_ref: "tutor:meeting-1" }]
@@ -78,6 +79,7 @@ describe("getReleasedTopicWorkspace", () => {
     mocks.topicReads = 0;
     mocks.released = true;
     mocks.moduleActive = true;
+    mocks.moduleId = 29;
     mocks.sanitizeStudentLessonContent.mockReturnValue({ learningPath: [] });
     mocks.createSupabaseAdminClient.mockReturnValue({ from: mocks.from });
     mocks.from.mockImplementation((table: string) => query(table));
@@ -106,6 +108,18 @@ describe("getReleasedTopicWorkspace", () => {
     expect(mocks.calls.find((entry) => entry.table === "topics")?.calls).toContainEqual([
       "eq", "id", 101,
     ]);
+    expect(mocks.calls.find((entry) => entry.table === "student_modules")?.calls).toContainEqual([
+      "eq", "module_id", 29,
+    ]);
+    expect(mocks.calls.find((entry) => entry.table === "modules")?.calls).toContainEqual([
+      "eq", "id", 29,
+    ]);
+  });
+
+  it("resolves the release and enrollment gate for the legacy Begin to Scratch module too", async () => {
+    mocks.moduleId = 11;
+    await expect(getReleasedTopicWorkspace("student-a", 101)).resolves.toMatchObject({ topic: { id: 101 } });
+    expect(mocks.calls.find((entry) => entry.table === "student_modules")?.calls).toContainEqual(["eq", "module_id", 11]);
   });
 
   it("blocks direct workspace access to a topic that the Tutor has not released", async () => {
