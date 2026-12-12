@@ -3672,3 +3672,259 @@ a.quest-topic-card:hover { border-color:var(--accent-strong,var(--border-strong,
   }
   .tutor-content .tutor-dashboard-class-actions { grid-column:2; }
 }
+
+
+/* ==========================================================================
+   Owner palette refresh — dual-accent gemstone system (2026-12-12).
+   This final semantic layer supersedes the legacy palette values above.
+   Base surfaces and typography stay neutral; Primary + Secondary carry identity.
+   ========================================================================== */
+html[data-theme][data-mode] {
+  --palette-on-primary:#FFFFFF;
+  --palette-surface:#FFFFFF;
+  --palette-input:#F1F5F9;
+  --palette-border:#E2E8F0;
+  --palette-text:#0F172A;
+  --palette-text-secondary:#475569;
+  --palette-text-muted:#94A3B8;
+  --palette-code-bg:#1E293B;
+  --palette-code-text:#E2E8F0;
+  --palette-success:#16A34A;
+  --palette-danger:#DC2626;
+
+  --surface:#FFFFFF;
+  --card:#FFFFFF;
+  --surface-default:#FFFFFF;
+  --surface-raised:#FFFFFF;
+  --surface-overlay:#FFFFFF;
+  --surface-input:#F1F5F9;
+  --surface-subtle:var(--palette-canvas);
+  --surface-canvas:var(--palette-canvas);
+  --surface-sidebar:var(--palette-sidebar);
+  --border:#E2E8F0;
+  --border-subtle:#E2E8F0;
+  --border-strong:#E2E8F0;
+  --text-primary:#0F172A;
+  --text-secondary:#475569;
+  --text-muted:#94A3B8;
+  --text-subtle:#94A3B8;
+  --theme-ink:#0F172A;
+  --theme-muted:#475569;
+  --theme-shell:var(--palette-canvas);
+  --theme-sidebar:var(--palette-sidebar);
+  --theme-card:#FFFFFF;
+
+  --theme-accent:var(--palette-primary);
+  --theme-accent-strong:var(--palette-primary);
+  --accent:var(--palette-primary);
+  --accent-strong:var(--palette-primary);
+  --primary-bg:var(--palette-primary);
+  --primary-hover:var(--palette-primary-hover);
+  --primary-soft:var(--palette-primary-soft);
+  --primary-soft-text:var(--palette-primary-soft-text);
+  --secondary-bg:var(--palette-secondary);
+  --secondary-hover:var(--palette-secondary-hover);
+  --secondary-soft:var(--palette-secondary-soft);
+  --secondary-soft-text:var(--palette-secondary-soft-text);
+  --theme-secondary:var(--palette-secondary);
+  --theme-secondary-strong:var(--palette-secondary-soft-text);
+  --theme-tertiary:var(--palette-secondary);
+  --theme-tertiary-strong:var(--palette-secondary-soft-text);
+  --theme-tint:var(--palette-primary-soft);
+  --theme-secondary-tint:var(--palette-secondary-soft);
+  --theme-tertiary-tint:var(--palette-secondary-soft);
+  --theme-border:var(--palette-border);
+  --theme-secondary-border:var(--palette-secondary);
+  --theme-tertiary-border:var(--palette-secondary);
+  --focus-ring:var(--palette-primary);
+  --success:var(--palette-success);
+  --success-tint:#DCFCE7;
+  --danger:var(--palette-danger);
+  --danger-strong:var(--palette-danger);
+  --danger-tint:#FEF2F2;
+  --warning:#D97706;
+  --warning-tint:#FEF3C7;
+}
+html[data-theme][data-mode="dark"] {
+  color-scheme:dark;
+  --palette-canvas:#0B0F19;
+  --palette-sidebar:#0B0F19;
+  --palette-surface:#151C2C;
+  --palette-input:#1E293B;
+  --palette-border:#263147;
+  --palette-text:#F1F5F9;
+  --palette-text-secondary:#94A3B8;
+  --palette-text-muted:#475569;
+  --palette-on-primary:#FFFFFF;
+  --palette-code-bg:#070A11;
+  --palette-code-text:#F8FAFC;
+  --palette-success:#10B981;
+  --palette-danger:#EF4444;
+
+  --surface:#151C2C;
+  --card:#151C2C;
+  --surface-default:#151C2C;
+  --surface-raised:#151C2C;
+  --surface-overlay:#151C2C;
+  --surface-input:#1E293B;
+  --surface-subtle:#0B0F19;
+  --surface-canvas:#0B0F19;
+  --surface-sidebar:#0B0F19;
+  --border:#263147;
+  --border-subtle:#263147;
+  --border-strong:#263147;
+  --text-primary:#F1F5F9;
+  --text-secondary:#94A3B8;
+  --text-muted:#475569;
+  --text-subtle:#475569;
+  --theme-ink:#F1F5F9;
+  --theme-muted:#94A3B8;
+  --theme-shell:#0B0F19;
+  --theme-sidebar:#0B0F19;
+  --theme-card:#151C2C;
+  --success:var(--palette-success);
+  --success-tint:#0C3326;
+  --danger:var(--palette-danger);
+  --danger-strong:#FCA5A5;
+  --danger-tint:#3B2028;
+  --warning:#FBBF24;
+  --warning-tint:#451A03;
+}
+html[data-theme="ruby"]:not([data-mode="dark"]) {
+  --palette-canvas:#F8FAFC; --palette-sidebar:#F8FAFC;
+  --palette-primary:#9B111E; --palette-primary-hover:#7A0D18;
+  --palette-primary-soft:#FDE8EA; --palette-primary-soft-text:#9B111E;
+  --palette-secondary:#D97706; --palette-secondary-hover:#B45309;
+  --palette-secondary-soft:#FEF3C7; --palette-secondary-soft-text:#B45309;
+}
+html[data-theme="ruby"][data-mode="dark"] {
+  --palette-primary:#F43F5E; --palette-primary-hover:#E11D48;
+  --palette-primary-soft:#3F1219; --palette-primary-soft-text:#FDA4AF;
+  --palette-secondary:#FBBF24; --palette-secondary-hover:#F59E0B;
+  --palette-secondary-soft:#451A03; --palette-secondary-soft-text:#FDE68A;
+}
+html[data-theme="sapphire"]:not([data-mode="dark"]) {
+  --palette-canvas:#F8FAFC; --palette-sidebar:#F8FAFC;
+  --palette-primary:#0F52BA; --palette-primary-hover:#0A3B87;
+  --palette-primary-soft:#E6F0FF; --palette-primary-soft-text:#0F52BA;
+  --palette-secondary:#0284C7; --palette-secondary-hover:#0369A1;
+  --palette-secondary-soft:#E0F2FE; --palette-secondary-soft-text:#0369A1;
+}
+html[data-theme="sapphire"][data-mode="dark"] {
+  --palette-primary:#3B82F6; --palette-primary-hover:#2563EB;
+  --palette-primary-soft:#122649; --palette-primary-soft-text:#93C5FD;
+  --palette-secondary:#22D3EE; --palette-secondary-hover:#06B6D4;
+  --palette-secondary-soft:#083344; --palette-secondary-soft-text:#A5F3FC;
+}
+html[data-theme="emerald"]:not([data-mode="dark"]) {
+  --palette-canvas:#F8FAFC; --palette-sidebar:#F8FAFC;
+  --palette-primary:#046307; --palette-primary-hover:#034705;
+  --palette-primary-soft:#E6F4E7; --palette-primary-soft-text:#046307;
+  --palette-secondary:#0D9488; --palette-secondary-hover:#0F766E;
+  --palette-secondary-soft:#CCFBF1; --palette-secondary-soft-text:#0F766E;
+}
+html[data-theme="emerald"][data-mode="dark"] {
+  --palette-primary:#10B981; --palette-primary-hover:#059669;
+  --palette-primary-soft:#0C3326; --palette-primary-soft-text:#6EE7B7;
+  --palette-secondary:#2DD4BF; --palette-secondary-hover:#14B8A6;
+  --palette-secondary-soft:#042F2E; --palette-secondary-soft-text:#99F6E4;
+}
+html[data-theme="amethyst"]:not([data-mode="dark"]) {
+  --palette-canvas:#F8FAFC; --palette-sidebar:#F8FAFC;
+  --palette-primary:#6B21A8; --palette-primary-hover:#531884;
+  --palette-primary-soft:#F3E8FF; --palette-primary-soft-text:#6B21A8;
+  --palette-secondary:#DB2777; --palette-secondary-hover:#BE185D;
+  --palette-secondary-soft:#FCE7F3; --palette-secondary-soft-text:#BE185D;
+}
+html[data-theme="amethyst"][data-mode="dark"] {
+  --palette-primary:#A855F7; --palette-primary-hover:#9333EA;
+  --palette-primary-soft:#2B1442; --palette-primary-soft-text:#D8B4FE;
+  --palette-secondary:#F472B6; --palette-secondary-hover:#EC4899;
+  --palette-secondary-soft:#500724; --palette-secondary-soft-text:#FBCFE8;
+}
+
+/* Surface, input, and typography bindings across all workspaces. */
+html[data-theme][data-mode] body,
+html[data-theme][data-mode] :is(.admin-shell,.tutor-shell,.student-shell) {
+  background:var(--palette-canvas);
+  color:var(--palette-text);
+}
+html[data-theme][data-mode] :is(.admin-sidebar,.tutor-sidebar,.student-sidebar,
+.admin-topbar,.tutor-topbar,.student-topbar) {
+  background:var(--palette-sidebar);
+  border-color:var(--palette-border);
+  color:var(--palette-text);
+}
+html[data-theme][data-mode] :is(.admin-content,.tutor-content,.student-content) {
+  background:var(--palette-canvas);
+  color:var(--palette-text);
+}
+html[data-theme][data-mode] :is(.admin-content,.tutor-content,.student-content) :is(
+  input,select,textarea,.v6-input
+) {
+  background:var(--palette-input);
+  border-color:var(--palette-border);
+  color:var(--palette-text);
+}
+html[data-theme][data-mode] :is(.admin-content,.tutor-content,.student-content) :is(
+  input,select,textarea,.v6-input
+)::placeholder { color:var(--palette-text-muted); }
+html[data-theme][data-mode] :is(.admin-content,.tutor-content,.student-content) :is(
+  input,select,textarea,.v6-input
+):focus-visible { outline:2px solid var(--palette-primary); outline-offset:2px; }
+
+/* Primary actions use the gem; secondary actions use the companion soft accent. */
+html[data-theme][data-mode] :is(.admin-content,.tutor-content,.student-content) :is(
+  .mpin-button:not(.mpin-button-secondary),.btn-primary,.v6-btn--primary,
+  button[class*="primary"],a[class*="primary"],.admin-topic-save,.student-lessons-action-primary
+) {
+  background:var(--palette-primary);
+  border-color:var(--palette-primary);
+  color:var(--palette-on-primary);
+}
+html[data-theme][data-mode] :is(.admin-content,.tutor-content,.student-content) :is(
+  .mpin-button:not(.mpin-button-secondary),.btn-primary,.v6-btn--primary,
+  button[class*="primary"],a[class*="primary"],.admin-topic-save,.student-lessons-action-primary
+):hover:not(:disabled) { background:var(--palette-primary-hover); border-color:var(--palette-primary-hover); }
+html[data-theme][data-mode] :is(.admin-content,.tutor-content,.student-content) :is(
+  .mpin-button-secondary,.btn-secondary,.v6-btn--secondary,button[class*="secondary"]
+) {
+  background:var(--palette-secondary-soft);
+  border:1px solid var(--palette-secondary);
+  color:var(--palette-secondary-soft-text);
+}
+html[data-theme][data-mode] :is(.admin-content,.tutor-content,.student-content) :is(
+  .mpin-button-secondary,.btn-secondary,.v6-btn--secondary,button[class*="secondary"]
+):hover:not(:disabled) { background:var(--palette-secondary-soft); border-color:var(--palette-secondary-hover); }
+html[data-theme][data-mode] :is(.admin-content,.tutor-content,.student-content) :is(
+  .badge-category,.quest-topic-card-status-available,.student-dashboard-status
+) { background:var(--palette-secondary-soft); color:var(--palette-secondary-soft-text); border-color:var(--palette-secondary); }
+html[data-theme][data-mode] .student-content .student-dashboard-hero {
+  background:linear-gradient(135deg,var(--palette-primary),var(--palette-secondary));
+  color:var(--palette-on-primary);
+}
+html[data-theme][data-mode] .student-content .student-dashboard-hero :is(h1,h2,strong,p,small,.student-dashboard-kicker) {
+  color:var(--palette-on-primary);
+}
+html[data-theme][data-mode] .student-content .student-dashboard-hero .student-dashboard-primary {
+  background:var(--palette-surface); color:var(--palette-primary);
+}
+html[data-theme][data-mode] :is(.admin-content,.tutor-content,.student-content) :is(
+  .mpin-card,.admin-student-row,.admin-operations-metric,.admin-operations-module,
+  .admin-meeting-card,.admin-assignment-form,.admin-assignment-row,.admin-schedule-calendar,
+  .admin-schedule-form-card,.admin-schedule-day-panel,.admin-today-class-card,
+  .admin-lesson-module-card,.admin-topic-form,.tutor-dashboard-metric,.tutor-dashboard-section,
+  .tutor-class-header,.tutor-class-roster,.tutor-report-target,.student-dashboard-stat,
+  .student-dashboard-panel,.student-lessons-module,.student-lessons-empty,.student-lessons-card,
+  .lesson-workspace > header,.lesson-node,.student-parent-hub article,.student-quiz-summary,
+  .student-quiz-panel,.tutor-topic-header,.tutor-topic-node
+) {
+  background:var(--palette-surface);
+  border-color:var(--palette-border);
+  color:var(--palette-text);
+}
+html[data-theme][data-mode] .workspace-logout-button {
+  background:var(--danger-tint);
+  border-color:var(--danger);
+  color:var(--danger);
+}
