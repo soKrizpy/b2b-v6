@@ -97,3 +97,9 @@ Use CSS variables, not duplicate page/component trees. Avoid unnecessary client 
 A role is complete only when primary tasks are clear, responsive layouts pass phone/tablet/desktop, all UI states are covered, keyboard/focus/labels/contrast pass, workflows and authorization remain intact, performance is measured, and the owner has inspected and accepted the rendered Preview.
 
 **This is a design contract, not a claim that UI, themes, or dashboards have been implemented.**
+
+
+### Student welcome hero gradient (2026-12-12)
+- Light Mode: existing blue `#4B91F7` → navy `#172554`.
+- Dark Mode: existing purple `#8B70D8` → deep purple `#241638`.
+- Apply only to the Student dashboard welcome hero. Keep the kicker, greeting, and description white/high-contrast, with a white primary action button.
