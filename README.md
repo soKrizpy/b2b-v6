@@ -5,6 +5,13 @@
 **Repository:** https://github.com/soKrizpy/b2b-v6  
 **Existing production domain (legacy; no v6 linkage implied):** https://bits2bytes.vercel.app  
 **Status:** Repository v6 telah ditetapkan sebagai sumber kerja utama. `main` adalah baseline awal dan branch `preview` dibuat dari `main` untuk pengembangan. Belum ada hasil CI atau deployment yang diverifikasi untuk baseline v6. Lihat `docs/AI_HANDOFF.md` untuk status v6 terkini; catatan v5 di bawah dipertahankan sebagai arsip historis, bukan bukti status v6.
+## 2026-12-12 — Penyempurnaan visual kalender Admin dan dashboard Tutor (preview)
+
+- **Admin:** tanggal dari bulan sekitar tetap terlihat dengan warna netral; hari ini memiliki penanda tersendiri; tanggal dengan jadwal memakai warna aksen dan badge jumlah kelas; navigasi bulan dibuat lebih kontras.
+- **Tutor:** kartu jadwal menggunakan kolom waktu dan informasi yang fleksibel, sedangkan status serta tombol aksi ditempatkan pada baris terpisah agar teks tidak menyempit/menumpuk vertikal.
+- Perubahan hanya pada tampilan; aturan data, otorisasi, jadwal, dan laporan tidak diubah.
+- Validasi CI dan Preview deployment harus diperiksa pada commit ini sebelum dinyatakan selesai. Tidak ada perubahan pada `main`, Production, atau database.
+
 ## 2026-12-12 — Perbaikan bug dashboard (branch preview)
 
 Tiga temuan audit dashboard telah diperbaiki pada kode:

@@ -1,3 +1,10 @@
+## 2026-12-12 — Calendar and Tutor dashboard visual fixes (`preview`)
+
+- Admin calendar: added distinct styles for adjacent-month dates, today's date, and dates with scheduled classes (including a colored class-count marker); month navigation arrows now have stronger contrast.
+- Tutor dashboard: class cards now use a stable time/information layout with status and action controls on a separate row, preventing narrow vertical text wrapping.
+- Presentation-only changes; no schedule/report business rules, database, `main`, or Production changes.
+- CI and Preview deployment verification are pending for this commit.
+
 # AI Handoff — Bits2Bytes v6
 
 ## 2026-12-12 — Dashboard bug-fix implementation (`preview`)

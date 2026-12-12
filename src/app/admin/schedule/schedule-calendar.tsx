@@ -40,6 +40,7 @@ export default function ScheduleCalendar({ month, initialEditId, events, tutors,
     }
     return cells;
   }, [month]);
+  const todayDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const selectedEvents = events.filter(e => dateKey(e.meetingDate) === selectedDate);
   const shiftMonth = (delta: number) => {
     const [y, m] = month.split("-").map(Number);
@@ -107,7 +108,7 @@ export default function ScheduleCalendar({ month, initialEditId, events, tutors,
         {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(day => <div className="admin-schedule-weekday" key={day}>{day}</div>)}
         {days.map(cell => {
           const count = events.filter(e => dateKey(e.meetingDate) === cell.date).length;
-          return <button key={cell.date} type="button" disabled={!cell.inMonth} aria-label={new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeZone: "UTC" }).format(new Date(cell.date + "T12:00:00Z")) + (count ? `, ${count} kelas` : "")} aria-pressed={selectedDate === cell.date} className={"admin-schedule-day" + (cell.inMonth ? "" : " is-outside") + (selectedDate === cell.date ? " is-selected" : "")} onClick={() => { setSelectedDate(cell.date); setFormOpen(false); setPendingRemove(null); }}>
+          return <button key={cell.date} type="button" disabled={!cell.inMonth} aria-label={new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeZone: "UTC" }).format(new Date(cell.date + "T12:00:00Z")) + (count ? `, ${count} kelas` : "")} aria-pressed={selectedDate === cell.date} className={"admin-schedule-day" + (cell.inMonth ? "" : " is-outside") + (cell.date === todayDate ? " is-today" : "") + (count ? " has-events" : "") + (selectedDate === cell.date ? " is-selected" : "")} onClick={() => { setSelectedDate(cell.date); setFormOpen(false); setPendingRemove(null); }}>
             <span>{Number(cell.date.slice(-2))}</span>{count ? <small>{count} kelas</small> : null}
           </button>;
         })}
