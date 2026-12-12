@@ -103,3 +103,35 @@ A role is complete only when primary tasks are clear, responsive layouts pass ph
 - Light Mode: existing blue `#4B91F7` → navy `#172554`.
 - Dark Mode: existing purple `#8B70D8` → deep purple `#241638`.
 - Apply only to the Student dashboard welcome hero. Keep the kicker, greeting, and description white/high-contrast, with a white primary action button.
+
+
+## 10. PlayHub-inspired visual direction (2026-12-12)
+The supplied PlayHub screenshot is the shared visual-language reference, adapted to Bits2Bytes' learning and operations context.
+
+### Layout and composition
+- Keep the existing role-specific navigation and page information architecture. Use a persistent left workspace sidebar, a compact top header, and a spacious responsive content canvas.
+- Use a clear primary content column and group related secondary information into compact cards/sections. Add a right rail only when the role has real, useful data to show; never invent widgets or metrics to fill space.
+- Maintain comfortable content width, generous gutters, and clear hierarchy between page title, section title, and supporting content.
+
+### Surfaces, transparency, and depth
+- Light: pale blue canvas (#F4F7FC), white cards/sidebar, soft blue-tinted shadows and subtle blue borders.
+- Dark: deep violet canvas (#120E1D), layered violet surfaces (#1D1830 / #29233D), muted violet borders, restrained depth.
+- Use rounded card surfaces (roughly 18–24px), soft shadows, and a restrained translucent/blurred topbar. Transparency is decorative only; text and controls remain fully legible.
+- Avoid heavy glassmorphism, excessive gradients, dense card walls, and ornamental panels without functional content.
+
+### Color, controls, and iconography
+- Light primary actions use the existing blue gradient family; Dark primary actions use the existing violet gradient family. Yellow is a secondary highlight for important actions, badges, or small status emphasis—not a replacement for semantic success/error colors.
+- Navigation uses consistent compact line icons inside softly tinted icon containers. Active navigation has a clear single-item highlight; inactive links remain quiet.
+- Buttons and interactive cards use consistent rounded corners, visible hover/focus states, and accessible contrast. Do not rely on color alone for status.
+
+### Role adaptation
+- Admin: operational overview, today's schedule, calendar, users, curriculum, and audit tasks remain primary.
+- Tutor: today's/upcoming classes, student context, report submission, and review actions remain primary.
+- Student: welcome/progress hero, next action, upcoming schedules, and Quest Map remain primary.
+- Parent Hub: monthly progress, attendance, learning outcomes, and tutor feedback remain primary inside the current Student workspace route. Do not create a separate Parent shell without an approved product/auth model.
+- Reuse real existing content and media. Do not copy gaming-only widgets, fictional player profiles, tournament counters, or promotional banners from the reference.
+
+### Responsive behavior and performance
+- Preserve mobile bottom navigation and adapt card grids to one column where needed.
+- Keep decorative blur/shadows lightweight, avoid large image dependencies, and do not add a theme/UI library solely for this treatment.
+- Verify Admin, Tutor, Student, and Parent Hub in both appearance modes at desktop and mobile before claiming visual acceptance.
