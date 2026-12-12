@@ -1,3 +1,13 @@
+## 2026-12-12 — Replace four gemstone themes with Light/Dark reference palette (`preview`)
+
+- Owner rejected the four-theme system. Ruby, Sapphire, Amethyst, and Emerald are no longer selectable; do not reintroduce gemstone names, icons, or cycling controls.
+- The only appearance modes are Light (blue-ish) and Dark (purple-ish), adapted from the owner-supplied PlayHub HTML reference.
+- Light core values: page `#F4F7FC`, surface `#FFFFFF`, alternate `#F1F5F9`, border `#E5EAF2`, text `#0F172A`, blue gradient `#4B91F7` → `#2563EB`, yellow highlight `#FACC15`.
+- Dark core values: page `#120E1D`, surface `#1D1830`, alternate `#29233D`, border `#382E50`, text `#F5F1FC`, violet gradient `#8B70D8` → `#684AB8`, yellow highlight `#FACC15`.
+- Header control is a single sun/moon toggle. Persist `bits2bytes-mode` only; clear legacy `bits2bytes-theme` from localStorage.
+- CSS semantic tokens are shared across Admin, Tutor, Student, and Parent Hub. Status colors remain semantically distinct. Layout, navigation, and application behavior are not redesigned by this palette change.
+- Source/docs updated on `preview` only. CI and authenticated visual acceptance must be checked on the exact resulting commit; no `main`, Production, or Supabase mutation.
+
 ## 2026-12-12 — Calendar and Tutor dashboard visual fixes (`preview`)
 
 - Admin calendar: added distinct styles for adjacent-month dates, today's date, and dates with scheduled classes (including a colored class-count marker); month navigation arrows now have stronger contrast.
