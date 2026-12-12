@@ -4106,3 +4106,25 @@ html[data-mode="dark"] :is(.admin-topbar,.tutor-topbar,.student-topbar) {
  html[data-mode] :is(.admin-content,.tutor-content,.student-content) .page { padding:18px 14px 28px; }
  html[data-mode] :is(.admin-topbar,.tutor-topbar,.student-topbar) { min-height:64px; }
 }
+
+
+/* FINAL OVERRIDE — Student hero must never inherit the yellow Secondary token.
+   Keep this after every legacy/theme layer so only the requested endpoints win. */
+html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero {
+  background:linear-gradient(120deg,#4B91F7 0%,#172554 100%) !important;
+  background-color:#172554 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero {
+  background:linear-gradient(120deg,#8B70D8 0%,#241638 100%) !important;
+  background-color:#241638 !important;
+  color:#FFFFFF !important;
+}
+html[data-theme][data-mode] body .student-content .student-dashboard-hero :is(h1,h2,strong,p,small,.student-dashboard-kicker) {
+  color:rgba(255,255,255,.92) !important;
+}
+html[data-theme][data-mode] body .student-content .student-dashboard-hero .student-dashboard-primary {
+  background:#FFFFFF !important;
+  border-color:#FFFFFF !important;
+  color:#172554 !important;
+}
