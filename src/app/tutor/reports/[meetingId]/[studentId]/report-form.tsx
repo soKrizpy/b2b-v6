@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { Badge, StarRating } from "@/components/ui";
+import { formatJakartaDateTime } from "@/lib/date-format";
 
 const COMPETENCY_PRESETS = [
   "Logika Sekuensial",
@@ -172,14 +173,14 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
           ))}
         </div>
         <p style={{ opacity: .7, fontSize: 13 }}>
-          {new Date(meeting.date).toLocaleString("id-ID")} · Versi {version} · Status: {status === "submitted" ? "Terkirim" : status === "draft" ? "Draft" : "Belum dibuat"}
+          {formatJakartaDateTime(meeting.date)} · Versi {version} · Status: {status === "submitted" ? "Terkirim" : status === "draft" ? "Draft" : "Belum dibuat"}
         </p>
       </header>
 
       <section style={{ padding: 18, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14, marginBottom: 18 }}>
         <h2 style={{ marginTop: 0 }}>Bukti proyek utama</h2>
         {latestProject || submission ? <>
-          <p><strong>Versi {latestProject?.version ?? 1}</strong> · {new Date(latestProject?.submitted_at ?? submission!.submitted_at).toLocaleString("id-ID")}</p>
+          <p><strong>Versi {latestProject?.version ?? 1}</strong> · {formatJakartaDateTime(latestProject?.submitted_at ?? submission!.submitted_at)}</p>
           {(latestProject?.submission_url ?? submission?.submission_url) && <p><a href={(latestProject?.submission_url ?? submission?.submission_url)!} target="_blank" rel="noreferrer">Buka tautan proyek siswa</a></p>}
           {(latestProject?.submission_note ?? submission?.submission_note) && <p style={{ whiteSpace: "pre-wrap" }}>{latestProject?.submission_note ?? submission?.submission_note}</p>}
           <small>Pengumpulan: {submission?.status ?? "submitted"}</small>
@@ -188,7 +189,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
           <summary style={{ cursor: "pointer", fontWeight: 700 }}>Riwayat pengumpulan dan review ({projectHistory.length})</summary>
           <ol style={{ paddingLeft: 22, display: "grid", gap: 10 }}>
             {projectHistory.map((item) => <li key={item.id}>
-              <strong>Versi {item.version}</strong> · {new Date(item.submitted_at).toLocaleString("id-ID")}
+              <strong>Versi {item.version}</strong> · {formatJakartaDateTime(item.submitted_at)}
               {item.review && <p style={{ margin: "4px 0", whiteSpace: "pre-wrap" }}>
                 {item.review.decision === "approved" ? "Disetujui" : "Perlu revisi"} — {item.review.feedback}
               </p>}
@@ -311,7 +312,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
           <h2 style={{ marginTop: 0 }}>Keputusan terakhir</h2>
           <strong>{latestProject.review.decision === "approved" ? "Proyek disetujui" : "Revisi diminta"}</strong>
           <p style={{ whiteSpace: "pre-wrap" }}>{latestProject.review.feedback}</p>
-          <small>{new Date(latestProject.review.reviewed_at).toLocaleString("id-ID")}</small>
+          <small>{formatJakartaDateTime(latestProject.review.reviewed_at)}</small>
         </section>
       )}
       {message && (

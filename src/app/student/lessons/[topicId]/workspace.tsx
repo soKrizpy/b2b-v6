@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { removeRepeatedLeadingParagraphs } from "@/lib/lesson-engine/presentation";
 import { getAuthoredBeginToScratchTopic } from "@/lib/lesson-engine/begin-to-scratch-steps";
+import { formatJakartaDateTime } from "@/lib/date-format";
 
 type StageKey = "brief" | "materials" | "practice" | "check" | "challenge" | "submission";
 type StageRow = { stage_key: StageKey; status: "in_progress" | "completed" | "skipped"; check_answers?: string[] };
@@ -728,7 +729,7 @@ export default function LessonWorkspace({
                         : "Yuk perbaiki bersama sesuai catatan Tutor"}
                     </strong>
                     <p style={{ whiteSpace: "pre-wrap", marginBottom: 4 }}>{latestProject.review.feedback}</p>
-                    <small>{new Date(latestProject.review.reviewed_at).toLocaleString("id-ID")}</small>
+                    <small>{formatJakartaDateTime(latestProject.review.reviewed_at)}</small>
                   </div>
                 )}
                 <small style={{ display: "block", marginTop: 10 }}>
@@ -809,7 +810,7 @@ export default function LessonWorkspace({
                 <ol style={{ display: "grid", gap: 10, paddingLeft: 22 }}>
                   {projectHistory.map((item) => (
                     <li key={item.id}>
-                      <strong>Versi {item.version}</strong> · {new Date(item.submitted_at).toLocaleString("id-ID")}
+                      <strong>Versi {item.version}</strong> · {formatJakartaDateTime(item.submitted_at)}
                       {item.review && (
                         <p style={{ margin: "4px 0", whiteSpace: "pre-wrap" }}>
                           {item.review.decision === "approved" ? "Disetujui" : "Masukan revisi"} —{" "}

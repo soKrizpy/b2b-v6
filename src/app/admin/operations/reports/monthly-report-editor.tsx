@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { MONTHLY_REPORT_RATINGS } from "@/lib/admin/monthly-report-validation";
 import type { MonthlyReportStudent } from "@/lib/admin/monthly-reports";
+import { formatJakartaDate } from "@/lib/date-format";
 
 
 type GeneratedDraft = { summary: string; strengths: string; nextGoals: string; rating: string };
@@ -85,7 +86,7 @@ export default function MonthlyReportEditor({ student, generatedDraft }: { stude
     <details className="admin-billing-details" open>
       <summary>Sumber laporan Tutor ({student.sessions.length} sesi)</summary>
       {student.sessions.map((session) => <section key={session.meetingId} style={{ padding: "12px 0", borderBottom: "1px solid var(--border, #e5e7eb)" }}>
-        <strong>{session.topicTitle}</strong><p style={{ margin: "4px 0", opacity: .7 }}>{new Date(session.date).toLocaleDateString("id-ID")} · {session.tutorName}</p>
+        <strong>{session.topicTitle}</strong><p style={{ margin: "4px 0", opacity: .7 }}>{formatJakartaDate(session.date)} · {session.tutorName}</p>
         {session.taughtContent && <p><b>Materi:</b> {session.taughtContent}</p>}
         {session.strengths && <p><b>Kekuatan:</b> {session.strengths}</p>}
         {session.difficulties && <p><b>Tantangan:</b> {session.difficulties}</p>}
