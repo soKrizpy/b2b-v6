@@ -96,3 +96,12 @@
 - Use one server-only RPC for activation, single-module pause, and Admin pause-all. Serialize changes per student with a transaction advisory lock so concurrent Admin/Tutor requests cannot leave inconsistent assignments.
 - The invariant is a per-student rule, not a global limit on active modules in the catalog. It does not delete enrollments or reset learning progress.
 - Roll out in order: Preview code + disposable PostgreSQL smoke tests → CI green → apply the additive Supabase migration to the existing project → merge preview to main → Production deploy → verify the active-module count and runtime logs.
+
+
+## 2026-12-12 — Active deployment source and existing Supabase preservation
+
+- Confirmed the active Vercel project `bits2bytes` is linked to `soKrizpy/b2b-v6`, not `bits2bytes-v5`. Preview uses branch `preview`; Production uses branch `main`.
+- Latest observed Preview deployment is READY at commit `c757761449d95ae38fc7168a39405e1a31ac193d`; latest observed Production deployment is READY at commit `51958700d2478b6c8926bd007ac3374d198f533c`. The existing Production domain remains `https://bits2bytes.vercel.app`.
+- Vercel environment inventory confirms both environments' public Supabase URL targets the existing approved project `enfqoofluceqrlcjemfu`. Do not create or relink a Supabase project. Server secrets remain managed by Vercel.
+- No branch replacement, force-push, Vercel project relink, domain change, SQL migration, database/Auth/MPIN mutation, or Production deployment was performed in this verification.
+- Deployment READY and environment-variable identity are configuration checks only. Authenticated Admin/Tutor/Student browser smoke tests and live database round-trip checks remain required before operational acceptance.
