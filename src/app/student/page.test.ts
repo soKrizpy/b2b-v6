@@ -34,7 +34,7 @@ beforeEach(() => {
   const from = vi.fn().mockReturnValue({ select });
   mocks.createSupabaseServerClient.mockResolvedValue({ from });
   mocks.getStudentEnrolledModules.mockResolvedValue([]);
-  mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 11, title: "Begin to Scratch", level: "Beginner" }, topics: [] });
+  mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 11, title: "Begin to Scratch", level: "Beginner" }, totalPublishedTopics: 16, topics: [] });
   mocks.getStudentUpcomingMeetings.mockResolvedValue([]);
 });
 
@@ -57,8 +57,16 @@ describe("Student dashboard server-page authorization", () => {
     await expect(StudentHomePage()).resolves.toBeTruthy();
     expect(mocks.requireStudent).toHaveBeenCalledOnce();
     expect(mocks.createSupabaseServerClient).toHaveBeenCalledOnce();
-    expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-1");
+    expect(mocks.getBeginToScratchTopicList).not.toHaveBeenCalled();
     expect(mocks.getStudentUpcomingMeetings).toHaveBeenCalledWith("student-1");
+  });
+
+  it("does not load a paused module when the student has no active enrollment", async () => {
+    mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
+    mocks.getStudentEnrolledModules.mockResolvedValue([{ id: "29", title: "Python Dasar", status: "paused", completedCount: 0, totalTopics: 8, progressPercent: 0, topics: [] }]);
+    const html = renderToStaticMarkup(await StudentHomePage());
+    expect(mocks.getBeginToScratchTopicList).not.toHaveBeenCalled();
+    expect(html).toContain("0 dari 0 topik selesai");
   });
 
   it("loads progress for the student's active enrolled module when it is not module 11", async () => {
@@ -66,6 +74,7 @@ describe("Student dashboard server-page authorization", () => {
     mocks.getStudentEnrolledModules.mockResolvedValue([
       { id: "29", title: "Python Dasar", status: "active", completedCount: 0, totalTopics: 1, progressPercent: 0, topics: [] },
     ]);
+    mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 29, title: "Python Dasar", level: "Beginner" }, totalPublishedTopics: 8, topics: [] });
     await expect(StudentHomePage()).resolves.toBeTruthy();
     expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-1", 29);
   });
@@ -82,6 +91,10 @@ describe("Student dashboard summary", () => {
   it("derives progress and next work only from released topic rows",()=>{
     const result=summarizeStudentDashboard([topic({status:"Evaluasi selesai"}),topic({id:2,title:"Topik 2",status:"Sedang dipelajari",stageCount:3}),topic({id:3,status:"Menunggu laporan tutor"})]);
     expect(result).toMatchObject({totalTopics:3,completedTopics:1,inProgressTopics:1,waitingTutorTopics:1,progressPercent:33,nextTopic:{id:2,title:"Topik 2"}});
+  });
+  it("uses every published topic in the active module as the progress denominator, including locked topics",()=>{
+    const result=summarizeStudentDashboard([topic({status:"Evaluasi selesai"})],16);
+    expect(result).toMatchObject({totalTopics:16,completedTopics:1,progressPercent:6,nextTopic:null});
   });
   it("selects the most recent non-empty Tutor note and does not invent badge records",()=>{
     const result=summarizeStudentDashboard([topic({tutorNote:"Catatan lama",tutorReportSubmittedAt:"2026-12-01T10:00:00Z"}),topic({id:2,title:"Topik 2",tutorNote:"Catatan terbaru",tutorReportSubmittedAt:"2026-12-03T10:00:00Z"})]);

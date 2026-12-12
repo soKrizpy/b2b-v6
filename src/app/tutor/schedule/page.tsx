@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { AuthorizationError, requireTeacher } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/lesson-engine/student";
+import { canOpenTutorReport } from "@/lib/tutor/report-eligibility";
 import TutorScheduleCardActions from "../tutor-schedule-card-actions";
 
 export const dynamic = "force-dynamic";
@@ -46,12 +46,23 @@ export default async function TutorSchedulePage() {
     : { data: [], error: null };
   if (attendeeError) throw new Error("Unable to load tutor schedule participants.");
 
-  const studentIds = [...new Set((attendees ?? []).map((row) => String(row.student_id)))];
-  const { data: students, error: studentError } = studentIds.length
-    ? await admin.from("profiles").select("id,full_name").in("id", studentIds)
-    : { data: [], error: null };
+  const attendeeStudentIds = [...new Set((attendees ?? []).map((row) => String(row.student_id)))];
+  const topicIds = [...new Set(rows.map((meeting) => meeting.topic_id == null ? null : Number(meeting.topic_id)).filter((id): id is number => id !== null))];
+  const [{ data: students, error: studentError }, { data: topics, error: topicError }] = await Promise.all([
+    attendeeStudentIds.length ? admin.from("profiles").select("id,full_name").in("id", attendeeStudentIds) : Promise.resolve({ data: [], error: null }),
+    topicIds.length ? admin.from("topics").select("id,module_id,status,published_at").in("id", topicIds) : Promise.resolve({ data: [], error: null }),
+  ]);
   if (studentError) throw new Error("Unable to load tutor student names.");
-
+  if (topicError) throw new Error("Unable to verify Tutor report topics.");
+  const reportTopics = (topics ?? []).map((topic) => ({ id: Number(topic.id), moduleId: Number(topic.module_id), published: topic.status === "published" && Boolean(topic.published_at) }));
+  const reportModuleIds = [...new Set(reportTopics.map((topic) => topic.moduleId))];
+  const [{ data: activeModules, error: activeModuleError }, { data: activeEnrollments, error: enrollmentError }] = await Promise.all([
+    reportModuleIds.length ? admin.from("modules").select("id").in("id", reportModuleIds).eq("is_active", true) : Promise.resolve({ data: [], error: null }),
+    reportModuleIds.length && attendeeStudentIds.length ? admin.from("student_modules").select("student_id,module_id").in("student_id", attendeeStudentIds).in("module_id", reportModuleIds).eq("status", "active") : Promise.resolve({ data: [], error: null }),
+  ]);
+  if (activeModuleError || enrollmentError) throw new Error("Unable to verify Tutor report enrollment.");
+  const activeModuleIds = new Set((activeModules ?? []).map((module) => Number(module.id)));
+  const activeEnrollmentKeys = new Set((activeEnrollments ?? []).map((row) => String(row.student_id) + ":" + String(row.module_id)));
   const studentNames = new Map((students ?? []).map((student) => [student.id, student.full_name?.trim() || "Siswa"]));
   const attendeesByMeeting = new Map<number, Array<{ id: string; name: string }>>();
   const attendanceMeetingIds = new Set<number>();
@@ -86,7 +97,7 @@ export default async function TutorSchedulePage() {
           <div className="tutor-dashboard-class-list">
             {rows.map((meeting) => {
               const meetingStudents = attendeesByMeeting.get(Number(meeting.id)) ?? [];
-              const canReport = Number(meeting.module_id) === Number(BEGIN_TO_SCRATCH_MODULE_ID) && meeting.topic_id != null;
+              const canReport = meetingStudents.some((student) => canOpenTutorReport({ moduleId: meeting.module_id == null ? null : Number(meeting.module_id), topicId: meeting.topic_id == null ? null : Number(meeting.topic_id) }, student.id, reportTopics, activeModuleIds, activeEnrollmentKeys));
               return (
                 <article className="tutor-dashboard-class" key={meeting.id}>
                   <div className="tutor-dashboard-class-date">
@@ -113,7 +124,13 @@ export default async function TutorSchedulePage() {
                     />
                     {canReport && meetingStudents.length > 0 ? (
                       <div className="tutor-dashboard-class-buttons">
-                        {meetingStudents.map((student) => (
+                        {meetingStudents.filter((student) => canOpenTutorReport(
+                          { moduleId: meeting.module_id == null ? null : Number(meeting.module_id), topicId: meeting.topic_id == null ? null : Number(meeting.topic_id) },
+                          student.id,
+                          reportTopics,
+                          activeModuleIds,
+                          activeEnrollmentKeys,
+                        )).map((student) => (
                           <Link key={student.id} href={"/tutor/reports/" + meeting.id + "/" + student.id} prefetch className="mpin-button">
                             Buka Laporan · {student.name}
                           </Link>

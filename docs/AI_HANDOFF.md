@@ -1,5 +1,14 @@
 # AI Handoff — Bits2Bytes v6
 
+## 2026-12-12 — Dashboard bug-fix implementation (`preview`)
+
+- Admin calendar now resets the selected day and new-schedule form date when the displayed month changes.
+- Tutor schedule report links now use the same published-topic, active-module, and active-student-enrollment requirements as the report detail endpoint.
+- Student progress now uses all published topics in the active module as its denominator; paused modules are not used as a fallback when no active enrollment exists.
+- Regression tests added/updated for all three fixes.
+- README updated. CI/typecheck/build and Preview browser verification are pending for the resulting commit. No `main`, Production, Vercel configuration, or Supabase data/schema was changed.
+
+
 ## Current v6 repository state — 2026-12-09
 
 - Authoritative repository: `soKrizpy/b2b-v6` (private).

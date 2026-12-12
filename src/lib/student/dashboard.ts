@@ -34,7 +34,7 @@ export type StudentNextStepAction = {
   href: string;
 };
 
-export function summarizeStudentDashboard(topics: StudentDashboardTopic[]): StudentDashboardSummary {
+export function summarizeStudentDashboard(topics: StudentDashboardTopic[], totalPublishedTopics = topics.length): StudentDashboardSummary {
   const completedTopics = topics.filter((topic) => topic.status === "Evaluasi selesai").length;
   const feedback = topics
     .filter((topic) => Boolean(topic.tutorNote?.trim()))
@@ -46,13 +46,13 @@ export function summarizeStudentDashboard(topics: StudentDashboardTopic[]): Stud
     })[0] ?? null;
 
   return {
-    totalTopics: topics.length,
+    totalTopics: Math.max(topics.length, Number.isSafeInteger(totalPublishedTopics) ? totalPublishedTopics : topics.length),
     completedTopics,
     inProgressTopics: topics.filter(
       (topic) => topic.status === "Sedang dipelajari" || topic.status === "Quiz kesempatan kedua",
     ).length,
     waitingTutorTopics: topics.filter((topic) => topic.status === "Menunggu laporan tutor").length,
-    progressPercent: topics.length ? Math.round((completedTopics / topics.length) * 100) : 0,
+    progressPercent: totalPublishedTopics > 0 ? Math.round((completedTopics / Math.max(topics.length, totalPublishedTopics)) * 100) : 0,
     nextTopic: topics.find((topic) => topic.status !== "Evaluasi selesai") ?? null,
     latestFeedback:
       feedback && feedback.tutorNote

@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { ScheduleCalendarEvent, SchedulePerson, ScheduleTopic } from "@/lib/admin/schedule-calendar";
+import { getDefaultSelectedScheduleDate } from "@/lib/admin/schedule-calendar-selection";
 
 type Props = { month: string; initialEditId?: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[] };
 type Draft = { title: string; date: string; time: string; duration: string; tutorId: string; studentIds: string[]; topicId: string; linkUrl: string; seriesCount: string };
@@ -14,7 +15,7 @@ const makeLocalDateTime = (date: string, time: string) => new Date(date + "T" + 
 
 export default function ScheduleCalendar({ month, initialEditId, events, tutors, students, topics }: Props) {
   const router = useRouter();
-  const [selectedDate, setSelectedDate] = useState(() => { const today = dateKey(new Date().toISOString()); return today.startsWith(month) ? today : month + "-01"; });
+  const [selectedDate, setSelectedDate] = useState(() => getDefaultSelectedScheduleDate(month));
   const [editing, setEditing] = useState<ScheduleCalendarEvent | null>(null);
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(selectedDate));
   const [formOpen, setFormOpen] = useState(false);
@@ -48,6 +49,16 @@ export default function ScheduleCalendar({ month, initialEditId, events, tutors,
   const startCreate = (date = selectedDate) => {
     setEditing(null); setPendingRemove(null); setDraft(emptyDraft(date)); setError(""); setNotice(""); setFormOpen(true);
   };
+  useEffect(() => {
+    const nextDate = getDefaultSelectedScheduleDate(month);
+    setSelectedDate(nextDate);
+    setEditing(null);
+    setPendingRemove(null);
+    setDraft(emptyDraft(nextDate));
+    setFormOpen(false);
+    setError("");
+    setNotice("");
+  }, [month]);
   useEffect(() => {
     if (!initialEditId) return;
     const item = events.find((event) => event.id === Number(initialEditId));
