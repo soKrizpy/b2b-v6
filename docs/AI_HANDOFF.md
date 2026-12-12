@@ -25,6 +25,24 @@
 
 ---
 
+## 2026-12-11 — P0–P3 implementation & re-audit checkpoint (`preview`)
+
+- Base commit checked out on `preview`: `e16c1679d3da5460c6ce4164fde5e821559753d9` (matching `main` and `origin/preview`).
+- Completed **P0–P3** source, test, and local migration updates on `preview` (verified locally with `npm run typecheck`, `npm test` — **90 files / 480 tests passed**, and `npm run build`):
+  - **P0:** `vitest.config.ts` strips leading Node shebangs from `.mjs` modules during test transforms so `scripts/mpin-key-backup.test.mjs` passes on Node `v26.8.2`.
+  - **P1:** `src/lib/student/enrolled-modules.ts` (+ `.test.ts`) now aligns release filters (`meeting:%` / `tutor:%`), submission requirement for completion, and locked topic state for paused modules via `resolveQuestNodeState`. `src/lib/auth/require-admin.ts` (`requireTeacher`/`requireStudent` optional `sessionClient`), `src/app/api/tutor/schedule/route.ts` (+ `.test.ts`), `.github/workflows/ci.yml`, `supabase/migrations/20261211233000_tutor_schedule_conflict_guard.sql`, and `supabase/tests/tutor_schedule_conflict_smoke.sql` add Tutor reschedule conflict (`23P01` / HTTP 409) protection.
+  - **P2:** Removed `BEGIN_TO_SCRATCH_MODULE_ID = 11` hardcoding in `src/app/student/page.tsx`, `src/app/student/parent-hub/page.tsx`, `src/app/api/admin/lessons/[topicId]/route.ts`, and `src/app/api/tutor/reports/[meetingId]/[studentId]/review/route.ts`, with corresponding unit tests.
+  - **P3:** Unified `src/app/api/admin/operations/billing/share/revoke/route.ts` with `billing/revoke/route.ts`, accepted numeric `moduleId` in `src/app/api/admin/students/[studentId]/route.ts`, removed blocking old-envelope decryption on `PUT /api/admin/tutors/[tutorId]/password`, separated `409` vs `503` in `POST /api/admin/tutors`, and renamed `id` -> `emailAlias` in `POST /api/admin/students`.
+- **P4 & CI/Preview status (`966da02146b5a37861f107dc322fd8d09f7ce7c9`):**
+  - GitHub Actions CI run [48829594941](https://github.com/soKrizpy/b2b-v6/actions/runs/48829594941) completed **success** across `validate`, `migration-smoke` (including `20261211233000_tutor_schedule_conflict_guard.sql` + `tutor_schedule_conflict_smoke.sql`), and `e2e`.
+  - Vercel Preview deployment reached **Ready**: `https://bits2bytes-kks8j2lae-sokrizpys-projects.vercel.app` (public routes `/`, `/student/login`, `/admin/login`, `/akses-ditolak` returned HTTP `200`).
+  - Owner reported executing `20261211233000_tutor_schedule_conflict_guard.sql` in the Supabase SQL Editor for `enfqoofluceqrlcjemfu`; `20261211170000_tutor_password_v1.sql` remains optional/deferred until `TUTOR_PASSWORD_V1_ENABLED` is enabled.
+  - Preview browser QA (public routes + authenticated Student **Joni** on module `29` + authenticated Tutor **Dwi San** across `/tutor`, `/tutor/schedule`, `/tutor/classes/34`, `/tutor/reports`, `/tutor/reports/469/...` + authenticated Admin across `/admin`, `/admin/users`, `/admin/students`, `/admin/users/tutors`, `/admin/schedule`, `/admin/lessons`, and `/admin/operations/*`) passed across desktop/mobile; fixed 7 Student/public UI/a11y polish items (`50f8e56`) and React hydration error `#418` (`fb723bf`) via `src/lib/date-format.ts` (`Asia/Jakarta`), verified locally with `npm run typecheck`, `npm test` (**91 files / 483 tests passed**), and `npm run build` (Admin QA confirmed 0 HTTP 4xx/5xx and 0 hydration errors).
+  - Owner completed the 5-student `student_modules` reconciliation in Supabase SQL Editor (Farras Fauzan, Hami, Nazmi all paused; Sarah Maisha keeps module `10` active; Zaky keeps module `30` active; verified `0` rows with `active_count > 1`).
+  - Remaining owner-gated items: optional `20261211170000_tutor_password_v1.sql` activation, optional DB single-active-module constraint, and explicit owner approval before merging `preview` to `main` / Production deployment.
+
+---
+
 ## Historical handoff archive — Bits2Bytes v5 predecessor
 
 ## 2026-12-08 — Bulk Monthly Progress Report draft generation
@@ -2161,3 +2179,13 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Fitur hapus/arsip topik dan modul sudah ada di source Preview. Pengujian browser Admin belum dilakukan; jangan menyatakan fitur siap produksi.
 - Belum ada deployment untuk perubahan hapus/arsip pada checkpoint ini. Tidak ada perubahan `main`, Production, atau data Supabase live.
 - Permintaan UI berikutnya: ganti island map Quest Map menjadi kartu topik biasa. Pertahankan semua aturan akses, status, progres, navigasi topik, dan syarat Final Boss.
+
+
+## 2026-12-12 — One-active-module invariant (implementation on preview)
+
+- Read-only live Supabase audit (enfqoofluceqrlcjemfu): student_modules has 27 rows (10 active, 17 paused), and **0 students** currently have more than one active module.
+- Existing database protection was only unique (student_id, module_id); there was no one-active-module-per-student index. Both Admin and Tutor enrollment endpoints previously performed direct upserts, so adding an index alone would reject module switches instead of pausing the prior module.
+- Preview implementation now routes Admin and Tutor activation/pause through public.set_student_module_status, with a per-student transaction advisory lock, previous-active pause, target activation, and rollback as one transaction. Admin pause-all uses the same serialized RPC. A partial unique index is the final database guard.
+- Added disposable PostgreSQL fixture/smoke coverage for switching, pause-all, student isolation, direct-write uniqueness rejection, RPC grants, and inactive-module rejection; CI runs it in an isolated database.
+- No live Supabase schema/data was changed as part of this code preparation. Apply the migration only after Preview CI passes and before deploying code that calls the RPC.
+- CI lookup for documentation-only HEAD 0fc5ae61f92831d23b2190cd7861515fc8bd9742 returned only a successful Vercel status and no GitHub Actions run. The implementation commit on preview must therefore be checked for its own validate, migration-smoke, and e2e results before merge.

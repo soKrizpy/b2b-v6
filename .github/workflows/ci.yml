@@ -196,6 +196,12 @@ jobs:
       - name: Verify Tutor schedule ownership, attendance lock, versioning, and soft delete
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/tutor_schedule_crud_smoke.sql
 
+      - name: Apply Tutor schedule conflict guard migration
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261211233000_tutor_schedule_conflict_guard.sql
+
+      - name: Verify Tutor schedule conflict rejection
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/tutor_schedule_conflict_smoke.sql
+
       - name: Apply Stage 7 invoice and monthly report migrations
         run: |
           psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205120000_harden_draft_invoice_edit_rules.sql
@@ -225,3 +231,15 @@ jobs:
 
       - name: Verify meeting module synchronization
         run: PGDATABASE=admin_weekly_schedule_test psql -v ON_ERROR_STOP=1 -f supabase/tests/admin_meeting_module_sync_smoke.sql
+
+      - name: Create isolated student module assignment database
+        run: createdb student_modules_active_test
+
+      - name: Create student module assignment fixture
+        run: PGDATABASE=student_modules_active_test psql -v ON_ERROR_STOP=1 -f supabase/tests/student_modules_active_fixture.sql
+
+      - name: Apply one-active-module migration
+        run: PGDATABASE=student_modules_active_test psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261212090000_enforce_single_active_student_module.sql
+
+      - name: Verify atomic student module switching and database constraint
+        run: PGDATABASE=student_modules_active_test psql -v ON_ERROR_STOP=1 -f supabase/tests/student_modules_active_smoke.sql

@@ -2090,3 +2090,8 @@ Keputusan pemilik proyek untuk alur rilis topik Admin/Tutor dan akses siswa:
 - Topik yang sudah terbuka tetap dapat dikunjungi berulang kali; perubahan ini hanya presentasi UI dan tidak mengubah aturan akses, progres, enrollment, atau penyimpanan data.
 - Final Boss tetap muncul sebagai kartu terpisah dan hanya dapat dimulai ketika syarat pembukaannya terpenuhi.
 - Memo: CI run `48768484640` lulus TypeScript, unit tests, production build, Playwright E2E, dan PostgreSQL migration smoke. Pengujian Admin browser Preview untuk fitur hapus/arsip masih menunggu.
+
+
+## Student module enrollment rule
+
+Each student can have at most **one active learning module** at a time. Other assigned modules remain enrolled as **paused**; their progress is preserved and they can be activated again later. Admin and Tutor activation uses one atomic server-side operation that pauses the previous active module before enabling the selected module. A database partial unique index protects the rule against concurrent or out-of-band writes.

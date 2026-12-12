@@ -38,6 +38,9 @@ function mapError(error: { code?: string; message?: string }) {
         : "Hanya jadwal berstatus Terjadwal yang dapat diubah.",
     });
   }
+  if (error.code === "23P01") {
+    return json(409, { error: "Jadwal Tutor atau salah satu siswa bentrok pada waktu tersebut." });
+  }
   if (error.code === "22023") return json(400, { error: "Periksa judul, tanggal, durasi, topik, dan link pertemuan." });
   return json(503, { error: "Jadwal belum dapat diproses. Coba lagi." });
 }
@@ -75,7 +78,7 @@ export async function PATCH(request: Request) {
 
   try {
     const supabase = await createSupabaseServerClient();
-    await requireTeacher();
+    await requireTeacher(supabase);
     const { data, error } = await supabase.rpc("tutor_update_scheduled_meeting", {
       p_meeting_id: body.meetingId,
       p_expected_version: body.expectedVersion,
@@ -104,7 +107,7 @@ export async function DELETE(request: Request) {
 
   try {
     const supabase = await createSupabaseServerClient();
-    await requireTeacher();
+    await requireTeacher(supabase);
     const { data, error } = await supabase.rpc("tutor_delete_scheduled_meeting", {
       p_meeting_id: body.meetingId,
       p_expected_version: body.expectedVersion,

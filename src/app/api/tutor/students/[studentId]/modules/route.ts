@@ -34,14 +34,13 @@ export async function POST(request: Request, context: { params: Promise<{ studen
     if (profile.role === "teacher" && meeting.teacher_id !== user.id) return json(403, { error: "Kelas ini bukan kelas bimbingan Anda." });
     if (profile.role !== "admin" && profile.role !== "teacher") return json(403, { error: "Akses staf diperlukan." });
     if (!module) return json(404, { error: "Modul tidak ditemukan atau belum dipublikasikan." });
-    if (status === "active") {
-      const { error } = await admin.from("student_modules").upsert({ student_id: studentId, module_id: moduleId, status: "active" }, { onConflict: "student_id,module_id" });
-      if (error) return json(503, { error: "Modul belum dapat di-enroll atau diaktifkan." });
-    } else {
-      const { data: assignment, error } = await admin.from("student_modules").update({ status: "paused" }).eq("student_id", studentId).eq("module_id", moduleId).select("id").maybeSingle();
-      if (error) return json(503, { error: "Modul belum dapat di-pause." });
-      if (!assignment) return json(404, { error: "Modul ini belum terdaftar pada siswa." });
-    }
+    const { data: updated, error } = await admin.rpc("set_student_module_status", {
+      p_student_id: studentId,
+      p_module_id: moduleId,
+      p_status: status,
+    });
+    if (error) return json(503, { error: status === "active" ? "Modul belum dapat di-enroll atau diaktifkan." : "Modul belum dapat di-pause." });
+    if (updated !== true) return json(404, { error: "Modul ini belum terdaftar pada siswa." });
     return json(200, { success: true, moduleId, status });
   } catch (error) {
     if (error instanceof AuthorizationError) return json(error.status, { error: error.status === 401 ? "Silakan masuk kembali." : "Akses Admin atau Tutor diperlukan." });

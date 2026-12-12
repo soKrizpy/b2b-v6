@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import type { AdminTutorAssignment, AssignmentPerson } from "@/lib/admin/tutor-assignments";
+import { formatJakartaDate } from "@/lib/date-format";
 
 type Props = {
   tutors: AssignmentPerson[];
@@ -78,7 +79,7 @@ export default function AssignmentManager({ tutors, students, assignments }: Pro
             <div>
               <strong>{item.studentName}</strong>
               <span>Tutor: {item.tutorName}</span>
-              <small>Dibuat {new Date(item.createdAt).toLocaleDateString("id-ID")}{item.endedAt ? " · Berakhir " + new Date(item.endedAt).toLocaleDateString("id-ID") : ""}</small>
+              <small>Dibuat {formatJakartaDate(item.createdAt)}{item.endedAt ? " · Berakhir " + formatJakartaDate(item.endedAt) : ""}</small>
             </div>
             <div className="admin-assignment-row-action">
               <span className={item.status === "active" ? "is-active" : "is-inactive"}>{item.status === "active" ? "Aktif" : "Tidak aktif"}</span>

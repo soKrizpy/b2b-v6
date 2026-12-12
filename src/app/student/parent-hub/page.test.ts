@@ -5,6 +5,7 @@ import { AuthorizationError } from "@/lib/auth/require-admin";
 const mocks = vi.hoisted(() => ({
   requireStudent: vi.fn(),
   getBeginToScratchTopicList: vi.fn(),
+  getStudentEnrolledModules: vi.fn(),
   createSupabaseAdminClient: vi.fn(),
   redirect: vi.fn((path: string) => { throw new Error("REDIRECT:" + path); }),
   from: vi.fn(),
@@ -17,6 +18,7 @@ vi.mock("@/lib/auth/require-admin", async (importOriginal) => {
   return { ...actual, requireStudent: mocks.requireStudent };
 });
 vi.mock("@/lib/lesson-engine/student", () => ({ getBeginToScratchTopicList: mocks.getBeginToScratchTopicList }));
+vi.mock("@/lib/student/enrolled-modules", () => ({ getStudentEnrolledModules: mocks.getStudentEnrolledModules }));
 vi.mock("@/lib/supabase/admin", () => ({ createSupabaseAdminClient: mocks.createSupabaseAdminClient }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
 vi.mock("next/link", () => ({ default: "a" }));
@@ -37,6 +39,7 @@ function query(result: { data: unknown[]; error: null }) {
 beforeEach(() => {
   vi.clearAllMocks();
   mocks.requireStudent.mockResolvedValue({ user: { id: "student-session-id" } });
+  mocks.getStudentEnrolledModules.mockResolvedValue([]);
   mocks.getBeginToScratchTopicList.mockResolvedValue({
     module: { id: 11, title: "Begin to Scratch" },
     topics: [{ id: 101, title: "Topik 1", order_index: 1, status: "Belum dimulai", stageCount: 0,
@@ -161,5 +164,23 @@ describe("Student Parent Hub server boundary", () => {
   it("propagates project-history read failures instead of showing partial or demo data", async () => {
     mocks.submissionQuery.limit.mockResolvedValue({ data: null, error: new Error("read failed") });
     await expect(StudentParentHubPage()).rejects.toThrow("Unable to load Parent Hub project history.");
+  });
+
+  it("loads released topics across enrolled non-default modules", async () => {
+    mocks.getStudentEnrolledModules.mockResolvedValue([
+      { id: "29", title: "Python Dasar", status: "active", completedCount: 0, totalTopics: 1, progressPercent: 0, topics: [] },
+    ]);
+    mocks.getBeginToScratchTopicList.mockResolvedValue({
+      module: { id: 29, title: "Python Dasar" },
+      topics: [{
+        id: 201, title: "Variabel Python", order_index: 1, status: "Belum dimulai", stageCount: 0,
+        hasSubmission: false, reportStatus: "pending", bestScore: null, attemptCount: 0,
+        attemptHistory: [], tutorEvaluation: null, tutorNote: null,
+      }],
+    });
+    const html = renderToStaticMarkup(await StudentParentHubPage());
+    expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-session-id", 29);
+    expect(html).toContain("Python Dasar");
+    expect(html).toContain("Variabel Python");
   });
 });

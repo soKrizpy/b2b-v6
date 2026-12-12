@@ -58,12 +58,12 @@ export function requireAdmin(sessionClient?: SessionClient): Promise<{ user: Use
   return requireRole("admin", sessionClient);
 }
 
-export function requireTeacher(): Promise<{ user: User; profile: VerifiedProfile }> {
-  return requireRole("teacher");
+export function requireTeacher(sessionClient?: SessionClient): Promise<{ user: User; profile: VerifiedProfile }> {
+  return requireRole("teacher", sessionClient);
 }
 
-export function requireStudent(): Promise<{ user: User; profile: VerifiedProfile }> {
-  return requireRole("student");
+export function requireStudent(sessionClient?: SessionClient): Promise<{ user: User; profile: VerifiedProfile }> {
+  return requireRole("student", sessionClient);
 }
 
 

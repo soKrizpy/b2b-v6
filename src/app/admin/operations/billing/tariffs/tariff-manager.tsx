@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { formatJakartaDateTime } from "@/lib/date-format";
 
 type Row={studentId:string;studentName:string;amountPerSession:number|null;updatedAt:string|null};
 const money=(value:number)=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(value);
@@ -32,7 +33,7 @@ export default function TariffManager({rows}:{rows:Row[]}) {
         <input id={"tariff-"+row.studentId} inputMode="numeric" type="number" min="1" max="1000000000" step="1" value={values[row.studentId]??""} onChange={event=>setValues(current=>({...current,[row.studentId]:event.target.value}))} />
         <button type="button" className="mpin-button" disabled={busy!==null} onClick={()=>void save(row.studentId)}>{busy===row.studentId?"Menyimpan...":"Simpan tarif"}</button>
       </div>
-      {row.updatedAt?<p className="mpin-warning">Terakhir diperbarui {new Date(row.updatedAt).toLocaleString("id-ID")}</p>:null}
+      {row.updatedAt?<p className="mpin-warning">Terakhir diperbarui {formatJakartaDateTime(row.updatedAt)}</p>:null}
     </article>)}
     {!rows.length?<p className="admin-operations-empty">Belum ada siswa aktif pada daftar profil.</p>:null}
     {error?<p className="mpin-error" role="alert">{error}</p>:null}

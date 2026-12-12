@@ -6,6 +6,7 @@ const mocks = vi.hoisted(() => ({
   requireStudent: vi.fn(),
   createSupabaseServerClient: vi.fn(),
   getBeginToScratchTopicList: vi.fn(),
+  getStudentEnrolledModules: vi.fn(),
   getStudentUpcomingMeetings: vi.fn(),
   redirect: vi.fn((path: string) => { throw new Error("REDIRECT:" + path); }),
 }));
@@ -16,6 +17,7 @@ vi.mock("@/lib/auth/require-admin", async (importOriginal) => {
 });
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: mocks.createSupabaseServerClient }));
 vi.mock("@/lib/lesson-engine/student", () => ({ BEGIN_TO_SCRATCH_MODULE_ID: 11, getBeginToScratchTopicList: mocks.getBeginToScratchTopicList }));
+vi.mock("@/lib/student/enrolled-modules", () => ({ getStudentEnrolledModules: mocks.getStudentEnrolledModules }));
 vi.mock("@/lib/student/upcoming-meetings", () => ({ getStudentUpcomingMeetings: mocks.getStudentUpcomingMeetings }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
 vi.mock("next/link", () => ({ default: "a" }));
@@ -31,6 +33,7 @@ beforeEach(() => {
   const select = vi.fn().mockReturnValue({ eq });
   const from = vi.fn().mockReturnValue({ select });
   mocks.createSupabaseServerClient.mockResolvedValue({ from });
+  mocks.getStudentEnrolledModules.mockResolvedValue([]);
   mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 11, title: "Begin to Scratch", level: "Beginner" }, topics: [] });
   mocks.getStudentUpcomingMeetings.mockResolvedValue([]);
 });
@@ -56,6 +59,15 @@ describe("Student dashboard server-page authorization", () => {
     expect(mocks.createSupabaseServerClient).toHaveBeenCalledOnce();
     expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-1");
     expect(mocks.getStudentUpcomingMeetings).toHaveBeenCalledWith("student-1");
+  });
+
+  it("loads progress for the student's active enrolled module when it is not module 11", async () => {
+    mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
+    mocks.getStudentEnrolledModules.mockResolvedValue([
+      { id: "29", title: "Python Dasar", status: "active", completedCount: 0, totalTopics: 1, progressPercent: 0, topics: [] },
+    ]);
+    await expect(StudentHomePage()).resolves.toBeTruthy();
+    expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-1", 29);
   });
 });
 

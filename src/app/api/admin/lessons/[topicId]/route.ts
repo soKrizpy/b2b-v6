@@ -3,7 +3,6 @@ import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isSameOriginRequest } from "@/lib/security/request-origin";
 import { readJsonBody } from "@/lib/security/read-json-body";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -41,7 +40,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ topic
     }
     const admin = createSupabaseAdminClient();
     const { data: current, error: readError } = await admin.from("topics")
-      .select("id,lesson_content").eq("id", topicId).eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID).maybeSingle();
+      .select("id,lesson_content").eq("id", topicId).maybeSingle();
     if (readError) return json(503, { error: "Topik belum dapat dibaca." });
     if (!current) return json(404, { error: "Topik tidak ditemukan." });
     const existing = current.lesson_content && typeof current.lesson_content === "object"
@@ -57,7 +56,7 @@ export async function PATCH(request: Request, context: { params: Promise<{ topic
     }
     const { error: updateError } = await admin.from("topics").update({
       title, description: description || null, lesson_content: lessonContent,
-    }).eq("id", topicId).eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID);
+    }).eq("id", topicId);
     if (updateError) return json(503, { error: "Perubahan belum dapat disimpan." });
     return json(200, { success: true });
   } catch (error) {

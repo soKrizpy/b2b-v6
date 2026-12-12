@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { formatJakartaDateTime } from "@/lib/date-format";
 type Status="hadir"|"telat"|"absen";
 type Student={id:string;meetingStudentId:number;name:string;attendanceStatus:string;attendanceRecordedAt:string|null};
 const options:{value:Status;label:string}[]=[{value:"hadir",label:"Hadir"},{value:"telat",label:"Terlambat"},{value:"absen",label:"Absen"}];
@@ -22,7 +23,7 @@ export default function AttendanceManager({meetingId,meetingStatus,students}:{me
    const selected=drafts[student.meetingStudentId]??(student.attendanceRecordedAt&&options.some(x=>x.value===student.attendanceStatus)?student.attendanceStatus as Status:"");
    const current=student.attendanceRecordedAt?student.attendanceStatus:"";const dirty=selected!==""&&selected!==current;const busy=busyId===student.meetingStudentId;
    return <li key={student.meetingStudentId} className="admin-attendance-row">
-    <div className="admin-attendance-person"><span>{student.name}</span><small className={student.attendanceRecordedAt?"is-recorded":"is-unrecorded"}>{label(student.attendanceStatus,student.attendanceRecordedAt)}{student.attendanceRecordedAt?" · "+new Date(student.attendanceRecordedAt).toLocaleString("id-ID",{dateStyle:"short",timeStyle:"short"}):""}</small></div>
+    <div className="admin-attendance-person"><span>{student.name}</span><small className={student.attendanceRecordedAt?"is-recorded":"is-unrecorded"}>{label(student.attendanceStatus,student.attendanceRecordedAt)}{student.attendanceRecordedAt?" · "+formatJakartaDateTime(student.attendanceRecordedAt,{dateStyle:"short",timeStyle:"short"}):""}</small></div>
     <div className="admin-attendance-controls">
      <label className="sr-only" htmlFor={`attendance-${meetingId}-${student.meetingStudentId}`}>Status presensi {student.name}</label>
      <select id={`attendance-${meetingId}-${student.meetingStudentId}`} value={selected} disabled={!canEdit||busy} onChange={e=>setDrafts(prev=>({...prev,[student.meetingStudentId]:e.target.value as Status|""}))}>

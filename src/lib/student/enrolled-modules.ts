@@ -2,6 +2,7 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import { isCompleteTutorReport } from "@/lib/lesson-engine/report-validation";
+import { resolveQuestNodeState } from "@/lib/lesson-engine/quest-map-state";
 import { QUIZ_MAX_ATTEMPTS } from "@/lib/constants/curriculum";
 
 export type EnrolledModuleTopic = { id:number; title:string; orderIndex:number; state:"locked"|"available"|"in_progress"|"completed" };
@@ -25,7 +26,7 @@ export async function getStudentEnrolledModules(studentId:string):Promise<Studen
   const scope=topicIds.length?topicIds:[-1];
   const operational=isOperationalLessonEngineEnabled();
   const [releaseResult,stageResult,submissionResult,reportResult,attemptResult]=await Promise.all([
-    admin.from(operational?"lesson_engine_topic_release_events":"stage3_test_topic_release_events").select("topic_id,release_source,source_ref").eq("student_id",studentId).in("topic_id",scope).eq("release_source","meeting").like("source_ref","tutor:%"),
+    admin.from(operational?"lesson_engine_topic_release_events":"stage3_test_topic_release_events").select("topic_id,release_source,source_ref").eq("student_id",studentId).in("topic_id",scope).eq("release_source","meeting").or("source_ref.like.meeting:%,source_ref.like.tutor:%"),
     admin.from(operational?"lesson_engine_student_topic_stage_progress":"stage3_test_student_topic_stage_progress").select("topic_id,stage_key,status").eq("student_id",studentId).in("topic_id",scope),
     admin.from(operational?"lesson_engine_topic_submissions":"stage3_test_student_topic_submissions").select("topic_id,status").eq("student_id",studentId).in("topic_id",scope),
     admin.from(operational?"session_reports":"stage3_test_session_reports").select("topic_id,status,evaluation,tutor_note,submitted_at").eq("student_id",studentId).in("topic_id",scope),
@@ -39,22 +40,26 @@ export async function getStudentEnrolledModules(studentId:string):Promise<Studen
   const reportTopics=new Set((reportResult.data??[]).filter(isCompleteTutorReport).map(row=>Number(row.topic_id)));
   const attemptsByTopic=new Map<number,number>();
   for (const row of attemptResult.data??[]) { const id=Number(row.topic_id); attemptsByTopic.set(id,(attemptsByTopic.get(id)??0)+1); }
+  const statusByModule=new Map(assignments.map(row=>[String(row.module_id),row.status==="active"?"active" as const:"paused" as const]));
+  const activeModuleIds=new Set((modules??[]).filter(module=>module.is_active===true&&statusByModule.get(String(module.id))==="active").map(module=>Number(module.id)));
   const topicsByModule=new Map<number,EnrolledModuleTopic[]>();
   for (const topic of topicRows) {
-    const id=Number(topic.id); const rows=stagesByTopic.get(id)??[];
+    const id=Number(topic.id); const moduleId=Number(topic.module_id); const rows=stagesByTopic.get(id)??[];
     const required=["brief","materials","practice","check","submission"];
     const requiredComplete=required.every(key=>rows.some(row=>row.stage_key===key&&(row.status==="completed"||row.status==="skipped")));
     const hasSubmission=submitted.has(id); const hasReport=reportTopics.has(id); const attempts=attemptsByTopic.get(id)??0;
-    let state:EnrolledModuleTopic["state"]="locked";
-    if (requiredComplete&&hasReport&&attempts>=QUIZ_MAX_ATTEMPTS) state="completed";
-    else if (released.has(id)) state=rows.length||hasSubmission?"in_progress":"available";
-    const moduleId=Number(topic.module_id); const list=topicsByModule.get(moduleId)??[];
+    const state=resolveQuestNodeState({
+      released: activeModuleIds.has(moduleId)&&released.has(id),
+      stageCount: rows.length,
+      hasSubmission,
+      completed: requiredComplete&&hasSubmission&&hasReport&&attempts>=QUIZ_MAX_ATTEMPTS,
+    });
+    const list=topicsByModule.get(moduleId)??[];
     list.push({id,title:String(topic.title),orderIndex:Number(topic.order_index),state}); topicsByModule.set(moduleId,list);
   }
-  const statusByModule=new Map(assignments.map(row=>[String(row.module_id),row.status==="active"?"active" as const:"paused" as const]));
   return (modules??[]).map(module=>{
     const moduleTopics=topicsByModule.get(Number(module.id))??[];
     const completedCount=moduleTopics.filter(topic=>topic.state==="completed").length;
-    return {id:String(module.id),title:String(module.title),status:module.is_active===true&&statusByModule.get(String(module.id))==="active"?"active":"paused",completedCount,totalTopics:moduleTopics.length,progressPercent:moduleTopics.length?Math.round(completedCount/moduleTopics.length*100):0,topics:moduleTopics};
+    return {id:String(module.id),title:String(module.title),status:activeModuleIds.has(Number(module.id))?"active":"paused",completedCount,totalTopics:moduleTopics.length,progressPercent:moduleTopics.length?Math.round(completedCount/moduleTopics.length*100):0,topics:moduleTopics};
   });
 }

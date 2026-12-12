@@ -1,6 +1,7 @@
 "use client";
 import {useState} from "react";
 import {useRouter} from "next/navigation";
+import { formatJakartaDateTime } from "@/lib/date-format";
 type Props={meetingId:number;meetingStatus:string|null;studentCount:number;finalizedAt:string|null;finalizedByName:string|null;finalizationNote:string;cancelledAt:string|null;cancelledByName:string|null;cancellationReason:string|null};
 type Target="selesai"|"terlewat"|"cancelled";
 export default function MeetingLifecycleManager(props:Props){
@@ -21,8 +22,8 @@ export default function MeetingLifecycleManager(props:Props){
   finally{setBusy(false);}
  }
  return <section className="admin-meeting-lifecycle" style={{marginTop:14}}>
-  {props.finalizedAt?<p className="admin-operations-note">Difinalisasi {new Date(props.finalizedAt).toLocaleString("id-ID")} oleh {props.finalizedByName??"Admin tidak diketahui"}{props.finalizationNote?" · "+props.finalizationNote:""}</p>:null}
-  {props.cancelledAt?<p className="admin-operations-note">Dibatalkan {new Date(props.cancelledAt).toLocaleString("id-ID")} oleh {props.cancelledByName??"Admin tidak diketahui"} · Alasan: {props.cancellationReason||"Tidak tercatat"}</p>:null}
+  {props.finalizedAt?<p className="admin-operations-note">Difinalisasi {formatJakartaDateTime(props.finalizedAt)} oleh {props.finalizedByName??"Admin tidak diketahui"}{props.finalizationNote?" · "+props.finalizationNote:""}</p>:null}
+  {props.cancelledAt?<p className="admin-operations-note">Dibatalkan {formatJakartaDateTime(props.cancelledAt)} oleh {props.cancelledByName??"Admin tidak diketahui"} · Alasan: {props.cancellationReason||"Tidak tercatat"}</p>:null}
   {canChange?<div className="admin-tariff-form">
    <label htmlFor={"meeting-reason-"+props.meetingId}>Alasan / catatan finalisasi (wajib untuk Terlewat dan Dibatalkan)</label>
    <textarea id={"meeting-reason-"+props.meetingId} rows={2} maxLength={500} value={reason} onChange={event=>setReason(event.target.value)} placeholder="Contoh: Tutor berhalangan dan sesi tidak terlaksana." disabled={busy}/>

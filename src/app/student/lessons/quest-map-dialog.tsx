@@ -91,10 +91,21 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
           ) : null}
 
           {selected?.status === "paused" ? (
-            <div className="quest-map-empty">
-              <h3>Modul sedang dijeda</h3>
-              <p>Topik dapat dilihat, tetapi belum bisa dibuka sampai Admin atau Tutor mengaktifkan kembali modul ini.</p>
-            </div>
+            <>
+              <div className="quest-map-empty">
+                <h3>Modul sedang dijeda</h3>
+                <p>Topik dapat dilihat, tetapi belum bisa dibuka sampai Admin atau Tutor mengaktifkan kembali modul ini.</p>
+              </div>
+              {topics.length > 0 ? (
+                <div className="quest-topic-card-grid" role="list" aria-label={`Daftar topik ${selected.title} (dijeda)`}>
+                  {topics.map((topic, index) => (
+                    <div role="listitem" key={topic.id}>
+                      <TopicCard topic={topic} index={index} canNavigate={false} />
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </>
           ) : topics.length === 0 ? (
             <div className="quest-map-empty">
               <h3>Belum ada topik</h3>
