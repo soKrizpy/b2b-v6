@@ -4128,3 +4128,49 @@ html[data-theme][data-mode] body .student-content .student-dashboard-hero .stude
   border-color:#FFFFFF !important;
   color:#172554 !important;
 }
+
+
+/* Student dashboard visual correction — 2026-12-12.
+   Keep this final layer scoped to the Student dashboard and keyed to the
+   active two-mode attribute so legacy theme selectors cannot override it. */
+html[data-mode="light"] body .student-content .student-dashboard-hero {
+  background: linear-gradient(120deg, #4B91F7 0%, #172554 100%) !important;
+  background-color: #172554 !important;
+  color: #FFFFFF !important;
+}
+html[data-mode="dark"] body .student-content .student-dashboard-hero {
+  background: linear-gradient(120deg, #8B70D8 0%, #241638 100%) !important;
+  background-color: #241638 !important;
+  color: #FFFFFF !important;
+}
+html[data-mode] body .student-content .student-dashboard-hero :is(h1, h2, strong, p, small, .student-dashboard-kicker, .student-dashboard-progress > span) {
+  color: rgba(255, 255, 255, .94) !important;
+}
+html[data-mode] body .student-content .student-dashboard-progress {
+  position: relative;
+  isolation: isolate;
+  background: rgba(255, 255, 255, .13) !important;
+  border: 1px solid rgba(255, 255, 255, .34) !important;
+  border-radius: 18px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 10px 28px rgba(15, 23, 42, .12);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+}
+html[data-mode] body .student-content .student-dashboard-progress :is(.v6-progress, .v6-progress-header, .v6-progress-label, .v6-progress-value) {
+  color: rgba(255, 255, 255, .92) !important;
+}
+html[data-mode] body .student-content .student-dashboard-progress :is(.v6-progress-track, .student-dashboard-progress-track) {
+  background: rgba(255, 255, 255, .22) !important;
+  border-color: rgba(255, 255, 255, .24) !important;
+}
+html[data-mode] body .student-content .student-dashboard-progress :is(.v6-progress-fill, .student-dashboard-progress-track span) {
+  background: #FFFFFF !important;
+}
+html[data-mode] body .student-content .student-dashboard-hero .student-dashboard-primary {
+  background: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+  color: #172554 !important;
+}
+html[data-mode="dark"] body .student-content .student-dashboard-hero .student-dashboard-primary {
+  color: #241638 !important;
+}
