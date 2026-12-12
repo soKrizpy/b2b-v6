@@ -45,17 +45,16 @@ Tentukan modul mana yang harus tetap **Active** untuk masing-masing siswa. Modul
 
 | Siswa | Pilihan modul Active | Modul lainnya |
 |---|---|---|
-| Farras Fauzan | Menunggu keputusan | Menjadi Paused setelah disetujui |
-| Hami | Menunggu keputusan | Menjadi Paused setelah disetujui |
-| Nazmi | Menunggu keputusan | Menjadi Paused setelah disetujui |
-| Sarah Maisha | Menunggu keputusan | Menjadi Paused setelah disetujui |
-| Zaky | Menunggu keputusan | Menjadi Paused setelah disetujui |
+| Farras Fauzan | Semua di-pause (`10`, `31` → `paused`) | — |
+| Hami | Semua di-pause (`27`, `30` → `paused`) | — |
+| Nazmi | Semua di-pause (`27`, `30` → `paused`) | — |
+| Sarah Maisha | `10` — BASIC VISUAL WEB — HTML & Struktur Halaman | `31` — CSS & JavaScript → `paused` |
+| Zaky | `30` — Tinkercad 3D Beginner — 16 Topik | `27` — 3D Design Beginner → `paused` |
 
 ## Langkah berikutnya setelah keputusan
-1. Periksa progres/topik, laporan Tutor, dan konteks kelas untuk kedua modul setiap siswa.
-2. Minta konfirmasi final pemilik sebelum perubahan data.
-3. Siapkan transaksi/RPC atomik: aktifkan modul pilihan dan jeda modul lainnya dalam satu transaksi.
-4. Terapkan invariant database satu modul Active per siswa setelah seluruh data lama direkonsiliasi.
-5. Verifikasi hasil dengan SELECT read-only.
+1. ~~Periksa progres/topik, laporan Tutor, dan konteks kelas untuk kedua modul setiap siswa.~~ *(Diperiksa read-only bersama pemilik pada 2026-12-12.)*
+2. ~~Minta konfirmasi final pemilik sebelum perubahan data.~~ *(Disetujui eksplisit oleh pemilik pada 2026-12-12.)*
+3. ~~Terapkan pembaruan status `student_modules` di Supabase SQL Editor.~~ *(Dijalankan oleh pemilik dan dikonfirmasi `0` baris untuk `active_count > 1`.)*
+4. Opsional/terpisah: pertimbangkan transaksi/RPC atomik + unique partial index satu modul Active per siswa jika aturan tunggal hendak dikunci di level database.
 
-**Status: audit selesai; menunggu keputusan pemilik. Tidak ada data yang diubah.**
+**Status: rekonsiliasi selesai & diverifikasi pemilik (2026-12-12); tidak ada lagi siswa dengan >1 modul Active.**
