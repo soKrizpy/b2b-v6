@@ -2144,3 +2144,9 @@ Each student can have at most **one active learning module** at a time. Other as
 - Parent Hub remains the existing /student/parent-hub area within the Student workspace; it inherits the shared Student shell rather than introducing a separate Parent application.
 - Transparency is limited to subtle topbar/surface layering with backdrop blur; avoid glass effects that reduce readability. Use existing content and imagery only; do not add decorative fake metrics or placeholder panels.
 - Presentation-only CSS on preview; no database, Auth, MPIN, role, learning-flow, main, or Production changes.
+
+
+## 2026-12-12 — Student hero gradient endpoint correction
+- Root cause: a legacy generic Student hero rule still used the theme Secondary token as the gradient endpoint, which is yellow. The earlier mode-specific override was not the final/strongest cascade rule.
+- Added a final, higher-specificity Light/Dark hero override at the end of globals.css, explicitly locking Light to #4B91F7 → #172554 and Dark to #8B70D8 → #241638. It no longer references the Secondary token.
+- Hero title/copy and the white CTA receive explicit high-contrast colors. Preview only; verify after the new deployment is READY.
