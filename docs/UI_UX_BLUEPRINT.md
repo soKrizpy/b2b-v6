@@ -141,3 +141,13 @@ The supplied PlayHub screenshot is the shared visual-language reference, adapted
 - The Student welcome hero must not consume the yellow Secondary token as a gradient endpoint.
 - Final Light gradient is fixed to #4B91F7 → #172554. Final Dark gradient is fixed to #8B70D8 → #241638.
 - Keep these mode-specific declarations after legacy theme rules; maintain white hero copy and a white CTA for contrast.
+
+
+## 11. Student dashboard hero and progress surface — 2026-12-12
+
+- The Student welcome hero uses a fixed two-mode gradient: Light \`#4B91F7\` → \`#172554\`; Dark \`#8B70D8\` → \`#241638\`. The hero must not inherit the yellow Secondary token.
+- Hero heading, kicker, supporting copy, and progress labels remain white/high-contrast in both modes.
+- The **Progres Utama** panel is a translucent glass surface in both modes: translucent white fill, subtle white border, blur, and restrained shadow. It must visibly reveal the hero gradient behind it; it must not fall back to an opaque theme surface.
+- The progress track is translucent white and the fill is white. The panel remains readable at 0% and at full progress.
+- These styles are scoped to \`.student-content .student-dashboard-hero\` and the active \`html[data-mode]\` attribute; no dashboard data, enrollment, navigation, or Supabase behavior changes.
+- Acceptance: inspect Light and Dark modes on \`/student\`; confirm the hero gradient endpoints, visible translucency of Progres Utama, readable labels, and white progress track/fill.
