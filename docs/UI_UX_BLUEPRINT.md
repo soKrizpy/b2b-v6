@@ -135,3 +135,9 @@ The supplied PlayHub screenshot is the shared visual-language reference, adapted
 - Preserve mobile bottom navigation and adapt card grids to one column where needed.
 - Keep decorative blur/shadows lightweight, avoid large image dependencies, and do not add a theme/UI library solely for this treatment.
 - Verify Admin, Tutor, Student, and Parent Hub in both appearance modes at desktop and mobile before claiming visual acceptance.
+
+
+### Student hero gradient — cascade guard (2026-12-12)
+- The Student welcome hero must not consume the yellow Secondary token as a gradient endpoint.
+- Final Light gradient is fixed to #4B91F7 → #172554. Final Dark gradient is fixed to #8B70D8 → #241638.
+- Keep these mode-specific declarations after legacy theme rules; maintain white hero copy and a white CTA for contrast.
