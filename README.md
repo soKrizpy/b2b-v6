@@ -2128,3 +2128,10 @@ Keputusan pemilik proyek untuk alur rilis topik Admin/Tutor dan akses siswa:
 ## Student module enrollment rule
 
 Each student can have at most **one active learning module** at a time. Other assigned modules remain enrolled as **paused**; their progress is preserved and they can be activated again later. Admin and Tutor activation uses one atomic server-side operation that pauses the previous active module before enabling the selected module. A database partial unique index protects the rule against concurrent or out-of-band writes.
+
+
+## 2026-12-12 — Student welcome hero gradient
+- Student dashboard welcome panel uses a dedicated two-color gradient: Light Mode transitions from the existing blue `#4B91F7` to navy `#172554`; Dark Mode transitions from the existing purple `#8B70D8` to deep purple `#241638`.
+- The gradient applies only to the welcome hero containing “BITS2BYTES · AREA SISWA”, the student greeting, and its supporting description. Text remains white/high-contrast; the hero action remains a white button.
+- This is a presentation-only CSS change. It does not alter theme selection, student data, navigation, or learning progress.
+- Implemented on `preview`; Production and Supabase are untouched.
