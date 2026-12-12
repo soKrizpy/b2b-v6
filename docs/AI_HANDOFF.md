@@ -2215,3 +2215,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Added disposable PostgreSQL fixture/smoke coverage for switching, pause-all, student isolation, direct-write uniqueness rejection, RPC grants, and inactive-module rejection; CI runs it in an isolated database.
 - No live Supabase schema/data was changed as part of this code preparation. Apply the migration only after Preview CI passes and before deploying code that calls the RPC.
 - CI lookup for documentation-only HEAD 0fc5ae61f92831d23b2190cd7861515fc8bd9742 returned only a successful Vercel status and no GitHub Actions run. The implementation commit on preview must therefore be checked for its own validate, migration-smoke, and e2e results before merge.
+
+
+## 2026-12-12 — PlayHub-inspired workspace visual system (preview)
+- Reference image reviewed: full-page gaming dashboard with a persistent left rail, broad content canvas, grouped white cards, rounded surfaces, soft elevation, compact outline icons, bright blue hero banners, yellow highlight controls, and restrained translucency.
+- Adaptation is intentionally role-aware rather than a literal clone. Admin/Tutor/Student existing shells retain their navigation and real data; Parent Hub remains nested at /student/parent-hub.
+- Shared CSS now styles workspace canvas, sidebar, topbar, nav active/inactive states, icon containers, content spacing, common cards, buttons, theme toggle, and Student hero framing. Existing Light/Dark palette tokens remain the source of truth.
+- Do not add gaming-only elements, fabricated data, fake right-rail widgets, extra libraries, or new Parent authentication. Add secondary panels only when backed by real role-specific data.
+- CSS and related docs are updated on preview; verify responsive layout, contrast, and both appearance modes on the exact resulting deployment before acceptance. No main, Production, Supabase, Auth, or MPIN changes.
