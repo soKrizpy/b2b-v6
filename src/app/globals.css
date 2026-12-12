@@ -4020,3 +4020,89 @@ html[data-mode] .student-content .student-dashboard-hero .student-dashboard-prim
   color: #172554;
 }
 html[data-mode="dark"] .student-content .student-dashboard-hero .student-dashboard-primary { color: #241638; }
+
+
+/* 2026-12-12 PlayHub-inspired workspace visual language.
+   Preserve role IA and data density; restyle shared presentation only. */
+html[data-mode] :is(.admin-shell,.tutor-shell,.student-shell) {
+  background:radial-gradient(ellipse at 88% 0%,color-mix(in srgb,var(--palette-primary) 7%,transparent),transparent 34rem),var(--palette-canvas);
+}
+html[data-mode] :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) {
+  background:color-mix(in srgb,var(--palette-sidebar) 94%,var(--palette-primary) 6%);
+  border-right:1px solid var(--palette-border);
+  box-shadow:8px 0 28px color-mix(in srgb,var(--palette-primary) 5%,transparent);
+}
+html[data-mode] :is(.admin-topbar,.tutor-topbar,.student-topbar) {
+  min-height:76px;background:color-mix(in srgb,var(--palette-sidebar) 88%,transparent);
+  border-bottom:1px solid var(--palette-border);
+  box-shadow:0 5px 20px color-mix(in srgb,var(--palette-primary) 5%,transparent);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+html[data-mode] :is(.admin-content,.tutor-content,.student-content) { background:transparent; }
+html[data-mode] :is(.admin-content,.tutor-content,.student-content) .page {
+  max-width:1440px;padding:clamp(22px,3vw,42px);
+}
+html[data-mode] :is(.admin-nav-label,.tutor-nav-label,.student-nav-label) {
+  color:var(--palette-text-muted);font-size:10px;font-weight:800;letter-spacing:.14em;
+}
+html[data-mode] :is(.admin-sidebar-link,.tutor-sidebar-link,.student-sidebar-link,.workspace-nav-link) {
+  min-height:46px;display:flex;align-items:center;gap:12px;padding:10px 12px;
+  border:1px solid transparent;border-radius:14px;color:var(--palette-text-secondary);
+  transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,transform 150ms ease;
+}
+html[data-mode] :is(.admin-sidebar-link,.tutor-sidebar-link,.student-sidebar-link,.workspace-nav-link) .workspace-nav-icon {
+  display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:11px;
+  background:color-mix(in srgb,var(--palette-primary) 8%,var(--palette-surface));color:var(--palette-primary-end);
+}
+html[data-mode] .workspace-nav-icon svg { width:17px;height:17px; }
+html[data-mode] :is(.admin-sidebar-link,.tutor-sidebar-link,.student-sidebar-link,.workspace-nav-link):hover {
+  background:color-mix(in srgb,var(--palette-primary) 8%,var(--palette-surface));
+  border-color:color-mix(in srgb,var(--palette-primary) 15%,var(--palette-border));color:var(--palette-text);
+}
+html[data-mode] :is(.admin-sidebar-link,.tutor-sidebar-link,.student-sidebar-link,.workspace-nav-link).is-active {
+  background:linear-gradient(100deg,color-mix(in srgb,var(--palette-primary) 16%,var(--palette-surface)),color-mix(in srgb,var(--palette-primary-end) 8%,var(--palette-surface)));
+  border-color:color-mix(in srgb,var(--palette-primary) 24%,var(--palette-border));
+  color:var(--palette-primary-end);box-shadow:0 5px 16px color-mix(in srgb,var(--palette-primary) 9%,transparent);
+}
+html[data-mode] :is(.admin-sidebar-link,.tutor-sidebar-link,.student-sidebar-link,.workspace-nav-link).is-active .workspace-nav-icon {
+  background:linear-gradient(135deg,var(--palette-primary),var(--palette-primary-end));color:#FFFFFF;
+}
+html[data-mode] :is(.admin-sidebar-link,.tutor-sidebar-link,.student-sidebar-link,.workspace-nav-link) :is(strong,small) { color:inherit; }
+html[data-mode] :is(.admin-brand,.tutor-brand,.student-brand) { color:var(--palette-text); }
+html[data-mode] :is(.admin-brand,.tutor-brand,.student-brand) small { color:var(--palette-text-muted); }
+html[data-mode] :is(.admin-topbar-title,.tutor-topbar-title,.student-topbar-title) { color:var(--palette-text); }
+html[data-mode] :is(.admin-content,.tutor-content,.student-content) :is(
+ .mpin-card,.admin-student-row,.admin-operations-metric,.admin-operations-module,.admin-meeting-card,
+ .admin-assignment-form,.admin-assignment-row,.admin-schedule-calendar,.admin-schedule-form-card,
+ .admin-schedule-day-panel,.admin-today-class-card,.admin-lesson-module-card,.admin-topic-form,
+ .tutor-dashboard-metric,.tutor-dashboard-section,.tutor-class-header,.tutor-class-roster,.tutor-report-target,
+ .student-dashboard-stat,.student-dashboard-panel,.student-lessons-module,.student-lessons-empty,
+ .student-lessons-card,.lesson-workspace > header,.lesson-node,.student-parent-hub article,
+ .student-quiz-summary,.student-quiz-panel,.tutor-topic-header,.tutor-topic-node
+) {
+ border-radius:20px;box-shadow:0 8px 24px color-mix(in srgb,var(--palette-primary) 7%,transparent);
+}
+html[data-mode] :is(.admin-content,.tutor-content,.student-content) :is(button,a[class*="button"],.mpin-button,.btn-primary,.btn-secondary) {
+ border-radius:13px;transition:transform 150ms ease,box-shadow 150ms ease,background-color 150ms ease;
+}
+html[data-mode] :is(.admin-content,.tutor-content,.student-content) :is(button,a[class*="button"],.mpin-button,.btn-primary,.btn-secondary):hover:not(:disabled) {
+ box-shadow:0 7px 18px color-mix(in srgb,var(--palette-primary) 15%,transparent);
+}
+html[data-mode] .student-content .student-dashboard-hero {
+ min-height:220px;border:1px solid color-mix(in srgb,#FFFFFF 24%,transparent);
+ border-radius:26px;overflow:hidden;box-shadow:0 14px 30px var(--palette-shadow-brand);
+}
+html[data-mode] .workspace-theme-mode-button {
+ width:42px;height:42px;border-radius:14px;
+ background:color-mix(in srgb,var(--palette-primary) 9%,var(--palette-surface));
+ border:1px solid var(--palette-border);color:var(--palette-primary-end);
+ box-shadow:0 5px 14px color-mix(in srgb,var(--palette-primary) 8%,transparent);
+}
+html[data-mode="dark"] :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) { box-shadow:8px 0 28px rgba(0,0,0,.14); }
+html[data-mode="dark"] :is(.admin-topbar,.tutor-topbar,.student-topbar) {
+ background:color-mix(in srgb,var(--palette-sidebar) 88%,transparent);box-shadow:0 5px 20px rgba(0,0,0,.16);
+}
+@media (max-width:760px) {
+ html[data-mode] :is(.admin-content,.tutor-content,.student-content) .page { padding:18px 14px 28px; }
+ html[data-mode] :is(.admin-topbar,.tutor-topbar,.student-topbar) { min-height:64px; }
+}
