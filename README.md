@@ -1,3 +1,9 @@
+## 2026-12-12 — Kalender Admin mempertahankan tanggal saat pindah bulan (preview)
+
+- Saat tanggal 7 dipilih, navigasi ke bulan sebelum atau sesudahnya tetap memilih tanggal 7.
+- Jika tanggal pilihan tidak tersedia pada bulan tujuan, pilihan dibatasi ke hari terakhir bulan tersebut.
+- Hari pilihan diteruskan melalui parameter navigasi yang divalidasi server-side. Perubahan hanya pada `preview`; tidak ada perubahan data, `main`, atau Production.
+
 # Bits2Bytes v6
 
 > A structured coding-learning platform for children and teenagers, built around **Learn → Practice → Create → Level Up**.
