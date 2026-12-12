@@ -1,3 +1,17 @@
+## 2026-12-12 — Active repository, Vercel, and Supabase verification
+
+- **Authoritative application repository:** `soKrizpy/b2b-v6`. The older `soKrizpy/bits2bytes-v5` repository is not the active deployment source.
+- **Vercel project:** `bits2bytes`, linked to `soKrizpy/b2b-v6`. Branch `preview` supplies Preview; branch `main` supplies Production. No project relink was performed during this verification.
+- **Preview:** latest observed deployment READY; commit `c757761449d95ae38fc7168a39405e1a31ac193d`; https://bits2bytes-56hv4ooyy-sokrizpys-projects.vercel.app.
+- **Production:** latest observed deployment READY; commit `51958700d2478b6c8926bd007ac3374d198f533c`; existing domain https://bits2bytes.vercel.app.
+- **Supabase:** Vercel environment inventory confirms Preview and Production `NEXT_PUBLIC_SUPABASE_URL` point to `https://enfqoofluceqrlcjemfu.supabase.co` (project ref `enfqoofluceqrlcjemfu`). Public keys inspected identify the same ref. Server-side secrets remain masked/managed by Vercel and must never be copied into documentation. The source validates the configured Supabase URL against the approved project.
+- No new Supabase/Vercel project was created; no Vercel relink/domain change, SQL migration, database/Auth/MPIN mutation, or Production deployment was performed as part of this documentation update.
+- **Verification boundary:** READY deployment state and matching environment identifiers do not prove a successful authenticated DB round-trip. Admin, Tutor, and Student login plus key read/write flows still require browser smoke testing on Preview before declaring operational acceptance.
+- **Owner test link:** https://bits2bytes-56hv4ooyy-sokrizpys-projects.vercel.app. Start with `/admin/login` and `/student/login`; `/student` requires an authenticated Student session.
+- Documentation-only status entry; re-check current branch heads and deployment metadata before subsequent changes. No claims are made about unobserved test results.
+
+---
+
 ## 2026-12-12 — Replace four gemstone themes with Light/Dark reference palette (`preview`)
 
 - Owner rejected the four-theme system. Ruby, Sapphire, Amethyst, and Emerald are no longer selectable; do not reintroduce gemstone names, icons, or cycling controls.
