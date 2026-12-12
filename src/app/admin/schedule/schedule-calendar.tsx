@@ -2,9 +2,8 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { ScheduleCalendarEvent, SchedulePerson, ScheduleTopic } from "@/lib/admin/schedule-calendar";
-import { getDefaultSelectedScheduleDate } from "@/lib/admin/schedule-calendar-selection";
 
-type Props = { month: string; initialEditId?: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[] };
+type Props = { month: string; initialSelectedDate: string; initialEditId?: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[] };
 type Draft = { title: string; date: string; time: string; duration: string; tutorId: string; studentIds: string[]; topicId: string; linkUrl: string; seriesCount: string };
 const emptyDraft = (date: string): Draft => ({ title: "", date, time: "09:00", duration: "60", tutorId: "", studentIds: [], topicId: "", linkUrl: "", seriesCount: "1" });
 const dateKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
@@ -13,9 +12,9 @@ const monthLabel = (month: string) => new Intl.DateTimeFormat("id-ID", { month: 
 const statusLabel = (status: string | null) => status === "scheduled" ? "Terjadwal" : status === "selesai" ? "Selesai" : status === "terlewat" ? "Terlewat" : status === "cancelled" ? "Dibatalkan" : status ?? "—";
 const makeLocalDateTime = (date: string, time: string) => new Date(date + "T" + time + ":00+07:00").toISOString();
 
-export default function ScheduleCalendar({ month, initialEditId, events, tutors, students, topics }: Props) {
+export default function ScheduleCalendar({ month, initialSelectedDate, initialEditId, events, tutors, students, topics }: Props) {
   const router = useRouter();
-  const [selectedDate, setSelectedDate] = useState(() => getDefaultSelectedScheduleDate(month));
+  const [selectedDate, setSelectedDate] = useState(() => initialSelectedDate);
   const [editing, setEditing] = useState<ScheduleCalendarEvent | null>(null);
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(selectedDate));
   const [formOpen, setFormOpen] = useState(false);
@@ -39,19 +38,19 @@ export default function ScheduleCalendar({ month, initialEditId, events, tutors,
       cells.push({ date: d.toISOString().slice(0, 10), inMonth: false });
     }
     return cells;
-  }, [month]);
+  }, [month, initialSelectedDate]);
   const todayDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const selectedEvents = events.filter(e => dateKey(e.meetingDate) === selectedDate);
   const shiftMonth = (delta: number) => {
     const [y, m] = month.split("-").map(Number);
     const next = new Date(Date.UTC(y, m - 1 + delta, 1));
-    router.push("/admin/schedule?month=" + next.toISOString().slice(0, 7));
+    router.push("/admin/schedule?month=" + next.toISOString().slice(0, 7) + "&day=" + selectedDate.slice(-2));
   };
   const startCreate = (date = selectedDate) => {
     setEditing(null); setPendingRemove(null); setDraft(emptyDraft(date)); setError(""); setNotice(""); setFormOpen(true);
   };
   useEffect(() => {
-    const nextDate = getDefaultSelectedScheduleDate(month);
+    const nextDate = initialSelectedDate;
     setSelectedDate(nextDate);
     setEditing(null);
     setPendingRemove(null);
