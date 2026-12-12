@@ -13,31 +13,32 @@
 - Use illustrations only when they explain a concept or improve learning.
 - Support ages approximately 6–16 without making the entire product look like a preschool app.
 
-## 2. Three independent design layers
+## 2. Product identity and appearance modes
 1. **Product identity:** Bits2Bytes brand, logo, voice, content tone, educational character.
 2. **Experience/layout:** role-specific navigation, information architecture, typography, spacing, geometry, and interactions.
-3. **Gemstone color theme:** semantic color tokens only.
+3. **Appearance:** exactly two user-selectable color modes: Light and Dark.
 
-Changing a gemstone theme must never change layout, navigation, typography, illustrations, component geometry, information hierarchy, or behavior.
+Appearance changes must never alter layout, navigation, typography, illustrations, component geometry, information hierarchy, or behavior.
 
-## 3. Gemstone themes
-| Gemstone | Suggested accent | Intent |
-|---|---|---|
-| Ruby | `#991B3B` | Confident, focused |
-| Sapphire | `#1D4ED8` | Clear, dependable |
-| Amethyst | `#7C3AED` | Creative, expressive |
-| Emerald | `#047857` | Growth, calm |
+## 3. Two-mode color system
+The current owner-approved reference is the supplied PlayHub HTML design. Its visual direction is adapted to Bits2Bytes rather than copying its gaming-specific layout.
 
-Each palette supports **Light**, **Dark**, and **System** (follows OS appearance): 12 combinations. Sapphire Light is a proposed default, subject to owner confirmation.
+| Mode | Foundation | Primary accent | Secondary highlight |
+|---|---|---|---|
+| Light | Blue-ish page `#F4F7FC`, white surfaces, soft borders | Blue gradient `#4B91F7` → `#2563EB` | Warm yellow `#FACC15` |
+| Dark | Deep purple page `#120E1D`, violet surfaces | Violet gradient `#8B70D8` → `#684AB8` | Warm yellow `#FACC15` |
+
+Reference semantic colors:
+- Light: surface `#FFFFFF`, alternate surface `#F1F5F9`, border `#E5EAF2`, heading `#0F172A`, body `#64748B`, muted `#8A98AB`, primary hover `#1D4ED8`, primary soft `#E7F0FF`, yellow soft `#FFF7CC`.
+- Dark: surface `#1D1830`, alternate surface `#29233D`, border `#382E50`, heading `#F5F1FC`, body `#B2A9C7`, muted `#8D83A5`, primary hover `#785ACB`, primary soft `#332849`, yellow soft `#493C13`.
 
 Implementation contract:
-- CSS custom properties and semantic tokens; do not duplicate component trees/styles.
-- Tokens cover page/surface, raised surface, text/muted text, border, accent/contrast, link, focus, success, warning, danger, and disabled states.
-- Gemstone changes accent tonal scales; status colors retain semantic meaning.
-- Light/Dark/System changes surfaces and text while preserving selected gemstone.
-- Verify accessible contrast and focus in all 12 combinations.
-- Persist preference per account; optional local cache for fast first paint; prevent theme flash.
-- Respect reduced motion. Keep implementation lightweight; avoid heavy theme libraries.
+- Keep a single Light/Dark toggle; remove gemstone selection and all four gemstone identities from active UI.
+- Persist only `light` or `dark` in `bits2bytes-mode`; clear retired `bits2bytes-theme` on load.
+- Use semantic CSS tokens across Admin, Tutor, Student, and Parent Hub. Both modes cover page, sidebar, cards, inputs, text, borders, actions, focus, code, and status states.
+- Primary actions use blue/violet gradient; secondary actions and small category highlights use yellow softly, not as large competing surfaces.
+- Success, warning, and danger retain semantic meaning and sufficient contrast.
+- Respect reduced motion. Keep implementation lightweight; avoid theme libraries and duplicate component trees.
 
 ## 4. Shared layout system
 Desktop: consistent page frame, content widths, shared headers, section spacing, and predictable navigation. Admin uses sidebar + top bar; Tutor uses compact task navigation; Student uses minimal learning navigation; Parent uses simple report navigation.
