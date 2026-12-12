@@ -41,49 +41,19 @@ html[data-theme="light"] {
   --v6-transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
   --v6-transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
 
-  /* Warna netral (kontras >= 4.5:1) */
-  --v6-color-bg: #f4f7fb;
-  --v6-color-surface: #ffffff;
-  --v6-color-surface-muted: #ebf1f8;
-  --v6-color-text: #172033;
-  --v6-color-text-muted: #475569;
-  --v6-color-border: #cbd5e1;
-  --v6-color-border-strong: #94a3b8;
-  --v6-color-focus-ring: #1d4ed8;
-
-  /* Warna utama */
-  --v6-color-primary: #1d4ed8;
-  --v6-color-primary-hover: #1e40af;
-  --v6-color-primary-active: #1e3a8a;
-  --v6-color-on-primary: #ffffff;
-  --v6-color-primary-soft: #dbeafe;
-  --v6-color-primary-text: #1e3a8a;
-
-  /* Warna sekunder */
-  --v6-color-secondary: #0f766e;
-  --v6-color-secondary-hover: #115e59;
-  --v6-color-secondary-active: #134e4a;
-  --v6-color-on-secondary: #ffffff;
-  --v6-color-secondary-soft: #ccfbf1;
-  --v6-color-secondary-text: #115e59;
-
-  /* Warna sukses */
-  --v6-color-success: #15803d;
-  --v6-color-on-success: #ffffff;
-  --v6-color-success-soft: #dcfce7;
-  --v6-color-success-border: #86efac;
-  --v6-color-success-text: #14532d;
-
-  /* Warna semangat (pengganti merah menyala — hangat, ramah anak) */
-  --v6-color-encourage: #b45309;
-  --v6-color-on-encourage: #ffffff;
-  --v6-color-encourage-soft: #fef3c7;
-  --v6-color-encourage-border: #fcd34d;
-  --v6-color-encourage-text: #78350f;
-
-  /* Bintang penilaian */
-  --v6-color-star-filled: #b45309;
-  --v6-color-star-empty: #94a3b8;
+  /* Light mode — blue-ish reference palette */
+  --v6-color-bg:#F4F7FC; --v6-color-surface:#FFFFFF; --v6-color-surface-muted:#F1F5F9;
+  --v6-color-text:#0F172A; --v6-color-text-muted:#64748B;
+  --v6-color-border:#E5EAF2; --v6-color-border-strong:#CBD5E1; --v6-color-focus-ring:#2563EB;
+  --v6-color-primary:#4B91F7; --v6-color-primary-hover:#1D4ED8; --v6-color-primary-active:#1E40AF;
+  --v6-color-on-primary:#FFFFFF; --v6-color-primary-soft:#E7F0FF; --v6-color-primary-text:#2563EB;
+  --v6-color-secondary:#FACC15; --v6-color-secondary-hover:#EAB308; --v6-color-secondary-active:#CA8A04;
+  --v6-color-on-secondary:#0F172A; --v6-color-secondary-soft:#FFF7CC; --v6-color-secondary-text:#0F172A;
+  --v6-color-success:#15803D; --v6-color-on-success:#FFFFFF; --v6-color-success-soft:#DCFCE7;
+  --v6-color-success-border:#86EFAC; --v6-color-success-text:#14532D;
+  --v6-color-encourage:#EAB308; --v6-color-on-encourage:#0F172A; --v6-color-encourage-soft:#FFF7CC;
+  --v6-color-encourage-border:#FACC15; --v6-color-encourage-text:#0F172A;
+  --v6-color-star-filled:#EAB308; --v6-color-star-empty:#94A3B8;
 }
 
 html[data-theme="dark"] {
@@ -93,49 +63,19 @@ html[data-theme="dark"] {
   --v6-shadow-md: 0 10px 26px rgba(2, 6, 23, 0.45);
   --v6-shadow-lg: 0 16px 38px rgba(2, 6, 23, 0.55);
 
-  /* Warna netral dark mode (kontras >= 4.5:1) */
-  --v6-color-bg: #0f172a;
-  --v6-color-surface: #1e293b;
-  --v6-color-surface-muted: #263449;
-  --v6-color-text: #f8fafc;
-  --v6-color-text-muted: #cbd5e1;
-  --v6-color-border: #334155;
-  --v6-color-border-strong: #64748b;
-  --v6-color-focus-ring: #93c5fd;
-
-  /* Warna utama dark mode */
-  --v6-color-primary: #60a5fa;
-  --v6-color-primary-hover: #93c5fd;
-  --v6-color-primary-active: #bfdbfe;
-  --v6-color-on-primary: #0f172a;
-  --v6-color-primary-soft: #1e3a5f;
-  --v6-color-primary-text: #dbeafe;
-
-  /* Warna sekunder dark mode */
-  --v6-color-secondary: #2dd4bf;
-  --v6-color-secondary-hover: #5eead4;
-  --v6-color-secondary-active: #99f6e4;
-  --v6-color-on-secondary: #0f172a;
-  --v6-color-secondary-soft: #134e4a;
-  --v6-color-secondary-text: #ccfbf1;
-
-  /* Warna sukses dark mode */
-  --v6-color-success: #4ade80;
-  --v6-color-on-success: #0f172a;
-  --v6-color-success-soft: #14532d;
-  --v6-color-success-border: #22c55e;
-  --v6-color-success-text: #dcfce7;
-
-  /* Warna semangat dark mode */
-  --v6-color-encourage: #fbbf24;
-  --v6-color-on-encourage: #0f172a;
-  --v6-color-encourage-soft: #451a03;
-  --v6-color-encourage-border: #f59e0b;
-  --v6-color-encourage-text: #fef3c7;
-
-  /* Bintang penilaian dark mode */
-  --v6-color-star-filled: #fbbf24;
-  --v6-color-star-empty: #64748b;
+  /* Dark mode — deep purple reference palette */
+  --v6-color-bg:#120E1D; --v6-color-surface:#1D1830; --v6-color-surface-muted:#29233D;
+  --v6-color-text:#F5F1FC; --v6-color-text-muted:#B2A9C7;
+  --v6-color-border:#382E50; --v6-color-border-strong:#51456B; --v6-color-focus-ring:#B9A5F0;
+  --v6-color-primary:#8B70D8; --v6-color-primary-hover:#785ACB; --v6-color-primary-active:#684AB8;
+  --v6-color-on-primary:#FFFFFF; --v6-color-primary-soft:#332849; --v6-color-primary-text:#E7DDFC;
+  --v6-color-secondary:#FACC15; --v6-color-secondary-hover:#FDE047; --v6-color-secondary-active:#FACC15;
+  --v6-color-on-secondary:#0F172A; --v6-color-secondary-soft:#493C13; --v6-color-secondary-text:#FDE68A;
+  --v6-color-success:#A7E6C0; --v6-color-on-success:#120E1D; --v6-color-success-soft:#183A2C;
+  --v6-color-success-border:#397B5B; --v6-color-success-text:#C9F3D8;
+  --v6-color-encourage:#FACC15; --v6-color-on-encourage:#0F172A; --v6-color-encourage-soft:#493C13;
+  --v6-color-encourage-border:#A98516; --v6-color-encourage-text:#FDE68A;
+  --v6-color-star-filled:#FACC15; --v6-color-star-empty:#8D83A5;
 }
 
 .v6-scope {
