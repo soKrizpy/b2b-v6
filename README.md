@@ -2135,3 +2135,12 @@ Each student can have at most **one active learning module** at a time. Other as
 - The gradient applies only to the welcome hero containing “BITS2BYTES · AREA SISWA”, the student greeting, and its supporting description. Text remains white/high-contrast; the hero action remains a white button.
 - This is a presentation-only CSS change. It does not alter theme selection, student data, navigation, or learning progress.
 - Implemented on `preview`; Production and Supabase are untouched.
+
+
+## 2026-12-12 — PlayHub-inspired workspace visual language
+- The supplied PlayHub screenshot is the visual reference for the shared Bits2Bytes workspace presentation: pale blue/light or deep violet/dark canvas, white/layered surfaces, rounded cards, restrained soft shadows, subtle translucent header treatment, blue/violet gradient primary actions, yellow secondary highlights, and compact line icons.
+- Applied a shared CSS presentation layer to Admin, Tutor, and Student shells: sidebar/topbar surfaces, active navigation treatment, icon containers, content width/spacing, card radii/shadows, button shape/hover feedback, and Student welcome hero framing.
+- Preserve each role's existing information architecture, navigation, authorization, content, and workflows. The screenshot's right-side widgets, game artwork, tournament cards, and promotional banners are not copied as they do not represent Bits2Bytes data.
+- Parent Hub remains the existing /student/parent-hub area within the Student workspace; it inherits the shared Student shell rather than introducing a separate Parent application.
+- Transparency is limited to subtle topbar/surface layering with backdrop blur; avoid glass effects that reduce readability. Use existing content and imagery only; do not add decorative fake metrics or placeholder panels.
+- Presentation-only CSS on preview; no database, Auth, MPIN, role, learning-flow, main, or Production changes.
