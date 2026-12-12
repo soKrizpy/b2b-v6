@@ -1355,6 +1355,15 @@ The owner explicitly wants these to remain **separate design concerns**:
 
 Changing gemstone or lighting preference must not change page structure, navigation, typography, component geometry, content hierarchy, or application behavior. Use semantic design tokens so status colors (success, warning, error, information) remain meaningful and accessible regardless of the selected gemstone.
 
+### Owner decision — two appearance modes only (2026-12-12)
+
+The four gemstone themes (Ruby, Sapphire, Amethyst, Emerald) and the gemstone selector are retired. Bits2Bytes now has exactly two appearance modes:
+
+- **Light:** blue-ish, based on the supplied PlayHub reference. Page `#F4F7FC`, white surfaces, blue gradient accents (`#4B91F7` → `#2563EB`), and restrained yellow highlights (`#FACC15`).
+- **Dark:** purple-ish, with deep violet surfaces (`#120E1D`, `#1D1830`), violet gradient accents (`#8B70D8` → `#684AB8`), and restrained yellow highlights (`#FACC15`).
+
+Only the Light/Dark control remains in workspace headers. The retired `bits2bytes-theme` preference is cleared; `bits2bytes-mode` stores only `light` or `dark`. Existing product identity, role layouts, navigation, content hierarchy, and behavior remain unchanged. Status colors remain semantic and independent of appearance mode.
+
 ### Layout direction — proposal for UI audit and design specification
 
 Use one coherent layout system with role-appropriate information architecture, rather than forcing every role into an identical dashboard:
