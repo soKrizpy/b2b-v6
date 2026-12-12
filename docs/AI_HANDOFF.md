@@ -2179,3 +2179,13 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Fitur hapus/arsip topik dan modul sudah ada di source Preview. Pengujian browser Admin belum dilakukan; jangan menyatakan fitur siap produksi.
 - Belum ada deployment untuk perubahan hapus/arsip pada checkpoint ini. Tidak ada perubahan `main`, Production, atau data Supabase live.
 - Permintaan UI berikutnya: ganti island map Quest Map menjadi kartu topik biasa. Pertahankan semua aturan akses, status, progres, navigasi topik, dan syarat Final Boss.
+
+
+## 2026-12-12 — One-active-module invariant (implementation on preview)
+
+- Read-only live Supabase audit (enfqoofluceqrlcjemfu): student_modules has 27 rows (10 active, 17 paused), and **0 students** currently have more than one active module.
+- Existing database protection was only unique (student_id, module_id); there was no one-active-module-per-student index. Both Admin and Tutor enrollment endpoints previously performed direct upserts, so adding an index alone would reject module switches instead of pausing the prior module.
+- Preview implementation now routes Admin and Tutor activation/pause through public.set_student_module_status, with a per-student transaction advisory lock, previous-active pause, target activation, and rollback as one transaction. Admin pause-all uses the same serialized RPC. A partial unique index is the final database guard.
+- Added disposable PostgreSQL fixture/smoke coverage for switching, pause-all, student isolation, direct-write uniqueness rejection, RPC grants, and inactive-module rejection; CI runs it in an isolated database.
+- No live Supabase schema/data was changed as part of this code preparation. Apply the migration only after Preview CI passes and before deploying code that calls the RPC.
+- CI lookup for documentation-only HEAD 0fc5ae61f92831d23b2190cd7861515fc8bd9742 returned only a successful Vercel status and no GitHub Actions run. The implementation commit on preview must therefore be checked for its own validate, migration-smoke, and e2e results before merge.
