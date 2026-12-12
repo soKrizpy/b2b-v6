@@ -2223,3 +2223,9 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Shared CSS now styles workspace canvas, sidebar, topbar, nav active/inactive states, icon containers, content spacing, common cards, buttons, theme toggle, and Student hero framing. Existing Light/Dark palette tokens remain the source of truth.
 - Do not add gaming-only elements, fabricated data, fake right-rail widgets, extra libraries, or new Parent authentication. Add secondary panels only when backed by real role-specific data.
 - CSS and related docs are updated on preview; verify responsive layout, contrast, and both appearance modes on the exact resulting deployment before acceptance. No main, Production, Supabase, Auth, or MPIN changes.
+
+
+## 2026-12-12 — Student hero yellow-endpoint correction
+- Diagnosed legacy generic hero gradient using Primary → Secondary; Secondary is yellow, causing the yellow endpoint in both modes.
+- Added a final higher-specificity CSS override at the end of globals.css with literal requested endpoint colors and high-contrast text/CTA. Do not reintroduce Secondary token in this hero gradient.
+- Commit: c2733ee4eb4528832828ad3033d5038a0d781e0b on preview. Await Preview READY and visually verify both modes.
