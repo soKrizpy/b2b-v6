@@ -1,3 +1,12 @@
+## 2026-12-12 — Owner decision: replace gemstone themes with two appearance modes
+- [x] Retire Ruby, Sapphire, Amethyst, and Emerald as selectable themes.
+- [x] Keep one appearance control with Light and Dark only.
+- [x] Light follows the supplied blue-ish reference: pale blue page, white surfaces, blue gradient primary, restrained yellow highlights.
+- [x] Dark follows the supplied purple-ish reference: deep violet page/surfaces, violet gradient primary, restrained yellow highlights.
+- [x] Persist only `bits2bytes-mode=light|dark`; clear the legacy `bits2bytes-theme` key.
+- [ ] Verify both modes on Admin, Tutor, Student, Parent Hub, desktop, and mobile in authenticated Preview.
+- **Scope:** visual preference only. No role permissions, learning flows, data, Supabase schema, `main`, or Production changes.
+
 # Bits2Bytes v6 Roadmap
 
 Work sequentially. Each stage requires explicit acceptance criteria and verified results before scope expands.
