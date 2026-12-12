@@ -4002,3 +4002,21 @@ html[data-mode] :is(.admin-content,.tutor-content,.student-content) :is(.mpin-ca
 html[data-mode] .workspace-logout-button { background:var(--danger-tint); border-color:var(--danger); color:var(--danger); }
 .workspace-theme-gem-button { display:none !important; }
 .workspace-theme-mode-button { color:var(--palette-primary-end,var(--accent)); }
+
+
+/* Student welcome hero — blue/navy and purple/deep-purple gradients */
+html[data-mode="light"] .student-content .student-dashboard-hero {
+  background: linear-gradient(120deg, #4B91F7 0%, #172554 100%);
+  color: #FFFFFF;
+}
+html[data-mode="dark"] .student-content .student-dashboard-hero {
+  background: linear-gradient(120deg, #8B70D8 0%, #241638 100%);
+  color: #FFFFFF;
+}
+html[data-mode] .student-content .student-dashboard-hero :is(h1,h2,strong) { color: #FFFFFF; }
+html[data-mode] .student-content .student-dashboard-hero :is(p,.student-dashboard-kicker,.student-dashboard-progress > span,.student-dashboard-progress small) { color: rgba(255,255,255,.88); }
+html[data-mode] .student-content .student-dashboard-hero .student-dashboard-primary {
+  background: #FFFFFF;
+  color: #172554;
+}
+html[data-mode="dark"] .student-content .student-dashboard-hero .student-dashboard-primary { color: #241638; }
