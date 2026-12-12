@@ -8,7 +8,7 @@ export default async function AdminSchedulePage({searchParams}:{searchParams:Pro
  const params=await searchParams;
  const current=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit"}).format(new Date());
  const month=/^\d{4}-(0[1-9]|1[0-2])$/.test(params.month??"")?params.month!:current;
- const requestedDay=/^\\d{1,2}$/.test(params.day??"")?Number(params.day):null;
+ const requestedDay=/^\d{1,2}$/.test(params.day??"")?Number(params.day):null;
  const [year,monthNumber]=month.split("-").map(Number);
  const lastDay=new Date(Date.UTC(year,monthNumber,0)).getUTCDate();
  const today=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Jakarta",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
