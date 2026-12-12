@@ -1578,3 +1578,12 @@ This follow-up extends the Student Quest Map stage. Documentation does not mean 
 - [ ] Jalankan CI pada commit perubahan kartu dan lakukan pemeriksaan visual/interaksi di Preview.
 - [ ] Lanjutkan pengujian browser Admin untuk alur hapus/arsip topik dan modul setelah Preview tersedia.
 - **Catatan memo:** CI sebelumnya untuk fitur hapus/arsip lulus seluruh job pada run `48768484640`; browser acceptance Admin masih pending. Tidak ada deployment, perubahan `main`, Production, atau mutasi Supabase live dalam checkpoint tersebut.
+
+
+## 2026-12-12 — PlayHub-inspired workspace visual direction (Preview)
+- [x] Audit current Admin, Tutor, and Student workspace shells and confirm Parent Hub is currently nested under the Student workspace.
+- [x] Define shared direction: pale-blue Light canvas / deep-violet Dark canvas, layered rounded surfaces, subtle translucent header, soft shadows, compact line icons, blue/violet primary gradients, yellow secondary accents.
+- [x] Apply shared CSS styling to existing workspace shell/navigation/card/button/Student hero primitives without changing route structure or business logic.
+- [ ] Verify the new appearance in authenticated Preview for Admin, Tutor, Student, and Parent Hub in Light and Dark modes, desktop and mobile.
+- [ ] Capture visual regression screenshots and fix any role-specific overflow, contrast, or spacing regressions.
+- **Guardrails:** no fictional right-rail content, no decorative fake metrics, no new Parent auth/shell, and no Production, main, Supabase, Auth, or MPIN changes.
