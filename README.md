@@ -2163,3 +2163,12 @@ Each student can have at most **one active learning module** at a time. Other as
 - This repository/deployment alignment did not create a Supabase project, relink Vercel, change domains, execute migrations, or mutate database/Auth/MPIN data. Environment-variable inventory is not proof that every secret authenticates successfully; perform authenticated smoke tests before release acceptance.
 - Test Preview first: https://bits2bytes-56hv4ooyy-sokrizpys-projects.vercel.app. Useful entry points: `/admin/login`, `/student/login`, and `/student` (requires a valid session).
 - Documentation-only update. No source-code, Supabase, Auth, MPIN, or Production deployment change is intended.
+
+
+## 2026-12-12 — Koreksi visual dashboard siswa (preview)
+
+- Hero dashboard siswa dikunci pada gradasi biru-ke-navy untuk Light Mode (\`#4B91F7\` → \`#172554\`) dan ungu-ke-deep-purple untuk Dark Mode (\`#8B70D8\` → \`#241638\`); tidak mewarisi warna kuning dari token Secondary.
+- Kartu **Progres Utama** menggunakan permukaan glass/transparan pada kedua mode, border putih lembut, backdrop blur, dan track progres transparan dengan indikator putih.
+- Kontras teks hero dan panel progres dijaga tetap putih agar terbaca pada kedua mode.
+- Perubahan hanya menyentuh CSS presentasi dashboard siswa dan dokumentasi. Tidak mengubah logika progres, enrollment, autentikasi, jadwal, maupun database/Supabase.
+- Dikerjakan pada branch \`preview\`; \`main\` dan Production tidak disentuh. Validasi akhir dilakukan setelah Preview deployment tersedia.
