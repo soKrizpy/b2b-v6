@@ -9,8 +9,9 @@
 > A structured coding-learning platform for children and teenagers, built around **Learn → Practice → Create → Level Up**.
 
 **Repository:** https://github.com/soKrizpy/b2b-v6  
-**Existing production domain (legacy; no v6 linkage implied):** https://bits2bytes.vercel.app  
-**Status:** Repository v6 telah ditetapkan sebagai sumber kerja utama. `main` adalah baseline awal dan branch `preview` dibuat dari `main` untuk pengembangan. Belum ada hasil CI atau deployment yang diverifikasi untuk baseline v6. Lihat `docs/AI_HANDOFF.md` untuk status v6 terkini; catatan v5 di bawah dipertahankan sebagai arsip historis, bukan bukti status v6.
+**Production domain:** https://bits2bytes.vercel.app  
+**Vercel project:** `bits2bytes` (existing project; Git source `soKrizpy/b2b-v6`).  
+**Status (2026-12-12):** `b2b-v6` is the active source for both Preview (`preview`) and Production (`main`). Latest observed Preview deployment is READY at https://bits2bytes-56hv4ooyy-sokrizpys-projects.vercel.app; latest observed Production deployment is READY and serves the existing domain. Both environments point to the existing Supabase project `enfqoofluceqrlcjemfu`. This status records observed deployment metadata and environment configuration; it is not a substitute for authenticated browser or end-to-end acceptance. See `docs/AI_HANDOFF.md`. The v5 records below are historical archive only.
 ## 2026-12-12 — Penyempurnaan visual kalender Admin dan dashboard Tutor (preview)
 
 - **Admin:** tanggal dari bulan sekitar tetap terlihat dengan warna netral; hari ini memiliki penanda tersendiri; tanggal dengan jadwal memakai warna aksen dan badge jumlah kelas; navigasi bulan dibuat lebih kontras.
@@ -2150,3 +2151,15 @@ Each student can have at most **one active learning module** at a time. Other as
 - Root cause: a legacy generic Student hero rule still used the theme Secondary token as the gradient endpoint, which is yellow. The earlier mode-specific override was not the final/strongest cascade rule.
 - Added a final, higher-specificity Light/Dark hero override at the end of globals.css, explicitly locking Light to #4B91F7 → #172554 and Dark to #8B70D8 → #241638. It no longer references the Secondary token.
 - Hero title/copy and the white CTA receive explicit high-contrast colors. Preview only; verify after the new deployment is READY.
+
+
+## 2026-12-12 — Active repository and infrastructure status
+
+- Active application repository: `soKrizpy/b2b-v6`; do not use `bits2bytes-v5` as the deployment source.
+- Existing Vercel project: `bits2bytes`, linked to `soKrizpy/b2b-v6`. Preview tracks branch `preview`; Production tracks branch `main`.
+- Latest observed Preview deployment: READY, commit `c757761449d95ae38fc7168a39405e1a31ac193d`; URL: https://bits2bytes-56hv4ooyy-sokrizpys-projects.vercel.app.
+- Latest observed Production deployment: READY, commit `51958700d2478b6c8926bd007ac3374d198f533c`; existing domain remains https://bits2bytes.vercel.app.
+- Both Preview and Production `NEXT_PUBLIC_SUPABASE_URL` values point to the approved existing project `https://enfqoofluceqrlcjemfu.supabase.co`. Existing public Supabase keys also identify that same project. Server secrets remain Vercel-managed and are not copied into Git or documentation.
+- This repository/deployment alignment did not create a Supabase project, relink Vercel, change domains, execute migrations, or mutate database/Auth/MPIN data. Environment-variable inventory is not proof that every secret authenticates successfully; perform authenticated smoke tests before release acceptance.
+- Test Preview first: https://bits2bytes-56hv4ooyy-sokrizpys-projects.vercel.app. Useful entry points: `/admin/login`, `/student/login`, and `/student` (requires a valid session).
+- Documentation-only update. No source-code, Supabase, Auth, MPIN, or Production deployment change is intended.
