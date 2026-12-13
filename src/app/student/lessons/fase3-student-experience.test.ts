@@ -292,6 +292,9 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("6. Kirim tugas");
     expect(html).toContain("✓ Selesai");
     expect(html).toContain("Langkah berikutnya");
+    expect(html).toContain("lesson-slide-mode");
+    expect(html).toContain("lesson-slide-card");
+    expect(html).toContain("lesson-slide-actions");
   });
 
   it("derives Final Boss as the next step when all 16 topics are completed", () => {
