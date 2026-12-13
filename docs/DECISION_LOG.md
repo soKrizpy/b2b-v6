@@ -293,3 +293,13 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Menambahkan `docs/v6/TESTING_AND_E2E_POLICY.md` sebagai kontrak pengujian lintas-agent: cakupan E2E relevan, Playwright, verifikasi CI pada commit Preview yang tepat, penanganan kegagalan, klasifikasi PASS/FAIL/SKIPPED/BLOCKED, dan format laporan akhir.
 - `AGENTS.md` mewajibkan setiap agent membaca dan mengikuti kebijakan ini; README menautkannya di peta dokumentasi.
 - Berlaku untuk pekerjaan berikutnya. Tidak mengubah source aplikasi, workflow CI, konfigurasi/secret, Supabase, data, `main`, atau Production.
+
+
+## 2026-12-13 — Isolasi target dan bukti visual E2E terautentikasi
+
+- Pemilik mengonfirmasi Joni adalah akun dummy dan mengizinkan alur uji lintas-role menggunakan Student Joni, Tutor, dan Admin dengan target Joni.
+- Skenario Tutor harus memilih kartu laporan yang heading siswanya cocok dengan nama Joni; tidak boleh memilih target pertama dari daftar gabungan.
+- Skenario merekam dashboard Student, Quest Map, Tutor, dan Admin pada viewport 1280px dan 390px serta memeriksa horizontal overflow.
+- Playwright report dan screenshot diunggah sebagai GitHub Actions artifact selama 7 hari.
+- Test boleh memutasi progres, submission, laporan/review, dan percobaan Quiz milik Joni saja. Data siswa lain, Supabase/Auth/MPIN, main, dan Production berada di luar cakupan.
+- Hasil test harus mengikuti run CI pada SHA preview terbaru. Penambahan screenshot atau tersedianya GitHub Secrets bukan pengganti hasil PASS.
