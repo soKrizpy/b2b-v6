@@ -68,7 +68,7 @@ export default function TutorScheduleCardActions(props: Props) {
   return <div className="tutor-dashboard-class-buttons">
     {props.linkUrl
       ? <a className="mpin-button" href={props.linkUrl} target="_blank" rel="noopener noreferrer">Masuk</a>
-      : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Link pertemuan belum ditambahkan">Masuk</button>}
+      : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Link kelas belum ditambahkan">Masuk</button>}
     {props.topicId
       ? <button type="button" className="mpin-button mpin-button-secondary" onClick={() => void openTopic()} disabled={opening}>{opening ? "Membuka topik..." : "Buka topik"}</button>
       : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Topik belum dipilih">Buka topik</button>}
@@ -77,7 +77,7 @@ export default function TutorScheduleCardActions(props: Props) {
       <button type="button" className="mpin-button mpin-button-secondary" onClick={() => void remove()} disabled={busy}>
         {busy ? "Menghapus..." : "Hapus"}
       </button>
-    </> : <small className="admin-operations-note">Edit/hapus terkunci setelah presensi atau sesi selesai.</small>}
+    </> : <small className="admin-operations-note">Jadwal tidak bisa diubah atau dihapus setelah presensi dicatat atau sesi selesai.</small>}
     {topicError ? <p className="mpin-error" role="alert">{topicError}</p> : null}
     {error ? <p className="mpin-error" role="alert">{error}</p> : null}
   </div>;

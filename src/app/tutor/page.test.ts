@@ -92,7 +92,7 @@ describe("Tutor dashboard server-page authorization and schedule", () => {
     expect(rendered).toContain("Siswa yang perlu dinilai");
     expect(rendered).toContain("Joni");
     expect(rendered).toContain("TutorScheduleCardActions");
-    expect(rendered).toContain("Submit Laporan · Joni");
+    expect(rendered).toContain("Buat Laporan · Joni");
     expect(rendered).toContain("Nilai Sekarang");
     expect(rendered).toContain("/tutor/reports/42/student-1");
     expect(rendered).not.toContain("/tutor/reports?meetingId=42");
