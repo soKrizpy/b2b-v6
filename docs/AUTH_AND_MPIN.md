@@ -2,6 +2,15 @@
 
 > Security and migration decisions in this document were recorded during the v5 predecessor work. Preserve them as historical context, but verify current v6 code, schema, flags, and owner approvals before performing any operation.
 
+## Current v6 session refresh requirements (2026-12-13)
+
+- Supabase Auth sessions use the existing `@supabase/ssr` cookie flow. Never manually read, log, copy, expose, or mutate access/refresh token values.
+- The request middleware must cover both protected role pages and their protected API prefixes (`/api/admin/:path*`, `/api/tutor/:path*`, `/api/student/:path*`). It refreshes the session once per request and forwards updated cookies to the downstream Route Handler and browser response.
+- When `@supabase/ssr` supplies cache headers alongside rotated cookies, apply them to the response (including `Cache-Control: private, no-store`) so a CDN cannot cache another user's session.
+- Distinguish authentication failure (HTTP 401; ask the user to sign in again) from authorization failure (HTTP 403; authenticated identity does not have the required trusted `profiles.role`). Never display an expired session as an Admin-role denial.
+- Supabase's current SSR troubleshooting guidance notes that invalid refresh tokens commonly indicate a stale token reaching the server. Re-authentication is the recovery path; do not weaken role checks, RLS, or database RPC permissions to hide the failure.
+- This operational hardening does not authorize changes to Auth users, existing sessions, MPINs, database schema/data, or Supabase project settings.
+
 ## Critical invariant
 Student login uses an application-level **six-digit MPIN**. Do not silently replace this with a Supabase Auth password, random code, or a different credential model.
 
