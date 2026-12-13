@@ -18,6 +18,57 @@ const hasFullE2ECredentials = Boolean(
     ADMIN_PASSWORD,
 );
 
+
+/**
+ * Detects Auth rejection before waiting for a redirect and clears credentials
+ * before Playwright captures failure context (which includes input values).
+ */
+async function loginAsStaff(
+  page: Page,
+  email: string,
+  password: string,
+  destination: "/tutor" | "/admin",
+) {
+  await page.goto("/?tab=staff");
+  const emailInput = page.getByLabel("Email Tutor / Admin");
+  const passwordInput = page.getByRole("textbox", { name: "Kata sandi" });
+  await emailInput.fill(email);
+  await passwordInput.fill(password);
+  await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
+
+  let outcome: "success" | "rejected";
+  try {
+    const result = await page.waitForFunction(
+      (expectedDestination) => {
+        const pathname = window.location.pathname;
+        if (pathname === expectedDestination || pathname.startsWith(`${expectedDestination}/`)) {
+          return "success";
+        }
+        const alert = document.querySelector(".v6-form [role='alert']");
+        return alert?.textContent?.trim() ? "rejected" : false;
+      },
+      destination,
+      { timeout: 30_000 },
+    );
+    outcome = await result.jsonValue() as "success" | "rejected";
+  } catch {
+    await emailInput.fill("");
+    await passwordInput.fill("");
+    throw new Error(
+      `Login staff tidak mencapai ${destination} dalam 30 detik. Kolom kredensial sudah dikosongkan sebelum artefak kegagalan dibuat.`,
+    );
+  }
+
+  if (outcome === "rejected") {
+    const message = await page.locator(".v6-form [role='alert']").innerText();
+    await emailInput.fill("");
+    await passwordInput.fill("");
+    throw new Error(
+      `Login staff ditolak sebelum sesi dibuat: ${message}. Kolom kredensial sudah dikosongkan sebelum artefak kegagalan dibuat.`,
+    );
+  }
+}
+
 async function signOutViaBrowser(page: Page) {
   const logoutButton = page.getByRole("button", { name: /keluar/i });
   if (await logoutButton.count()) {
@@ -102,11 +153,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // 1. Tutor merilis topik secara eksplisit hanya untuk Joni sebelum sesi belajar.
     // Ambil meeting dari kartu laporan Joni agar meeting/topic/enrollment sudah memenuhi
     // syarat laporan; jangan memakai tombol batch "Buka topik" yang merilis ke seluruh kelas.
-    await page.goto("/?tab=staff");
-    await page.getByLabel("Email Tutor / Admin").fill(TUTOR_EMAIL);
-    await page.getByRole("textbox", { name: "Kata sandi" }).fill(TUTOR_PASSWORD);
-    await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
-    await page.waitForURL(/\/tutor(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
+    await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
     await page.goto("/tutor/reports");
     const preflightJoniCard = page
       .locator(".tutor-report-target")
@@ -137,12 +184,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     // 2. Admin membuka satu topik secara manual untuk Joni. Tutor tetap hanya
     // merilis topik yang melekat pada meeting dan peserta meeting tersebut.
-    await page.goto("/?tab=staff");
-    await page.getByLabel("Email Tutor / Admin").fill(ADMIN_EMAIL);
-    await page.getByRole("textbox", { name: "Kata sandi" }).fill(ADMIN_PASSWORD);
-    // UI memakai satu form Tutor/Admin; role ditentukan oleh profil setelah autentikasi.
-    await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
-    await page.waitForURL(/\/admin(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
+    // Satu form Tutor/Admin; kredensial dibersihkan bila autentikasi ditolak.
+    await loginAsStaff(page, ADMIN_EMAIL, ADMIN_PASSWORD, "/admin");
     await page.goto(`/admin/students/${joniStudentId}/topics`);
     const adminTopicRow = TARGET_TOPIC_ID
       ? page.locator(`[data-topic-id="${TARGET_TOPIC_ID}"]`)
@@ -232,11 +275,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await signOutViaBrowser(page);
 
     // 5. Tutor login dan screenshot dashboard. Semua tindakan laporan wajib memilih kartu Joni.
-    await page.goto("/?tab=staff");
-    await page.getByLabel("Email Tutor / Admin").fill(TUTOR_EMAIL);
-    await page.getByRole("textbox", { name: "Kata sandi" }).fill(TUTOR_PASSWORD);
-    await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
-    await page.waitForURL(/\/tutor(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
+    await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
     await captureResponsiveScreenshots(page, testInfo, "tutor-dashboard");
 
