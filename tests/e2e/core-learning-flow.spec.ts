@@ -110,7 +110,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     // 2. Dokumentasikan Quest Map Joni, lalu pilih topik aktif untuk alur belajar.
     await page.goto("/student/lessons");
-    await expect(page.getByRole("heading", { name: "Quest Map" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Quest Map" })).toBeVisible();
     await captureResponsiveScreenshots(page, testInfo, "student-quest-map");
 
     let topicPath = TARGET_TOPIC_ID ? `/student/lessons/${TARGET_TOPIC_ID}` : "";
