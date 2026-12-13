@@ -7,6 +7,7 @@ const TUTOR_PASSWORD = process.env.E2E_TUTOR_PASSWORD?.trim() ?? "";
 const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL?.trim() ?? "";
 const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD?.trim() ?? "";
 const TARGET_TOPIC_ID = process.env.E2E_TOPIC_ID?.trim() ?? "";
+const E2E_BASE_URL = process.env.E2E_BASE_URL?.trim() ?? "";
 
 const hasFullE2ECredentials = Boolean(
   STUDENT_PHONE &&
@@ -93,13 +94,18 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
   );
 
   test("alur belajar Joni, Tutor, dan Admin berjalan end-to-end serta menyimpan screenshot responsif", async ({ page }, testInfo) => {
-    // 1. Login siswa dummy Joni dan dokumentasikan dashboard.
+    // Lindungi akun/data Production: E2E_BASE_URL tidak boleh menunjuk domain Production.
+    if (E2E_BASE_URL) {
+      expect(new URL(E2E_BASE_URL).hostname.toLowerCase()).not.toBe("bits2bytes.vercel.app");
+    }
+
+    // 1. Login siswa dummy Joni dan pastikan kredensial memang mengarah ke Joni.
     await page.goto("/");
     await page.getByLabel("Nomor WhatsApp").fill(STUDENT_PHONE);
     await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
     await page.waitForURL(/\/student/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,\\s*Joni\\b/i);
     await captureResponsiveScreenshots(page, testInfo, "student-dashboard");
 
     // 2. Dokumentasikan Quest Map Joni, lalu pilih topik aktif untuk alur belajar.
