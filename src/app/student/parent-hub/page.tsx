@@ -200,7 +200,7 @@ export default async function StudentParentHubPage() {
 
                 {topic.attemptHistory.length > 0 && (
                   <div style={{ marginTop: 12 }}>
-                    <strong style={{ fontSize: 13 }}>Riwayat Quiz</strong>
+                    <strong style={{ fontSize: 13 }}>Riwayat Kuis</strong>
                     <ul style={{ margin: "6px 0" }}>
                       {topic.attemptHistory.map((attempt) => (
                         <li key={attempt.attemptNumber}>Percobaan {attempt.attemptNumber}: {attempt.score}/100</li>

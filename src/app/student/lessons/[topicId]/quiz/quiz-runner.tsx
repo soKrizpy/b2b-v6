@@ -123,7 +123,7 @@ export default function QuizRunner({
       setBestScore(Number(data.bestScore));
       setFeedbackToken(data.nextFeedbackToken ?? null);
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Yuk coba selesaikan Quiz sekali lagi.");
+      setMessage(error instanceof Error ? error.message : "Yuk coba selesaikan Kuis sekali lagi.");
     } finally {
       setBusy(false);
     }
@@ -153,7 +153,7 @@ export default function QuizRunner({
         ← Kembali ke Peta Petualangan
       </Link>
       <header className="student-quiz-header">
-        <p className="mpin-eyebrow">BITS2BYTES · QUIZ FORMAL</p>
+        <p className="mpin-eyebrow">BITS2BYTES · KUIS RESMI</p>
         <h1 style={{ fontSize: 28, margin: "6px 0" }}>{topic.title}</h1>
         <p style={{ opacity: 0.78 }}>
           {QUIZ_QUESTION_COUNT} pertanyaan · Satu per satu · Maksimal {QUIZ_MAX_ATTEMPTS} kesempatan.
@@ -192,7 +192,7 @@ export default function QuizRunner({
             Nilai terbaikmu saat ini: <strong>{bestScore}/100</strong>.{" "}
             {result.score >= 80
               ? "Hebat sekali! Pemahamanmu sudah sangat mantap."
-              : "Bagus! Kamu sudah berani mencoba dan menyelesaikan Quiz."}
+              : "Bagus! Kamu sudah berani mencoba dan menyelesaikan Kuis."}
           </p>
           <h3>Ringkasan pembahasan</h3>
           <p>Setiap jawaban dan penjelasan sudah ditampilkan langsung setelah kamu mengirimkannya.</p>
@@ -213,7 +213,7 @@ export default function QuizRunner({
         </section>
       ) : attemptCount >= QUIZ_MAX_ATTEMPTS ? (
         <section className="student-quiz-panel" style={panel}>
-          <h2>Kesempatan Quiz sudah selesai</h2>
+          <h2>Kesempatan Kuis sudah selesai</h2>
           <p>
             Nilai terbaikmu adalah <strong>{bestScore}/100</strong>. Hebat sudah menuntaskan evaluasi topik ini! Kamu
             tetap dapat membuka kembali materi untuk belajar ulang.
@@ -260,7 +260,7 @@ export default function QuizRunner({
           <button type="button" style={button} onClick={goToNextQuestion}>
             {questionIndex < QUIZ_QUESTION_COUNT - 1
               ? "Lanjut ke pertanyaan berikutnya →"
-              : "Lihat penyelesaian Quiz →"}
+              : "Lihat penyelesaian Kuis →"}
           </button>
         </section>
       ) : allQuestionsAnswered ? (
@@ -280,7 +280,7 @@ export default function QuizRunner({
             disabled={busy}
             onClick={finishQuiz}
           >
-            {busy ? "Menyimpan hasil..." : "Selesaikan Quiz"}
+            {busy ? "Menyimpan hasil..." : "Selesaikan Kuis"}
           </button>
         </section>
       ) : currentQuestion ? (

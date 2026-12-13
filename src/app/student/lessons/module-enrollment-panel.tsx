@@ -18,7 +18,7 @@ export default function ModuleEnrollmentPanel({ modules }: { modules: StudentEnr
     <section className="quest-module-panel" aria-labelledby="quest-module-panel-title">
       <div className="quest-module-panel-heading">
         <div>
-          <p className="mpin-eyebrow">DAFTAR ENROLLMENT</p>
+          <p className="mpin-eyebrow">DAFTAR MODUL</p>
           <h2 id="quest-module-panel-title">Modul Saya</h2>
           <p>Semua modul yang ditugaskan untukmu, beserta status dan progresnya.</p>
         </div>
@@ -128,7 +128,7 @@ export default function ModuleEnrollmentPanel({ modules }: { modules: StudentEnr
                         );
                       })
                     ) : (
-                      <div className="module-topics-empty">Belum ada topik terbit pada modul ini.</div>
+                      <div className="module-topics-empty">Belum ada topik tersedia di modul ini.</div>
                     )}
                   </div>
                 </div>
