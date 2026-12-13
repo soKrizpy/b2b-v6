@@ -112,3 +112,10 @@
 - Vercel environment inventory confirms both environments' public Supabase URL targets the existing approved project `enfqoofluceqrlcjemfu`. Do not create or relink a Supabase project. Server secrets remain managed by Vercel.
 - No branch replacement, force-push, Vercel project relink, domain change, SQL migration, database/Auth/MPIN mutation, or Production deployment was performed in this verification.
 - Deployment READY and environment-variable identity are configuration checks only. Authenticated Admin/Tutor/Student browser smoke tests and live database round-trip checks remain required before operational acceptance.
+
+## 2026-12-13 — Editorial standard pilot: Begin to Scratch topic 1
+
+- Rebuild the curriculum incrementally, starting with topic 1. Topic 1 must demonstrate the content standard before that standard is applied to topics 2–16.
+- Count only authored learning nodes (materials + practice) toward the 10–20 node requirement; Brief, Check, Challenge, and Submission are workflow stages, not learning nodes.
+- The topic 1 pilot uses 4 materials + 8 practices (12 learning nodes), including a complete Scratch block sequence, testable practice, explicit Uji dan Perbaiki, and symptom-based debugging.
+- Owner review of the student-facing Preview content is required before using this as the approved template for subsequent topics.
