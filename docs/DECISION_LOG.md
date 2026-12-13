@@ -334,3 +334,13 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Regresi unit test memastikan query tidak lagi mensyaratkan prefix source_ref. Source/test/docs hanya di preview; tidak ada migrasi, mutasi Supabase, perubahan Auth/MPIN, main, atau Production.
 - CI baru wajib membuktikan akses langsung Workspace Joni berhasil sebelum dinyatakan selesai.
 
+
+
+## 2026-12-14 — Urutan E2E untuk menguji Admin dan Tutor release
+
+- CI #516 mengungkap bahwa UI Admin menghitung status release dari kedua sumber, `meeting` dan `admin_release`. Jika Tutor membuka topik terlebih dahulu, topik langsung ditampilkan **Terbuka** dan aksi Admin tidak lagi tersedia. Ini perilaku UI yang konsisten dengan status akses gabungan, bukan alasan untuk melemahkan assertion Admin.
+- Keputusan pengujian: temukan meeting dan student ID Joni terlebih dahulu tanpa melakukan mutasi Tutor; jalankan Admin release saat topik masih terkunci; baru jalankan Tutor release yang terikat pada meeting dan student ID Joni.
+- Setelah Admin release, Student harus melihat link Quest Map untuk ID topik yang sama dan berhasil membuka Workspace. Test tidak boleh diam-diam mengganti target ke topik lain setelah aksi Admin.
+- Implementasi E2E: `844f648b336447dbe8aee16feb6939bd59816242`. Status CI untuk commit ini belum dikonfirmasi pada saat keputusan dicatat; hasilnya tetap **PENDING**, bukan PASS.
+- Sesuai instruksi pemilik, jangan jalankan build atau deploy manual. Tidak ada perubahan database/Supabase, Auth/MPIN, `main`, Production, atau data siswa selain akun dummy Joni yang memang diizinkan untuk E2E.
+
