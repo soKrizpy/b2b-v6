@@ -1,3 +1,11 @@
+## 2026-12-13 — Begin to Scratch topic 1 rebuild checkpoint
+
+- Owner approved rebuilding the module gradually, starting with topic 1 only. The first authored revision is **Kucing Berjalan** in src/lib/lesson-engine/begin-to-scratch-steps.ts.
+- Topic 1 now contains 4 materials + 8 practices = 12 real learning nodes. It teaches Stage/sprite coordinates, the relevant Motion/Events/Control/Looks blocks, repeated movement, edge bounce, left-right rotation, and costume animation.
+- Practice sequence includes preparation, initial position, a single movement experiment, forever loop, bounce/animation, complete script, explicit Uji dan Perbaiki, and symptom-based debugging.
+- Automated test expectations were adjusted specifically for topic 1; topics 2–16 are intentionally untouched. Next: run CI and review the actual Student Workspace on Preview with the owner before treating this as the quality template for topic 2 onward.
+- Do not alter shared Supabase content/data, main, Production, or unrelated topics as part of this staged content work.
+
 ## 2026-12-13 — Protected API session refresh hardening (`preview`)
 
 - Root-cause evidence from the prior Production incident: Supabase Auth logs repeatedly returned `refresh_token_not_found` for browser-originated refresh requests. Re-login restored the Admin schedule update. This supports a stale/rotated browser refresh token as the immediate cause; it does not prove a single underlying race mechanism.
