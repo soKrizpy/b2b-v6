@@ -106,7 +106,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByLabel("Email Tutor / Admin").fill(TUTOR_EMAIL);
     await page.getByRole("textbox", { name: "Kata sandi" }).fill(TUTOR_PASSWORD);
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
-    await page.waitForURL(/\/tutor/);
+    await page.waitForURL(/\/tutor(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
     await page.goto("/tutor/reports");
     const preflightJoniCard = page
       .locator(".tutor-report-target")
@@ -142,7 +142,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByRole("textbox", { name: "Kata sandi" }).fill(ADMIN_PASSWORD);
     // UI memakai satu form Tutor/Admin; role ditentukan oleh profil setelah autentikasi.
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
-    await page.waitForURL(/\/admin/);
+    await page.waitForURL(/\/admin(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
     await page.goto(`/admin/students/${joniStudentId}/topics`);
     const adminTopicRow = TARGET_TOPIC_ID
       ? page.locator(`[data-topic-id="${TARGET_TOPIC_ID}"]`)
@@ -236,7 +236,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByLabel("Email Tutor / Admin").fill(TUTOR_EMAIL);
     await page.getByRole("textbox", { name: "Kata sandi" }).fill(TUTOR_PASSWORD);
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
-    await page.waitForURL(/\/tutor/);
+    await page.waitForURL(/\/tutor(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
     await captureResponsiveScreenshots(page, testInfo, "tutor-dashboard");
 
@@ -329,7 +329,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByLabel("Email Tutor / Admin").fill(ADMIN_EMAIL);
     await page.getByRole("textbox", { name: "Kata sandi" }).fill(ADMIN_PASSWORD);
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
-    await page.waitForURL(/\/admin/);
+    await page.waitForURL(/\/admin(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
 
     await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();
     await expect(page.getByText("Siswa aktif")).toBeVisible();
