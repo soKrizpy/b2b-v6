@@ -2359,3 +2359,9 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - API submit laporan tidak boleh menolak berdasarkan status submission/proyek. Validasi draft, lima rating, Catatan Tutor, autentikasi, kepemilikan sesi, dan penyimpanan laporan tetap berlaku.
 - Gerbang Quiz Formal tetap terpisah dan tidak diubah: status proyek dan laporan yang sudah terkirim tetap dinilai sesuai aturan Lesson Engine yang berlaku. Perubahan ini tidak membuka Quiz otomatis.
 - Tidak ada perubahan schema, data, Auth/MPIN, tabel proyek, ataupun deployment Production.
+
+
+## 2026-12-13 — Koreksi regresi unit test label login (preview)
+- CI run #444 menemukan tiga assertion pada `src/app/page.test.ts` yang masih mengharapkan label **Staf** setelah UI publik diselaraskan menjadi **Tutor**.
+- Assertion dan deskripsi test diperbarui ke label **Tutor**. Ini koreksi kontrak test, bukan perubahan alur autentikasi.
+- Run #444: `migration-smoke` lulus; `validate` gagal pada unit test label lama; E2E masih berjalan saat catatan dibuat. CI baru pada commit dokumentasi/test berikutnya harus lulus seluruh job sebelum merge.
