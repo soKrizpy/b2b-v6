@@ -145,7 +145,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.goto(`/admin/students/${joniStudentId}/topics`);
     const adminTopicRow = TARGET_TOPIC_ID
       ? page.locator(`[data-topic-id="${TARGET_TOPIC_ID}"]`)
-      : page.locator(".admin-student-module-row").filter({ has: page.getByRole("button", { name: "Buka Topik" }) }).first();
+      : page.locator(".admin-student-module-row").filter({ has: page.locator('button:has-text("Buka Topik")') }).first();
     await expect(adminTopicRow, "Admin harus melihat topik terbit pada modul aktif Joni").toBeVisible();
     const adminReleasedTopicId = await adminTopicRow.getAttribute("data-topic-id");
     const adminUnlockButton = adminTopicRow.getByRole("button", { name: /Buka Topik|Terbuka/ });
