@@ -74,7 +74,6 @@ describe("getReleasedBeginToScratchTopicIds", () => {
       ["eq", "student_id", "student-a"],
       ["in", "topic_id", [101, 102]],
       ["in", "release_source", ["meeting", "admin_release"]],
-      ["or", "source_ref.like.meeting:%,source_ref.like.tutor:%,source_ref.like.admin:%"],
     ]));
   });
 
@@ -85,9 +84,7 @@ describe("getReleasedBeginToScratchTopicIds", () => {
 
     const releaseQuery = mocks.queries.find((entry) => entry.table === "stage3_test_topic_release_events");
     expect(releaseQuery?.calls).toContainEqual(["in", "release_source", ["meeting", "admin_release"]]);
-    expect(releaseQuery?.calls).toContainEqual([
-      "or", "source_ref.like.meeting:%,source_ref.like.tutor:%,source_ref.like.admin:%",
-    ]);
+    expect(releaseQuery?.calls.some(([method]) => method === "or")).toBe(false);
   });
 
   it("does not expose topics without an active student-module assignment", async () => {
