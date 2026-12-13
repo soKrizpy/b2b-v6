@@ -88,8 +88,7 @@ export async function getReleasedBeginToScratchTopicIds(
   const historyStartedAt = performance.now();
   const historyPromise = admin.from(operational ? "lesson_engine_topic_release_events" : "stage3_test_topic_release_events")
     .select("topic_id,release_source,source_ref").eq("student_id", studentId).in("topic_id", topicIds)
-    .in("release_source", ["meeting", "admin_release"])
-    .or("source_ref.like.meeting:%,source_ref.like.tutor:%,source_ref.like.admin:%");
+    .in("release_source", ["meeting", "admin_release"]);
   let historicalRows: Array<{ topic_id: number; release_source: string; source_ref: string | null }>;
   if (checkAssignmentInParallel) {
     const [{ data: historical, error: historyError }, checkedAssignment] =
