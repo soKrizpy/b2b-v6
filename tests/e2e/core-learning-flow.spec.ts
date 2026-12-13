@@ -194,7 +194,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
         }).first();
     await expect(adminTopicCandidate, "Admin harus melihat topik terbit pada modul aktif Joni").toBeVisible();
     const adminReleasedTopicId = await adminTopicCandidate.getAttribute("data-topic-id");
-    expect(adminReleasedTopicId, "Baris topik Admin harus memiliki ID stabil").toMatch(/^\\d+$/);
+    expect(adminReleasedTopicId, "Baris topik Admin harus memiliki ID stabil").toMatch(/^\d+$/);
 
     // Kunci locator berdasarkan ID, bukan teks tombol yang berubah setelah unlock.
     const adminTopicRow = page.locator(`[data-topic-id="${adminReleasedTopicId}"]`);
