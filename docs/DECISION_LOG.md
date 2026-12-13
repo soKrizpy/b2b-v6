@@ -1,3 +1,10 @@
+## 2026-12-13 — Keep protected API sessions in sync with SSR middleware
+
+- Protected page and API requests must share the same Supabase SSR refresh boundary. Middleware now covers the role-protected `/api/admin`, `/api/tutor`, and `/api/student` prefixes, forwards refreshed cookies to downstream handlers and the browser, and applies SSR cache headers on token rotation.
+- A failed/expired session is HTTP 401 and must be explained as a re-login requirement; a verified user with the wrong trusted DB role remains HTTP 403. Do not conflate authentication with authorization.
+- The Admin schedule draft stays open after a 401 so the Admin can re-authenticate in another tab and retry.
+- This is source-level auth/session handling only. It does not change Supabase Auth users/sessions, MPIN, schema/data, RLS, RPC permissions, `main`, or Production. Verify CI and Preview behavior before any production release.
+
 <!-- Historical decision log imported from the Bits2Bytes v5 predecessor. Dates and branch names refer to that historical repository unless a later v6 entry explicitly says otherwise. -->
 
 
