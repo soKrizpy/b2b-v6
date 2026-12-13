@@ -77,6 +77,7 @@ describe("Admin dashboard server-page authorization and pagination", () => {
     expect(html).toContain("32 siswa · Hal 1/2");
     expect(html).toContain("Menampilkan 25 dari 32 siswa (Halaman 1 dari 2)");
     expect(html).toContain("Berikutnya");
+    expect(html).toContain("Buka Topik");
     expect(html).not.toMatch(/\b\d{6}\b/);
   });
 });
