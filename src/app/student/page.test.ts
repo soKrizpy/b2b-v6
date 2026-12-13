@@ -139,7 +139,7 @@ describe("Student dashboard upcoming schedule", () => {
     mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
     mocks.getStudentUpcomingMeetings.mockResolvedValue([]);
     const html = renderToStaticMarkup(await StudentHomePage());
-    expect(html).toContain("Belum ada jadwal kelas mendatang");
+    expect(html).toContain("Belum ada jadwal kelas dalam waktu dekat");
   });
 
   it("does not render the retired next-step section on the schedule-focused home page", async () => {

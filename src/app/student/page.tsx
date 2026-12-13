@@ -82,7 +82,7 @@ export default async function StudentHomePage() {
             <p className="mpin-eyebrow">AGENDA BELAJAR</p>
             <h2 id="student-upcoming-title">Jadwal Mendatang</h2>
           </div>
-          <span className="student-upcoming-count">{upcomingMeetings.length} dari 3 jadwal</span>
+          <span className="student-upcoming-count">{upcomingMeetings.length} jadwal terdekat</span>
         </div>
 
         {upcomingMeetings.length ? (
@@ -93,7 +93,7 @@ export default async function StudentHomePage() {
           </div>
         ) : (
           <div className="student-upcoming-empty">
-            Belum ada jadwal kelas mendatang. Jadwal berikutnya akan muncul di sini setelah dibuat oleh Admin.
+            Belum ada jadwal kelas dalam waktu dekat. Jadwal baru akan muncul di sini.
           </div>
         )}
       </section>
