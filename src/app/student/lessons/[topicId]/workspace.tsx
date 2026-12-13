@@ -578,7 +578,7 @@ export default function LessonWorkspace({
         <h2 style={{ margin: 0, fontSize: 24 }}>{currentStep.title}</h2>
       </section>
 
-      <section className="lesson-stage-panel lesson-slide-card" style={panelStyle}>
+      <section className="lesson-stage-panel lesson-slide-card" aria-label="Slide pembelajaran saat ini" style={panelStyle}>
         {currentStep.kind === "intro" && (
           <>
             <h3>Ini yang Akan Kamu Buat!</h3>
