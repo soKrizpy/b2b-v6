@@ -1,3 +1,15 @@
+## 2026-12-13 — Peninjauan copy UX, pembatasan halaman dev, dan cetak sertifikat digital (preview)
+
+- **Peninjauan copy UX** untuk login, dashboard siswa, dashboard tutor, dashboard admin, dan Parent Hub sudah diterapkan di branch `preview`. Istilah Inggris diganti ke Indonesia, tanggal kini ditampilkan sebagai tanggal Indonesia (misalnya "13 Desember 2026"), dan pesan error sistem dibuat lebih jelas. Pesan konfigurasi Supabase untuk pengunjung login sekarang generik ("Layanan belum siap digunakan. Silakan hubungi admin."); detail teknisnya hanya masuk ke log server.
+- **Halaman error per area** ditambahkan untuk `/student`, `/tutor`, dan `/admin` dalam bahasa Indonesia.
+- **Halaman `/dev/v6-ui` dibatasi.** Halaman ini hanya showcase komponen untuk pengembangan. Di `NODE_ENV=production` (termasuk deployment Preview dan Production) halaman ini mengembalikan 404 dan tidak bisa diakses publik. Di pengembangan lokal (`next dev`) halaman tetap bisa dibuka untuk melihat komponen.
+- **Aturan tingkat sertifikat tidak berubah.** Mengikuti dokumen dan fungsi database yang sudah berjalan: Excellent 80+, Achievement 65–79, Participant di bawah 65. Tidak ada perubahan database.
+- **Cetak sertifikat digital.** Admin dapat membuka `/admin/operations/certificates/[id]/print` untuk mencetak atau menyimpan sertifikat sebagai PDF. Sertifikat menampilkan nama siswa, modul, predikat, nilai, nomor sertifikat, tanggal terbit, dan QR code yang mengarah ke `/verify/certificate/[token]`. Halaman ini hanya membaca data dan tidak menulis ke database. Jika `NEXT_PUBLIC_SITE_URL` diisi, alamat itu dipakai untuk QR; jika tidak, host permintaan dipakai.
+- **Dependency baru:** `qrcode@1.5.4` dan `@types/qrcode@1.5.5` (versi dikunci tepat, sesuai pola repo).
+- Sertifikat yang tercetak hanya untuk tingkat yang dikenali (`excellent`, `achievement`, `participant`, `completion`). Tingkat lain ditolak dengan pesan agar tidak mencetak data yang salah.
+- Verifikasi: test sertifikat lulus, seluruh test lulus, dan typecheck berhasil.
+- Status: belum ada browser acceptance manual untuk halaman cetak. Sertifikat digital belum diterbitkan otomatis untuk Begin to Scratch, karena soal Final Boss modul tersebut belum lengkap.
+
 ## 2026-12-13 — Project journey recap and current acceptance checklist
 
 This is the consolidated status for the Bits2Bytes v6 work carried out from 2026-12-01 through 2026-12-13. Treat this dated checkpoint as the current summary; older inherited v5 notes below remain historical evidence and must not override newer v6 decisions.

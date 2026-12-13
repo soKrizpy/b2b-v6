@@ -66,7 +66,7 @@ export default async function AdminCertificatesPage() {
                 <div><span>Sumber penerbitan</span><strong>{sourceLabel(certificate.issueSource)}</strong></div>
                 <div><span>Diterbitkan oleh</span><strong>{certificate.issuerName ?? "Penerbit tidak tercatat"}</strong></div>
               </div>
-              <p><Link href={certificate.verificationPath} target="_blank" rel="noreferrer">Buka halaman verifikasi</Link></p>
+              <p><Link href={certificate.verificationPath} target="_blank" rel="noreferrer">Buka halaman verifikasi</Link> · <Link href={`/admin/operations/certificates/${certificate.id}/print`} target="_blank" rel="noreferrer">Cetak sertifikat</Link></p>
             </article>
           ))}
         </section>
