@@ -31,7 +31,7 @@ export default async function AdminStudentEditPage({
       <section className="mpin-card">
         <p className="mpin-eyebrow">BITS2BYTES · ADMIN · PENGGUNA</p>
         <h1>Edit Data Siswa</h1>
-        <p className="mpin-description">Ubah informasi siswa dan kelola daftar modul enrollment. Setiap modul dapat diaktifkan atau di-pause secara terpisah tanpa mengubah status modul lainnya.</p>
+        <p className="mpin-description">Ubah informasi siswa dan kelola daftar modul. Setiap modul dapat diaktifkan atau dijeda secara terpisah tanpa mengubah status modul lainnya.</p>
         <StudentEditor student={student} />
       </section>
     </main>

@@ -70,7 +70,7 @@ export default function TutorScheduleEditForm({ meeting, topics }: Props) {
         <option value="">Tanpa topik</option>
         {topics.map(topic => <option value={topic.id} key={topic.id}>{topic.moduleTitle} · {topic.title}</option>)}
       </select></label>
-      <label>Link pertemuan<input type="url" maxLength={2048} value={linkUrl} onChange={event => setLinkUrl(event.target.value)} placeholder="https://..." /></label>
+      <label>Link kelas<input type="url" maxLength={2048} value={linkUrl} onChange={event => setLinkUrl(event.target.value)} placeholder="https://..." /></label>
       <p className="admin-operations-note">Peserta dan Tutor penanggung jawab tidak dapat diubah dari halaman ini.</p>
       {error ? <p className="mpin-error" role="alert">{error}</p> : null}
       <div className="admin-operations-actions">

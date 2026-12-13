@@ -145,7 +145,7 @@ export default function MpinManager({
           </section>
           <section className="mpin-section">
             <h2>Ubah MPIN</h2>
-            <p>MPIN harus tepat enam digit. Nilai disimpan sebagai ciphertext AES-256-GCM, bukan plaintext.</p>
+            <p>MPIN harus tepat enam digit. MPIN disimpan dalam bentuk terenkripsi, bukan teks biasa.</p>
             <form className="mpin-form" onSubmit={update}>
               <label htmlFor="new-student-mpin">MPIN baru</label>
               <input

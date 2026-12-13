@@ -127,7 +127,7 @@ describe("QuestMapPanel", () => {
     }));
 
     expect(html).toContain("Belum ada modul");
-    expect(html).toContain("Admin menambahkan enrollment");
+    expect(html).toContain("Admin menambahkan modul");
   });
 });
 

@@ -1,3 +1,12 @@
+## 2026-12-13 — Peninjauan copy area admin, Tutor, dan siswa (preview)
+
+- **Copy area 4 diterapkan:** label enrollment menjadi "Terdaftar" dan "Daftarkan & Aktifkan"; tombol dan pesan jeda memakai "dijeda"; kicker jadwal admin memakai "RUANG ADMIN"; form jadwal admin dan Tutor memakai "Link kelas" agar seragam; catatan MPIN dan kredensial login dibuat lebih jelas bagi admin.
+- **Catatan jadwal:** sesi dengan presensi atau berstatus selesai tidak dapat diubah atau dihapus. Kalimat ini sekarang sama di area admin dan Tutor.
+- **Catatan siswa yang terlewat sebelumnya:** pesan kosong modul sekarang berbunyi "Admin menambahkan modul untukmu", bukan "enrollment".
+- **Tidak diubah:** kalimat password Tutor "Kelola password akan aktif setelah migrasi kredensial Tutor..." tetap, karena fitur ini masih bergantung pada `TUTOR_PASSWORD_V1_ENABLED` dan migrasi (lihat `docs/AUTH_AND_MPIN.md`). Rewording menunggu keputusan pemilik produk.
+- **Tidak diubah:** istilah operasional admin "rewrap DEK" dan "rotasi kunci enkripsi", karena admin perlu istilah yang akurat untuk operasi ini.
+- Verifikasi: seluruh test lulus dan typecheck berhasil. Tidak ada perubahan database atau konfigurasi.
+
 ## 2026-12-13 — Peninjauan copy UX, pembatasan halaman dev, dan cetak sertifikat digital (preview)
 
 - **Peninjauan copy UX** untuk login, dashboard siswa, dashboard tutor, dashboard admin, dan Parent Hub sudah diterapkan di branch `preview`. Istilah Inggris diganti ke Indonesia, tanggal kini ditampilkan sebagai tanggal Indonesia (misalnya "13 Desember 2026"), dan pesan error sistem dibuat lebih jelas. Pesan konfigurasi Supabase untuk pengunjung login sekarang generik ("Layanan belum siap digunakan. Silakan hubungi admin."); detail teknisnya hanya masuk ke log server.

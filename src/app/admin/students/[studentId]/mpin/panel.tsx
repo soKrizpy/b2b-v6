@@ -104,7 +104,7 @@ export default function MpinAdminPanel({ studentId }: { studentId: string }) {
 
       <section className="mpin-section" aria-labelledby="update-heading">
         <h2 id="update-heading">Atur atau ganti MPIN</h2>
-        <p>Gunakan enam digit angka. Ini juga menjadi proses pembuatan kredensial v5 pertama bagi siswa.</p>
+        <p>Gunakan enam digit angka. Ini juga membuat kredensial login pertama untuk siswa.</p>
         <form onSubmit={updateMpin} className="mpin-form">
           <label htmlFor="new-mpin">MPIN baru</label>
           <input

@@ -33,7 +33,7 @@ export default function StudentEditor({ student }: { student: AdminStudentEditor
       });
       const result = await response.json() as { success?: boolean; error?: string };
       if (!response.ok || !result.success) { setError(result.error || "Status modul belum dapat disimpan."); return; }
-      setNotice(status === "active" ? "Modul berhasil diaktifkan." : "Modul berhasil di-pause.");
+      setNotice(status === "active" ? "Modul berhasil diaktifkan." : "Modul berhasil dijeda.");
       window.location.reload();
     } catch { setError("Status modul belum dapat disimpan. Coba lagi."); }
     finally { setBusy(""); }
@@ -47,9 +47,9 @@ export default function StudentEditor({ student }: { student: AdminStudentEditor
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ deactivateAll: true }),
       });
       const result = await response.json() as { success?: boolean; error?: string };
-      if (!response.ok || !result.success) { setError(result.error || "Modul belum dapat di-pause."); return; }
-      setNotice("Semua modul siswa berhasil di-pause."); window.location.reload();
-    } catch { setError("Modul belum dapat di-pause. Coba lagi."); }
+      if (!response.ok || !result.success) { setError(result.error || "Modul belum dapat dijeda."); return; }
+      setNotice("Semua modul siswa berhasil dijeda."); window.location.reload();
+    } catch { setError("Modul belum dapat dijeda. Coba lagi."); }
     finally { setBusy(""); }
   }
 
@@ -67,13 +67,13 @@ export default function StudentEditor({ student }: { student: AdminStudentEditor
     <section className="mpin-form">
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
         <div><h2>Daftar modul siswa</h2><p className="mpin-description">Setiap modul memiliki status sendiri. Perubahan satu modul tidak memengaruhi modul lain.</p></div>
-        <button className="mpin-button mpin-button-secondary" type="button" onClick={pauseAll} disabled={busy !== "" || !student.modules.some((module) => module.status === "active")}>{busy === "all" ? "Menyimpan..." : "Pause Semua"}</button>
+        <button className="mpin-button mpin-button-secondary" type="button" onClick={pauseAll} disabled={busy !== "" || !student.modules.some((module) => module.status === "active")}>{busy === "all" ? "Menyimpan..." : "Jeda Semua"}</button>
       </div>
       {student.modules.length === 0 ? <p className="mpin-warning">Belum ada modul yang dipublikasikan.</p> : <div style={{display:"grid",gap:10,marginTop:14}}>
         {student.modules.map((module) => <article className="admin-student-module-row" key={module.id}>
-          <div className="admin-student-module-copy"><strong>{module.title}</strong><span className={"admin-student-module-status " + (module.status === "active" ? "is-active" : module.status === "paused" ? "is-paused" : "is-unassigned")}>{module.status === "active" ? "Aktif" : module.status === "paused" ? "Pause" : "Belum di-enroll"}</span></div>
+          <div className="admin-student-module-copy"><strong>{module.title}</strong><span className={"admin-student-module-status " + (module.status === "active" ? "is-active" : module.status === "paused" ? "is-paused" : "is-unassigned")}>{module.status === "active" ? "Aktif" : module.status === "paused" ? "Pause" : "Belum terdaftar"}</span></div>
           <button className={"mpin-button admin-student-module-action " + (module.status === "active" ? "is-pause" : "is-activate")} type="button" disabled={busy !== ""} onClick={() => setModuleStatus(module.id, module.status === "active" ? "paused" : "active")}>
-            {busy === module.id ? "Menyimpan..." : module.status === "active" ? "Pause" : module.status === "paused" ? "Aktifkan" : "Enroll & Aktifkan"}
+            {busy === module.id ? "Menyimpan..." : module.status === "active" ? "Pause" : module.status === "paused" ? "Aktifkan" : "Daftarkan & Aktifkan"}
           </button>
         </article>)}
       </div>}

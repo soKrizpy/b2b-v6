@@ -153,7 +153,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
       ) : (
         <div className="quest-map-empty">
           <h3>Belum ada modul</h3>
-          <p>Modul akan muncul setelah Admin menambahkan enrollment untukmu.</p>
+          <p>Modul akan muncul setelah Admin menambahkan modul untukmu.</p>
         </div>
       )}
     </section>
