@@ -2356,3 +2356,12 @@ Each student can have at most **one active learning module** at a time. Other as
 - CI run #444 menemukan tiga assertion pada `src/app/page.test.ts` yang masih mengharapkan label **Staf** setelah UI publik diselaraskan menjadi **Tutor**.
 - Assertion dan deskripsi test diperbarui ke label **Tutor**. Ini koreksi kontrak test, bukan perubahan alur autentikasi.
 - Run #444: `migration-smoke` lulus; `validate` gagal pada unit test label lama; E2E masih berjalan saat catatan dibuat. CI baru pada commit dokumentasi/test berikutnya harus lulus seluruh job sebelum merge.
+
+
+## 2026-12-13 — E2E akun dummy Joni dan screenshot responsif (preview)
+
+- Alur authenticated Playwright kini memilih kartu laporan Tutor berdasarkan nama siswa **Joni**. Test gagal secara eksplisit jika kartu Joni tidak ditemukan; tidak lagi mengambil kartu pertama yang bisa milik siswa lain.
+- Screenshot dashboard Siswa, Quest Map, Tutor, dan Admin dilampirkan pada Playwright HTML report untuk viewport desktop 1280px dan mobile 390px. Pemeriksaan juga memastikan tidak ada horizontal overflow pada viewport tersebut.
+- GitHub Actions mengunggah HTML report dan folder hasil Playwright sebagai artifact selama 7 hari.
+- Alur authenticated dapat mengubah progres, submission proyek, laporan/review, dan percobaan Quiz **akun dummy Joni saja**. Tidak boleh diarahkan ke siswa lain.
+- Verifikasi CI untuk commit perubahan ini masih menunggu hasil run terbaru; screenshot bukan bukti lulus sebelum alur benar-benar dijalankan.
