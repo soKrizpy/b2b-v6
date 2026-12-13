@@ -1,3 +1,11 @@
+## 2026-12-13 — Admin & Tutor read-only topic preview (Preview)
+
+- Added per-topic **Preview Topik** entry from Admin lesson management and the Tutor's own class page.
+- Added `/admin/lessons/[topicId]/preview` for Admin and `/tutor/lessons/[topicId]/preview` for Tutor. Both routes verify the trusted server-side role; Tutor access is additionally scoped to a non-cancelled class owned by that Tutor and assigned to the requested topic.
+- Preview renders authored Begin to Scratch nodes and the selected topic's stored lesson content, including materials, practices, understanding questions, challenge, and project/submission brief.
+- Preview is read-only: it has no student progress, unlock/release, quiz attempt, project submission, or report write path. Student lock and Tutor release rules remain unchanged.
+- Preview-only source change on `preview`; no Supabase schema/data/Auth/MPIN changes, `main` changes, or Production deployment. Validate CI and the Preview deployment before owner browser acceptance.
+
 ## 2026-12-13 — Begin to Scratch topic 1 content rebuild (Preview)
 
 - Rebuilt only topic 1, **Kucing Berjalan**, in the isolated authored lesson pack. It now has 4 concept/material nodes and 8 guided practice nodes (12 actual learning nodes), before Brief, Check, Challenge, and Submission stages.
