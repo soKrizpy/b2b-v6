@@ -1,3 +1,11 @@
+## 2026-12-13 — Supabase session refresh on protected API routes (preview)
+
+- Protected Admin, Tutor, and Student API routes now pass through the existing Supabase SSR middleware so refreshed auth cookies are forwarded to both the Route Handler and browser before its server-side identity/role checks.
+- Middleware applies Supabase SSR cache headers when tokens rotate, preventing caching of responses that carry refreshed session cookies.
+- Admin schedule API now distinguishes an expired/invalid session (HTTP 401 with a re-login instruction) from a valid session that lacks the Admin role (HTTP 403). Schedule draft values remain in the open form while the owner signs in again in another tab.
+- Added regression coverage for protected API matchers, refreshed-cookie/cache-header propagation, and 401 messaging.
+- Source and docs only on `preview`. No Auth user, cookie/session, MPIN, database/schema, Supabase configuration, `main`, or Production mutation/deployment. CI and Preview deployment/browser QA must be verified on the resulting commit before release.
+
 ## 2026-12-12 — Kalender Admin mempertahankan tanggal saat pindah bulan (preview)
 
 - Saat tanggal 7 dipilih, navigasi ke bulan sebelum atau sesudahnya tetap memilih tanggal 7.
