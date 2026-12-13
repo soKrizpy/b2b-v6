@@ -224,3 +224,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Tampilkan topik/materi, tanggal pengiriman, lima rating, dan Catatan Tutor di bagian **Laporan Sesi Tutor**. Draft tetap tersembunyi.
 - Progres topik, akses materi, proyek, dan gerbang Quiz tetap mengikuti aturan yang sudah ada; perubahan ini tidak membuka akses baru atau memutasi data.
 - Implementasi dan regresi test dilakukan di `preview`; README dan kontrak Lesson Engine diperbarui. Tidak ada perubahan schema/migrasi/data/Auth/MPIN, Supabase mutation, `main`, atau Production.
+
+
+## 2026-12-13 — Konsistensi label login publik (preview)
+- Dua tab login publik menggunakan label **Siswa** dan **Tutor**. Istilah lama **Aku Siswa** dan **Staf** tidak digunakan pada UI publik.
+- Panel siswa tetap memakai nomor WhatsApp + MPIN enam digit. Panel Tutor menerima akun Tutor/Admin; server tetap menentukan tujuan workspace berdasarkan role terverifikasi.
+- Label tab, judul panel, tombol submit, dan selector E2E diselaraskan. Perubahan ini hanya copy/UI dan test; autentikasi, otorisasi, routing, dan kredensial tidak berubah.
+- Perbaikan dibuat di `preview`. CI wajib lulus sebelum merge; tidak ada perubahan Supabase, Auth/MPIN, `main`, atau Production.
