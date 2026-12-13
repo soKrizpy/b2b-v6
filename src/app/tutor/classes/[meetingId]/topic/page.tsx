@@ -70,7 +70,7 @@ export default async function TutorMeetingTopicPage({ params }: { params: Promis
     </section>
 
     {project ? <section className="tutor-topic-node">
-      <p className="mpin-eyebrow">PROYEK UTAMA</p>
+      <p className="mpin-eyebrow">PROYEK</p>
       <h2>{textValue(project.title) || "Proyek topik"}</h2>
       {textValue(project.description) ? <p>{textValue(project.description)}</p> : null}
       {textValue(project.instructions) ? <p>{textValue(project.instructions)}</p> : null}

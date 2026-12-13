@@ -45,9 +45,9 @@ export default async function TutorScheduleEditPage({ params }: { params: Promis
   if (attendance?.length) notFound();
 
   return <main className="page tutor-dashboard">
-    <Link href="/tutor" prefetch className="tutor-class-back">← Kembali ke Dashboard</Link>
+    <Link href="/tutor" prefetch className="tutor-class-back">← Kembali ke Beranda</Link>
     <header className="tutor-dashboard-header">
-      <div><p className="mpin-eyebrow">BITS2BYTES · TUTOR WORKSPACE</p><h1>Edit jadwal kelas</h1>
+      <div><p className="mpin-eyebrow">BITS2BYTES · RUANG TUTOR</p><h1>Edit jadwal kelas</h1>
         <p>Perubahan hanya berlaku untuk kelas yang menjadi tanggung jawab Anda.</p></div>
     </header>
     <TutorScheduleEditForm meeting={{

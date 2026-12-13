@@ -79,11 +79,11 @@ export default async function TutorSchedulePage() {
     <main className="page tutor-dashboard">
       <header className="tutor-dashboard-header">
         <div>
-          <p className="mpin-eyebrow">BITS2BYTES · TUTOR WORKSPACE</p>
+          <p className="mpin-eyebrow">BITS2BYTES · RUANG TUTOR</p>
           <h1>Jadwal Mengajar</h1>
           <p>Semua kelas mendatang yang ditugaskan kepada akun Tutor ini.</p>
         </div>
-        <Link href="/tutor" prefetch className="mpin-button">Kembali ke Dashboard</Link>
+        <Link href="/tutor" prefetch className="mpin-button">Kembali ke Beranda</Link>
       </header>
 
       <section className="tutor-dashboard-section" aria-labelledby="tutor-upcoming-schedule">

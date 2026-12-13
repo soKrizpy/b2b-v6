@@ -16,7 +16,7 @@ const COMPETENCY_PRESETS = [
 
 const ratingItems = [
   { key: "participation", label: "Keaktifan", description: "Aktif mengikuti sesi, bertanya, dan terlibat dalam kegiatan." },
-  { key: "problem_solving", label: "Problem Solving", description: "Memahami masalah, mencoba solusi, dan memperbaiki kesalahan." },
+  { key: "problem_solving", label: "Pemecahan Masalah", description: "Memahami masalah, mencoba solusi, dan memperbaiki kesalahan." },
   { key: "understanding", label: "Pemahaman Materi", description: "Memahami konsep dan materi yang dipelajari." },
   { key: "creativity", label: "Kreativitas", description: "Mengembangkan ide dan mengeksplorasi cara membuat karya." },
   { key: "independence", label: "Kemandirian", description: "Mengerjakan tantangan tanpa selalu bergantung pada tutor." },
@@ -102,13 +102,13 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
         body: JSON.stringify({ submissionVersionId: latestProject.id, decision, feedback: reviewFeedback.trim() }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Review belum dapat disimpan.");
+      if (!response.ok) throw new Error(result.error || "Penilaian belum dapat disimpan.");
       const review = { decision, feedback: reviewFeedback.trim(), reviewed_at: new Date().toISOString() } as const;
       setProjectHistory((rows) => rows.map((row) => row.id === latestProject.id ? { ...row, review } : row));
       setMessage(decision === "approved" ? "Proyek berhasil disetujui." : "Permintaan revisi berhasil dikirim kepada siswa.");
     } catch (error) {
       setIsError(true);
-      setMessage(error instanceof Error ? error.message : "Review belum dapat disimpan.");
+      setMessage(error instanceof Error ? error.message : "Penilaian belum dapat disimpan.");
     } finally { setReviewBusy(false); }
   }
 
@@ -122,9 +122,9 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
         body: JSON.stringify({ taughtContent, competencies, evaluation: ratings, tutorNote }),
       });
       const result = await response.json();
-      if (!response.ok) throw new Error(result.error || "Draft belum dapat disimpan.");
+      if (!response.ok) throw new Error(result.error || "Draf belum dapat disimpan.");
       setStatus("draft"); setVersion(result.version);
-      setMessage("Draft laporan tersimpan.");
+      setMessage("Draf laporan tersimpan.");
     } catch (error) {
       setIsError(true);
       setMessage(error instanceof Error ? error.message : "Terjadi kesalahan.");
@@ -138,7 +138,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Laporan belum dapat dikirim.");
       setStatus("submitted"); setVersion(result.version ?? version);
-      setMessage("Laporan berhasil dikirim. Quiz siswa dapat dibuka sesuai aturan Lesson Engine.");
+      setMessage("Laporan berhasil dikirim. Kuis siswa dapat dibuka sesuai aturan Lesson Engine.");
     } catch (error) {
       setIsError(true);
       setMessage(error instanceof Error ? error.message : "Terjadi kesalahan.");
@@ -163,7 +163,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
     <main className="page" style={{ maxWidth: 900, margin: "0 auto", padding: "28px 18px" }}>
       <Link href="/tutor/reports">← Kembali ke daftar laporan</Link>
       <header style={{ margin: "20px 0" }}>
-        <p className="mpin-eyebrow">BITS2BYTES · TUTOR SESSION REPORT</p>
+        <p className="mpin-eyebrow">BITS2BYTES · LAPORAN SESI TUTOR</p>
         <h1 style={{ fontSize: 28, margin: "6px 0" }}>{student.name}</h1>
         <p>{topic.title} · {meeting.title}</p>
         <div className="flex flex-wrap items-center gap-3 my-2">
@@ -228,7 +228,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
         ))}
 
         <fieldset style={{ border: 0, borderTop: "1px solid var(--border, #e5e7eb)", padding: "14px 0", margin: 0 }}>
-          <legend style={{ fontWeight: 700, padding: "0 0 6px" }}>Chip Kompetensi</legend>
+          <legend style={{ fontWeight: 700, padding: "0 0 6px" }}>Kompetensi yang Terlihat</legend>
           <p style={{ fontSize: 13, opacity: .72, margin: "0 0 10px" }}>Pilih kompetensi yang tampak pada sesi ini agar muncul di daftar laporan.</p>
           <div className="flex flex-wrap gap-2 mb-3">
             {Array.from(new Set([...COMPETENCY_PRESETS, ...competencies])).map((item) => {
@@ -267,7 +267,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
         </label>
 
         <label style={fieldStyle}>
-          <strong>Tutor&apos;s Note</strong>
+          <strong>Catatan Tutor</strong>
           <span style={{ fontSize: 13, opacity: .72 }}>Tuliskan kalimat positif, personal, dan membangun berdasarkan pengamatan selama sesi.</span>
           <textarea
             rows={4} maxLength={2000} required value={tutorNote}
@@ -278,7 +278,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
         </label>
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <button type="submit" disabled={busy} className="mpin-button">{busy ? "Menyimpan..." : "Simpan Draft"}</button>
+          <button type="submit" disabled={busy} className="mpin-button">{busy ? "Menyimpan..." : "Simpan Draf"}</button>
           <button type="button" disabled={busy || !canSubmit} onClick={submitReport} className="mpin-button mpin-button-secondary">Kirim Laporan</button>
         </div>
         {!completeRatings && <p style={{ fontSize: 13, opacity: .7 }}>Lengkapi kelima rating sebelum mengirim laporan.</p>}
