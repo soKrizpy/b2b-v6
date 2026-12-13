@@ -156,8 +156,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
     ? Math.round((ratedValues.reduce((sum, score) => sum + score, 0) / ratedValues.length) * 10) / 10
     : null;
   const completeRatings = ratingItems.every(({ key }) => ratings[key] >= 1 && ratings[key] <= 5);
-  const canSubmit = Boolean(submission && ["submitted", "resubmitted"].includes(submission.status) &&
-    completeRatings && tutorNote.trim().length > 0 && status !== "submitted");
+  const canSubmit = Boolean(completeRatings && tutorNote.trim().length > 0 && status !== "submitted");
 
   return (
     <main className="page" style={{ maxWidth: 900, margin: "0 auto", padding: "28px 18px" }}>
@@ -184,7 +183,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
           {(latestProject?.submission_url ?? submission?.submission_url) && <p><a href={(latestProject?.submission_url ?? submission?.submission_url)!} target="_blank" rel="noreferrer">Buka tautan proyek siswa</a></p>}
           {(latestProject?.submission_note ?? submission?.submission_note) && <p style={{ whiteSpace: "pre-wrap" }}>{latestProject?.submission_note ?? submission?.submission_note}</p>}
           <small>Pengumpulan: {submission?.status ?? "submitted"}</small>
-        </> : <p>Siswa belum mengumpulkan proyek utama. Laporan dapat disimpan sebagai draft, tetapi belum dapat dikirim.</p>}
+        </> : <p>Belum ada proyek yang dikumpulkan. Pengumpulan proyek bersifat opsional dan tidak menghalangi pengiriman laporan sesi.</p>}
         {projectHistory.length > 0 && <details style={{ marginTop: 14 }}>
           <summary style={{ cursor: "pointer", fontWeight: 700 }}>Riwayat pengumpulan dan review ({projectHistory.length})</summary>
           <ol style={{ paddingLeft: 22, display: "grid", gap: 10 }}>
