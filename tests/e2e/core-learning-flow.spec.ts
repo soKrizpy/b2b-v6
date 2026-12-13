@@ -35,8 +35,8 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
     await expect(skipLink).toBeFocused();
     await page.keyboard.press("Enter");
 
-    const studentTab = page.getByRole("tab", { name: "Aku Siswa" });
-    const staffTab = page.getByRole("tab", { name: "Staf" });
+    const studentTab = page.getByRole("tab", { name: "Siswa" });
+    const staffTab = page.getByRole("tab", { name: "Tutor" });
     await expect(studentTab).toHaveAttribute("aria-selected", "true");
 
     await studentTab.focus();
@@ -47,7 +47,7 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
     await page.keyboard.press("ArrowLeft");
     await expect(studentTab).toHaveAttribute("aria-selected", "true");
     await expect(page.getByLabel("Nomor WhatsApp")).toBeVisible();
-    await expect(page.getByLabel("MPIN enam digit")).toBeVisible();
+    await expect(page.getByLabel("MPIN (6 digit angka)")).toBeVisible();
 
     await page.goto("/akses-ditolak");
     await expect(page.getByRole("heading", { name: "Akses Ditolak" })).toBeVisible();
@@ -66,7 +66,7 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
     // 1. Login siswa
     await page.goto("/");
     await page.getByLabel("Nomor WhatsApp").fill(STUDENT_PHONE);
-    await page.getByLabel("MPIN enam digit").fill(STUDENT_MPIN);
+    await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
     await page.waitForURL(/\/student/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
@@ -148,7 +148,7 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
     await page.goto("/?tab=staff");
     await page.getByLabel("Email Tutor / Admin").fill(TUTOR_EMAIL);
     await page.getByLabel("Kata sandi").fill(TUTOR_PASSWORD);
-    await page.getByRole("button", { name: "Masuk sebagai Staf" }).click();
+    await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
     await page.waitForURL(/\/tutor/);
 
     await page.goto("/tutor/reports");
@@ -189,7 +189,7 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
     // 6. Siswa mengerjakan Quiz topik setelah laporan tutor dikirim
     await page.goto("/");
     await page.getByLabel("Nomor WhatsApp").fill(STUDENT_PHONE);
-    await page.getByLabel("MPIN enam digit").fill(STUDENT_MPIN);
+    await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
     await page.waitForURL(/\/student/);
 
@@ -228,7 +228,7 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
     await page.goto("/?tab=staff");
     await page.getByLabel("Email Tutor / Admin").fill(ADMIN_EMAIL);
     await page.getByLabel("Kata sandi").fill(ADMIN_PASSWORD);
-    await page.getByRole("button", { name: "Masuk sebagai Staf" }).click();
+    await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
     await page.waitForURL(/\/admin/);
 
     await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();

@@ -68,7 +68,7 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
   const allEligibleReleased = eligibleStudentIds.length > 0 && eligibleStudentIds.every((studentId) => releasedStudentIds.has(studentId));
 
   return <main className="page tutor-class-page">
-    <Link href="/tutor" prefetch className="tutor-class-back">← Kembali ke Dashboard</Link>
+    <Link href="/tutor" prefetch className="tutor-class-back">← Kembali ke Beranda</Link>
     <header className="tutor-class-header">
       <p className="mpin-eyebrow">BITS2BYTES · RUANG KELAS</p>
       <h1>{meeting.title}</h1>
@@ -79,7 +79,7 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
       <div className="tutor-dashboard-section-heading">
         <div><p className="mpin-eyebrow">TOPIK & PESERTA KELAS</p><h2>{selectedTopic?.title ?? "Daftar siswa"}</h2></div><span>{studentIds.length} siswa</span>
       </div>
-      {selectedTopic ? <p className="tutor-dashboard-note">Klik Buka Topik untuk membuka materi di tab baru sekaligus merilisnya kepada seluruh siswa dengan enrollment modul aktif.</p> : <p className="tutor-dashboard-note">Belum ada topik yang dipilih untuk kelas ini.</p>}
+      {selectedTopic ? <p className="tutor-dashboard-note">Klik Buka Topik untuk membuka materi di tab baru sekaligus merilisnya kepada seluruh siswa dengan modul aktif.</p> : <p className="tutor-dashboard-note">Belum ada topik yang dipilih untuk kelas ini.</p>}
       {selectedTopic ? <div className="tutor-class-topic-actions"><Link href={"/tutor/lessons/" + selectedTopic.id + "/preview"} className="mpin-button">Preview Topik</Link>{canReport ? <ReleaseTopicButton meetingId={meetingId} initialReleased={allEligibleReleased} /> : null}</div> : null}
       {studentIds.length === 0 ? <div className="tutor-dashboard-empty">Belum ada siswa yang ditambahkan ke kelas ini.</div> : <div className="tutor-class-student-list">
         {studentIds.map((studentId) => {
@@ -89,8 +89,8 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
             <StudentModuleControls meetingId={meetingId} studentId={studentId} modules={(publishedModules ?? []).map((module) => ({
               id: String(module.id), title: String(module.title), status: statusByStudent.get(studentId)?.get(String(module.id)) ?? null,
             }))} />
-            {hasActiveEnrollment ? <Link href={"/tutor/reports/" + meetingId + "/" + studentId} prefetch className="mpin-button">Buat / Submit Laporan</Link>
-              : <span className="tutor-class-report-note">{canReport ? "Siswa belum memiliki enrollment modul aktif." : "Admin perlu mengaitkan jadwal ini dengan modul dan topik terbit terlebih dahulu."}</span>}
+            {hasActiveEnrollment ? <Link href={"/tutor/reports/" + meetingId + "/" + studentId} prefetch className="mpin-button">Buat Laporan</Link>
+              : <span className="tutor-class-report-note">{canReport ? "Siswa belum terdaftar di modul yang aktif." : "Admin perlu mengaitkan jadwal ini dengan modul dan topik terbit terlebih dahulu."}</span>}
           </article>;
         })}
       </div>}

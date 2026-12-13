@@ -142,10 +142,10 @@ describe("/share/monthly/[token] public verification", () => {
     const html = renderToStaticMarkup(
       await SharedMonthlyReportPage({ params: Promise.resolve({ token }) })
     );
-    expect(html).toContain("Progress Report");
+    expect(html).toContain("Laporan Progres");
     expect(html).toContain("Budi Santoso");
     expect(html).toContain("Perkembangan belajar sangat stabil bulan ini.");
-    expect(html).toContain("Invoice 2026-12");
+    expect(html).toContain("Tagihan 2026-12");
     expect(html).toContain("Menunggu Pembayaran");
   });
 
@@ -191,7 +191,7 @@ describe("/share/monthly/[token] public verification", () => {
     const newHtml = renderToStaticMarkup(
       await SharedMonthlyReportPage({ params: Promise.resolve({ token: newToken }) })
     );
-    expect(newHtml).toContain("Progress Report");
+    expect(newHtml).toContain("Laporan Progres");
   });
 
   it("rejects unpublished draft monthly reports (only published monthly_evaluations allowed)", async () => {

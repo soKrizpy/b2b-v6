@@ -52,7 +52,7 @@ export default function UpcomingMeetingCard({ meeting }: Props) {
           meeting.linkUrl ? (
             <a className="student-meeting-join" href={meeting.linkUrl} target="_blank" rel="noopener noreferrer">Masuk Kelas</a>
           ) : (
-            <span className="student-meeting-no-link" role="status">Link pertemuan belum tersedia</span>
+            <span className="student-meeting-no-link" role="status">Link kelas belum tersedia. Silakan cek lagi nanti.</span>
           )
         ) : (
           <span className="student-meeting-countdown">Masuk kelas dalam {countdownLabel(access.opensAt - now)}</span>

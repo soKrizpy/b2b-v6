@@ -249,7 +249,7 @@ describe("Fase 3 student learning flow", () => {
       }),
     );
     expect(quizExhausted).toContain("Sisa kesempatan: <strong>0</strong> dari 2");
-    expect(quizExhausted).toContain("Kesempatan Quiz sudah selesai");
+    expect(quizExhausted).toContain("Kesempatan Kuis sudah selesai");
 
     const bossExhausted = renderToStaticMarkup(
       createElement(FinalBossRunner, {

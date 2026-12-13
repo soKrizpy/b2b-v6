@@ -406,10 +406,10 @@ export default function LessonWorkspace({
         return "Tantangan ini opsional untuk mengasah ide kreatifmu. Jika sudah siap atau ingin melewatinya, lanjut ke tahap 6 (Kirim tugas).";
       case "submission":
         if (quizUnlocked) {
-          return "Laporan sesi Tutormu sudah siap! Langkah berikutnya: buka Quiz topik untuk menyelesaikan pulau ini.";
+          return "Laporan sesi Tutormu sudah siap! Langkah berikutnya: buka Kuis topik untuk menyelesaikan pulau ini.";
         }
         if (submission && !canResubmit) {
-          return "Hebat, tugasmu sudah terkirim! Langkah berikutnya: tunggu Tutor mengirim laporan sesi agar Quiz terbuka.";
+          return "Hebat, tugasmu sudah terkirim! Langkah berikutnya: tunggu Tutor mengirim laporan sesi agar Kuis terbuka.";
         }
         return "Isi tautan atau catatan proyekmu lalu kirim tugas utama agar Tutor dapat meninjaunya.";
     }
@@ -606,7 +606,7 @@ export default function LessonWorkspace({
             <p>
               Jawab pertanyaan berikut dengan bahasamu sendiri. Setelah menulis jawaban, tekan{" "}
               <strong>Lihat panduan jawaban</strong> untuk membandingkan pemahamanmu. Ini latihan santai, bukan nilai
-              Quiz.
+              Kuis.
             </p>
             {(getAuthoredBeginToScratchTopic(topic.order_index)?.check ?? []).map((item, index) => (
               <div
@@ -670,7 +670,7 @@ export default function LessonWorkspace({
             ))}
             <p>
               Belum mirip sempurna dengan panduan? Tidak apa-apa! Latihan cek pemahaman ini tidak diberi skor dan
-              tidak mengurangi kesempatan Quiz.
+              tidak mengurangi kesempatan Kuis.
             </p>
           </>
         )}
@@ -738,7 +738,7 @@ export default function LessonWorkspace({
                 {quizUnlocked ? (
                   <div style={{ marginTop: 16 }}>
                     <Link className="v6-btn v6-btn--primary" href={`/student/lessons/${topic.id}/quiz`}>
-                      Lanjut ke Quiz Topik →
+                      Lanjut ke Kuis Topik →
                     </Link>
                   </div>
                 ) : null}
@@ -868,7 +868,7 @@ export default function LessonWorkspace({
             submission ? (
               quizUnlocked ? (
                 <Link className="v6-btn v6-btn--primary" href={`/student/lessons/${topic.id}/quiz`}>
-                  Kerjakan Quiz Topik →
+                  Kerjakan Kuis Topik →
                 </Link>
               ) : (
                 <Link className="v6-btn v6-btn--secondary" href="/student/lessons">
@@ -905,7 +905,7 @@ export default function LessonWorkspace({
         </div>
       </section>
       <p className="lesson-workspace-quiz-note">
-        Quiz formal hanya tersedia setelah tugas dikirim dan Tutor mengirim laporan sesi.
+        Kuis formal hanya tersedia setelah tugas dikirim dan Tutor mengirim laporan sesi.
       </p>
     </main>
   );

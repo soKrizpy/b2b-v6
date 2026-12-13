@@ -7,6 +7,12 @@ import TutorScheduleCardActions from "./tutor-schedule-card-actions";
 
 export const dynamic = "force-dynamic";
 
+function formatJakartaDate(ymd: string): string {
+  return new Date(ymd + "T00:00:00+07:00").toLocaleDateString("id-ID", {
+    timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric",
+  });
+}
+
 function jakartaToday() {
   return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 }
@@ -22,6 +28,7 @@ export default async function TutorHomePage() {
   }
 
   const today = jakartaToday();
+  const todayLabel = formatJakartaDate(today);
   const admin = createSupabaseAdminClient();
   const reportTable = isOperationalLessonEngineEnabled() ? "session_reports" : "stage3_test_session_reports";
   const [assignmentCount, meetingResult] = await Promise.all([
@@ -133,7 +140,7 @@ export default async function TutorHomePage() {
     <main className="page tutor-dashboard">
       <header className="tutor-dashboard-header">
         <div>
-          <p className="mpin-eyebrow">BITS2BYTES · TUTOR WORKSPACE</p>
+          <p className="mpin-eyebrow">BITS2BYTES · RUANG TUTOR</p>
           <h1>Halo, {profile.full_name?.trim() || "Tutor"}!</h1>
           <p>Jadwal mengajar dan siswa yang perlu dinilai hari ini.</p>
         </div>
@@ -149,18 +156,18 @@ export default async function TutorHomePage() {
         <a href="#jadwal-tutor" className="tutor-dashboard-metric">
           <span>Kelas hari ini</span>
           <strong>{(meetingResult.count ?? classes.length).toLocaleString("id-ID")}</strong>
-          <small>Sesi pada tanggal {today}</small>
+          <small>Sesi pada {todayLabel}</small>
         </a>
         <a href="#perlu-dinilai" className="tutor-dashboard-metric">
           <span>Perlu dinilai</span>
           <strong>{studentsToAssess.length.toLocaleString("id-ID")}</strong>
-          <small>Peserta sesi belum selesai dinilai</small>
+          <small>Peserta yang laporannya belum terkirim</small>
         </a>
       </section>
 
       <section className="tutor-dashboard-section" id="jadwal-tutor">
         <div className="tutor-dashboard-section-heading">
-          <div><p className="mpin-eyebrow">AGENDA · {today}</p><h2>Jadwal kelas hari ini</h2></div>
+          <div><p className="mpin-eyebrow">AGENDA · {todayLabel}</p><h2>Jadwal kelas hari ini</h2></div>
           <span>{(meetingResult.count ?? classes.length).toLocaleString("id-ID")} kelas</span>
         </div>
         {classes.length === 0 ? (
@@ -193,14 +200,18 @@ export default async function TutorHomePage() {
                   />
                   <div className="tutor-dashboard-class-buttons">
                     {meeting.topicReady && meeting.students.some((student) => student.hasActiveEnrollment) ? (
-                      meeting.students.filter((student) => student.hasActiveEnrollment).map((student) => (
-                        <Link key={student.id} href={"/tutor/reports/" + meeting.id + "/" + student.id} prefetch className="mpin-button">
-                          Submit Laporan · {student.name}
-                        </Link>
-                      ))
+                      meeting.students.filter((student) => student.hasActiveEnrollment && student.reportStatus !== "submitted").length > 0 ? (
+                        meeting.students.filter((student) => student.hasActiveEnrollment && student.reportStatus !== "submitted").map((student) => (
+                          <Link key={student.id} href={"/tutor/reports/" + meeting.id + "/" + student.id} prefetch className="mpin-button">
+                            {student.reportStatus === "draft" ? "Lanjutkan Laporan" : "Buat Laporan"} · {student.name}
+                          </Link>
+                        ))
+                      ) : (
+                        <span className="tutor-class-report-note">Semua laporan peserta kelas ini sudah terkirim.</span>
+                      )
                     ) : (
                       <span className="tutor-class-report-note">
-                        {meeting.students.length === 0 ? "Tambahkan siswa untuk membuat laporan." : meeting.topicReady ? "Siswa belum memiliki enrollment modul aktif." : "Atur modul dan topik kelas melalui Admin agar laporan dapat dibuat."}
+                        {meeting.students.length === 0 ? "Tambahkan siswa untuk membuat laporan." : meeting.topicReady ? "Siswa belum terdaftar di modul yang aktif." : "Atur modul dan topik kelas melalui Admin agar laporan dapat dibuat."}
                       </span>
                     )}
                   </div>
@@ -232,7 +243,7 @@ export default async function TutorHomePage() {
                 <div className="tutor-dashboard-class-info">
                   <h3>{item.studentName}</h3>
                   <p>{item.meetingTitle}</p>
-                  <small>Status laporan: {item.reportStatus === "draft" ? "Draft tersimpan" : "Belum dibuat"}</small>
+                  <small>Status laporan: {item.reportStatus === "draft" ? "Draf tersimpan" : "Belum dibuat"}</small>
                 </div>
                 <div className="tutor-dashboard-class-actions">
                   <Link

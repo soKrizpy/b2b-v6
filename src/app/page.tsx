@@ -6,6 +6,11 @@ import LoginTabs from "./login-tabs";
 export const dynamic = "force-dynamic";
 
 function describeSupabaseConfigError(error: SupabaseConfigError): string {
+  console.error(`[login] Supabase config error ${error.code}: ${technicalConfigDetail(error)}`);
+  return "Layanan belum siap digunakan. Silakan hubungi admin.";
+}
+
+function technicalConfigDetail(error: SupabaseConfigError): string {
   switch (error.code) {
     case "INVALID_URL":
       return "Format NEXT_PUBLIC_SUPABASE_URL belum valid. Gunakan https://enfqoofluceqrlcjemfu.supabase.co tanpa spasi atau tanda kutip.";

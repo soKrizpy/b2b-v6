@@ -77,14 +77,14 @@ export default function TutorEvaluationWorkspace({ targets }: { targets: ReportT
                     )}
                   </div>
                   <small>Laporan sesi: {target.reportStatus === "submitted" ? "Terkirim" : target.reportStatus === "draft" ? "Draft" : "Belum dibuat"}</small>
-                  <small>Pengumpulan proyek: {target.hasSubmission ? "Sudah dikumpulkan" : "Belum dikumpulkan"} · Review: {target.projectReviewStatus === "approved" ? "Disetujui" : target.projectReviewStatus === "revision_requested" ? "Perlu revisi" : target.projectReviewStatus === "waiting_for_session" ? "Menunggu sesi Tutor" : target.projectReviewStatus === "pending" ? "Menunggu review" : "Belum ada pengumpulan"}</small>
+                  <small>Pengumpulan proyek: {target.hasSubmission ? "Sudah dikumpulkan" : "Belum dikumpulkan"} · Review: {target.projectReviewStatus === "approved" ? "Disetujui" : target.projectReviewStatus === "revision_requested" ? "Perlu revisi" : target.projectReviewStatus === "waiting_for_session" ? "Menunggu sesi Tutor" : target.projectReviewStatus === "pending" ? "Menunggu penilaian" : "Belum ada pengumpulan"}</small>
                 </div>
                 {target.meetingId ? (
                   <Link href={"/tutor/reports/" + target.meetingId + "/" + target.studentId} prefetch className="mpin-button">
                     {target.reportStatus === "submitted" ? "Lihat / Edit Laporan" : "Buka Laporan"}
                   </Link>
                 ) : (
-                  <span aria-disabled="true" title="Review terbuka setelah sesi dan laporan Tutor dikirim" className="tutor-report-waiting">Menunggu sesi</span>
+                  <span aria-disabled="true" title="Penilaian proyek dibuka setelah sesi dan laporan Tutor dikirim" className="tutor-report-waiting">Menunggu sesi</span>
                 )}
               </article>
             );

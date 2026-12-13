@@ -56,3 +56,43 @@ export async function getAdminCertificates(): Promise<AdminCertificate[]> {
     verificationPath: `/verify/certificate/${row.verification_token}`,
   }));
 }
+
+export type AdminCertificateDetail = AdminCertificate & { verificationToken: string };
+
+export async function getAdminCertificateById(id: number): Promise<AdminCertificateDetail | null> {
+  const admin = createSupabaseAdminClient();
+  const { data, error } = await admin
+    .from("certificates")
+    .select("id,student_id,module_id,score,tier,certificate_number,issued_at,issue_source,verification_token,issued_by")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (error) throw new Error("Unable to load certificate record.");
+  if (!data) return null;
+
+  const profileIds = Array.from(new Set([data.student_id, data.issued_by].filter((value): value is string => Boolean(value))));
+  const [profilesResult, moduleResult] = await Promise.all([
+    admin.from("profiles").select("id,full_name").in("id", profileIds),
+    admin.from("modules").select("id,title").eq("id", data.module_id).maybeSingle(),
+  ]);
+
+  if (profilesResult.error || !profilesResult.data || moduleResult.error) {
+    throw new Error("Unable to load certificate details.");
+  }
+
+  const names = new Map(profilesResult.data.map((row) => [row.id, row.full_name?.trim() || "Nama belum tersedia"]));
+
+  return {
+    id: Number(data.id),
+    certificateNumber: data.certificate_number,
+    studentName: names.get(data.student_id) ?? "Profil siswa tidak ditemukan",
+    moduleTitle: moduleResult.data?.title ?? "Modul tidak ditemukan",
+    score: Number(data.score),
+    tier: data.tier,
+    issueSource: data.issue_source,
+    issuedAt: data.issued_at,
+    issuerName: data.issued_by ? names.get(data.issued_by) ?? "Akun penerbit tidak ditemukan" : null,
+    verificationPath: `/verify/certificate/${data.verification_token}`,
+    verificationToken: data.verification_token,
+  };
+}

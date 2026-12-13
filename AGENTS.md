@@ -55,3 +55,10 @@ Use clear Indonesian for user-facing explanations. Be concise but specific. Do n
 - Do not change legacy bcrypt hashes or any legacy Auth/database objects.
 - Remote Supabase SQL/migrations/data writes require separate operation-specific owner approval. Creating source code and local migration files on `preview` is allowed.
 - Existing Supabase ref `enfqoofluceqrlcjemfu` and Vercel domain `https://bits2bytes.vercel.app` are FINAL infrastructure decisions; do not create replacement projects or change linkage/domain.
+
+
+## Mandatory E2E quality gate
+- Before every task, read `docs/v6/TESTING_AND_E2E_POLICY.md` in addition to the relevant feature docs.
+- For user-visible or cross-role behavior changes, add/update and run the relevant Playwright E2E scenarios; run `npm run test:e2e` where the configured environment permits.
+- Check GitHub Actions for the exact latest `preview` commit. Report PASS/FAIL/SKIPPED/BLOCKED honestly; missing secrets do not turn skipped authenticated tests into a pass.
+- Do not declare work complete/release-ready while relevant E2E is failing or its skipped/blocked status is undisclosed. Follow the full test and reporting policy in the linked document.

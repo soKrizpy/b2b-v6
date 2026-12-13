@@ -5,7 +5,7 @@ import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
-export const metadata = { title: "Progress Report & Invoice | Bits2Bytes", robots: { index: false, follow: false } };
+export const metadata = { title: "Laporan Progres & Tagihan | Bits2Bytes", robots: { index: false, follow: false } };
 const money = (amount: number) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(amount);
 const date = (value: string | null) => value ? new Date(value).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }) : "—";
 function monthRange(period: string) {
@@ -83,7 +83,7 @@ export default async function SharedMonthlyReportPage({ params }: { params: Prom
   return <main className="page" style={{ maxWidth: 820, margin: "0 auto", padding: "28px 18px" }}>
     <header style={{ marginBottom: 24 }}>
       <p className="mpin-eyebrow">BITS2BYTES · LAPORAN BULANAN</p>
-      <h1 style={{ margin: "6px 0" }}>Progress Report</h1>
+      <h1 style={{ margin: "6px 0" }}>Laporan Progres</h1>
       <p style={{ opacity: .75 }}>{name} · Periode {invoice.month_year}</p>
     </header>
     <section className="admin-meeting-card">
@@ -107,7 +107,7 @@ export default async function SharedMonthlyReportPage({ params }: { params: Prom
           {session.difficulties && <p><b>Tantangan:</b> {session.difficulties}</p>}
           {session.feedback && <p><b>Evaluasi sesi:</b> {session.feedback}</p>}
           {session.next_practice && <p><b>Latihan berikutnya:</b> {session.next_practice}</p>}
-          <p style={{ whiteSpace: "pre-wrap" }}><b>Teacher Notes:</b> {session.tutor_note || "Tidak ada catatan."}</p>
+          <p style={{ whiteSpace: "pre-wrap" }}><b>Catatan Tutor:</b> {session.tutor_note || "Tidak ada catatan."}</p>
           <small>
             Penilaian:{" "}
             {Object.entries(scores)
@@ -119,17 +119,17 @@ export default async function SharedMonthlyReportPage({ params }: { params: Prom
       }) : <p>Belum ada catatan sesi yang dapat ditampilkan.</p>}
     </section>
     <section className="admin-meeting-card" style={{ marginTop: 16 }}>
-      <div className="admin-meeting-card-header"><div><p className="mpin-eyebrow">RINCIAN TAGIHAN</p><h2>Invoice {invoice.month_year}</h2></div>
+      <div className="admin-meeting-card-header"><div><p className="mpin-eyebrow">RINCIAN TAGIHAN</p><h2>Tagihan {invoice.month_year}</h2></div>
         <span className="admin-operations-live">{invoice.status === "paid" ? "Lunas" : "Menunggu Pembayaran"}</span></div>
       <div className="admin-billing-totals">
-        <div><span>Sesi hadir / total</span><strong>{invoice.attended_meetings} / {invoice.total_meetings}</strong></div>
+        <div><span>Sesi dihadiri / total sesi</span><strong>{invoice.attended_meetings} / {invoice.total_meetings}</strong></div>
         <div><span>Tarif per sesi</span><strong>{money(invoice.price_per_meeting)}</strong></div>
         <div><span>Total tagihan</span><strong>{money(invoice.total_amount)}</strong></div>
       </div>
       <ul>{itemsResult.data.map((item, index) => <li key={index} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "8px 0" }}>
         <span>{item.description || "Sesi belajar"} · {date(item.session_date)}</span><strong>{money(item.amount)}</strong>
       </li>)}</ul>
-      {invoice.status === "paid" ? <p>Pembayaran telah dikonfirmasi oleh Admin.</p> : <p>Silakan mengonfirmasi pembayaran melalui WhatsApp Admin.</p>}
+      {invoice.status === "paid" ? <p>Pembayaran telah dikonfirmasi oleh Admin.</p> : <p>Silakan konfirmasi pembayaran melalui WhatsApp Admin.</p>}
     </section>
     <footer style={{ marginTop: 18, opacity: .65, fontSize: 13 }}>Tautan privat untuk keluarga siswa. Berlaku 30 hari sejak diterbitkan; jangan teruskan kepada pihak lain.</footer>
   </main>;

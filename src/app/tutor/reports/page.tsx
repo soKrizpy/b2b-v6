@@ -33,7 +33,7 @@ export default async function TutorReportsPage({ searchParams }: { searchParams?
       {targets.length === 0 ? (
         <section className="tutor-reports-empty">
           <h2>{meetingId ? "Belum ada laporan untuk kelas ini" : "Belum ada proyek atau sesi"}</h2>
-          <p>{meetingId ? "Pastikan kelas memiliki siswa dan topik Lesson Engine yang sudah dipublikasikan." : "Proyek yang sudah dikumpulkan oleh siswa bimbinganmu dan sesi Begin to Scratch akan muncul di sini."}</p>
+          <p>{meetingId ? "Pastikan kelas memiliki siswa dan topik yang sudah diterbitkan." : "Proyek yang sudah dikumpulkan oleh siswa bimbinganmu dan sesi Begin to Scratch akan muncul di sini."}</p>
         </section>
       ) : (
         <TutorEvaluationWorkspace targets={targets} />

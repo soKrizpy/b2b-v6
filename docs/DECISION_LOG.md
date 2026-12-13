@@ -198,3 +198,56 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Clarification: visual styling alone does not satisfy the Duolingo/MiMo slide requirement. Admin/Tutor topic preview must render only one node at a time, with navigation changing the active node.
 - Implemented a client-side slide deck for staff preview; each material/practice/check/challenge/project instruction is its own slide. Only the active slide is rendered. This remains read-only and does not affect student unlock/progress.
 - This correction is on `preview` only. CI and Vercel must pass/ready before testing; no production/main/Supabase changes.
+
+## 2026-12-13 — Laporan Tutor tidak bergantung pada pengumpulan proyek
+
+- Tutor boleh menyimpan draft dan mengirim laporan sesi setelah melengkapi lima rating dan Catatan Tutor, meskipun siswa belum mengumpulkan proyek.
+- Proyek siswa adalah portofolio/bukti hasil belajar untuk siswa dan orang tua di Parent Hub; pengumpulan proyek bukan kewajiban Tutor dan bukan prasyarat pengiriman laporan.
+- UI Tutor tetap menampilkan bukti dan riwayat proyek jika tersedia. Jika belum ada, tampilkan keterangan bahwa proyek belum dikumpulkan dan bersifat opsional; jangan menonaktifkan tombol Kirim Laporan karenanya.
+- API submit laporan tidak boleh menolak berdasarkan status submission/proyek. Validasi draft, lima rating, Catatan Tutor, autentikasi, kepemilikan sesi, dan penyimpanan laporan tetap berlaku.
+- Gerbang Quiz Formal tetap terpisah dan tidak diubah: status proyek dan laporan yang sudah terkirim tetap dinilai sesuai aturan Lesson Engine yang berlaku. Perubahan ini tidak membuka Quiz otomatis.
+- Tidak ada perubahan schema, data, Auth/MPIN, tabel proyek, ataupun deployment Production.
+
+## 2026-12-13 — Beranda Tutor: laporan terkirim dan kelayakan penilaian
+
+- Siswa hanya muncul pada daftar tindak lanjut Beranda Tutor selama laporan sesi belum berstatus `submitted`.
+- Kartu jadwal kelas tetap terlihat sebagai agenda/riwayat hari ini, tetapi tombol Buat/Lanjutkan Laporan hanya ditampilkan untuk peserta yang laporannya belum terkirim. Jika seluruh peserta yang memenuhi syarat sudah terkirim, tampilkan status bahwa semua laporan peserta kelas tersebut telah terkirim.
+- Draft tetap dapat dibuka melalui tombol Lanjutkan Laporan.
+- Tombol laporan mensyaratkan jadwal memiliki topik yang sudah published, modul topik aktif dan konsisten dengan modul jadwal, serta siswa memiliki enrollment aktif pada modul tersebut. Pengumpulan proyek tidak menjadi syarat.
+- Jika jadwal belum memiliki topik, Admin perlu menetapkan modul/topik yang sesuai sebelum laporan dapat dibuat. Pertemuan selesai saja belum cukup untuk menghubungkan laporan dengan capaian topik yang tepat.
+- Tidak ada perubahan schema, data, Auth/MPIN, atau deployment Production.
+
+## 2026-12-13 — Parent Hub menampilkan semua laporan sesi Tutor yang sudah terkirim
+
+- Laporan sesi yang sudah `submitted` adalah histori milik siswa, bukan turunan dari daftar topik Quest Map yang sedang dirilis.
+- Parent Hub mengambil laporan secara independen dengan scope `student_id` dari sesi terautentikasi, status `submitted`, dan timestamp pengiriman yang tersedia. Topic release event tidak menjadi syarat visibilitas laporan.
+- Tampilkan topik/materi, tanggal pengiriman, lima rating, dan Catatan Tutor di bagian **Laporan Sesi Tutor**. Draft tetap tersembunyi.
+- Progres topik, akses materi, proyek, dan gerbang Quiz tetap mengikuti aturan yang sudah ada; perubahan ini tidak membuka akses baru atau memutasi data.
+- Implementasi dan regresi test dilakukan di `preview`; README dan kontrak Lesson Engine diperbarui. Tidak ada perubahan schema/migrasi/data/Auth/MPIN, Supabase mutation, `main`, atau Production.
+
+
+## 2026-12-13 — Konsistensi label login publik (preview)
+- Dua tab login publik menggunakan label **Siswa** dan **Tutor**. Istilah lama **Aku Siswa** dan **Staf** tidak digunakan pada UI publik.
+- Panel siswa tetap memakai nomor WhatsApp + MPIN enam digit. Panel Tutor menerima akun Tutor/Admin; server tetap menentukan tujuan workspace berdasarkan role terverifikasi.
+- Label tab, judul panel, tombol submit, dan selector E2E diselaraskan. Perubahan ini hanya copy/UI dan test; autentikasi, otorisasi, routing, dan kredensial tidak berubah.
+- Perbaikan dibuat di `preview`. CI wajib lulus sebelum merge; tidak ada perubahan Supabase, Auth/MPIN, `main`, atau Production.
+
+
+## 2026-12-13 — Koreksi regresi unit test label login (preview)
+- CI run #444 menemukan tiga assertion pada `src/app/page.test.ts` yang masih mengharapkan label **Staf** setelah UI publik diselaraskan menjadi **Tutor**.
+- Assertion dan deskripsi test diperbarui ke label **Tutor**. Ini koreksi kontrak test, bukan perubahan alur autentikasi.
+- Run #444: `migration-smoke` lulus; `validate` gagal pada unit test label lama; E2E masih berjalan saat catatan dibuat. CI baru pada commit dokumentasi/test berikutnya harus lulus seluruh job sebelum merge.
+
+
+## 2026-12-13 — Root cause E2E login selector dan perbaikannya (preview)
+- Run #448 gagal pada test aksesibilitas publik karena Playwright mencari label `MPIN enam digit`, sedangkan accessible label aktual dari `src/app/student/login/form.tsx` adalah `MPIN (6 digit angka)`.
+- Pesan `MISSING_CONFIG` pada log server tidak menyebabkan input hilang; komponen login tetap merender form ketika konfigurasi Supabase tidak tersedia. Test publik harus memverifikasi UI tanpa bergantung pada secret akun atau backend.
+- Ditemukan selector lama lain pada alur penuh: tombol Admin masih dicari sebagai `Masuk sebagai Staf`; UI aktual menggunakan `Masuk sebagai Tutor`. Kedua selector diselaraskan dengan source UI.
+- E2E alur terautentikasi penuh tetap membutuhkan secret akun uji. Tidak ada perubahan workflow, autentikasi, Supabase, Auth/MPIN, data, `main`, atau Production. CI baru wajib lulus sebelum merge.
+
+
+## 2026-12-13 — Kebijakan wajib E2E lintas-agent
+- Pemilik proyek meminta aturan permanen agar semua coding agent tidak lupa menjalankan End-to-End Testing.
+- Menambahkan `docs/v6/TESTING_AND_E2E_POLICY.md` sebagai kontrak pengujian lintas-agent: cakupan E2E relevan, Playwright, verifikasi CI pada commit Preview yang tepat, penanganan kegagalan, klasifikasi PASS/FAIL/SKIPPED/BLOCKED, dan format laporan akhir.
+- `AGENTS.md` mewajibkan setiap agent membaca dan mengikuti kebijakan ini; README menautkannya di peta dokumentasi.
+- Berlaku untuk pekerjaan berikutnya. Tidak mengubah source aplikasi, workflow CI, konfigurasi/secret, Supabase, data, `main`, atau Production.

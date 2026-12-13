@@ -21,8 +21,8 @@ export default function StudentModuleControls({ meetingId, studentId, modules }:
   return <section style={{display:"grid",gap:7,width:"100%",margin:"8px 0",padding:10,border:"1px solid var(--palette-border)",borderRadius:12,background:"var(--palette-surface)"}}>
     <p className="mpin-eyebrow" style={{margin:0}}>MODUL SISWA</p>
     {modules.length === 0 ? <span className="tutor-class-report-note">Belum ada modul yang dipublikasikan.</span> : modules.map((module) => <div key={module.id} style={{display:"flex",alignItems:"center",justifyContent:"space-between",gap:10,fontSize:12}}>
-      <span>{module.title} · {module.status === "active" ? "Aktif" : module.status === "paused" ? "Pause" : "Belum di-enroll"}</span>
-      <button type="button" className="mpin-button mpin-button-secondary" disabled={busy !== ""} onClick={() => update(module)}>{busy === module.id ? "Menyimpan..." : module.status === "active" ? "Pause" : module.status === "paused" ? "Aktifkan" : "Enroll & Aktifkan"}</button>
+      <span>{module.title} · {module.status === "active" ? "Aktif" : module.status === "paused" ? "Pause" : "Belum terdaftar"}</span>
+      <button type="button" className="mpin-button mpin-button-secondary" disabled={busy !== ""} onClick={() => update(module)}>{busy === module.id ? "Menyimpan..." : module.status === "active" ? "Pause" : module.status === "paused" ? "Aktifkan" : "Daftarkan & Aktifkan"}</button>
     </div>)}
     {message ? <span role="alert" className="tutor-class-report-note">{message}</span> : null}
   </section>;
