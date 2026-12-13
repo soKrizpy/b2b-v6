@@ -1,3 +1,9 @@
+## 2026-12-13 — Glosarium label UI dan sisa copy (preview)
+
+- Sisa copy Inggris dan istilah lama dirapikan: "Pratinjau Topik", "Atur Ulang", "Diterbitkan dari Final Boss", "Draf", dan pesan API "pendaftaran siswa".
+- Glosarium label yang berlaku ditambahkan di `docs/UI_UX_BLUEPRINT.md` bagian 11. Catatan jurnal lama di dokumen ini tidak diubah.
+- Verifikasi lokal: typecheck PASS, unit test PASS (501). Hasil E2E dan CI untuk commit terbaru mengikuti laporan terpisah.
+
 ## 2026-12-13 — Copy area materi dan operasional admin (preview)
 
 - Area 5 dan area 6 copy diterapkan: istilah Inggris diganti, tautan kembali diseragamkan ke Beranda/Operasional, dan selector E2E mengikuti label baru.

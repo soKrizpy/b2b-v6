@@ -64,7 +64,7 @@ export async function POST(request: Request, context: { params: Promise<{ meetin
     const activeIds = new Set((assignments ?? []).map((row) => String(row.student_id)));
     const eligibleIds = attendeeIds.filter((id) => activeIds.has(id));
     if (!eligibleIds.length) {
-      return json(200, { success: true, releasedStudents: 0, message: "Materi dibuka. Tidak ada peserta dengan enrollment aktif untuk menerima rilis." });
+      return json(200, { success: true, releasedStudents: 0, message: "Materi dibuka. Tidak ada peserta dengan pendaftaran aktif untuk menerima rilis." });
     }
 
     const table = isOperationalLessonEngineEnabled()

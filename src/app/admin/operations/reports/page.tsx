@@ -30,6 +30,6 @@ export default async function AdminMonthlyReportsPage({ searchParams }: { search
       <article className="admin-operations-metric"><span>Masih draft / kosong</span><strong>{students.filter((row) => row.evaluation?.status !== "published").length}</strong></article>
     </section>
     <MonthlyReportWorkspace students={students} />
-    <aside className="admin-operations-note"><strong>Aturan publikasi</strong><p>Hanya laporan sesi yang telah dikirim Tutor yang ditampilkan sebagai sumber. Draft laporan Tutor tidak masuk ke laporan orang tua. Periksa isi ringkasan, kekuatan, dan target sebelum publikasi. Generate hanya mengisi editor sebagai draf; tidak menyimpan atau memublikasikan otomatis.</p></aside>
+    <aside className="admin-operations-note"><strong>Aturan publikasi</strong><p>Hanya laporan sesi yang telah dikirim Tutor yang ditampilkan sebagai sumber. Draf laporan Tutor tidak masuk ke laporan orang tua. Periksa isi ringkasan, kekuatan, dan target sebelum publikasi. Generate hanya mengisi editor sebagai draf; tidak menyimpan atau memublikasikan otomatis.</p></aside>
   </main>;
 }

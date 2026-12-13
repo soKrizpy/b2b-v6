@@ -43,7 +43,7 @@ export default async function AdminCertificatesPage() {
 
       <section className="admin-operations-metrics" aria-label="Ringkasan sertifikat">
         <article className="admin-operations-metric"><span>Total sertifikat</span><strong>{certificates.length.toLocaleString("id-ID")}</strong></article>
-        <article className="admin-operations-metric"><span>Diterbitkan Final Boss</span><strong>{certificates.filter((item) => item.issueSource === "assessment").length.toLocaleString("id-ID")}</strong></article>
+        <article className="admin-operations-metric"><span>Diterbitkan dari Final Boss</span><strong>{certificates.filter((item) => item.issueSource === "assessment").length.toLocaleString("id-ID")}</strong></article>
         <article className="admin-operations-metric"><span>Diterbitkan manual</span><strong>{certificates.filter((item) => item.issueSource === "manual").length.toLocaleString("id-ID")}</strong></article>
       </section>
 

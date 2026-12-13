@@ -105,7 +105,7 @@ export default async function AdminStudentsPage({
             placeholder="Ketik nama siswa..."
           />
           <button type="submit" className="mpin-button mpin-button-secondary">Cari</button>
-          {search ? <Link href="/admin/students" className="mpin-button mpin-button-secondary">Reset</Link> : null}
+          {search ? <Link href="/admin/students" className="mpin-button mpin-button-secondary">Atur Ulang</Link> : null}
         </form>
 
         {loadError ? (

@@ -1,5 +1,9 @@
 ## 2026-12-13 — Peninjauan copy area materi dan operasional admin (preview)
 
+- **Sisa copy dan istilah:** pesan API "enrollment" menjadi "pendaftaran siswa"; "Preview Topik" menjadi "Pratinjau Topik"; "Reset" menjadi "Atur Ulang"; "Draft" di area admin menjadi "Draf". Istilah "Invoice" dan "Final Boss" tetap.
+- **Glosarium:** label yang berlaku sekarang didokumentasikan di `docs/UI_UX_BLUEPRINT.md` bagian 11.
+- Verifikasi lokal untuk copy ini: typecheck PASS dan unit test PASS (501).
+
 - **Area 5 (materi dan proyek admin):** tautan kembali menjadi "Kembali ke Beranda Admin"; label "PROYEK UTAMA" menjadi "PROYEK".
 - **Area 6 (operasional admin):** label Inggris diganti ke Indonesia ("Kelas & Presensi", "Penugasan Tutor", "Laporan Progres Bulanan", "Sertifikat", "Manual oleh Admin"); "Overview" menjadi "Operasional"; "Teacher Notes" menjadi "Catatan Tutor"; "Draft" dan "Published" di editor laporan menjadi "draf" dan "dipublikasikan".
 - **Istilah yang dipertahankan:** "Invoice" tetap dipakai karena umum di dunia bisnis. Pesan kebijakan Gemini Free Tier tidak diubah karena berisi informasi privasi yang penting.
