@@ -2374,3 +2374,10 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - CI run #444 menemukan tiga assertion pada `src/app/page.test.ts` yang masih mengharapkan label **Staf** setelah UI publik diselaraskan menjadi **Tutor**.
 - Assertion dan deskripsi test diperbarui ke label **Tutor**. Ini koreksi kontrak test, bukan perubahan alur autentikasi.
 - Run #444: `migration-smoke` lulus; `validate` gagal pada unit test label lama; E2E masih berjalan saat catatan dibuat. CI baru pada commit dokumentasi/test berikutnya harus lulus seluruh job sebelum merge.
+
+
+## 2026-12-13 — Kebijakan E2E wajib untuk semua agent
+- Pemilik meminta agar seluruh AI coding agent selalu menjalankan E2E yang relevan sebelum menyatakan pekerjaan selesai.
+- Baca `docs/v6/TESTING_AND_E2E_POLICY.md`; aturan ini juga ditautkan dan diwajibkan dari `AGENTS.md`, serta dicantumkan di peta dokumentasi README.
+- Untuk perubahan perilaku pengguna, perbarui/jalankan Playwright E2E dan verifikasi GitHub Actions pada commit `preview` terbaru. Laporkan PASS/FAIL/SKIPPED/BLOCKED secara eksplisit; test authenticated yang dilewati karena secret tidak tersedia bukan PASS.
+- Perubahan dokumentasi saja: tidak ada source aplikasi, workflow CI, konfigurasi, Supabase, data, `main`, atau Production yang diubah.
