@@ -288,3 +288,12 @@ Implementation-critical findings:
 - Audit read-only menemukan assignment aktif Joni–Dwi San sudah ada. Karena itu, tidak perlu membuat atau memindahkan relasi assignment.
 - Daftar target laporan Tutor dibangun dari meeting yang memenuhi syarat (module 11, topic valid, tanggal tidak di masa depan, tidak dibatalkan/dihapus), bukan dari tabel assignment saja. Belum ada meeting Begin to Scratch yang memenuhi syarat untuk Joni–Dwi San.
 - Jangan menggunakan Tabrizi Rifky untuk pasangan uji ini dan jangan membuat meeting palsu pada tabel utama. Gunakan meeting yang dibuat lewat workflow normal, atau fixture uji terkontrol hanya setelah persetujuan eksplisit pemilik.
+
+## 2026-12-13 — Laporan Tutor tidak bergantung pada pengumpulan proyek
+
+- Tutor boleh menyimpan draft dan mengirim laporan sesi setelah melengkapi lima rating dan Catatan Tutor, meskipun siswa belum mengumpulkan proyek.
+- Proyek siswa adalah portofolio/bukti hasil belajar untuk siswa dan orang tua di Parent Hub; pengumpulan proyek bukan kewajiban Tutor dan bukan prasyarat pengiriman laporan.
+- UI Tutor tetap menampilkan bukti dan riwayat proyek jika tersedia. Jika belum ada, tampilkan keterangan bahwa proyek belum dikumpulkan dan bersifat opsional; jangan menonaktifkan tombol Kirim Laporan karenanya.
+- API submit laporan tidak boleh menolak berdasarkan status submission/proyek. Validasi draft, lima rating, Catatan Tutor, autentikasi, kepemilikan sesi, dan penyimpanan laporan tetap berlaku.
+- Gerbang Quiz Formal tetap terpisah dan tidak diubah: status proyek dan laporan yang sudah terkirim tetap dinilai sesuai aturan Lesson Engine yang berlaku. Perubahan ini tidak membuka Quiz otomatis.
+- Tidak ada perubahan schema, data, Auth/MPIN, tabel proyek, ataupun deployment Production.
