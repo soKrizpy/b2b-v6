@@ -35,8 +35,8 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
     await expect(skipLink).toBeFocused();
     await page.keyboard.press("Enter");
 
-    const studentTab = page.getByRole("tab", { name: "Aku Siswa" });
-    const staffTab = page.getByRole("tab", { name: "Staf" });
+    const studentTab = page.getByRole("tab", { name: "Siswa" });
+    const staffTab = page.getByRole("tab", { name: "Tutor" });
     await expect(studentTab).toHaveAttribute("aria-selected", "true");
 
     await studentTab.focus();
@@ -148,7 +148,7 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
     await page.goto("/?tab=staff");
     await page.getByLabel("Email Tutor / Admin").fill(TUTOR_EMAIL);
     await page.getByLabel("Kata sandi").fill(TUTOR_PASSWORD);
-    await page.getByRole("button", { name: "Masuk sebagai Staf" }).click();
+    await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
     await page.waitForURL(/\/tutor/);
 
     await page.goto("/tutor/reports");
