@@ -25,10 +25,11 @@ describe("StaffTopicPreview", () => {
     }));
 
     expect(html).toContain("Mode pratinjau");
+    expect(html).toContain("Slide 1 dari");
     expect(html).toContain("Kenali Stage, sprite, dan titik awal");
-    expect(html).toContain("Praktik 7 — Uji dan Perbaiki");
-    expect(html).toContain("Cek Pemahaman");
-    expect(html).toContain("Instruksi pengumpulan");
+    expect(html).toContain("Navigasi slide");
+    expect(html).not.toContain("Praktik 7 — Uji dan Perbaiki");
+    expect(html).not.toContain("Instruksi pengumpulan");
     expect(html).not.toContain("/api/student/lessons/");
   });
 
@@ -48,10 +49,11 @@ describe("StaffTopicPreview", () => {
       },
     }));
 
+    expect(html).toContain("Slide 1 dari");
     expect(html).toContain("Tag HTML");
-    expect(html).toContain("Praktik Tag");
-    expect(html).toContain("Apa fungsi tag p?");
-    expect(html).toContain("Tantangan");
+    expect(html).not.toContain("Praktik Tag");
+    expect(html).not.toContain("Apa fungsi tag p?");
+    expect(html).not.toContain("Tantangan");
     expect(html).not.toContain("Kenali Stage, sprite, dan titik awal");
   });
 });
