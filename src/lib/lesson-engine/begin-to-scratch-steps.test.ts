@@ -10,8 +10,13 @@ describe("Begin to Scratch authored lesson pack", () => {
       expect(topic, `topic order ${order}`).not.toBeNull();
       if (!topic) continue;
 
-      expect(topic.materials).toHaveLength(3);
-      expect(topic.practice).toHaveLength(6);
+      if (order === 1) {
+        expect(topic.materials).toHaveLength(4);
+        expect(topic.practice).toHaveLength(8);
+      } else {
+        expect(topic.materials).toHaveLength(3);
+        expect(topic.practice).toHaveLength(6);
+      }
       expect(topic.check).toHaveLength(3);
 
       const nodeIds = [
@@ -28,8 +33,18 @@ describe("Begin to Scratch authored lesson pack", () => {
       expect(totalNodes).toBeGreaterThanOrEqual(10);
       expect(totalNodes).toBeLessThanOrEqual(20);
 
-      expect(topic.practice[3]?.title).toMatch(/Kode Lengkap/i);
-      expect(topic.practice[3]?.code?.trim().length).toBeGreaterThan(0);
+      if (order === 1) {
+        expect(topic.materials.map((node) => node.title)).toEqual(["Kenali Stage, sprite, dan titik awal", "Pahami blok yang akan dipakai", "Mengapa gerak perlu diulang?", "Arah dan pantulan di tepi Stage"]);
+        expect(topic.practice[6]?.title).toMatch(/Uji dan Perbaiki/i);
+        expect(topic.practice[7]?.title).toMatch(/Diagnosis kesalahan/i);
+        expect(topic.practice[5]?.code).toContain("if on edge, bounce");
+        expect(topic.practice[5]?.code).toContain("set rotation style [left-right]");
+        expect(topic.practice.every((node) => node.content.trim().length >= 40)).toBe(true);
+        expect(topic.materials.every((node) => node.content.trim().length >= 100)).toBe(true);
+      } else {
+        expect(topic.practice[3]?.title).toMatch(/Kode Lengkap/i);
+      }
+      expect((order === 1 ? topic.practice[5] : topic.practice[3])?.code?.trim().length).toBeGreaterThan(0);
       expect(topic.practice[0]?.options?.length).toBeGreaterThan(0);
       expect(topic.practice[1]?.options?.length).toBeGreaterThan(0);
       expect(topic.practice[4]?.options?.length).toBeGreaterThan(0);
@@ -40,7 +55,7 @@ describe("Begin to Scratch authored lesson pack", () => {
       }
     }
 
-    expect(allIds.size).toBe(16 * 9);
+    expect(allIds.size).toBe((15 * 9) + 12);
   });
 
   it("returns null for order values outside the 16-topic curriculum", () => {
