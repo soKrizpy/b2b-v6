@@ -40,14 +40,19 @@ export async function middleware(request: NextRequest) {
       getAll() {
         return request.cookies.getAll();
       },
-      setAll(cookiesToSet) {
-        // Update the request cookie jar so downstream Server Components see
-        // the refreshed session during this same request.
+      setAll(cookiesToSet, cacheHeaders) {
+        // Update the request cookie jar so downstream Server Components and
+        // Route Handlers see the refreshed session during this same request.
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
 
         response = NextResponse.next({ request });
         cookiesToSet.forEach(({ name, value, options }) => {
           response.cookies.set(name, value, options);
+        });
+        // Supabase SSR supplies private cache headers when rotating a session.
+        // Preserve them so a CDN cannot cache a response containing auth cookies.
+        Object.entries(cacheHeaders).forEach(([key, value]) => {
+          response.headers.set(key, value);
         });
       },
     },
@@ -61,5 +66,14 @@ export async function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/admin/:path*", "/tutor/:path*", "/student/:path*"],
+  matcher: [
+    "/admin/:path*",
+    "/tutor/:path*",
+    "/student/:path*",
+    // Protected Route Handlers must refresh the cookie before their own
+    // server-side getUser()/role checks to avoid competing refresh attempts.
+    "/api/admin/:path*",
+    "/api/tutor/:path*",
+    "/api/student/:path*",
+  ],
 };
