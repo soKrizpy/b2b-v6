@@ -1,3 +1,11 @@
+## 2026-12-13 — Begin to Scratch topic 1 content rebuild (Preview)
+
+- Rebuilt only topic 1, **Kucing Berjalan**, in the isolated authored lesson pack. It now has 4 concept/material nodes and 8 guided practice nodes (12 actual learning nodes), before Brief, Check, Challenge, and Submission stages.
+- Replaced the one-off movement example with a coherent Scratch block sequence: reset position, set direction and left-right rotation, repeat movement, bounce at the Stage edge, animate costumes, and wait between frames.
+- Added progressive practice, a complete script, a dedicated **Uji dan Perbaiki** test matrix, symptom-based debugging, and three open-ended understanding questions.
+- Updated automated tests so topic 1 is checked for its actual 12 learning nodes and key content requirements; other 15 topics remain unchanged.
+- Preview source only. No database, Supabase, main, Production, or deployment changes in this content-authoring step. Browser review and owner acceptance are pending.
+
 ## 2026-12-13 — Supabase session refresh on protected API routes (preview)
 
 - Protected Admin, Tutor, and Student API routes now pass through the existing Supabase SSR middleware so refreshed auth cookies are forwarded to both the Route Handler and browser before its server-side identity/role checks.
