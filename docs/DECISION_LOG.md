@@ -198,3 +198,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Clarification: visual styling alone does not satisfy the Duolingo/MiMo slide requirement. Admin/Tutor topic preview must render only one node at a time, with navigation changing the active node.
 - Implemented a client-side slide deck for staff preview; each material/practice/check/challenge/project instruction is its own slide. Only the active slide is rendered. This remains read-only and does not affect student unlock/progress.
 - This correction is on `preview` only. CI and Vercel must pass/ready before testing; no production/main/Supabase changes.
+
+## 2026-12-13 — Laporan Tutor tidak bergantung pada pengumpulan proyek
+
+- Tutor boleh menyimpan draft dan mengirim laporan sesi setelah melengkapi lima rating dan Catatan Tutor, meskipun siswa belum mengumpulkan proyek.
+- Proyek siswa adalah portofolio/bukti hasil belajar untuk siswa dan orang tua di Parent Hub; pengumpulan proyek bukan kewajiban Tutor dan bukan prasyarat pengiriman laporan.
+- UI Tutor tetap menampilkan bukti dan riwayat proyek jika tersedia. Jika belum ada, tampilkan keterangan bahwa proyek belum dikumpulkan dan bersifat opsional; jangan menonaktifkan tombol Kirim Laporan karenanya.
+- API submit laporan tidak boleh menolak berdasarkan status submission/proyek. Validasi draft, lima rating, Catatan Tutor, autentikasi, kepemilikan sesi, dan penyimpanan laporan tetap berlaku.
+- Gerbang Quiz Formal tetap terpisah dan tidak diubah: status proyek dan laporan yang sudah terkirim tetap dinilai sesuai aturan Lesson Engine yang berlaku. Perubahan ini tidak membuka Quiz otomatis.
+- Tidak ada perubahan schema, data, Auth/MPIN, tabel proyek, ataupun deployment Production.
