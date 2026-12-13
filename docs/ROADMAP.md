@@ -1,4 +1,6 @@
-## 2026-12-13 — Roadmap status reconciliation\n\n## 2026-12-13 — Project journey recap and current acceptance checklist
+## 2026-12-13 — Roadmap status reconciliation
+
+## 2026-12-13 — Project journey recap and current acceptance checklist
 
 This is the consolidated status for the Bits2Bytes v6 work carried out from 2026-12-01 through 2026-12-13. Treat this dated checkpoint as the current summary; older inherited v5 notes below remain historical evidence and must not override newer v6 decisions.
 
