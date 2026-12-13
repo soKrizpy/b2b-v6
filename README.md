@@ -2375,3 +2375,12 @@ Authenticated E2E merilis topik melalui sesi Tutor sebelum Joni membuka Quest Ma
 ## Admin manual topic release
 
 Admin can open any published topic within a student's active module from **Kelola Siswa → Buka Topik**. Each release is recorded with the Admin actor and a stable idempotency key. Tutor access remains meeting-scoped: Tutors can only release the topic attached to their own meeting for its enrolled participants. A release grants access only and never changes learning progress or completion. See [`docs/ADMIN_TOPIC_RELEASE.md`](docs/ADMIN_TOPIC_RELEASE.md).
+
+
+## 2026-12-13 — Redaksi kredensial pada kegagalan E2E (preview)
+
+- Alur login Tutor/Admin di Playwright kini menunggu hasil autentikasi atau pesan penolakan secara eksplisit, bukan menunggu redirect sampai timeout.
+- Jika login ditolak atau timeout, kolom email dan kata sandi dikosongkan sebelum Playwright membuat screenshot/error context. Ini mencegah nilai input kredensial ikut tersimpan di artefak kegagalan berikutnya.
+- CI #494 menunjukkan login Tutor berhasil, sedangkan login Admin ditolak oleh Supabase Auth dengan pesan kredensial tidak sesuai. Ini terjadi sebelum endpoint sesi staf dipanggil; bukan kegagalan routing role Admin.
+- **Tindakan pemilik yang masih diperlukan:** rotasi kata sandi akun Admin yang dipakai E2E, perbarui GitHub Actions secret `E2E_ADMIN_PASSWORD`, dan hapus artefak `playwright-report-494` dari run Actions karena error context run tersebut memuat nilai input formulir.
+- Tidak ada perubahan pada Auth, role, database, MPIN, `main`, atau Production.
