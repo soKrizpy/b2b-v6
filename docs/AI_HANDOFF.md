@@ -2488,3 +2488,15 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - E2E kini mengambil meeting dan student ID Joni dari jadwal Tutor terlebih dahulu, tetapi menunda pemanggilan endpoint Tutor. Admin melakukan release saat topik masih terkunci, kemudian Tutor melakukan release meeting-bound untuk Joni.
 - Dengan urutan ini, kedua sumber akses diuji tanpa membutuhkan topik kedua atau mengubah perilaku produk. Student tetap memverifikasi tautan Quest Map dan Workspace pada topik yang sama.
 - Tidak ada build/deploy manual, perubahan Supabase, atau perubahan Production.
+
+
+## 2026-12-14 — E2E Admin release dan Tutor release: koreksi urutan (preview)
+
+- CI #516 gagal karena E2E menjalankan Tutor release sebelum membuka halaman Admin. UI Admin menampilkan status release gabungan; topik yang sudah dibuka Tutor tampil **Terbuka**, sehingga tidak ada tombol **Buka Topik** lagi. Jangan menganggap ini sebagai kegagalan endpoint Admin.
+- Test diperbaiki dengan memisahkan tahap penemuan fixture dan mutasi: login Tutor hanya untuk mengambil meeting ID serta student ID dari kartu laporan Joni, lalu logout tanpa memanggil release endpoint.
+- Admin login berikutnya dan wajib melakukan release terhadap topik yang masih terkunci. Test menyimpan ID topik yang benar-benar dibuka dan mengassert status **Terbuka**.
+- Setelah Admin logout, Tutor login kembali dan memanggil endpoint release yang dibatasi pada meeting dan student ID Joni. Tidak menggunakan aksi batch seluruh peserta kelas.
+- Student login kemudian memeriksa link Quest Map yang mengarah ke ID topik hasil Admin release dan membuka Workspace untuk topik tersebut.
+- Perubahan test berada pada commit `844f648b336447dbe8aee16feb6939bd59816242`; README dan handoff diperbarui setelahnya. Run CI pada SHA ini belum terverifikasi pada saat penulisan. Jangan menyebut E2E PASS sebelum run terbaru selesai dan log membuktikannya.
+- Instruksi aktif: **jangan menjalankan build atau deploy manual; fokus perbaikan E2E**. CI boleh menjalankan job yang sudah dikonfigurasi; periksa workflow agar tidak menjalankan app build pada push Preview. Jangan ubah `main`, Production, Supabase, Auth/MPIN, atau data selain akun dummy Joni yang diizinkan.
+
