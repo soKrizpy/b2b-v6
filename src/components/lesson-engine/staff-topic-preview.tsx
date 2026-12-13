@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { getAuthoredBeginToScratchTopic } from "@/lib/lesson-engine/begin-to-scratch-steps";
+import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
 
 type PreviewNode = {
   id?: string; type?: string; title?: string; content?: string; explanation?: string;
@@ -26,7 +27,7 @@ function questionList(value: unknown): PreviewQuestion[] {
 }
 
 export default function StaffTopicPreview({ backHref, backLabel, roleLabel, topic, lessonContent }: Props) {
-  const authored = getAuthoredBeginToScratchTopic(topic.order_index);
+  const authored = topic.module_id === BEGIN_TO_SCRATCH_MODULE_ID ? getAuthoredBeginToScratchTopic(topic.order_index) : null;
   const learningPath = nodeList(lessonContent.learningPath);
   const materials = authored?.materials ?? learningPath.filter((node) => node.type === "lesson");
   const practices = authored?.practice ?? learningPath.filter((node) => node.type === "practice" || node.type === "code");
