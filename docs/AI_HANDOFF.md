@@ -1,3 +1,91 @@
+## 2026-12-13 — Current handoff: student slide experience is still blocked
+
+## 2026-12-13 — Project journey recap and current acceptance checklist
+
+This is the consolidated status for the Bits2Bytes v6 work carried out from 2026-12-01 through 2026-12-13. Treat this dated checkpoint as the current summary; older inherited v5 notes below remain historical evidence and must not override newer v6 decisions.
+
+### Guardrails still in force
+- Active repository: `soKrizpy/b2b-v6`; development branch: `preview`; stable/production branch: `main`.
+- Keep the existing Vercel project `bits2bytes`, production domain `https://bits2bytes.vercel.app`, and Supabase project ref `enfqoofluceqrlcjemfu`.
+- No new Supabase/Vercel project, project relink, domain change, force-push, or production promotion without explicit owner approval.
+- Preserve student accounts, Auth, MPIN, and existing data. Do not perform schema/data/Auth/MPIN changes without explicit approval.
+- Update this documentation set after meaningful work. Verify the exact commit's CI and deployment; a green CI or READY deployment alone is not authenticated owner acceptance.
+
+### Journey by date
+- **Dec 1–2 — Protection and MPIN foundation:** audited the legacy environment and preserved the existing Supabase/Vercel/domain. Built the controlled AES-256-GCM MPIN envelope path, Admin/Tutor role guards, lockout/audit handling, backup/restore tooling, and isolated rollout controls. Preview scope passed its recorded CI and owner checks; production login rollout remained separately gated.
+- **Dec 3–4 — Lesson Engine and submission loop:** completed the agreed six-stage Lesson Engine scope for Begin to Scratch, including saved progress/revisit, tutor report, two-attempt quiz gate, and isolated Stage 3/4 test persistence. Submission/review/revision history was accepted on Preview. Performance instrumentation was added after a measured `/student/lessons` TTFB around 6.2 seconds; optimization must follow measured traces rather than guesses.
+- **Dec 5–6 — Parent Hub and quality follow-through:** implemented the read-only Parent Hub progress, Tutor evaluation, quiz, and project review history against isolated test tables. Its implementation is recorded as complete for the agreed scope, but end-to-end role, responsive, and owner acceptance were still tracked separately.
+- **Dec 7–8 — Quest Map and user administration:** introduced the Scratch Forest/16-topic Quest Map, explicit Tutor release, locked/available/in-progress/completed states, repeatable topic access, Final Boss gating, and Admin Pengguna hub. Multi-module and one-active-module rules were progressively aligned. Some accessibility/keyboard and responsive acceptance remained open.
+- **Dec 9 — v6 repository alignment:** established `soKrizpy/b2b-v6` as the active source while keeping only `main` and `preview`; preserved the existing Vercel project, domain, and Supabase project.
+- **Dec 10 — Schedule operations:** consolidated Admin calendar and Tutor schedule behavior; added atomic weekly group-series creation using existing series fields and an approved additive RPC migration. Schedule conflicts must reject the whole series rather than silently skip dates.
+- **Dec 11 — Topic access and hardening:** unified Admin/Tutor topic opening and explicit student release; made released topics repeatable without resetting progress. Hardened multi-module alignment, Tutor schedule conflict handling, and several Admin API inconsistencies. The owner also reconciled the previously identified multiple-active-module student records.
+- **Dec 12 — Workspace visual system and operational fixes:** retired the four gemstone themes in favor of Light/Dark only; applied the owner-provided PlayHub visual direction; corrected Student hero gradients and translucent progress card; improved Admin calendar and Tutor schedule cards; fixed calendar date retention, Tutor report eligibility, and active-module progress denominator. The one-active-module invariant was implemented in source with disposable PostgreSQL coverage; apply/rollout status must follow the separately recorded owner-approved migration evidence.
+- **Dec 13 — Learning content, staff preview, and lesson presentation:** hardened Supabase SSR refresh across protected APIs; rebuilt only Begin to Scratch topic 1 (Kucing Berjalan) to 4 material + 8 practice nodes; added Admin/Tutor read-only per-topic preview. Duolingo/MiMo-style slides were requested for the Student Workspace. The visual-only Student Workspace treatment did not meet the requirement: the owner reported that all nodes still appeared on one page. A separate actual one-node-at-a-time slide deck was implemented for the Admin/Tutor staff preview; do not confuse that with Student Workspace completion.
+
+### Acceptance checklist — implementation versus owner verification
+
+#### Confirmed implemented in Preview source
+- [x] Preserve existing repo/infrastructure identity and two-branch workflow.
+- [x] Controlled MPIN v5 foundation and Admin/Tutor authentication/authorization safeguards for the agreed Preview scope.
+- [x] Lesson Engine six-stage flow, saved progress/revisit, tutor report and quiz gating for the agreed Stage 3 scope.
+- [x] Project submission, tutor review, revision request, resubmission, and history-preserving evidence.
+- [x] Quest Map with explicit tutor release and repeatable unlocked topic access.
+- [x] Admin Pengguna hub and multi-module-aware source paths.
+- [x] Admin calendar/Tutor schedule improvements and weekly group-series source workflow.
+- [x] Light/Dark-only appearance direction; four gemstone selector retired.
+- [x] Protected API SSR session-refresh hardening.
+- [x] Begin to Scratch topic 1 authored-content pilot (12 learning nodes).
+- [x] Admin and Tutor read-only topic preview routes.
+- [x] Actual one-node-at-a-time slide navigation in the Admin/Tutor staff preview source.
+
+#### Incomplete, pending, or not yet owner-accepted
+- [ ] **Student Workspace slides — P0:** render exactly one learning node/step at a time. Previous/Next must change the actual node content; inactive nodes must not remain visible elsewhere in the page/DOM. The owner has explicitly reported the current Student Workspace still shows all nodes on one page. Do not mark this feature complete based on segmented progress styling or sticky navigation.
+- [ ] Student Workspace slide acceptance on Preview: test all node types, previous/next, reload/resume, mobile layout, and completed-node revisit.
+- [ ] Apply the same student slide interaction pattern to all modules, not only Begin to Scratch, without changing the server-side access/progress contract.
+- [ ] Review and accept the rebuilt topic 1 in the actual Student Workspace before applying its editorial standard to topics 2–16. Topics 2–16 have not been rebuilt in this Dec 13 content pass.
+- [ ] Authenticated owner acceptance for Admin/Tutor staff preview slide navigation and read-only behavior.
+- [ ] Full cross-role Preview regression: Admin, Tutor, Student, Parent Hub; desktop/mobile; Light/Dark; accessibility/keyboard checks.
+- [ ] Re-measure Student lesson route performance using the existing instrumentation and address only evidenced bottlenecks.
+- [ ] Resolve any remaining Stage 5 keyboard/accessibility and responsive acceptance items.
+- [ ] Finish Parent Hub authenticated ownership/role and responsive acceptance.
+- [ ] Confirm operational rollout state for each approved migration/RPC and any owner-gated MPIN/Tutor-password setting before Production planning.
+- [ ] Final end-to-end MVP acceptance: student login → learn → quiz → submit → tutor review/feedback → student sees feedback → Admin can monitor persisted progress.
+- [ ] Production merge/deployment remains a separate explicit owner decision; do not infer approval from a Preview success.
+
+### Latest verified checkpoint at time of this update
+- Preview source commit: `c20e095485c90f680e92a949fbd74fea789180e1` — `Align staff slide test with the mission opening slide`.
+- GitHub Actions push run: [49080319876](https://github.com/soKrizpy/b2b-v6/actions/runs/49080319876) — **success**. This is CI evidence, not proof of student slide UX acceptance.
+- Vercel Preview deployment: `dpl_CWDZRkmeQAh2rf9wZ7LrHRmcPo3M`; URL: https://bits2bytes-rhpaf9g7l-sokrizpys-projects.vercel.app; state was **BUILDING** at the time checked. Do not ask the owner to test until it becomes READY.
+- No `main` merge, Production promotion, or new Supabase mutation is part of this documentation update.
+
+\n### Immediate next action\nImplement real one-node-at-a-time rendering in the Student Workspace itself. Inspect the actual node data model and current workspace renderer before changing it. Keep access authorization, stage completion, saved progress, check answers, submissions, Tutor report, and Quiz gate unchanged. Add a regression test proving inactive nodes are not rendered; run CI; wait for the exact Preview deployment to become READY; then ask the owner to verify the Student experience. Do not promote to Production.\n\n---\n\n## 2026-12-13 — Staff read-only topic preview checkpoint
+
+- Added Admin route `/admin/lessons/[topicId]/preview` and Tutor route `/tutor/lessons/[topicId]/preview`.
+- Admin may preview any non-archived topic. Tutor must own a non-cancelled meeting assigned to that published topic; the server checks both role and meeting ownership.
+- Shared preview renderer displays the authored Begin to Scratch topic pack (only when the module ID is Begin to Scratch) or stored curriculum nodes for other modules. It exposes materials, practice, check questions, challenge, and project/submission instructions.
+- Added Preview Topik link to the selected Admin topic editor and to the Tutor class topic section.
+- Read-only preview deliberately does not reuse the Student workspace's write-enabled controls. It does not unlock/release a topic or write student progress, check answers, quiz attempts, submissions, or reports.
+- Continue on `preview` only. Run CI, inspect deployment, and have owner test Admin/Tutor routes. Do not touch `main`, Production, or Supabase data/schema.
+
+## 2026-12-13 — Begin to Scratch topic 1 rebuild checkpoint
+
+- Owner approved rebuilding the module gradually, starting with topic 1 only. The first authored revision is **Kucing Berjalan** in src/lib/lesson-engine/begin-to-scratch-steps.ts.
+- Topic 1 now contains 4 materials + 8 practices = 12 real learning nodes. It teaches Stage/sprite coordinates, the relevant Motion/Events/Control/Looks blocks, repeated movement, edge bounce, left-right rotation, and costume animation.
+- Practice sequence includes preparation, initial position, a single movement experiment, forever loop, bounce/animation, complete script, explicit Uji dan Perbaiki, and symptom-based debugging.
+- Automated test expectations were adjusted specifically for topic 1; topics 2–16 are intentionally untouched. Next: run CI and review the actual Student Workspace on Preview with the owner before treating this as the quality template for topic 2 onward.
+- Do not alter shared Supabase content/data, main, Production, or unrelated topics as part of this staged content work.
+
+## 2026-12-13 — Protected API session refresh hardening (`preview`)
+
+- Root-cause evidence from the prior Production incident: Supabase Auth logs repeatedly returned `refresh_token_not_found` for browser-originated refresh requests. Re-login restored the Admin schedule update. This supports a stale/rotated browser refresh token as the immediate cause; it does not prove a single underlying race mechanism.
+- Source audit found the SSR middleware matcher covered `/admin`, `/tutor`, and `/student` pages but omitted protected `/api/admin`, `/api/tutor`, and `/api/student` Route Handlers. Those API handlers could therefore reach their own server-side `getUser()`/role checks without the middleware first forwarding any refreshed cookie.
+- Updated middleware to include the protected API prefixes and to apply the cache headers supplied by `@supabase/ssr` when refreshing cookies. This follows current Supabase SSR guidance for keeping the request cookie jar and browser response synchronized and preventing caching of rotated session cookies.
+- Admin schedule API now returns a distinct HTTP 401 message for expired/invalid sessions and keeps HTTP 403 for a verified non-Admin role. The schedule form remains open, allowing the Admin to sign in again in another tab and retry without re-entering the draft.
+- Regression tests cover protected API matchers, cookie/cache-header propagation, and the schedule API's 401 message. Test/typecheck/build/CI and Preview browser verification are pending for this commit until observed.
+- Changes are confined to `preview`; no Auth user/session, cookie value, MPIN, Supabase schema/data/configuration, Vercel project, `main`, or Production was changed. No Production deployment is authorized by this entry.
+
+---
+
 ## 2026-12-12 — Active repository, Vercel, and Supabase verification
 
 - **Authoritative application repository:** `soKrizpy/b2b-v6`. The older `soKrizpy/bits2bytes-v5` repository is not the active deployment source.
@@ -2243,3 +2331,15 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Diagnosed legacy generic hero gradient using Primary → Secondary; Secondary is yellow, causing the yellow endpoint in both modes.
 - Added a final higher-specificity CSS override at the end of globals.css with literal requested endpoint colors and high-contrast text/CTA. Do not reintroduce Secondary token in this hero gradient.
 - Commit: c2733ee4eb4528832828ad3033d5038a0d781e0b on preview. Await Preview READY and visually verify both modes.
+
+## 2026-12-13 — Student lesson slide experience
+- Owner approved a Duolingo/MiMo-style guided lesson interaction: one learning node/step per screen, visible progress at the top, and clear Previous/Next navigation. Keep attention on the current activity rather than exposing a long stacked lesson page.
+- Implemented the first presentation slice on `preview` in `src/app/student/lessons/[topicId]/workspace.tsx` and `src/app/globals.css`. Stage progress is a compact segmented track; the current node occupies a spacious slide card; navigation remains sticky and thumb-friendly on mobile.
+- The existing six stages, server-side release checks, stage-progress API, saved check answers, challenge skip, submission, Tutor report, and Quiz unlock logic are intentionally unchanged. No database/schema/Auth/MPIN/Supabase data changes and no `main` or Production changes.
+- Added a regression assertion for the slide layout in `fase3-student-experience.test.ts`. CI and Preview deployment must be checked for the latest branch head before browser acceptance.
+
+## Staff preview correction — actual one-node-per-slide navigation
+- The initial visual-only treatment was insufficient: `/admin/lessons/[topicId]/preview` and `/tutor/lessons/[topicId]/preview` still displayed all nodes in one long page. Owner explicitly called this out.
+- Corrected `StaffTopicPreview` to build an ordered slide deck and added client component `staff-topic-preview-slides.tsx`. Only the active slide content is rendered; Previous/Next and progress/dot navigation switch the actual content. Admin/Tutor preview remains read-only.
+- The slide sequence includes mission, each material node, each practice node, each check question, each challenge, project brief, and submission instructions as separate slides where present.
+- Added styling and changed tests to assert that later nodes are not present in the initial rendered slide. Verify browser navigation on Preview before acceptance.

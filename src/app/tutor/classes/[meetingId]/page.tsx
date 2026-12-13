@@ -80,7 +80,7 @@ export default async function TutorClassPage({ params }: { params: Promise<{ mee
         <div><p className="mpin-eyebrow">TOPIK & PESERTA KELAS</p><h2>{selectedTopic?.title ?? "Daftar siswa"}</h2></div><span>{studentIds.length} siswa</span>
       </div>
       {selectedTopic ? <p className="tutor-dashboard-note">Klik Buka Topik untuk membuka materi di tab baru sekaligus merilisnya kepada seluruh siswa dengan enrollment modul aktif.</p> : <p className="tutor-dashboard-note">Belum ada topik yang dipilih untuk kelas ini.</p>}
-      {selectedTopic && canReport ? <ReleaseTopicButton meetingId={meetingId} initialReleased={allEligibleReleased} /> : null}
+      {selectedTopic ? <div className="tutor-class-topic-actions"><Link href={"/tutor/lessons/" + selectedTopic.id + "/preview"} className="mpin-button">Preview Topik</Link>{canReport ? <ReleaseTopicButton meetingId={meetingId} initialReleased={allEligibleReleased} /> : null}</div> : null}
       {studentIds.length === 0 ? <div className="tutor-dashboard-empty">Belum ada siswa yang ditambahkan ke kelas ini.</div> : <div className="tutor-class-student-list">
         {studentIds.map((studentId) => {
           const hasActiveEnrollment = Boolean(canReport && statusByStudent.get(studentId)?.get(String(topicModuleId)) === "active");

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 
 type Topic = {
   id: number; title: string; description: string; orderIndex: number; engineTopicId: string;
@@ -103,6 +104,7 @@ export default function TopicEditor({ topics, initialSelectedId }: { topics: Top
     </nav>
     {selected && <form onSubmit={save} className="admin-topic-form">
       <div><p className="mpin-eyebrow">TOPIK {selected.orderIndex} · {selected.engineTopicId}</p><h2>Edit topik</h2></div>
+      <Link href={"/admin/lessons/" + selected.id + "/preview"} className="admin-topic-preview-link">Preview Topik ↗</Link>
       <label>Judul topik<input required maxLength={160} value={title} onChange={(e) => setTitle(e.target.value)} style={field} /></label>
       <label>Deskripsi topik<textarea rows={3} maxLength={3000} value={description} onChange={(e) => setDescription(e.target.value)} style={field} /></label>
       <hr />
