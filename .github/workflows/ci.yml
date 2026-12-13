@@ -40,7 +40,9 @@ jobs:
 
   e2e:
     if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/preview')
-    runs-on: ubuntu-latest
+    # Playwright --with-deps currently hits a broken Microsoft apt repository on ubuntu-latest (Ubuntu 26.04).
+    # Pin this job to the supported 24.04 runner until the upstream image/repository issue is resolved.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
