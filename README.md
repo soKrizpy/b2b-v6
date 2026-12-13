@@ -307,6 +307,7 @@ Roadmap rinci dan acceptance criteria: `docs/ROADMAP.md`.
 | File | Tujuan |
 |---|---|
 | `AGENTS.md` | Instruksi operasional untuk AI coding agents |
+| `docs/v6/TESTING_AND_E2E_POLICY.md` | Gerbang wajib E2E, status verifikasi, penanganan kegagalan, dan laporan lintas-agent |
 | `docs/MASTER_BLUEPRINT.md` | Visi, ruang lingkup, role, arsitektur, dan batasan produk |
 | `docs/DATABASE_MAP.md` | Inventaris dan peta database; diperbarui berdasarkan hasil audit nyata |
 | `docs/AUTH_AND_MPIN.md` | Kontrak keamanan login, MPIN, dan role |
