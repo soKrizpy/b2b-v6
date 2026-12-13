@@ -2305,3 +2305,9 @@ Each student can have at most **one active learning module** at a time. Other as
 - Riwayat progres topik, Quiz, dan proyek tetap mengikuti aturan akses masing-masing; perubahan ini tidak membuka topik atau Quiz dan tidak mengubah data.
 - Ditambahkan regresi test untuk laporan Joni saat daftar topik yang dirilis kosong, serta uji kegagalan query laporan.
 - Perubahan source dan dokumentasi hanya di branch `preview`. Tidak ada migrasi/schema/data/Auth/MPIN/Supabase mutation, merge ke `main`, atau deploy Production.
+
+
+## 2026-12-13 — Koreksi regresi unit test label login (preview)
+- CI run #444 menemukan tiga assertion pada `src/app/page.test.ts` yang masih mengharapkan label **Staf** setelah UI publik diselaraskan menjadi **Tutor**.
+- Assertion dan deskripsi test diperbarui ke label **Tutor**. Ini koreksi kontrak test, bukan perubahan alur autentikasi.
+- Run #444: `migration-smoke` lulus; `validate` gagal pada unit test label lama; E2E masih berjalan saat catatan dibuat. CI baru pada commit dokumentasi/test berikutnya harus lulus seluruh job sebelum merge.
