@@ -2271,3 +2271,9 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Diagnosed legacy generic hero gradient using Primary → Secondary; Secondary is yellow, causing the yellow endpoint in both modes.
 - Added a final higher-specificity CSS override at the end of globals.css with literal requested endpoint colors and high-contrast text/CTA. Do not reintroduce Secondary token in this hero gradient.
 - Commit: c2733ee4eb4528832828ad3033d5038a0d781e0b on preview. Await Preview READY and visually verify both modes.
+
+## 2026-12-13 — Student lesson slide experience
+- Owner approved a Duolingo/MiMo-style guided lesson interaction: one learning node/step per screen, visible progress at the top, and clear Previous/Next navigation. Keep attention on the current activity rather than exposing a long stacked lesson page.
+- Implemented the first presentation slice on `preview` in `src/app/student/lessons/[topicId]/workspace.tsx` and `src/app/globals.css`. Stage progress is a compact segmented track; the current node occupies a spacious slide card; navigation remains sticky and thumb-friendly on mobile.
+- The existing six stages, server-side release checks, stage-progress API, saved check answers, challenge skip, submission, Tutor report, and Quiz unlock logic are intentionally unchanged. No database/schema/Auth/MPIN/Supabase data changes and no `main` or Production changes.
+- Added a regression assertion for the slide layout in `fase3-student-experience.test.ts`. CI and Preview deployment must be checked for the latest branch head before browser acceptance.
