@@ -2277,3 +2277,9 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Implemented the first presentation slice on `preview` in `src/app/student/lessons/[topicId]/workspace.tsx` and `src/app/globals.css`. Stage progress is a compact segmented track; the current node occupies a spacious slide card; navigation remains sticky and thumb-friendly on mobile.
 - The existing six stages, server-side release checks, stage-progress API, saved check answers, challenge skip, submission, Tutor report, and Quiz unlock logic are intentionally unchanged. No database/schema/Auth/MPIN/Supabase data changes and no `main` or Production changes.
 - Added a regression assertion for the slide layout in `fase3-student-experience.test.ts`. CI and Preview deployment must be checked for the latest branch head before browser acceptance.
+
+## Staff preview correction — actual one-node-per-slide navigation
+- The initial visual-only treatment was insufficient: `/admin/lessons/[topicId]/preview` and `/tutor/lessons/[topicId]/preview` still displayed all nodes in one long page. Owner explicitly called this out.
+- Corrected `StaffTopicPreview` to build an ordered slide deck and added client component `staff-topic-preview-slides.tsx`. Only the active slide content is rendered; Previous/Next and progress/dot navigation switch the actual content. Admin/Tutor preview remains read-only.
+- The slide sequence includes mission, each material node, each practice node, each check question, each challenge, project brief, and submission instructions as separate slides where present.
+- Added styling and changed tests to assert that later nodes are not present in the initial rendered slide. Verify browser navigation on Preview before acceptance.
