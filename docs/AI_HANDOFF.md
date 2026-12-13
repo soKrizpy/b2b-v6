@@ -2343,3 +2343,12 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Corrected `StaffTopicPreview` to build an ordered slide deck and added client component `staff-topic-preview-slides.tsx`. Only the active slide content is rendered; Previous/Next and progress/dot navigation switch the actual content. Admin/Tutor preview remains read-only.
 - The slide sequence includes mission, each material node, each practice node, each check question, each challenge, project brief, and submission instructions as separate slides where present.
 - Added styling and changed tests to assert that later nodes are not present in the initial rendered slide. Verify browser navigation on Preview before acceptance.
+
+## 2026-12-13 — Laporan Tutor tidak bergantung pada pengumpulan proyek
+
+- Tutor boleh menyimpan draft dan mengirim laporan sesi setelah melengkapi lima rating dan Catatan Tutor, meskipun siswa belum mengumpulkan proyek.
+- Proyek siswa adalah portofolio/bukti hasil belajar untuk siswa dan orang tua di Parent Hub; pengumpulan proyek bukan kewajiban Tutor dan bukan prasyarat pengiriman laporan.
+- UI Tutor tetap menampilkan bukti dan riwayat proyek jika tersedia. Jika belum ada, tampilkan keterangan bahwa proyek belum dikumpulkan dan bersifat opsional; jangan menonaktifkan tombol Kirim Laporan karenanya.
+- API submit laporan tidak boleh menolak berdasarkan status submission/proyek. Validasi draft, lima rating, Catatan Tutor, autentikasi, kepemilikan sesi, dan penyimpanan laporan tetap berlaku.
+- Gerbang Quiz Formal tetap terpisah dan tidak diubah: status proyek dan laporan yang sudah terkirim tetap dinilai sesuai aturan Lesson Engine yang berlaku. Perubahan ini tidak membuka Quiz otomatis.
+- Tidak ada perubahan schema, data, Auth/MPIN, tabel proyek, ataupun deployment Production.
