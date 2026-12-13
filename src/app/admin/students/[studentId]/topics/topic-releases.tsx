@@ -24,7 +24,7 @@ export default function AdminStudentTopicReleases({ studentId, topics }: { stude
   return <div className="mpin-manager">
     {topics.map((topic) => {
       const isReleased = released.has(topic.id);
-      return <article className="admin-student-module-row" key={topic.id}>
+      return <article className="admin-student-module-row" key={topic.id} data-topic-id={topic.id}>
         <div className="admin-student-module-copy">
           <small>{topic.moduleTitle} · Topik {topic.orderIndex}</small>
           <strong>{topic.title}</strong>

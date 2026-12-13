@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getAdminStudentEditor } from "@/lib/admin/student-editor";
+import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import AdminStudentTopicReleases from "./topic-releases";
 
 export const dynamic = "force-dynamic";
@@ -22,7 +23,7 @@ export default async function AdminStudentTopicsPage({ params }: { params: Promi
   const [{ data: modules, error: moduleError }, { data: topics, error: topicError }, { data: releases, error: releaseError }] = await Promise.all([
     activeModuleIds.length ? admin.from("modules").select("id,title").in("id", activeModuleIds).eq("is_active", true) : Promise.resolve({ data: [], error: null }),
     activeModuleIds.length ? admin.from("topics").select("id,module_id,title,order_index").in("module_id", activeModuleIds).eq("status", "published").not("published_at", "is", null).order("order_index", { ascending: true }) : Promise.resolve({ data: [], error: null }),
-    activeModuleIds.length ? admin.from("lesson_engine_topic_release_events").select("topic_id").eq("student_id", studentId).in("release_source", ["meeting", "admin_release"]) : Promise.resolve({ data: [], error: null }),
+    activeModuleIds.length ? admin.from(isOperationalLessonEngineEnabled() ? "lesson_engine_topic_release_events" : "stage3_test_topic_release_events").select("topic_id").eq("student_id", studentId).in("release_source", ["meeting", "admin_release"]) : Promise.resolve({ data: [], error: null }),
   ]);
   if (moduleError || topicError || releaseError) throw new Error("Unable to load student topic access.");
   const released = new Set((releases ?? []).map((row) => Number(row.topic_id)));

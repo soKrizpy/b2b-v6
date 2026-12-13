@@ -2370,3 +2370,8 @@ Each student can have at most **one active learning module** at a time. Other as
 ### Authenticated E2E — prasyarat Quest Map Joni
 
 Authenticated E2E merilis topik melalui sesi Tutor sebelum Joni membuka Quest Map. Meeting dan student ID diambil dari kartu laporan Joni, lalu release dibatasi ke Joni saja. Test tidak boleh menggunakan release batch seluruh kelas atau membuat/mengubah jadwal dan enrollment untuk memaksa lulus. Lihat `docs/v6/TESTING_AND_E2E_POLICY.md`.
+
+
+## Admin manual topic release
+
+Admin can open any published topic within a student's active module from **Kelola Siswa → Buka Topik**. Each release is recorded with the Admin actor and a stable idempotency key. Tutor access remains meeting-scoped: Tutors can only release the topic attached to their own meeting for its enrolled participants. A release grants access only and never changes learning progress or completion. See [`docs/ADMIN_TOPIC_RELEASE.md`](docs/ADMIN_TOPIC_RELEASE.md).

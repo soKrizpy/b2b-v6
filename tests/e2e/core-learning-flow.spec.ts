@@ -104,7 +104,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // syarat laporan; jangan memakai tombol batch "Buka topik" yang merilis ke seluruh kelas.
     await page.goto("/?tab=staff");
     await page.getByLabel("Email Tutor / Admin").fill(TUTOR_EMAIL);
-    await page.getByLabel("Kata sandi").fill(TUTOR_PASSWORD);
+    await page.getByRole("textbox", { name: "Kata sandi" }).fill(TUTOR_PASSWORD);
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
     await page.waitForURL(/\/tutor/);
     await page.goto("/tutor/reports");
@@ -135,7 +135,25 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     ).toBe(true);
     await signOutViaBrowser(page);
 
-    // 2. Login siswa dummy Joni dan pastikan kredensial memang mengarah ke Joni.
+    // 2. Admin membuka satu topik secara manual untuk Joni. Tutor tetap hanya
+    // merilis topik yang melekat pada meeting dan peserta meeting tersebut.
+    await page.goto("/?tab=staff");
+    await page.getByLabel("Email Tutor / Admin").fill(ADMIN_EMAIL);
+    await page.getByRole("textbox", { name: "Kata sandi" }).fill(ADMIN_PASSWORD);
+    await page.getByRole("button", { name: "Masuk sebagai Admin" }).click();
+    await page.waitForURL(/\/admin/);
+    await page.goto(`/admin/students/${joniStudentId}/topics`);
+    const adminTopicRow = TARGET_TOPIC_ID
+      ? page.locator(`[data-topic-id="${TARGET_TOPIC_ID}"]`)
+      : page.locator(".admin-student-module-row").filter({ has: page.getByRole("button", { name: "Buka Topik" }) }).first();
+    await expect(adminTopicRow, "Admin harus melihat topik terbit pada modul aktif Joni").toBeVisible();
+    const adminReleasedTopicId = await adminTopicRow.getAttribute("data-topic-id");
+    const adminUnlockButton = adminTopicRow.getByRole("button", { name: /Buka Topik|Terbuka/ });
+    if (await adminUnlockButton.isEnabled()) await adminUnlockButton.click();
+    await expect(adminTopicRow.getByText("Sudah dibuka")).toBeVisible();
+    await signOutViaBrowser(page);
+
+    // 3. Login siswa dummy Joni dan pastikan kredensial memang mengarah ke Joni.
     await page.goto("/");
     await page.getByLabel("Nomor WhatsApp").fill(STUDENT_PHONE);
     await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
@@ -149,7 +167,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Quest Map" })).toBeVisible();
     await captureResponsiveScreenshots(page, testInfo, "student-quest-map");
 
-    let topicPath = TARGET_TOPIC_ID ? `/student/lessons/${TARGET_TOPIC_ID}` : "";
+    let topicPath = TARGET_TOPIC_ID ? `/student/lessons/${TARGET_TOPIC_ID}` : adminReleasedTopicId ? `/student/lessons/${adminReleasedTopicId}` : "";
     if (!topicPath) {
       const unlockedTopicLink = page.locator('a[href^="/student/lessons/"]').first();
       await expect(unlockedTopicLink).toBeVisible();
@@ -215,7 +233,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // 5. Tutor login dan screenshot dashboard. Semua tindakan laporan wajib memilih kartu Joni.
     await page.goto("/?tab=staff");
     await page.getByLabel("Email Tutor / Admin").fill(TUTOR_EMAIL);
-    await page.getByLabel("Kata sandi").fill(TUTOR_PASSWORD);
+    await page.getByRole("textbox", { name: "Kata sandi" }).fill(TUTOR_PASSWORD);
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
     await page.waitForURL(/\/tutor/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
@@ -308,7 +326,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // 8. Admin login dan screenshot dashboard; halaman operasional diverifikasi setelahnya.
     await page.goto("/?tab=staff");
     await page.getByLabel("Email Tutor / Admin").fill(ADMIN_EMAIL);
-    await page.getByLabel("Kata sandi").fill(ADMIN_PASSWORD);
+    await page.getByRole("textbox", { name: "Kata sandi" }).fill(ADMIN_PASSWORD);
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
     await page.waitForURL(/\/admin/);
 
