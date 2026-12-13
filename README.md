@@ -2196,3 +2196,8 @@ Each student can have at most **one active learning module** at a time. Other as
 - Kontras teks hero dan panel progres dijaga tetap putih agar terbaca pada kedua mode.
 - Perubahan hanya menyentuh CSS presentasi dashboard siswa dan dokumentasi. Tidak mengubah logika progres, enrollment, autentikasi, jadwal, maupun database/Supabase.
 - Dikerjakan pada branch \`preview\`; \`main\` dan Production tidak disentuh. Validasi akhir dilakukan setelah Preview deployment tersedia.
+
+### Student Lesson Slides (Preview)
+- Student Lesson Workspace now uses a focused, one-step-per-screen slide layout inspired by modern guided-learning apps: compact topic header, visual stage progress, a single lesson card, and persistent Previous/Next actions.
+- The six-stage workflow, per-stage completion rules, Tutor report/Quiz gate, repeat access, and existing progress APIs remain unchanged. This is a presentation-layer change; no database migration or Supabase data operation is included.
+- Responsive styling keeps the learning card readable on mobile and desktop. Validate both light/dark appearance, long code samples, Check answers, Challenge skip, and project submission on Preview before acceptance.
