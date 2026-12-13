@@ -2407,3 +2407,12 @@ Admin can open any published topic within a student's active module from **Kelol
 - Nilai DOM `data-topic-id` yang terbaca adalah angka valid, tetapi pola regex sebelumnya memiliki escaping ganda sehingga mencari karakter backslash secara literal.
 - Assertion diperbaiki menjadi pemeriksaan digit numerik yang benar. Locator tetap dikunci memakai `data-topic-id` agar stabil setelah tombol berubah dari **Buka Topik** menjadi **Terbuka**.
 - Ini koreksi test saja; tidak mengubah fitur release, API, database/Supabase, Auth/MPIN, `main`, atau Production. Jalankan CI baru untuk memastikan seluruh alur E2E.
+
+
+## 2026-12-14 — Perbaikan Admin topic release pada Student Workspace (preview)
+
+- CI #504 memperlihatkan alur Admin berhasil membuka topik, tetapi akses langsung siswa ke `/student/lessons/[topicId]` berakhir 404.
+- Akar masalah: `getReleasedBeginToScratchTopicIds()` hanya membaca `release_source = meeting`, sehingga event `admin_release` yang sudah disimpan Admin tidak ikut dianggap sebagai hak akses siswa. Ini menyebabkan perbedaan antara status di halaman Admin dan pemeriksaan akses Quest Map/Workspace.
+- Pembaca akses kini menerima event `meeting` dan `admin_release` dengan prefix `source_ref` yang sesuai. Pemeriksaan enrollment aktif dan modul aktif tetap wajib; event Admin tidak memberi Tutor kewenangan membuka topik sembarang.
+- Ditambahkan regresi unit test untuk daftar release dan akses langsung Workspace melalui Admin release. Tidak ada perubahan schema, data, Auth/MPIN, atau Supabase; tidak ada perubahan `main` maupun Production.
+- CI #504: validate dan migration-smoke PASS; E2E FAIL pada akses Workspace setelah Admin release. CI baru pada commit perbaikan wajib membuktikan seluruh alur lintas-role.

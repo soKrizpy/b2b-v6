@@ -316,3 +316,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Keputusan: Student Workspace memakai `getAuthoredBeginToScratchTopic` hanya jika `topic.module_id` sama dengan `BEGIN_TO_SCRATCH_MODULE_ID`, seperti Staff Preview. Sebelumnya hanya `order_index` yang dipakai sehingga topik 1–16 modul lain dapat menampilkan materi Scratch.
 - Konsekuensi: modul non-Scratch memakai pertanyaan refleksi umum (non-skor) di tahap Check agar kontrak server (tepat 3 jawaban) tetap terpenuhi tanpa mengarang soal kurikulum.
 - Status: diterapkan di branch `preview`. Revisi data kuis tetap menunggu persetujuan pemilik.
+
+
+## 2026-12-14 — Perbaikan Admin topic release pada Student Workspace (preview)
+
+- CI #504 memperlihatkan alur Admin berhasil membuka topik, tetapi akses langsung siswa ke `/student/lessons/[topicId]` berakhir 404.
+- Akar masalah: `getReleasedBeginToScratchTopicIds()` hanya membaca `release_source = meeting`, sehingga event `admin_release` yang sudah disimpan Admin tidak ikut dianggap sebagai hak akses siswa. Ini menyebabkan perbedaan antara status di halaman Admin dan pemeriksaan akses Quest Map/Workspace.
+- Pembaca akses kini menerima event `meeting` dan `admin_release` dengan prefix `source_ref` yang sesuai. Pemeriksaan enrollment aktif dan modul aktif tetap wajib; event Admin tidak memberi Tutor kewenangan membuka topik sembarang.
+- Ditambahkan regresi unit test untuk daftar release dan akses langsung Workspace melalui Admin release. Tidak ada perubahan schema, data, Auth/MPIN, atau Supabase; tidak ada perubahan `main` maupun Production.
+- CI #504: validate dan migration-smoke PASS; E2E FAIL pada akses Workspace setelah Admin release. CI baru pada commit perbaikan wajib membuktikan seluruh alur lintas-role.

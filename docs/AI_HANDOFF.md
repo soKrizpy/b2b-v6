@@ -2447,3 +2447,12 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Audit lengkap: `docs/BEGIN_TO_SCRATCH_CURRICULUM_AUDIT_2026-12-13.md`.
 - Kode (branch `preview`): Student Workspace kini memakai paket materi Begin to Scratch hanya untuk modul 11 (`module_id` ditambahkan ke data topik); modul lain memakai 3 pertanyaan refleksi non-skor pada tahap Check. Kode Lengkap topik 3, 5, 6, 7, 8, 10, 13, 14, 15 diselaraskan dengan langkah praktik. Test terarah (3 file, 16 test) dan `tsc --noEmit` lulus; E2E belum dijalankan oleh agent ini; CI/E2E pada commit preview ini wajib diperiksa sebelum dianggap selesai.
 - Data: revisi kuis disiapkan sebagai SQL usulan dan belum dijalankan ke Supabase. Tidak ada perubahan schema, data, Final Boss, `main`, atau Production.
+
+
+## 2026-12-14 — Perbaikan Admin topic release pada Student Workspace (preview)
+
+- CI #504 memperlihatkan alur Admin berhasil membuka topik, tetapi akses langsung siswa ke `/student/lessons/[topicId]` berakhir 404.
+- Akar masalah: `getReleasedBeginToScratchTopicIds()` hanya membaca `release_source = meeting`, sehingga event `admin_release` yang sudah disimpan Admin tidak ikut dianggap sebagai hak akses siswa. Ini menyebabkan perbedaan antara status di halaman Admin dan pemeriksaan akses Quest Map/Workspace.
+- Pembaca akses kini menerima event `meeting` dan `admin_release` dengan prefix `source_ref` yang sesuai. Pemeriksaan enrollment aktif dan modul aktif tetap wajib; event Admin tidak memberi Tutor kewenangan membuka topik sembarang.
+- Ditambahkan regresi unit test untuk daftar release dan akses langsung Workspace melalui Admin release. Tidak ada perubahan schema, data, Auth/MPIN, atau Supabase; tidak ada perubahan `main` maupun Production.
+- CI #504: validate dan migration-smoke PASS; E2E FAIL pada akses Workspace setelah Admin release. CI baru pada commit perbaikan wajib membuktikan seluruh alur lintas-role.
