@@ -1,3 +1,10 @@
+
+
+## 2026-12-13 — Konsistensi label login publik (preview)
+- Dua tab login publik menggunakan label **Siswa** dan **Tutor**. Istilah lama **Aku Siswa** dan **Staf** tidak digunakan pada UI publik.
+- Panel siswa tetap memakai nomor WhatsApp + MPIN enam digit. Panel Tutor menerima akun Tutor/Admin; server tetap menentukan tujuan workspace berdasarkan role terverifikasi.
+- Label tab, judul panel, tombol submit, dan selector E2E diselaraskan. Perubahan ini hanya copy/UI dan test; autentikasi, otorisasi, routing, dan kredensial tidak berubah.
+- Perbaikan dibuat di `preview`. CI wajib lulus sebelum merge; tidak ada perubahan Supabase, Auth/MPIN, `main`, atau Production.
 ## 2026-12-13 — Peninjauan copy UX, pembatasan halaman dev, dan cetak sertifikat digital (preview)
 
 - **Peninjauan copy UX** untuk login, dashboard siswa, dashboard tutor, dashboard admin, dan Parent Hub sudah diterapkan di branch `preview`. Istilah Inggris diganti ke Indonesia, tanggal kini ditampilkan sebagai tanggal Indonesia (misalnya "13 Desember 2026"), dan pesan error sistem dibuat lebih jelas. Pesan konfigurasi Supabase untuk pengunjung login sekarang generik ("Layanan belum siap digunakan. Silakan hubungi admin."); detail teknisnya hanya masuk ke log server.
