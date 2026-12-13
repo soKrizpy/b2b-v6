@@ -2392,3 +2392,10 @@ Admin can open any published topic within a student's active module from **Kelol
 - Test kini mengambil `data-topic-id` sebelum klik, lalu mengunci locator pada ID tersebut. Assertion memeriksa status **Sudah dibuka** dan tombol **Terbuka** disabled.
 - Ini memperbaiki test, bukan mengubah perilaku fitur Admin/Tutor atau akses siswa. Tidak ada perubahan API, schema/data Supabase, Auth/MPIN, `main`, maupun Production.
 - Jalankan ulang E2E pada Preview dan verifikasi alur siswa Joni sebelum menyatakan seluruh CI lulus.
+
+## 2026-12-14 — Stabilize Playwright runner image (preview)
+
+- CI #498 failed before app build or Playwright execution: `npx playwright install --with-deps chromium` invoked apt on the `ubuntu-latest` Ubuntu 26.04 image, where the Microsoft package repository returned HTTP 403 and apt exited with code 100.
+- This is runner-image/package-repository infrastructure failure, not an application or E2E assertion failure.
+- Pin only the E2E job to `ubuntu-24.04`, a supported stable runner for Playwright dependency installation. Other CI jobs are unchanged.
+- Re-run the full CI on Preview to verify dependency installation, app build, and E2E execution. No Supabase, Auth/MPIN, `main`, or Production changes.
