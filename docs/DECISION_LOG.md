@@ -237,3 +237,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - CI run #444 menemukan tiga assertion pada `src/app/page.test.ts` yang masih mengharapkan label **Staf** setelah UI publik diselaraskan menjadi **Tutor**.
 - Assertion dan deskripsi test diperbarui ke label **Tutor**. Ini koreksi kontrak test, bukan perubahan alur autentikasi.
 - Run #444: `migration-smoke` lulus; `validate` gagal pada unit test label lama; E2E masih berjalan saat catatan dibuat. CI baru pada commit dokumentasi/test berikutnya harus lulus seluruh job sebelum merge.
+
+
+## 2026-12-13 — Root cause E2E login selector dan perbaikannya (preview)
+- Run #448 gagal pada test aksesibilitas publik karena Playwright mencari label `MPIN enam digit`, sedangkan accessible label aktual dari `src/app/student/login/form.tsx` adalah `MPIN (6 digit angka)`.
+- Pesan `MISSING_CONFIG` pada log server tidak menyebabkan input hilang; komponen login tetap merender form ketika konfigurasi Supabase tidak tersedia. Test publik harus memverifikasi UI tanpa bergantung pada secret akun atau backend.
+- Ditemukan selector lama lain pada alur penuh: tombol Admin masih dicari sebagai `Masuk sebagai Staf`; UI aktual menggunakan `Masuk sebagai Tutor`. Kedua selector diselaraskan dengan source UI.
+- E2E alur terautentikasi penuh tetap membutuhkan secret akun uji. Tidak ada perubahan workflow, autentikasi, Supabase, Auth/MPIN, data, `main`, atau Production. CI baru wajib lulus sebelum merge.
