@@ -26,7 +26,8 @@ describe("StaffTopicPreview", () => {
 
     expect(html).toContain("Mode pratinjau");
     expect(html).toContain("Slide 1 dari");
-    expect(html).toContain("Kenali Stage, sprite, dan titik awal");
+    expect(html).toContain("Misi yang akan kamu selesaikan");
+    expect(html).not.toContain("Kenali Stage, sprite, dan titik awal");
     expect(html).toContain("Navigasi slide");
     expect(html).not.toContain("Praktik 7 — Uji dan Perbaiki");
     expect(html).not.toContain("Instruksi pengumpulan");
