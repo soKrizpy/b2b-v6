@@ -49,7 +49,7 @@ export default function ReleaseTopicButton({
         onClick={() => void releaseTopic()}
         aria-label="Buka materi di tab baru dan rilis topik untuk siswa"
       >
-        {busy ? "Membuka topik..." : released ? "Buka topik · Sudah dirilis ✓" : "Buka topik"}
+        {busy ? "Membuka topik..." : released ? <>Buka topik · Sudah dirilis <span aria-hidden="true">✓</span></> : "Buka topik"}
       </a>
       {message ? <span className={isError ? "mpin-error" : "mpin-message"} role={isError ? "alert" : "status"}>{message}</span> : null}
     </div>

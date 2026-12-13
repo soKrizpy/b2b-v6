@@ -290,7 +290,7 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("4. Cek");
     expect(html).toContain("5. Tantangan (Opsional)");
     expect(html).toContain("6. Kirim tugas");
-    expect(html).toContain("✓ Selesai");
+    expect(html).toContain('<span aria-hidden="true">✓ </span>Selesai');
     expect(html).toContain("Langkah berikutnya");
     expect(html).toContain("lesson-slide-mode");
     expect(html).toContain("lesson-slide-card");

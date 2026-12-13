@@ -1,3 +1,9 @@
+## 2026-12-13 — Tanda centang aksesibel dan wording password Tutor (preview)
+
+- Simbol status dibungkus `aria-hidden` agar pembaca layar hanya membaca kata status.
+- Wording password Tutor memakai opsi B dari pemilik produk. Kalimat lama memakai istilah "migrasi kredensial" yang tidak dipahami admin.
+- Verifikasi lokal: typecheck, unit test (501), dan production build PASS.
+
 ## 2026-12-13 — Audit UI: validasi login, kontras, ukuran teks, dan aksesibilitas (preview)
 
 - Tombol login dibiarkan aktif; validasi dilakukan saat submit dengan pesan Indonesia. Alasan: tombol disabled tanpa penjelasan membingungkan dan membuat teks pudar.

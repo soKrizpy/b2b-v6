@@ -1,3 +1,8 @@
+## 2026-12-13 — Tanda centang aksesibel dan wording password Tutor (preview)
+
+- Tanda centang dan simbol status ("✓", "↷", "●") pada tombol tahap pelajaran, tombol buka topik Tutor, dan kompetensi laporan kini disembunyikan dari pembaca layar. Kata status tetap terlihat.
+- Pesan di daftar Tutor admin saat fitur password belum aktif kini berbunyi: "Pengelolaan password Tutor belum tersedia. Hubungi pengembang untuk mengaktifkannya." Keputusan ini dipilih oleh pemilik produk (opsi B).
+
 ## 2026-12-13 — Audit dan perbaikan UI (preview)
 
 - **Tombol login tidak lagi disabled saat form kosong.** Form sekarang memvalidasi saat dikirim dan menampilkan pesan jelas ("Isi nomor WhatsApp dan MPIN 6 digit terlebih dahulu." atau "Isi email dan kata sandi terlebih dahulu."). Tidak ada permintaan ke API saat validasi gagal.

@@ -536,13 +536,15 @@ export default function LessonWorkspace({
             const canJump = done || isCurrent || prevStagesDone;
             const targetStep = lessonSteps.findIndex((step) => step.stage === key);
             const statusText =
-              row?.status === "completed"
-                ? "✓ Selesai"
-                : row?.status === "skipped"
-                  ? "↷ Dilewati"
-                  : isCurrent
-                    ? "● Aktif"
-                    : "Belum";
+              row?.status === "completed" ? (
+                <><span aria-hidden="true">✓ </span>Selesai</>
+              ) : row?.status === "skipped" ? (
+                <><span aria-hidden="true">↷ </span>Dilewati</>
+              ) : isCurrent ? (
+                <><span aria-hidden="true">● </span>Aktif</>
+              ) : (
+                "Belum"
+              );
 
             return (
               <button

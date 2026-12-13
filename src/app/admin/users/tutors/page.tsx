@@ -55,7 +55,7 @@ export default async function AdminTutorsPage() {
                     {tutor.email ? <p>{tutor.email}</p> : null}
                     {tutor.whatsapp ? <p>{tutor.whatsapp}</p> : null}
                     <p>{students.length} siswa dengan penugasan aktif</p>
-                    {tutorPasswordEnabled ? <TutorPasswordControls tutorId={tutor.id} /> : <p className="mpin-description">Kelola password akan aktif setelah migrasi kredensial Tutor disetujui dan diaktifkan.</p>}
+                    {tutorPasswordEnabled ? <TutorPasswordControls tutorId={tutor.id} /> : <p className="mpin-description">Pengelolaan password Tutor belum tersedia. Hubungi pengembang untuk mengaktifkannya.</p>}
                     {students.length > 0 ? (
                       <ul>{students.map((item) => <li key={item.id}>{item.studentName}</li>)}</ul>
                     ) : <p>Belum memiliki penugasan aktif.</p>}
