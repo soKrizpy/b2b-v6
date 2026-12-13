@@ -110,12 +110,12 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.goto("/tutor/reports");
     const preflightJoniCard = page
       .locator(".tutor-report-target")
-      .filter({ has: page.locator("h2").filter({ hasText: /\\bJoni\\b/i }) })
+      .filter({ has: page.locator("h2").filter({ hasText: /\bJoni\b/i }) })
       .first();
     await expect(preflightJoniCard, "Tutor harus menemukan jadwal/topik aktif milik Joni sebelum E2E belajar").toBeVisible();
     const preflightReportLink = preflightJoniCard.getByRole("link", { name: /Buka Laporan|Lihat \/ Edit Laporan/ });
     const preflightHref = await preflightReportLink.getAttribute("href");
-    const preflightMatch = preflightHref?.match(/^\\/tutor\\/reports\\/(\\d+)\\/([0-9a-f-]{36})$/i);
+    const preflightMatch = preflightHref?.match(/^\/tutor\/reports\/(\d+)\/([0-9a-f-]{36})$/i);
     expect(preflightMatch, "Kartu Joni harus menunjuk ke meeting dan student ID yang valid").not.toBeNull();
     const releaseMeetingId = preflightMatch![1];
     const joniStudentId = preflightMatch![2];
