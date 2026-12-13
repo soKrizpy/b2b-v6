@@ -216,3 +216,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Tombol laporan mensyaratkan jadwal memiliki topik yang sudah published, modul topik aktif dan konsisten dengan modul jadwal, serta siswa memiliki enrollment aktif pada modul tersebut. Pengumpulan proyek tidak menjadi syarat.
 - Jika jadwal belum memiliki topik, Admin perlu menetapkan modul/topik yang sesuai sebelum laporan dapat dibuat. Pertemuan selesai saja belum cukup untuk menghubungkan laporan dengan capaian topik yang tepat.
 - Tidak ada perubahan schema, data, Auth/MPIN, atau deployment Production.
+
+## 2026-12-13 — Parent Hub menampilkan semua laporan sesi Tutor yang sudah terkirim
+
+- Laporan sesi yang sudah `submitted` adalah histori milik siswa, bukan turunan dari daftar topik Quest Map yang sedang dirilis.
+- Parent Hub mengambil laporan secara independen dengan scope `student_id` dari sesi terautentikasi, status `submitted`, dan timestamp pengiriman yang tersedia. Topic release event tidak menjadi syarat visibilitas laporan.
+- Tampilkan topik/materi, tanggal pengiriman, lima rating, dan Catatan Tutor di bagian **Laporan Sesi Tutor**. Draft tetap tersembunyi.
+- Progres topik, akses materi, proyek, dan gerbang Quiz tetap mengikuti aturan yang sudah ada; perubahan ini tidak membuka akses baru atau memutasi data.
+- Implementasi dan regresi test dilakukan di `preview`; README dan kontrak Lesson Engine diperbarui. Tidak ada perubahan schema/migrasi/data/Auth/MPIN, Supabase mutation, `main`, atau Production.
