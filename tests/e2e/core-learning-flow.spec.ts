@@ -187,20 +187,24 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // Satu form Tutor/Admin; kredensial dibersihkan bila autentikasi ditolak.
     await loginAsStaff(page, ADMIN_EMAIL, ADMIN_PASSWORD, "/admin");
     await page.goto(`/admin/students/${joniStudentId}/topics`);
-    const adminTopicCandidate = TARGET_TOPIC_ID
-      ? page.locator(`[data-topic-id="${TARGET_TOPIC_ID}"]`)
-      : page.locator(".admin-student-module-row").filter({
-          has: page.getByRole("button", { name: "Buka Topik", exact: true }),
-        }).first();
-    await expect(adminTopicCandidate, "Admin harus melihat topik terbit pada modul aktif Joni").toBeVisible();
+    const lockedTopicRows = page.locator(".admin-student-module-row").filter({
+      has: page.getByRole("button", { name: "Buka Topik", exact: true }),
+    });
+    const configuredTopicRow = TARGET_TOPIC_ID ? page.locator(`[data-topic-id="${TARGET_TOPIC_ID}"]`) : null;
+    // Prefer the configured ID only when it is still locked; Tutor may already have released it.
+    const configuredTopicIsLocked = configuredTopicRow
+      ? await configuredTopicRow.getByRole("button", { name: "Buka Topik", exact: true }).count() > 0
+      : false;
+    const adminTopicCandidate = configuredTopicIsLocked ? configuredTopicRow! : lockedTopicRows.first();
+    await expect(adminTopicCandidate, "Admin harus memiliki topik terbit yang masih terkunci untuk menguji Admin release").toBeVisible();
     const adminReleasedTopicId = await adminTopicCandidate.getAttribute("data-topic-id");
-    // data-topic-id is a decimal database ID; use an explicit digit class.
     expect(adminReleasedTopicId, "Baris topik Admin harus memiliki ID stabil").toMatch(/^[0-9]+$/);
 
-    // Kunci locator berdasarkan ID, bukan teks tombol yang berubah setelah unlock.
+    // Admin release must perform a real state transition, not reuse the Tutor release.
     const adminTopicRow = page.locator(`[data-topic-id="${adminReleasedTopicId}"]`);
-    const adminUnlockButton = adminTopicRow.getByRole("button", { name: /Buka Topik|Terbuka/ });
-    if (await adminUnlockButton.isEnabled()) await adminUnlockButton.click();
+    const adminUnlockButton = adminTopicRow.getByRole("button", { name: "Buka Topik", exact: true });
+    await expect(adminUnlockButton, "Skenario Admin harus dimulai dari topik yang terkunci").toBeEnabled();
+    await adminUnlockButton.click();
     await expect(adminTopicRow.getByText("Sudah dibuka")).toBeVisible();
     await expect(adminTopicRow.getByRole("button", { name: "Terbuka" })).toBeDisabled();
     await signOutViaBrowser(page);
@@ -219,18 +223,17 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("heading", { level: 1, name: "Quest Map" })).toBeVisible();
     await captureResponsiveScreenshots(page, testInfo, "student-quest-map");
 
-    let topicPath = TARGET_TOPIC_ID ? `/student/lessons/${TARGET_TOPIC_ID}` : adminReleasedTopicId ? `/student/lessons/${adminReleasedTopicId}` : "";
-    if (!topicPath) {
-      const unlockedTopicLink = page.locator('a[href^="/student/lessons/"]').first();
-      await expect(unlockedTopicLink).toBeVisible();
-      topicPath = (await unlockedTopicLink.getAttribute("href")) || "";
-    }
-    expect(topicPath).toMatch(/^\/student\/lessons\/\d+/);
-    const topicIdMatch = topicPath.match(/\/student\/lessons\/(\d+)/);
-    const topicId = topicIdMatch ? topicIdMatch[1] : "";
+    // Quest Map must expose the exact topic just released by Admin.
+    const topicPath = `/student/lessons/${adminReleasedTopicId}`;
+    const releasedTopicLink = page.locator(`a[href="${topicPath}"]`);
+    await expect(releasedTopicLink, `Quest Map Joni harus menampilkan topik Admin release (${adminReleasedTopicId})`).toBeVisible();
+    const topicId = adminReleasedTopicId!;
 
     await page.goto(topicPath);
-    await expect(page.locator("main.lesson-workspace h1")).toBeVisible();
+    await expect(
+      page.locator("main.lesson-workspace h1"),
+      `Workspace untuk topik Admin release ${topicId} harus terbuka; URL aktual: ${page.url()}`,
+    ).toBeVisible();
 
     // 3. Selesaikan tahap Brief -> Materi -> Latihan -> Cek -> Tantangan -> Kirim Tugas.
     for (let step = 0; step < 30; step += 1) {
