@@ -244,3 +244,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Pesan `MISSING_CONFIG` pada log server tidak menyebabkan input hilang; komponen login tetap merender form ketika konfigurasi Supabase tidak tersedia. Test publik harus memverifikasi UI tanpa bergantung pada secret akun atau backend.
 - Ditemukan selector lama lain pada alur penuh: tombol Admin masih dicari sebagai `Masuk sebagai Staf`; UI aktual menggunakan `Masuk sebagai Tutor`. Kedua selector diselaraskan dengan source UI.
 - E2E alur terautentikasi penuh tetap membutuhkan secret akun uji. Tidak ada perubahan workflow, autentikasi, Supabase, Auth/MPIN, data, `main`, atau Production. CI baru wajib lulus sebelum merge.
+
+
+## 2026-12-13 — Kebijakan wajib E2E lintas-agent
+- Pemilik proyek meminta aturan permanen agar semua coding agent tidak lupa menjalankan End-to-End Testing.
+- Menambahkan `docs/v6/TESTING_AND_E2E_POLICY.md` sebagai kontrak pengujian lintas-agent: cakupan E2E relevan, Playwright, verifikasi CI pada commit Preview yang tepat, penanganan kegagalan, klasifikasi PASS/FAIL/SKIPPED/BLOCKED, dan format laporan akhir.
+- `AGENTS.md` mewajibkan setiap agent membaca dan mengikuti kebijakan ini; README menautkannya di peta dokumentasi.
+- Berlaku untuk pekerjaan berikutnya. Tidak mengubah source aplikasi, workflow CI, konfigurasi/secret, Supabase, data, `main`, atau Production.
