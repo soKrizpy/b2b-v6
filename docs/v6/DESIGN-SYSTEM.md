@@ -54,3 +54,13 @@ Mode tema dikendalikan lewat atribut `data-theme` pada elemen `html` (`html[data
 3. **Pastikan fokus keyboard selalu terlihat**: jangan hapus `:focus-visible` pada elemen interaktif.
 4. **Halaman pratinjau `/dev/v6-ui`**: hanya untuk lingkungan development dan otomatis memanggil `notFound()` (HTTP 404) saat `process.env.NODE_ENV === "production"`.
 5. **Karakter avatar**: hanya gunakan 6 karakter dasar yang tersedia di `AvatarSvg` (tanpa karakter peliharaan).
+
+
+## 5. Student dashboard hero and glass progress surface (2026-12-12)
+
+The Student dashboard hero is a deliberate exception to neutral page surfaces:
+- Light: blue-to-navy gradient \`#4B91F7\` → \`#172554\`.
+- Dark: violet-to-deep-purple gradient \`#8B70D8\` → \`#241638\`.
+- Hero copy and progress-panel labels use high-contrast white.
+
+The Progres Utama panel is translucent in both modes, with a subtle light border and backdrop blur. The hero gradient must remain visible through the panel. Its progress track uses translucent white and its progress fill uses white. Do not use an opaque \`--palette-surface\` or yellow Secondary fill for this panel.

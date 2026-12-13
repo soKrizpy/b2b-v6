@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { ScheduleCalendarEvent, SchedulePerson, ScheduleTopic } from "@/lib/admin/schedule-calendar";
 
-type Props = { month: string; initialEditId?: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[] };
+type Props = { month: string; initialSelectedDate: string; initialEditId?: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[] };
 type Draft = { title: string; date: string; time: string; duration: string; tutorId: string; studentIds: string[]; topicId: string; linkUrl: string; seriesCount: string };
 const emptyDraft = (date: string): Draft => ({ title: "", date, time: "09:00", duration: "60", tutorId: "", studentIds: [], topicId: "", linkUrl: "", seriesCount: "1" });
 const dateKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
@@ -12,9 +12,9 @@ const monthLabel = (month: string) => new Intl.DateTimeFormat("id-ID", { month: 
 const statusLabel = (status: string | null) => status === "scheduled" ? "Terjadwal" : status === "selesai" ? "Selesai" : status === "terlewat" ? "Terlewat" : status === "cancelled" ? "Dibatalkan" : status ?? "—";
 const makeLocalDateTime = (date: string, time: string) => new Date(date + "T" + time + ":00+07:00").toISOString();
 
-export default function ScheduleCalendar({ month, initialEditId, events, tutors, students, topics }: Props) {
+export default function ScheduleCalendar({ month, initialSelectedDate, initialEditId, events, tutors, students, topics }: Props) {
   const router = useRouter();
-  const [selectedDate, setSelectedDate] = useState(() => { const today = dateKey(new Date().toISOString()); return today.startsWith(month) ? today : month + "-01"; });
+  const [selectedDate, setSelectedDate] = useState(() => initialSelectedDate);
   const [editing, setEditing] = useState<ScheduleCalendarEvent | null>(null);
   const [draft, setDraft] = useState<Draft>(() => emptyDraft(selectedDate));
   const [formOpen, setFormOpen] = useState(false);
@@ -38,16 +38,27 @@ export default function ScheduleCalendar({ month, initialEditId, events, tutors,
       cells.push({ date: d.toISOString().slice(0, 10), inMonth: false });
     }
     return cells;
-  }, [month]);
+  }, [month, initialSelectedDate]);
+  const todayDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const selectedEvents = events.filter(e => dateKey(e.meetingDate) === selectedDate);
   const shiftMonth = (delta: number) => {
     const [y, m] = month.split("-").map(Number);
     const next = new Date(Date.UTC(y, m - 1 + delta, 1));
-    router.push("/admin/schedule?month=" + next.toISOString().slice(0, 7));
+    router.push("/admin/schedule?month=" + next.toISOString().slice(0, 7) + "&day=" + selectedDate.slice(-2));
   };
   const startCreate = (date = selectedDate) => {
     setEditing(null); setPendingRemove(null); setDraft(emptyDraft(date)); setError(""); setNotice(""); setFormOpen(true);
   };
+  useEffect(() => {
+    const nextDate = initialSelectedDate;
+    setSelectedDate(nextDate);
+    setEditing(null);
+    setPendingRemove(null);
+    setDraft(emptyDraft(nextDate));
+    setFormOpen(false);
+    setError("");
+    setNotice("");
+  }, [month]);
   useEffect(() => {
     if (!initialEditId) return;
     const item = events.find((event) => event.id === Number(initialEditId));
@@ -96,7 +107,7 @@ export default function ScheduleCalendar({ month, initialEditId, events, tutors,
         {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(day => <div className="admin-schedule-weekday" key={day}>{day}</div>)}
         {days.map(cell => {
           const count = events.filter(e => dateKey(e.meetingDate) === cell.date).length;
-          return <button key={cell.date} type="button" disabled={!cell.inMonth} aria-label={new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeZone: "UTC" }).format(new Date(cell.date + "T12:00:00Z")) + (count ? `, ${count} kelas` : "")} aria-pressed={selectedDate === cell.date} className={"admin-schedule-day" + (cell.inMonth ? "" : " is-outside") + (selectedDate === cell.date ? " is-selected" : "")} onClick={() => { setSelectedDate(cell.date); setFormOpen(false); setPendingRemove(null); }}>
+          return <button key={cell.date} type="button" disabled={!cell.inMonth} aria-label={new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeZone: "UTC" }).format(new Date(cell.date + "T12:00:00Z")) + (count ? `, ${count} kelas` : "")} aria-pressed={selectedDate === cell.date} className={"admin-schedule-day" + (cell.inMonth ? "" : " is-outside") + (cell.date === todayDate ? " is-today" : "") + (count ? " has-events" : "") + (selectedDate === cell.date ? " is-selected" : "")} onClick={() => { setSelectedDate(cell.date); setFormOpen(false); setPendingRemove(null); }}>
             <span>{Number(cell.date.slice(-2))}</span>{count ? <small>{count} kelas</small> : null}
           </button>;
         })}

@@ -13,31 +13,32 @@
 - Use illustrations only when they explain a concept or improve learning.
 - Support ages approximately 6–16 without making the entire product look like a preschool app.
 
-## 2. Three independent design layers
+## 2. Product identity and appearance modes
 1. **Product identity:** Bits2Bytes brand, logo, voice, content tone, educational character.
 2. **Experience/layout:** role-specific navigation, information architecture, typography, spacing, geometry, and interactions.
-3. **Gemstone color theme:** semantic color tokens only.
+3. **Appearance:** exactly two user-selectable color modes: Light and Dark.
 
-Changing a gemstone theme must never change layout, navigation, typography, illustrations, component geometry, information hierarchy, or behavior.
+Appearance changes must never alter layout, navigation, typography, illustrations, component geometry, information hierarchy, or behavior.
 
-## 3. Gemstone themes
-| Gemstone | Suggested accent | Intent |
-|---|---|---|
-| Ruby | `#991B3B` | Confident, focused |
-| Sapphire | `#1D4ED8` | Clear, dependable |
-| Amethyst | `#7C3AED` | Creative, expressive |
-| Emerald | `#047857` | Growth, calm |
+## 3. Two-mode color system
+The current owner-approved reference is the supplied PlayHub HTML design. Its visual direction is adapted to Bits2Bytes rather than copying its gaming-specific layout.
 
-Each palette supports **Light**, **Dark**, and **System** (follows OS appearance): 12 combinations. Sapphire Light is a proposed default, subject to owner confirmation.
+| Mode | Foundation | Primary accent | Secondary highlight |
+|---|---|---|---|
+| Light | Blue-ish page `#F4F7FC`, white surfaces, soft borders | Blue gradient `#4B91F7` → `#2563EB` | Warm yellow `#FACC15` |
+| Dark | Deep purple page `#120E1D`, violet surfaces | Violet gradient `#8B70D8` → `#684AB8` | Warm yellow `#FACC15` |
+
+Reference semantic colors:
+- Light: surface `#FFFFFF`, alternate surface `#F1F5F9`, border `#E5EAF2`, heading `#0F172A`, body `#64748B`, muted `#8A98AB`, primary hover `#1D4ED8`, primary soft `#E7F0FF`, yellow soft `#FFF7CC`.
+- Dark: surface `#1D1830`, alternate surface `#29233D`, border `#382E50`, heading `#F5F1FC`, body `#B2A9C7`, muted `#8D83A5`, primary hover `#785ACB`, primary soft `#332849`, yellow soft `#493C13`.
 
 Implementation contract:
-- CSS custom properties and semantic tokens; do not duplicate component trees/styles.
-- Tokens cover page/surface, raised surface, text/muted text, border, accent/contrast, link, focus, success, warning, danger, and disabled states.
-- Gemstone changes accent tonal scales; status colors retain semantic meaning.
-- Light/Dark/System changes surfaces and text while preserving selected gemstone.
-- Verify accessible contrast and focus in all 12 combinations.
-- Persist preference per account; optional local cache for fast first paint; prevent theme flash.
-- Respect reduced motion. Keep implementation lightweight; avoid heavy theme libraries.
+- Keep a single Light/Dark toggle; remove gemstone selection and all four gemstone identities from active UI.
+- Persist only `light` or `dark` in `bits2bytes-mode`; clear retired `bits2bytes-theme` on load.
+- Use semantic CSS tokens across Admin, Tutor, Student, and Parent Hub. Both modes cover page, sidebar, cards, inputs, text, borders, actions, focus, code, and status states.
+- Primary actions use blue/violet gradient; secondary actions and small category highlights use yellow softly, not as large competing surfaces.
+- Success, warning, and danger retain semantic meaning and sufficient contrast.
+- Respect reduced motion. Keep implementation lightweight; avoid theme libraries and duplicate component trees.
 
 ## 4. Shared layout system
 Desktop: consistent page frame, content widths, shared headers, section spacing, and predictable navigation. Admin uses sidebar + top bar; Tutor uses compact task navigation; Student uses minimal learning navigation; Parent uses simple report navigation.
@@ -96,3 +97,57 @@ Use CSS variables, not duplicate page/component trees. Avoid unnecessary client 
 A role is complete only when primary tasks are clear, responsive layouts pass phone/tablet/desktop, all UI states are covered, keyboard/focus/labels/contrast pass, workflows and authorization remain intact, performance is measured, and the owner has inspected and accepted the rendered Preview.
 
 **This is a design contract, not a claim that UI, themes, or dashboards have been implemented.**
+
+
+### Student welcome hero gradient (2026-12-12)
+- Light Mode: existing blue `#4B91F7` → navy `#172554`.
+- Dark Mode: existing purple `#8B70D8` → deep purple `#241638`.
+- Apply only to the Student dashboard welcome hero. Keep the kicker, greeting, and description white/high-contrast, with a white primary action button.
+
+
+## 10. PlayHub-inspired visual direction (2026-12-12)
+The supplied PlayHub screenshot is the shared visual-language reference, adapted to Bits2Bytes' learning and operations context.
+
+### Layout and composition
+- Keep the existing role-specific navigation and page information architecture. Use a persistent left workspace sidebar, a compact top header, and a spacious responsive content canvas.
+- Use a clear primary content column and group related secondary information into compact cards/sections. Add a right rail only when the role has real, useful data to show; never invent widgets or metrics to fill space.
+- Maintain comfortable content width, generous gutters, and clear hierarchy between page title, section title, and supporting content.
+
+### Surfaces, transparency, and depth
+- Light: pale blue canvas (#F4F7FC), white cards/sidebar, soft blue-tinted shadows and subtle blue borders.
+- Dark: deep violet canvas (#120E1D), layered violet surfaces (#1D1830 / #29233D), muted violet borders, restrained depth.
+- Use rounded card surfaces (roughly 18–24px), soft shadows, and a restrained translucent/blurred topbar. Transparency is decorative only; text and controls remain fully legible.
+- Avoid heavy glassmorphism, excessive gradients, dense card walls, and ornamental panels without functional content.
+
+### Color, controls, and iconography
+- Light primary actions use the existing blue gradient family; Dark primary actions use the existing violet gradient family. Yellow is a secondary highlight for important actions, badges, or small status emphasis—not a replacement for semantic success/error colors.
+- Navigation uses consistent compact line icons inside softly tinted icon containers. Active navigation has a clear single-item highlight; inactive links remain quiet.
+- Buttons and interactive cards use consistent rounded corners, visible hover/focus states, and accessible contrast. Do not rely on color alone for status.
+
+### Role adaptation
+- Admin: operational overview, today's schedule, calendar, users, curriculum, and audit tasks remain primary.
+- Tutor: today's/upcoming classes, student context, report submission, and review actions remain primary.
+- Student: welcome/progress hero, next action, upcoming schedules, and Quest Map remain primary.
+- Parent Hub: monthly progress, attendance, learning outcomes, and tutor feedback remain primary inside the current Student workspace route. Do not create a separate Parent shell without an approved product/auth model.
+- Reuse real existing content and media. Do not copy gaming-only widgets, fictional player profiles, tournament counters, or promotional banners from the reference.
+
+### Responsive behavior and performance
+- Preserve mobile bottom navigation and adapt card grids to one column where needed.
+- Keep decorative blur/shadows lightweight, avoid large image dependencies, and do not add a theme/UI library solely for this treatment.
+- Verify Admin, Tutor, Student, and Parent Hub in both appearance modes at desktop and mobile before claiming visual acceptance.
+
+
+### Student hero gradient — cascade guard (2026-12-12)
+- The Student welcome hero must not consume the yellow Secondary token as a gradient endpoint.
+- Final Light gradient is fixed to #4B91F7 → #172554. Final Dark gradient is fixed to #8B70D8 → #241638.
+- Keep these mode-specific declarations after legacy theme rules; maintain white hero copy and a white CTA for contrast.
+
+
+## 11. Student dashboard hero and progress surface — 2026-12-12
+
+- The Student welcome hero uses a fixed two-mode gradient: Light \`#4B91F7\` → \`#172554\`; Dark \`#8B70D8\` → \`#241638\`. The hero must not inherit the yellow Secondary token.
+- Hero heading, kicker, supporting copy, and progress labels remain white/high-contrast in both modes.
+- The **Progres Utama** panel is a translucent glass surface in both modes: translucent white fill, subtle white border, blur, and restrained shadow. It must visibly reveal the hero gradient behind it; it must not fall back to an opaque theme surface.
+- The progress track is translucent white and the fill is white. The panel remains readable at 0% and at full progress.
+- These styles are scoped to \`.student-content .student-dashboard-hero\` and the active \`html[data-mode]\` attribute; no dashboard data, enrollment, navigation, or Supabase behavior changes.
+- Acceptance: inspect Light and Dark modes on \`/student\`; confirm the hero gradient endpoints, visible translucency of Progres Utama, readable labels, and white progress track/fill.

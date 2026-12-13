@@ -1,10 +1,35 @@
+## 2026-12-12 — Kalender Admin mempertahankan tanggal saat pindah bulan (preview)
+
+- Saat tanggal 7 dipilih, navigasi ke bulan sebelum atau sesudahnya tetap memilih tanggal 7.
+- Jika tanggal pilihan tidak tersedia pada bulan tujuan, pilihan dibatasi ke hari terakhir bulan tersebut.
+- Hari pilihan diteruskan melalui parameter navigasi yang divalidasi server-side. Perubahan hanya pada `preview`; tidak ada perubahan data, `main`, atau Production.
+
 # Bits2Bytes v6
 
 > A structured coding-learning platform for children and teenagers, built around **Learn → Practice → Create → Level Up**.
 
 **Repository:** https://github.com/soKrizpy/b2b-v6  
-**Existing production domain (legacy; no v6 linkage implied):** https://bits2bytes.vercel.app  
-**Status:** Repository v6 telah ditetapkan sebagai sumber kerja utama. `main` adalah baseline awal dan branch `preview` dibuat dari `main` untuk pengembangan. Belum ada hasil CI atau deployment yang diverifikasi untuk baseline v6. Lihat `docs/AI_HANDOFF.md` untuk status v6 terkini; catatan v5 di bawah dipertahankan sebagai arsip historis, bukan bukti status v6.
+**Production domain:** https://bits2bytes.vercel.app  
+**Vercel project:** `bits2bytes` (existing project; Git source `soKrizpy/b2b-v6`).  
+**Status (2026-12-12):** `b2b-v6` is the active source for both Preview (`preview`) and Production (`main`). Latest observed Preview deployment is READY at https://bits2bytes-56hv4ooyy-sokrizpys-projects.vercel.app; latest observed Production deployment is READY and serves the existing domain. Both environments point to the existing Supabase project `enfqoofluceqrlcjemfu`. This status records observed deployment metadata and environment configuration; it is not a substitute for authenticated browser or end-to-end acceptance. See `docs/AI_HANDOFF.md`. The v5 records below are historical archive only.
+## 2026-12-12 — Penyempurnaan visual kalender Admin dan dashboard Tutor (preview)
+
+- **Admin:** tanggal dari bulan sekitar tetap terlihat dengan warna netral; hari ini memiliki penanda tersendiri; tanggal dengan jadwal memakai warna aksen dan badge jumlah kelas; navigasi bulan dibuat lebih kontras.
+- **Tutor:** kartu jadwal menggunakan kolom waktu dan informasi yang fleksibel, sedangkan status serta tombol aksi ditempatkan pada baris terpisah agar teks tidak menyempit/menumpuk vertikal.
+- Perubahan hanya pada tampilan; aturan data, otorisasi, jadwal, dan laporan tidak diubah.
+- Validasi CI dan Preview deployment harus diperiksa pada commit ini sebelum dinyatakan selesai. Tidak ada perubahan pada `main`, Production, atau database.
+
+## 2026-12-12 — Perbaikan bug dashboard (branch preview)
+
+Tiga temuan audit dashboard telah diperbaiki pada kode:
+- **Admin:** tanggal terpilih dan tanggal awal formulir jadwal diselaraskan setiap kali kalender berpindah bulan.
+- **Tutor:** tombol laporan hanya ditampilkan untuk siswa dengan topik terbit, modul aktif, dan enrollment aktif yang sesuai dengan validasi halaman laporan.
+- **Siswa:** persentase progres memakai seluruh topik terbit pada modul aktif sebagai penyebut; modul jeda tidak dipakai sebagai fallback ketika tidak ada modul aktif.
+
+Pengujian regresi ditambahkan untuk aturan progres, kelayakan tautan laporan Tutor, dan tanggal kalender. Status CI/build/Preview harus diverifikasi pada commit perubahan sebelum rilis; tidak ada perubahan pada `main`, Production, atau database dalam pekerjaan ini.
+
+---
+
 **Primary language:** Bahasa Indonesia (code, identifiers, and technical docs may use English)
 
 ---
@@ -1331,6 +1356,15 @@ The owner explicitly wants these to remain **separate design concerns**:
 
 Changing gemstone or lighting preference must not change page structure, navigation, typography, component geometry, content hierarchy, or application behavior. Use semantic design tokens so status colors (success, warning, error, information) remain meaningful and accessible regardless of the selected gemstone.
 
+### Owner decision — two appearance modes only (2026-12-12)
+
+The four gemstone themes (Ruby, Sapphire, Amethyst, Emerald) and the gemstone selector are retired. Bits2Bytes now has exactly two appearance modes:
+
+- **Light:** blue-ish, based on the supplied PlayHub reference. Page `#F4F7FC`, white surfaces, blue gradient accents (`#4B91F7` → `#2563EB`), and restrained yellow highlights (`#FACC15`).
+- **Dark:** purple-ish, with deep violet surfaces (`#120E1D`, `#1D1830`), violet gradient accents (`#8B70D8` → `#684AB8`), and restrained yellow highlights (`#FACC15`).
+
+Only the Light/Dark control remains in workspace headers. The retired `bits2bytes-theme` preference is cleared; `bits2bytes-mode` stores only `light` or `dark`. Existing product identity, role layouts, navigation, content hierarchy, and behavior remain unchanged. Status colors remain semantic and independent of appearance mode.
+
 ### Layout direction — proposal for UI audit and design specification
 
 Use one coherent layout system with role-appropriate information architecture, rather than forcing every role into an identical dashboard:
@@ -2095,3 +2129,46 @@ Keputusan pemilik proyek untuk alur rilis topik Admin/Tutor dan akses siswa:
 ## Student module enrollment rule
 
 Each student can have at most **one active learning module** at a time. Other assigned modules remain enrolled as **paused**; their progress is preserved and they can be activated again later. Admin and Tutor activation uses one atomic server-side operation that pauses the previous active module before enabling the selected module. A database partial unique index protects the rule against concurrent or out-of-band writes.
+
+
+## 2026-12-12 — Student welcome hero gradient
+- Student dashboard welcome panel uses a dedicated two-color gradient: Light Mode transitions from the existing blue `#4B91F7` to navy `#172554`; Dark Mode transitions from the existing purple `#8B70D8` to deep purple `#241638`.
+- The gradient applies only to the welcome hero containing “BITS2BYTES · AREA SISWA”, the student greeting, and its supporting description. Text remains white/high-contrast; the hero action remains a white button.
+- This is a presentation-only CSS change. It does not alter theme selection, student data, navigation, or learning progress.
+- Implemented on `preview`; Production and Supabase are untouched.
+
+
+## 2026-12-12 — PlayHub-inspired workspace visual language
+- The supplied PlayHub screenshot is the visual reference for the shared Bits2Bytes workspace presentation: pale blue/light or deep violet/dark canvas, white/layered surfaces, rounded cards, restrained soft shadows, subtle translucent header treatment, blue/violet gradient primary actions, yellow secondary highlights, and compact line icons.
+- Applied a shared CSS presentation layer to Admin, Tutor, and Student shells: sidebar/topbar surfaces, active navigation treatment, icon containers, content width/spacing, card radii/shadows, button shape/hover feedback, and Student welcome hero framing.
+- Preserve each role's existing information architecture, navigation, authorization, content, and workflows. The screenshot's right-side widgets, game artwork, tournament cards, and promotional banners are not copied as they do not represent Bits2Bytes data.
+- Parent Hub remains the existing /student/parent-hub area within the Student workspace; it inherits the shared Student shell rather than introducing a separate Parent application.
+- Transparency is limited to subtle topbar/surface layering with backdrop blur; avoid glass effects that reduce readability. Use existing content and imagery only; do not add decorative fake metrics or placeholder panels.
+- Presentation-only CSS on preview; no database, Auth, MPIN, role, learning-flow, main, or Production changes.
+
+
+## 2026-12-12 — Student hero gradient endpoint correction
+- Root cause: a legacy generic Student hero rule still used the theme Secondary token as the gradient endpoint, which is yellow. The earlier mode-specific override was not the final/strongest cascade rule.
+- Added a final, higher-specificity Light/Dark hero override at the end of globals.css, explicitly locking Light to #4B91F7 → #172554 and Dark to #8B70D8 → #241638. It no longer references the Secondary token.
+- Hero title/copy and the white CTA receive explicit high-contrast colors. Preview only; verify after the new deployment is READY.
+
+
+## 2026-12-12 — Active repository and infrastructure status
+
+- Active application repository: `soKrizpy/b2b-v6`; do not use `bits2bytes-v5` as the deployment source.
+- Existing Vercel project: `bits2bytes`, linked to `soKrizpy/b2b-v6`. Preview tracks branch `preview`; Production tracks branch `main`.
+- Latest observed Preview deployment: READY, commit `c757761449d95ae38fc7168a39405e1a31ac193d`; URL: https://bits2bytes-56hv4ooyy-sokrizpys-projects.vercel.app.
+- Latest observed Production deployment: READY, commit `51958700d2478b6c8926bd007ac3374d198f533c`; existing domain remains https://bits2bytes.vercel.app.
+- Both Preview and Production `NEXT_PUBLIC_SUPABASE_URL` values point to the approved existing project `https://enfqoofluceqrlcjemfu.supabase.co`. Existing public Supabase keys also identify that same project. Server secrets remain Vercel-managed and are not copied into Git or documentation.
+- This repository/deployment alignment did not create a Supabase project, relink Vercel, change domains, execute migrations, or mutate database/Auth/MPIN data. Environment-variable inventory is not proof that every secret authenticates successfully; perform authenticated smoke tests before release acceptance.
+- Test Preview first: https://bits2bytes-56hv4ooyy-sokrizpys-projects.vercel.app. Useful entry points: `/admin/login`, `/student/login`, and `/student` (requires a valid session).
+- Documentation-only update. No source-code, Supabase, Auth, MPIN, or Production deployment change is intended.
+
+
+## 2026-12-12 — Koreksi visual dashboard siswa (preview)
+
+- Hero dashboard siswa dikunci pada gradasi biru-ke-navy untuk Light Mode (\`#4B91F7\` → \`#172554\`) dan ungu-ke-deep-purple untuk Dark Mode (\`#8B70D8\` → \`#241638\`); tidak mewarisi warna kuning dari token Secondary.
+- Kartu **Progres Utama** menggunakan permukaan glass/transparan pada kedua mode, border putih lembut, backdrop blur, dan track progres transparan dengan indikator putih.
+- Kontras teks hero dan panel progres dijaga tetap putih agar terbaca pada kedua mode.
+- Perubahan hanya menyentuh CSS presentasi dashboard siswa dan dokumentasi. Tidak mengubah logika progres, enrollment, autentikasi, jadwal, maupun database/Supabase.
+- Dikerjakan pada branch \`preview\`; \`main\` dan Production tidak disentuh. Validasi akhir dilakukan setelah Preview deployment tersedia.

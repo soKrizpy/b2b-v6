@@ -1,4 +1,44 @@
+## 2026-12-12 — Active repository, Vercel, and Supabase verification
+
+- **Authoritative application repository:** `soKrizpy/b2b-v6`. The older `soKrizpy/bits2bytes-v5` repository is not the active deployment source.
+- **Vercel project:** `bits2bytes`, linked to `soKrizpy/b2b-v6`. Branch `preview` supplies Preview; branch `main` supplies Production. No project relink was performed during this verification.
+- **Preview:** latest observed deployment READY; commit `c757761449d95ae38fc7168a39405e1a31ac193d`; https://bits2bytes-56hv4ooyy-sokrizpys-projects.vercel.app.
+- **Production:** latest observed deployment READY; commit `51958700d2478b6c8926bd007ac3374d198f533c`; existing domain https://bits2bytes.vercel.app.
+- **Supabase:** Vercel environment inventory confirms Preview and Production `NEXT_PUBLIC_SUPABASE_URL` point to `https://enfqoofluceqrlcjemfu.supabase.co` (project ref `enfqoofluceqrlcjemfu`). Public keys inspected identify the same ref. Server-side secrets remain masked/managed by Vercel and must never be copied into documentation. The source validates the configured Supabase URL against the approved project.
+- No new Supabase/Vercel project was created; no Vercel relink/domain change, SQL migration, database/Auth/MPIN mutation, or Production deployment was performed as part of this documentation update.
+- **Verification boundary:** READY deployment state and matching environment identifiers do not prove a successful authenticated DB round-trip. Admin, Tutor, and Student login plus key read/write flows still require browser smoke testing on Preview before declaring operational acceptance.
+- **Owner test link:** https://bits2bytes-56hv4ooyy-sokrizpys-projects.vercel.app. Start with `/admin/login` and `/student/login`; `/student` requires an authenticated Student session.
+- Documentation-only status entry; re-check current branch heads and deployment metadata before subsequent changes. No claims are made about unobserved test results.
+
+---
+
+## 2026-12-12 — Replace four gemstone themes with Light/Dark reference palette (`preview`)
+
+- Owner rejected the four-theme system. Ruby, Sapphire, Amethyst, and Emerald are no longer selectable; do not reintroduce gemstone names, icons, or cycling controls.
+- The only appearance modes are Light (blue-ish) and Dark (purple-ish), adapted from the owner-supplied PlayHub HTML reference.
+- Light core values: page `#F4F7FC`, surface `#FFFFFF`, alternate `#F1F5F9`, border `#E5EAF2`, text `#0F172A`, blue gradient `#4B91F7` → `#2563EB`, yellow highlight `#FACC15`.
+- Dark core values: page `#120E1D`, surface `#1D1830`, alternate `#29233D`, border `#382E50`, text `#F5F1FC`, violet gradient `#8B70D8` → `#684AB8`, yellow highlight `#FACC15`.
+- Header control is a single sun/moon toggle. Persist `bits2bytes-mode` only; clear legacy `bits2bytes-theme` from localStorage.
+- CSS semantic tokens are shared across Admin, Tutor, Student, and Parent Hub. Status colors remain semantically distinct. Layout, navigation, and application behavior are not redesigned by this palette change.
+- Source/docs updated on `preview` only. CI and authenticated visual acceptance must be checked on the exact resulting commit; no `main`, Production, or Supabase mutation.
+
+## 2026-12-12 — Calendar and Tutor dashboard visual fixes (`preview`)
+
+- Admin calendar: added distinct styles for adjacent-month dates, today's date, and dates with scheduled classes (including a colored class-count marker); month navigation arrows now have stronger contrast.
+- Tutor dashboard: class cards now use a stable time/information layout with status and action controls on a separate row, preventing narrow vertical text wrapping.
+- Presentation-only changes; no schedule/report business rules, database, `main`, or Production changes.
+- CI and Preview deployment verification are pending for this commit.
+
 # AI Handoff — Bits2Bytes v6
+
+## 2026-12-12 — Dashboard bug-fix implementation (`preview`)
+
+- Admin calendar now resets the selected day and new-schedule form date when the displayed month changes.
+- Tutor schedule report links now use the same published-topic, active-module, and active-student-enrollment requirements as the report detail endpoint.
+- Student progress now uses all published topics in the active module as its denominator; paused modules are not used as a fallback when no active enrollment exists.
+- Regression tests added/updated for all three fixes.
+- README updated. CI/typecheck/build and Preview browser verification are pending for the resulting commit. No `main`, Production, Vercel configuration, or Supabase data/schema was changed.
+
 
 ## Current v6 repository state — 2026-12-09
 
@@ -2189,3 +2229,17 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Added disposable PostgreSQL fixture/smoke coverage for switching, pause-all, student isolation, direct-write uniqueness rejection, RPC grants, and inactive-module rejection; CI runs it in an isolated database.
 - No live Supabase schema/data was changed as part of this code preparation. Apply the migration only after Preview CI passes and before deploying code that calls the RPC.
 - CI lookup for documentation-only HEAD 0fc5ae61f92831d23b2190cd7861515fc8bd9742 returned only a successful Vercel status and no GitHub Actions run. The implementation commit on preview must therefore be checked for its own validate, migration-smoke, and e2e results before merge.
+
+
+## 2026-12-12 — PlayHub-inspired workspace visual system (preview)
+- Reference image reviewed: full-page gaming dashboard with a persistent left rail, broad content canvas, grouped white cards, rounded surfaces, soft elevation, compact outline icons, bright blue hero banners, yellow highlight controls, and restrained translucency.
+- Adaptation is intentionally role-aware rather than a literal clone. Admin/Tutor/Student existing shells retain their navigation and real data; Parent Hub remains nested at /student/parent-hub.
+- Shared CSS now styles workspace canvas, sidebar, topbar, nav active/inactive states, icon containers, content spacing, common cards, buttons, theme toggle, and Student hero framing. Existing Light/Dark palette tokens remain the source of truth.
+- Do not add gaming-only elements, fabricated data, fake right-rail widgets, extra libraries, or new Parent authentication. Add secondary panels only when backed by real role-specific data.
+- CSS and related docs are updated on preview; verify responsive layout, contrast, and both appearance modes on the exact resulting deployment before acceptance. No main, Production, Supabase, Auth, or MPIN changes.
+
+
+## 2026-12-12 — Student hero yellow-endpoint correction
+- Diagnosed legacy generic hero gradient using Primary → Secondary; Secondary is yellow, causing the yellow endpoint in both modes.
+- Added a final higher-specificity CSS override at the end of globals.css with literal requested endpoint colors and high-contrast text/CTA. Do not reintroduce Secondary token in this hero gradient.
+- Commit: c2733ee4eb4528832828ad3033d5038a0d781e0b on preview. Await Preview READY and visually verify both modes.

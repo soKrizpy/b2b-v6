@@ -31,13 +31,13 @@ export default async function StudentHomePage() {
     })(),
     getStudentUpcomingMeetings(user.id),
   ]);
-  const activeModule = enrolledModules.find((module) => module.status === "active") ?? enrolledModules[0] ?? null;
+  const activeModule = enrolledModules.find((module) => module.status === "active") ?? null;
   const activeModuleId = activeModule ? Number(activeModule.id) : undefined;
   const learning = Number.isSafeInteger(activeModuleId) && (activeModuleId ?? 0) > 0
     ? await getBeginToScratchTopicList(user.id, activeModuleId)
-    : await getBeginToScratchTopicList(user.id);
+    : { topics: [], totalPublishedTopics: 0 };
   const upcomingMeetings = upcomingMeetingsRaw.slice(0, 3);
-  const summary = summarizeStudentDashboard(learning.topics);
+  const summary = summarizeStudentDashboard(learning.topics, learning.totalPublishedTopics);
 
   logPerf({
     event: "b2b_perf",
