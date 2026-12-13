@@ -127,3 +127,9 @@
 - Count only authored learning nodes (materials + practice) toward the 10–20 node requirement; Brief, Check, Challenge, and Submission are workflow stages, not learning nodes.
 - The topic 1 pilot uses 4 materials + 8 practices (12 learning nodes), including a complete Scratch block sequence, testable practice, explicit Uji dan Perbaiki, and symptom-based debugging.
 - Owner review of the student-facing Preview content is required before using this as the approved template for subsequent topics.
+
+## 2026-12-13 — Duolingo-style student lesson slides
+- Owner confirmed that lesson nodes should feel like guided slides in Duolingo/MiMo: one focused learning step on screen, a clear progress indicator, and obvious Previous/Next navigation.
+- The Student Workspace uses a presentation-only redesign: compact segmented stage progress, one spacious content card, and sticky navigation. Keep the current linear stage completion rules and allow revisiting completed content.
+- Do not alter unlock authorization, progress persistence, Tutor report lifecycle, Quiz gates, submissions, or database schema as part of this UI change. Staff preview remains read-only and must not write Student progress.
+- Implementation is on `preview`; run CI and wait for Preview READY before asking the owner to test. No `main`, Production, or Supabase changes.
