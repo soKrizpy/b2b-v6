@@ -1,3 +1,13 @@
+## 2026-12-13 — Audit dan perbaikan UI (preview)
+
+- **Tombol login tidak lagi disabled saat form kosong.** Form sekarang memvalidasi saat dikirim dan menampilkan pesan jelas ("Isi nomor WhatsApp dan MPIN 6 digit terlebih dahulu." atau "Isi email dan kata sandi terlebih dahulu."). Tidak ada permintaan ke API saat validasi gagal.
+- **Kontras tautan "Lewati ke konten utama"** dinaikkan dengan latar `#1d4ed8` (sekitar 6,7:1, sebelumnya sekitar 3,1:1).
+- **Ukuran teks minimum 12px** untuk seluruh label dan teks informasi di `globals.css` dan `v6-tokens.css` (89 aturan dinaikkan dari 6–11px).
+- **Bintang penilaian** di Parent Hub memiliki label aksesibel ("N dari 5 bintang").
+- **Emoji dan tanda centang dekoratif** (🏆, ✓) disembunyikan dari pembaca layar dengan `aria-hidden`.
+- Verifikasi: typecheck PASS, unit test PASS (501), `next build` PASS, halaman publik sudah dicek ulang lewat screenshot dan audit kontras.
+- **Belum diverifikasi:** tampilan dashboard siswa, tutor, dan admin setelah perubahan ukuran font. Sandbox tidak punya konfigurasi Supabase dan tidak bisa menjangkau deployment Preview, sehingga halaman yang butuh login belum bisa dirender. Perlu dicek di Preview.
+
 ## 2026-12-13 — Peninjauan copy area materi dan operasional admin (preview)
 
 - **Sisa copy dan istilah:** pesan API "enrollment" menjadi "pendaftaran siswa"; "Preview Topik" menjadi "Pratinjau Topik"; "Reset" menjadi "Atur Ulang"; "Draft" di area admin menjadi "Draf". Istilah "Invoice" dan "Final Boss" tetap.

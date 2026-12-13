@@ -1,3 +1,10 @@
+## 2026-12-13 — Audit UI: validasi login, kontras, ukuran teks, dan aksesibilitas (preview)
+
+- Tombol login dibiarkan aktif; validasi dilakukan saat submit dengan pesan Indonesia. Alasan: tombol disabled tanpa penjelasan membingungkan dan membuat teks pudar.
+- Tautan skip memakai `#1d4ed8` untuk kontras yang lolos WCAG.
+- Ukuran teks minimum 12px untuk label dan informasi; dampak pada layout dashboard perlu dicek di Preview.
+- Verifikasi publik: screenshot dan audit kontras PASS. Halaman yang butuh login belum diverifikasi di sandbox.
+
 ## 2026-12-13 — Glosarium label UI dan sisa copy (preview)
 
 - Sisa copy Inggris dan istilah lama dirapikan: "Pratinjau Topik", "Atur Ulang", "Diterbitkan dari Final Boss", "Draf", dan pesan API "pendaftaran siswa".

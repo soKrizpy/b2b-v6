@@ -211,7 +211,7 @@ export default async function StudentParentHubPage() {
                           <span>{label}</span>
                           {score === null ? <span style={{ opacity: .65 }}>Belum dinilai</span> : (
                             <span aria-label={`${score} dari 5 bintang`} style={{ color: "#D99A18", whiteSpace: "nowrap" }}>
-                              {"★".repeat(score)}{"☆".repeat(5 - score)} <small>({score}/5)</small>
+                              <span role="img" aria-label={`${score} dari 5 bintang`}>{"★".repeat(score)}{"☆".repeat(5 - score)}</span> <small>({score}/5)</small>
                             </span>
                           )}
                         </div>
@@ -282,7 +282,7 @@ export default async function StudentParentHubPage() {
                           <span>{label}</span>
                           {score === null ? <span style={{ opacity: .65 }}>Belum dinilai</span> : (
                             <span aria-label={`${score} dari 5 bintang`} style={{ color: "#D99A18", whiteSpace: "nowrap" }}>
-                              {"★".repeat(score)}{"☆".repeat(5 - score)} <small>({score}/5)</small>
+                              <span role="img" aria-label={`${score} dari 5 bintang`}>{"★".repeat(score)}{"☆".repeat(5 - score)}</span> <small>({score}/5)</small>
                             </span>
                           )}
                         </div>
