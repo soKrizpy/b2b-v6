@@ -2465,3 +2465,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Regresi unit test memastikan query tidak lagi mensyaratkan prefix source_ref. Source/test/docs hanya di preview; tidak ada migrasi, mutasi Supabase, perubahan Auth/MPIN, main, atau Production.
 - CI baru wajib membuktikan akses langsung Workspace Joni berhasil sebelum dinyatakan selesai.
 
+
+
+## 2026-12-14 — E2E wajib membuktikan Admin release membuka Workspace Joni
+
+- Skenario E2E sebelumnya dapat memakai `E2E_TOPIC_ID` walaupun topik itu sudah lebih dahulu dibuka Tutor. Dalam kondisi tersebut, test dapat melewati aksi Admin yang seharusnya diuji dan tidak membuktikan jalur `admin_release`.
+- Test kini memilih topik yang masih terkunci; `E2E_TOPIC_ID` hanya menjadi preferensi jika topik tersebut memang masih terkunci. Klik Admin release diwajibkan dan status berubah diverifikasi.
+- Setelah login Joni, test memeriksa tautan Quest Map untuk ID topik yang persis sama dengan hasil Admin release, lalu membuka Workspace melalui URL tersebut. Tidak ada fallback diam-diam ke topik lain.
+- Perubahan hanya pada Playwright E2E dan dokumentasi di branch `preview`. Tidak menjalankan build, deploy, atau mutasi Supabase; tidak mengubah `main`, Production, Auth/MPIN, atau data siswa selain skenario E2E Joni yang sudah diizinkan.
