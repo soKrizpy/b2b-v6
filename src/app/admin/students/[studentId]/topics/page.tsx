@@ -4,6 +4,7 @@ import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getAdminStudentEditor } from "@/lib/admin/student-editor";
 import AdminStudentTopicReleases from "./topic-releases";
+import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 
 export const dynamic = "force-dynamic";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
@@ -19,10 +20,11 @@ export default async function AdminStudentTopicsPage({ params }: { params: Promi
   if (!student) notFound();
   const activeModuleIds = student.modules.filter((module) => module.status === "active").map((module) => Number(module.id));
   const admin = createSupabaseAdminClient();
+  const releaseTable = isOperationalLessonEngineEnabled() ? "lesson_engine_topic_release_events" : "stage3_test_topic_release_events";
   const [{ data: modules, error: moduleError }, { data: topics, error: topicError }, { data: releases, error: releaseError }] = await Promise.all([
     activeModuleIds.length ? admin.from("modules").select("id,title").in("id", activeModuleIds).eq("is_active", true) : Promise.resolve({ data: [], error: null }),
     activeModuleIds.length ? admin.from("topics").select("id,module_id,title,order_index").in("module_id", activeModuleIds).eq("status", "published").not("published_at", "is", null).order("order_index", { ascending: true }) : Promise.resolve({ data: [], error: null }),
-    activeModuleIds.length ? admin.from("lesson_engine_topic_release_events").select("topic_id").eq("student_id", studentId).in("release_source", ["meeting", "admin_release"]) : Promise.resolve({ data: [], error: null }),
+    activeModuleIds.length ? admin.from(releaseTable).select("topic_id").eq("student_id", studentId).in("release_source", ["meeting", "admin_release"]) : Promise.resolve({ data: [], error: null }),
   ]);
   if (moduleError || topicError || releaseError) throw new Error("Unable to load student topic access.");
   const released = new Set((releases ?? []).map((row) => Number(row.topic_id)));
