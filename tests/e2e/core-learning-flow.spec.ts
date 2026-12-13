@@ -150,7 +150,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       expect(new URL(E2E_BASE_URL).hostname.toLowerCase()).not.toBe("bits2bytes.vercel.app");
     }
 
-    // 1. Tutor merilis topik secara eksplisit hanya untuk Joni sebelum sesi belajar.
+    // 1. Ambil meeting dan peserta Joni dari jadwal Tutor. Release dilakukan setelah Admin.
     // Ambil meeting dari kartu laporan Joni agar meeting/topic/enrollment sudah memenuhi
     // syarat laporan; jangan memakai tombol batch "Buka topik" yang merilis ke seluruh kelas.
     await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
@@ -166,6 +166,37 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     expect(preflightMatch, "Kartu Joni harus menunjuk ke meeting dan student ID yang valid").not.toBeNull();
     const releaseMeetingId = preflightMatch![1];
     const joniStudentId = preflightMatch![2];
+    // 2. Admin membuka satu topik untuk Joni SEBELUM Tutor release. Urutan ini
+    // memastikan UI Admin menguji akses admin_release secara eksplisit, bukan
+    // menganggap topik yang sudah dibuka Tutor sebagai hasil Admin.
+    await loginAsStaff(page, ADMIN_EMAIL, ADMIN_PASSWORD, "/admin");
+    await page.goto(`/admin/students/${joniStudentId}/topics`);
+    const lockedTopicRows = page.locator(".admin-student-module-row").filter({
+      has: page.getByRole("button", { name: "Buka Topik", exact: true }),
+    });
+    const configuredTopicRow = TARGET_TOPIC_ID ? page.locator(`[data-topic-id="${TARGET_TOPIC_ID}"]`) : null;
+    // E2E_TOPIC_ID dipakai hanya bila topik itu masih terkunci.
+    const configuredTopicIsLocked = configuredTopicRow
+      ? await configuredTopicRow.getByRole("button", { name: "Buka Topik", exact: true }).count() > 0
+      : false;
+    const adminTopicCandidate = configuredTopicIsLocked ? configuredTopicRow! : lockedTopicRows.first();
+    await expect(adminTopicCandidate, "Admin harus memiliki topik terbit yang masih terkunci untuk menguji Admin release").toBeVisible();
+    const adminReleasedTopicId = await adminTopicCandidate.getAttribute("data-topic-id");
+    expect(adminReleasedTopicId, "Baris topik Admin harus memiliki ID stabil").toMatch(/^[0-9]+$/);
+
+    // Admin release wajib melakukan transisi status dari terkunci ke terbuka.
+    const adminTopicRow = page.locator(`[data-topic-id="${adminReleasedTopicId}"]`);
+    const adminUnlockButton = adminTopicRow.getByRole("button", { name: "Buka Topik", exact: true });
+    await expect(adminUnlockButton, "Skenario Admin harus dimulai dari topik yang terkunci").toBeEnabled();
+    await adminUnlockButton.click();
+    await expect(adminTopicRow.getByText("Sudah dibuka")).toBeVisible();
+    await expect(adminTopicRow.getByRole("button", { name: "Terbuka" })).toBeDisabled();
+    await signOutViaBrowser(page);
+
+
+    // 3. Tutor hanya merilis topik yang melekat pada meeting dan peserta Joni.
+    // Ini dilakukan setelah Admin agar kedua sumber release diuji terpisah.
+    await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
     const releaseResult = await page.evaluate(async ({ meetingId, studentId }) => {
       const response = await fetch(`/api/tutor/classes/${meetingId}/release-topic`, {
         method: "POST",
@@ -180,33 +211,6 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       releaseResult.ok && releaseResult.body.success,
       `Tutor harus merilis topik hanya untuk Joni. HTTP ${releaseResult.status}: ${releaseResult.body.error ?? releaseResult.body.message ?? "tanpa detail"}`,
     ).toBe(true);
-    await signOutViaBrowser(page);
-
-    // 2. Admin membuka satu topik secara manual untuk Joni. Tutor tetap hanya
-    // merilis topik yang melekat pada meeting dan peserta meeting tersebut.
-    // Satu form Tutor/Admin; kredensial dibersihkan bila autentikasi ditolak.
-    await loginAsStaff(page, ADMIN_EMAIL, ADMIN_PASSWORD, "/admin");
-    await page.goto(`/admin/students/${joniStudentId}/topics`);
-    const lockedTopicRows = page.locator(".admin-student-module-row").filter({
-      has: page.getByRole("button", { name: "Buka Topik", exact: true }),
-    });
-    const configuredTopicRow = TARGET_TOPIC_ID ? page.locator(`[data-topic-id="${TARGET_TOPIC_ID}"]`) : null;
-    // Prefer the configured ID only when it is still locked; Tutor may already have released it.
-    const configuredTopicIsLocked = configuredTopicRow
-      ? await configuredTopicRow.getByRole("button", { name: "Buka Topik", exact: true }).count() > 0
-      : false;
-    const adminTopicCandidate = configuredTopicIsLocked ? configuredTopicRow! : lockedTopicRows.first();
-    await expect(adminTopicCandidate, "Admin harus memiliki topik terbit yang masih terkunci untuk menguji Admin release").toBeVisible();
-    const adminReleasedTopicId = await adminTopicCandidate.getAttribute("data-topic-id");
-    expect(adminReleasedTopicId, "Baris topik Admin harus memiliki ID stabil").toMatch(/^[0-9]+$/);
-
-    // Admin release must perform a real state transition, not reuse the Tutor release.
-    const adminTopicRow = page.locator(`[data-topic-id="${adminReleasedTopicId}"]`);
-    const adminUnlockButton = adminTopicRow.getByRole("button", { name: "Buka Topik", exact: true });
-    await expect(adminUnlockButton, "Skenario Admin harus dimulai dari topik yang terkunci").toBeEnabled();
-    await adminUnlockButton.click();
-    await expect(adminTopicRow.getByText("Sudah dibuka")).toBeVisible();
-    await expect(adminTopicRow.getByRole("button", { name: "Terbuka" })).toBeDisabled();
     await signOutViaBrowser(page);
 
     // 3. Login siswa dummy Joni dan pastikan kredensial memang mengarah ke Joni.
