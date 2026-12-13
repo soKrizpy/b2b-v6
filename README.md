@@ -2272,3 +2272,12 @@ Each student can have at most **one active learning module** at a time. Other as
 - The six-stage workflow, per-stage completion rules, Tutor report/Quiz gate, repeat access, and existing progress APIs remain unchanged. This is a presentation-layer change; no database migration or Supabase data operation is included.
 - Responsive styling keeps the learning card readable on mobile and desktop. Validate both light/dark appearance, long code samples, Check answers, Challenge skip, and project submission on Preview before acceptance.
 - Staff topic preview (Admin/Tutor) now uses real slide navigation: only the active node is rendered, with Previous/Next controls and a progress track. This replaces the previous long page that displayed all curriculum nodes together. The preview remains read-only.
+
+## 2026-12-13 — Laporan Tutor tidak bergantung pada pengumpulan proyek
+
+- Tutor boleh menyimpan draft dan mengirim laporan sesi setelah melengkapi lima rating dan Catatan Tutor, meskipun siswa belum mengumpulkan proyek.
+- Proyek siswa adalah portofolio/bukti hasil belajar untuk siswa dan orang tua di Parent Hub; pengumpulan proyek bukan kewajiban Tutor dan bukan prasyarat pengiriman laporan.
+- UI Tutor tetap menampilkan bukti dan riwayat proyek jika tersedia. Jika belum ada, tampilkan keterangan bahwa proyek belum dikumpulkan dan bersifat opsional; jangan menonaktifkan tombol Kirim Laporan karenanya.
+- API submit laporan tidak boleh menolak berdasarkan status submission/proyek. Validasi draft, lima rating, Catatan Tutor, autentikasi, kepemilikan sesi, dan penyimpanan laporan tetap berlaku.
+- Gerbang Quiz Formal tetap terpisah dan tidak diubah: status proyek dan laporan yang sudah terkirim tetap dinilai sesuai aturan Lesson Engine yang berlaku. Perubahan ini tidak membuka Quiz otomatis.
+- Tidak ada perubahan schema, data, Auth/MPIN, tabel proyek, ataupun deployment Production.
