@@ -4174,3 +4174,27 @@ html[data-mode] body .student-content .student-dashboard-hero .student-dashboard
 html[data-mode="dark"] body .student-content .student-dashboard-hero .student-dashboard-primary {
   color: #241638 !important;
 }
+
+
+/* Staff topic preview — read-only curriculum inspection surface. */
+.staff-topic-preview-page { max-width: 1040px; padding-bottom: 48px; }
+.staff-topic-preview-header { margin: 22px 0 24px; }
+.staff-topic-preview-header h1 { margin: 6px 0 10px; font-size: clamp(28px,4vw,40px); }
+.staff-topic-preview-header > p:not(.mpin-eyebrow) { line-height: 1.7; color: var(--text-secondary,var(--text-primary)); }
+.staff-topic-preview-notice { display:grid; gap:5px; margin-top:18px; padding:14px 16px; border:1px solid var(--border); border-radius:14px; background:var(--surface-subtle,var(--card)); }
+.staff-topic-preview-notice span { font-size:13px; line-height:1.6; opacity:.82; }
+.staff-topic-preview-mission { margin-top:16px; padding:16px 18px; border-radius:16px; background:var(--surface-subtle,var(--card)); border:1px solid var(--border); }
+.staff-topic-preview-mission p:last-child { margin-bottom:0; line-height:1.75; }
+.staff-topic-preview-section { display:grid; gap:12px; margin:22px 0; }
+.staff-topic-preview-node { padding:18px; border:1px solid var(--border); border-radius:16px; background:var(--card); }
+.staff-topic-preview-node h3 { margin:0 0 10px; font-size:17px; }
+.staff-topic-preview-node p { line-height:1.75; white-space:pre-wrap; }
+.staff-topic-preview-node li { margin:7px 0; line-height:1.65; }
+.staff-topic-preview-node .lesson-code-wrap { overflow:auto; }
+.admin-topic-preview-link { display:inline-flex; align-items:center; justify-content:center; width:fit-content; padding:9px 13px; border:1px solid var(--border); border-radius:10px; color:var(--text-primary); text-decoration:none; font-weight:700; }
+.admin-topic-preview-link:hover { background:var(--surface-subtle,var(--card)); }
+.tutor-class-topic-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:12px 0 16px; }
+@media (max-width:640px) {
+ .staff-topic-preview-node { padding:14px; }
+ .staff-topic-preview-section { margin:18px 0; }
+}
