@@ -2399,3 +2399,11 @@ Admin can open any published topic within a student's active module from **Kelol
 - This is runner-image/package-repository infrastructure failure, not an application or E2E assertion failure.
 - Pin only the E2E job to `ubuntu-24.04`, a supported stable runner for Playwright dependency installation. Other CI jobs are unchanged.
 - Re-run the full CI on Preview to verify dependency installation, app build, and E2E execution. No Supabase, Auth/MPIN, `main`, or Production changes.
+
+
+## 2026-12-14 — Koreksi regex ID topik pada E2E Admin (preview)
+
+- CI #500: `validate` dan `migration-smoke` lulus; instalasi Chromium pada Ubuntu 24.04 juga lulus. E2E berhenti pada assertion ID topik Admin.
+- Nilai DOM `data-topic-id` yang terbaca adalah angka valid, tetapi pola regex sebelumnya memiliki escaping ganda sehingga mencari karakter backslash secara literal.
+- Assertion diperbaiki menjadi pemeriksaan digit numerik yang benar. Locator tetap dikunci memakai `data-topic-id` agar stabil setelah tombol berubah dari **Buka Topik** menjadi **Terbuka**.
+- Ini koreksi test saja; tidak mengubah fitur release, API, database/Supabase, Auth/MPIN, `main`, atau Production. Jalankan CI baru untuk memastikan seluruh alur E2E.
