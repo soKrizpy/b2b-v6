@@ -86,3 +86,11 @@ Sertakan juga branch, commit SHA, file yang diubah, link GitHub Actions, kegagal
 - Lampirkan screenshot menggunakan testInfo.attach agar tertanam dalam HTML report, lalu unggah playwright-report/ dan test-results/ sebagai GitHub Actions artifact.
 - Jalankan assertion layout yang relevan (misalnya horizontal overflow) pada viewport yang sama. Screenshot tanpa assertion dan tanpa hasil run bukan bukti PASS.
 - Test data-mutating harus mengikat target ke akun dummy yang secara eksplisit diizinkan; jangan memilih target pertama dari daftar gabungan bila daftar dapat memuat siswa lain.
+
+
+## Prasyarat Quest Map untuk authenticated E2E
+
+- Sebelum siswa Joni membuka Lesson Engine, E2E harus lebih dulu login sebagai Tutor dan menemukan kartu laporan yang secara eksplisit milik Joni.
+- Ambil meeting ID dan student ID dari tautan laporan Joni yang sudah ditampilkan aplikasi; minta endpoint Tutor merilis topik dengan `studentId` Joni saja.
+- Jangan memakai aksi batch `allStudents: true` pada test karena dapat membuka topik untuk siswa lain dalam kelas yang sama.
+- Jika kartu Joni tidak tersedia atau release ditolak karena meeting/topik/enrollment tidak valid, hentikan test dengan pesan prasyarat yang jelas. Jangan membuat jadwal, mengubah enrollment, atau mengubah data siswa lain untuk memaksa test lulus.

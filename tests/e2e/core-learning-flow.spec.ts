@@ -99,7 +99,43 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       expect(new URL(E2E_BASE_URL).hostname.toLowerCase()).not.toBe("bits2bytes.vercel.app");
     }
 
-    // 1. Login siswa dummy Joni dan pastikan kredensial memang mengarah ke Joni.
+    // 1. Tutor merilis topik secara eksplisit hanya untuk Joni sebelum sesi belajar.
+    // Ambil meeting dari kartu laporan Joni agar meeting/topic/enrollment sudah memenuhi
+    // syarat laporan; jangan memakai tombol batch "Buka topik" yang merilis ke seluruh kelas.
+    await page.goto("/?tab=staff");
+    await page.getByLabel("Email Tutor / Admin").fill(TUTOR_EMAIL);
+    await page.getByLabel("Kata sandi").fill(TUTOR_PASSWORD);
+    await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
+    await page.waitForURL(/\/tutor/);
+    await page.goto("/tutor/reports");
+    const preflightJoniCard = page
+      .locator(".tutor-report-target")
+      .filter({ has: page.locator("h2").filter({ hasText: /\\bJoni\\b/i }) })
+      .first();
+    await expect(preflightJoniCard, "Tutor harus menemukan jadwal/topik aktif milik Joni sebelum E2E belajar").toBeVisible();
+    const preflightReportLink = preflightJoniCard.getByRole("link", { name: /Buka Laporan|Lihat \/ Edit Laporan/ });
+    const preflightHref = await preflightReportLink.getAttribute("href");
+    const preflightMatch = preflightHref?.match(/^\\/tutor\\/reports\\/(\\d+)\\/([0-9a-f-]{36})$/i);
+    expect(preflightMatch, "Kartu Joni harus menunjuk ke meeting dan student ID yang valid").not.toBeNull();
+    const releaseMeetingId = preflightMatch![1];
+    const joniStudentId = preflightMatch![2];
+    const releaseResult = await page.evaluate(async ({ meetingId, studentId }) => {
+      const response = await fetch(`/api/tutor/classes/${meetingId}/release-topic`, {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentId }),
+      });
+      return { ok: response.ok, status: response.status, body: await response.json() as { success?: boolean; error?: string; message?: string } };
+    }, { meetingId: releaseMeetingId, studentId: joniStudentId });
+    expect(
+      releaseResult.ok && releaseResult.body.success,
+      `Tutor harus merilis topik hanya untuk Joni. HTTP ${releaseResult.status}: ${releaseResult.body.error ?? releaseResult.body.message ?? "tanpa detail"}`,
+    ).toBe(true);
+    await signOutViaBrowser(page);
+
+    // 2. Login siswa dummy Joni dan pastikan kredensial memang mengarah ke Joni.
     await page.goto("/");
     await page.getByLabel("Nomor WhatsApp").fill(STUDENT_PHONE);
     await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);

@@ -2434,3 +2434,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Alur ini bersifat mutatif terhadap progres, submission, laporan/review, dan percobaan Quiz milik akun dummy Joni. Jangan mengganti kredensial ke siswa nyata atau memilih target lain.
 - Secret E2E dinyatakan telah ditambahkan oleh pemilik. Keberhasilan pemakaiannya hanya dapat dikonfirmasi dari run CI terbaru; jangan menganggap secret tersedia hanya dari pernyataan atau konfigurasi YAML.
 - Status run untuk commit perubahan ini: menunggu hasil CI. Tidak ada perubahan kode aplikasi, Supabase, Auth/MPIN, data siswa lain, main, atau Production.
+
+
+## 2026-12-13 — E2E Quest Map harus menyiapkan Tutor release untuk Joni
+
+- Run #484 membuktikan login Joni berhasil, tetapi Quest Map menampilkan seluruh 16 topik modul aktif sebagai Locked. Selector E2E bukan akar masalah: skenario sebelumnya tidak pernah menjalankan aksi Tutor release sebelum mengharapkan tautan topik.
+- Authenticated E2E kini memulai dengan login Tutor, mengambil meeting/student ID dari kartu laporan yang terikat ke Joni, lalu memanggil release endpoint untuk `studentId` Joni saja. Aksi batch untuk seluruh kelas dilarang agar data siswa lain tidak berubah.
+- Jika Joni tidak memiliki meeting/topik terbit dan enrollment aktif yang memenuhi syarat, E2E harus gagal sebagai prasyarat data yang belum terpenuhi; jangan membuat jadwal atau mengubah enrollment secara otomatis.
+- Perubahan hanya pada test dan dokumentasi Preview. Tidak ada perubahan data Supabase, Auth/MPIN, `main`, atau Production.

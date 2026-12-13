@@ -2365,3 +2365,8 @@ Each student can have at most **one active learning module** at a time. Other as
 - GitHub Actions mengunggah HTML report dan folder hasil Playwright sebagai artifact selama 7 hari.
 - Alur authenticated dapat mengubah progres, submission proyek, laporan/review, dan percobaan Quiz **akun dummy Joni saja**. Tidak boleh diarahkan ke siswa lain.
 - Verifikasi CI untuk commit perubahan ini masih menunggu hasil run terbaru; screenshot bukan bukti lulus sebelum alur benar-benar dijalankan.
+
+
+### Authenticated E2E — prasyarat Quest Map Joni
+
+Authenticated E2E merilis topik melalui sesi Tutor sebelum Joni membuka Quest Map. Meeting dan student ID diambil dari kartu laporan Joni, lalu release dibatasi ke Joni saja. Test tidak boleh menggunakan release batch seluruh kelas atau membuat/mengubah jadwal dan enrollment untuk memaksa lulus. Lihat `docs/v6/TESTING_AND_E2E_POLICY.md`.

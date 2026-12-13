@@ -303,3 +303,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Playwright report dan screenshot diunggah sebagai GitHub Actions artifact selama 7 hari.
 - Test boleh memutasi progres, submission, laporan/review, dan percobaan Quiz milik Joni saja. Data siswa lain, Supabase/Auth/MPIN, main, dan Production berada di luar cakupan.
 - Hasil test harus mengikuti run CI pada SHA preview terbaru. Penambahan screenshot atau tersedianya GitHub Secrets bukan pengganti hasil PASS.
+
+
+## 2026-12-13 — Determinisme prasyarat topic release untuk E2E Joni
+
+- Run #484 gagal karena semua topik pada modul aktif Joni terkunci; E2E sebelumnya langsung mengharapkan link pelajaran tanpa menjalankan langkah Tutor release.
+- E2E menyiapkan akses melalui meeting yang ditampilkan pada kartu laporan Joni, lalu menggunakan endpoint Tutor dengan target `studentId` Joni secara eksplisit. Tidak menggunakan release batch seluruh kelas.
+- Ketiadaan meeting/topik/enrollment valid tetap merupakan kegagalan prasyarat, bukan alasan untuk mengubah data atau melemahkan assertion.
+- Test dan dokumentasi di branch `preview`; tidak ada perubahan database, Auth/MPIN, `main`, atau Production.
