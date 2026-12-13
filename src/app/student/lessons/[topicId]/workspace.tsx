@@ -479,18 +479,18 @@ export default function LessonWorkspace({
   };
 
   return (
-    <main className="page lesson-workspace">
+    <main className="page lesson-workspace lesson-slide-mode">
       <Link className="lesson-workspace-back" href="/student/lessons">
         ← Kembali ke Peta Petualangan
       </Link>
-      <header style={{ margin: "20px 0 16px" }}>
+      <header className="lesson-slide-topic-header" style={{ margin: "20px 0 16px" }}>
         <p className="mpin-eyebrow">BEGIN TO SCRATCH · TOPIK {topic.order_index}</p>
         <h1 style={{ fontSize: 30, margin: "6px 0" }}>{topic.title}</h1>
         {topic.description && <p style={{ lineHeight: 1.6, opacity: 0.8 }}>{topic.description}</p>}
         {content.estimatedDurationMinutes && <small>Estimasi {content.estimatedDurationMinutes} menit</small>}
       </header>
 
-      <section className="lesson-workspace-progress" aria-label="Progres langkah belajar" style={panelStyle}>
+      <section className="lesson-workspace-progress lesson-slide-progress" aria-label="Progres langkah belajar" style={panelStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
           <strong>
             Tahap {stageOrder.indexOf(currentStage) + 1} dari {stageOrder.length} · Langkah {stepNumber} dari{" "}
@@ -525,7 +525,7 @@ export default function LessonWorkspace({
           />
         </div>
 
-        <nav className="lesson-stage-stepper" aria-label="Daftar 6 tahap belajar">
+        <nav className="lesson-stage-stepper lesson-slide-stage-nav" aria-label="Progres enam tahap belajar">
           {stageOrder.map((key, idx) => {
             const row = completed.find((item) => item.stage_key === key);
             const done = isDone(row);
@@ -578,7 +578,7 @@ export default function LessonWorkspace({
         <h2 style={{ margin: 0, fontSize: 24 }}>{currentStep.title}</h2>
       </section>
 
-      <section className="lesson-stage-panel" style={panelStyle}>
+      <section className="lesson-stage-panel lesson-slide-card" style={panelStyle}>
         {currentStep.kind === "intro" && (
           <>
             <h3>Ini yang Akan Kamu Buat!</h3>
@@ -855,7 +855,7 @@ export default function LessonWorkspace({
             {message}
           </p>
         )}
-        <div className="lesson-workspace-actions">
+        <div className="lesson-workspace-actions lesson-slide-actions">
           <button
             type="button"
             style={buttonStyle}
