@@ -2423,3 +2423,14 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Baca `docs/v6/TESTING_AND_E2E_POLICY.md`; aturan ini juga ditautkan dan diwajibkan dari `AGENTS.md`, serta dicantumkan di peta dokumentasi README.
 - Untuk perubahan perilaku pengguna, perbarui/jalankan Playwright E2E dan verifikasi GitHub Actions pada commit `preview` terbaru. Laporkan PASS/FAIL/SKIPPED/BLOCKED secara eksplisit; test authenticated yang dilewati karena secret tidak tersedia bukan PASS.
 - Perubahan dokumentasi saja: tidak ada source aplikasi, workflow CI, konfigurasi, Supabase, data, `main`, atau Production yang diubah.
+
+
+## 2026-12-13 — Handoff E2E terautentikasi Joni + visual capture (preview)
+
+- Pemilik mengonfirmasi akun Joni adalah akun dummy dan mengizinkan akun Student Joni, Tutor, serta Admin digunakan untuk pengujian dengan target Joni.
+- tests/e2e/core-learning-flow.spec.ts memilih target laporan melalui heading nama siswa Joni pada .tutor-report-target; jangan mengembalikan selector global .first() karena dapat mengenai siswa lain.
+- Screenshot dashboard Student, Quest Map, Tutor, dan Admin dilampirkan untuk desktop 1280px serta mobile 390px. Helper juga mengassert tidak ada horizontal overflow.
+- playwright.config.ts menyimpan hasil pada test-results; .github/workflows/ci.yml mengunggah playwright-report/ dan test-results/ sebagai artifact 7 hari.
+- Alur ini bersifat mutatif terhadap progres, submission, laporan/review, dan percobaan Quiz milik akun dummy Joni. Jangan mengganti kredensial ke siswa nyata atau memilih target lain.
+- Secret E2E dinyatakan telah ditambahkan oleh pemilik. Keberhasilan pemakaiannya hanya dapat dikonfirmasi dari run CI terbaru; jangan menganggap secret tersedia hanya dari pernyataan atau konfigurasi YAML.
+- Status run untuk commit perubahan ini: menunggu hasil CI. Tidak ada perubahan kode aplikasi, Supabase, Auth/MPIN, data siswa lain, main, atau Production.
