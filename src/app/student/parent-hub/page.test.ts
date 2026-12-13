@@ -75,6 +75,7 @@ describe("Student Parent Hub server boundary", () => {
     expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-session-id");
     expect(mocks.getBeginToScratchTopicList).not.toHaveBeenCalledWith("student-b-id");
     expect(mocks.from).toHaveBeenNthCalledWith(1, "stage3_test_session_reports");
+    expect(mocks.reportsQuery.select).toHaveBeenCalledWith("id,meeting_id,topic_id,taught_content,evaluation,tutor_note,submitted_at,status,topics(title)");
     expect(mocks.from).toHaveBeenNthCalledWith(2, "stage4_test_project_submissions");
     expect(mocks.from).toHaveBeenNthCalledWith(3, "stage4_test_project_reviews");
     expect(mocks.reportsQuery.eq).toHaveBeenCalledWith("student_id", "student-session-id");
@@ -175,8 +176,8 @@ describe("Student Parent Hub server boundary", () => {
   it("shows submitted tutor reports even when their topic is not released in the Quest Map", async () => {
     mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 11, title: "Begin to Scratch" }, topics: [] });
     mocks.reportsQuery = query({ data: [{
-      id: "report-joni", meeting_id: 589, topic_id: 28, session_date: "2026-12-13",
-      topic: "Mengenal Scratch dan Area Kerja", taught_content: "Mengenal area kerja Scratch",
+      id: "report-joni", meeting_id: 589, topic_id: 28,
+      topics: { title: "Mengenal Scratch dan Area Kerja" }, taught_content: "Mengenal area kerja Scratch",
       evaluation: { participation: 5, problem_solving: 4, understanding: 5, creativity: 4, independence: 5 },
       tutor_note: "Joni melakukan hal yang luar biasa", submitted_at: "2026-12-13T10:16:00Z", status: "submitted",
     }], error: null });
