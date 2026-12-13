@@ -2480,3 +2480,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Atas instruksi pemilik, workflow Preview tidak menjalankan langkah `Production build` pada event push. E2E hanya berjalan terhadap `E2E_BASE_URL` yang sudah tersedia dan terisolasi; workflow gagal lebih awal bila target tersebut tidak dikonfigurasi.
 - Langkah build lokal untuk E2E dihapus. Ini mencegah Playwright diam-diam menjalankan server lokal dari artefak build yang tidak tersedia atau menguji source yang berbeda dari deployment target.
 - Build tetap tersedia pada pull request, bukan pada push branch Preview. Tidak ada deploy, perubahan Production, atau mutasi Supabase.
+
+
+## 2026-12-14 — Isolasi urutan Admin dan Tutor release pada E2E
+
+- CI #516 menunjukkan halaman Admin tidak memiliki topik terkunci setelah Tutor release lebih dahulu; UI Admin menampilkan status akses gabungan sehingga tidak menyediakan tombol Admin untuk topik yang sudah terbuka oleh Tutor.
+- E2E kini mengambil meeting dan student ID Joni dari jadwal Tutor terlebih dahulu, tetapi menunda pemanggilan endpoint Tutor. Admin melakukan release saat topik masih terkunci, kemudian Tutor melakukan release meeting-bound untuk Joni.
+- Dengan urutan ini, kedua sumber akses diuji tanpa membutuhkan topik kedua atau mengubah perilaku produk. Student tetap memverifikasi tautan Quest Map dan Workspace pada topik yang sama.
+- Tidak ada build/deploy manual, perubahan Supabase, atau perubahan Production.
