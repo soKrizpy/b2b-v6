@@ -1,3 +1,11 @@
+## 2026-12-14 — Status E2E Admin/Tutor release (preview)
+
+- CI #516 menemukan asumsi fixture yang keliru: setelah Tutor membuka topik lebih dahulu, halaman Admin menampilkan status akses gabungan sebagai **Terbuka** dan tidak lagi menyediakan tombol Admin untuk topik tersebut. Ini bukan bukti bahwa endpoint Admin gagal.
+- Playwright diperbarui untuk mengambil meeting dan student ID dari kartu laporan Joni tanpa menjalankan Tutor release terlebih dahulu. Admin kemudian wajib membuka topik yang masih terkunci; test memverifikasi statusnya berubah. Setelah itu Tutor menjalankan endpoint release yang terikat pada meeting dan siswa Joni.
+- Alur Student memverifikasi tautan Quest Map untuk ID topik yang dibuka Admin dan membuka Workspace melalui URL topik yang sama. Pengujian tetap menargetkan akun dummy Joni saja.
+- Perubahan E2E: commit `844f648b336447dbe8aee16feb6939bd59816242`. Dokumentasi ini tidak menyatakan E2E sudah lulus: hasil CI untuk commit tersebut belum tersedia/terverifikasi saat catatan dibuat.
+- Sesuai instruksi pemilik, jangan menjalankan build atau deploy manual. Fokus pada inspeksi log CI, perbaikan test/source yang terbukti perlu, dan verifikasi run pada SHA Preview terbaru. Tidak ada perubahan `main`, Production, Supabase, Auth/MPIN, atau data siswa lain.
+
 ## 2026-12-14 — Koreksi CI #505: akses Workspace setelah Admin release
 
 - CI #505 mengonfirmasi halaman Admin dan Quest Map sudah melihat event Admin, tetapi Workspace siswa masih 404 karena query akses Workspace menambahkan filter prefix source_ref yang tidak dipakai oleh dua pembaca lainnya.
