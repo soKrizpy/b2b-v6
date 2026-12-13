@@ -2456,3 +2456,12 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Pembaca akses kini menerima event `meeting` dan `admin_release` dengan prefix `source_ref` yang sesuai. Pemeriksaan enrollment aktif dan modul aktif tetap wajib; event Admin tidak memberi Tutor kewenangan membuka topik sembarang.
 - Ditambahkan regresi unit test untuk daftar release dan akses langsung Workspace melalui Admin release. Tidak ada perubahan schema, data, Auth/MPIN, atau Supabase; tidak ada perubahan `main` maupun Production.
 - CI #504: validate dan migration-smoke PASS; E2E FAIL pada akses Workspace setelah Admin release. CI baru pada commit perbaikan wajib membuktikan seluruh alur lintas-role.
+
+## 2026-12-14 — Koreksi akses Workspace setelah Admin release (CI #505)
+
+- Bukti CI #505: Admin berhasil membuka topik dan Quest Map Joni menampilkan akses, tetapi navigasi langsung ke /student/lessons/[topicId] masih menghasilkan halaman 404. Validate, unit tests, production build, dan migration-smoke lulus; E2E gagal pada pemeriksaan heading Workspace.
+- Perbandingan query menunjukkan halaman Admin dan Quest Map membaca event berdasarkan release_source, sedangkan pemeriksaan akses Workspace juga mensyaratkan prefix source_ref. Filter tambahan ini tidak diperlukan untuk membedakan otorisasi: nilai release_source yang diizinkan sudah dibatasi ke meeting dan admin_release, dan event hanya dapat ditulis melalui endpoint role-guarded.
+- Pemeriksaan akses Workspace kini menggunakan filter release_source yang sama dengan halaman Admin/Quest Map; syarat enrollment aktif, modul aktif, topik published, dan identitas siswa tetap berlaku. Tutor tetap hanya dapat membuka topik sesuai meeting yang sah.
+- Regresi unit test memastikan query tidak lagi mensyaratkan prefix source_ref. Source/test/docs hanya di preview; tidak ada migrasi, mutasi Supabase, perubahan Auth/MPIN, main, atau Production.
+- CI baru wajib membuktikan akses langsung Workspace Joni berhasil sebelum dinyatakan selesai.
+
