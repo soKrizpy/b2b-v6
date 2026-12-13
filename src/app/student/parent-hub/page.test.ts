@@ -64,9 +64,7 @@ describe("Student Parent Hub server boundary", () => {
     mocks.requireStudent.mockRejectedValue(new AuthorizationError("Not allowed", status as 401 | 403));
     await expect(StudentParentHubPage()).rejects.toThrow("REDIRECT:/student/login");
     expect(mocks.getBeginToScratchTopicList).not.toHaveBeenCalled();
-    expect(mocks.createSupabaseAdminClient).toHaveBeenCalled();
-    expect(mocks.from).toHaveBeenCalledTimes(1);
-    expect(mocks.from).toHaveBeenCalledWith("stage3_test_session_reports");
+    expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
   });
 
   it("scopes project and review reads to the verified session and ignores any URL studentId attempt", async () => {
@@ -169,7 +167,9 @@ describe("Student Parent Hub server boundary", () => {
       module: { id: 11, title: "Begin to Scratch" }, topics: [],
     });
     await expect(StudentParentHubPage()).resolves.toBeTruthy();
-    expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
+    expect(mocks.createSupabaseAdminClient).toHaveBeenCalled();
+    expect(mocks.from).toHaveBeenCalledTimes(1);
+    expect(mocks.from).toHaveBeenCalledWith("stage3_test_session_reports");
   });
 
   it("shows submitted tutor reports even when their topic is not released in the Quest Map", async () => {
