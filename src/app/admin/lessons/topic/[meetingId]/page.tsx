@@ -45,7 +45,7 @@ export default async function AdminMeetingTopicPage({ params }: { params: Promis
   const project = content.project && typeof content.project === "object" ? content.project as Record<string, unknown> : null;
 
   return <main className="page tutor-topic-page">
-    <Link href="/admin" prefetch className="tutor-class-back">← Kembali ke Dashboard Admin</Link>
+    <Link href="/admin" prefetch className="tutor-class-back">← Kembali ke Beranda Admin</Link>
     <header className="tutor-topic-header">
       <p className="mpin-eyebrow">BITS2BYTES · MATERI KELAS · ADMIN</p>
       <h1>{topic.title}</h1>
@@ -73,7 +73,7 @@ export default async function AdminMeetingTopicPage({ params }: { params: Promis
     </section>
 
     {project ? <section className="tutor-topic-node">
-      <p className="mpin-eyebrow">PROYEK UTAMA</p>
+      <p className="mpin-eyebrow">PROYEK</p>
       <h2>{textValue(project.title) || "Proyek topik"}</h2>
       {textValue(project.description) ? <p>{textValue(project.description)}</p> : null}
       {textValue(project.instructions) ? <p>{textValue(project.instructions)}</p> : null}

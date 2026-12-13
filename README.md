@@ -1,3 +1,11 @@
+## 2026-12-13 — Peninjauan copy area materi dan operasional admin (preview)
+
+- **Area 5 (materi dan proyek admin):** tautan kembali menjadi "Kembali ke Beranda Admin"; label "PROYEK UTAMA" menjadi "PROYEK".
+- **Area 6 (operasional admin):** label Inggris diganti ke Indonesia ("Kelas & Presensi", "Penugasan Tutor", "Laporan Progres Bulanan", "Sertifikat", "Manual oleh Admin"); "Overview" menjadi "Operasional"; "Teacher Notes" menjadi "Catatan Tutor"; "Draft" dan "Published" di editor laporan menjadi "draf" dan "dipublikasikan".
+- **Istilah yang dipertahankan:** "Invoice" tetap dipakai karena umum di dunia bisnis. Pesan kebijakan Gemini Free Tier tidak diubah karena berisi informasi privasi yang penting.
+- **Selector E2E diperbarui** mengikuti label baru (Kuis, Simpan Draf, Catatan Tutor, Beranda, Laporan Progres Bulanan). Assertion tidak dilemahkan.
+- Verifikasi lokal: typecheck PASS, unit test PASS (501), `next build` PASS, Playwright publik PASS (1), alur autentikasi SKIPPED karena secret E2E belum tersedia.
+
 ## 2026-12-13 — Peninjauan copy area admin, Tutor, dan siswa (preview)
 
 - **Copy area 4 diterapkan:** label enrollment menjadi "Terdaftar" dan "Daftarkan & Aktifkan"; tombol dan pesan jeda memakai "dijeda"; kicker jadwal admin memakai "RUANG ADMIN"; form jadwal admin dan Tutor memakai "Link kelas" agar seragam; catatan MPIN dan kredensial login dibuat lebih jelas bagi admin.

@@ -67,12 +67,12 @@ export default function MonthlyReportEditor({ student, generatedDraft }: { stude
       setStatus(result.status ?? action);
       if (action === "publish") {
         setPublishedVersion(result.version ?? null);
-        setMessage("Versi resmi berhasil diperbarui dan Draft telah ditutup. Tautan keluarga akan menampilkan versi terbaru.");
+        setMessage("Versi resmi berhasil diperbarui dan draf telah ditutup. Tautan keluarga akan menampilkan versi terbaru.");
       } else {
         setPublishedVersion(result.publishedVersion ?? publishedVersion);
         setMessage(result.publishedVersion
-          ? "Draft tersimpan. Versi Published sebelumnya tetap aktif di Parent Hub."
-          : "Draft Progress Report tersimpan. Belum ada versi Published.");
+          ? "Draf tersimpan. Versi dipublikasikan sebelumnya tetap aktif di Parent Hub."
+          : "Draf laporan progres tersimpan. Belum ada versi dipublikasikan.");
       }
       if (result.warning) setError(result.warning);
     } catch (reason) {
@@ -82,7 +82,7 @@ export default function MonthlyReportEditor({ student, generatedDraft }: { stude
   const field: React.CSSProperties = { display: "grid", gap: 7, marginTop: 14 };
   const control: React.CSSProperties = { width: "100%", padding: 11, border: "1px solid var(--border, #d1d5db)", borderRadius: 9, color: "inherit", background: "var(--card, #fff)" };
   return <article className="admin-meeting-card">
-    <div className="admin-meeting-card-header"><div><p className="mpin-eyebrow">LAPORAN BULANAN · {student.period}</p><h2>{student.studentName}</h2><p>{student.sessions.length} laporan sesi terkirim · Tutor terakhir: {student.sessions[student.sessions.length - 1]?.tutorName ?? "—"}</p></div><span className="admin-operations-live">{status === "published" ? "Dipublikasikan" : status === "draft" ? (publishedVersion ? "Draft baru · Published tetap aktif" : "Draft") : "Belum dibuat"}</span></div>
+    <div className="admin-meeting-card-header"><div><p className="mpin-eyebrow">LAPORAN BULANAN · {student.period}</p><h2>{student.studentName}</h2><p>{student.sessions.length} laporan sesi terkirim · Tutor terakhir: {student.sessions[student.sessions.length - 1]?.tutorName ?? "—"}</p></div><span className="admin-operations-live">{status === "published" ? "Dipublikasikan" : status === "draft" ? (publishedVersion ? "Draf baru · versi dipublikasikan tetap aktif" : "Draft") : "Belum dibuat"}</span></div>
     <details className="admin-billing-details" open>
       <summary>Sumber laporan Tutor ({student.sessions.length} sesi)</summary>
       {student.sessions.map((session) => <section key={session.meetingId} style={{ padding: "12px 0", borderBottom: "1px solid var(--border, #e5e7eb)" }}>
@@ -92,7 +92,7 @@ export default function MonthlyReportEditor({ student, generatedDraft }: { stude
         {session.difficulties && <p><b>Tantangan:</b> {session.difficulties}</p>}
         {session.feedback && <p><b>Evaluasi:</b> {session.feedback}</p>}
         {session.nextPractice && <p><b>Latihan berikutnya:</b> {session.nextPractice}</p>}
-        <p style={{ whiteSpace: "pre-wrap" }}><b>Teacher Notes:</b> {session.tutorNote || "Tidak ada catatan."}</p>
+        <p style={{ whiteSpace: "pre-wrap" }}><b>Catatan Tutor:</b> {session.tutorNote || "Tidak ada catatan."}</p>
         <small>Rating: {Object.entries(session.evaluation).map(([key, value]) => key.replaceAll("_", " ") + " " + value + "/5").join(" · ") || "Belum lengkap"}</small>
       </section>)}
     </details>
@@ -103,8 +103,8 @@ export default function MonthlyReportEditor({ student, generatedDraft }: { stude
     <label style={field}><b>Target dan rekomendasi berikutnya</b><textarea rows={3} maxLength={3000} value={nextGoals} onChange={(event) => setNextGoals(event.target.value)} style={control} placeholder="Tuliskan target belajar dan dukungan yang dapat diberikan di rumah." /></label>
     <div className="admin-operations-actions" style={{ marginTop: 16 }}>
       <button type="button" className="mpin-button mpin-button-secondary" disabled={busy || aiBusy} onClick={() => void generateWithAi()}>{aiBusy ? "Merangkum dengan AI..." : "Buat Draf dengan Gemini AI"}</button>
-      <button type="button" className="mpin-button mpin-button-secondary" disabled={busy || aiBusy} onClick={() => void save("draft")}>{busy ? "Menyimpan..." : "Simpan Draft"}</button>
-      <button type="button" className="mpin-button" disabled={busy || aiBusy || summary.trim().length < 20 || strengths.trim().length < 10 || nextGoals.trim().length < 10 || !rating} onClick={() => void save("publish")}>Publikasikan Report</button>
+      <button type="button" className="mpin-button mpin-button-secondary" disabled={busy || aiBusy} onClick={() => void save("draft")}>{busy ? "Menyimpan..." : "Simpan Draf"}</button>
+      <button type="button" className="mpin-button" disabled={busy || aiBusy || summary.trim().length < 20 || strengths.trim().length < 10 || nextGoals.trim().length < 10 || !rating} onClick={() => void save("publish")}>Publikasikan Laporan</button>
     </div>
     {error && (
       <div className="mpin-error" role="alert" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: 10 }}>

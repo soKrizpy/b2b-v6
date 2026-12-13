@@ -51,7 +51,7 @@ export default function InvoiceActions({
         copied
           ? isAlreadyIssued
             ? "Link baru berhasil diterbitkan dan disalin. Link lama tidak lagi berlaku."
-            : "Link Progress Report + Invoice berhasil diterbitkan dan disalin."
+            : "Link Laporan Progres + Invoice berhasil diterbitkan dan disalin."
           : isAlreadyIssued
             ? "Link baru berhasil diterbitkan (link lama tidak lagi berlaku). Salin tautan dari kotak di bawah."
             : "Link berhasil diterbitkan. Salin tautan dari kotak di bawah."
@@ -128,7 +128,7 @@ export default function InvoiceActions({
           disabled={busy !== null || !reportPublished}
           title={
             !reportPublished
-              ? "Publikasikan Progress Report terlebih dahulu"
+              ? "Publikasikan Laporan Progres terlebih dahulu"
               : isAlreadyIssued
                 ? "Terbitkan link baru dan nonaktifkan link lama"
                 : "Terbitkan dan salin tautan untuk WhatsApp"

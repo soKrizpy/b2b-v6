@@ -163,13 +163,13 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
       await radiogroups.nth(idx).getByRole("radio", { name: "5 dari 5 bintang" }).click();
     }
 
-    const tutorNoteField = page.getByLabel(/Tutor's Note/i);
+    const tutorNoteField = page.getByLabel(/Catatan Tutor/i);
     if (!(await tutorNoteField.inputValue()).trim()) {
       await tutorNoteField.fill("Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi.");
     }
 
-    await page.getByRole("button", { name: "Simpan Draft" }).click();
-    await expect(page.getByText(/Draft laporan tersimpan/i)).toBeVisible();
+    await page.getByRole("button", { name: "Simpan Draf" }).click();
+    await expect(page.getByText(/Draf laporan tersimpan/i)).toBeVisible();
 
     const submitReportButton = page.getByRole("button", { name: "Kirim Laporan" });
     await expect(submitReportButton).toBeEnabled();
@@ -197,10 +197,10 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
       for (let q = 0; q < 10; q += 1) {
-        const doneHeading = page.getByRole("heading", { name: /Kesempatan Quiz sudah selesai/i });
+        const doneHeading = page.getByRole("heading", { name: /Kesempatan Kuis sudah selesai/i });
         if (await doneHeading.isVisible()) break;
 
-        const finishButton = page.getByRole("button", { name: "Selesaikan Quiz" });
+        const finishButton = page.getByRole("button", { name: "Selesaikan Kuis" });
         if (await finishButton.isVisible()) {
           await finishButton.click();
           await expect(page.getByText(/HASIL PERCOBAAN/i)).toBeVisible();
@@ -235,13 +235,13 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
     await page.waitForURL(/\/admin/);
 
-    await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();
     await expect(page.getByText("Siswa aktif")).toBeVisible();
 
     await page.goto("/admin/students");
     await expect(page.getByRole("heading", { name: "Kelola Siswa" })).toBeVisible();
 
     await page.goto("/admin/operations/reports");
-    await expect(page.getByRole("heading", { name: "Monthly Progress Report" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Laporan Progres Bulanan" })).toBeVisible();
   });
 });

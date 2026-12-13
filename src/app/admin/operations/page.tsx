@@ -11,8 +11,8 @@ const groups = [
     title: "Kelas & Tutor",
     description: "Kelola sesi belajar, presensi, dan pembagian Tutor.",
     links: [
-      { label: "Meeting & Attendance", description: "Daftar sesi, presensi, dan status kelas", href: "/admin/operations/meetings" },
-      { label: "Tutor Assignment", description: "Penugasan Tutor dan riwayat siswa", href: "/admin/operations/assignments" },
+      { label: "Kelas & Presensi", description: "Daftar sesi, presensi, dan status kelas", href: "/admin/operations/meetings" },
+      { label: "Penugasan Tutor", description: "Penugasan Tutor dan riwayat siswa", href: "/admin/operations/assignments" },
     ],
   },
   {
@@ -20,8 +20,8 @@ const groups = [
     title: "Keuangan & Laporan",
     description: "Kelola tagihan dan evaluasi bulanan keluarga.",
     links: [
-      { label: "Invoice & Payment", description: "Tagihan, rincian sesi, dan status pembayaran", href: "/admin/operations/billing" },
-      { label: "Monthly Progress Report", description: "Review dan publikasi laporan bulanan", href: "/admin/operations/reports" },
+      { label: "Invoice & Pembayaran", description: "Tagihan, rincian sesi, dan status pembayaran", href: "/admin/operations/billing" },
+      { label: "Laporan Progres Bulanan", description: "Review dan publikasi laporan bulanan", href: "/admin/operations/reports" },
     ],
   },
   {

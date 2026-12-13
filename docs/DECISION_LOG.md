@@ -1,3 +1,10 @@
+## 2026-12-13 — Copy area materi dan operasional admin (preview)
+
+- Area 5 dan area 6 copy diterapkan: istilah Inggris diganti, tautan kembali diseragamkan ke Beranda/Operasional, dan selector E2E mengikuti label baru.
+- "Invoice" dipertahankan sebagai istilah bisnis. Pesan Gemini Free Tier tidak diubah.
+- Verifikasi lokal: typecheck, unit test, build PASS; Playwright publik PASS; alur autentikasi SKIPPED (secret E2E belum ada). Hasil CI resmi menjadi acuan.
+
+
 ## 2026-12-13 — Copy area admin/siswa/Tutor dan perbaikan tipe Parent Hub (preview)
 
 - Copy area 4 (admin pengguna, siswa, jadwal) dan catatan siswa yang terlewat diterapkan; detail di README.

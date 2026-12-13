@@ -14,7 +14,7 @@ export default async function AdminMeetingsPage({searchParams}:{searchParams:Sea
  const result=await listAdminMeetings({page:Number(params.page??"1"),status:filters.status,search:filters.q,from:filters.from,to:filters.to});
  const pages=Math.max(1,Math.ceil(result.total/result.pageSize));
  return <main className="page admin-operations">
- <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · OPERATIONS</p><h1>Meeting &amp; Attendance</h1><p>Menampilkan {result.meetings.length?(result.page-1)*result.pageSize+1:0}–{Math.min(result.page*result.pageSize,result.total)} dari {result.total} sesi.</p></div></header>
+ <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · OPERATIONS</p><h1>Kelas &amp; Presensi</h1><p>Menampilkan {result.meetings.length?(result.page-1)*result.pageSize+1:0}–{Math.min(result.page*result.pageSize,result.total)} dari {result.total} sesi.</p></div></header>
  <form method="get" className="admin-meeting-card" style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(150px,1fr))",gap:12,marginBottom:18}}>
  <label>Cari judul / ID<input name="q" defaultValue={filters.q} maxLength={60} placeholder="Kata kunci atau ID"/></label>
  <label>Status<select name="status" defaultValue={filters.status}><option value="">Semua status</option><option value="scheduled">Terjadwal</option><option value="selesai">Selesai</option><option value="terlewat">Terlewat</option><option value="cancelled">Dibatalkan</option></select></label>

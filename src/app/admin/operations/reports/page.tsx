@@ -17,8 +17,8 @@ export default async function AdminMonthlyReportsPage({ searchParams }: { search
   const period = typeof params.period === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(params.period) ? params.period : currentPeriod();
   const students = await getMonthlyReportWorkspace(period);
   return <main className="page admin-operations">
-    <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · ADMIN OPERATIONS</p><h1>Monthly Progress Report</h1><p>Review laporan sesi yang telah dikirim Tutor, susun evaluasi bulanan, lalu publikasikan sebelum invoice dibagikan.</p></div>
-      <div className="admin-operations-actions"><Link href="/admin/operations/billing" className="mpin-button mpin-button-secondary">Invoice &amp; Payment</Link><Link href="/admin/operations" className="mpin-button mpin-button-secondary">Operations</Link></div></header>
+    <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · OPERASIONAL ADMIN</p><h1>Laporan Progres Bulanan</h1><p>Review laporan sesi yang telah dikirim Tutor, susun evaluasi bulanan, lalu publikasikan sebelum invoice dibagikan.</p></div>
+      <div className="admin-operations-actions"><Link href="/admin/operations/billing" className="mpin-button mpin-button-secondary">Invoice &amp; Pembayaran</Link><Link href="/admin/operations" className="mpin-button mpin-button-secondary">Operasional</Link></div></header>
     <form method="get" style={{ display: "flex", alignItems: "end", gap: 10, flexWrap: "wrap", margin: "18px 0" }}>
       <label style={{ display: "grid", gap: 6 }}><b>Periode laporan</b><input type="month" name="period" defaultValue={period} style={{ padding: 10, borderRadius: 8, border: "1px solid var(--border, #d1d5db)", background: "var(--card, #fff)", color: "inherit" }} /></label>
       <button className="mpin-button mpin-button-secondary" type="submit">Tampilkan</button>
