@@ -116,7 +116,13 @@ export async function POST(request: Request) {
     if (error) return mapError(error);
     return json(200, { success: true, meeting: data });
   } catch (error) {
-    if (error instanceof AuthorizationError) return json(error.status, { error: "Akses Admin diperlukan." });
+    if (error instanceof AuthorizationError) {
+      return json(error.status, {
+        error: error.status === 401
+          ? "Sesi login sudah berakhir. Buka login Admin di tab baru, masuk kembali, lalu ulangi penyimpanan."
+          : "Akses Admin diperlukan.",
+      });
+    }
     return json(503, { error: "Layanan jadwal sementara tidak tersedia." });
   }
 }
@@ -141,7 +147,13 @@ export async function PATCH(request: Request) {
     if (error) return mapError(error);
     return json(200, { success: true, meeting: data });
   } catch (error) {
-    if (error instanceof AuthorizationError) return json(error.status, { error: "Akses Admin diperlukan." });
+    if (error instanceof AuthorizationError) {
+      return json(error.status, {
+        error: error.status === 401
+          ? "Sesi login sudah berakhir. Buka login Admin di tab baru, masuk kembali, lalu ulangi penyimpanan."
+          : "Akses Admin diperlukan.",
+      });
+    }
     return json(503, { error: "Layanan jadwal sementara tidak tersedia." });
   }
 }
@@ -164,7 +176,13 @@ export async function DELETE(request: Request) {
     if (error) return mapError(error);
     return json(200, { success: true, meeting: data });
   } catch (error) {
-    if (error instanceof AuthorizationError) return json(error.status, { error: "Akses Admin diperlukan." });
+    if (error instanceof AuthorizationError) {
+      return json(error.status, {
+        error: error.status === 401
+          ? "Sesi login sudah berakhir. Buka login Admin di tab baru, masuk kembali, lalu ulangi penyimpanan."
+          : "Akses Admin diperlukan.",
+      });
+    }
     return json(503, { error: "Layanan jadwal sementara tidak tersedia." });
   }
 }
