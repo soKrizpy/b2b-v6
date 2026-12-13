@@ -46,7 +46,7 @@ export default function StaffLoginForm() {
         await supabase.auth.signOut();
         setError(check.status === 401 || check.status === 403
           ? "Akun ini tidak memiliki akses Tutor atau Admin."
-          : "Otorisasi akun belum dapat diverifikasi. Coba lagi nanti.");
+          : "Kami belum bisa memverifikasi akunmu. Coba lagi beberapa saat.");
         return;
       }
 

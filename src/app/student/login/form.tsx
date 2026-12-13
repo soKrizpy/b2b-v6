@@ -27,7 +27,7 @@ export default function StudentLoginForm() {
       });
       const result = (await response.json()) as LoginResponse;
       if (!response.ok || !result.success) {
-        setError(result.error || "Nomor WhatsApp atau MPIN belum cocok. Yuk cek lagi pelan-pelan.");
+        setError(result.error || "Nomor WhatsApp atau MPIN belum cocok. Coba periksa lagi ya. Lupa MPIN? Minta bantuan pengajarmu.");
         return;
       }
       setMpin("");
@@ -59,7 +59,7 @@ export default function StudentLoginForm() {
         />
       </div>
       <div className="v6-field">
-        <label htmlFor="student-mpin">MPIN enam digit</label>
+        <label htmlFor="student-mpin">MPIN (6 digit angka)</label>
 <div className="v6-input-wrap">
 <input id="student-mpin" className="v6-input v6-input--pin" type="password" inputMode="numeric" autoComplete="current-password" required pattern="[0-9]{6}" minLength={6} maxLength={6} value={mpin} onChange={(event) => setMpin(event.target.value.replace(/\D/g, "").slice(0, 6))} placeholder="••••••"/>
 <button className="v6-eye-toggle" type="button" aria-label="Tahan untuk melihat MPIN" onPointerDown={() => document.getElementById("student-mpin")?.setAttribute("type", "text")} onPointerUp={() => document.getElementById("student-mpin")?.setAttribute("type", "password")} onPointerLeave={() => document.getElementById("student-mpin")?.setAttribute("type", "password")} onBlur={() => document.getElementById("student-mpin")?.setAttribute("type", "password")}>

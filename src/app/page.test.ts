@@ -70,13 +70,13 @@ describe("Unified login entry /", () => {
     await expect(HomePage({ searchParams: Promise.resolve({}) })).rejects.toThrow("REDIRECT:/akses-ditolak");
   });
 
-  it("shows Aku Siswa and Staf login tabs when unauthenticated", async () => {
+  it("shows Siswa and Staf login tabs when unauthenticated", async () => {
     mocks.requireStaff.mockRejectedValue(new AuthorizationError("Authentication required.", 401));
 
     const element = await HomePage({ searchParams: Promise.resolve({}) });
     const html = renderToStaticMarkup(element);
 
-    expect(html).toContain("Aku Siswa");
+    expect(html).toContain("Siswa");
     expect(html).toContain("Staf");
     expect(html).toContain("Masuk sebagai Siswa");
     expect(mocks.requireStudent).not.toHaveBeenCalled();
@@ -97,7 +97,7 @@ describe("Unified login entry /", () => {
     await expect(HomePage({ searchParams: Promise.resolve({}) })).rejects.toThrow("database unavailable");
   });
 
-  it("renders login tabs with a clear Indonesian notice when Supabase public config is missing", async () => {
+  it("renders login tabs with a generic Indonesian notice when Supabase public config is missing", async () => {
     mocks.requireStaff.mockRejectedValue(
       new SupabaseConfigError("Supabase public connection is not configured.", "MISSING_CONFIG"),
     );
@@ -105,12 +105,12 @@ describe("Unified login entry /", () => {
     const element = await HomePage({ searchParams: Promise.resolve({}) });
     const html = renderToStaticMarkup(element);
 
-    expect(html).toContain("Aku Siswa");
-    expect(html).toContain("Koneksi Supabase belum dikonfigurasi.");
-    expect(html).toContain("NEXT_PUBLIC_SUPABASE_URL");
+    expect(html).toContain("Siswa");
+    expect(html).toContain("Layanan belum siap digunakan. Silakan hubungi admin.");
+    expect(html).not.toContain("NEXT_PUBLIC_SUPABASE_URL");
   });
 
-  it("renders login tabs with a URL format notice when Supabase project URL is invalid", async () => {
+  it("renders login tabs with a generic notice when Supabase project URL is invalid", async () => {
     mocks.requireStaff.mockRejectedValue(
       new SupabaseConfigError("Supabase project URL is invalid.", "INVALID_URL"),
     );
@@ -119,6 +119,7 @@ describe("Unified login entry /", () => {
     const html = renderToStaticMarkup(element);
 
     expect(html).toContain("Masuk sebagai Staf");
-    expect(html).toContain("Format NEXT_PUBLIC_SUPABASE_URL belum valid.");
+    expect(html).toContain("Layanan belum siap digunakan. Silakan hubungi admin.");
+    expect(html).not.toContain("NEXT_PUBLIC_SUPABASE_URL");
   });
 });

@@ -96,7 +96,7 @@ export default function LoginTabs({
               aria-controls="student-login-panel"
               onClick={() => setActiveTab("student")}
             >
-              Aku Siswa
+              Siswa
             </button>
             <button
               id="staff-login-tab"
