@@ -111,22 +111,22 @@ export default async function StudentParentHubPage() {
     <main className="page student-parent-hub">
       <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
         <div>
-          <p className="mpin-eyebrow">BITS2BYTES · PARENT HUB</p>
+          <p className="mpin-eyebrow">BITS2BYTES · LAPORAN BELAJAR</p>
           <h1 style={{ margin: "6px 0" }}>Ringkasan Belajar</h1>
-          <p style={{ opacity: .75 }}>Ringkasan read-only ini berada di dalam akun siswa dan dapat dibuka kembali kapan saja.</p>
+          <p style={{ opacity: .75 }}>Ringkasan ini hanya untuk dilihat dan bisa dibuka kembali kapan saja.</p>
         </div>
       </header>
       <section style={{ marginTop: 22, padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14 }}>
         <h2 style={{ marginTop: 0 }}>{data.module.title}</h2>
         <p>{data.topics.length} topik tersedia untuk dipelajari.</p>
-        <p style={{ marginBottom: 0 }}>Laporan ini hanya menampilkan data pembelajaran milik akun yang sedang masuk.</p>
+        <p style={{ marginBottom: 0 }}>Laporan ini hanya menampilkan data belajar dari akun siswa ini.</p>
       </section>
       <section aria-label="Ringkasan perkembangan" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(155px,1fr))", gap: 10, marginTop: 14 }}>
         {[
-          ["Topik tuntas", String(completedTopicCount)],
+          ["Topik selesai", String(completedTopicCount)],
           ["Menunggu laporan Tutor", String(waitingTutorCount)],
-          ["Versi proyek disetujui", String(approvedVersionCount)],
-          ["Versi perlu revisi", String(revisionVersionCount)],
+          ["Proyek disetujui", String(approvedVersionCount)],
+          ["Proyek perlu revisi", String(revisionVersionCount)],
         ].map(([label, value]) => (
           <div key={label} style={{ padding: 14, border: "1px solid var(--border, #e5e7eb)", borderRadius: 12, background: "var(--card, #fff)" }}>
             <small style={{ opacity: .7 }}>{label}</small>
@@ -136,7 +136,7 @@ export default async function StudentParentHubPage() {
       </section>
       {data.topics.length === 0 ? (
         <section style={{ marginTop: 16, padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14 }}>
-          Belum ada topik yang dirilis untuk akun ini.
+          Belum ada topik yang tersedia untuk siswa ini.
         </section>
       ) : (
         <section style={{ display: "grid", gap: 12, marginTop: 16 }}>
@@ -153,12 +153,12 @@ export default async function StudentParentHubPage() {
                     <p style={{ margin: "4px 0" }}>{topic.stageCount}/6 tahap · {topic.status}</p>
                   </div>
                   <div>
-                    <small style={{ opacity: .65 }}>PROYEK UTAMA</small>
+                    <small style={{ opacity: .65 }}>PROYEK</small>
                     <p style={{ margin: "4px 0" }}>{topic.hasSubmission ? "Sudah dikumpulkan" : "Belum dikumpulkan"}</p>
                   </div>
                   <div>
                     <small style={{ opacity: .65 }}>LAPORAN TUTOR</small>
-                    <p style={{ margin: "4px 0" }}>{topic.reportStatus === "submitted" ? "Sudah dikirim" : topic.hasSubmission ? "Menunggu Tutor" : "Belum ada laporan"}</p>
+                    <p style={{ margin: "4px 0" }}>{topic.reportStatus === "submitted" ? "Sudah dikirim" : topic.hasSubmission ? "Menunggu laporan Tutor" : "Belum ada laporan"}</p>
                   </div>
                   <div>
                     <small style={{ opacity: .65 }}>NILAI TERBAIK QUIZ</small>
@@ -172,7 +172,7 @@ export default async function StudentParentHubPage() {
                     <h3 style={{ margin: "0 0 10px" }}>Penilaian Tutor</h3>
                     {([
                       ["participation", "Keaktifan"],
-                      ["problem_solving", "Problem Solving"],
+                      ["problem_solving", "Pemecahan Masalah"],
                       ["understanding", "Pemahaman Materi"],
                       ["creativity", "Kreativitas"],
                       ["independence", "Kemandirian"],
@@ -232,7 +232,7 @@ export default async function StudentParentHubPage() {
                               <p style={{ margin: "4px 0" }}>{project.review.feedback}</p>
                               <small style={{ opacity: .7 }}>Ditinjau {formatDate(project.review.reviewed_at)}</small>
                             </div>
-                          ) : <p style={{ margin: "8px 0 0", opacity: .7 }}>Menunggu review Tutor.</p>}
+                          ) : <p style={{ margin: "8px 0 0", opacity: .7 }}>Menunggu penilaian Tutor.</p>}
                         </div>
                       ))}
                     </div>
