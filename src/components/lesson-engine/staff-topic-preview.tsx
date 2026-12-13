@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 import { getAuthoredBeginToScratchTopic } from "@/lib/lesson-engine/begin-to-scratch-steps";
 import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
