@@ -306,3 +306,11 @@ Implementation-critical findings:
 - Tombol laporan mensyaratkan jadwal memiliki topik yang sudah published, modul topik aktif dan konsisten dengan modul jadwal, serta siswa memiliki enrollment aktif pada modul tersebut. Pengumpulan proyek tidak menjadi syarat.
 - Jika jadwal belum memiliki topik, Admin perlu menetapkan modul/topik yang sesuai sebelum laporan dapat dibuat. Pertemuan selesai saja belum cukup untuk menghubungkan laporan dengan capaian topik yang tepat.
 - Tidak ada perubahan schema, data, Auth/MPIN, atau deployment Production.
+
+## Parent Hub — laporan sesi Tutor independen dari topic release
+
+- Laporan sesi Tutor berstatus `submitted` adalah histori pembelajaran milik siswa dan harus tetap terlihat di Parent Hub meskipun topik terkait tidak muncul pada daftar Quest Map (misalnya release event belum tercatat).
+- Query histori laporan harus di-scope ke `student_id` dari sesi siswa terverifikasi, `status = submitted`, dan `submitted_at IS NOT NULL`. Jangan membatasi query laporan dengan daftar topic ID yang sudah dirilis.
+- Draft tidak ditampilkan. Data laporan yang ditampilkan read-only: materi/topik, tanggal, lima rating, dan Catatan Tutor.
+- Aturan akses materi, progres Quest Map, pengumpulan proyek, dan Quiz tetap terpisah. Menampilkan laporan tidak membuat topic release, tidak menulis progres, dan tidak membuka Quiz.
+- Gunakan tabel laporan yang sudah dipilih oleh feature flag storage saat ini; tidak perlu schema atau migrasi baru.
