@@ -1,3 +1,9 @@
+## 2026-12-14 — Koreksi CI #505: akses Workspace setelah Admin release
+
+- CI #505 mengonfirmasi halaman Admin dan Quest Map sudah melihat event Admin, tetapi Workspace siswa masih 404 karena query akses Workspace menambahkan filter prefix source_ref yang tidak dipakai oleh dua pembaca lainnya.
+- Filter akses kini konsisten: hanya release_source meeting atau admin_release; validasi enrollment aktif, modul aktif, topik published, dan role penulis event tetap dipertahankan. Detail root cause dan batas perubahan: docs/DECISION_LOG.md.
+- CI #505: validate/build/unit/migration-smoke PASS; E2E FAIL. Perbaikan berikutnya harus lulus E2E lintas-role sebelum dinyatakan selesai.
+
 ## 2026-12-13 — Tanda centang aksesibel dan wording password Tutor (preview)
 
 - Tanda centang dan simbol status ("✓", "↷", "●") pada tombol tahap pelajaran, tombol buka topik Tutor, dan kompetensi laporan kini disembunyikan dari pembaca layar. Kata status tetap terlihat.
