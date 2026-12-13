@@ -172,10 +172,9 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
     await expect(page.getByText(/Draft laporan tersimpan/i)).toBeVisible();
 
     const submitReportButton = page.getByRole("button", { name: "Kirim Laporan" });
-    if (await submitReportButton.isEnabled()) {
-      await submitReportButton.click();
-      await expect(page.getByText(/Laporan berhasil dikirim/i)).toBeVisible();
-    }
+    await expect(submitReportButton).toBeEnabled();
+    await submitReportButton.click();
+    await expect(page.getByText(/Laporan berhasil dikirim/i)).toBeVisible();
 
     const approveButton = page.getByRole("button", { name: "Setujui Proyek" });
     if (await approveButton.isVisible()) {
@@ -222,9 +221,14 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
       }
     }
 
+    // 7. Student Parent Hub must render the submitted report and Tutor note.
+    await page.goto("/student/parent-hub");
+    await expect(page.getByRole("heading", { name: "Laporan Sesi Tutor" })).toBeVisible();
+    await expect(page.getByText("Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi.")).toBeVisible();
+
     await signOutViaBrowser(page);
 
-    // 7. Admin memeriksa progres pada dashboard & laporan bulanan
+    // 8. Admin memeriksa progres pada dashboard & laporan bulanan
     await page.goto("/?tab=staff");
     await page.getByLabel("Email Tutor / Admin").fill(ADMIN_EMAIL);
     await page.getByLabel("Kata sandi").fill(ADMIN_PASSWORD);
