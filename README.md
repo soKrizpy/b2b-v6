@@ -2290,3 +2290,11 @@ Each student can have at most **one active learning module** at a time. Other as
 - Tombol laporan mensyaratkan jadwal memiliki topik yang sudah published, modul topik aktif dan konsisten dengan modul jadwal, serta siswa memiliki enrollment aktif pada modul tersebut. Pengumpulan proyek tidak menjadi syarat.
 - Jika jadwal belum memiliki topik, Admin perlu menetapkan modul/topik yang sesuai sebelum laporan dapat dibuat. Pertemuan selesai saja belum cukup untuk menghubungkan laporan dengan capaian topik yang tepat.
 - Tidak ada perubahan schema, data, Auth/MPIN, atau deployment Production.
+
+## 2026-12-13 — Parent Hub: laporan sesi Tutor tidak bergantung pada topic release
+
+- Parent Hub kini memuat laporan sesi berstatus `submitted` secara terpisah dari daftar topik Quest Map. Query laporan hanya dibatasi oleh identitas siswa dari sesi terverifikasi, status terkirim, dan `submitted_at`; laporan tidak lagi hilang hanya karena topic release event belum tercatat atau topiknya tidak sedang tampil di Quest Map.
+- Bagian **Laporan Sesi Tutor** menampilkan materi/topik, tanggal pengiriman, lima rating, dan Catatan Tutor. Draft tetap tidak ditampilkan.
+- Riwayat progres topik, Quiz, dan proyek tetap mengikuti aturan akses masing-masing; perubahan ini tidak membuka topik atau Quiz dan tidak mengubah data.
+- Ditambahkan regresi test untuk laporan Joni saat daftar topik yang dirilis kosong, serta uji kegagalan query laporan.
+- Perubahan source dan dokumentasi hanya di branch `preview`. Tidak ada migrasi/schema/data/Auth/MPIN/Supabase mutation, merge ke `main`, atau deploy Production.
