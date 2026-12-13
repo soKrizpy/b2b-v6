@@ -74,3 +74,11 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
   - `INVOICE_SHARE_SECRET`, `LESSON_ENGINE_OPERATIONAL_TABLES_ENABLED`
   - `E2E_BASE_URL` (opsional, jika menguji URL Preview)
   - `E2E_STUDENT_PHONE`, `E2E_STUDENT_MPIN`, `E2E_TUTOR_EMAIL`, `E2E_TUTOR_PASSWORD`, `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD`
+
+
+## 5. Parent Hub authenticated E2E coverage
+
+- The authenticated core-learning Playwright flow must verify that a successfully submitted Tutor session report appears at `/student/parent-hub`, including the Tutor's Note.
+- The test must submit the report (not silently skip submission when the button is disabled) before asserting Parent Hub visibility.
+- Stage 3 isolated reports store `topic_id`; do not query denormalized `topic` or `session_date` columns from `stage3_test_session_reports`. Resolve the title with the `topics(title)` foreign-key relation and display the submitted timestamp from `submitted_at`.
+- Keep the operational `session_reports` select contract separate. Do not change schema or migrate production data to fix a read-query mismatch.
