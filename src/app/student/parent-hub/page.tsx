@@ -52,12 +52,35 @@ export default async function StudentParentHubPage() {
     topics: moduleLists.flatMap((item) => item.topics),
   };
   const topicIds = data.topics.map((topic) => Number(topic.id)).filter(Number.isSafeInteger);
+  const admin = createSupabaseAdminClient();
+  const operational = isOperationalLessonEngineEnabled();
+
+  // Session reports are a separate Parent Hub history: do not scope them to
+  // released Quest Map topics, because a submitted report must remain visible
+  // even when its topic release event is missing or the topic is later hidden.
+  const reportsStartedAt = performance.now();
+  const { data: submittedReportRows, error: reportsError } = await admin
+    .from(operational ? "session_reports" : "stage3_test_session_reports")
+    .select("id,meeting_id,topic_id,session_date,topic,taught_content,evaluation,tutor_note,submitted_at,status")
+    .eq("student_id", user.id)
+    .eq("status", "submitted")
+    .not("submitted_at", "is", null)
+    .order("submitted_at", { ascending: false })
+    .limit(100);
+  if (reportsError) throw new Error("Unable to load Parent Hub tutor reports.");
+  const submittedReports = (submittedReportRows ?? []).filter((report) =>
+    report.status === "submitted" && typeof report.submitted_at === "string" && Boolean(report.submitted_at)
+  );
+  logPerf({
+    event: "b2b_perf", route: "/student/parent-hub", phase: "submitted_session_reports",
+    duration_ms: Math.round(performance.now() - reportsStartedAt),
+    report_rows: submittedReports.length,
+  });
+
   let projectHistory: ReturnType<typeof attachParentHubProjectReviews> = [];
 
   if (topicIds.length) {
     const historyStartedAt = performance.now();
-    const admin = createSupabaseAdminClient();
-    const operational = isOperationalLessonEngineEnabled();
     const [submissionsResult, reviewsResult] = await Promise.all([
       admin.from(operational ? "lesson_engine_project_submissions" : "stage4_test_project_submissions")
         .select("id,topic_id,version,submission_url,submission_note,submitted_at")
@@ -133,6 +156,65 @@ export default async function StudentParentHubPage() {
             <p style={{ margin: "5px 0 0", fontSize: 24, fontWeight: 700 }}>{value}</p>
           </div>
         ))}
+      </section>
+      <section aria-label="Laporan Sesi Tutor" style={{ marginTop: 18 }}>
+        <h2>Laporan Sesi Tutor</h2>
+        {submittedReports.length === 0 ? (
+          <p style={{ opacity: .7 }}>Belum ada laporan sesi yang dikirim Tutor.</p>
+        ) : (
+          <div style={{ display: "grid", gap: 12 }}>
+            {submittedReports.map((report) => {
+              const evaluation = report.evaluation && typeof report.evaluation === "object"
+                ? report.evaluation as Record<string, unknown> : {};
+              const reportTopic = typeof report.topic === "string" && report.topic.trim()
+                ? report.topic : `Materi #${report.topic_id}`;
+              return (
+                <article key={String(report.id)} style={{ padding: 18, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14, background: "var(--card, #fff)" }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+                    <div>
+                      <p className="mpin-eyebrow" style={{ margin: 0 }}>SESI TUTOR · TERKIRIM</p>
+                      <h3 style={{ margin: "5px 0" }}>{reportTopic}</h3>
+                    </div>
+                    <small style={{ opacity: .7 }}>Dikirim {formatDate(String(report.submitted_at))}</small>
+                  </div>
+                  {typeof report.taught_content === "string" && report.taught_content.trim() && (
+                    <p style={{ margin: "8px 0" }}>{report.taught_content}</p>
+                  )}
+                  <div style={{ display: "grid", gap: 6, marginTop: 12 }}>
+                    {([
+                      ["participation", "Keaktifan"],
+                      ["problem_solving", "Pemecahan Masalah"],
+                      ["understanding", "Pemahaman Materi"],
+                      ["creativity", "Kreativitas"],
+                      ["independence", "Kemandirian"],
+                    ] as const).map(([key, label]) => {
+                      const rawScore = evaluation[key];
+                      const score = typeof rawScore === "number" && Number.isFinite(rawScore) && rawScore >= 1 && rawScore <= 5
+                        ? Math.round(rawScore) : null;
+                      return (
+                        <div key={key} style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
+                          <span>{label}</span>
+                          {score === null ? <span style={{ opacity: .65 }}>Belum dinilai</span> : (
+                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "#D99A18", whiteSpace: "nowrap" }}>
+                              {"★".repeat(score)}{"☆".repeat(5 - score)} <small>({score}/5)</small>
+                            </span>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid var(--border, #d1d5db)" }}>
+                    <strong>Catatan Tutor</strong>
+                    <p style={{ margin: "6px 0 0", whiteSpace: "pre-wrap" }}>
+                      {typeof report.tutor_note === "string" && report.tutor_note.trim()
+                        ? report.tutor_note : "Tidak ada catatan tertulis."}
+                    </p>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
       {data.topics.length === 0 ? (
         <section style={{ marginTop: 16, padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14 }}>
