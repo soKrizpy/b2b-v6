@@ -187,14 +187,21 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // Satu form Tutor/Admin; kredensial dibersihkan bila autentikasi ditolak.
     await loginAsStaff(page, ADMIN_EMAIL, ADMIN_PASSWORD, "/admin");
     await page.goto(`/admin/students/${joniStudentId}/topics`);
-    const adminTopicRow = TARGET_TOPIC_ID
+    const adminTopicCandidate = TARGET_TOPIC_ID
       ? page.locator(`[data-topic-id="${TARGET_TOPIC_ID}"]`)
-      : page.locator(".admin-student-module-row").filter({ has: page.locator('button:has-text("Buka Topik")') }).first();
-    await expect(adminTopicRow, "Admin harus melihat topik terbit pada modul aktif Joni").toBeVisible();
-    const adminReleasedTopicId = await adminTopicRow.getAttribute("data-topic-id");
+      : page.locator(".admin-student-module-row").filter({
+          has: page.getByRole("button", { name: "Buka Topik", exact: true }),
+        }).first();
+    await expect(adminTopicCandidate, "Admin harus melihat topik terbit pada modul aktif Joni").toBeVisible();
+    const adminReleasedTopicId = await adminTopicCandidate.getAttribute("data-topic-id");
+    expect(adminReleasedTopicId, "Baris topik Admin harus memiliki ID stabil").toMatch(/^\\d+$/);
+
+    // Kunci locator berdasarkan ID, bukan teks tombol yang berubah setelah unlock.
+    const adminTopicRow = page.locator(`[data-topic-id="${adminReleasedTopicId}"]`);
     const adminUnlockButton = adminTopicRow.getByRole("button", { name: /Buka Topik|Terbuka/ });
     if (await adminUnlockButton.isEnabled()) await adminUnlockButton.click();
     await expect(adminTopicRow.getByText("Sudah dibuka")).toBeVisible();
+    await expect(adminTopicRow.getByRole("button", { name: "Terbuka" })).toBeDisabled();
     await signOutViaBrowser(page);
 
     // 3. Login siswa dummy Joni dan pastikan kredensial memang mengarah ke Joni.
