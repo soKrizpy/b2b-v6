@@ -60,7 +60,7 @@ describe("Admin default Overview", () => {
     expect(rendered).toContain("12");
     expect(rendered).toContain("Sesi minggu ini");
     expect(rendered).toContain("7");
-    expect(rendered).toContain("Invoice belum lunas");
+    expect(rendered).toContain("Tagihan belum lunas");
     expect(rendered).toContain("3");
     expect(rendered).toContain("Laporan belum selesai");
     expect(rendered).toContain("4");
