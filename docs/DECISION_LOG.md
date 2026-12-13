@@ -1,3 +1,11 @@
+## 2026-12-13 — Staff topic preview is separate from Student unlock
+
+- Admin and Tutor need to inspect lesson quality before releasing a topic to a student.
+- Use dedicated role-protected read-only routes: Admin can inspect any non-archived topic; Tutor can inspect a published topic only when a non-cancelled meeting owned by that Tutor references it.
+- Do not bypass or weaken the Student workspace release gate. Preview must not persist progress, check answers, quiz attempts, submissions, reports, or release events.
+- Link Preview Topik from the Admin topic editor and Tutor class topic section. Keep it a separate staff view instead of simulating an unlock on a student account.
+- Source-only Preview change; no schema/data changes or Production release.
+
 ## 2026-12-13 — Keep protected API sessions in sync with SSR middleware
 
 - Protected page and API requests must share the same Supabase SSR refresh boundary. Middleware now covers the role-protected `/api/admin`, `/api/tutor`, and `/api/student` prefixes, forwards refreshed cookies to downstream handlers and the browser, and applies SSR cache headers on token rotation.
