@@ -70,25 +70,25 @@ describe("Unified login entry /", () => {
     await expect(HomePage({ searchParams: Promise.resolve({}) })).rejects.toThrow("REDIRECT:/akses-ditolak");
   });
 
-  it("shows Siswa and Staf login tabs when unauthenticated", async () => {
+  it("shows Siswa and Tutor login tabs when unauthenticated", async () => {
     mocks.requireStaff.mockRejectedValue(new AuthorizationError("Authentication required.", 401));
 
     const element = await HomePage({ searchParams: Promise.resolve({}) });
     const html = renderToStaticMarkup(element);
 
     expect(html).toContain("Siswa");
-    expect(html).toContain("Staf");
+    expect(html).toContain("Tutor");
     expect(html).toContain("Masuk sebagai Siswa");
     expect(mocks.requireStudent).not.toHaveBeenCalled();
   });
 
-  it("activates the Staf tab when ?tab=staff is requested while unauthenticated", async () => {
+  it("activates the Tutor tab when ?tab=staff is requested while unauthenticated", async () => {
     mocks.requireStaff.mockRejectedValue(new AuthorizationError("Authentication required.", 401));
 
     const element = await HomePage({ searchParams: Promise.resolve({ tab: "staff" }) });
     const html = renderToStaticMarkup(element);
 
-    expect(html).toContain("Masuk sebagai Staf");
+    expect(html).toContain("Masuk sebagai Tutor");
   });
 
   it("propagates infrastructure errors instead of rendering login silently", async () => {
@@ -118,7 +118,7 @@ describe("Unified login entry /", () => {
     const element = await HomePage({ searchParams: Promise.resolve({ tab: "staff" }) });
     const html = renderToStaticMarkup(element);
 
-    expect(html).toContain("Masuk sebagai Staf");
+    expect(html).toContain("Masuk sebagai Tutor");
     expect(html).toContain("Layanan belum siap digunakan. Silakan hubungi admin.");
     expect(html).not.toContain("NEXT_PUBLIC_SUPABASE_URL");
   });

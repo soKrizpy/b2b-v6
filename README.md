@@ -7,6 +7,21 @@
 - **Tidak diubah:** istilah operasional admin "rewrap DEK" dan "rotasi kunci enkripsi", karena admin perlu istilah yang akurat untuk operasi ini.
 - Verifikasi: seluruh test lulus dan typecheck berhasil. Tidak ada perubahan database atau konfigurasi.
 
+## 2026-12-13 — Parent Hub query sesuai skema laporan Stage 3 (preview)
+
+- Memperbaiki query laporan Parent Hub: tabel terisolasi `stage3_test_session_reports` menyimpan `topic_id`, bukan kolom denormalisasi `topic` atau `session_date`.
+- Query tabel Stage 3 kini hanya meminta kolom yang tersedia dan mengambil judul topik melalui relasi foreign key `topics(title)`. Label topik tetap tampil; tanggal yang ditampilkan tetap memakai `submitted_at`.
+- Jalur tabel operasional `session_reports` dipertahankan dengan select field yang sudah ada.
+- Menambahkan regresi unit test untuk kontrak select dan rendering judul topik, serta memperluas Playwright alur lintas-role agar membuka Parent Hub setelah Tutor mengirim laporan dan memverifikasi Catatan Tutor.
+- Perubahan hanya source, test, dan dokumentasi di `preview`. Tidak ada migrasi, Supabase mutation, perubahan data/Auth/MPIN, merge `main`, atau Production deployment.
+
+
+
+## 2026-12-13 — Konsistensi label login publik (preview)
+- Dua tab login publik menggunakan label **Siswa** dan **Tutor**. Istilah lama **Aku Siswa** dan **Staf** tidak digunakan pada UI publik.
+- Panel siswa tetap memakai nomor WhatsApp + MPIN enam digit. Panel Tutor menerima akun Tutor/Admin; server tetap menentukan tujuan workspace berdasarkan role terverifikasi.
+- Label tab, judul panel, tombol submit, dan selector E2E diselaraskan. Perubahan ini hanya copy/UI dan test; autentikasi, otorisasi, routing, dan kredensial tidak berubah.
+- Perbaikan dibuat di `preview`. CI wajib lulus sebelum merge; tidak ada perubahan Supabase, Auth/MPIN, `main`, atau Production.
 ## 2026-12-13 — Peninjauan copy UX, pembatasan halaman dev, dan cetak sertifikat digital (preview)
 
 - **Peninjauan copy UX** untuk login, dashboard siswa, dashboard tutor, dashboard admin, dan Parent Hub sudah diterapkan di branch `preview`. Istilah Inggris diganti ke Indonesia, tanggal kini ditampilkan sebagai tanggal Indonesia (misalnya "13 Desember 2026"), dan pesan error sistem dibuat lebih jelas. Pesan konfigurasi Supabase untuk pengunjung login sekarang generik ("Layanan belum siap digunakan. Silakan hubungi admin."); detail teknisnya hanya masuk ke log server.
@@ -309,6 +324,7 @@ Roadmap rinci dan acceptance criteria: `docs/ROADMAP.md`.
 | File | Tujuan |
 |---|---|
 | `AGENTS.md` | Instruksi operasional untuk AI coding agents |
+| `docs/v6/TESTING_AND_E2E_POLICY.md` | Gerbang wajib E2E, status verifikasi, penanganan kegagalan, dan laporan lintas-agent |
 | `docs/MASTER_BLUEPRINT.md` | Visi, ruang lingkup, role, arsitektur, dan batasan produk |
 | `docs/DATABASE_MAP.md` | Inventaris dan peta database; diperbarui berdasarkan hasil audit nyata |
 | `docs/AUTH_AND_MPIN.md` | Kontrak keamanan login, MPIN, dan role |
@@ -2281,3 +2297,35 @@ Each student can have at most **one active learning module** at a time. Other as
 - The six-stage workflow, per-stage completion rules, Tutor report/Quiz gate, repeat access, and existing progress APIs remain unchanged. This is a presentation-layer change; no database migration or Supabase data operation is included.
 - Responsive styling keeps the learning card readable on mobile and desktop. Validate both light/dark appearance, long code samples, Check answers, Challenge skip, and project submission on Preview before acceptance.
 - Staff topic preview (Admin/Tutor) now uses real slide navigation: only the active node is rendered, with Previous/Next controls and a progress track. This replaces the previous long page that displayed all curriculum nodes together. The preview remains read-only.
+
+## 2026-12-13 — Laporan Tutor tidak bergantung pada pengumpulan proyek
+
+- Tutor boleh menyimpan draft dan mengirim laporan sesi setelah melengkapi lima rating dan Catatan Tutor, meskipun siswa belum mengumpulkan proyek.
+- Proyek siswa adalah portofolio/bukti hasil belajar untuk siswa dan orang tua di Parent Hub; pengumpulan proyek bukan kewajiban Tutor dan bukan prasyarat pengiriman laporan.
+- UI Tutor tetap menampilkan bukti dan riwayat proyek jika tersedia. Jika belum ada, tampilkan keterangan bahwa proyek belum dikumpulkan dan bersifat opsional; jangan menonaktifkan tombol Kirim Laporan karenanya.
+- API submit laporan tidak boleh menolak berdasarkan status submission/proyek. Validasi draft, lima rating, Catatan Tutor, autentikasi, kepemilikan sesi, dan penyimpanan laporan tetap berlaku.
+- Gerbang Quiz Formal tetap terpisah dan tidak diubah: status proyek dan laporan yang sudah terkirim tetap dinilai sesuai aturan Lesson Engine yang berlaku. Perubahan ini tidak membuka Quiz otomatis.
+- Tidak ada perubahan schema, data, Auth/MPIN, tabel proyek, ataupun deployment Production.
+
+## 2026-12-13 — Beranda Tutor: laporan terkirim dan kelayakan penilaian
+
+- Siswa hanya muncul pada daftar tindak lanjut Beranda Tutor selama laporan sesi belum berstatus `submitted`.
+- Kartu jadwal kelas tetap terlihat sebagai agenda/riwayat hari ini, tetapi tombol Buat/Lanjutkan Laporan hanya ditampilkan untuk peserta yang laporannya belum terkirim. Jika seluruh peserta yang memenuhi syarat sudah terkirim, tampilkan status bahwa semua laporan peserta kelas tersebut telah terkirim.
+- Draft tetap dapat dibuka melalui tombol Lanjutkan Laporan.
+- Tombol laporan mensyaratkan jadwal memiliki topik yang sudah published, modul topik aktif dan konsisten dengan modul jadwal, serta siswa memiliki enrollment aktif pada modul tersebut. Pengumpulan proyek tidak menjadi syarat.
+- Jika jadwal belum memiliki topik, Admin perlu menetapkan modul/topik yang sesuai sebelum laporan dapat dibuat. Pertemuan selesai saja belum cukup untuk menghubungkan laporan dengan capaian topik yang tepat.
+- Tidak ada perubahan schema, data, Auth/MPIN, atau deployment Production.
+
+## 2026-12-13 — Parent Hub: laporan sesi Tutor tidak bergantung pada topic release
+
+- Parent Hub kini memuat laporan sesi berstatus `submitted` secara terpisah dari daftar topik Quest Map. Query laporan hanya dibatasi oleh identitas siswa dari sesi terverifikasi, status terkirim, dan `submitted_at`; laporan tidak lagi hilang hanya karena topic release event belum tercatat atau topiknya tidak sedang tampil di Quest Map.
+- Bagian **Laporan Sesi Tutor** menampilkan materi/topik, tanggal pengiriman, lima rating, dan Catatan Tutor. Draft tetap tidak ditampilkan.
+- Riwayat progres topik, Quiz, dan proyek tetap mengikuti aturan akses masing-masing; perubahan ini tidak membuka topik atau Quiz dan tidak mengubah data.
+- Ditambahkan regresi test untuk laporan Joni saat daftar topik yang dirilis kosong, serta uji kegagalan query laporan.
+- Perubahan source dan dokumentasi hanya di branch `preview`. Tidak ada migrasi/schema/data/Auth/MPIN/Supabase mutation, merge ke `main`, atau deploy Production.
+
+
+## 2026-12-13 — Koreksi regresi unit test label login (preview)
+- CI run #444 menemukan tiga assertion pada `src/app/page.test.ts` yang masih mengharapkan label **Staf** setelah UI publik diselaraskan menjadi **Tutor**.
+- Assertion dan deskripsi test diperbarui ke label **Tutor**. Ini koreksi kontrak test, bukan perubahan alur autentikasi.
+- Run #444: `migration-smoke` lulus; `validate` gagal pada unit test label lama; E2E masih berjalan saat catatan dibuat. CI baru pada commit dokumentasi/test berikutnya harus lulus seluruh job sebelum merge.

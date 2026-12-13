@@ -107,7 +107,7 @@ export default function LoginTabs({
               aria-controls="staff-login-panel"
               onClick={() => setActiveTab("staff")}
             >
-              Staf
+              Tutor
             </button>
           </div>
 
@@ -118,7 +118,7 @@ export default function LoginTabs({
             </div>
           ) : (
             <div id="staff-login-panel" role="tabpanel" aria-labelledby="staff-login-tab">
-              <h2 className="v6-auth-panel-title">Masuk sebagai Staf</h2>
+              <h2 className="v6-auth-panel-title">Masuk sebagai Tutor</h2>
               <StaffLoginForm />
             </div>
           )}

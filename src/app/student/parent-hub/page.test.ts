@@ -11,6 +11,7 @@ const mocks = vi.hoisted(() => ({
   from: vi.fn(),
   submissionQuery: null as any,
   reviewQuery: null as any,
+  reportsQuery: null as any,
 }));
 
 vi.mock("@/lib/auth/require-admin", async (importOriginal) => {
@@ -32,6 +33,7 @@ function query(result: { data: unknown[]; error: null }) {
     eq: vi.fn().mockReturnThis(),
     in: vi.fn().mockReturnThis(),
     order: vi.fn().mockReturnThis(),
+    not: vi.fn().mockReturnThis(),
     limit: vi.fn().mockResolvedValue(result),
   };
 }
@@ -48,8 +50,12 @@ beforeEach(() => {
   });
   mocks.submissionQuery = query({ data: [], error: null });
   mocks.reviewQuery = query({ data: [], error: null });
-  mocks.from.mockImplementation((table: string) => table === "stage4_test_project_submissions"
-    ? mocks.submissionQuery : mocks.reviewQuery);
+  mocks.reportsQuery = query({ data: [], error: null });
+  mocks.from.mockImplementation((table: string) => {
+    if (table === "stage3_test_session_reports") return mocks.reportsQuery;
+    if (table === "stage4_test_project_submissions") return mocks.submissionQuery;
+    return mocks.reviewQuery;
+  });
   mocks.createSupabaseAdminClient.mockReturnValue({ from: mocks.from });
 });
 
@@ -68,8 +74,12 @@ describe("Student Parent Hub server boundary", () => {
     ).resolves.toBeTruthy();
     expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-session-id");
     expect(mocks.getBeginToScratchTopicList).not.toHaveBeenCalledWith("student-b-id");
-    expect(mocks.from).toHaveBeenNthCalledWith(1, "stage4_test_project_submissions");
-    expect(mocks.from).toHaveBeenNthCalledWith(2, "stage4_test_project_reviews");
+    expect(mocks.from).toHaveBeenNthCalledWith(1, "stage3_test_session_reports");
+    expect(mocks.reportsQuery.select).toHaveBeenCalledWith("id,meeting_id,topic_id,taught_content,evaluation,tutor_note,submitted_at,status,topics(title)");
+    expect(mocks.from).toHaveBeenNthCalledWith(2, "stage4_test_project_submissions");
+    expect(mocks.from).toHaveBeenNthCalledWith(3, "stage4_test_project_reviews");
+    expect(mocks.reportsQuery.eq).toHaveBeenCalledWith("student_id", "student-session-id");
+    expect(mocks.reportsQuery.eq).toHaveBeenCalledWith("status", "submitted");
     expect(mocks.submissionQuery.eq).toHaveBeenCalledWith("student_id", "student-session-id");
     expect(mocks.reviewQuery.eq).toHaveBeenCalledWith("student_id", "student-session-id");
     expect(mocks.submissionQuery.eq).not.toHaveBeenCalledWith("student_id", "student-b-id");
@@ -158,7 +168,31 @@ describe("Student Parent Hub server boundary", () => {
       module: { id: 11, title: "Begin to Scratch" }, topics: [],
     });
     await expect(StudentParentHubPage()).resolves.toBeTruthy();
-    expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
+    expect(mocks.createSupabaseAdminClient).toHaveBeenCalled();
+    expect(mocks.from).toHaveBeenCalledTimes(1);
+    expect(mocks.from).toHaveBeenCalledWith("stage3_test_session_reports");
+  });
+
+  it("shows submitted tutor reports even when their topic is not released in the Quest Map", async () => {
+    mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 11, title: "Begin to Scratch" }, topics: [] });
+    mocks.reportsQuery = query({ data: [{
+      id: "report-joni", meeting_id: 589, topic_id: 28,
+      topics: { title: "Mengenal Scratch dan Area Kerja" }, taught_content: "Mengenal area kerja Scratch",
+      evaluation: { participation: 5, problem_solving: 4, understanding: 5, creativity: 4, independence: 5 },
+      tutor_note: "Joni melakukan hal yang luar biasa", submitted_at: "2026-12-13T10:16:00Z", status: "submitted",
+    }], error: null });
+    const html = renderToStaticMarkup(await StudentParentHubPage());
+    expect(html).toContain("Laporan Sesi Tutor");
+    expect(html).toContain("Mengenal Scratch dan Area Kerja");
+    expect(html).toContain("Joni melakukan hal yang luar biasa");
+    expect(html).toContain("Pemecahan Masalah");
+    expect(html).not.toContain("Belum ada laporan sesi yang dikirim Tutor.");
+    expect(mocks.reportsQuery.eq).toHaveBeenCalledWith("student_id", "student-session-id");
+  });
+
+  it("propagates tutor-report read failures instead of showing partial or demo data", async () => {
+    mocks.reportsQuery.limit.mockResolvedValue({ data: null, error: new Error("read failed") });
+    await expect(StudentParentHubPage()).rejects.toThrow("Unable to load Parent Hub tutor reports.");
   });
 
   it("propagates project-history read failures instead of showing partial or demo data", async () => {

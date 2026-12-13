@@ -60,7 +60,7 @@ export default function StaffLoginForm() {
       router.replace(result.destination);
       router.refresh();
     } catch {
-      setError("Layanan masuk staf belum tersedia. Periksa koneksi dan coba lagi.");
+      setError("Layanan masuk Tutor/Admin belum tersedia. Periksa koneksi dan coba lagi.");
     } finally {
       setBusy(false);
     }
@@ -96,7 +96,7 @@ export default function StaffLoginForm() {
         className={busy ? "is-loading" : undefined}
         disabled={busy || !email.trim() || !password}
       >
-        Masuk sebagai Staf
+        Masuk sebagai Tutor
       </Button>
       {error ? <p className="v6-alert" role="alert">{error}</p> : null}
     </form>

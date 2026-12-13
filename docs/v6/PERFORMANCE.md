@@ -11,7 +11,7 @@ Dokumen ini mencatat pengukuran performa, audit aksesibilitas, pengurangan log p
    - Menghapus impor ulang `src/styles/v6-tokens.css` di `src/app/login-tabs.tsx`, `src/app/akses-ditolak/page.tsx`, dan `src/app/dev/v6-ui/page.tsx` karena `src/app/globals.css` sudah mengimpornya secara global melalui `RootLayout`.
 3. **Aksesibilitas keyboard & kontras**:
    - Menambahkan skip link `"Lewati ke konten utama"` (`.v6-skip-link`) yang terhubung ke `#main-content` pada `LoginTabs`, `/akses-ditolak`, `StudentShell`, `TutorShell`, dan `AdminShell`.
-   - Menambahkan navigasi tombol panah kiri/kanan (`ArrowLeft` / `ArrowRight`) pada tab masuk (`Aku Siswa` / `Staf`) sesuai pola ARIA `tablist`.
+   - Menambahkan navigasi tombol panah kiri/kanan (`ArrowLeft` / `ArrowRight`) pada tab masuk (`Siswa` / `Tutor`) sesuai pola ARIA `tablist`.
    - Memastikan outline `:focus-visible` yang jelas di seluruh elemen interaktif dan memperkeras fallback warna teks sekunder (`--text-subtle: #526075`) agar kontras tetap aman sebelum hidrasi tema.
 4. **Menonaktifkan log performa di produksi**:
    - Menambahkan helper `src/lib/perf-log.ts` (`isPerfLoggingEnabled` / `logPerf`) yang mematikan `console.info` (`b2b_perf` / `[b2b-perf]`) saat `NODE_ENV === "production"` sementara `console.error` tetap aktif.
@@ -66,10 +66,19 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
 - Cakupan uji:
   1. **Aksesibilitas keyboard & halaman publik**: skip link (`Lewati ke konten utama`), perpindahan tab ARIA (`ArrowRight` / `ArrowLeft`), dan `/akses-ditolak`.
   2. **Alur inti pembelajaran**: login siswa → buka `/student/lessons` → selesaikan tahap topik (`Brief` sampai `Kirim tugas`) → kirim tugas utama → login tutor & kirim laporan evaluasi/review → login siswa & kerjakan kuis → login admin untuk memeriksa ringkasan progres (`/admin`, `/admin/students`, `/admin/operations/reports`).
-- Workflow CI: Job `e2e` pada `.github/workflows/ci.yml` dikonfigurasi dengan `if: github.event_name == 'pull_request'` agar hanya berjalan saat pull request.
-- Variabel environment / GitHub Secrets yang digunakan untuk menjalankan alur terautentikasi penuh (tanpa menyimpan nilai apa pun di repositori):
+- Workflow CI: Job `e2e` pada `.github/workflows/ci.yml` berjalan pada pull request dan push ke branch `preview`.
+- Pemeriksaan aksesibilitas halaman publik tidak memerlukan akun uji maupun konfigurasi Supabase aktif; form login tetap dirender. Selector harus mengikuti accessible label aktual pada komponen (`MPIN (6 digit angka)`).
+- Alur inti terautentikasi penuh memerlukan variabel environment / GitHub Secrets berikut (tanpa menyimpan nilai apa pun di repositori):
   - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_SECRET_KEY`
   - `MPIN_KEK_ACTIVE_KEY_ID`, `MPIN_KEK_KEYRING`, `MPIN_V5_LOGIN_ENABLED`, `MPIN_V5_ADMIN_ENABLED`
   - `INVOICE_SHARE_SECRET`, `LESSON_ENGINE_OPERATIONAL_TABLES_ENABLED`
   - `E2E_BASE_URL` (opsional, jika menguji URL Preview)
   - `E2E_STUDENT_PHONE`, `E2E_STUDENT_MPIN`, `E2E_TUTOR_EMAIL`, `E2E_TUTOR_PASSWORD`, `E2E_ADMIN_EMAIL`, `E2E_ADMIN_PASSWORD`
+
+
+## 5. Parent Hub authenticated E2E coverage
+
+- The authenticated core-learning Playwright flow must verify that a successfully submitted Tutor session report appears at `/student/parent-hub`, including the Tutor's Note.
+- The test must submit the report (not silently skip submission when the button is disabled) before asserting Parent Hub visibility.
+- Stage 3 isolated reports store `topic_id`; do not query denormalized `topic` or `session_date` columns from `stage3_test_session_reports`. Resolve the title with the `topics(title)` foreign-key relation and display the submitted timestamp from `submitted_at`.
+- Keep the operational `session_reports` select contract separate. Do not change schema or migrate production data to fix a read-query mismatch.

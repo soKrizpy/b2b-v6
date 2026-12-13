@@ -1,3 +1,35 @@
+## 2026-12-13 — Copy area admin/siswa/Tutor dan perbaikan tipe Parent Hub (preview)
+
+- Copy area 4 (admin pengguna, siswa, jadwal) dan catatan siswa yang terlewat diterapkan; detail di README.
+- Keputusan: kalimat password Tutor tetap sampai pemilik produk memutuskan wording, karena fitur masih bergantung pada `TUTOR_PASSWORD_V1_ENABLED` dan migrasi.
+- Gabungan dengan commit remote `preview` (Parent Hub Stage 3 dan label login publik) dilakukan lewat merge, tanpa rebase atau force push.
+- Perbaikan tipe: query laporan Parent Hub dipisah ke `reportsTable`/`reportsSelect` agar tipe Supabase tidak menjadi ParserError. Nilai runtime tidak berubah.
+- Verifikasi lokal: typecheck PASS, unit test PASS (501), `next build` PASS. Playwright E2E BLOCKED di sandbox karena Chromium tidak bisa diunduh; hasil resmi ada di GitHub Actions untuk commit preview terbaru.
+
+## 2026-12-13 — Parent Hub query sesuai skema laporan Stage 3 (preview)
+
+- Memperbaiki query laporan Parent Hub: tabel terisolasi `stage3_test_session_reports` menyimpan `topic_id`, bukan kolom denormalisasi `topic` atau `session_date`.
+- Query tabel Stage 3 kini hanya meminta kolom yang tersedia dan mengambil judul topik melalui relasi foreign key `topics(title)`. Label topik tetap tampil; tanggal yang ditampilkan tetap memakai `submitted_at`.
+- Jalur tabel operasional `session_reports` dipertahankan dengan select field yang sudah ada.
+- Menambahkan regresi unit test untuk kontrak select dan rendering judul topik, serta memperluas Playwright alur lintas-role agar membuka Parent Hub setelah Tutor mengirim laporan dan memverifikasi Catatan Tutor.
+- Perubahan hanya source, test, dan dokumentasi di `preview`. Tidak ada migrasi, Supabase mutation, perubahan data/Auth/MPIN, merge `main`, atau Production deployment.
+
+## 2026-12-13 — Handoff: koreksi selector Playwright login (preview)
+- CI run #448 (`49106688557`) pada commit `2f68b0300879e161f50bc68a83ebee814102ae27`: `validate` dan `migration-smoke` lulus, tetapi `e2e` gagal pada pemeriksaan halaman publik.
+- Root cause terkonfirmasi dari source: test mencari label `MPIN enam digit`, sedangkan `src/app/student/login/form.tsx` menampilkan label `MPIN (6 digit angka)`. Form tetap dirender saat Supabase public config tidak tersedia; log `MISSING_CONFIG` bukan penyebab locator gagal.
+- Audit selector lanjutan juga menemukan selector tombol login Admin yang masih mencari `Masuk sebagai Staf`, padahal UI aktual memakai `Masuk sebagai Tutor`.
+- Selector E2E diperbaiki agar mengikuti accessible labels UI aktual. Alur penuh siswa/Tutor/Admin tetap membutuhkan enam GitHub Secrets E2E yang didokumentasikan di `docs/v6/PERFORMANCE.md`; jika tidak tersedia, hanya alur terautentikasi penuh yang di-skip.
+- Belum merge ke `main`; tidak ada perubahan Supabase, Auth/MPIN, Vercel, atau Production. Jalankan ulang CI pada commit perbaikan dan merge hanya setelah seluruh job lulus.
+
+---
+
+
+
+## 2026-12-13 — Konsistensi label login publik (preview)
+- Dua tab login publik menggunakan label **Siswa** dan **Tutor**. Istilah lama **Aku Siswa** dan **Staf** tidak digunakan pada UI publik.
+- Panel siswa tetap memakai nomor WhatsApp + MPIN enam digit. Panel Tutor menerima akun Tutor/Admin; server tetap menentukan tujuan workspace berdasarkan role terverifikasi.
+- Label tab, judul panel, tombol submit, dan selector E2E diselaraskan. Perubahan ini hanya copy/UI dan test; autentikasi, otorisasi, routing, dan kredensial tidak berubah.
+- Perbaikan dibuat di `preview`. CI wajib lulus sebelum merge; tidak ada perubahan Supabase, Auth/MPIN, `main`, atau Production.
 ## 2026-12-13 — Current handoff: student slide experience is still blocked
 
 ## 2026-12-13 — Project journey recap and current acceptance checklist
@@ -2343,3 +2375,25 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Corrected `StaffTopicPreview` to build an ordered slide deck and added client component `staff-topic-preview-slides.tsx`. Only the active slide content is rendered; Previous/Next and progress/dot navigation switch the actual content. Admin/Tutor preview remains read-only.
 - The slide sequence includes mission, each material node, each practice node, each check question, each challenge, project brief, and submission instructions as separate slides where present.
 - Added styling and changed tests to assert that later nodes are not present in the initial rendered slide. Verify browser navigation on Preview before acceptance.
+
+## 2026-12-13 — Laporan Tutor tidak bergantung pada pengumpulan proyek
+
+- Tutor boleh menyimpan draft dan mengirim laporan sesi setelah melengkapi lima rating dan Catatan Tutor, meskipun siswa belum mengumpulkan proyek.
+- Proyek siswa adalah portofolio/bukti hasil belajar untuk siswa dan orang tua di Parent Hub; pengumpulan proyek bukan kewajiban Tutor dan bukan prasyarat pengiriman laporan.
+- UI Tutor tetap menampilkan bukti dan riwayat proyek jika tersedia. Jika belum ada, tampilkan keterangan bahwa proyek belum dikumpulkan dan bersifat opsional; jangan menonaktifkan tombol Kirim Laporan karenanya.
+- API submit laporan tidak boleh menolak berdasarkan status submission/proyek. Validasi draft, lima rating, Catatan Tutor, autentikasi, kepemilikan sesi, dan penyimpanan laporan tetap berlaku.
+- Gerbang Quiz Formal tetap terpisah dan tidak diubah: status proyek dan laporan yang sudah terkirim tetap dinilai sesuai aturan Lesson Engine yang berlaku. Perubahan ini tidak membuka Quiz otomatis.
+- Tidak ada perubahan schema, data, Auth/MPIN, tabel proyek, ataupun deployment Production.
+
+
+## 2026-12-13 — Koreksi regresi unit test label login (preview)
+- CI run #444 menemukan tiga assertion pada `src/app/page.test.ts` yang masih mengharapkan label **Staf** setelah UI publik diselaraskan menjadi **Tutor**.
+- Assertion dan deskripsi test diperbarui ke label **Tutor**. Ini koreksi kontrak test, bukan perubahan alur autentikasi.
+- Run #444: `migration-smoke` lulus; `validate` gagal pada unit test label lama; E2E masih berjalan saat catatan dibuat. CI baru pada commit dokumentasi/test berikutnya harus lulus seluruh job sebelum merge.
+
+
+## 2026-12-13 — Kebijakan E2E wajib untuk semua agent
+- Pemilik meminta agar seluruh AI coding agent selalu menjalankan E2E yang relevan sebelum menyatakan pekerjaan selesai.
+- Baca `docs/v6/TESTING_AND_E2E_POLICY.md`; aturan ini juga ditautkan dan diwajibkan dari `AGENTS.md`, serta dicantumkan di peta dokumentasi README.
+- Untuk perubahan perilaku pengguna, perbarui/jalankan Playwright E2E dan verifikasi GitHub Actions pada commit `preview` terbaru. Laporkan PASS/FAIL/SKIPPED/BLOCKED secara eksplisit; test authenticated yang dilewati karena secret tidak tersedia bukan PASS.
+- Perubahan dokumentasi saja: tidak ada source aplikasi, workflow CI, konfigurasi, Supabase, data, `main`, atau Production yang diubah.
