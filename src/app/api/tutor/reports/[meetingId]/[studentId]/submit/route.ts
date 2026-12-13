@@ -24,9 +24,6 @@ export async function POST(request: Request, context: { params: Promise<{ meetin
 
     const detail = await getTutorReportDetail(user.id, meetingId, studentId);
     if (!detail) return json(404, { error: "Sesi atau siswa tidak tersedia untuk akun Tutor ini." });
-    if (!detail.submission || !["submitted", "resubmitted"].includes(String(detail.submission.status))) {
-      return json(409, { error: "Siswa harus mengumpulkan proyek utama sebelum laporan dapat dikirim." });
-    }
     const existing = detail.report as {
       id: string; status: string; version: number;
       evaluation?: Record<string, unknown>; tutor_note?: string;
