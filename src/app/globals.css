@@ -4232,3 +4232,12 @@ html[data-mode="dark"] body .student-content .student-dashboard-hero .student-da
   .lesson-slide-mode .lesson-slide-actions > div,
   .lesson-slide-mode .lesson-slide-actions > div > button { width: 100%; }
 }
+
+.lesson-slide-mode .lesson-slide-card { animation: lessonSlideEnter .24s ease both; }
+@keyframes lessonSlideEnter {
+  from { opacity: 0; transform: translateX(14px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-slide-mode .lesson-slide-card { animation: none; }
+}
