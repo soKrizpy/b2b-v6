@@ -2384,3 +2384,11 @@ Admin can open any published topic within a student's active module from **Kelol
 - CI #494 menunjukkan login Tutor berhasil, sedangkan login Admin ditolak oleh Supabase Auth dengan pesan kredensial tidak sesuai. Ini terjadi sebelum endpoint sesi staf dipanggil; bukan kegagalan routing role Admin.
 - **Tindakan pemilik yang masih diperlukan:** rotasi kata sandi akun Admin yang dipakai E2E, perbarui GitHub Actions secret `E2E_ADMIN_PASSWORD`, dan hapus artefak `playwright-report-494` dari run Actions karena error context run tersebut memuat nilai input formulir.
 - Tidak ada perubahan pada Auth, role, database, MPIN, `main`, atau Production.
+
+## 2026-12-13 — Koreksi false negative E2E pada Admin membuka topik (preview)
+
+- CI #496 membuktikan autentikasi Admin berhasil dan endpoint Admin mengembalikan pesan sukses. Snapshot halaman menunjukkan topik berubah menjadi **Sudah dibuka**, tombol menjadi **Terbuka** (disabled), dan pesan sukses tampil.
+- Kegagalan terjadi karena locator Playwright memilih baris melalui teks tombol **Buka Topik**. Setelah klik berhasil, teks tombol berubah menjadi **Terbuka**, sehingga locator dinamis tidak lagi menemukan baris yang sama.
+- Test kini mengambil `data-topic-id` sebelum klik, lalu mengunci locator pada ID tersebut. Assertion memeriksa status **Sudah dibuka** dan tombol **Terbuka** disabled.
+- Ini memperbaiki test, bukan mengubah perilaku fitur Admin/Tutor atau akses siswa. Tidak ada perubahan API, schema/data Supabase, Auth/MPIN, `main`, maupun Production.
+- Jalankan ulang E2E pada Preview dan verifikasi alur siswa Joni sebelum menyatakan seluruh CI lulus.
