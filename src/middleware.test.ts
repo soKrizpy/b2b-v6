@@ -9,7 +9,7 @@ vi.mock("@supabase/ssr", () => ({
   createServerClient: mocks.createServerClient,
 }));
 
-import { middleware } from "./middleware";
+import { config, middleware } from "./middleware";
 
 const authCookie = "sb-enfqoofluceqrlcjemfu-auth-token";
 
@@ -25,11 +25,10 @@ describe("protected-route Supabase session refresh middleware", () => {
     mocks.createServerClient.mockImplementation(
       (_url: string, _key: string, options: {
         cookies: {
-          setAll: (values: Array<{
-            name: string;
-            value: string;
-            options?: Record<string, unknown>;
-          }>) => void;
+          setAll: (
+            values: Array<{ name: string; value: string; options?: Record<string, unknown> }>,
+            cacheHeaders: Record<string, string>,
+          ) => void;
         };
       }) => ({
         auth: {
@@ -38,7 +37,11 @@ describe("protected-route Supabase session refresh middleware", () => {
               name: authCookie,
               value: "refreshed-session",
               options: { httpOnly: true, path: "/" },
-            }]);
+            }], {
+              "Cache-Control": "private, no-store",
+              Expires: "0",
+              Pragma: "no-cache",
+            });
             return { data: { user: { id: "admin-1" } }, error: null };
           }),
         },
@@ -53,6 +56,8 @@ describe("protected-route Supabase session refresh middleware", () => {
     expect(mocks.createServerClient).toHaveBeenCalledOnce();
     expect(request.cookies.get(authCookie)?.value).toBe("refreshed-session");
     expect(response.cookies.get(authCookie)?.value).toBe("refreshed-session");
+    expect(response.headers.get("Cache-Control")).toBe("private, no-store");
+    expect(response.headers.get("Pragma")).toBe("no-cache");
   });
 
   it("skips the Supabase network call when no session cookie exists", async () => {
@@ -89,6 +94,12 @@ describe("protected-route Supabase session refresh middleware", () => {
     expect(mocks.createServerClient).toHaveBeenCalledOnce();
     expect(getUser).toHaveBeenCalledOnce();
     expect(response.status).toBe(200);
+  });
+
+  it("includes protected Admin, Tutor, and Student API routes in the refresh matcher", async () => {
+    expect(config.matcher).toContain("/api/admin/:path*");
+    expect(config.matcher).toContain("/api/tutor/:path*");
+    expect(config.matcher).toContain("/api/student/:path*");
   });
 
   it("rejects an unapproved Supabase project URL before creating an Auth client", async () => {
