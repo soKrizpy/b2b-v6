@@ -1,3 +1,12 @@
+## 2026-12-13 — Staff read-only topic preview checkpoint
+
+- Added Admin route `/admin/lessons/[topicId]/preview` and Tutor route `/tutor/lessons/[topicId]/preview`.
+- Admin may preview any non-archived topic. Tutor must own a non-cancelled meeting assigned to that published topic; the server checks both role and meeting ownership.
+- Shared preview renderer displays the authored Begin to Scratch topic pack (only when the module ID is Begin to Scratch) or stored curriculum nodes for other modules. It exposes materials, practice, check questions, challenge, and project/submission instructions.
+- Added Preview Topik link to the selected Admin topic editor and to the Tutor class topic section.
+- Read-only preview deliberately does not reuse the Student workspace's write-enabled controls. It does not unlock/release a topic or write student progress, check answers, quiz attempts, submissions, or reports.
+- Continue on `preview` only. Run CI, inspect deployment, and have owner test Admin/Tutor routes. Do not touch `main`, Production, or Supabase data/schema.
+
 ## 2026-12-13 — Begin to Scratch topic 1 rebuild checkpoint
 
 - Owner approved rebuilding the module gradually, starting with topic 1 only. The first authored revision is **Kucing Berjalan** in src/lib/lesson-engine/begin-to-scratch-steps.ts.
