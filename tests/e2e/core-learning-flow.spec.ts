@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 const STUDENT_PHONE = process.env.E2E_STUDENT_PHONE?.trim() ?? "";
 const STUDENT_MPIN = process.env.E2E_STUDENT_MPIN?.trim() ?? "";
@@ -24,6 +24,36 @@ async function signOutViaBrowser(page: Page) {
     await page.waitForLoadState("networkidle");
   }
   await page.context().clearCookies();
+}
+
+async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, pageName: string) {
+  const originalViewport = page.viewportSize();
+  const viewports = [
+    { width: 1280, height: 900, label: "desktop-1280" },
+    { width: 390, height: 844, label: "mobile-390" },
+  ];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await expect(page.locator("main").first()).toBeVisible();
+    await page.waitForTimeout(150);
+
+    const hasHorizontalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(
+      hasHorizontalOverflow,
+      `${pageName} mengalami horizontal overflow pada viewport ${viewport.width}px`,
+    ).toBe(false);
+
+    const screenshot = await page.screenshot({ fullPage: true, animations: "disabled" });
+    await testInfo.attach(`${pageName}-${viewport.label}`, {
+      body: screenshot,
+      contentType: "image/png",
+    });
+  }
+
+  if (originalViewport) await page.setViewportSize(originalViewport);
 }
 
 test.describe("Aksesibilitas keyboard & halaman publik", () => {
@@ -56,24 +86,26 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
   });
 });
 
-test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedback tutor -> progres admin)", () => {
+test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
   test.skip(
     !hasFullE2ECredentials,
     "Membutuhkan secret akun uji E2E_STUDENT_PHONE, E2E_STUDENT_MPIN, E2E_TUTOR_EMAIL, E2E_TUTOR_PASSWORD, E2E_ADMIN_EMAIL, dan E2E_ADMIN_PASSWORD.",
   );
 
-  test("alur belajar lengkap siswa, tutor, dan admin berjalan end-to-end", async ({ page }) => {
-    // 1. Login siswa
+  test("alur belajar Joni, Tutor, dan Admin berjalan end-to-end serta menyimpan screenshot responsif", async ({ page }, testInfo) => {
+    // 1. Login siswa dummy Joni dan dokumentasikan dashboard.
     await page.goto("/");
     await page.getByLabel("Nomor WhatsApp").fill(STUDENT_PHONE);
     await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
     await page.waitForURL(/\/student/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
+    await captureResponsiveScreenshots(page, testInfo, "student-dashboard");
 
-    // 2. Buka Quest Map & pilih topik aktif
+    // 2. Dokumentasikan Quest Map Joni, lalu pilih topik aktif untuk alur belajar.
     await page.goto("/student/lessons");
     await expect(page.getByRole("heading", { name: "Quest Map" })).toBeVisible();
+    await captureResponsiveScreenshots(page, testInfo, "student-quest-map");
 
     let topicPath = TARGET_TOPIC_ID ? `/student/lessons/${TARGET_TOPIC_ID}` : "";
     if (!topicPath) {
@@ -88,12 +120,10 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
     await page.goto(topicPath);
     await expect(page.locator("main.lesson-workspace h1")).toBeVisible();
 
-    // 3. Selesaikan tahap Brief -> Materi -> Latihan -> Cek -> Tantangan -> Kirim Tugas
+    // 3. Selesaikan tahap Brief -> Materi -> Latihan -> Cek -> Tantangan -> Kirim Tugas.
     for (let step = 0; step < 30; step += 1) {
       const submissionFormHeading = page.getByRole("heading", { name: "Kirim Tugas Utama" });
-      if (await submissionFormHeading.isVisible()) {
-        break;
-      }
+      if (await submissionFormHeading.isVisible()) break;
 
       const checkInputs = page.getByPlaceholder("Ketik jawabanmu dengan bahasamu sendiri di sini...");
       const checkCount = await checkInputs.count();
@@ -101,17 +131,13 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
         for (let idx = 0; idx < checkCount; idx += 1) {
           const input = checkInputs.nth(idx);
           const current = (await input.inputValue()).trim();
-          if (!current) {
-            await input.fill(`Jawaban pemahaman uji E2E nomor ${idx + 1}.`);
-          }
+          if (!current) await input.fill(`Jawaban pemahaman uji E2E nomor ${idx + 1}.`);
         }
         const revealButtons = page.getByRole("button", { name: "Lihat panduan jawaban" });
         const revealCount = await revealButtons.count();
         for (let idx = 0; idx < revealCount; idx += 1) {
           const btn = revealButtons.nth(idx);
-          if (await btn.isEnabled()) {
-            await btn.click();
-          }
+          if (await btn.isEnabled()) await btn.click();
         }
       }
 
@@ -131,31 +157,39 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
       }
     }
 
-    // 4. Kirim tugas utama jika form pengumpulan terbuka
+    // 4. Kirim tugas utama jika form pengumpulan terbuka.
     const submitProjectButton = page.getByRole("button", {
       name: /Kirim tugas utama|Kirim revisi tugas/,
     });
     if (await submitProjectButton.isVisible()) {
       await page.getByLabel(/Tautan proyek/i).fill("https://scratch.mit.edu/projects/100000001");
-      await page.getByLabel(/Catatan proyek/i).fill("Pengumpulan tugas E2E alur inti Bits2Bytes.");
+      await page.getByLabel(/Catatan proyek/i).fill("Pengumpulan tugas E2E alur inti Bits2Bytes untuk akun dummy Joni.");
       await submitProjectButton.click();
       await expect(page.getByText(/berhasil dikirim|Menunggu peninjauan Tutor|disetujui Tutor/i)).toBeVisible();
     }
 
     await signOutViaBrowser(page);
 
-    // 5. Tutor memberi feedback & mengirim laporan sesi
+    // 5. Tutor login dan screenshot dashboard. Semua tindakan laporan wajib memilih kartu Joni.
     await page.goto("/?tab=staff");
     await page.getByLabel("Email Tutor / Admin").fill(TUTOR_EMAIL);
     await page.getByLabel("Kata sandi").fill(TUTOR_PASSWORD);
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
     await page.waitForURL(/\/tutor/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
+    await captureResponsiveScreenshots(page, testInfo, "tutor-dashboard");
 
     await page.goto("/tutor/reports");
-    const reportLink = page.locator('a[href^="/tutor/reports/"]').first();
-    await expect(reportLink).toBeVisible();
-    await reportLink.click();
-    await page.waitForURL(/\/tutor\/reports\/\d+\/.+/);
+    const joniCard = page
+      .locator(".tutor-report-target")
+      .filter({ has: page.locator("h2").filter({ hasText: /\bJoni\b/i }) })
+      .first();
+    await expect(joniCard, "Tutor harus menemukan kartu laporan milik Joni").toBeVisible();
+    await expect(joniCard.locator("h2")).toContainText(/\bJoni\b/i);
+    const joniReportLink = joniCard.getByRole("link", { name: /Buka Laporan|Lihat \/ Edit Laporan/ });
+    await expect(joniReportLink).toHaveAttribute("href", /^\/tutor\/reports\/\d+\/[^/]+$/);
+    await joniReportLink.click();
+    await page.waitForURL(/\/tutor\/reports\/\d+\/[^/]+/);
 
     const radiogroups = page.locator('[role="radiogroup"]');
     const groupCount = await radiogroups.count();
@@ -165,7 +199,7 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
 
     const tutorNoteField = page.getByLabel(/Catatan Tutor/i);
     if (!(await tutorNoteField.inputValue()).trim()) {
-      await tutorNoteField.fill("Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi.");
+      await tutorNoteField.fill("Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi. (Uji E2E Joni)");
     }
 
     await page.getByRole("button", { name: "Simpan Draf" }).click();
@@ -178,14 +212,14 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
 
     const approveButton = page.getByRole("button", { name: "Setujui Proyek" });
     if (await approveButton.isVisible()) {
-      await page.getByLabel("Catatan untuk siswa").fill("Karya sudah rapi dan berjalan sesuai tujuan belajar.");
+      await page.getByLabel("Catatan untuk siswa").fill("Karya sudah rapi dan berjalan sesuai tujuan belajar. (Uji E2E Joni)");
       await approveButton.click();
       await expect(page.getByText(/Proyek berhasil disetujui/i)).toBeVisible();
     }
 
     await signOutViaBrowser(page);
 
-    // 6. Siswa mengerjakan Quiz topik setelah laporan tutor dikirim
+    // 6. Joni mengerjakan Quiz topik setelah laporan Tutor dikirim.
     await page.goto("/");
     await page.getByLabel("Nomor WhatsApp").fill(STUDENT_PHONE);
     await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
@@ -221,14 +255,14 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
       }
     }
 
-    // 7. Student Parent Hub must render the submitted report and Tutor note.
+    // 7. Parent Hub harus menampilkan laporan dan Catatan Tutor yang baru dikirim untuk Joni.
     await page.goto("/student/parent-hub");
     await expect(page.getByRole("heading", { name: "Laporan Sesi Tutor" })).toBeVisible();
-    await expect(page.getByText("Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi.")).toBeVisible();
+    await expect(page.getByText(/Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi\./)).toBeVisible();
 
     await signOutViaBrowser(page);
 
-    // 8. Admin memeriksa progres pada dashboard & laporan bulanan
+    // 8. Admin login dan screenshot dashboard; halaman operasional diverifikasi setelahnya.
     await page.goto("/?tab=staff");
     await page.getByLabel("Email Tutor / Admin").fill(ADMIN_EMAIL);
     await page.getByLabel("Kata sandi").fill(ADMIN_PASSWORD);
@@ -237,6 +271,7 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
 
     await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();
     await expect(page.getByText("Siswa aktif")).toBeVisible();
+    await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
 
     await page.goto("/admin/students");
     await expect(page.getByRole("heading", { name: "Kelola Siswa" })).toBeVisible();
