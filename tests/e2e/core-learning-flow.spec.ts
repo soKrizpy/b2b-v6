@@ -140,7 +140,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.goto("/?tab=staff");
     await page.getByLabel("Email Tutor / Admin").fill(ADMIN_EMAIL);
     await page.getByRole("textbox", { name: "Kata sandi" }).fill(ADMIN_PASSWORD);
-    await page.getByRole("button", { name: "Masuk sebagai Admin" }).click();
+    // UI memakai satu form Tutor/Admin; role ditentukan oleh profil setelah autentikasi.
+    await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
     await page.waitForURL(/\/admin/);
     await page.goto(`/admin/students/${joniStudentId}/topics`);
     const adminTopicRow = TARGET_TOPIC_ID
