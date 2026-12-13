@@ -1,3 +1,12 @@
+## 2026-12-13 — Handoff: koreksi selector Playwright login (preview)
+- CI run #448 (`49106688557`) pada commit `2f68b0300879e161f50bc68a83ebee814102ae27`: `validate` dan `migration-smoke` lulus, tetapi `e2e` gagal pada pemeriksaan halaman publik.
+- Root cause terkonfirmasi dari source: test mencari label `MPIN enam digit`, sedangkan `src/app/student/login/form.tsx` menampilkan label `MPIN (6 digit angka)`. Form tetap dirender saat Supabase public config tidak tersedia; log `MISSING_CONFIG` bukan penyebab locator gagal.
+- Audit selector lanjutan juga menemukan selector tombol login Admin yang masih mencari `Masuk sebagai Staf`, padahal UI aktual memakai `Masuk sebagai Tutor`.
+- Selector E2E diperbaiki agar mengikuti accessible labels UI aktual. Alur penuh siswa/Tutor/Admin tetap membutuhkan enam GitHub Secrets E2E yang didokumentasikan di `docs/v6/PERFORMANCE.md`; jika tidak tersedia, hanya alur terautentikasi penuh yang di-skip.
+- Belum merge ke `main`; tidak ada perubahan Supabase, Auth/MPIN, Vercel, atau Production. Jalankan ulang CI pada commit perbaikan dan merge hanya setelah seluruh job lulus.
+
+---
+
 
 
 ## 2026-12-13 — Konsistensi label login publik (preview)
