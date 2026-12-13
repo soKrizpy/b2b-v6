@@ -207,3 +207,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - API submit laporan tidak boleh menolak berdasarkan status submission/proyek. Validasi draft, lima rating, Catatan Tutor, autentikasi, kepemilikan sesi, dan penyimpanan laporan tetap berlaku.
 - Gerbang Quiz Formal tetap terpisah dan tidak diubah: status proyek dan laporan yang sudah terkirim tetap dinilai sesuai aturan Lesson Engine yang berlaku. Perubahan ini tidak membuka Quiz otomatis.
 - Tidak ada perubahan schema, data, Auth/MPIN, tabel proyek, ataupun deployment Production.
+
+## 2026-12-13 — Beranda Tutor: laporan terkirim dan kelayakan penilaian
+
+- Siswa hanya muncul pada daftar tindak lanjut Beranda Tutor selama laporan sesi belum berstatus `submitted`.
+- Kartu jadwal kelas tetap terlihat sebagai agenda/riwayat hari ini, tetapi tombol Buat/Lanjutkan Laporan hanya ditampilkan untuk peserta yang laporannya belum terkirim. Jika seluruh peserta yang memenuhi syarat sudah terkirim, tampilkan status bahwa semua laporan peserta kelas tersebut telah terkirim.
+- Draft tetap dapat dibuka melalui tombol Lanjutkan Laporan.
+- Tombol laporan mensyaratkan jadwal memiliki topik yang sudah published, modul topik aktif dan konsisten dengan modul jadwal, serta siswa memiliki enrollment aktif pada modul tersebut. Pengumpulan proyek tidak menjadi syarat.
+- Jika jadwal belum memiliki topik, Admin perlu menetapkan modul/topik yang sesuai sebelum laporan dapat dibuat. Pertemuan selesai saja belum cukup untuk menghubungkan laporan dengan capaian topik yang tepat.
+- Tidak ada perubahan schema, data, Auth/MPIN, atau deployment Production.
