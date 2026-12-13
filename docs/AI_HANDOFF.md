@@ -1,3 +1,11 @@
+## 2026-12-13 — Parent Hub query sesuai skema laporan Stage 3 (preview)
+
+- Memperbaiki query laporan Parent Hub: tabel terisolasi `stage3_test_session_reports` menyimpan `topic_id`, bukan kolom denormalisasi `topic` atau `session_date`.
+- Query tabel Stage 3 kini hanya meminta kolom yang tersedia dan mengambil judul topik melalui relasi foreign key `topics(title)`. Label topik tetap tampil; tanggal yang ditampilkan tetap memakai `submitted_at`.
+- Jalur tabel operasional `session_reports` dipertahankan dengan select field yang sudah ada.
+- Menambahkan regresi unit test untuk kontrak select dan rendering judul topik, serta memperluas Playwright alur lintas-role agar membuka Parent Hub setelah Tutor mengirim laporan dan memverifikasi Catatan Tutor.
+- Perubahan hanya source, test, dan dokumentasi di `preview`. Tidak ada migrasi, Supabase mutation, perubahan data/Auth/MPIN, merge `main`, atau Production deployment.
+
 ## 2026-12-13 — Handoff: koreksi selector Playwright login (preview)
 - CI run #448 (`49106688557`) pada commit `2f68b0300879e161f50bc68a83ebee814102ae27`: `validate` dan `migration-smoke` lulus, tetapi `e2e` gagal pada pemeriksaan halaman publik.
 - Root cause terkonfirmasi dari source: test mencari label `MPIN enam digit`, sedangkan `src/app/student/login/form.tsx` menampilkan label `MPIN (6 digit angka)`. Form tetap dirender saat Supabase public config tidak tersedia; log `MISSING_CONFIG` bukan penyebab locator gagal.
