@@ -1,3 +1,14 @@
+## 2026-12-13 — Protected API session refresh hardening (`preview`)
+
+- Root-cause evidence from the prior Production incident: Supabase Auth logs repeatedly returned `refresh_token_not_found` for browser-originated refresh requests. Re-login restored the Admin schedule update. This supports a stale/rotated browser refresh token as the immediate cause; it does not prove a single underlying race mechanism.
+- Source audit found the SSR middleware matcher covered `/admin`, `/tutor`, and `/student` pages but omitted protected `/api/admin`, `/api/tutor`, and `/api/student` Route Handlers. Those API handlers could therefore reach their own server-side `getUser()`/role checks without the middleware first forwarding any refreshed cookie.
+- Updated middleware to include the protected API prefixes and to apply the cache headers supplied by `@supabase/ssr` when refreshing cookies. This follows current Supabase SSR guidance for keeping the request cookie jar and browser response synchronized and preventing caching of rotated session cookies.
+- Admin schedule API now returns a distinct HTTP 401 message for expired/invalid sessions and keeps HTTP 403 for a verified non-Admin role. The schedule form remains open, allowing the Admin to sign in again in another tab and retry without re-entering the draft.
+- Regression tests cover protected API matchers, cookie/cache-header propagation, and the schedule API's 401 message. Test/typecheck/build/CI and Preview browser verification are pending for this commit until observed.
+- Changes are confined to `preview`; no Auth user/session, cookie value, MPIN, Supabase schema/data/configuration, Vercel project, `main`, or Production was changed. No Production deployment is authorized by this entry.
+
+---
+
 ## 2026-12-12 — Active repository, Vercel, and Supabase verification
 
 - **Authoritative application repository:** `soKrizpy/b2b-v6`. The older `soKrizpy/bits2bytes-v5` repository is not the active deployment source.
