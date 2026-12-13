@@ -61,14 +61,27 @@ export default async function StudentParentHubPage() {
   const reportsStartedAt = performance.now();
   const { data: submittedReportRows, error: reportsError } = await admin
     .from(operational ? "session_reports" : "stage3_test_session_reports")
-    .select("id,meeting_id,topic_id,session_date,topic,taught_content,evaluation,tutor_note,submitted_at,status")
+    .select(operational
+      ? "id,meeting_id,topic_id,session_date,topic,taught_content,evaluation,tutor_note,submitted_at,status"
+      : "id,meeting_id,topic_id,taught_content,evaluation,tutor_note,submitted_at,status,topics(title)")
     .eq("student_id", user.id)
     .eq("status", "submitted")
     .not("submitted_at", "is", null)
     .order("submitted_at", { ascending: false })
     .limit(100);
   if (reportsError) throw new Error("Unable to load Parent Hub tutor reports.");
-  const submittedReports = (submittedReportRows ?? []).filter((report) =>
+  const submittedReports = (submittedReportRows ?? []).map((report) => {
+    // The isolated Stage 3 table stores topic_id but has no denormalized
+    // topic/session_date columns. Resolve the title through its topics FK.
+    const topicRelation = (report as unknown as { topics?: { title?: string } | null }).topics;
+    const operationalTopic = (report as unknown as { topic?: unknown }).topic;
+    return {
+      ...report,
+      topic: typeof operationalTopic === "string" && operationalTopic.trim()
+        ? operationalTopic
+        : topicRelation?.title ?? null,
+    };
+  }).filter((report) =>
     report.status === "submitted" && typeof report.submitted_at === "string" && Boolean(report.submitted_at)
   );
   logPerf({
