@@ -105,7 +105,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
     await page.waitForURL(/\/student/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,\\s*Joni\\b/i);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,\s*Joni\b/i);
     await captureResponsiveScreenshots(page, testInfo, "student-dashboard");
 
     // 2. Dokumentasikan Quest Map Joni, lalu pilih topik aktif untuk alur belajar.
@@ -231,6 +231,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
     await page.waitForURL(/\/student/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,\s*Joni\b/i);
 
     if (topicId) {
       await page.goto(`/student/lessons/${topicId}/quiz`);
