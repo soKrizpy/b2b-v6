@@ -2442,3 +2442,8 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Authenticated E2E kini memulai dengan login Tutor, mengambil meeting/student ID dari kartu laporan yang terikat ke Joni, lalu memanggil release endpoint untuk `studentId` Joni saja. Aksi batch untuk seluruh kelas dilarang agar data siswa lain tidak berubah.
 - Jika Joni tidak memiliki meeting/topik terbit dan enrollment aktif yang memenuhi syarat, E2E harus gagal sebagai prasyarat data yang belum terpenuhi; jangan membuat jadwal atau mengubah enrollment secara otomatis.
 - Perubahan hanya pada test dan dokumentasi Preview. Tidak ada perubahan data Supabase, Auth/MPIN, `main`, atau Production.
+
+## 2026-12-13 — Audit kurikulum Begin to Scratch dan perbaikan awal (branch preview)
+- Audit lengkap: `docs/BEGIN_TO_SCRATCH_CURRICULUM_AUDIT_2026-12-13.md`.
+- Kode (branch `preview`): Student Workspace kini memakai paket materi Begin to Scratch hanya untuk modul 11 (`module_id` ditambahkan ke data topik); modul lain memakai 3 pertanyaan refleksi non-skor pada tahap Check. Kode Lengkap topik 3, 5, 6, 7, 8, 10, 13, 14, 15 diselaraskan dengan langkah praktik. Test terarah (3 file, 16 test) dan `tsc --noEmit` lulus; E2E belum dijalankan oleh agent ini; CI/E2E pada commit preview ini wajib diperiksa sebelum dianggap selesai.
+- Data: revisi kuis disiapkan sebagai SQL usulan dan belum dijalankan ke Supabase. Tidak ada perubahan schema, data, Final Boss, `main`, atau Production.

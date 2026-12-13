@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { removeRepeatedLeadingParagraphs } from "@/lib/lesson-engine/presentation";
+import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
 import { getAuthoredBeginToScratchTopic } from "@/lib/lesson-engine/begin-to-scratch-steps";
 import { formatJakartaDateTime } from "@/lib/date-format";
 
@@ -32,7 +33,7 @@ type ProjectHistoryRow = {
 };
 type Submission = { submission_url: string | null; submission_note: string | null; status: string; submitted_at: string } | null;
 type Props = {
-  topic: { id: number; title: string; description: string | null; order_index: number; engine_topic_id: string };
+  topic: { id: number; module_id: number; title: string; description: string | null; order_index: number; engine_topic_id: string };
   content: {
     learningPath: Node[];
     challenge: Challenge[];
@@ -71,6 +72,26 @@ function nodeTitle(node: Node, fallback: string) {
   return node.title?.trim() || fallback;
 }
 
+// Non-scored reflection used when a topic has no authored Check questions (every module other than Begin to Scratch).
+// It keeps the server-enforced three-answer Check contract satisfiable without inventing curriculum facts.
+const GENERIC_SELF_CHECK = [
+  {
+    question: "Apa yang baru kamu pelajari di topik ini? Ceritakan dengan kalimatmu sendiri.",
+    guidance:
+      "Jawaban singkat pun boleh. Cocokkan dengan tujuan di bagian Brief: apakah kamu sudah bisa menjelaskan konsep utamanya dan memberi satu contoh?",
+  },
+  {
+    question: "Bagian latihan mana yang paling sulit, dan bagaimana kamu mengatasinya?",
+    guidance:
+      "Tidak ada jawaban yang salah. Jika masih bingung, catat bagian itu dan tanyakan kepada tutor pada sesi berikutnya.",
+  },
+  {
+    question: "Apa satu hal yang ingin kamu uji atau perbaiki pada proyekmu sebelum dikirim?",
+    guidance:
+      "Pilih satu perbaikan kecil yang bisa kamu coba sendiri, lalu periksa hasilnya sebelum mengirim tugas.",
+  },
+];
+
 export default function LessonWorkspace({
   topic,
   content,
@@ -80,10 +101,15 @@ export default function LessonWorkspace({
   quizUnlocked = false,
 }: Props) {
   const router = useRouter();
+  // The authored lesson pack belongs only to Begin to Scratch (module 11); other modules keep their own stored content.
+  const authoredTopic = useMemo(
+    () => (topic.module_id === BEGIN_TO_SCRATCH_MODULE_ID ? getAuthoredBeginToScratchTopic(topic.order_index) : null),
+    [topic.module_id, topic.order_index],
+  );
+  const checkQuestions = authoredTopic?.check ?? GENERIC_SELF_CHECK;
   const lessonSteps = useMemo<LessonStep[]>(() => {
-    const authored = getAuthoredBeginToScratchTopic(topic.order_index);
-    const path = authored
-      ? [...authored.materials, ...authored.practice]
+    const path = authoredTopic
+      ? [...authoredTopic.materials, ...authoredTopic.practice]
       : Array.isArray(content.learningPath)
         ? content.learningPath
         : [];
@@ -178,7 +204,7 @@ export default function LessonWorkspace({
       { id: "submission", stage: "submission", kind: "submission", title: "Kirim Tugas Utama" },
     ];
     return steps;
-  }, [content, topic.order_index]);
+  }, [content, authoredTopic]);
 
   const [completed, setCompleted] = useState<StageRow[]>(initialStages);
   const firstIncompleteStage =
@@ -302,7 +328,7 @@ export default function LessonWorkspace({
       const lastInStage = stageStepIndex === stageSteps.length - 1;
       if (lastInStage) {
         if (currentStage === "check") {
-          const questions = getAuthoredBeginToScratchTopic(topic.order_index)?.check ?? [];
+          const questions = checkQuestions;
           const answers = questions.map((_, index) => (checkAnswers[index] ?? "").trim());
           if (
             answers.length !== 3 ||
@@ -585,7 +611,7 @@ export default function LessonWorkspace({
           <>
             <h3>Ini yang Akan Kamu Buat!</h3>
             <p style={{ lineHeight: 1.8, whiteSpace: "pre-wrap" }}>
-              {getAuthoredBeginToScratchTopic(topic.order_index)?.mission ||
+              {authoredTopic?.mission ||
                 topic.description ||
                 "Di akhir topik ini, kamu akan menyelesaikan proyek Scratch sesuai tujuan belajar."}
             </p>
@@ -610,7 +636,7 @@ export default function LessonWorkspace({
               <strong>Lihat panduan jawaban</strong> untuk membandingkan pemahamanmu. Ini latihan santai, bukan nilai
               Kuis.
             </p>
-            {(getAuthoredBeginToScratchTopic(topic.order_index)?.check ?? []).map((item, index) => (
+            {checkQuestions.map((item, index) => (
               <div
                 key={index}
                 style={{
@@ -679,7 +705,7 @@ export default function LessonWorkspace({
         {currentStep.kind === "challenge" && currentStep.challenge && (
           <>
             <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.75 }}>
-              {getAuthoredBeginToScratchTopic(topic.order_index)?.challenge ||
+              {authoredTopic?.challenge ||
                 currentStep.challenge.instructions ||
                 "Coba kembangkan proyek dengan ide kreatifmu sendiri."}
             </p>
@@ -705,7 +731,7 @@ export default function LessonWorkspace({
               </p>
             )}
             <p>
-              {getAuthoredBeginToScratchTopic(topic.order_index)?.submission ||
+              {authoredTopic?.submission ||
                 "Periksa kembali tautan atau catatan tugas sebelum dikirim. Setelah terkirim, bukti proyek akan disimpan dengan aman."}
             </p>
             {submission && !canResubmit ? (

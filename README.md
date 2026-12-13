@@ -59,7 +59,7 @@
 - **Dependency baru:** `qrcode@1.5.4` dan `@types/qrcode@1.5.5` (versi dikunci tepat, sesuai pola repo).
 - Sertifikat yang tercetak hanya untuk tingkat yang dikenali (`excellent`, `achievement`, `participant`, `completion`). Tingkat lain ditolak dengan pesan agar tidak mencetak data yang salah.
 - Verifikasi: test sertifikat lulus, seluruh test lulus, dan typecheck berhasil.
-- Status: belum ada browser acceptance manual untuk halaman cetak. Sertifikat digital belum diterbitkan otomatis untuk Begin to Scratch, karena soal Final Boss modul tersebut belum lengkap.
+- Status: belum ada browser acceptance manual untuk halaman cetak. Sertifikat digital belum diterbitkan otomatis untuk Begin to Scratch. Catatan koreksi 2026-12-13: query SELECT read-only menunjukkan Final Boss Begin to Scratch sudah berisi 20 soal (urutan 1–20, belum ada attempt), jadi alasan "soal belum lengkap" tidak lagi berlaku; kesiapan alur penerbitan otomatis belum diverifikasi.
 
 ## 2026-12-13 — Project journey recap and current acceptance checklist
 

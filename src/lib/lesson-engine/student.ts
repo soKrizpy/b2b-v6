@@ -306,6 +306,7 @@ export async function getReleasedTopicWorkspace(studentId: string, topicId: numb
   return {
     topic: {
       id: Number(topic.id),
+      module_id: Number(topic.module_id),
       title: String(topic.title),
       description: typeof topic.description === "string" ? topic.description : null,
       order_index: Number(topic.order_index),

@@ -311,3 +311,8 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - E2E menyiapkan akses melalui meeting yang ditampilkan pada kartu laporan Joni, lalu menggunakan endpoint Tutor dengan target `studentId` Joni secara eksplisit. Tidak menggunakan release batch seluruh kelas.
 - Ketiadaan meeting/topik/enrollment valid tetap merupakan kegagalan prasyarat, bukan alasan untuk mengubah data atau melemahkan assertion.
 - Test dan dokumentasi di branch `preview`; tidak ada perubahan database, Auth/MPIN, `main`, atau Production.
+
+## 2026-12-13 — Paket materi Begin to Scratch dibatasi pada modul 11
+- Keputusan: Student Workspace memakai `getAuthoredBeginToScratchTopic` hanya jika `topic.module_id` sama dengan `BEGIN_TO_SCRATCH_MODULE_ID`, seperti Staff Preview. Sebelumnya hanya `order_index` yang dipakai sehingga topik 1–16 modul lain dapat menampilkan materi Scratch.
+- Konsekuensi: modul non-Scratch memakai pertanyaan refleksi umum (non-skor) di tahap Check agar kontrak server (tepat 3 jawaban) tetap terpenuhi tanpa mengarang soal kurikulum.
+- Status: diterapkan di branch `preview`. Revisi data kuis tetap menunggu persetujuan pemilik.
