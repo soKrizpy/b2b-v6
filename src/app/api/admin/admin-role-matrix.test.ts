@@ -269,11 +269,16 @@ describe("Admin API role matrix — non-admin roles must receive 403", () => {
     expect(mocks.generateGeminiMonthlyReportDraft).not.toHaveBeenCalled();
   });
 
-  it.each(adminEndpoints)("$name returns 401 when unauthenticated without DB/RPC/AI calls", async ({ invoke }) => {
+  it.each(adminEndpoints)("$name returns 401 when unauthenticated without DB/RPC/AI calls", async ({ invoke, name }) => {
     mocks.requireAdmin.mockRejectedValue(new AuthorizationError("Unauthenticated", 401));
 
     const response = await invoke();
     expect(response.status).toBe(401);
+    if (name.includes("/api/admin/schedule")) {
+      await expect(response.json()).resolves.toMatchObject({
+        error: expect.stringContaining("Sesi login sudah berakhir"),
+      });
+    }
     expect(mocks.requireAdmin).toHaveBeenCalledOnce();
     expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
     // SSR client construction is local; no privileged query or RPC runs before authorization.
