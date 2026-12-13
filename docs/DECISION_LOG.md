@@ -133,3 +133,8 @@
 - The Student Workspace uses a presentation-only redesign: compact segmented stage progress, one spacious content card, and sticky navigation. Keep the current linear stage completion rules and allow revisiting completed content.
 - Do not alter unlock authorization, progress persistence, Tutor report lifecycle, Quiz gates, submissions, or database schema as part of this UI change. Staff preview remains read-only and must not write Student progress.
 - Implementation is on `preview`; run CI and wait for Preview READY before asking the owner to test. No `main`, Production, or Supabase changes.
+
+## Correction: actual slide navigation in staff preview
+- Clarification: visual styling alone does not satisfy the Duolingo/MiMo slide requirement. Admin/Tutor topic preview must render only one node at a time, with navigation changing the active node.
+- Implemented a client-side slide deck for staff preview; each material/practice/check/challenge/project instruction is its own slide. Only the active slide is rendered. This remains read-only and does not affect student unlock/progress.
+- This correction is on `preview` only. CI and Vercel must pass/ready before testing; no production/main/Supabase changes.
