@@ -177,7 +177,29 @@ Nilai data yang disimpan (misalnya status "Quiz tersedia" atau kunci kriteria `p
 
 - Wordmark resmi untuk seluruh website adalah lowercase `bits2bytes`; hanya karakter angka `2` memakai lime `#84CC16`. Terapkan konsisten pada login publik, Admin, Tutor, Student, Parent Hub, dan halaman lain yang menampilkan identitas website.
 - Pertahankan logo gambar resmi di samping wordmark; jangan tampilkan tile/kotak teks duplikat `B2`.
-- Pada viewport mobile (≤760px), kelompokkan logo, wordmark, dan tombol Light/Dark Mode dalam satu area identitas di pojok kiri atas. Sembunyikan teks status topbar yang tidak esensial agar kelompok ini tetap ringkas.
+- Pada viewport mobile (≤760px), logo dan wordmark berada di pojok kiri atas. Di pojok kanan atas, tampilkan teks `Belajar · Praktik · Berkarya` diikuti tombol Light/Dark Mode. Kedua kelompok berada pada satu baris topbar, tetapi tidak digabung menjadi satu kelompok kiri.
 - Pada desktop, pertahankan pola brand dan navigasi workspace yang sudah berlaku; Student wordmark tetap berada di sidebar.
 - Halaman login publik juga menyediakan kontrol Light/Dark Mode dan menggunakan wordmark yang sama.
 - Perubahan ini hanya menyentuh presentasi UI; autentikasi, role, data, dan Supabase tidak berubah.
+
+
+## 13. Kontrak posisi topbar Student dan regresi E2E — 2026-12-14
+
+### Desktop/laptop (>760px)
+- Wordmark Student (logo resmi + `bits2bytes`) tetap berada di sidebar.
+- Topbar menempatkan kelompok tools di pojok kanan: teks **Belajar · Praktik · Berkarya**, kemudian tombol Light/Dark Mode.
+- Urutan visual dan DOM tools: tagline lebih dahulu, tombol mode sesudahnya.
+
+### Mobile (≤760px)
+- Logo resmi dan wordmark lowercase `bits2bytes` tetap terlihat di pojok kiri atas.
+- Di pojok kanan atas, teks **Belajar · Praktik · Berkarya** tetap terlihat tepat sebelum tombol Light/Dark Mode.
+- Tagline tidak boleh disembunyikan oleh media query mobile. Kelompok brand kiri dan kelompok tools kanan terpisah, satu baris, dengan ruang yang cukup dan tanpa horizontal overflow.
+- ThemeSwitcher harus menjadi bagian dari `.workspace-topbar-tools`, bukan anak dari `.student-topbar-identity`.
+
+### Kontrak pengujian regresi E2E
+- Jalankan pemeriksaan visual/DOM pada `/student` di viewport desktop (1280×800) dan mobile (390×844).
+- Desktop: pastikan `.student-sidebar-brand` terlihat; `.student-topbar .workspace-topbar-tools > span` terlihat; `.student-topbar .workspace-theme-control` terlihat; urutan tagline mendahului kontrol mode.
+- Mobile: pastikan `.student-mobile-brand` terlihat di kiri; tagline dan kontrol mode di dalam `.student-topbar .workspace-topbar-tools` sama-sama terlihat; tagline mendahului kontrol mode.
+- Gunakan selector struktur stabil di atas dan assertion visibility/order. Jangan menulis assertion bahwa tagline tersembunyi pada mobile atau bahwa ThemeSwitcher harus berada di dalam `.student-topbar-identity`.
+- Perubahan ini adalah kontrak layout/presentasi. Jangan mengubah perilaku mode, navigasi, autentikasi, role, atau data saat memperbaiki test.
+
