@@ -166,6 +166,10 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     expect(preflightMatch, "Kartu Joni harus menunjuk ke meeting dan student ID yang valid").not.toBeNull();
     const releaseMeetingId = preflightMatch![1];
     const joniStudentId = preflightMatch![2];
+    // Akhiri sesi Tutor sebelum login Admin. Tanpa ini, server akan mengenali
+    // sesi Tutor saat /?tab=staff dibuka dan langsung redirect ke /tutor.
+    await signOutViaBrowser(page);
+
     // 2. Admin membuka satu topik untuk Joni SEBELUM Tutor release. Urutan ini
     // memastikan UI Admin menguji akses admin_release secara eksplisit, bukan
     // menganggap topik yang sudah dibuka Tutor sebagai hasil Admin.
