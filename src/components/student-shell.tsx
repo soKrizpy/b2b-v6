@@ -19,6 +19,7 @@ export default function StudentShell({ children }: Readonly<{ children: React.Re
           
           <span className="student-brand-copy"><strong>bits<span className="student-brand-accent">2</span>bytes</strong></span>
         </Link>
+        <hr className="student-sidebar-brand-divider" aria-hidden="true" />
         <WorkspaceNav items={navigation} className="student-sidebar-nav" mobileAction={<StudentLogoutButton />} />
         <div className="student-sidebar-footer">
           <span>AKUN SISWA</span>
