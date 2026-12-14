@@ -4606,3 +4606,54 @@ html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
     white-space:nowrap !important;
   }
 }
+
+/* Student topbar: brand left; tagline followed by appearance toggle on the right. */
+.student-topbar .workspace-topbar-tools {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:14px;
+  margin-left:auto;
+}
+.student-topbar .workspace-topbar-tools > span {
+  display:inline !important;
+  white-space:nowrap;
+}
+.student-topbar .workspace-topbar-tools .workspace-theme-control {
+  display:flex;
+  flex:0 0 auto;
+}
+@media (max-width:760px) {
+  .student-topbar {
+    justify-content:space-between !important;
+    gap:10px;
+  }
+  .student-topbar-identity {
+    display:flex !important;
+    width:auto !important;
+    min-width:0;
+    flex:0 1 auto;
+    justify-content:flex-start !important;
+    margin-right:auto;
+  }
+  .student-topbar .workspace-topbar-tools {
+    display:flex !important;
+    width:auto;
+    min-width:0;
+    flex:0 0 auto;
+    align-items:center;
+    justify-content:flex-end;
+    gap:8px;
+    margin-left:auto;
+  }
+  .student-topbar .workspace-topbar-tools > span {
+    display:inline !important;
+    font-size:11px;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  .student-topbar .workspace-topbar-tools .workspace-theme-control {
+    display:flex !important;
+    flex:0 0 auto;
+  }
+}
