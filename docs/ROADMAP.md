@@ -1,3 +1,11 @@
+## 2026-12-14 — Owner-approved Light Blue / Dark Lime palette (preview)
+
+- Light Mode primary is Blue `#1677E8`; secondary Teal `#087F78`; achievement Gold `#A77B13`.
+- Dark Mode primary remains Lime `#B7E432`; secondary Teal `#31D3C4`; achievement Gold `#DEBA4A`.
+- Neutral backgrounds, surfaces, text, and borders are documented in `docs/v6/DESIGN-SYSTEM.md`.
+- Keep both semantic CSS token layers synchronized. Student hero, progress, and CTA follow the active mode tokens; legacy hardcoded purple overrides are removed.
+- Visual-only scope; no layout, feature, data, Auth/MPIN, Supabase, `main`, or Production changes.
+
 ## 2026-12-13 — Roadmap status reconciliation
 
 ## 2026-12-13 — Project journey recap and current acceptance checklist

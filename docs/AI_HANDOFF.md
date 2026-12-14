@@ -1,3 +1,13 @@
+## 2026-12-14 — Approved two-mode Blue/Lime palette (preview)
+
+- Active repo: `soKrizpy/b2b-v6`, branch `preview`.
+- Light Mode: Blue primary `#1677E8`, Teal secondary `#087F78`, Gold achievement `#A77B13`, canvas `#F6F8F5`, white surfaces.
+- Dark Mode: Lime primary `#B7E432`, Teal secondary `#31D3C4`, Gold achievement `#DEBA4A`, canvas `#070A09`, surface `#10161A`.
+- Keep the existing two-mode selector and `bits2bytes-mode` persistence. No gemstone selector.
+- Both the workspace palette in `src/app/globals.css` and the V6 component tokens in `src/styles/v6-tokens.css` must stay aligned.
+- Student hero/progress/CTA must use semantic tokens; no legacy hardcoded purple hero overrides.
+- Scope is CSS and design documentation only. No role, learning/data, Auth/MPIN, Supabase, `main`, or Production changes.
+
 ## 2026-12-14 — Palet dark produksi (preview)
 
 - Keputusan pemilik: palet dark produksi diganti ke canvas `#070A09`, surface `#10161A`, aksen lime, teal, dan emas, dengan biru-putih `#C3CFE9` untuk garis dan teks sekunder.

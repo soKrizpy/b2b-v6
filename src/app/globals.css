@@ -3917,12 +3917,13 @@ html[data-theme][data-mode] .workspace-logout-button {
 /* Bits2Bytes appearance system — exactly two modes, adapted from the supplied PlayHub reference. */
 html[data-theme="light"][data-mode="light"] {
  color-scheme:light;
- --palette-canvas:#F4F7FC; --palette-sidebar:#FFFFFF; --palette-surface:#FFFFFF; --palette-input:#F1F5F9; --palette-border:#E5EAF2;
- --palette-text:#0F172A; --palette-text-secondary:#64748B; --palette-text-muted:#8A98AB;
- --palette-primary:#4B91F7; --palette-primary-end:#2563EB; --palette-primary-hover:#1D4ED8; --palette-primary-soft:#E7F0FF; --palette-primary-soft-text:#1D4ED8; --palette-on-primary:#FFFFFF;
- --palette-secondary:#FACC15; --palette-secondary-hover:#EAB308; --palette-secondary-soft:#FFF7CC; --palette-secondary-soft-text:#0F172A;
+ --palette-canvas:#F6F8F5; --palette-sidebar:#FFFFFF; --palette-surface:#FFFFFF; --palette-input:#EEF3EC; --palette-border:#DCE4DE;
+ --palette-text:#18211D; --palette-text-secondary:#66736C; --palette-text-muted:#929D96;
+ --palette-primary:#1677E8; --palette-primary-end:#125FC0; --palette-primary-hover:#0F5FC4; --palette-primary-soft:#E8F1FF; --palette-primary-soft-text:#125FC0; --palette-on-primary:#FFFFFF;
+ --palette-secondary:#087F78; --palette-secondary-hover:#06665F; --palette-secondary-soft:#D9F3EF; --palette-secondary-soft-text:#075E59;
+ --palette-tertiary:#A77B13; --palette-tertiary-hover:#89630D; --palette-tertiary-soft:#FFF3D2; --palette-tertiary-soft-text:#75540A;
  --palette-success:#15803D; --palette-danger:#DC2626; --palette-code-bg:#1E293B; --palette-code-text:#E2E8F0;
- --palette-shadow-brand:rgba(37,99,235,.22);
+ --palette-shadow-brand:rgba(22,119,232,.18);
 }
 html[data-theme="dark"][data-mode="dark"] {
  color-scheme:dark;
@@ -3933,7 +3934,6 @@ html[data-theme="dark"][data-mode="dark"] {
  --palette-tertiary:#DEBA4A; --palette-tertiary-hover:#F0D27A; --palette-tertiary-soft:rgba(222,186,74,.12); --palette-tertiary-soft-text:#F0D27A;
  --palette-success:#A7E6C0; --palette-danger:#EF4444; --palette-code-bg:#0C1211; --palette-code-text:#F5F7F6;
  --palette-shadow-brand:rgba(183,228,50,.24);
- --accent:var(--palette-primary); --accent-strong:var(--palette-primary-hover); --accent-tint:var(--palette-primary-soft);
 }
 html[data-mode] {
  --surface:var(--palette-surface); --card:var(--palette-surface); --surface-default:var(--palette-surface);
@@ -3948,12 +3948,12 @@ html[data-mode] {
  --primary-bg:var(--palette-primary); --primary-hover:var(--palette-primary-hover); --primary-soft:var(--palette-primary-soft); --primary-soft-text:var(--palette-primary-soft-text);
  --secondary-bg:var(--palette-secondary); --secondary-hover:var(--palette-secondary-hover); --secondary-soft:var(--palette-secondary-soft); --secondary-soft-text:var(--palette-secondary-soft-text);
  --theme-secondary:var(--palette-secondary); --theme-secondary-strong:var(--palette-secondary-soft-text);
- --theme-tertiary:var(--palette-secondary); --theme-tertiary-strong:var(--palette-secondary-soft-text);
- --theme-tint:var(--palette-primary-soft); --theme-secondary-tint:var(--palette-secondary-soft); --theme-tertiary-tint:var(--palette-secondary-soft);
- --theme-border:var(--palette-border); --theme-secondary-border:var(--palette-secondary); --theme-tertiary-border:var(--palette-secondary);
+ --theme-tertiary:var(--palette-tertiary); --theme-tertiary-strong:var(--palette-tertiary-soft-text);
+ --theme-tint:var(--palette-primary-soft); --theme-secondary-tint:var(--palette-secondary-soft); --theme-tertiary-tint:var(--palette-tertiary-soft);
+ --theme-border:var(--palette-border); --theme-secondary-border:var(--palette-secondary); --theme-tertiary-border:var(--palette-tertiary);
  --focus-ring:var(--palette-primary-end); --success:var(--palette-success); --success-tint:var(--palette-secondary-soft);
- --danger:var(--palette-danger); --danger-strong:var(--palette-danger); --danger-tint:var(--palette-secondary-soft);
- --warning:var(--palette-secondary); --warning-tint:var(--palette-secondary-soft);
+ --danger:var(--palette-danger); --danger-strong:var(--palette-danger); --danger-tint:color-mix(in srgb,var(--palette-danger) 10%,var(--palette-surface));
+ --warning:var(--palette-tertiary); --warning-tint:var(--palette-tertiary-soft);
 }
 html[data-mode] body,html[data-mode] :is(.admin-shell,.tutor-shell,.student-shell),html[data-mode] :is(.admin-content,.tutor-content,.student-content) {
  background:var(--palette-canvas); color:var(--palette-text);
@@ -3989,24 +3989,6 @@ html[data-mode] :is(.admin-content,.tutor-content,.student-content) :is(.mpin-ca
 html[data-mode] .workspace-logout-button { background:var(--danger-tint); border-color:var(--danger); color:var(--danger); }
 .workspace-theme-gem-button { display:none !important; }
 .workspace-theme-mode-button { color:var(--palette-primary-end,var(--accent)); }
-
-
-/* Student welcome hero — blue/navy and purple/deep-purple gradients */
-html[data-mode="light"] .student-content .student-dashboard-hero {
-  background: linear-gradient(120deg, #4B91F7 0%, #172554 100%);
-  color: #FFFFFF;
-}
-html[data-mode="dark"] .student-content .student-dashboard-hero {
-  background: linear-gradient(120deg, #8B70D8 0%, #241638 100%);
-  color: #FFFFFF;
-}
-html[data-mode] .student-content .student-dashboard-hero :is(h1,h2,strong) { color: #FFFFFF; }
-html[data-mode] .student-content .student-dashboard-hero :is(p,.student-dashboard-kicker,.student-dashboard-progress > span,.student-dashboard-progress small) { color: rgba(255,255,255,.88); }
-html[data-mode] .student-content .student-dashboard-hero .student-dashboard-primary {
-  background: #FFFFFF;
-  color: #172554;
-}
-html[data-mode="dark"] .student-content .student-dashboard-hero .student-dashboard-primary { color: #241638; }
 
 
 /* 2026-12-12 PlayHub-inspired workspace visual language.
@@ -4095,74 +4077,41 @@ html[data-mode="dark"] :is(.admin-topbar,.tutor-topbar,.student-topbar) {
 }
 
 
-/* FINAL OVERRIDE — Student hero must never inherit the yellow Secondary token.
-   Keep this after every legacy/theme layer so only the requested endpoints win. */
-html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero {
-  background:linear-gradient(120deg,#4B91F7 0%,#172554 100%) !important;
-  background-color:#172554 !important;
-  color:#FFFFFF !important;
+/* Student hero follows the same semantic palette as every other workspace.
+   Keep the content structure; only surfaces, text, progress, and CTA colors change. */
+html[data-theme][data-mode] body .student-content .student-dashboard-hero {
+  background:var(--palette-surface) !important;
+  background-color:var(--palette-surface) !important;
+  border:1px solid var(--palette-border);
+  color:var(--palette-text) !important;
+  box-shadow:0 14px 30px var(--palette-shadow-brand);
 }
-html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero {
-  background:linear-gradient(120deg,#8B70D8 0%,#241638 100%) !important;
-  background-color:#241638 !important;
-  color:#FFFFFF !important;
+html[data-theme][data-mode] body .student-content .student-dashboard-hero :is(h1,h2,strong,p,small,.student-dashboard-kicker,.student-dashboard-progress > span) {
+  color:var(--palette-text) !important;
 }
-html[data-theme][data-mode] body .student-content .student-dashboard-hero :is(h1,h2,strong,p,small,.student-dashboard-kicker) {
-  color:rgba(255,255,255,.92) !important;
+html[data-theme][data-mode] body .student-content .student-dashboard-progress {
+  position:relative;
+  isolation:isolate;
+  background:var(--palette-input) !important;
+  border:1px solid var(--palette-border) !important;
+  border-radius:18px;
+  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--palette-text) 5%,transparent);
+}
+html[data-theme][data-mode] body .student-content .student-dashboard-progress :is(.v6-progress,.v6-progress-header,.v6-progress-label,.v6-progress-value) {
+  color:var(--palette-text) !important;
+}
+html[data-theme][data-mode] body .student-content .student-dashboard-progress :is(.v6-progress-track,.student-dashboard-progress-track) {
+  background:var(--palette-border) !important;
+  border-color:var(--palette-border) !important;
+}
+html[data-theme][data-mode] body .student-content .student-dashboard-progress :is(.v6-progress-fill,.student-dashboard-progress-track span) {
+  background:var(--palette-primary) !important;
 }
 html[data-theme][data-mode] body .student-content .student-dashboard-hero .student-dashboard-primary {
-  background:#FFFFFF !important;
-  border-color:#FFFFFF !important;
-  color:#172554 !important;
+  background:var(--palette-primary) !important;
+  border-color:var(--palette-primary) !important;
+  color:var(--palette-on-primary) !important;
 }
-
-
-/* Student dashboard visual correction — 2026-12-12.
-   Keep this final layer scoped to the Student dashboard and keyed to the
-   active two-mode attribute so legacy theme selectors cannot override it. */
-html[data-mode="light"] body .student-content .student-dashboard-hero {
-  background: linear-gradient(120deg, #4B91F7 0%, #172554 100%) !important;
-  background-color: #172554 !important;
-  color: #FFFFFF !important;
-}
-html[data-mode="dark"] body .student-content .student-dashboard-hero {
-  background: linear-gradient(120deg, #8B70D8 0%, #241638 100%) !important;
-  background-color: #241638 !important;
-  color: #FFFFFF !important;
-}
-html[data-mode] body .student-content .student-dashboard-hero :is(h1, h2, strong, p, small, .student-dashboard-kicker, .student-dashboard-progress > span) {
-  color: rgba(255, 255, 255, .94) !important;
-}
-html[data-mode] body .student-content .student-dashboard-progress {
-  position: relative;
-  isolation: isolate;
-  background: rgba(255, 255, 255, .13) !important;
-  border: 1px solid rgba(255, 255, 255, .34) !important;
-  border-radius: 18px;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16), 0 10px 28px rgba(15, 23, 42, .12);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
-  backdrop-filter: blur(16px) saturate(135%);
-}
-html[data-mode] body .student-content .student-dashboard-progress :is(.v6-progress, .v6-progress-header, .v6-progress-label, .v6-progress-value) {
-  color: rgba(255, 255, 255, .92) !important;
-}
-html[data-mode] body .student-content .student-dashboard-progress :is(.v6-progress-track, .student-dashboard-progress-track) {
-  background: rgba(255, 255, 255, .22) !important;
-  border-color: rgba(255, 255, 255, .24) !important;
-}
-html[data-mode] body .student-content .student-dashboard-progress :is(.v6-progress-fill, .student-dashboard-progress-track span) {
-  background: #FFFFFF !important;
-}
-html[data-mode] body .student-content .student-dashboard-hero .student-dashboard-primary {
-  background: #FFFFFF !important;
-  border-color: #FFFFFF !important;
-  color: #172554 !important;
-}
-html[data-mode="dark"] body .student-content .student-dashboard-hero .student-dashboard-primary {
-  color: #241638 !important;
-}
-
-
 /* Staff topic preview — read-only curriculum inspection surface. */
 .staff-topic-preview-page { max-width: 1040px; padding-bottom: 48px; }
 .staff-topic-preview-header { margin: 22px 0 24px; }
