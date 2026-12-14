@@ -1,3 +1,12 @@
+## Student hero fill dan kontras progress card — 2026-12-14
+
+- Light Mode: fill hero `#3B82F6` (biru), seluruh copy hero dan teks progress card putih. Progress card memakai permukaan gelap transparan, track putih transparan, dan fill putih.
+- Dark Mode: fill hero `#84CC16` (lime), seluruh copy hero dan teks progress card `#172033`. Progress card memakai permukaan gelap transparan; track hijau gelap transparan dan fill `#365314`.
+- CTA juga memakai pasangan warna kontras: Light putih dengan teks biru tua; Dark `#172033` dengan teks putih.
+- Cakupan hanya Student dashboard welcome hero dan progress card. Jangan mengubah isi/data progres, layout, navigasi, atau perilaku tema.
+- Regresi E2E/visual wajib memeriksa `/student` dalam Light dan Dark, termasuk kicker, greeting, deskripsi, label "Progres kamu", angka persen, label "Progres topik selesai", track/fill, dan CTA. Pastikan teks progress card terbaca, termasuk saat nilai 0%.
+- Jangan menggunakan assertion warna teks putih untuk Dark Mode atau teks gelap untuk Light Mode; verifikasi pasangan warna sesuai mode di atas.
+
 ## 2026-12-14 — Kontrak topbar Student dan acuan E2E (preview)
 
 - **Desktop/laptop (>760px):** wordmark Student tetap berada di sidebar. Topbar kanan menampilkan urutan `Belajar · Praktik · Berkarya`, lalu tombol Light/Dark Mode.
