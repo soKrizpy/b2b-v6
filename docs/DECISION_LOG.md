@@ -353,3 +353,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 **Keputusan/perbaikan:** Tambahkan logout eksplisit setelah preflight Tutor dan sebelum login Admin. Commit: `8825d293eb6eb85fed28236a41808561da11fa60`.
 
 **Verifikasi:** Menunggu CI baru. Validate/unit/migration-smoke sebelumnya lulus; build dilewati. Tidak ada deploy/build manual, perubahan Production/main, atau mutasi database.
+
+
+## 2026-12-14 — E2E Joni harus idempotent terhadap topik yang sudah dirilis
+
+**Temuan CI #526:** E2E mencapai halaman Admin, tetapi semua baris topik Joni yang tersedia sudah berstatus terbuka sehingga tombol `Buka Topik` tidak ada. Data uji telah berubah karena percobaan sebelumnya.
+
+**Keputusan:** Jangan reset atau mengunci ulang topik Joni. Test menggunakan topik terbit yang tersedia. Jika masih terkunci, interaksi UI Admin diuji. Jika sudah terbuka, Admin release API dipanggil ulang secara idempotent untuk memverifikasi sumber `admin_release`, lalu status diverifikasi setelah reload. Perubahan test: `a4fc83a09e7e6fe162791402ccfad276d1861e9d`.
+
+**Verifikasi:** CI berikutnya menunggu. Build/deploy manual tidak dijalankan; main/Production dan Supabase tidak disentuh.
