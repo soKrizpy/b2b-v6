@@ -2469,3 +2469,7 @@ Admin can open any published topic within a student's active module from **Kelol
 - Test sebelumnya mengharuskan tombol `Buka Topik` tersedia. Itu tidak idempotent terhadap data uji Joni yang mungkin sudah dirilis pada percobaan sebelumnya.
 - Perbaikan commit `a4fc83a09e7e6fe162791402ccfad276d1861e9d`: pilih topik terbit yang tersedia; bila masih terkunci gunakan UI Admin, bila sudah terbuka jangan reset data/progres dan panggil Admin release API secara idempotent untuk memastikan sumber `admin_release` tercatat. Tetap verifikasi status terbuka dan lanjutkan ke Workspace.
 - Status CI setelah perubahan: menunggu. Tidak ada build/deploy manual, perubahan main/Production, atau mutasi Supabase.
+
+
+### E2E status — 2026-12-14
+CI #530: typecheck, unit tests, dan migration-smoke lulus; Production build dilewati; E2E menemukan strict-mode violation karena selector Quest Map cocok dengan dua tautan (kartu peta dan baris daftar modul). Selector test diperketat ke kartu `.quest-topic-card`. Menunggu CI berikutnya; tidak ada build/deploy manual atau perubahan Production.

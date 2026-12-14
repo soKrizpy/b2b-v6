@@ -2517,3 +2517,10 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Interpretasi: akun Joni sudah memiliki topik terbit yang dirilis pada run sebelumnya (atau oleh Tutor). Ini bukan bukti endpoint Admin rusak. Jangan reset/unrelease data Joni hanya untuk membuat test hijau.
 - Fix commit `a4fc83a09e7e6fe162791402ccfad276d1861e9d`: pilih configured topic jika ada, selain itu topik pertama; jika locked, test UI Admin; jika sudah released, assert status dan panggil endpoint Admin release secara idempotent agar `admin_release` tetap diuji tanpa mengubah progress atau mengunci ulang. Reload lalu assert status tetap terbuka. Lanjutkan Tutor release dan validasi Workspace.
 - Menunggu CI. Tidak menjalankan build/deploy manual; tidak menyentuh main, Production, Supabase, atau siswa lain.
+
+
+## 2026-12-14 — Koreksi locator Quest Map pada E2E
+
+- CI #530 membuktikan topik Admin release tampil pada Quest Map, tetapi Playwright locator generik menemukan dua tautan identik: kartu Quest Map dan baris daftar modul. Strict-mode violation membuat assertion gagal meskipun akses terlihat.
+- Locator diperketat ke `a.quest-topic-card[href=...]` agar assertion memverifikasi kartu Quest Map yang dimaksud, bukan menghitung link duplikat dari daftar modul. Ini koreksi selector test, bukan perubahan perilaku aplikasi atau otorisasi.
+- CI #530: validate/typecheck, unit tests, dan migration-smoke PASS; E2E FAIL hanya pada selector ganda. Production build dilewati. Menunggu CI setelah koreksi; tidak ada build/deploy manual, Supabase mutation, main, atau Production.

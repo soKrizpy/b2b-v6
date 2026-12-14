@@ -362,3 +362,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 **Keputusan:** Jangan reset atau mengunci ulang topik Joni. Test menggunakan topik terbit yang tersedia. Jika masih terkunci, interaksi UI Admin diuji. Jika sudah terbuka, Admin release API dipanggil ulang secara idempotent untuk memverifikasi sumber `admin_release`, lalu status diverifikasi setelah reload. Perubahan test: `a4fc83a09e7e6fe162791402ccfad276d1861e9d`.
 
 **Verifikasi:** CI berikutnya menunggu. Build/deploy manual tidak dijalankan; main/Production dan Supabase tidak disentuh.
+
+
+## 2026-12-14 — Koreksi locator Quest Map pada E2E
+
+- CI #530 membuktikan topik Admin release tampil pada Quest Map, tetapi Playwright locator generik menemukan dua tautan identik: kartu Quest Map dan baris daftar modul. Strict-mode violation membuat assertion gagal meskipun akses terlihat.
+- Locator diperketat ke `a.quest-topic-card[href=...]` agar assertion memverifikasi kartu Quest Map yang dimaksud, bukan menghitung link duplikat dari daftar modul. Ini koreksi selector test, bukan perubahan perilaku aplikasi atau otorisasi.
+- CI #530: validate/typecheck, unit tests, dan migration-smoke PASS; E2E FAIL hanya pada selector ganda. Production build dilewati. Menunggu CI setelah koreksi; tidak ada build/deploy manual, Supabase mutation, main, atau Production.

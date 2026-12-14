@@ -250,7 +250,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     // Quest Map must expose the exact topic just released by Admin.
     const topicPath = `/student/lessons/${adminReleasedTopicId}`;
-    const releasedTopicLink = page.locator(`a[href="${topicPath}"]`);
+    const releasedTopicLink = page.locator(`a.quest-topic-card[href="${topicPath}"]`);
     await expect(releasedTopicLink, `Quest Map Joni harus menampilkan topik Admin release (${adminReleasedTopicId})`).toBeVisible();
     const topicId = adminReleasedTopicId!;
 
