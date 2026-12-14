@@ -4077,41 +4077,6 @@ html[data-mode="dark"] :is(.admin-topbar,.tutor-topbar,.student-topbar) {
 }
 
 
-/* Student hero follows the same semantic palette as every other workspace.
-   Keep the content structure; only surfaces, text, progress, and CTA colors change. */
-html[data-theme][data-mode] body .student-content .student-dashboard-hero {
-  background:var(--palette-surface) !important;
-  background-color:var(--palette-surface) !important;
-  border:1px solid var(--palette-border);
-  color:var(--palette-text) !important;
-  box-shadow:0 14px 30px var(--palette-shadow-brand);
-}
-html[data-theme][data-mode] body .student-content .student-dashboard-hero :is(h1,h2,strong,p,small,.student-dashboard-kicker,.student-dashboard-progress > span) {
-  color:var(--palette-text) !important;
-}
-html[data-theme][data-mode] body .student-content .student-dashboard-progress {
-  position:relative;
-  isolation:isolate;
-  background:var(--palette-input) !important;
-  border:1px solid var(--palette-border) !important;
-  border-radius:18px;
-  box-shadow:inset 0 1px 0 color-mix(in srgb,var(--palette-text) 5%,transparent);
-}
-html[data-theme][data-mode] body .student-content .student-dashboard-progress :is(.v6-progress,.v6-progress-header,.v6-progress-label,.v6-progress-value) {
-  color:var(--palette-text) !important;
-}
-html[data-theme][data-mode] body .student-content .student-dashboard-progress :is(.v6-progress-track,.student-dashboard-progress-track) {
-  background:var(--palette-border) !important;
-  border-color:var(--palette-border) !important;
-}
-html[data-theme][data-mode] body .student-content .student-dashboard-progress :is(.v6-progress-fill,.student-dashboard-progress-track span) {
-  background:var(--palette-primary) !important;
-}
-html[data-theme][data-mode] body .student-content .student-dashboard-hero .student-dashboard-primary {
-  background:var(--palette-primary) !important;
-  border-color:var(--palette-primary) !important;
-  color:var(--palette-on-primary) !important;
-}
 /* Staff topic preview — read-only curriculum inspection surface. */
 .staff-topic-preview-page { max-width: 1040px; padding-bottom: 48px; }
 .staff-topic-preview-header { margin: 22px 0 24px; }
@@ -4658,62 +4623,75 @@ html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
   }
 }
 
-/* Student welcome hero: blue in Light, lime in Dark, with explicit contrast for progress. */
-html[data-mode="light"] .student-content .student-dashboard-hero {
+/* Student dashboard hero: one authoritative, mode-specific color contract.
+   Legacy palette overrides were removed above to prevent competing !important rules. */
+html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero {
   background:#3B82F6 !important;
+  background-color:#3B82F6 !important;
   background-image:none !important;
   color:#FFFFFF !important;
   border-color:rgba(30,64,175,.22) !important;
 }
-html[data-mode="light"] .student-content .student-dashboard-hero :is(h1,h2,p,strong,small,.student-dashboard-kicker,.student-dashboard-progress-label,.student-dashboard-progress > span) {
+html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero :is(h1,h2,p,strong,small,.student-dashboard-kicker,.student-dashboard-progress-label,.student-dashboard-progress > span,.v6-progress,.v6-progress-header,.v6-progress-label,.v6-progress-value) {
   color:#FFFFFF !important;
 }
-html[data-mode="light"] .student-content .student-dashboard-progress {
+html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .student-dashboard-progress {
   background:rgba(15,23,42,.16) !important;
+  background-color:rgba(15,23,42,.16) !important;
   border:1px solid rgba(255,255,255,.36) !important;
   color:#FFFFFF !important;
 }
-html[data-mode="light"] .student-content .student-dashboard-progress-track,
-html[data-mode="light"] .student-content .student-dashboard-progress :is(.v6-progress-track,.student-dashboard-progress-track) {
+html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .v6-progress-track {
   background:rgba(255,255,255,.24) !important;
   border-color:rgba(255,255,255,.48) !important;
 }
-html[data-mode="light"] .student-content .student-dashboard-progress-track span,
-html[data-mode="light"] .student-content .student-dashboard-progress :is(.v6-progress-fill,.student-dashboard-progress-track span) {
+html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .v6-progress-fill {
   background:#FFFFFF !important;
 }
-html[data-mode="light"] .student-content .student-dashboard-hero .student-dashboard-primary {
+html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .student-dashboard-progress-track {
+  background:rgba(255,255,255,.24) !important;
+}
+html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .student-dashboard-progress-track span {
+  background:#FFFFFF !important;
+}
+html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .student-dashboard-primary {
   background:#FFFFFF !important;
   border-color:#FFFFFF !important;
   color:#1E40AF !important;
 }
 
-html[data-mode="dark"] .student-content .student-dashboard-hero {
+html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero {
   background:#84CC16 !important;
+  background-color:#84CC16 !important;
   background-image:none !important;
   color:#172033 !important;
   border-color:rgba(54,83,20,.28) !important;
   box-shadow:0 14px 30px rgba(132,204,22,.14) !important;
 }
-html[data-mode="dark"] .student-content .student-dashboard-hero :is(h1,h2,p,strong,small,.student-dashboard-kicker,.student-dashboard-progress-label,.student-dashboard-progress > span) {
+html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero :is(h1,h2,p,strong,small,.student-dashboard-kicker,.student-dashboard-progress-label,.student-dashboard-progress > span,.v6-progress,.v6-progress-header,.v6-progress-label,.v6-progress-value) {
   color:#172033 !important;
 }
-html[data-mode="dark"] .student-content .student-dashboard-progress {
+html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero .student-dashboard-progress {
   background:rgba(15,23,42,.10) !important;
+  background-color:rgba(15,23,42,.10) !important;
   border:1px solid rgba(54,83,20,.28) !important;
   color:#172033 !important;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.18) !important;
 }
-html[data-mode="dark"] .student-content .student-dashboard-progress-track,
-html[data-mode="dark"] .student-content .student-dashboard-progress :is(.v6-progress-track,.student-dashboard-progress-track) {
+html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero .v6-progress-track {
   background:rgba(54,83,20,.20) !important;
   border-color:rgba(54,83,20,.32) !important;
 }
-html[data-mode="dark"] .student-content .student-dashboard-progress-track span,
-html[data-mode="dark"] .student-content .student-dashboard-progress :is(.v6-progress-fill,.student-dashboard-progress-track span) {
+html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero .v6-progress-fill {
   background:#365314 !important;
 }
-html[data-mode="dark"] .student-content .student-dashboard-hero .student-dashboard-primary {
+html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero .student-dashboard-progress-track {
+  background:rgba(54,83,20,.20) !important;
+}
+html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero .student-dashboard-progress-track span {
+  background:#365314 !important;
+}
+html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero .student-dashboard-primary {
   background:#172033 !important;
   border-color:#172033 !important;
   color:#FFFFFF !important;
