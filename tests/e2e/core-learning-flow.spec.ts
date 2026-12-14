@@ -386,8 +386,9 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
           await firstOption.check();
           await page.getByRole("button", { name: "Kirim Jawaban" }).click();
           const continueButton = page.getByRole("button", {
-            name: /Lanjut ke pertanyaan berikutnya →|Lihat penyelesaian Quiz →/,
+            name: /Lanjut ke pertanyaan berikutnya →|Lihat penyelesaian Kuis →/,
           });
+          await expect(continueButton).toBeVisible({ timeout: 15_000 });
           await continueButton.click();
           continue;
         }
