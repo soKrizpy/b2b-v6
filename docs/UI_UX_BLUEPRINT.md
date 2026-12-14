@@ -213,3 +213,10 @@ Nilai data yang disimpan (misalnya status "Quiz tersedia" atau kunci kriteria `p
 - Cakupan hanya permukaan dan warna Student welcome hero/progress card. Jangan mengubah struktur, ukuran, data progres, navigasi, atau implementasi Light/Dark switch.
 - E2E/visual regression: buka `/student` pada Light dan Dark; verifikasi hero fill, seluruh copy, progress card labels/value, progress track/fill, dan CTA. Uji nilai progres 0% serta nilai non-zero bila fixture tersedia. Jangan menyatakan lolos hanya dari keberadaan elemen; pastikan warna/kontras per mode sesuai kontrak.
 
+
+
+### Implementasi dan regresi CSS — 2026-12-14
+- Hapus aturan legacy hero/progress yang memaksa palette surface dengan `!important`; jangan menambahkan override tandingan baru di lokasi acak.
+- Satu blok final menjadi sumber kebenaran warna per mode dan menggunakan scope `html[data-theme][data-mode] body .student-content .student-dashboard-hero` agar cascade tidak dikalahkan aturan lama.
+- E2E wajib memeriksa nilai `getComputedStyle()` pada Light dan Dark untuk hero, judul, progress card, label, detail, track, dan fill; keberadaan elemen saja tidak cukup.
+- Setelah memeriksa kedua mode, kembalikan tampilan ke Light sebelum screenshot responsif.
