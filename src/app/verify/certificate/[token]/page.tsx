@@ -4,7 +4,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 export const metadata = {
-  title: "Verifikasi Sertifikat | Bits2Bytes",
+  title: "Verifikasi Sertifikat | bits2bytes",
   robots: { index: false, follow: false },
 };
 
@@ -41,9 +41,9 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
   return (
     <main className="page" style={{ maxWidth: 760, margin: "0 auto", padding: "32px 18px" }}>
       <section className="admin-meeting-card">
-        <p className="mpin-eyebrow">BITS2BYTES · VERIFIKASI SERTIFIKAT</p>
+        <p className="mpin-eyebrow"><span className="site-wordmark">bits<span className="site-brand-accent">2</span>bytes</span> · VERIFIKASI SERTIFIKAT</p>
         <h1 style={{ margin: "8px 0 4px" }}>Sertifikat Valid</h1>
-        <p>Sertifikat ini tercatat dalam sistem Bits2Bytes.</p>
+        <p>Sertifikat ini tercatat dalam sistem bits2bytes.</p>
         <div className="admin-billing-totals">
           <div><span>Nomor sertifikat</span><strong>{certificate.certificate_number}</strong></div>
           <div><span>Nama penerima</span><strong>{profileResult.data?.full_name?.trim() || "Nama belum tersedia"}</strong></div>
@@ -55,7 +55,7 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
           <div><span>Predikat</span><strong>{tierLabel(certificate.tier)}</strong></div>
           <div><span>Tanggal terbit</span><strong>{dateLabel(certificate.issued_at)}</strong></div>
         </div>
-        <p style={{ marginBottom: 0, color: "#64748b", fontSize: 13 }}>Verifikasi dilakukan langsung terhadap catatan sertifikat Bits2Bytes. Data akun dan informasi internal siswa tidak ditampilkan.</p>
+        <p style={{ marginBottom: 0, color: "#64748b", fontSize: 13 }}>Verifikasi dilakukan langsung terhadap catatan sertifikat bits2bytes. Data akun dan informasi internal siswa tidak ditampilkan.</p>
       </section>
     </main>
   );
