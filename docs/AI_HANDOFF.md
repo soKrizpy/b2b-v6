@@ -2509,3 +2509,11 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Root cause: `src/app/page.tsx` memeriksa sesi staff aktif dan redirect ke dashboard role yang sedang login sebelum merender LoginTabs. Query `?tab=staff` tidak mengalahkan sesi aktif.
 - Fix: commit `8825d293eb6eb85fed28236a41808561da11fa60`, tambahkan `await signOutViaBrowser(page)` setelah mengekstrak `releaseMeetingId` dan `joniStudentId`, sebelum login Admin.
 - Next: periksa CI pada commit ini. Bila E2E melewati login Admin, lanjutkan membaca kegagalan berikutnya; jangan menganggap alur Admin/Tutor/Workspace lulus sebelum bukti CI. Tetap tidak menjalankan build/deploy manual, tidak mengubah main/Production/Supabase.
+
+
+## 2026-12-14 — E2E #526: Joni tidak memiliki topik terkunci
+
+- CI #526 (`49186334378`): validate/typecheck/unit PASS, migration-smoke PASS, production build SKIPPED, E2E FAIL pada pemilihan topik Admin karena `.admin-student-module-row` tanpa tombol `Buka Topik`.
+- Interpretasi: akun Joni sudah memiliki topik terbit yang dirilis pada run sebelumnya (atau oleh Tutor). Ini bukan bukti endpoint Admin rusak. Jangan reset/unrelease data Joni hanya untuk membuat test hijau.
+- Fix commit `a4fc83a09e7e6fe162791402ccfad276d1861e9d`: pilih configured topic jika ada, selain itu topik pertama; jika locked, test UI Admin; jika sudah released, assert status dan panggil endpoint Admin release secara idempotent agar `admin_release` tetap diuji tanpa mengubah progress atau mengunci ulang. Reload lalu assert status tetap terbuka. Lanjutkan Tutor release dan validasi Workspace.
+- Menunggu CI. Tidak menjalankan build/deploy manual; tidak menyentuh main, Production, Supabase, atau siswa lain.
