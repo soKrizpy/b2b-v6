@@ -4492,3 +4492,18 @@ html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
   .student-topbar-identity .student-topbar-divider,
   .student-topbar-identity .student-topbar-title { display:none; }
 }
+
+
+/* Student wordmark refinement: remove the old B2 tile and accent only the numeral. */
+.student-sidebar-brand .student-brand-mark,
+.student-mobile-brand .student-brand-mark { display:none !important; }
+.student-brand-accent { color:#84cc16 !important; }
+.student-sidebar-brand-divider {
+  display:block;
+  width:auto;
+  height:0;
+  flex:none;
+  margin:0 8px 18px;
+  border:0;
+  border-top:1px solid var(--palette-border);
+}
