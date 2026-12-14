@@ -34,9 +34,11 @@ export default function StudentShell({ children }: Readonly<{ children: React.Re
               
               <span className="student-brand-copy"><strong>bits<span className="student-brand-accent">2</span>bytes</strong></span>
             </Link>
+          </div>
+          <div className="workspace-topbar-tools">
+            <span>Belajar · Praktik · Berkarya</span>
             <ThemeSwitcher />
           </div>
-          <div className="workspace-topbar-tools"><span>Belajar · Praktik · Berkarya</span></div>
         </header>
         <div id="main-content" className="student-content" tabIndex={-1}>{children}</div>
       </div>
