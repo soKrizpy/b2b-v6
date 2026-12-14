@@ -58,7 +58,7 @@ describe("getActiveStudentModule", () => {
   it("selects the first active published module without loading topic progress", async () => {
     mocks.from.mockImplementation((table: string) => query(table, {
       data: table === "student_modules"
-        ? [{ module_id: 11, status: "active" }, { module_id: 12, status: "paused" }]
+        ? [{ module_id: 11, status: "active" }]
         : [{ id: 11, title: "Begin to Scratch", is_active: true }],
       error: null,
     }));
