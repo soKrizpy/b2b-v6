@@ -18,6 +18,11 @@ type SupabaseAdminEnvironment = {
  * operations. Never import this module from a Client Component or expose the
  * returned client to browser code.
  *
+ * SUPABASE_SECRET_KEY is the preferred modern key. The legacy
+ * SUPABASE_SERVICE_ROLE_KEY remains a fallback for older environments and CI.
+ * When both are configured, prefer the modern key instead of failing every
+ * privileged server request during an additive key migration.
+ *
  * This factory intentionally does not cache a client across requests.
  */
 export function createSupabaseAdminClient(
@@ -30,15 +35,8 @@ export function createSupabaseAdminClient(
 
   const secretKey = sanitizeEnvValue(env.SUPABASE_SECRET_KEY);
   const legacyServiceRoleKey = sanitizeEnvValue(env.SUPABASE_SERVICE_ROLE_KEY);
-
-  if (secretKey && legacyServiceRoleKey) {
-    throw new SupabaseConfigError(
-      "Configure only one server-side Supabase key.",
-      "AMBIGUOUS_SERVER_KEY",
-    );
-  }
-
   const key = secretKey || legacyServiceRoleKey;
+
   if (!key) {
     throw new SupabaseConfigError(
       "Server-side Supabase key is not configured.",
