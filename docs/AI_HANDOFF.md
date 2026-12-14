@@ -1,3 +1,17 @@
+## 2026-12-14 — Current release handoff (authoritative; supersedes older pending checkpoints)
+
+- **Active repository:** soKrizpy/b2b-v6. The older bits2bytes-v5 repository is not the current Vercel deployment source.
+- **Branch sync:** PR #10 merged the latest main Supabase server-key precedence fix into preview. Sync commit: fa365374b08b755ea3b8f7554b44253b83f3105d.
+- **Preview deployment:** READY on the exact sync commit at https://bits2bytes-git-preview-sokrizpys-projects.vercel.app.
+- **CI:** GitHub Actions run #596 (49335777250) on fa365374b08b755ea3b8f7554b44253b83f3105d — validate PASS, Playwright E2E PASS, migration-smoke PASS.
+- **Release PR:** #11, preview → main. Documentation updates in this checkpoint will advance the PR head; re-check CI and the READY Preview deployment for the new exact head before merging.
+- **Included application work:** Student hero fill/contrast and progress-card readability; Student topbar tagline/theme-control order; shared responsive workspace navigation; lighter active-module lookup and one detailed progress load on Student home; main's SUPABASE_SECRET_KEY precedence fix with legacy service-role fallback.
+- **Safety:** no live Supabase migration/schema/data change, Auth/MPIN change, student-data mutation outside the configured dummy E2E flow, Vercel relink, or domain change.
+- **Owner authorization:** the owner explicitly approved this release to main and Production on 2026-12-14, conditional on exact-head CI and Preview passing. This supersedes earlier dated notes that prohibited build/deploy/merge for their own checkpoints, for this release only. It is not blanket approval for later releases or database operations.
+- **Historical note handling:** older E2E failures and pending deployment notes below remain as an audit trail. Their status is superseded by run #596 for the exact commit above; do not delete them or quote them as current blockers.
+
+---
+
 ## 2026-12-14 — Approved two-mode Blue/Lime palette (preview)
 
 - Active repo: `soKrizpy/b2b-v6`, branch `preview`.

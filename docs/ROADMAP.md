@@ -1,3 +1,16 @@
+## 2026-12-14 — Current v6 release checkpoint (authoritative)
+
+- Active repository: soKrizpy/b2b-v6. Development branch: preview; production branch: main. The v5 repository is historical for the current Vercel project.
+- Current Preview application baseline fa365374b08b755ea3b8f7554b44253b83f3105d is READY. GitHub Actions run #596 passed validate, Playwright E2E, and migration-smoke on that exact commit.
+- Student dashboard polish in this checkpoint: blue Light hero, lime Dark hero, readable progress card, stable tagline/theme-control placement, and responsive workspace navigation.
+- Student home performance: active-module lookup is lightweight and detailed progress is loaded once; the full enrolled-module helper remains for pages that require all modules.
+- Latest main Supabase server-key precedence fix is synchronized into preview. No live Supabase migration/data change, Auth/MPIN change, or student-data mutation is included in this release.
+- Release PR #11 targets main. The documentation commit will update its head; verify CI and Preview for the final exact PR head before merging.
+- Owner authorization dated 2026-12-14 covers this one release and its Production promotion only. Earlier dated "pending" and "do not deploy/merge" notes remain historical records and are superseded for this release only.
+- Do not infer a roadmap stage percentage from this release checkpoint; stage completion still follows its own acceptance criteria.
+
+---
+
 ## 2026-12-14 — Owner-approved Light Blue / Dark Lime palette (preview)
 
 - Light Mode primary is Blue `#1677E8`; secondary Teal `#087F78`; achievement Gold `#A77B13`.

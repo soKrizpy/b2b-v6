@@ -81,3 +81,22 @@ Rules:
 - All role workspaces consume semantic palette tokens; do not hardcode role-specific accent colors.
 - Student hero, progress fill, and primary CTA follow the active mode's semantic Primary/On-Primary pair. Hero content remains readable on the neutral Surface.
 - Keep geometry, navigation, role permissions, learning logic, and data unchanged when adjusting palette tokens.
+
+
+## 6. Student hero-specific visual contract (2026-12-14)
+
+The Student welcome hero intentionally uses a stronger, role-specific fill than the general semantic Primary token. This is an approved component-level exception, not a replacement for the workspace palette above.
+
+| Element | Light Mode | Dark Mode |
+|---|---|---|
+| Hero fill | #3B82F6 (blue) | #84CC16 (lime) |
+| Hero copy | #FFFFFF | #172033 |
+| Progress-card copy | #FFFFFF | #172033 |
+| Progress track | translucent white | translucent dark green |
+| Progress fill | #FFFFFF | #365314 |
+| Primary CTA | white surface with dark-blue text | #172033 surface with white text |
+
+- Preserve readable progress labels and percentage when progress is 0%.
+- Keep the hero and progress card visually coordinated; do not let an older high-specificity rule override these mode-specific styles.
+- Do not replace these hero fills with the general Primary token values unless the owner approves a new visual direction.
+- The gemstone selector is retired; production theme selection remains Light/Dark only.

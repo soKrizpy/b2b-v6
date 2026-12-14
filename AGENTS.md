@@ -62,3 +62,11 @@ Use clear Indonesian for user-facing explanations. Be concise but specific. Do n
 - For user-visible or cross-role behavior changes, add/update and run the relevant Playwright E2E scenarios; run `npm run test:e2e` where the configured environment permits.
 - Check GitHub Actions for the exact latest `preview` commit. Report PASS/FAIL/SKIPPED/BLOCKED honestly; missing secrets do not turn skipped authenticated tests into a pass.
 - Do not declare work complete/release-ready while relevant E2E is failing or its skipped/blocked status is undisclosed. Follow the full test and reporting policy in the linked document.
+
+
+## Current repository authority and supersession — 2026-12-14
+- The active application repository is soKrizpy/b2b-v6. The older bits2bytes-v5 repository is historical and must not be used as the deployment source for the current Vercel project.
+- Preserve the existing Vercel project bits2bytes, its linkage to soKrizpy/b2b-v6, the production domain https://bits2bytes.vercel.app, and the existing Supabase project ref enfqoofluceqrlcjemfu.
+- The current production workspace supports Light and Dark only. Four-gemstone/violet directions in older notes are historical and superseded by docs/v6/DESIGN-SYSTEM.md.
+- Owner authorization on 2026-12-14 is scoped only to release PR #11 (preview to main) and its resulting Production promotion after the exact PR-head CI and Preview deployment are verified. This does not authorize future releases, Vercel relinking, Supabase changes, Auth/MPIN changes, or student-data mutations.
+- Older no-merge/no-deploy notes in dated handoffs remain historical records. They do not block this one explicitly approved release, but remain the default rule for all future releases unless the owner approves again.

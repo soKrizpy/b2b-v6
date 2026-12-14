@@ -88,3 +88,12 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
 - The test must submit the report (not silently skip submission when the button is disabled) before asserting Parent Hub visibility.
 - Stage 3 isolated reports store `topic_id`; do not query denormalized `topic` or `session_date` columns from `stage3_test_session_reports`. Resolve the title with the `topics(title)` foreign-key relation and display the submitted timestamp from `submitted_at`.
 - Keep the operational `session_reports` select contract separate. Do not change schema or migrate production data to fix a read-query mismatch.
+
+
+## 6. Student home active-module query optimization — 2026-12-14
+
+- The Student home route now resolves only the active enrollment/module first, rather than loading every assigned module and all progress groups before loading active-module details again.
+- Detailed progress for the active module is loaded once through the existing topic-list path.
+- Keep the all-enrolled-modules helper for views that explicitly need every assigned module and each module's progress.
+- This is a query-work reduction, not a claim of a specific millisecond improvement. Record new timing numbers only from a measured trace with the route, commit, and deployment identified.
+- No authentication, authorization, progress calculation, schedule, or Supabase data contract was changed by this optimization.

@@ -1,3 +1,36 @@
+# Bits2Bytes v6 — Current Project Authority
+
+> **Updated:** 2026-12-14. This block is the current release/source-of-truth summary. Dated notes below it are historical work records unless explicitly reaffirmed here.
+
+## Active repository and infrastructure
+- **Active application repository:** soKrizpy/b2b-v6. The older soKrizpy/bits2bytes-v5 repository is historical and is not the source for the current Vercel project.
+- **Branches:** main is the stable/production branch; preview is the only development/release-candidate branch.
+- **Existing Vercel project:** bits2bytes, linked to soKrizpy/b2b-v6. Preserve https://bits2bytes.vercel.app and the existing project linkage.
+- **Existing Supabase project:** enfqoofluceqrlcjemfu. No new project, relink, domain change, or database replacement is authorized.
+
+## Current release checkpoint — 2026-12-14
+- Preview application baseline: fa365374b08b755ea3b8f7554b44253b83f3105d.
+- Preview deployment: READY for that exact commit; the preview alias is https://bits2bytes-git-preview-sokrizpys-projects.vercel.app.
+- GitHub Actions run #596 (49335777250) on that exact commit: validate PASS, Playwright E2E PASS, migration-smoke PASS.
+- Vercel Preview build: READY. The production branch remains on its previous main commit until the release PR is merged.
+- Release PR: #11, preview → main. Re-run verification after documentation updates and merge only when the PR head SHA has matching green CI and a READY Preview deployment.
+- Release scope includes the Student hero/progress-card contrast contract, Student topbar layout, responsive workspace navigation, and Student dashboard query optimization. The latest main Supabase server-key precedence fix is included.
+- No live Supabase schema/data migration, Auth/MPIN change, student-data mutation, or Vercel relink is part of this release.
+
+## Current visual and performance contracts
+- Workspace theme selector has exactly two production modes: Light and Dark. The retired four-gemstone direction is not an active theme specification.
+- Student hero fill is blue (#3B82F6) in Light Mode and lime (#84CC16) in Dark Mode. Keep the progress-card copy readable in both modes, including at 0%.
+- Student home uses a lightweight active-module lookup and loads detailed progress once; keep the all-enrolled-modules helper for screens that need every module.
+- Student topbar keeps the learning tagline before the Light/Dark control on desktop and mobile. Shared workspace navigation owns the responsive mobile action slot.
+
+## Rule precedence and superseded notes
+1. Current instructions in this block, AGENTS.md, and docs/v6/TESTING_AND_E2E_POLICY.md take precedence.
+2. Earlier dated notes that say a particular build, merge, or deployment is pending describe their own historical checkpoint; do not treat them as the current status.
+3. The owner explicitly authorized the 2026-12-14 release PR #11 and its Production promotion after exact-commit CI and Preview checks pass. This is a one-release authorization only; it does not grant blanket permission for future releases or any Supabase/Auth/MPIN/data changes.
+4. Earlier gemstone/violet theme directions are superseded by docs/v6/DESIGN-SYSTEM.md. Keep the old notes as history; do not delete them or use them as current implementation guidance.
+
+---
+
 ## Optimasi beban dashboard siswa — 2026-12-14\n\n- Halaman `/student` sebelumnya memuat seluruh modul dan lima kelompok data progres melalui `getStudentEnrolledModules`, lalu memuat kembali data kurikulum dan lima kelompok progres untuk modul aktif melalui `getBeginToScratchTopicList`.\n- Kini halaman beranda hanya mengambil modul aktif (enrollment + status modul), kemudian memuat rincian progres satu kali. Helper daftar seluruh modul tetap dipertahankan untuk halaman yang membutuhkan data lengkap.\n- Tidak mengubah autentikasi, kebijakan akses, perhitungan progres, jadwal, tampilan, atau data Supabase.\n- Menambahkan unit test untuk pemilihan modul aktif dan memastikan helper ringkas tidak meminta data topik/progres.\n- Cakupan hanya branch `preview`; tidak menjalankan build/deploy, tidak mengubah `main`, Production, atau database.\n\n## Student hero fill dan kontras progress card — 2026-12-14
 
 - Light Mode: fill hero `#3B82F6` (biru), seluruh copy hero dan teks progress card putih. Progress card memakai permukaan gelap transparan, track putih transparan, dan fill putih.
