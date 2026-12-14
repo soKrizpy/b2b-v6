@@ -177,7 +177,9 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205155308_lesson_engine_operational_project_rpcs.sql
 
       - name: Apply project RPC module-scope migration
-        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261214090000_lesson_engine_project_module_scope.sql
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261214090000_lesson_engine_project_module_scope.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261214093000_lesson_engine_quiz_module_scope.sql
 
       - name: Apply operational Lesson Engine foreign-key indexes
         run: |
