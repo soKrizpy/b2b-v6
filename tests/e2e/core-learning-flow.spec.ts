@@ -412,7 +412,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.waitForURL(/\/admin(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
 
     await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();
-    await expect(page.getByText("Siswa aktif")).toBeVisible();
+    await expect(page.getByText("Siswa aktif", { exact: true })).toBeVisible();
     await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
 
     await page.goto("/admin/students");
