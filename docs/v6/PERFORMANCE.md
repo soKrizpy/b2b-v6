@@ -4,6 +4,12 @@ Dokumen ini mencatat pengukuran performa, audit aksesibilitas, pengurangan log p
 
 ## 1. Ringkasan Optimasi Utama
 
+5. **Student home menghindari pembacaan progres ganda**:
+   - `/student` hanya mengambil identitas modul aktif melalui `getActiveStudentModule` (enrollment + status modul).
+   - Rincian progres topik tetap dimuat satu kali oleh `getBeginToScratchTopicList`; halaman beranda tidak lagi memuat seluruh graf progres lewat `getStudentEnrolledModules` sebelum memuat rincian yang sama lagi.
+   - Jalur `getStudentEnrolledModules` tetap tersedia untuk halaman yang memang membutuhkan daftar semua modul beserta status tiap topik.
+   - Tidak mengubah aturan akses, status topik, perhitungan progres, atau data Supabase.
+
 1. **Self-host font melalui `next/font/local`**:
    - Memuat font `Nunito` secara lokal dari `src/app/fonts/nunito-latin.woff2` (`500 800`, `display: "swap"`, variabel `--v6-font-nunito`) di `src/app/layout.tsx`, sehingga proses build tidak bergantung pada koneksi eksternal ke Google Fonts.
    - Menghapus `@import url("https://fonts.googleapis.com/...")` yang bersifat render-blocking dari `src/styles/v6-tokens.css`.
