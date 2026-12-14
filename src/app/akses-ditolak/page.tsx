@@ -10,7 +10,7 @@ export default function AccessDeniedPage() {
       <main id="main-content" className="v6-auth-main v6-auth-main-single" tabIndex={-1}>
         <Card className="v6-auth-card" padding="lg" tone="encourage">
           <header className="v6-auth-header">
-            <p className="v6-dev-eyebrow">BITS2BYTES · AKSES DIBATASI</p>
+            <p className="v6-dev-eyebrow"><span className="site-wordmark">bits<span className="site-brand-accent">2</span>bytes</span> · AKSES DIBATASI</p>
             <h1>Akses Ditolak</h1>
             <p>Akun ini tidak punya akses ke halaman ini.</p>
           </header>
