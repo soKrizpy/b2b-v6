@@ -2532,3 +2532,12 @@ CI #532 mengonfirmasi alur Quiz dapat mencapai pembahasan pertanyaan terakhir. K
 - Label **RUANG BELAJAR** pada area navigasi dan judul **Ruang Belajar** di topbar dihapus agar tidak ada pengulangan.
 - Pada layar kecil, identitas brand tetap berada di topbar; pola navigasi responsif dan tombol Keluar tidak diubah.
 - Perubahan hanya presentasi Student Shell. Tidak mengubah navigasi, autentikasi/logout, data, Supabase, atau konfigurasi.
+
+
+## 2026-12-14 — Student hero CSS cascade cleanup (preview)
+
+- Root cause: an older high-specificity rule forced the Student hero and progress card back to palette surfaces using `!important`. The later blue/lime rules had lower specificity, so the requested colors never appeared even though CI passed.
+- Removed the obsolete competing hero/progress rule block and consolidated the mode-specific styles into one final contract with explicit root/theme scope.
+- Added Playwright browser-computed-style assertions for Light and Dark: hero fill, greeting, progress panel, labels, track, fill, and removal of legacy gradients. The test restores Light Mode before capturing screenshots.
+- Changes are limited to Student presentation and E2E coverage on `preview`; no dashboard data, navigation, authentication, Supabase, `main`, or Production changes.
+- CI and a fresh Preview visual check are required before calling the fix verified.
