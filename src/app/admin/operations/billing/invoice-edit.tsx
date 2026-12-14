@@ -25,7 +25,7 @@ export default function InvoiceEdit({invoiceId,totalAmount,billableSessionCount,
  return <section className="admin-invoice-edit" style={{marginTop:12}}>
   <button type="button" className="mpin-button mpin-button-secondary" aria-expanded={open} onClick={()=>setOpen(value=>!value)}>{open?"Tutup Edit":"Edit Invoice"}</button>
   {open?<div className="admin-tariff-form" style={{marginTop:12}}>
-   <p>Hanya invoice Draft yang dapat dikoreksi. Admin hanya dapat mengubah diskon, biaya tambahan, dan catatan. Seluruh sesi selesai dengan kehadiran Hadir/Terlambat pada periode invoice akan dihitung ulang otomatis menggunakan tarif snapshot invoice.</p>
+   <p>Hanya invoice berstatus Draf yang dapat dikoreksi. Admin hanya dapat mengubah diskon, biaya tambahan, dan catatan. Seluruh sesi selesai dengan kehadiran Hadir/Terlambat pada periode invoice akan dihitung ulang otomatis menggunakan tarif snapshot invoice.</p>
    <p><strong>Rincian saat ini:</strong> {billableSessionCount} sesi · <strong>Total saat ini:</strong> {money(totalAmount)}</p>
    <label htmlFor={"invoice-discount-"+invoiceId}>Diskon (Rp)</label>
    <input id={"invoice-discount-"+invoiceId} type="number" min="0" max={maxAmount} step="1" value={discount} onChange={event=>setDiscount(event.target.value)} />

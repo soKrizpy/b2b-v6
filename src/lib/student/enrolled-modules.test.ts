@@ -70,7 +70,7 @@ describe("getStudentEnrolledModules", () => {
       ], error: null },
       stage3_test_topic_release_events: { data: [
         { topic_id: 101, release_source: "meeting", source_ref: "tutor:meeting-1" },
-        { topic_id: 102, release_source: "meeting", source_ref: "tutor:meeting-2" },
+        { topic_id: 102, release_source: "admin_release", source_ref: "admin:student-a:102" },
       ], error: null },
       stage3_test_student_topic_stage_progress: { data: [
         ...["brief", "materials", "practice", "check", "submission"].map((stage_key) => ({ topic_id: 101, stage_key, status: "completed" })),
@@ -99,6 +99,7 @@ describe("getStudentEnrolledModules", () => {
     expect(mocks.queries.find((entry) => entry.table === "student_modules")?.calls).toContainEqual(["eq", "student_id", "student-a"]);
     expect(mocks.queries.find((entry) => entry.table === "modules")?.calls).toContainEqual(["in", "id", [11, 12]]);
     expect(mocks.queries.find((entry) => entry.table === "topics")?.calls).toContainEqual(["in", "module_id", [11, 12]]);
+    expect(mocks.queries.find((entry) => entry.table === "stage3_test_topic_release_events")?.calls).toContainEqual(["in", "release_source", ["meeting", "admin_release"]]);
   });
 
   it("locks paused module topics even if release events exist and requires submission before completed", async () => {

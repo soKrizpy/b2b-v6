@@ -273,7 +273,7 @@ describe("Fase 3 student learning flow", () => {
   it("renders all 6 workspace stages with completion status and next-step guidance", () => {
     const html = renderToStaticMarkup(
       createElement(LessonWorkspace, {
-        topic: { id: 28, title: "Kucing Berjalan", description: "Topik 1", order_index: 1, engine_topic_id: "beginner-scratch-01" },
+        topic: { id: 28, module_id: 11, title: "Kucing Berjalan", description: "Topik 1", order_index: 1, engine_topic_id: "beginner-scratch-01" },
         content: { learningPath: [], challenge: [], project: null, estimatedDurationMinutes: 45 },
         stages: [
           { stage_key: "brief", status: "completed" },
@@ -290,11 +290,40 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("4. Cek");
     expect(html).toContain("5. Tantangan (Opsional)");
     expect(html).toContain("6. Kirim tugas");
-    expect(html).toContain("✓ Selesai");
+    expect(html).toContain('<span aria-hidden="true">✓ </span>Selesai');
     expect(html).toContain("Langkah berikutnya");
     expect(html).toContain("lesson-slide-mode");
     expect(html).toContain("lesson-slide-card");
     expect(html).toContain("lesson-slide-actions");
+  });
+
+  it("uses the authored Begin to Scratch lesson pack only for module 11", () => {
+    const render = (moduleId: number) =>
+      renderToStaticMarkup(
+        createElement(LessonWorkspace, {
+          topic: {
+            id: moduleId === 11 ? 28 : 301,
+            module_id: moduleId,
+            title: "Topik 1",
+            description: "Mengenal struktur dasar halaman web.",
+            order_index: 1,
+            engine_topic_id: moduleId === 11 ? "beginner-scratch-01" : "web-01",
+          },
+          content: { learningPath: [], challenge: [], project: null, estimatedDurationMinutes: 45 },
+          stages: [],
+          submission: null,
+          projectHistory: [],
+          quizUnlocked: false,
+        }),
+      );
+
+    const scratch = render(11);
+    expect(scratch).toContain("Buat kucing yang berjalan bolak-balik");
+
+    // Same order_index in another module must not inherit Scratch content.
+    const otherModule = render(10);
+    expect(otherModule).not.toContain("Buat kucing yang berjalan bolak-balik");
+    expect(otherModule).toContain("Mengenal struktur dasar halaman web.");
   });
 
   it("derives Final Boss as the next step when all 16 topics are completed", () => {

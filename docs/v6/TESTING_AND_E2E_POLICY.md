@@ -78,3 +78,19 @@ Sertakan juga branch, commit SHA, file yang diubah, link GitHub Actions, kegagal
 - Semua pekerjaan implementasi dilakukan di branch `preview`; hanya branch `main` dan `preview` yang boleh ada.
 - Jangan merge ke `main`, deploy/promote Production, atau mengubah Supabase/Auth/MPIN/data tanpa persetujuan pemilik sesuai `AGENTS.md`.
 - Perbarui README, dokumentasi teknis terkait, `docs/DECISION_LOG.md`, dan `docs/AI_HANDOFF.md` setelah perubahan bermakna.
+
+
+## Bukti visual responsif untuk alur terautentikasi
+
+- Jika acceptance mencakup dashboard atau halaman utama lintas-role, ambil screenshot dengan Playwright pada viewport desktop 1280px dan mobile 390px untuk setiap role/halaman yang diminta.
+- Lampirkan screenshot menggunakan testInfo.attach agar tertanam dalam HTML report, lalu unggah playwright-report/ dan test-results/ sebagai GitHub Actions artifact.
+- Jalankan assertion layout yang relevan (misalnya horizontal overflow) pada viewport yang sama. Screenshot tanpa assertion dan tanpa hasil run bukan bukti PASS.
+- Test data-mutating harus mengikat target ke akun dummy yang secara eksplisit diizinkan; jangan memilih target pertama dari daftar gabungan bila daftar dapat memuat siswa lain.
+
+
+## Prasyarat Quest Map untuk authenticated E2E
+
+- Sebelum siswa Joni membuka Lesson Engine, E2E harus lebih dulu login sebagai Tutor dan menemukan kartu laporan yang secara eksplisit milik Joni.
+- Ambil meeting ID dan student ID dari tautan laporan Joni yang sudah ditampilkan aplikasi; minta endpoint Tutor merilis topik dengan `studentId` Joni saja.
+- Jangan memakai aksi batch `allStudents: true` pada test karena dapat membuka topik untuk siswa lain dalam kelas yang sama.
+- Jika kartu Joni tidak tersedia atau release ditolak karena meeting/topik/enrollment tidak valid, hentikan test dengan pesan prasyarat yang jelas. Jangan membuat jadwal, mengubah enrollment, atau mengubah data siswa lain untuk memaksa test lulus.

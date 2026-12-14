@@ -13,7 +13,7 @@ const tierLabel = (tier: string) => ({
   participant: "Participant",
 }[tier] ?? "Perlu diperiksa");
 
-const sourceLabel = (source: string) => source === "assessment" ? "Final Boss" : source === "manual" ? "Manual Admin" : "Sumber tidak dikenal";
+const sourceLabel = (source: string) => source === "assessment" ? "Final Boss" : source === "manual" ? "Manual oleh Admin" : "Sumber tidak dikenal";
 const dateLabel = (value: string) => new Date(value).toLocaleDateString("id-ID", {
   day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta",
 });
@@ -33,17 +33,17 @@ export default async function AdminCertificatesPage() {
       <header className="admin-operations-header">
         <div>
           <p className="mpin-eyebrow">BITS2BYTES · OPERATIONS</p>
-          <h1>Certificates</h1>
+          <h1>Sertifikat</h1>
           <p>Daftar sertifikat yang sudah diterbitkan dan tautan verifikasi publik.</p>
         </div>
         <div className="admin-operations-actions">
-          <Link className="mpin-button mpin-button-secondary" href="/admin/operations">Kembali ke Overview</Link>
+          <Link className="mpin-button mpin-button-secondary" href="/admin/operations">Kembali ke Operasional</Link>
         </div>
       </header>
 
       <section className="admin-operations-metrics" aria-label="Ringkasan sertifikat">
         <article className="admin-operations-metric"><span>Total sertifikat</span><strong>{certificates.length.toLocaleString("id-ID")}</strong></article>
-        <article className="admin-operations-metric"><span>Diterbitkan Final Boss</span><strong>{certificates.filter((item) => item.issueSource === "assessment").length.toLocaleString("id-ID")}</strong></article>
+        <article className="admin-operations-metric"><span>Diterbitkan dari Final Boss</span><strong>{certificates.filter((item) => item.issueSource === "assessment").length.toLocaleString("id-ID")}</strong></article>
         <article className="admin-operations-metric"><span>Diterbitkan manual</span><strong>{certificates.filter((item) => item.issueSource === "manual").length.toLocaleString("id-ID")}</strong></article>
       </section>
 
@@ -75,7 +75,7 @@ export default async function AdminCertificatesPage() {
 
       <aside className="admin-operations-note">
         <strong>Aturan penerbitan dan integritas</strong>
-        <p>Sertifikat Final Boss diterbitkan dalam transaksi yang sama dengan penyimpanan hasil ujian. Nilai dan tier ditentukan server; nomor sertifikat, token verifikasi, serta batas satu sertifikat per siswa per modul dilindungi constraint database. Halaman ini hanya membaca data dan tidak mengubah sertifikat historis.</p>
+        <p>Sertifikat Final Boss diterbitkan dalam transaksi yang sama dengan penyimpanan hasil ujian. Nilai dan predikat ditentukan server; nomor sertifikat, token verifikasi, serta batas satu sertifikat per siswa per modul dilindungi constraint database. Halaman ini hanya membaca data dan tidak mengubah sertifikat historis.</p>
       </aside>
     </main>
   );

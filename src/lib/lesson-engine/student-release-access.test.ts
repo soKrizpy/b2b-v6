@@ -73,9 +73,18 @@ describe("getReleasedBeginToScratchTopicIds", () => {
     expect(mocks.queries.find((entry) => entry.table === "stage3_test_topic_release_events")?.calls).toEqual(expect.arrayContaining([
       ["eq", "student_id", "student-a"],
       ["in", "topic_id", [101, 102]],
-      ["eq", "release_source", "meeting"],
-      ["or", "source_ref.like.meeting:%,source_ref.like.tutor:%"],
+      ["in", "release_source", ["meeting", "admin_release"]],
     ]));
+  });
+
+  it("returns explicit Admin releases without widening Tutor release permissions", async () => {
+    setup({ releases: [{ topic_id: 102, release_source: "admin_release", source_ref: "admin:student-a:102" }] });
+
+    await expect(getReleasedBeginToScratchTopicIds("student-a")).resolves.toEqual([102]);
+
+    const releaseQuery = mocks.queries.find((entry) => entry.table === "stage3_test_topic_release_events");
+    expect(releaseQuery?.calls).toContainEqual(["in", "release_source", ["meeting", "admin_release"]]);
+    expect(releaseQuery?.calls.some(([method]) => method === "or")).toBe(false);
   });
 
   it("does not expose topics without an active student-module assignment", async () => {

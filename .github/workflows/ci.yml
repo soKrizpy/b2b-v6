@@ -36,11 +36,14 @@ jobs:
         run: npm test
 
       - name: Production build
+        if: github.event_name == 'pull_request'
         run: npm run build
 
   e2e:
     if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/preview')
-    runs-on: ubuntu-latest
+    # Playwright --with-deps currently hits a broken Microsoft apt repository on ubuntu-latest (Ubuntu 26.04).
+    # Pin this job to the supported 24.04 runner until the upstream image/repository issue is resolved.
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
@@ -76,12 +79,26 @@ jobs:
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: Build app for E2E
-        if: ${{ env.E2E_BASE_URL == '' }}
-        run: npm run build
+      - name: Require isolated Preview target for E2E
+        run: |
+          if [ -z "$E2E_BASE_URL" ]; then
+            echo "::error::E2E_BASE_URL must point to an existing isolated Preview deployment. CI will not build or start an app."
+            exit 1
+          fi
 
       - name: Run Playwright E2E
         run: npm run test:e2e
+
+      - name: Upload Playwright report and responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ github.run_number }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
 
   migration-smoke:
     runs-on: ubuntu-latest
@@ -127,7 +144,7 @@ jobs:
       - name: Verify MPIN RPCs, audit, grants, and legacy isolation
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/mpin_v5_smoke.sql
 
-      - name: Apply Tutor password credential migration to disposable PostgreSQL
+      - name: Apply Tutor password credential migration
         run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261211170000_tutor_password_v1.sql
 
       - name: Verify Tutor password encryption storage, Admin guard, audit, and grants
@@ -158,6 +175,11 @@ jobs:
 
       - name: Apply operational project submission and review RPCs
         run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261205155308_lesson_engine_operational_project_rpcs.sql
+
+      - name: Apply project RPC module-scope migration
+        run: |
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261214090000_lesson_engine_project_module_scope.sql
+          psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261214093000_lesson_engine_quiz_module_scope.sql
 
       - name: Apply operational Lesson Engine foreign-key indexes
         run: |

@@ -36,7 +36,7 @@ export default function DraftInvoiceGenerator() {
   }
 
   return <section className="admin-meeting-card" aria-label="Buat draft invoice bulanan">
-    <div className="admin-meeting-card-header"><div><p className="mpin-eyebrow">PEMBUATAN INVOICE</p><h2>Generate Draft Bulanan</h2>
+    <div className="admin-meeting-card-header"><div><p className="mpin-eyebrow">PEMBUATAN INVOICE</p><h2>Buat Draf Bulanan</h2>
       <p>Hanya sesi berstatus Selesai dengan kehadiran Hadir atau Terlambat yang ditagihkan.</p></div></div>
     <div className="admin-tariff-form">
       <label htmlFor="billing-period">Periode invoice</label>

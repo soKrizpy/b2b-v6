@@ -7,6 +7,7 @@ const mocks = vi.hoisted(() => ({
   calls: [] as Array<{ table: string; calls: Array<[string, ...unknown[]]> }>,
   topicReads: 0,
   released: true,
+  releaseSource: "meeting" as "meeting" | "admin_release",
   moduleActive: true,
   moduleId: 29,
 }));
@@ -59,7 +60,7 @@ function query(table: string) {
     data = { id: mocks.moduleId, is_active: mocks.moduleActive };
   } else if (table === "stage3_test_topic_release_events") {
     data = mocks.released
-      ? [{ topic_id: 101, release_source: "meeting", source_ref: "tutor:meeting-1" }]
+      ? [{ topic_id: 101, release_source: mocks.releaseSource, source_ref: mocks.releaseSource === "admin_release" ? "admin:student-a:101" : "tutor:meeting-1" }]
       : [];
   } else if (table === "stage3_test_student_topic_submissions") {
     data = null;
@@ -78,6 +79,7 @@ describe("getReleasedTopicWorkspace", () => {
     mocks.calls.length = 0;
     mocks.topicReads = 0;
     mocks.released = true;
+    mocks.releaseSource = "meeting";
     mocks.moduleActive = true;
     mocks.moduleId = 29;
     mocks.sanitizeStudentLessonContent.mockReturnValue({ learningPath: [] });
@@ -114,6 +116,14 @@ describe("getReleasedTopicWorkspace", () => {
     expect(mocks.calls.find((entry) => entry.table === "modules")?.calls).toContainEqual([
       "eq", "id", 29,
     ]);
+  });
+
+  it("allows direct workspace access after an Admin manual topic release", async () => {
+    mocks.releaseSource = "admin_release";
+
+    await expect(getReleasedTopicWorkspace("student-a", 101)).resolves.toMatchObject({
+      topic: { id: 101, title: "Gerak dan Animasi" },
+    });
   });
 
   it("resolves the release and enrollment gate for the legacy Begin to Scratch module too", async () => {

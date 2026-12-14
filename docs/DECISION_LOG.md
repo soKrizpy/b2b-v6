@@ -1,3 +1,52 @@
+## 2026-12-14 — Hardcoded module scope pada submission dan review proyek (preview, belum dipush)
+
+- Keputusan: pengecekan `module_id = 11` diganti dengan validasi berbasis topik yang published dan release siswa. Alasan: topik modul lain yang sah tidak boleh ditolak oleh konstanta kurikulum.
+- Keputusan: pengecekan modul pada review diganti dengan modul dari topik itu sendiri, supaya tutor bisa meninjau topik yang sama dengan yang disubmit.
+- Keputusan: push ditahan karena CI menjalankan E2E pada setiap push ke `preview`. Ini menyentuh progress Joni dan berpotensi memicu deploy.
+- Menunggu: penerapan migrasi oleh pemilik database, test integrasi database, dan audit RPC kuis yang masih terikat modul 11.
+
+## 2026-12-13 — Tanda centang aksesibel dan wording password Tutor (preview)
+
+- Simbol status dibungkus `aria-hidden` agar pembaca layar hanya membaca kata status.
+- Wording password Tutor memakai opsi B dari pemilik produk. Kalimat lama memakai istilah "migrasi kredensial" yang tidak dipahami admin.
+- Verifikasi lokal: typecheck, unit test (501), dan production build PASS.
+
+## 2026-12-13 — Audit UI: validasi login, kontras, ukuran teks, dan aksesibilitas (preview)
+
+- Tombol login dibiarkan aktif; validasi dilakukan saat submit dengan pesan Indonesia. Alasan: tombol disabled tanpa penjelasan membingungkan dan membuat teks pudar.
+- Tautan skip memakai `#1d4ed8` untuk kontras yang lolos WCAG.
+- Ukuran teks minimum 12px untuk label dan informasi; dampak pada layout dashboard perlu dicek di Preview.
+- Verifikasi publik: screenshot dan audit kontras PASS. Halaman yang butuh login belum diverifikasi di sandbox.
+
+## 2026-12-13 — Glosarium label UI dan sisa copy (preview)
+
+- Sisa copy Inggris dan istilah lama dirapikan: "Pratinjau Topik", "Atur Ulang", "Diterbitkan dari Final Boss", "Draf", dan pesan API "pendaftaran siswa".
+- Glosarium label yang berlaku ditambahkan di `docs/UI_UX_BLUEPRINT.md` bagian 11. Catatan jurnal lama di dokumen ini tidak diubah.
+- Verifikasi lokal: typecheck PASS, unit test PASS (501). Hasil E2E dan CI untuk commit terbaru mengikuti laporan terpisah.
+
+## 2026-12-13 — Copy area materi dan operasional admin (preview)
+
+- Area 5 dan area 6 copy diterapkan: istilah Inggris diganti, tautan kembali diseragamkan ke Beranda/Operasional, dan selector E2E mengikuti label baru.
+- "Invoice" dipertahankan sebagai istilah bisnis. Pesan Gemini Free Tier tidak diubah.
+- Verifikasi lokal: typecheck, unit test, build PASS; Playwright publik PASS; alur autentikasi SKIPPED (secret E2E belum ada). Hasil CI resmi menjadi acuan.
+
+
+## 2026-12-13 — Copy area admin/siswa/Tutor dan perbaikan tipe Parent Hub (preview)
+
+- Copy area 4 (admin pengguna, siswa, jadwal) dan catatan siswa yang terlewat diterapkan; detail di README.
+- Keputusan: kalimat password Tutor tetap sampai pemilik produk memutuskan wording, karena fitur masih bergantung pada `TUTOR_PASSWORD_V1_ENABLED` dan migrasi.
+- Gabungan dengan commit remote `preview` (Parent Hub Stage 3 dan label login publik) dilakukan lewat merge, tanpa rebase atau force push.
+- Perbaikan tipe: query laporan Parent Hub dipisah ke `reportsTable`/`reportsSelect` agar tipe Supabase tidak menjadi ParserError. Nilai runtime tidak berubah.
+- Verifikasi lokal: typecheck PASS, unit test PASS (501), `next build` PASS. Playwright E2E BLOCKED di sandbox karena Chromium tidak bisa diunduh; hasil resmi ada di GitHub Actions untuk commit preview terbaru.
+
+## 2026-12-13 — Parent Hub query sesuai skema laporan Stage 3 (preview)
+
+- Memperbaiki query laporan Parent Hub: tabel terisolasi `stage3_test_session_reports` menyimpan `topic_id`, bukan kolom denormalisasi `topic` atau `session_date`.
+- Query tabel Stage 3 kini hanya meminta kolom yang tersedia dan mengambil judul topik melalui relasi foreign key `topics(title)`. Label topik tetap tampil; tanggal yang ditampilkan tetap memakai `submitted_at`.
+- Jalur tabel operasional `session_reports` dipertahankan dengan select field yang sudah ada.
+- Menambahkan regresi unit test untuk kontrak select dan rendering judul topik, serta memperluas Playwright alur lintas-role agar membuka Parent Hub setelah Tutor mengirim laporan dan memverifikasi Catatan Tutor.
+- Perubahan hanya source, test, dan dokumentasi di `preview`. Tidak ada migrasi, Supabase mutation, perubahan data/Auth/MPIN, merge `main`, atau Production deployment.
+
 ## 2026-12-13 — Consolidated project status and Student slide acceptance correction
 
 ## 2026-12-13 — Project journey recap and current acceptance checklist
@@ -251,3 +300,87 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Menambahkan `docs/v6/TESTING_AND_E2E_POLICY.md` sebagai kontrak pengujian lintas-agent: cakupan E2E relevan, Playwright, verifikasi CI pada commit Preview yang tepat, penanganan kegagalan, klasifikasi PASS/FAIL/SKIPPED/BLOCKED, dan format laporan akhir.
 - `AGENTS.md` mewajibkan setiap agent membaca dan mengikuti kebijakan ini; README menautkannya di peta dokumentasi.
 - Berlaku untuk pekerjaan berikutnya. Tidak mengubah source aplikasi, workflow CI, konfigurasi/secret, Supabase, data, `main`, atau Production.
+
+
+## 2026-12-13 — Isolasi target dan bukti visual E2E terautentikasi
+
+- Pemilik mengonfirmasi Joni adalah akun dummy dan mengizinkan alur uji lintas-role menggunakan Student Joni, Tutor, dan Admin dengan target Joni.
+- Skenario Tutor harus memilih kartu laporan yang heading siswanya cocok dengan nama Joni; tidak boleh memilih target pertama dari daftar gabungan.
+- Skenario merekam dashboard Student, Quest Map, Tutor, dan Admin pada viewport 1280px dan 390px serta memeriksa horizontal overflow.
+- Playwright report dan screenshot diunggah sebagai GitHub Actions artifact selama 7 hari.
+- Test boleh memutasi progres, submission, laporan/review, dan percobaan Quiz milik Joni saja. Data siswa lain, Supabase/Auth/MPIN, main, dan Production berada di luar cakupan.
+- Hasil test harus mengikuti run CI pada SHA preview terbaru. Penambahan screenshot atau tersedianya GitHub Secrets bukan pengganti hasil PASS.
+
+
+## 2026-12-13 — Determinisme prasyarat topic release untuk E2E Joni
+
+- Run #484 gagal karena semua topik pada modul aktif Joni terkunci; E2E sebelumnya langsung mengharapkan link pelajaran tanpa menjalankan langkah Tutor release.
+- E2E menyiapkan akses melalui meeting yang ditampilkan pada kartu laporan Joni, lalu menggunakan endpoint Tutor dengan target `studentId` Joni secara eksplisit. Tidak menggunakan release batch seluruh kelas.
+- Ketiadaan meeting/topik/enrollment valid tetap merupakan kegagalan prasyarat, bukan alasan untuk mengubah data atau melemahkan assertion.
+- Test dan dokumentasi di branch `preview`; tidak ada perubahan database, Auth/MPIN, `main`, atau Production.
+
+## 2026-12-13 — Paket materi Begin to Scratch dibatasi pada modul 11
+- Keputusan: Student Workspace memakai `getAuthoredBeginToScratchTopic` hanya jika `topic.module_id` sama dengan `BEGIN_TO_SCRATCH_MODULE_ID`, seperti Staff Preview. Sebelumnya hanya `order_index` yang dipakai sehingga topik 1–16 modul lain dapat menampilkan materi Scratch.
+- Konsekuensi: modul non-Scratch memakai pertanyaan refleksi umum (non-skor) di tahap Check agar kontrak server (tepat 3 jawaban) tetap terpenuhi tanpa mengarang soal kurikulum.
+- Status: diterapkan di branch `preview`. Revisi data kuis tetap menunggu persetujuan pemilik.
+
+
+## 2026-12-14 — Perbaikan Admin topic release pada Student Workspace (preview)
+
+- CI #504 memperlihatkan alur Admin berhasil membuka topik, tetapi akses langsung siswa ke `/student/lessons/[topicId]` berakhir 404.
+- Akar masalah: `getReleasedBeginToScratchTopicIds()` hanya membaca `release_source = meeting`, sehingga event `admin_release` yang sudah disimpan Admin tidak ikut dianggap sebagai hak akses siswa. Ini menyebabkan perbedaan antara status di halaman Admin dan pemeriksaan akses Quest Map/Workspace.
+- Pembaca akses kini menerima event `meeting` dan `admin_release` dengan prefix `source_ref` yang sesuai. Pemeriksaan enrollment aktif dan modul aktif tetap wajib; event Admin tidak memberi Tutor kewenangan membuka topik sembarang.
+- Ditambahkan regresi unit test untuk daftar release dan akses langsung Workspace melalui Admin release. Tidak ada perubahan schema, data, Auth/MPIN, atau Supabase; tidak ada perubahan `main` maupun Production.
+- CI #504: validate dan migration-smoke PASS; E2E FAIL pada akses Workspace setelah Admin release. CI baru pada commit perbaikan wajib membuktikan seluruh alur lintas-role.
+
+## 2026-12-14 — Koreksi akses Workspace setelah Admin release (CI #505)
+
+- Bukti CI #505: Admin berhasil membuka topik dan Quest Map Joni menampilkan akses, tetapi navigasi langsung ke /student/lessons/[topicId] masih menghasilkan halaman 404. Validate, unit tests, production build, dan migration-smoke lulus; E2E gagal pada pemeriksaan heading Workspace.
+- Perbandingan query menunjukkan halaman Admin dan Quest Map membaca event berdasarkan release_source, sedangkan pemeriksaan akses Workspace juga mensyaratkan prefix source_ref. Filter tambahan ini tidak diperlukan untuk membedakan otorisasi: nilai release_source yang diizinkan sudah dibatasi ke meeting dan admin_release, dan event hanya dapat ditulis melalui endpoint role-guarded.
+- Pemeriksaan akses Workspace kini menggunakan filter release_source yang sama dengan halaman Admin/Quest Map; syarat enrollment aktif, modul aktif, topik published, dan identitas siswa tetap berlaku. Tutor tetap hanya dapat membuka topik sesuai meeting yang sah.
+- Regresi unit test memastikan query tidak lagi mensyaratkan prefix source_ref. Source/test/docs hanya di preview; tidak ada migrasi, mutasi Supabase, perubahan Auth/MPIN, main, atau Production.
+- CI baru wajib membuktikan akses langsung Workspace Joni berhasil sebelum dinyatakan selesai.
+
+
+
+## 2026-12-14 — Urutan E2E untuk menguji Admin dan Tutor release
+
+- CI #516 mengungkap bahwa UI Admin menghitung status release dari kedua sumber, `meeting` dan `admin_release`. Jika Tutor membuka topik terlebih dahulu, topik langsung ditampilkan **Terbuka** dan aksi Admin tidak lagi tersedia. Ini perilaku UI yang konsisten dengan status akses gabungan, bukan alasan untuk melemahkan assertion Admin.
+- Keputusan pengujian: temukan meeting dan student ID Joni terlebih dahulu tanpa melakukan mutasi Tutor; jalankan Admin release saat topik masih terkunci; baru jalankan Tutor release yang terikat pada meeting dan student ID Joni.
+- Setelah Admin release, Student harus melihat link Quest Map untuk ID topik yang sama dan berhasil membuka Workspace. Test tidak boleh diam-diam mengganti target ke topik lain setelah aksi Admin.
+- Implementasi E2E: `844f648b336447dbe8aee16feb6939bd59816242`. Status CI untuk commit ini belum dikonfirmasi pada saat keputusan dicatat; hasilnya tetap **PENDING**, bukan PASS.
+- Sesuai instruksi pemilik, jangan jalankan build atau deploy manual. Tidak ada perubahan database/Supabase, Auth/MPIN, `main`, Production, atau data siswa selain akun dummy Joni yang memang diizinkan untuk E2E.
+
+
+
+## 2026-12-14 — E2E harus mengakhiri sesi Tutor sebelum login Admin
+
+**Temuan:** CI #522 gagal pada tahap login Admin, bukan pada fitur release. Test sudah login Tutor untuk mengambil meeting dan ID Joni, lalu langsung membuka login Admin. Karena sesi Tutor masih aktif, server meredirect halaman login ke dashboard Tutor sehingga locator form Admin timeout.
+
+**Keputusan/perbaikan:** Tambahkan logout eksplisit setelah preflight Tutor dan sebelum login Admin. Commit: `8825d293eb6eb85fed28236a41808561da11fa60`.
+
+**Verifikasi:** Menunggu CI baru. Validate/unit/migration-smoke sebelumnya lulus; build dilewati. Tidak ada deploy/build manual, perubahan Production/main, atau mutasi database.
+
+
+## 2026-12-14 — E2E Joni harus idempotent terhadap topik yang sudah dirilis
+
+**Temuan CI #526:** E2E mencapai halaman Admin, tetapi semua baris topik Joni yang tersedia sudah berstatus terbuka sehingga tombol `Buka Topik` tidak ada. Data uji telah berubah karena percobaan sebelumnya.
+
+**Keputusan:** Jangan reset atau mengunci ulang topik Joni. Test menggunakan topik terbit yang tersedia. Jika masih terkunci, interaksi UI Admin diuji. Jika sudah terbuka, Admin release API dipanggil ulang secara idempotent untuk memverifikasi sumber `admin_release`, lalu status diverifikasi setelah reload. Perubahan test: `a4fc83a09e7e6fe162791402ccfad276d1861e9d`.
+
+**Verifikasi:** CI berikutnya menunggu. Build/deploy manual tidak dijalankan; main/Production dan Supabase tidak disentuh.
+
+
+## 2026-12-14 — Koreksi locator Quest Map pada E2E
+
+- CI #530 membuktikan topik Admin release tampil pada Quest Map, tetapi Playwright locator generik menemukan dua tautan identik: kartu Quest Map dan baris daftar modul. Strict-mode violation membuat assertion gagal meskipun akses terlihat.
+- Locator diperketat ke `a.quest-topic-card[href=...]` agar assertion memverifikasi kartu Quest Map yang dimaksud, bukan menghitung link duplikat dari daftar modul. Ini koreksi selector test, bukan perubahan perilaku aplikasi atau otorisasi.
+- CI #530: validate/typecheck, unit tests, dan migration-smoke PASS; E2E FAIL hanya pada selector ganda. Production build dilewati. Menunggu CI setelah koreksi; tidak ada build/deploy manual, Supabase mutation, main, atau Production.
+
+
+## 2026-12-14 — E2E laporan Parent Hub harus menimpa draft lama
+
+- CI #531 melewati autentikasi, Admin release, Quest Map, dan Workspace; kegagalan pertama terjadi pada assertion catatan Tutor di Parent Hub. Snapshot membuktikan laporan terbaru tampil, tetapi catatannya berasal dari draft Joni lama ("Joni melakukan hal yang luar biasa"). Test hanya mengisi Catatan Tutor jika field kosong, sehingga run berulang mempertahankan isi lama lalu mengharapkan teks baru.
+- Test kini selalu mengisi Catatan Tutor dengan marker E2E yang diharapkan sebelum menyimpan draft dan mengirim laporan. Ini membuat assertion menguji data yang benar-benar ditulis oleh run tersebut.
+- Retry CI #531 juga menemukan tombol Lewati Tantangan dapat masih disabled ketika penyimpanan progres berlangsung. Test kini menunggu tombol enabled dengan timeout terbatas, lalu memastikan heading Kirim Tugas Utama muncul setelah dilewati.
+- CI #531: validate/typecheck, unit tests, dan migration-smoke PASS; Production build dilewati; E2E mencapai Parent Hub tetapi gagal pada asumsi catatan draft lama. Tidak ada perubahan produk, schema, Supabase, main, atau Production.

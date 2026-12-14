@@ -5,6 +5,7 @@ const useExternalServer = Boolean(process.env.E2E_BASE_URL) || process.env.E2E_U
 
 export default defineConfig({
   testDir: "./tests/e2e",
+  outputDir: "./test-results",
   fullyParallel: false,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
@@ -13,7 +14,7 @@ export default defineConfig({
   expect: {
     timeout: 15_000,
   },
-  reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : "list",
+  reporter: process.env.CI ? [["list"], ["html", { outputFolder: "playwright-report", open: "never" }]] : "list",
   use: {
     baseURL,
     trace: "on-first-retry",

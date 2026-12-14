@@ -21,6 +21,10 @@ export default function StaffLoginForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!email.trim() || !password) {
+      setError("Isi email dan kata sandi terlebih dahulu.");
+      return;
+    }
     setBusy(true);
     setError("");
     const flowStartedAt = performance.now();
@@ -67,7 +71,7 @@ export default function StaffLoginForm() {
   }
 
   return (
-    <form className="v6-form" onSubmit={submit}>
+    <form className="v6-form" onSubmit={submit} noValidate>
       <div className="v6-field">
         <label htmlFor="staff-email">Email Tutor / Admin</label>
         <input
@@ -94,7 +98,7 @@ export default function StaffLoginForm() {
         fullWidth
         loading={busy}
         className={busy ? "is-loading" : undefined}
-        disabled={busy || !email.trim() || !password}
+        disabled={busy}
       >
         Masuk sebagai Tutor
       </Button>

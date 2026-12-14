@@ -135,11 +135,11 @@ begin
 
   -- Exercise operational append-only project submission and review lifecycle.
   insert into public.topics(id,module_id,title,status,published_at,lesson_content)
-  values (29,11,'Operational Project Topic','published',now(),'{}'::jsonb);
+  values (29,29,'Operational Project Topic','published',now(),'{}'::jsonb);
 
   insert into public.meetings(id,title,teacher_id,module_id,topic_id,meeting_date,completion_status)
   values (102,'Operational Project Review',
-    '10000000-0000-4000-8000-000000000004',11,29,now(),'completed');
+    '10000000-0000-4000-8000-000000000004',29,29,now(),'completed');
 
   insert into public.meeting_students(meeting_id,student_id)
   values (102,'10000000-0000-4000-8000-000000000005');

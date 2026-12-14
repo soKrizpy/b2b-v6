@@ -77,7 +77,7 @@ export default function MonthlyReportWorkspace({ students }: { students: Monthly
   return <>
     <section className="admin-operations-actions" style={{ marginTop: 18, marginBottom: 12, alignItems: "center" }}>
       <button type="button" className="mpin-button" onClick={generateAll} disabled={busy || students.length === 0}>
-        {busy ? "Sedang Generate..." : `Generate Semua Draf dengan Gemini AI (${students.length})`}
+        {busy ? "Sedang membuat draf..." : `Generate Semua Draf dengan Gemini AI (${students.length})`}
       </button>
       <span style={{ fontSize: 13, opacity: .75 }}>Memproses satu per satu. Tidak menyimpan atau memublikasikan otomatis.</span>
     </section>

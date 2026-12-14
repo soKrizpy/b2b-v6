@@ -22,7 +22,7 @@ function TopicCard({ topic, index, canNavigate }: {
   const content = (
     <>
       <span className="quest-topic-card-number" aria-hidden="true">
-        {state === "completed" ? "✓" : String(index + 1).padStart(2, "0")}
+        {state === "completed" ? <span aria-hidden="true">✓</span> : String(index + 1).padStart(2, "0")}
       </span>
       <span className="quest-topic-card-copy">
         <strong>{topic.title}</strong>
@@ -153,7 +153,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
       ) : (
         <div className="quest-map-empty">
           <h3>Belum ada modul</h3>
-          <p>Modul akan muncul setelah Admin menambahkan enrollment untukmu.</p>
+          <p>Modul akan muncul setelah Admin menambahkan modul untukmu.</p>
         </div>
       )}
     </section>

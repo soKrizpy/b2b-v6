@@ -15,6 +15,10 @@ export default function StudentLoginForm() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    if (!phone.trim() || mpin.length !== 6) {
+      setError("Isi nomor WhatsApp dan MPIN 6 digit terlebih dahulu.");
+      return;
+    }
     setBusy(true);
     setError("");
     try {
@@ -41,7 +45,7 @@ export default function StudentLoginForm() {
   }
 
   return (
-    <form className="v6-form" onSubmit={submit}>
+    <form className="v6-form" onSubmit={submit} noValidate>
       <div className="v6-field">
         <label htmlFor="student-phone">Nomor WhatsApp</label>
         <input
@@ -71,7 +75,7 @@ export default function StudentLoginForm() {
         fullWidth
         loading={busy}
         className={busy ? "is-loading" : undefined}
-        disabled={busy || !phone.trim() || mpin.length !== 6}
+        disabled={busy}
       >
         Masuk ke Ruang Belajar
       </Button>

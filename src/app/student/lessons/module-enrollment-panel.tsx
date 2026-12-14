@@ -106,7 +106,7 @@ export default function ModuleEnrollmentPanel({ modules }: { modules: StudentEnr
                         const row = (
                           <>
                             <span className="module-topic-number">
-                              {topic.state === "completed" ? "✓" : topicNumber}
+                              {topic.state === "completed" ? <span aria-hidden="true">✓</span> : topicNumber}
                             </span>
                             <span className="module-topic-copy">
                               <strong>{topic.title}</strong>

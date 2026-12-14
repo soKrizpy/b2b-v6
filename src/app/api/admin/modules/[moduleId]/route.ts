@@ -45,7 +45,7 @@ export async function DELETE(request: Request, context: { params: Promise<{ modu
       return json(200, {
         success: true,
         action: "archived",
-        message: "Modul masih memiliki topik, enrollment, jadwal, atau riwayat. Modul dinonaktifkan tanpa menghapus data terkait.",
+        message: "Modul masih memiliki topik, pendaftaran siswa, jadwal, atau riwayat. Modul dinonaktifkan tanpa menghapus data terkait.",
       });
     }
 

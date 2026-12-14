@@ -151,3 +151,23 @@ The supplied PlayHub screenshot is the shared visual-language reference, adapted
 - The progress track is translucent white and the fill is white. The panel remains readable at 0% and at full progress.
 - These styles are scoped to \`.student-content .student-dashboard-hero\` and the active \`html[data-mode]\` attribute; no dashboard data, enrollment, navigation, or Supabase behavior changes.
 - Acceptance: inspect Light and Dark modes on \`/student\`; confirm the hero gradient endpoints, visible translucency of Progres Utama, readable labels, and white progress track/fill.
+
+## 11. Glosarium label UI v6 (diperbarui 2026-12-13)
+
+Gunakan label berikut untuk teks yang tampil ke pengguna. Label lama di bagian lain dokumen ini (misalnya "Overview", "Dashboard", "Quiz", "Progress Report", "Parent Hub") adalah istilah internal atau sejarah, bukan teks layar.
+
+| Area | Label yang dipakai |
+|---|---|
+| Login publik | Tab **Siswa** dan **Tutor**; "Nomor WhatsApp", "MPIN (6 digit angka)", "Email Tutor / Admin", "Kata sandi"; tombol "Masuk ke Ruang Belajar" dan "Masuk sebagai Tutor" |
+| Navigasi admin | **Beranda**, **Pengguna**, **Materi & Proyek**, **Operasional**; kicker "RUANG ADMIN" |
+| Navigasi tutor | **Beranda**, **Jadwal**, **Evaluasi & Penilaian**; kicker "RUANG TUTOR" |
+| Siswa | **Beranda**, **Ruang Belajar**, **Kuis** (bukan "Quiz"), **Final Boss** (nama fitur, tetap); halaman keluarga disebut **Laporan Belajar** |
+| Operasional admin | **Kelas & Presensi**, **Penugasan Tutor**, **Invoice & Pembayaran**, **Laporan Progres Bulanan**, **Sertifikat**, **Pratinjau Topik**, **Atur Ulang** |
+| Laporan tutor | **Buat Laporan**, **Draf** (bukan "Draft"), **Penilaian**, **Pemecahan Masalah**, **Catatan Tutor**, **Kompetensi yang Terlihat** |
+| Modul siswa | **Terdaftar**, **Daftarkan & Aktifkan**, **Jeda Semua**, **dijeda** |
+| Tautan jadwal | **Link kelas** |
+| Tanggal | Format Indonesia dengan zona Asia/Jakarta, misalnya "13 Desember 2026" |
+
+Istilah yang sengaja dipertahankan: **Invoice** (umum di dunia bisnis), **Final Boss** (nama fitur), dan tingkat sertifikat **Excellent**, **Achievement**, **Participant**, **Completion** (sesuai desain sertifikat).
+
+Nilai data yang disimpan (misalnya status "Quiz tersedia" atau kunci kriteria `problem_solving`) tidak diubah; hanya teks yang tampil di layar yang mengikuti glosarium ini.

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 const STUDENT_PHONE = process.env.E2E_STUDENT_PHONE?.trim() ?? "";
 const STUDENT_MPIN = process.env.E2E_STUDENT_MPIN?.trim() ?? "";
@@ -7,6 +7,7 @@ const TUTOR_PASSWORD = process.env.E2E_TUTOR_PASSWORD?.trim() ?? "";
 const ADMIN_EMAIL = process.env.E2E_ADMIN_EMAIL?.trim() ?? "";
 const ADMIN_PASSWORD = process.env.E2E_ADMIN_PASSWORD?.trim() ?? "";
 const TARGET_TOPIC_ID = process.env.E2E_TOPIC_ID?.trim() ?? "";
+const E2E_BASE_URL = process.env.E2E_BASE_URL?.trim() ?? "";
 
 const hasFullE2ECredentials = Boolean(
   STUDENT_PHONE &&
@@ -17,6 +18,57 @@ const hasFullE2ECredentials = Boolean(
     ADMIN_PASSWORD,
 );
 
+
+/**
+ * Detects Auth rejection before waiting for a redirect and clears credentials
+ * before Playwright captures failure context (which includes input values).
+ */
+async function loginAsStaff(
+  page: Page,
+  email: string,
+  password: string,
+  destination: "/tutor" | "/admin",
+) {
+  await page.goto("/?tab=staff");
+  const emailInput = page.getByLabel("Email Tutor / Admin");
+  const passwordInput = page.getByRole("textbox", { name: "Kata sandi" });
+  await emailInput.fill(email);
+  await passwordInput.fill(password);
+  await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
+
+  let outcome: "success" | "rejected";
+  try {
+    const result = await page.waitForFunction(
+      (expectedDestination) => {
+        const pathname = window.location.pathname;
+        if (pathname === expectedDestination || pathname.startsWith(`${expectedDestination}/`)) {
+          return "success";
+        }
+        const alert = document.querySelector(".v6-form [role='alert']");
+        return alert?.textContent?.trim() ? "rejected" : false;
+      },
+      destination,
+      { timeout: 30_000 },
+    );
+    outcome = await result.jsonValue() as "success" | "rejected";
+  } catch {
+    await emailInput.fill("");
+    await passwordInput.fill("");
+    throw new Error(
+      `Login staff tidak mencapai ${destination} dalam 30 detik. Kolom kredensial sudah dikosongkan sebelum artefak kegagalan dibuat.`,
+    );
+  }
+
+  if (outcome === "rejected") {
+    const message = await page.locator(".v6-form [role='alert']").innerText();
+    await emailInput.fill("");
+    await passwordInput.fill("");
+    throw new Error(
+      `Login staff ditolak sebelum sesi dibuat: ${message}. Kolom kredensial sudah dikosongkan sebelum artefak kegagalan dibuat.`,
+    );
+  }
+}
+
 async function signOutViaBrowser(page: Page) {
   const logoutButton = page.getByRole("button", { name: /keluar/i });
   if (await logoutButton.count()) {
@@ -24,6 +76,36 @@ async function signOutViaBrowser(page: Page) {
     await page.waitForLoadState("networkidle");
   }
   await page.context().clearCookies();
+}
+
+async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, pageName: string) {
+  const originalViewport = page.viewportSize();
+  const viewports = [
+    { width: 1280, height: 900, label: "desktop-1280" },
+    { width: 390, height: 844, label: "mobile-390" },
+  ];
+
+  for (const viewport of viewports) {
+    await page.setViewportSize({ width: viewport.width, height: viewport.height });
+    await expect(page.locator("main").first()).toBeVisible();
+    await page.waitForTimeout(150);
+
+    const hasHorizontalOverflow = await page.evaluate(
+      () => document.documentElement.scrollWidth > window.innerWidth + 1,
+    );
+    expect(
+      hasHorizontalOverflow,
+      `${pageName} mengalami horizontal overflow pada viewport ${viewport.width}px`,
+    ).toBe(false);
+
+    const screenshot = await page.screenshot({ fullPage: true, animations: "disabled" });
+    await testInfo.attach(`${pageName}-${viewport.label}`, {
+      body: screenshot,
+      contentType: "image/png",
+    });
+  }
+
+  if (originalViewport) await page.setViewportSize(originalViewport);
 }
 
 test.describe("Aksesibilitas keyboard & halaman publik", () => {
@@ -56,44 +138,132 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
   });
 });
 
-test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedback tutor -> progres admin)", () => {
+test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
   test.skip(
     !hasFullE2ECredentials,
     "Membutuhkan secret akun uji E2E_STUDENT_PHONE, E2E_STUDENT_MPIN, E2E_TUTOR_EMAIL, E2E_TUTOR_PASSWORD, E2E_ADMIN_EMAIL, dan E2E_ADMIN_PASSWORD.",
   );
 
-  test("alur belajar lengkap siswa, tutor, dan admin berjalan end-to-end", async ({ page }) => {
-    // 1. Login siswa
+  test("alur belajar Joni, Tutor, dan Admin berjalan end-to-end serta menyimpan screenshot responsif", async ({ page }, testInfo) => {
+    // Lindungi akun/data Production: E2E_BASE_URL tidak boleh menunjuk domain Production.
+    if (E2E_BASE_URL) {
+      expect(new URL(E2E_BASE_URL).hostname.toLowerCase()).not.toBe("bits2bytes.vercel.app");
+    }
+
+    // 1. Ambil meeting dan peserta Joni dari jadwal Tutor. Release dilakukan setelah Admin.
+    // Ambil meeting dari kartu laporan Joni agar meeting/topic/enrollment sudah memenuhi
+    // syarat laporan; jangan memakai tombol batch "Buka topik" yang merilis ke seluruh kelas.
+    await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
+    await page.goto("/tutor/reports");
+    const preflightJoniCard = page
+      .locator(".tutor-report-target")
+      .filter({ has: page.locator("h2").filter({ hasText: /\bJoni\b/i }) })
+      .first();
+    await expect(preflightJoniCard, "Tutor harus menemukan jadwal/topik aktif milik Joni sebelum E2E belajar").toBeVisible();
+    const preflightReportLink = preflightJoniCard.getByRole("link", { name: /Buka Laporan|Lihat \/ Edit Laporan/ });
+    const preflightHref = await preflightReportLink.getAttribute("href");
+    const preflightMatch = preflightHref?.match(/^\/tutor\/reports\/(\d+)\/([0-9a-f-]{36})$/i);
+    expect(preflightMatch, "Kartu Joni harus menunjuk ke meeting dan student ID yang valid").not.toBeNull();
+    const releaseMeetingId = preflightMatch![1];
+    const joniStudentId = preflightMatch![2];
+    // Akhiri sesi Tutor sebelum login Admin. Tanpa ini, server akan mengenali
+    // sesi Tutor saat /?tab=staff dibuka dan langsung redirect ke /tutor.
+    await signOutViaBrowser(page);
+
+    // 2. Admin membuka satu topik untuk Joni SEBELUM Tutor release. Urutan ini
+    // memastikan UI Admin menguji akses admin_release secara eksplisit, bukan
+    // menganggap topik yang sudah dibuka Tutor sebagai hasil Admin.
+    await loginAsStaff(page, ADMIN_EMAIL, ADMIN_PASSWORD, "/admin");
+    await page.goto(`/admin/students/${joniStudentId}/topics`);
+    const topicRows = page.locator(".admin-student-module-row");
+    const configuredTopicRow = TARGET_TOPIC_ID ? page.locator(`[data-topic-id="${TARGET_TOPIC_ID}"]`) : null;
+    const configuredTopicExists = configuredTopicRow ? await configuredTopicRow.count() > 0 : false;
+    const adminTopicCandidate = configuredTopicExists ? configuredTopicRow! : topicRows.first();
+    await expect(adminTopicCandidate, "Admin harus memiliki minimal satu topik terbit pada modul aktif Joni").toBeVisible();
+    const adminReleasedTopicId = await adminTopicCandidate.getAttribute("data-topic-id");
+    expect(adminReleasedTopicId, "Baris topik Admin harus memiliki ID stabil").toMatch(/^[0-9]+$/);
+
+    const adminTopicRow = page.locator(`[data-topic-id="${adminReleasedTopicId}"]`);
+    const adminUnlockButton = adminTopicRow.getByRole("button", { name: "Buka Topik", exact: true });
+    if (await adminUnlockButton.count()) {
+      // Jalur UI normal: topik masih terkunci, Admin membuka dari dashboard.
+      await expect(adminUnlockButton).toBeEnabled();
+      await adminUnlockButton.click();
+      await expect(adminTopicRow.getByText("Sudah dibuka")).toBeVisible();
+      await expect(adminTopicRow.getByRole("button", { name: "Terbuka" })).toBeDisabled();
+    } else {
+      // Data Joni dapat sudah terbuka oleh run E2E sebelumnya/Tutor. Jangan
+      // mereset progres atau mengunci ulang; uji Admin release API secara idempotent.
+      await expect(adminTopicRow.getByText("Sudah dibuka")).toBeVisible();
+      const adminReleaseResult = await page.evaluate(async ({ studentId, topicId }) => {
+        const response = await fetch(`/api/admin/students/${studentId}/release-topic`, {
+          method: "POST",
+          credentials: "same-origin",
+          cache: "no-store",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ topicId: Number(topicId) }),
+        });
+        return { ok: response.ok, status: response.status, body: await response.json() as { success?: boolean; error?: string; message?: string } };
+      }, { studentId: joniStudentId, topicId: adminReleasedTopicId });
+      expect(
+        adminReleaseResult.ok && adminReleaseResult.body.success,
+        `Admin release idempotent untuk Joni gagal. HTTP ${adminReleaseResult.status}: ${adminReleaseResult.body.error ?? adminReleaseResult.body.message ?? "tanpa detail"}`,
+      ).toBe(true);
+      await page.reload();
+      await expect(adminTopicRow.getByText("Sudah dibuka")).toBeVisible();
+    }
+    await signOutViaBrowser(page);
+
+
+    // 3. Tutor hanya merilis topik yang melekat pada meeting dan peserta Joni.
+    // Ini dilakukan setelah Admin agar kedua sumber release diuji terpisah.
+    await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
+    const releaseResult = await page.evaluate(async ({ meetingId, studentId }) => {
+      const response = await fetch(`/api/tutor/classes/${meetingId}/release-topic`, {
+        method: "POST",
+        credentials: "same-origin",
+        cache: "no-store",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ studentId }),
+      });
+      return { ok: response.ok, status: response.status, body: await response.json() as { success?: boolean; error?: string; message?: string } };
+    }, { meetingId: releaseMeetingId, studentId: joniStudentId });
+    expect(
+      releaseResult.ok && releaseResult.body.success,
+      `Tutor harus merilis topik hanya untuk Joni. HTTP ${releaseResult.status}: ${releaseResult.body.error ?? releaseResult.body.message ?? "tanpa detail"}`,
+    ).toBe(true);
+    await signOutViaBrowser(page);
+
+    // 3. Login siswa dummy Joni dan pastikan kredensial memang mengarah ke Joni.
     await page.goto("/");
     await page.getByLabel("Nomor WhatsApp").fill(STUDENT_PHONE);
     await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
     await page.waitForURL(/\/student/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,\s*Joni\b/i);
+    await captureResponsiveScreenshots(page, testInfo, "student-dashboard");
 
-    // 2. Buka Quest Map & pilih topik aktif
+    // 2. Dokumentasikan Quest Map Joni, lalu pilih topik aktif untuk alur belajar.
     await page.goto("/student/lessons");
-    await expect(page.getByRole("heading", { name: "Quest Map" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Quest Map" })).toBeVisible();
+    await captureResponsiveScreenshots(page, testInfo, "student-quest-map");
 
-    let topicPath = TARGET_TOPIC_ID ? `/student/lessons/${TARGET_TOPIC_ID}` : "";
-    if (!topicPath) {
-      const unlockedTopicLink = page.locator('a[href^="/student/lessons/"]').first();
-      await expect(unlockedTopicLink).toBeVisible();
-      topicPath = (await unlockedTopicLink.getAttribute("href")) || "";
-    }
-    expect(topicPath).toMatch(/^\/student\/lessons\/\d+/);
-    const topicIdMatch = topicPath.match(/\/student\/lessons\/(\d+)/);
-    const topicId = topicIdMatch ? topicIdMatch[1] : "";
+    // Quest Map must expose the exact topic just released by Admin.
+    const topicPath = `/student/lessons/${adminReleasedTopicId}`;
+    const releasedTopicLink = page.locator(`a.quest-topic-card[href="${topicPath}"]`);
+    await expect(releasedTopicLink, `Quest Map Joni harus menampilkan topik Admin release (${adminReleasedTopicId})`).toBeVisible();
+    const topicId = adminReleasedTopicId!;
 
     await page.goto(topicPath);
-    await expect(page.locator("main.lesson-workspace h1")).toBeVisible();
+    await expect(
+      page.locator("main.lesson-workspace h1"),
+      `Workspace untuk topik Admin release ${topicId} harus terbuka; URL aktual: ${page.url()}`,
+    ).toBeVisible();
 
-    // 3. Selesaikan tahap Brief -> Materi -> Latihan -> Cek -> Tantangan -> Kirim Tugas
+    // 3. Selesaikan tahap Brief -> Materi -> Latihan -> Cek -> Tantangan -> Kirim Tugas.
     for (let step = 0; step < 30; step += 1) {
       const submissionFormHeading = page.getByRole("heading", { name: "Kirim Tugas Utama" });
-      if (await submissionFormHeading.isVisible()) {
-        break;
-      }
+      if (await submissionFormHeading.isVisible()) break;
 
       const checkInputs = page.getByPlaceholder("Ketik jawabanmu dengan bahasamu sendiri di sini...");
       const checkCount = await checkInputs.count();
@@ -101,24 +271,22 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
         for (let idx = 0; idx < checkCount; idx += 1) {
           const input = checkInputs.nth(idx);
           const current = (await input.inputValue()).trim();
-          if (!current) {
-            await input.fill(`Jawaban pemahaman uji E2E nomor ${idx + 1}.`);
-          }
+          if (!current) await input.fill(`Jawaban pemahaman uji E2E nomor ${idx + 1}.`);
         }
         const revealButtons = page.getByRole("button", { name: "Lihat panduan jawaban" });
         const revealCount = await revealButtons.count();
         for (let idx = 0; idx < revealCount; idx += 1) {
           const btn = revealButtons.nth(idx);
-          if (await btn.isEnabled()) {
-            await btn.click();
-          }
+          if (await btn.isEnabled()) await btn.click();
         }
       }
 
       const skipChallengeButton = page.getByRole("button", { name: "Lewati tantangan" });
       if (await skipChallengeButton.isVisible()) {
+        // Tombol bisa sementara disabled saat penyimpanan progres berlangsung.
+        await expect(skipChallengeButton).toBeEnabled({ timeout: 10_000 });
         await skipChallengeButton.click();
-        await page.waitForTimeout(300);
+        await expect(page.getByRole("heading", { name: "Kirim Tugas Utama" })).toBeVisible();
         continue;
       }
 
@@ -131,31 +299,35 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
       }
     }
 
-    // 4. Kirim tugas utama jika form pengumpulan terbuka
+    // 4. Kirim tugas utama jika form pengumpulan terbuka.
     const submitProjectButton = page.getByRole("button", {
       name: /Kirim tugas utama|Kirim revisi tugas/,
     });
     if (await submitProjectButton.isVisible()) {
       await page.getByLabel(/Tautan proyek/i).fill("https://scratch.mit.edu/projects/100000001");
-      await page.getByLabel(/Catatan proyek/i).fill("Pengumpulan tugas E2E alur inti Bits2Bytes.");
+      await page.getByLabel(/Catatan proyek/i).fill("Pengumpulan tugas E2E alur inti Bits2Bytes untuk akun dummy Joni.");
       await submitProjectButton.click();
       await expect(page.getByText(/berhasil dikirim|Menunggu peninjauan Tutor|disetujui Tutor/i)).toBeVisible();
     }
 
     await signOutViaBrowser(page);
 
-    // 5. Tutor memberi feedback & mengirim laporan sesi
-    await page.goto("/?tab=staff");
-    await page.getByLabel("Email Tutor / Admin").fill(TUTOR_EMAIL);
-    await page.getByLabel("Kata sandi").fill(TUTOR_PASSWORD);
-    await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
-    await page.waitForURL(/\/tutor/);
+    // 5. Tutor login dan screenshot dashboard. Semua tindakan laporan wajib memilih kartu Joni.
+    await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
+    await captureResponsiveScreenshots(page, testInfo, "tutor-dashboard");
 
     await page.goto("/tutor/reports");
-    const reportLink = page.locator('a[href^="/tutor/reports/"]').first();
-    await expect(reportLink).toBeVisible();
-    await reportLink.click();
-    await page.waitForURL(/\/tutor\/reports\/\d+\/.+/);
+    const joniCard = page
+      .locator(".tutor-report-target")
+      .filter({ has: page.locator("h2").filter({ hasText: /\bJoni\b/i }) })
+      .first();
+    await expect(joniCard, "Tutor harus menemukan kartu laporan milik Joni").toBeVisible();
+    await expect(joniCard.locator("h2")).toContainText(/\bJoni\b/i);
+    const joniReportLink = joniCard.getByRole("link", { name: /Buka Laporan|Lihat \/ Edit Laporan/ });
+    await expect(joniReportLink).toHaveAttribute("href", /^\/tutor\/reports\/\d+\/[^/]+$/);
+    await joniReportLink.click();
+    await page.waitForURL(/\/tutor\/reports\/\d+\/[^/]+/);
 
     const radiogroups = page.locator('[role="radiogroup"]');
     const groupCount = await radiogroups.count();
@@ -163,45 +335,46 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
       await radiogroups.nth(idx).getByRole("radio", { name: "5 dari 5 bintang" }).click();
     }
 
-    const tutorNoteField = page.getByLabel(/Tutor's Note/i);
-    if (!(await tutorNoteField.inputValue()).trim()) {
-      await tutorNoteField.fill("Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi.");
-    }
+    const tutorNoteField = page.getByLabel(/Catatan Tutor/i);
+    // Selalu tulis marker unik/deterministik agar draft lama dari run sebelumnya
+    // tidak membuat assertion Parent Hub membandingkan catatan yang salah.
+    const e2eTutorNote = "Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi. (Uji E2E Joni)";
+    await tutorNoteField.fill(e2eTutorNote);
 
-    await page.getByRole("button", { name: "Simpan Draft" }).click();
-    await expect(page.getByText(/Draft laporan tersimpan/i)).toBeVisible();
+    await page.getByRole("button", { name: "Simpan Draf" }).click();
+    await expect(page.getByText(/Draf laporan tersimpan/i)).toBeVisible();
 
     const submitReportButton = page.getByRole("button", { name: "Kirim Laporan" });
-    if (await submitReportButton.isEnabled()) {
-      await submitReportButton.click();
-      await expect(page.getByText(/Laporan berhasil dikirim/i)).toBeVisible();
-    }
+    await expect(submitReportButton).toBeEnabled();
+    await submitReportButton.click();
+    await expect(page.getByText(/Laporan berhasil dikirim/i)).toBeVisible();
 
     const approveButton = page.getByRole("button", { name: "Setujui Proyek" });
     if (await approveButton.isVisible()) {
-      await page.getByLabel("Catatan untuk siswa").fill("Karya sudah rapi dan berjalan sesuai tujuan belajar.");
+      await page.getByLabel("Catatan untuk siswa").fill("Karya sudah rapi dan berjalan sesuai tujuan belajar. (Uji E2E Joni)");
       await approveButton.click();
       await expect(page.getByText(/Proyek berhasil disetujui/i)).toBeVisible();
     }
 
     await signOutViaBrowser(page);
 
-    // 6. Siswa mengerjakan Quiz topik setelah laporan tutor dikirim
+    // 6. Joni mengerjakan Quiz topik setelah laporan Tutor dikirim.
     await page.goto("/");
     await page.getByLabel("Nomor WhatsApp").fill(STUDENT_PHONE);
     await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
     await page.waitForURL(/\/student/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,\s*Joni\b/i);
 
     if (topicId) {
       await page.goto(`/student/lessons/${topicId}/quiz`);
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
       for (let q = 0; q < 10; q += 1) {
-        const doneHeading = page.getByRole("heading", { name: /Kesempatan Quiz sudah selesai/i });
+        const doneHeading = page.getByRole("heading", { name: /Kesempatan Kuis sudah selesai/i });
         if (await doneHeading.isVisible()) break;
 
-        const finishButton = page.getByRole("button", { name: "Selesaikan Quiz" });
+        const finishButton = page.getByRole("button", { name: "Selesaikan Kuis" });
         if (await finishButton.isVisible()) {
           await finishButton.click();
           await expect(page.getByText(/HASIL PERCOBAAN/i)).toBeVisible();
@@ -213,8 +386,9 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
           await firstOption.check();
           await page.getByRole("button", { name: "Kirim Jawaban" }).click();
           const continueButton = page.getByRole("button", {
-            name: /Lanjut ke pertanyaan berikutnya →|Lihat penyelesaian Quiz →/,
+            name: /Lanjut ke pertanyaan berikutnya →|Lihat penyelesaian Kuis →/,
           });
+          await expect(continueButton).toBeVisible({ timeout: 15_000 });
           await continueButton.click();
           continue;
         }
@@ -222,22 +396,29 @@ test.describe("Alur inti pembelajaran (siswa -> topik -> kuis -> tugas -> feedba
       }
     }
 
+    // 7. Parent Hub harus menampilkan laporan dan Catatan Tutor yang baru dikirim untuk Joni.
+    await page.goto("/student/parent-hub");
+    await expect(page.getByRole("heading", { name: "Laporan Sesi Tutor" })).toBeVisible();
+    const tutorReportRegion = page.getByRole("region", { name: "Laporan Sesi Tutor" });
+    await expect(tutorReportRegion.getByText(/Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi\./)).toBeVisible();
+
     await signOutViaBrowser(page);
 
-    // 7. Admin memeriksa progres pada dashboard & laporan bulanan
+    // 8. Admin login dan screenshot dashboard; halaman operasional diverifikasi setelahnya.
     await page.goto("/?tab=staff");
     await page.getByLabel("Email Tutor / Admin").fill(ADMIN_EMAIL);
-    await page.getByLabel("Kata sandi").fill(ADMIN_PASSWORD);
+    await page.getByRole("textbox", { name: "Kata sandi" }).fill(ADMIN_PASSWORD);
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
-    await page.waitForURL(/\/admin/);
+    await page.waitForURL(/\/admin(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
 
-    await expect(page.getByRole("heading", { name: "Overview" })).toBeVisible();
-    await expect(page.getByText("Siswa aktif")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();
+    await expect(page.getByText("Siswa aktif", { exact: true })).toBeVisible();
+    await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
 
     await page.goto("/admin/students");
     await expect(page.getByRole("heading", { name: "Kelola Siswa" })).toBeVisible();
 
     await page.goto("/admin/operations/reports");
-    await expect(page.getByRole("heading", { name: "Monthly Progress Report" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Laporan Progres Bulanan" })).toBeVisible();
   });
 });

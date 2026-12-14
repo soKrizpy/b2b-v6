@@ -240,7 +240,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
                   onClick={() => toggleCompetency(item)}
                   className={active ? "mpin-button" : "mpin-button mpin-button-secondary"}
                 >
-                  {active ? `✓ ${item}` : item}
+                  {active ? <><span aria-hidden="true">✓ </span>{item}</> : item}
                 </button>
               );
             })}

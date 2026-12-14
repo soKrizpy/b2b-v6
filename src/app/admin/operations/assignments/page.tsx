@@ -19,11 +19,11 @@ export default async function AdminAssignmentsPage() {
       <header className="admin-operations-header">
         <div>
           <p className="mpin-eyebrow">BITS2BYTES · OPERATIONS</p>
-          <h1>Tutor Assignment</h1>
+          <h1>Penugasan Tutor</h1>
           <p>Kelola Tutor utama setiap siswa. Satu siswa hanya dapat memiliki satu Tutor aktif pada satu waktu.</p>
         </div>
         <div className="admin-operations-actions">
-          <Link className="mpin-button mpin-button-secondary" href="/admin/operations">Kembali ke Overview</Link>
+          <Link className="mpin-button mpin-button-secondary" href="/admin/operations">Kembali ke Operasional</Link>
         </div>
       </header>
       <AssignmentManager {...data} />
