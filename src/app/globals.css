@@ -4354,3 +4354,75 @@ html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
     padding-bottom:calc(104px + env(safe-area-inset-bottom));
   }
 }
+
+
+/* Student desktop sidebar — same outline icon language and quiet active
+   treatment as the approved mobile navigation mockup. */
+@media (min-width:761px) {
+  .student-sidebar-nav {
+    display:grid;
+    gap:6px;
+  }
+  .student-sidebar-nav .workspace-nav-link {
+    display:flex;
+    min-height:48px;
+    align-items:center;
+    justify-content:flex-start;
+    gap:12px;
+    padding:10px 12px;
+    border:1px solid transparent;
+    border-radius:12px;
+    background:transparent;
+    color:var(--palette-text-secondary);
+    box-shadow:none;
+    text-decoration:none;
+    transition:color 150ms ease,background-color 150ms ease;
+  }
+  .student-sidebar-nav .workspace-nav-link .workspace-nav-icon {
+    display:flex;
+    width:26px;
+    height:26px;
+    flex:0 0 26px;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    color:inherit;
+  }
+  .student-sidebar-nav .workspace-nav-link .workspace-nav-icon svg {
+    display:block;
+    width:23px;
+    height:23px;
+  }
+  .student-sidebar-nav .workspace-nav-link .workspace-nav-copy {
+    display:block;
+    min-width:0;
+  }
+  .student-sidebar-nav .workspace-nav-link .workspace-nav-copy strong {
+    display:block;
+    color:inherit;
+    font-size:14px;
+    font-weight:600;
+    line-height:1.35;
+  }
+  .student-sidebar-nav .workspace-nav-link .workspace-nav-copy small {
+    display:none;
+  }
+  .student-sidebar-nav .workspace-nav-link:hover {
+    background:color-mix(in srgb,var(--palette-primary) 6%,var(--palette-sidebar));
+    color:var(--palette-text);
+  }
+  .student-sidebar-nav .workspace-nav-link.is-active {
+    border-color:transparent;
+    background:transparent;
+    color:var(--palette-primary);
+    box-shadow:none;
+  }
+  .student-sidebar-nav .workspace-nav-link.is-active .workspace-nav-icon {
+    background:transparent;
+    color:inherit;
+  }
+  .student-sidebar-nav .workspace-nav-link:focus-visible {
+    outline:2px solid var(--palette-primary);
+    outline-offset:2px;
+  }
+}
