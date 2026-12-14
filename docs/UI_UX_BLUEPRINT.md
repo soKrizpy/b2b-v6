@@ -171,3 +171,13 @@ Gunakan label berikut untuk teks yang tampil ke pengguna. Label lama di bagian l
 Istilah yang sengaja dipertahankan: **Invoice** (umum di dunia bisnis), **Final Boss** (nama fitur), dan tingkat sertifikat **Excellent**, **Achievement**, **Participant**, **Completion** (sesuai desain sertifikat).
 
 Nilai data yang disimpan (misalnya status "Quiz tersedia" atau kunci kriteria `problem_solving`) tidak diubah; hanya teks yang tampil di layar yang mengikuti glosarium ini.
+
+
+## 12. Standar identitas brand Bits2Bytes — 2026-12-14
+
+- Wordmark resmi untuk seluruh website adalah lowercase `bits2bytes`; hanya karakter angka `2` memakai lime `#84CC16`. Terapkan konsisten pada login publik, Admin, Tutor, Student, Parent Hub, dan halaman lain yang menampilkan identitas website.
+- Pertahankan logo gambar resmi di samping wordmark; jangan tampilkan tile/kotak teks duplikat `B2`.
+- Pada viewport mobile (≤760px), kelompokkan logo, wordmark, dan tombol Light/Dark Mode dalam satu area identitas di pojok kiri atas. Sembunyikan teks status topbar yang tidak esensial agar kelompok ini tetap ringkas.
+- Pada desktop, pertahankan pola brand dan navigasi workspace yang sudah berlaku; Student wordmark tetap berada di sidebar.
+- Halaman login publik juga menyediakan kontrol Light/Dark Mode dan menggunakan wordmark yang sama.
+- Perubahan ini hanya menyentuh presentasi UI; autentikasi, role, data, dan Supabase tidak berubah.
