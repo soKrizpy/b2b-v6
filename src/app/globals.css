@@ -4426,3 +4426,50 @@ html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
     outline-offset:2px;
   }
 }
+
+
+/* Student logout follows the same flat icon navigation language. */
+.student-sidebar-footer .student-logout-button {
+  display:inline-flex;
+  width:100%;
+  min-height:44px;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  padding:9px 12px;
+  border-radius:12px;
+  box-shadow:none;
+}
+.student-logout-button svg { width:20px; height:20px; flex:0 0 20px; }
+@media (max-width:760px) {
+  .student-sidebar-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .student-sidebar-nav .workspace-nav-mobile-action .student-logout-button {
+    display:flex;
+    width:100%;
+    min-width:0;
+    min-height:66px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:4px;
+    padding:6px 3px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    color:var(--palette-text-secondary);
+    box-shadow:none;
+    font-size:11px;
+    font-weight:600;
+  }
+  .student-sidebar-nav .workspace-nav-mobile-action .student-logout-button svg {
+    width:25px;
+    height:25px;
+    flex:0 0 25px;
+  }
+  .student-sidebar-nav .workspace-nav-mobile-action .student-logout-button span { display:none; }
+  .student-sidebar-nav .workspace-nav-mobile-action .student-logout-button:hover:not(:disabled) {
+    border:0;
+    background:transparent;
+    color:var(--palette-primary);
+  }
+}
