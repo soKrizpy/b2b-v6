@@ -14,10 +14,10 @@ export default function StudentShell({ children }: Readonly<{ children: React.Re
     <div className="student-shell">
       <a className="v6-skip-link" href="#main-content">Lewati ke konten utama</a>
       <aside className="student-sidebar" aria-label="Navigasi belajar">
-        <Link className="student-brand student-sidebar-brand" href="/student" aria-label="Bits2Bytes">
+        <Link className="student-brand student-sidebar-brand" href="/student" aria-label="bits2bytes">
           <img src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
-          <span className="student-brand-mark" aria-hidden="true">B2</span>
-          <span className="student-brand-copy"><strong>Bits2Bytes</strong></span>
+          
+          <span className="student-brand-copy"><strong>bits<span className="student-brand-accent">2</span>bytes</strong></span>
         </Link>
         <WorkspaceNav items={navigation} className="student-sidebar-nav" mobileAction={<StudentLogoutButton />} />
         <div className="student-sidebar-footer">
@@ -28,10 +28,10 @@ export default function StudentShell({ children }: Readonly<{ children: React.Re
       <div className="student-main-column">
         <header className="student-topbar">
           <div className="student-topbar-identity">
-            <Link className="student-brand student-mobile-brand" href="/student" aria-label="Bits2Bytes">
+            <Link className="student-brand student-mobile-brand" href="/student" aria-label="bits2bytes">
               <img src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
-              <span className="student-brand-mark" aria-hidden="true">B2</span>
-              <span className="student-brand-copy"><strong>Bits2Bytes</strong></span>
+              
+              <span className="student-brand-copy"><strong>bits<span className="student-brand-accent">2</span>bytes</strong></span>
             </Link>
           </div>
           <div className="workspace-topbar-tools"><span>Belajar · Praktik · Berkarya</span><ThemeSwitcher /></div>
