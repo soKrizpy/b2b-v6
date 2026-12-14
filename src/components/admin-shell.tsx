@@ -17,7 +17,7 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
       <a className="v6-skip-link" href="#main-content">Lewati ke konten utama</a>
       <aside className="admin-sidebar" aria-label="Navigasi Admin">
         <p className="admin-nav-label">AREA KERJA</p>
-        <WorkspaceNav items={navigation} className="admin-sidebar-nav" />
+        <WorkspaceNav items={navigation} className="admin-sidebar-nav" mobileAction={<SessionLogoutButton loginPath="/admin/login" />} />
         <div className="admin-sidebar-footer">
           <span>ADMINISTRATOR</span>
           <SessionLogoutButton loginPath="/admin/login" />

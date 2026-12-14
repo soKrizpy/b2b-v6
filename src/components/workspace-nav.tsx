@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import type { ReactNode } from "react";
 
 export type WorkspaceNavItem = {
   href: string;
@@ -19,7 +20,7 @@ function NavigationIcon({ href }: { href: string }) {
   return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" {...common}><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>;
 }
 
-export default function WorkspaceNav({ items, className }: { items: WorkspaceNavItem[]; className: string }) {
+export default function WorkspaceNav({ items, className, mobileAction }: { items: WorkspaceNavItem[]; className: string; mobileAction?: ReactNode }) {
   const pathname = usePathname();
   // Resolve the single most-specific navigation item matching this route.
   // Exact matches and nested routes both count, so a parent tab cannot remain
@@ -40,6 +41,7 @@ export default function WorkspaceNav({ items, className }: { items: WorkspaceNav
           </Link>
         );
       })}
+      {mobileAction ? <div className="workspace-nav-mobile-action">{mobileAction}</div> : null}
     </nav>
   );
 }

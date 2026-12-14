@@ -14,7 +14,7 @@ export default function StudentShell({ children }: Readonly<{ children: React.Re
     <div className="student-shell">
       <a className="v6-skip-link" href="#main-content">Lewati ke konten utama</a>
       <aside className="student-sidebar" aria-label="Navigasi belajar">        <p className="student-nav-label">RUANG BELAJAR</p>
-        <WorkspaceNav items={navigation} className="student-sidebar-nav" />
+        <WorkspaceNav items={navigation} className="student-sidebar-nav" mobileAction={<StudentLogoutButton />} />
         <div className="student-sidebar-footer">
           <span>AKUN SISWA</span>
           <StudentLogoutButton />

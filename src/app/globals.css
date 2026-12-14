@@ -3506,39 +3506,7 @@ body:has(.v6-auth-main){min-height:100dvh;background:linear-gradient(135deg,#dce
   #perlu-dinilai .tutor-dashboard-class-actions > .tutor-dashboard-class-buttons { grid-template-columns:1fr; }
 }
 
-/* Mobile logout access — keep the existing session action reachable above the bottom nav. */
-@media (max-width:760px) {
-  .admin-sidebar-footer,.tutor-sidebar-footer,.student-sidebar-footer {
-    position:fixed;
-    right:12px;
-    bottom:calc(82px + env(safe-area-inset-bottom));
-    z-index:59;
-    display:flex !important;
-    width:max-content;
-    max-width:calc(100vw - 24px);
-    flex-direction:column;
-    align-items:stretch;
-    gap:0;
-    margin:0;
-    padding:0;
-    border:0;
-    background:transparent;
-  }
-  .admin-sidebar-footer > span,.tutor-sidebar-footer > span,.student-sidebar-footer > span {
-    display:none;
-  }
-  .admin-sidebar-footer .workspace-logout-button,
-  .tutor-sidebar-footer .workspace-logout-button,
-  .student-sidebar-footer .workspace-logout-button {
-    width:auto;
-    min-width:82px;
-    min-height:40px;
-    padding:9px 12px;
-    border-radius:12px;
-    box-shadow:0 4px 14px rgba(15,23,42,.12);
-  }
-}
-
+/* Mobile logout is rendered inside the shared bottom navigation. */
 
 
 /* Quest Map — plain topic cards replace the island illustration and path map. */
@@ -4273,3 +4241,31 @@ html[data-mode="dark"] body .student-content .student-dashboard-hero .student-da
  .staff-preview-deck-nav button { flex:1; min-width:0; }
 }
 @media(prefers-reduced-motion:reduce) { .staff-preview-slide { animation:none; } }
+
+
+/* Keep mobile logout inside the same sticky navigation on all workspaces. */
+.workspace-nav-mobile-action { display:none; }
+@media (max-width:760px) {
+  .admin-sidebar-nav { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  .tutor-sidebar-nav,.student-sidebar-nav { grid-template-columns:repeat(4,minmax(0,1fr)); }
+  .workspace-nav-mobile-action {
+    display:flex;
+    min-width:0;
+    align-items:center;
+    justify-content:center;
+  }
+  .workspace-nav-mobile-action > div {
+    width:100%;
+    align-items:stretch;
+  }
+  .workspace-nav-mobile-action .workspace-logout-button {
+    width:100%;
+    min-width:0;
+    min-height:48px;
+    padding:5px 2px;
+    border-radius:12px;
+    box-shadow:none;
+    font-size:11px;
+    white-space:nowrap;
+  }
+}
