@@ -344,3 +344,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Implementasi E2E: `844f648b336447dbe8aee16feb6939bd59816242`. Status CI untuk commit ini belum dikonfirmasi pada saat keputusan dicatat; hasilnya tetap **PENDING**, bukan PASS.
 - Sesuai instruksi pemilik, jangan jalankan build atau deploy manual. Tidak ada perubahan database/Supabase, Auth/MPIN, `main`, Production, atau data siswa selain akun dummy Joni yang memang diizinkan untuk E2E.
 
+
+
+## 2026-12-14 — E2E harus mengakhiri sesi Tutor sebelum login Admin
+
+**Temuan:** CI #522 gagal pada tahap login Admin, bukan pada fitur release. Test sudah login Tutor untuk mengambil meeting dan ID Joni, lalu langsung membuka login Admin. Karena sesi Tutor masih aktif, server meredirect halaman login ke dashboard Tutor sehingga locator form Admin timeout.
+
+**Keputusan/perbaikan:** Tambahkan logout eksplisit setelah preflight Tutor dan sebelum login Admin. Commit: `8825d293eb6eb85fed28236a41808561da11fa60`.
+
+**Verifikasi:** Menunggu CI baru. Validate/unit/migration-smoke sebelumnya lulus; build dilewati. Tidak ada deploy/build manual, perubahan Production/main, atau mutasi database.
