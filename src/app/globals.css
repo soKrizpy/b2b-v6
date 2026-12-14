@@ -4535,3 +4535,9 @@ html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
   .v6-auth-brandbar { top:10px; left:12px; }
   .v6-auth-brand strong { font-size:16px; }
 }
+
+@media (min-width:761px) {
+  /* The Student desktop wordmark lives in the sidebar; keep its mode control in the topbar. */
+  .student-topbar-identity { display:flex !important; }
+  .student-mobile-brand { display:none !important; }
+}
