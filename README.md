@@ -2461,3 +2461,11 @@ Admin can open any published topic within a student's active module from **Kelol
 - Bukti log: `loginAsStaff` menunggu label `Email Tutor / Admin` sampai timeout 60 detik. Home page mengarahkan sesi Tutor yang masih aktif kembali ke `/tutor`, sehingga form login tidak dirender.
 - Perbaikan pada commit `8825d293eb6eb85fed28236a41808561da11fa60`: panggil `signOutViaBrowser` setelah mengambil meeting ID dan student ID Joni, sebelum membuka sesi Admin.
 - Status verifikasi: perbaikan sudah didorong ke `preview`; CI setelah commit ini masih menunggu. Tidak ada build/deploy manual, perubahan `main`/Production, atau mutasi Supabase.
+
+
+### 2026-12-14 — E2E Joni: topik sudah pernah dirilis (preview)
+
+- CI #526: typecheck, unit test, dan migration smoke PASS; production build SKIPPED; E2E gagal karena tidak ada baris topik terkunci pada halaman Admin untuk Joni.
+- Test sebelumnya mengharuskan tombol `Buka Topik` tersedia. Itu tidak idempotent terhadap data uji Joni yang mungkin sudah dirilis pada percobaan sebelumnya.
+- Perbaikan commit `a4fc83a09e7e6fe162791402ccfad276d1861e9d`: pilih topik terbit yang tersedia; bila masih terkunci gunakan UI Admin, bila sudah terbuka jangan reset data/progres dan panggil Admin release API secara idempotent untuk memastikan sumber `admin_release` tercatat. Tetap verifikasi status terbuka dan lanjutkan ke Workspace.
+- Status CI setelah perubahan: menunggu. Tidak ada build/deploy manual, perubahan main/Production, atau mutasi Supabase.
