@@ -1,3 +1,12 @@
+## 2026-12-14 — Perbaikan submission proyek: hardcoded module ID (preview, belum dipush)
+
+- **Akar masalah:** RPC `lesson_engine_submit_project` dan `lesson_engine_review_project` masih membatasi topik dan pertemuan ke `module_id = 11`. Topik 146 (modul 29) yang sudah diterbitkan dan dirilis ke Joni ditolak database dengan pesan "Topic is not published".
+- **Migrasi baru:** `supabase/migrations/20261214090000_lesson_engine_project_module_scope.sql`. Hanya dua pengecekan modul yang berubah; release, status published, tahap wajib, revisi, dan versioning tetap. Migrasi lama tidak diubah. Migrasi ini belum diterapkan ke database mana pun.
+- **Route submission:** error validasi database dipetakan ke respons spesifik (400, 403, 409), bukan 503. Error tak dikenal tetap 503 dengan pesan aman, dan detail teknis hanya masuk log server.
+- **Test:** 6 test perilaku baru untuk pemetaan error di route submission. Test RPC tingkat database (topik modul 29 berhasil submit, topik belum published ditolak, dan seterusnya) belum dibuat karena butuh database integrasi yang tidak tersedia di sandbox.
+- **Belum dilakukan:** push ke `origin/preview`, build, deploy, merge ke `main`, dan perubahan database remote. Push tidak dilakukan karena workflow CI menjalankan E2E pada setiap push ke `preview` dan Git Integration Vercel berpotensi memicu deploy.
+- **Catatan:** RPC kuis (`lesson_engine_*_quiz`) dan `stage4_test_*` masih memiliki `module_id = 11`. Di luar cakupan perbaikan submission ini, dan perlu audit terpisah.
+
 ## 2026-12-14 — Status E2E Admin/Tutor release (preview)
 
 - CI #516 menemukan asumsi fixture yang keliru: setelah Tutor membuka topik lebih dahulu, halaman Admin menampilkan status akses gabungan sebagai **Terbuka** dan tidak lagi menyediakan tombol Admin untuk topik tersebut. Ini bukan bukti bahwa endpoint Admin gagal.

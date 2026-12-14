@@ -70,12 +70,28 @@ export async function POST(request: Request, context: { params: Promise<{ topicI
     });
     if (error) {
       const message = error.message ?? "";
+      // Validation rejections from the database are business rules, not outages.
+      // Map them to specific, student-safe responses; never echo database detail.
+      if (message.includes("Invalid project")) {
+        return json(400, { error: "Data proyek tidak valid. Periksa tautan dan catatanmu." });
+      }
+      if (message.includes("Topic is not published")) {
+        return json(409, { error: "Topik ini belum diterbitkan." });
+      }
+      if (message.includes("has not been released")) {
+        return json(403, { error: "Topik ini belum dibuka untuk akunmu. Hubungi Tutor." });
+      }
+      if (message.includes("stages are incomplete")) {
+        return json(409, { error: "Selesaikan Brief, Materials, Practice, dan Check sebelum mengumpulkan proyek." });
+      }
       if (message.includes("revision can only be submitted")) {
         return json(409, { error: "Proyek masih menunggu peninjauan Tutor atau belum diminta revisi." });
       }
-      if (message.includes("history is not initialized")) {
+      if (message.includes("history is not initialized") || message.includes("projection is not initialized")) {
         return json(409, { error: "Riwayat proyek belum siap. Hubungi Tutor atau Admin." });
       }
+      // Unknown failure: keep details in the server log only.
+      console.error("[lesson-engine] project submission RPC failed", { code: error.code ?? null, message });
       return json(503, { error: "Proyek belum dapat disimpan. Silakan coba kembali." });
     }
     return json(200, {

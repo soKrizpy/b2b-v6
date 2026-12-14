@@ -1,3 +1,10 @@
+## 2026-12-14 — Handoff — Hardcoded module scope pada submission dan review proyek (preview, belum dipush)
+
+- Keputusan: pengecekan `module_id = 11` diganti dengan validasi berbasis topik yang published dan release siswa. Alasan: topik modul lain yang sah tidak boleh ditolak oleh konstanta kurikulum.
+- Keputusan: pengecekan modul pada review diganti dengan modul dari topik itu sendiri, supaya tutor bisa meninjau topik yang sama dengan yang disubmit.
+- Keputusan: push ditahan karena CI menjalankan E2E pada setiap push ke `preview`. Ini menyentuh progress Joni dan berpotensi memicu deploy.
+- Menunggu: penerapan migrasi oleh pemilik database, test integrasi database, dan audit RPC kuis yang masih terikat modul 11.
+
 ## 2026-12-13 — Tanda centang aksesibel dan wording password Tutor (preview)
 
 - Simbol status dibungkus `aria-hidden` agar pembaca layar hanya membaca kata status.
