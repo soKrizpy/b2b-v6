@@ -2505,3 +2505,12 @@ CI #531 membuktikan alur Admin release → Quest Map → Workspace telah terlewa
 
 ### E2E status — 2026-12-14 (CI #532)
 CI #532 mengonfirmasi alur Quiz dapat mencapai pembahasan pertanyaan terakhir. Kegagalan pertama berasal dari selector tombol akhir yang masih mencari label `Quiz`, sementara UI menggunakan `Kuis`; branch `preview` sudah memperketat selector ke label UI dan menunggu tombol terlihat. Retry berhasil melewati Quiz dan menemukan laporan Parent Hub, tetapi assertion Catatan Tutor bersifat global sehingga gagal karena catatan yang sama muncul pada dua bagian. Assertion kini dibatasi ke region `Laporan Sesi Tutor`. E2E wajib dijalankan ulang; tidak ada perubahan data siswa atau migrasi tambahan pada langkah perbaikan selector ini.
+
+
+## 2026-12-14 — Identitas Bits2Bytes di sidebar Siswa (preview)
+
+- Pada layar laptop/desktop, logo dan nama Bits2Bytes dipindahkan ke bagian atas sidebar Siswa.
+- Teks kecil **LEARNING SPACE** di bawah nama brand dihapus.
+- Label **RUANG BELAJAR** pada area navigasi dan judul **Ruang Belajar** di topbar dihapus agar tidak ada pengulangan.
+- Pada layar kecil, identitas brand tetap berada di topbar; pola navigasi responsif dan tombol Keluar tidak diubah.
+- Perubahan hanya presentasi Student Shell. Tidak mengubah navigasi, autentikasi/logout, data, Supabase, atau konfigurasi.
