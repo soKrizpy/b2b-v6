@@ -3,8 +3,7 @@ export const APPROVED_PROJECT_HOST = "enfqoofluceqrlcjemfu.supabase.co";
 export type SupabaseConfigErrorCode =
   | "MISSING_CONFIG"
   | "INVALID_URL"
-  | "UNAPPROVED_PROJECT"
-  | "AMBIGUOUS_SERVER_KEY";
+  | "UNAPPROVED_PROJECT";
 
 export class SupabaseConfigError extends Error {
   constructor(
