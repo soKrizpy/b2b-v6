@@ -245,7 +245,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     // 2. Dokumentasikan Quest Map Joni, lalu pilih topik aktif untuk alur belajar.
     await page.goto("/student/lessons");
-    await expect(page.getByRole("heading", { level: 1, name: "Peta Petualangan" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Quest Map" })).toBeVisible();
     await captureResponsiveScreenshots(page, testInfo, "student-quest-map");
 
     // Quest Map must expose the exact topic just released by Admin.
