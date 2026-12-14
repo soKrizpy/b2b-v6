@@ -1,3 +1,69 @@
+# Bits2Bytes v6 — Current Project Authority
+
+> **Updated:** 2026-12-14. This block is the current release/source-of-truth summary. Dated notes below it are historical work records unless explicitly reaffirmed here.
+
+## Active repository and infrastructure
+- **Active application repository:** soKrizpy/b2b-v6. The older soKrizpy/bits2bytes-v5 repository is historical and is not the source for the current Vercel project.
+- **Branches:** main is the stable/production branch; preview is the only development/release-candidate branch.
+- **Existing Vercel project:** bits2bytes, linked to soKrizpy/b2b-v6. Preserve https://bits2bytes.vercel.app and the existing project linkage.
+- **Existing Supabase project:** enfqoofluceqrlcjemfu. No new project, relink, domain change, or database replacement is authorized.
+
+## Current release checkpoint — 2026-12-14
+- Preview application baseline: fa365374b08b755ea3b8f7554b44253b83f3105d.
+- Preview deployment: READY for that exact commit; the preview alias is https://bits2bytes-git-preview-sokrizpys-projects.vercel.app.
+- GitHub Actions run #596 (49335777250) on that exact commit: validate PASS, Playwright E2E PASS, migration-smoke PASS.
+- Vercel Preview build: READY. The production branch remains on its previous main commit until the release PR is merged.
+- Release PR: #11, preview → main. Re-run verification after documentation updates and merge only when the PR head SHA has matching green CI and a READY Preview deployment.
+- Release scope includes the Student hero/progress-card contrast contract, Student topbar layout, responsive workspace navigation, and Student dashboard query optimization. The latest main Supabase server-key precedence fix is included.
+- No live Supabase schema/data migration, Auth/MPIN change, student-data mutation, or Vercel relink is part of this release.
+
+## Current visual and performance contracts
+- Workspace theme selector has exactly two production modes: Light and Dark. The retired four-gemstone direction is not an active theme specification.
+- Student hero fill is blue (#3B82F6) in Light Mode and lime (#84CC16) in Dark Mode. Keep the progress-card copy readable in both modes, including at 0%.
+- Student home uses a lightweight active-module lookup and loads detailed progress once; keep the all-enrolled-modules helper for screens that need every module.
+- Student topbar keeps the learning tagline before the Light/Dark control on desktop and mobile. Shared workspace navigation owns the responsive mobile action slot.
+
+## Rule precedence and superseded notes
+1. Current instructions in this block, AGENTS.md, and docs/v6/TESTING_AND_E2E_POLICY.md take precedence.
+2. Earlier dated notes that say a particular build, merge, or deployment is pending describe their own historical checkpoint; do not treat them as the current status.
+3. The owner explicitly authorized the 2026-12-14 release PR #11 and its Production promotion after exact-commit CI and Preview checks pass. This is a one-release authorization only; it does not grant blanket permission for future releases or any Supabase/Auth/MPIN/data changes.
+4. Earlier gemstone/violet theme directions are superseded by docs/v6/DESIGN-SYSTEM.md. Keep the old notes as history; do not delete them or use them as current implementation guidance.
+
+---
+
+## Optimasi beban dashboard siswa — 2026-12-14\n\n- Halaman `/student` sebelumnya memuat seluruh modul dan lima kelompok data progres melalui `getStudentEnrolledModules`, lalu memuat kembali data kurikulum dan lima kelompok progres untuk modul aktif melalui `getBeginToScratchTopicList`.\n- Kini halaman beranda hanya mengambil modul aktif (enrollment + status modul), kemudian memuat rincian progres satu kali. Helper daftar seluruh modul tetap dipertahankan untuk halaman yang membutuhkan data lengkap.\n- Tidak mengubah autentikasi, kebijakan akses, perhitungan progres, jadwal, tampilan, atau data Supabase.\n- Menambahkan unit test untuk pemilihan modul aktif dan memastikan helper ringkas tidak meminta data topik/progres.\n- Cakupan hanya branch `preview`; tidak menjalankan build/deploy, tidak mengubah `main`, Production, atau database.\n\n## Student hero fill dan kontras progress card — 2026-12-14
+
+- Light Mode: fill hero `#3B82F6` (biru), seluruh copy hero dan teks progress card putih. Progress card memakai permukaan gelap transparan, track putih transparan, dan fill putih.
+- Dark Mode: fill hero `#84CC16` (lime), seluruh copy hero dan teks progress card `#172033`. Progress card memakai permukaan gelap transparan; track hijau gelap transparan dan fill `#365314`.
+- CTA juga memakai pasangan warna kontras: Light putih dengan teks biru tua; Dark `#172033` dengan teks putih.
+- Cakupan hanya Student dashboard welcome hero dan progress card. Jangan mengubah isi/data progres, layout, navigasi, atau perilaku tema.
+- Regresi E2E/visual wajib memeriksa `/student` dalam Light dan Dark, termasuk kicker, greeting, deskripsi, label "Progres kamu", angka persen, label "Progres topik selesai", track/fill, dan CTA. Pastikan teks progress card terbaca, termasuk saat nilai 0%.
+- Jangan menggunakan assertion warna teks putih untuk Dark Mode atau teks gelap untuk Light Mode; verifikasi pasangan warna sesuai mode di atas.
+
+## 2026-12-14 — Kontrak topbar Student dan acuan E2E (preview)
+
+- **Desktop/laptop (>760px):** wordmark Student tetap berada di sidebar. Topbar kanan menampilkan urutan `Belajar · Praktik · Berkarya`, lalu tombol Light/Dark Mode.
+- **Mobile (≤760px):** logo dan wordmark `bits2bytes` berada di kiri atas; di sisi kanan topbar, teks `Belajar · Praktik · Berkarya` tetap terlihat dan diikuti tombol Light/Dark Mode. Teks tersebut tidak boleh disembunyikan pada breakpoint mobile.
+- ThemeSwitcher Student menjadi anak dari `.workspace-topbar-tools`, bukan bagian dari kelompok identitas kiri. Jangan memindahkannya kembali ke sebelah wordmark.
+- **Acuan regresi E2E:** uji halaman `/student` pada viewport desktop (mis. 1280×800) dan mobile (mis. 390×844). Desktop: sidebar brand terlihat dan topbar tools menampilkan tagline + tombol mode. Mobile: `.student-mobile-brand` terlihat di kiri; `.workspace-topbar-tools > span` dan `.workspace-theme-control` terlihat bersama di kanan, dengan tagline sebelum tombol mode.
+- Gunakan selector struktur yang stabil (`.student-topbar`, `.student-mobile-brand`, `.workspace-topbar-tools`, `.workspace-theme-control`) dan assertion visibility/order. Jangan mengandalkan posisi absolut atau mengharapkan tagline hilang pada mobile.
+- Perubahan ini hanya layout/presentasi dan acuan pengujian; tidak mengubah autentikasi, role, navigasi, data, atau Supabase.
+
+## 2026-12-14 — Palet dark produksi diperbaiki sesuai rencana (preview)
+
+- Blok `html[data-theme="dark"][data-mode="dark"]` yang sebelumnya ungu (`#120E1D`) diganti palet yang disetujui: canvas `#070A09`, surface `#10161A`, border dan teks sekunder biru-putih `#C3CFE9`.
+- Aksen per peran: primary lime `#B7E432`, secondary teal `#31D3C4`, tertiary emas `#DEBA4A`. `--accent`, `--accent-strong`, dan `--accent-tint` ikut lime, sehingga aksen biru default tidak lagi tampil di navigasi dan tautan.
+- Catatan: palet lama tercatat sebagai "master board" yang tidak boleh diganti tanpa persetujuan pemilik. Perubahan ini disetujui pemilik. Master board di dokumen perlu diperbarui agar tidak bertentangan.
+- Verifikasi: token terhitung di browser sudah sesuai; build lokal dan test PASS. Dashboard belum dirender karena butuh login.
+## 2026-12-14 — Palet dark mode baru dan layout mobile (preview)
+
+- Mode gelap sekarang memakai palet hasil sampling: latar `#070A09`, kartu `#10161A`, teks `#F5F7F6`, teks sekunder `#C9D2CE`, dan teks subtle `#94A3A0`.
+- Aksen per peran: lime `#B7E432` untuk aksi utama dan progres, teal `#31D3C4` untuk sekunder dan info, dan emas `#DEBA4A` untuk pencapaian. Token primary v6 dan palette ikut lime di mode gelap.
+- Kontras diverifikasi: teks utama 16.9:1 di kartu, teks sekunder 11.8:1, teks subtle 6.95:1, dan teks tombol `#0A0F0C` di lime 13:1.
+- Login mode gelap dirapikan: kartu, input, label, tab aktif, tombol utama, dan tagline mengikuti palet. Gradient oranye lama hanya diganti di mode gelap.
+- Layout mobile (≤560px): padding konten siswa diperkecil, ruang bawah ditambah agar tidak tertutup bottom nav, dan node peta quest sedikit lebih lebar.
+- Verifikasi: typecheck PASS, unit test PASS (517), `next build` lokal PASS, screenshot login mode gelap di 390px dan 1280px. Dashboard siswa, tutor, dan admin belum dirender karena butuh login Preview.
+- Belum dilakukan: maskot login yang lebih ramah anak (ekspresi masih tegas) dan audit visual dashboard.
 ## 2026-12-14 — Perbaikan submission proyek: hardcoded module ID (preview, belum dipush)
 
 - **Akar masalah:** RPC `lesson_engine_submit_project` dan `lesson_engine_review_project` masih membatasi topik dan pertemuan ke `module_id = 11`. Topik 146 (modul 29) yang sudah diterbitkan dan dirilis ke Joni ditolak database dengan pesan "Topic is not published".
@@ -2490,3 +2556,21 @@ CI #531 membuktikan alur Admin release → Quest Map → Workspace telah terlewa
 
 ### E2E status — 2026-12-14 (CI #532)
 CI #532 mengonfirmasi alur Quiz dapat mencapai pembahasan pertanyaan terakhir. Kegagalan pertama berasal dari selector tombol akhir yang masih mencari label `Quiz`, sementara UI menggunakan `Kuis`; branch `preview` sudah memperketat selector ke label UI dan menunggu tombol terlihat. Retry berhasil melewati Quiz dan menemukan laporan Parent Hub, tetapi assertion Catatan Tutor bersifat global sehingga gagal karena catatan yang sama muncul pada dua bagian. Assertion kini dibatasi ke region `Laporan Sesi Tutor`. E2E wajib dijalankan ulang; tidak ada perubahan data siswa atau migrasi tambahan pada langkah perbaikan selector ini.
+
+
+## 2026-12-14 — Identitas Bits2Bytes di sidebar Siswa (preview)
+
+- Pada layar laptop/desktop, logo dan nama Bits2Bytes dipindahkan ke bagian atas sidebar Siswa.
+- Teks kecil **LEARNING SPACE** di bawah nama brand dihapus.
+- Label **RUANG BELAJAR** pada area navigasi dan judul **Ruang Belajar** di topbar dihapus agar tidak ada pengulangan.
+- Pada layar kecil, identitas brand tetap berada di topbar; pola navigasi responsif dan tombol Keluar tidak diubah.
+- Perubahan hanya presentasi Student Shell. Tidak mengubah navigasi, autentikasi/logout, data, Supabase, atau konfigurasi.
+
+
+## 2026-12-14 — Student hero CSS cascade cleanup (preview)
+
+- Root cause: an older high-specificity rule forced the Student hero and progress card back to palette surfaces using `!important`. The later blue/lime rules had lower specificity, so the requested colors never appeared even though CI passed.
+- Removed the obsolete competing hero/progress rule block and consolidated the mode-specific styles into one final contract with explicit root/theme scope.
+- Added Playwright browser-computed-style assertions for Light and Dark: hero fill, greeting, progress panel, labels, track, fill, and removal of legacy gradients. The test restores Light Mode before capturing screenshots.
+- Changes are limited to Student presentation and E2E coverage on `preview`; no dashboard data, navigation, authentication, Supabase, `main`, or Production changes.
+- CI and a fresh Preview visual check are required before calling the fix verified.

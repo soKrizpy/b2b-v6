@@ -2,12 +2,13 @@ import { redirect } from "next/navigation";
 import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getBeginToScratchTopicList } from "@/lib/lesson-engine/student";
-import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
+import { getActiveStudentModule } from "@/lib/student/enrolled-modules";
 import { summarizeStudentDashboard } from "@/lib/student/dashboard";
 import { getStudentUpcomingMeetings } from "@/lib/student/upcoming-meetings";
 import { ProgressBar } from "@/components/ui";
 import { logPerf } from "@/lib/perf-log";
 import UpcomingMeetingCard from "@/components/student/upcoming-meeting-card";
+import { getMeetingAccessState } from "@/lib/student/meeting-access";
 
 export const dynamic = "force-dynamic";
 
@@ -22,8 +23,8 @@ export default async function StudentHomePage() {
   }
 
   const dataStarted = performance.now();
-  const [enrolledModules, student, upcomingMeetingsRaw] = await Promise.all([
-    getStudentEnrolledModules(user.id),
+  const [activeModule, student, upcomingMeetingsRaw] = await Promise.all([
+    getActiveStudentModule(user.id),
     (async () => {
       const supabase = await createSupabaseServerClient();
       const { data } = await supabase.from("students").select("full_name").eq("id", user.id).maybeSingle();
@@ -31,12 +32,14 @@ export default async function StudentHomePage() {
     })(),
     getStudentUpcomingMeetings(user.id),
   ]);
-  const activeModule = enrolledModules.find((module) => module.status === "active") ?? null;
   const activeModuleId = activeModule ? Number(activeModule.id) : undefined;
   const learning = Number.isSafeInteger(activeModuleId) && (activeModuleId ?? 0) > 0
     ? await getBeginToScratchTopicList(user.id, activeModuleId)
     : { topics: [], totalPublishedTopics: 0 };
   const upcomingMeetings = upcomingMeetingsRaw.slice(0, 3);
+  const primaryMeeting = upcomingMeetings.find((meeting) =>
+    Boolean(meeting.linkUrl) && getMeetingAccessState(meeting.meetingDate, Date.parse(meeting.serverNow)).kind === "join"
+  ) ?? null;
   const summary = summarizeStudentDashboard(learning.topics, learning.totalPublishedTopics);
 
   logPerf({
@@ -61,9 +64,20 @@ export default async function StudentHomePage() {
           <p className="student-dashboard-kicker">BITS2BYTES · AREA SISWA</p>
           <h1 id="student-dashboard-title">Halo, {student?.full_name?.trim() || "Siswa"}!</h1>
           <p>Siap melanjutkan petualangan coding-mu hari ini?</p>
+          {primaryMeeting ? (
+            <a className="student-dashboard-primary" href={primaryMeeting.linkUrl!} target="_blank" rel="noopener noreferrer">
+              Masuk Kelas
+            </a>
+          ) : (
+            <p className="student-dashboard-invitation">
+              {upcomingMeetings.length
+                ? "Kelas berikutnya belum dimulai. Yuk, cek jadwal belajarmu di bawah!"
+                : "Belum ada jadwal kelas. Tetap semangat, petualangan coding-mu menunggu!"}
+            </p>
+          )}
         </div>
         <div className="student-dashboard-progress">
-          <span>PROGRES UTAMA</span>
+          <span className="student-dashboard-progress-label">Progres kamu</span>
           <strong>{summary.progressPercent}%</strong>
           <ProgressBar
             value={summary.progressPercent}
@@ -79,7 +93,7 @@ export default async function StudentHomePage() {
       <section className="student-upcoming" aria-labelledby="student-upcoming-title">
         <div className="student-upcoming-heading">
           <div>
-            <p className="mpin-eyebrow">AGENDA BELAJAR</p>
+            <p className="mpin-eyebrow student-section-label">Jadwal belajar</p>
             <h2 id="student-upcoming-title">Jadwal Mendatang</h2>
           </div>
           <span className="student-upcoming-count">{upcomingMeetings.length} jadwal terdekat</span>
@@ -88,7 +102,7 @@ export default async function StudentHomePage() {
         {upcomingMeetings.length ? (
           <div className="student-upcoming-grid">
             {upcomingMeetings.map((meeting) => (
-              <UpcomingMeetingCard key={meeting.id} meeting={meeting} />
+              <UpcomingMeetingCard key={meeting.id} meeting={meeting} isPrimaryJoinTarget={meeting.id === primaryMeeting?.id} />
             ))}
           </div>
         ) : (

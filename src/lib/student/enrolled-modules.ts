@@ -8,6 +8,34 @@ import { QUIZ_MAX_ATTEMPTS } from "@/lib/constants/curriculum";
 export type EnrolledModuleTopic = { id:number; title:string; orderIndex:number; state:"locked"|"available"|"in_progress"|"completed" };
 export type StudentEnrolledModule = { id:string; title:string; status:"active"|"paused"; completedCount:number; totalTopics:number; progressPercent:number; topics:EnrolledModuleTopic[] };
 
+/** Resolve only the active module needed by the Student home page, without loading its full progress graph twice. */
+export async function getActiveStudentModule(studentId: string): Promise<{ id: string; title: string } | null> {
+  if (!studentId.trim()) throw new Error("Student identity is required.");
+  const admin = createSupabaseAdminClient();
+  const { data: assignments, error: assignmentError } = await admin
+    .from("student_modules")
+    .select("module_id")
+    .eq("student_id", studentId)
+    .eq("status", "active");
+  if (assignmentError) throw new Error("Unable to load student module enrollments.");
+
+  const moduleIds = [...new Set((assignments ?? [])
+    .map((row) => Number(row.module_id))
+    .filter((id) => Number.isSafeInteger(id) && id > 0))];
+  if (!moduleIds.length) return null;
+
+  const { data: modules, error: moduleError } = await admin
+    .from("modules")
+    .select("id,title,is_active")
+    .in("id", moduleIds)
+    .eq("is_active", true)
+    .order("title", { ascending: true })
+    .limit(1);
+  if (moduleError) throw new Error("Unable to load active student module.");
+  const active = modules?.[0];
+  return active ? { id: String(active.id), title: String(active.title) } : null;
+}
+
 /** Loads each enrolled module and the student's progress, including topics not yet released. */
 export async function getStudentEnrolledModules(studentId:string):Promise<StudentEnrolledModule[]> {
   if (!studentId.trim()) throw new Error("Student identity is required.");

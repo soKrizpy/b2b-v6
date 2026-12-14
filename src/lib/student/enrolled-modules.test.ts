@@ -14,7 +14,7 @@ vi.mock("@/lib/lesson-engine/storage", () => ({
   isOperationalLessonEngineEnabled: mocks.operational,
 }));
 
-import { getStudentEnrolledModules } from "./enrolled-modules";
+import { getActiveStudentModule, getStudentEnrolledModules } from "./enrolled-modules";
 
 type Response = { data: unknown; error: unknown };
 
@@ -22,7 +22,7 @@ function query(table: string, response: Response) {
   const record = { table, calls: [] as Array<[string, ...unknown[]]> };
   mocks.queries.push(record);
   const builder: Record<string, unknown> = {};
-  for (const method of ["select", "eq", "in", "not", "order", "like", "or"]) {
+  for (const method of ["select", "eq", "in", "not", "order", "like", "or", "limit"]) {
     builder[method] = (...args: unknown[]) => {
       record.calls.push([method, ...args]);
       return builder;
@@ -38,6 +38,42 @@ const completeReport = {
   evaluation: { participation: 4, problem_solving: 4, understanding: 5, creativity: 4, independence: 5 },
   tutor_note: "Kerja bagus",
 };
+
+
+describe("getActiveStudentModule", () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.queries.length = 0;
+    mocks.createSupabaseAdminClient.mockReturnValue({ from: mocks.from });
+  });
+
+  it("returns null without querying modules when no active enrollment exists", async () => {
+    mocks.from.mockImplementation((table: string) => query(table, { data: [], error: null }));
+    await expect(getActiveStudentModule("student-a")).resolves.toBeNull();
+    expect(mocks.queries.map((entry) => entry.table)).toEqual(["student_modules"]);
+    expect(mocks.queries[0].calls).toContainEqual(["eq", "student_id", "student-a"]);
+    expect(mocks.queries[0].calls).toContainEqual(["eq", "status", "active"]);
+  });
+
+  it("selects the first active published module without loading topic progress", async () => {
+    mocks.from.mockImplementation((table: string) => query(table, {
+      data: table === "student_modules"
+        ? [{ module_id: 11, status: "active" }]
+        : [{ id: 11, title: "Begin to Scratch", is_active: true }],
+      error: null,
+    }));
+    await expect(getActiveStudentModule("student-a")).resolves.toEqual({ id: "11", title: "Begin to Scratch" });
+    expect(mocks.queries.map((entry) => entry.table)).toEqual(["student_modules", "modules"]);
+    expect(mocks.queries[1].calls).toContainEqual(["in", "id", [11]]);
+    expect(mocks.queries[1].calls).toContainEqual(["eq", "is_active", true]);
+    expect(mocks.queries[1].calls).toContainEqual(["limit", 1]);
+  });
+
+  it("requires a student identity", async () => {
+    await expect(getActiveStudentModule(" ")).rejects.toThrow("Student identity is required.");
+    expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
+  });
+});
 
 describe("getStudentEnrolledModules", () => {
   beforeEach(() => {

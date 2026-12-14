@@ -1,3 +1,39 @@
+## 2026-12-14 — Current release handoff (authoritative; supersedes older pending checkpoints)
+
+- **Active repository:** soKrizpy/b2b-v6. The older bits2bytes-v5 repository is not the current Vercel deployment source.
+- **Branch sync:** PR #10 merged the latest main Supabase server-key precedence fix into preview. Sync commit: fa365374b08b755ea3b8f7554b44253b83f3105d.
+- **Preview deployment:** READY on the exact sync commit at https://bits2bytes-git-preview-sokrizpys-projects.vercel.app.
+- **CI:** GitHub Actions run #596 (49335777250) on fa365374b08b755ea3b8f7554b44253b83f3105d — validate PASS, Playwright E2E PASS, migration-smoke PASS.
+- **Release PR:** #11, preview → main. Documentation updates in this checkpoint will advance the PR head; re-check CI and the READY Preview deployment for the new exact head before merging.
+- **Included application work:** Student hero fill/contrast and progress-card readability; Student topbar tagline/theme-control order; shared responsive workspace navigation; lighter active-module lookup and one detailed progress load on Student home; main's SUPABASE_SECRET_KEY precedence fix with legacy service-role fallback.
+- **Safety:** no live Supabase migration/schema/data change, Auth/MPIN change, student-data mutation outside the configured dummy E2E flow, Vercel relink, or domain change.
+- **Owner authorization:** the owner explicitly approved this release to main and Production on 2026-12-14, conditional on exact-head CI and Preview passing. This supersedes earlier dated notes that prohibited build/deploy/merge for their own checkpoints, for this release only. It is not blanket approval for later releases or database operations.
+- **Historical note handling:** older E2E failures and pending deployment notes below remain as an audit trail. Their status is superseded by run #596 for the exact commit above; do not delete them or quote them as current blockers.
+
+---
+
+## 2026-12-14 — Approved two-mode Blue/Lime palette (preview)
+
+- Active repo: `soKrizpy/b2b-v6`, branch `preview`.
+- Light Mode: Blue primary `#1677E8`, Teal secondary `#087F78`, Gold achievement `#A77B13`, canvas `#F6F8F5`, white surfaces.
+- Dark Mode: Lime primary `#B7E432`, Teal secondary `#31D3C4`, Gold achievement `#DEBA4A`, canvas `#070A09`, surface `#10161A`.
+- Keep the existing two-mode selector and `bits2bytes-mode` persistence. No gemstone selector.
+- Both the workspace palette in `src/app/globals.css` and the V6 component tokens in `src/styles/v6-tokens.css` must stay aligned.
+- Student hero/progress/CTA must use semantic tokens; no legacy hardcoded purple hero overrides.
+- Scope is CSS and design documentation only. No role, learning/data, Auth/MPIN, Supabase, `main`, or Production changes.
+
+## 2026-12-14 — Palet dark produksi (preview)
+
+- Keputusan pemilik: palet dark produksi diganti ke canvas `#070A09`, surface `#10161A`, aksen lime, teal, dan emas, dengan biru-putih `#C3CFE9` untuk garis dan teks sekunder.
+- Keputusan: `--accent` dipetakan ke primary lime di mode gelap, supaya navigasi dan tautan tidak lagi berwarna biru default.
+- Menunggu: pembaruan master board palet di dokumen, dan verifikasi visual dashboard di Preview.
+
+## 2026-12-14 — Palet dark mode baru (preview)
+
+- Keputusan A: palet baru menggantikan blok dark mode yang ada untuk semua peran. Tema gemstone dark tetap ada di showcase, tetapi tidak aktif di produksi karena `theme-switcher` hanya menyetel `data-theme` dan `data-mode` ke light atau dark.
+- Keputusan: token primary v6 di mode gelap diganti ke lime agar konsisten dengan palet yang disetujui.
+- Keputusan: hanya mode gelap yang diubah. Mode terang tidak disentuh, kecuali aturan mobile ≤560px yang berlaku keduanya.
+
 ## 2026-12-14 — Handoff — Hardcoded module scope pada submission dan review proyek (preview, belum dipush)
 
 - Keputusan: pengecekan `module_id = 11` diganti dengan validasi berbasis topik yang published dan release siswa. Alasan: topik modul lain yang sah tidak boleh ditolak oleh konstanta kurikulum.

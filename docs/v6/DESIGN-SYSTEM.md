@@ -56,11 +56,47 @@ Mode tema dikendalikan lewat atribut `data-theme` pada elemen `html` (`html[data
 5. **Karakter avatar**: hanya gunakan 6 karakter dasar yang tersedia di `AvatarSvg` (tanpa karakter peliharaan).
 
 
-## 5. Student dashboard hero and glass progress surface (2026-12-12)
+## 5. Approved workspace appearance palette (2026-12-14)
 
-The Student dashboard hero is a deliberate exception to neutral page surfaces:
-- Light: blue-to-navy gradient \`#4B91F7\` → \`#172554\`.
-- Dark: violet-to-deep-purple gradient \`#8B70D8\` → \`#241638\`.
-- Hero copy and progress-panel labels use high-contrast white.
+The production workspace supports exactly two modes via `html[data-theme]` and `html[data-mode]`. The mode selector persists `bits2bytes-mode=light|dark`; gemstone themes are not selectable.
 
-The Progres Utama panel is translucent in both modes, with a subtle light border and backdrop blur. The hero gradient must remain visible through the panel. Its progress track uses translucent white and its progress fill uses white. Do not use an opaque \`--palette-surface\` or yellow Secondary fill for this panel.
+| Token | Light | Dark |
+|---|---|---|
+| Canvas | `#F6F8F5` | `#070A09` |
+| Sidebar | `#FFFFFF` | `#0C1211` |
+| Surface | `#FFFFFF` | `#10161A` |
+| Input / muted surface | `#EEF3EC` | `#161E1C` |
+| Primary | `#1677E8` (Blue) | `#B7E432` (Lime) |
+| On Primary | `#FFFFFF` | `#0A0F0C` |
+| Secondary | `#087F78` (Teal) | `#31D3C4` (Teal) |
+| Tertiary / achievement | `#A77B13` (Gold) | `#DEBA4A` (Gold) |
+| Text | `#18211D` | `#F5F7F6` |
+| Secondary text | `#66736C` | `#C3CFE9` |
+| Muted text | `#929D96` | `#9AA7A2` |
+| Border | `#DCE4DE` | `rgba(195,207,233,.16)` |
+
+Rules:
+- Light is Blue-primary, fresh, and playful. Dark is Lime-primary, graphite, and premium.
+- Teal is reserved for secondary information/actions; Gold is reserved for achievement/tertiary semantics.
+- All role workspaces consume semantic palette tokens; do not hardcode role-specific accent colors.
+- Student hero, progress fill, and primary CTA follow the active mode's semantic Primary/On-Primary pair. Hero content remains readable on the neutral Surface.
+- Keep geometry, navigation, role permissions, learning logic, and data unchanged when adjusting palette tokens.
+
+
+## 6. Student hero-specific visual contract (2026-12-14)
+
+The Student welcome hero intentionally uses a stronger, role-specific fill than the general semantic Primary token. This is an approved component-level exception, not a replacement for the workspace palette above.
+
+| Element | Light Mode | Dark Mode |
+|---|---|---|
+| Hero fill | #3B82F6 (blue) | #84CC16 (lime) |
+| Hero copy | #FFFFFF | #172033 |
+| Progress-card copy | #FFFFFF | #172033 |
+| Progress track | translucent white | translucent dark green |
+| Progress fill | #FFFFFF | #365314 |
+| Primary CTA | white surface with dark-blue text | #172033 surface with white text |
+
+- Preserve readable progress labels and percentage when progress is 0%.
+- Keep the hero and progress card visually coordinated; do not let an older high-specificity rule override these mode-specific styles.
+- Do not replace these hero fills with the general Primary token values unless the owner approves a new visual direction.
+- The gemstone selector is retired; production theme selection remains Light/Dark only.

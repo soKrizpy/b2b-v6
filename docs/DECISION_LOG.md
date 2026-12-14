@@ -1,3 +1,30 @@
+## 2026-12-14 — Release authority, Student visual contract, and dashboard performance
+
+- **Active source:** soKrizpy/b2b-v6, branch preview. The v5 repository is historical for the current Vercel project.
+- **Student hero:** Light Mode uses blue fill #3B82F6 with white copy; Dark Mode uses lime fill #84CC16 with dark copy #172033. Progress-card labels, percentage, track, fill, and CTA must remain legible, including at 0%.
+- **Workspace palette:** exactly two selectable production modes, Light and Dark. The four gemstone/violet direction is retired; the current semantic palette is in docs/v6/DESIGN-SYSTEM.md.
+- **Student topbar:** retain the learning tagline and place the Light/Dark control after it on desktop and mobile. WorkspaceNav provides the shared responsive navigation/action slot across Student, Tutor, and Admin.
+- **Student home performance:** use the lightweight active-module resolver rather than loading every enrollment and all progress groups before fetching the active module details. Load active-module progress once; retain the all-modules helper for views that need it.
+- **Main synchronization:** the latest SUPABASE_SECRET_KEY preference with SUPABASE_SERVICE_ROLE_KEY fallback is included in preview.
+- **Release approval:** owner approved PR #11 (preview → main) and the resulting Production promotion on 2026-12-14, conditional on exact-head CI and Preview passing. This approval is limited to this release; no Supabase/Auth/MPIN/data mutation or Vercel relink is included.
+- **Verification baseline:** commit fa365374b08b755ea3b8f7554b44253b83f3105d, GitHub Actions run #596 — validate, Playwright E2E, and migration-smoke all PASS; Vercel Preview READY. Documentation commit verification must be checked separately before merge.
+
+> Historical entries below remain for traceability. Earlier gemstone/violet directions and old pending/no-deploy checkpoint statements are superseded where they conflict with this decision.
+
+---
+
+## 2026-12-14 — Palet dark produksi (preview)
+
+- Keputusan pemilik: palet dark produksi diganti ke canvas `#070A09`, surface `#10161A`, aksen lime, teal, dan emas, dengan biru-putih `#C3CFE9` untuk garis dan teks sekunder.
+- Keputusan: `--accent` dipetakan ke primary lime di mode gelap, supaya navigasi dan tautan tidak lagi berwarna biru default.
+- Menunggu: pembaruan master board palet di dokumen, dan verifikasi visual dashboard di Preview.
+
+## 2026-12-14 — Palet dark mode baru (preview)
+
+- Keputusan A: palet baru menggantikan blok dark mode yang ada untuk semua peran. Tema gemstone dark tetap ada di showcase, tetapi tidak aktif di produksi karena `theme-switcher` hanya menyetel `data-theme` dan `data-mode` ke light atau dark.
+- Keputusan: token primary v6 di mode gelap diganti ke lime agar konsisten dengan palet yang disetujui.
+- Keputusan: hanya mode gelap yang diubah. Mode terang tidak disentuh, kecuali aturan mobile ≤560px yang berlaku keduanya.
+
 ## 2026-12-14 — Hardcoded module scope pada submission dan review proyek (preview, belum dipush)
 
 - Keputusan: pengecekan `module_id = 11` diganti dengan validasi berbasis topik yang published dan release siswa. Alasan: topik modul lain yang sah tidak boleh ditolak oleh konstanta kurikulum.

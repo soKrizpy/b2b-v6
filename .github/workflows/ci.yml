@@ -40,11 +40,9 @@ jobs:
         run: npm run build
 
   e2e:
-    if: github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/preview')
-    # Playwright --with-deps currently hits a broken Microsoft apt repository on ubuntu-latest (Ubuntu 26.04).
-    # Pin this job to the supported 24.04 runner until the upstream image/repository issue is resolved.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/preview'
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
@@ -67,28 +65,42 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
-
       - name: Install dependencies
         run: npm install --no-audit --no-fund
-
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
-
       - name: Require isolated Preview target for E2E
+        shell: bash
         run: |
-          if [ -z "$E2E_BASE_URL" ]; then
-            echo "::error::E2E_BASE_URL must point to an existing isolated Preview deployment. CI will not build or start an app."
+          set -euo pipefail
+          if [ -z "${E2E_BASE_URL:-}" ]; then
+            echo "::error::E2E_BASE_URL must point to an isolated Preview deployment."
             exit 1
           fi
-
+          node -e 'const u = new URL(process.env.E2E_BASE_URL); if (!u.hostname.endsWith(".vercel.app") || u.hostname === "bits2bytes.vercel.app") { console.error("E2E_BASE_URL must be a Vercel Preview URL, never Production."); process.exit(1); }'
+      - name: Wait until Preview serves this exact commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="${E2E_BASE_URL%/}/api/deployment-info"
+          for attempt in $(seq 1 120); do
+            response="$(curl --silent --show-error --fail --max-time 10 "${endpoint}?sha=${GITHUB_SHA}" || true)"
+            actual_sha="$(printf '%s' "$response" | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{process.stdout.write(JSON.parse(s).commitSha ?? "")}catch{process.stdout.write("")}})')"
+            if [ "$actual_sha" = "$GITHUB_SHA" ]; then
+              echo "Preview now serves expected commit $GITHUB_SHA."
+              exit 0
+            fi
+            echo "Waiting for Preview deployment of $GITHUB_SHA (attempt $attempt/120; current: ${actual_sha:-not-ready})."
+            sleep 5
+          done
+          echo "::error::Preview alias did not serve commit $GITHUB_SHA within 10 minutes. E2E was not started."
+          exit 1
       - name: Run Playwright E2E
         run: npm run test:e2e
-
       - name: Upload Playwright report and responsive screenshots
         if: always()
         uses: actions/upload-artifact@v4

@@ -78,6 +78,50 @@ async function signOutViaBrowser(page: Page) {
   await page.context().clearCookies();
 }
 
+async function assertStudentHeroColors(page: Page, mode: "light" | "dark") {
+  const styles = await page.evaluate(() => {
+    const hero = document.querySelector<HTMLElement>(".student-dashboard-hero");
+    const progress = hero?.querySelector<HTMLElement>(".student-dashboard-progress");
+    const title = hero?.querySelector<HTMLElement>("#student-dashboard-title");
+    const progressLabel = progress?.querySelector<HTMLElement>(".student-dashboard-progress-label");
+    const progressDetail = progress?.querySelector<HTMLElement>("small");
+    const track = progress?.querySelector<HTMLElement>(".v6-progress-track");
+    const fill = track?.querySelector<HTMLElement>(".v6-progress-fill");
+    if (!hero || !progress || !title || !progressLabel || !progressDetail || !track || !fill) {
+      throw new Error("Student hero/progress DOM is incomplete.");
+    }
+    return {
+      hero: getComputedStyle(hero).backgroundColor,
+      heroImage: getComputedStyle(hero).backgroundImage,
+      title: getComputedStyle(title).color,
+      progress: getComputedStyle(progress).backgroundColor,
+      progressLabel: getComputedStyle(progressLabel).color,
+      progressDetail: getComputedStyle(progressDetail).color,
+      track: getComputedStyle(track).backgroundColor,
+      fill: getComputedStyle(fill).backgroundColor,
+    };
+  });
+
+  if (mode === "light") {
+    expect(styles.hero, "Light hero must be solid blue").toBe("rgb(59, 130, 246)");
+    expect(styles.title).toBe("rgb(255, 255, 255)");
+    expect(styles.progress).toBe("rgba(15, 23, 42, 0.16)");
+    expect(styles.progressLabel).toBe("rgb(255, 255, 255)");
+    expect(styles.progressDetail).toBe("rgb(255, 255, 255)");
+    expect(styles.track).toBe("rgba(255, 255, 255, 0.24)");
+    expect(styles.fill).toBe("rgb(255, 255, 255)");
+  } else {
+    expect(styles.hero, "Dark hero must be solid lime").toBe("rgb(132, 204, 22)");
+    expect(styles.title).toBe("rgb(23, 32, 51)");
+    expect(styles.progress).toBe("rgba(15, 23, 42, 0.1)");
+    expect(styles.progressLabel).toBe("rgb(23, 32, 51)");
+    expect(styles.progressDetail).toBe("rgb(23, 32, 51)");
+    expect(styles.track).toBe("rgba(54, 83, 20, 0.2)");
+    expect(styles.fill).toBe("rgb(54, 83, 20)");
+  }
+  expect(styles.heroImage, "Hero must not retain a legacy gradient").toBe("none");
+}
+
 async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, pageName: string) {
   const originalViewport = page.viewportSize();
   const viewports = [
@@ -241,6 +285,23 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
     await page.waitForURL(/\/student/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,\s*Joni\b/i);
+    // Assert actual browser-computed colors in both modes; element visibility alone
+    // cannot catch CSS specificity regressions. Restore Light before screenshots.
+    const modeButton = page.locator(".student-topbar .workspace-theme-mode-button");
+    await expect(modeButton).toBeVisible();
+    const currentMode = await page.evaluate(() => document.documentElement.dataset.mode);
+    if (currentMode === "dark") {
+      await modeButton.click();
+      await page.waitForFunction(() => document.documentElement.dataset.mode === "light");
+    }
+    await assertStudentHeroColors(page, "light");
+    await modeButton.click();
+    await page.waitForFunction(() => document.documentElement.dataset.mode === "dark");
+    await assertStudentHeroColors(page, "dark");
+    await modeButton.click();
+    await page.waitForFunction(() => document.documentElement.dataset.mode === "light");
+    await assertStudentHeroColors(page, "light");
+
     await captureResponsiveScreenshots(page, testInfo, "student-dashboard");
 
     // 2. Dokumentasikan Quest Map Joni, lalu pilih topik aktif untuk alur belajar.
