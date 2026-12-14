@@ -1,3 +1,9 @@
+## 2026-12-14 — Palet dark produksi diperbaiki sesuai rencana (preview)
+
+- Blok `html[data-theme="dark"][data-mode="dark"]` yang sebelumnya ungu (`#120E1D`) diganti palet yang disetujui: canvas `#070A09`, surface `#10161A`, border dan teks sekunder biru-putih `#C3CFE9`.
+- Aksen per peran: primary lime `#B7E432`, secondary teal `#31D3C4`, tertiary emas `#DEBA4A`. `--accent`, `--accent-strong`, dan `--accent-tint` ikut lime, sehingga aksen biru default tidak lagi tampil di navigasi dan tautan.
+- Catatan: palet lama tercatat sebagai "master board" yang tidak boleh diganti tanpa persetujuan pemilik. Perubahan ini disetujui pemilik. Master board di dokumen perlu diperbarui agar tidak bertentangan.
+- Verifikasi: token terhitung di browser sudah sesuai; build lokal dan test PASS. Dashboard belum dirender karena butuh login.
 ## 2026-12-14 — Palet dark mode baru dan layout mobile (preview)
 
 - Mode gelap sekarang memakai palet hasil sampling: latar `#070A09`, kartu `#10161A`, teks `#F5F7F6`, teks sekunder `#C9D2CE`, dan teks subtle `#94A3A0`.

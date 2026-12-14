@@ -1,3 +1,9 @@
+## 2026-12-14 — Palet dark produksi (preview)
+
+- Keputusan pemilik: palet dark produksi diganti ke canvas `#070A09`, surface `#10161A`, aksen lime, teal, dan emas, dengan biru-putih `#C3CFE9` untuk garis dan teks sekunder.
+- Keputusan: `--accent` dipetakan ke primary lime di mode gelap, supaya navigasi dan tautan tidak lagi berwarna biru default.
+- Menunggu: pembaruan master board palet di dokumen, dan verifikasi visual dashboard di Preview.
+
 ## 2026-12-14 — Palet dark mode baru (preview)
 
 - Keputusan A: palet baru menggantikan blok dark mode yang ada untuk semua peran. Tema gemstone dark tetap ada di showcase, tetapi tidak aktif di produksi karena `theme-switcher` hanya menyetel `data-theme` dan `data-mode` ke light atau dark.
