@@ -2453,3 +2453,11 @@ Admin can open any published topic within a student's active module from **Kelol
 - E2E kini mengambil meeting dan student ID Joni dari jadwal Tutor terlebih dahulu, tetapi menunda pemanggilan endpoint Tutor. Admin melakukan release saat topik masih terkunci, kemudian Tutor melakukan release meeting-bound untuk Joni.
 - Dengan urutan ini, kedua sumber akses diuji tanpa membutuhkan topik kedua atau mengubah perilaku produk. Student tetap memverifikasi tautan Quest Map dan Workspace pada topik yang sama.
 - Tidak ada build/deploy manual, perubahan Supabase, atau perubahan Production.
+
+
+### 2026-12-14 — Koreksi sesi lintas-peran pada E2E (preview)
+
+- CI #522: typecheck, unit test, dan migration smoke lulus; production build dilewati sesuai kebijakan no-build. E2E gagal sebelum pengujian Admin release dimulai karena test mencoba login Admin ketika sesi Tutor dari tahap preflight masih aktif.
+- Bukti log: `loginAsStaff` menunggu label `Email Tutor / Admin` sampai timeout 60 detik. Home page mengarahkan sesi Tutor yang masih aktif kembali ke `/tutor`, sehingga form login tidak dirender.
+- Perbaikan pada commit `8825d293eb6eb85fed28236a41808561da11fa60`: panggil `signOutViaBrowser` setelah mengambil meeting ID dan student ID Joni, sebelum membuka sesi Admin.
+- Status verifikasi: perbaikan sudah didorong ke `preview`; CI setelah commit ini masih menunggu. Tidak ada build/deploy manual, perubahan `main`/Production, atau mutasi Supabase.
