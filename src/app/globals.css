@@ -1093,17 +1093,29 @@ html[data-theme="emerald"] {
 /* Dark appearance — retain each gemstone identity while switching neutral surfaces */
 html[data-mode="dark"] {
   color-scheme:dark;
-  --theme-ink:#f1f5f9;
-  --theme-muted:#a8b4c7;
-  --theme-shell:#111827;
-  --theme-card:#1b2638;
-  --surface:#1b2638;
-  --surface-subtle:#111827;
-  --text-primary:#f1f5f9;
-  --text-secondary:#d1d9e6;
-  --text-muted:#a8b4c7;
-  --text-subtle:#8290a5;
-  --border-strong:#42516a;
+  --theme-ink:#f5f7f6;
+  --theme-muted:#9aa7a2;
+  --theme-shell:#070a09;
+  --theme-card:#10161a;
+  --theme-accent:#b7e432;
+  --theme-accent-strong:#d4f56a;
+  --theme-tint:rgba(183,228,50,.12);
+  --theme-border:rgba(255,255,255,.08);
+  --theme-secondary:#31d3c4;
+  --theme-secondary-strong:#6ee7dc;
+  --theme-secondary-tint:rgba(49,211,196,.12);
+  --theme-secondary-border:rgba(49,211,196,.3);
+  --theme-tertiary:#deba4a;
+  --theme-tertiary-strong:#f0d27a;
+  --theme-tertiary-tint:rgba(222,186,74,.12);
+  --theme-tertiary-border:rgba(222,186,74,.3);
+  --surface:#10161a;
+  --surface-subtle:#070a09;
+  --text-primary:#f5f7f6;
+  --text-secondary:#c9d2ce;
+  --text-muted:#9aa7a2;
+  --text-subtle:#94a3a0;
+  --border-strong:#2a3431;
   --success:#86efac;
   --success-tint:#123426;
   --warning:#fcd34d;
@@ -1114,8 +1126,8 @@ html[data-mode="dark"] {
   --danger-border:#71333e;
   --danger-border-strong:#9f4655;
   --danger-hover:#512631;
-  --theme-on-accent:#ffffff;
-  --theme-on-accent-soft:rgba(255,255,255,.86);
+  --theme-on-accent:#0a0f0c;
+  --theme-on-accent-soft:rgba(10,15,12,.8);
 }
 html[data-mode="dark"][data-theme="sapphire"] {
   --theme-accent:#60a5fa; --theme-accent-strong:#2563eb; --theme-tint:#172d4c;
@@ -4269,3 +4281,51 @@ html[data-mode="dark"] body .student-content .student-dashboard-hero .student-da
     white-space:nowrap;
   }
 }
+
+/* Mobile polish for small phones: safe bottom spacing above the bottom nav, wider quest nodes, tighter gutters */
+@media (max-width:560px) {
+  .student-content { padding-inline:14px; padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px)); }
+  .quest-node { width:clamp(84px,24vw,128px); }
+}
+
+/* Dark mode: auth card and its text follow the dark palette instead of hardcoded light values */
+html[data-mode="dark"] .v6-auth-card { background:var(--theme-card); border-color:var(--theme-border); box-shadow:none; color:var(--theme-ink); }
+html[data-mode="dark"] .v6-auth-header h1,
+html[data-mode="dark"] .v6-auth-panel-title { color:var(--theme-ink); }
+html[data-mode="dark"] .v6-auth-header p:last-child,
+html[data-mode="dark"] .v6-dev-muted,
+html[data-mode="dark"] .v6-dev-eyebrow { color:var(--theme-muted); }
+
+/* Dark mode tokens: replace the deep purple reference palette with the neutral dark palette used by the dashboards */
+html[data-mode="dark"][data-theme="dark"] { --v6-color-bg:#070a09; --v6-color-surface:#10161a; --v6-color-surface-muted:#1a2421; --v6-color-text:#f5f7f6; --v6-color-text-muted:#9aa7a2; }
+
+/* Dark mode login: labels, fields, tabs, and primary action follow the palette (lime action, dark text) */
+html[data-mode="dark"] .v6-auth-card .auth-form label,
+html[data-mode="dark"] .v6-auth-card label { color:var(--theme-ink); }
+html[data-mode="dark"] .v6-auth-card .auth-form input { background:var(--surface-subtle); color:var(--theme-ink); border-color:var(--theme-border); }
+html[data-mode="dark"] .v6-auth-card .auth-form input::placeholder { color:var(--theme-muted); }
+html[data-mode="dark"] .v6-auth-card .login-tabs { background:var(--surface-subtle); }
+html[data-mode="dark"] .v6-auth-card .login-tab { color:var(--theme-muted); }
+html[data-mode="dark"] .v6-auth-card .login-tab.is-active { background:var(--theme-card); color:var(--theme-accent); box-shadow:none; }
+html[data-mode="dark"] .v6-auth-card .auth-form .mpin-button:not(.mpin-button-secondary) { background:var(--theme-accent); color:var(--theme-on-accent); border-color:transparent; }
+html[data-mode="dark"] .v6-auth-card .auth-form .mpin-button:not(.mpin-button-secondary):hover { background:var(--theme-accent-strong); }
+
+/* Dark mode: v6 design system controls on the login card use the dark palette */
+html[data-mode="dark"] .v6-auth-card .v6-input { background:var(--surface-subtle); color:var(--theme-ink); border-color:var(--theme-border); }
+html[data-mode="dark"] .v6-auth-card .v6-input::placeholder { color:var(--theme-muted); }
+html[data-mode="dark"] .v6-auth-card .v6-tabs { background:var(--surface-subtle); border-color:var(--theme-border); }
+html[data-mode="dark"] .v6-auth-card .v6-tab { color:var(--theme-muted); }
+html[data-mode="dark"] .v6-auth-card .v6-tab[aria-selected="true"] { background:var(--theme-card); color:var(--theme-accent); box-shadow:none; }
+html[data-mode="dark"] .v6-auth-card .v6-btn--primary { background:var(--theme-accent); color:var(--theme-on-accent); border-color:transparent; }
+html[data-mode="dark"] .v6-auth-card .v6-btn--primary:hover:not(:disabled) { background:var(--theme-accent-strong); }
+
+/* Dark mode: v6 primary tokens use the palette lime so buttons, active tabs, and focus accents match across roles */
+html[data-mode="dark"][data-theme="dark"] { --v6-color-primary:#b7e432; --v6-color-primary-hover:#d4f56a; --v6-color-primary-active:#a3cb24; --v6-color-on-primary:#0a0f0c; --v6-color-primary-soft:rgba(183,228,50,.12); --v6-color-primary-text:#b7e432; }
+
+/* Dark mode: palette and v6 primary buttons use the lime accent; the legacy orange gradient is replaced in dark only */
+html[data-mode="dark"][data-theme="dark"] { --palette-primary:#b7e432; --palette-primary-end:#a3cb24; --palette-primary-hover:#d4f56a; --palette-primary-soft:rgba(183,228,50,.12); }
+html[data-mode="dark"] .v6-btn--primary { background:var(--theme-accent) !important; color:var(--theme-on-accent) !important; }
+html[data-mode="dark"] .v6-btn--primary:hover:not(:disabled) { background:var(--theme-accent-strong) !important; }
+
+/* Dark mode: login hero tagline uses the light ink so it stays readable on the dark page */
+html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }

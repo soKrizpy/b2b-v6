@@ -1,3 +1,12 @@
+## 2026-12-14 — Palet dark mode baru dan layout mobile (preview)
+
+- Mode gelap sekarang memakai palet hasil sampling: latar `#070A09`, kartu `#10161A`, teks `#F5F7F6`, teks sekunder `#C9D2CE`, dan teks subtle `#94A3A0`.
+- Aksen per peran: lime `#B7E432` untuk aksi utama dan progres, teal `#31D3C4` untuk sekunder dan info, dan emas `#DEBA4A` untuk pencapaian. Token primary v6 dan palette ikut lime di mode gelap.
+- Kontras diverifikasi: teks utama 16.9:1 di kartu, teks sekunder 11.8:1, teks subtle 6.95:1, dan teks tombol `#0A0F0C` di lime 13:1.
+- Login mode gelap dirapikan: kartu, input, label, tab aktif, tombol utama, dan tagline mengikuti palet. Gradient oranye lama hanya diganti di mode gelap.
+- Layout mobile (≤560px): padding konten siswa diperkecil, ruang bawah ditambah agar tidak tertutup bottom nav, dan node peta quest sedikit lebih lebar.
+- Verifikasi: typecheck PASS, unit test PASS (517), `next build` lokal PASS, screenshot login mode gelap di 390px dan 1280px. Dashboard siswa, tutor, dan admin belum dirender karena butuh login Preview.
+- Belum dilakukan: maskot login yang lebih ramah anak (ekspresi masih tegas) dan audit visual dashboard.
 ## 2026-12-14 — Perbaikan submission proyek: hardcoded module ID (preview, belum dipush)
 
 - **Akar masalah:** RPC `lesson_engine_submit_project` dan `lesson_engine_review_project` masih membatasi topik dan pertemuan ke `module_id = 11`. Topik 146 (modul 29) yang sudah diterbitkan dan dirilis ke Joni ditolak database dengan pesan "Topic is not published".

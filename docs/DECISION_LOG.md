@@ -1,3 +1,9 @@
+## 2026-12-14 — Palet dark mode baru (preview)
+
+- Keputusan A: palet baru menggantikan blok dark mode yang ada untuk semua peran. Tema gemstone dark tetap ada di showcase, tetapi tidak aktif di produksi karena `theme-switcher` hanya menyetel `data-theme` dan `data-mode` ke light atau dark.
+- Keputusan: token primary v6 di mode gelap diganti ke lime agar konsisten dengan palet yang disetujui.
+- Keputusan: hanya mode gelap yang diubah. Mode terang tidak disentuh, kecuali aturan mobile ≤560px yang berlaku keduanya.
+
 ## 2026-12-14 — Hardcoded module scope pada submission dan review proyek (preview, belum dipush)
 
 - Keputusan: pengecekan `module_id = 11` diganti dengan validasi berbasis topik yang published dan release siswa. Alasan: topik modul lain yang sah tidak boleh ditolak oleh konstanta kurikulum.
