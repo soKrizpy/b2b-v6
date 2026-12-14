@@ -399,7 +399,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // 7. Parent Hub harus menampilkan laporan dan Catatan Tutor yang baru dikirim untuk Joni.
     await page.goto("/student/parent-hub");
     await expect(page.getByRole("heading", { name: "Laporan Sesi Tutor" })).toBeVisible();
-    await expect(page.getByText(/Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi\./)).toBeVisible();
+    const tutorReportRegion = page.getByRole("region", { name: "Laporan Sesi Tutor" });
+    await expect(tutorReportRegion.getByText(/Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi\./)).toBeVisible();
 
     await signOutViaBrowser(page);
 
