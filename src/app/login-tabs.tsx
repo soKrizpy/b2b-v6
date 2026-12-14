@@ -4,6 +4,7 @@ import { useState, type KeyboardEvent } from "react";
 import { Card } from "@/components/ui";
 import StudentLoginForm from "./student/login/form";
 import StaffLoginForm from "./staff-login-form";
+import ThemeSwitcher from "@/components/theme-switcher";
 
 type LoginTab = "student" | "staff";
 
@@ -48,6 +49,13 @@ export default function LoginTabs({
         onClickCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen((open) => !open); }}
         onSubmitCapture={() => { setIsLaughing(true); setEyeOpen(false); }}
       >
+        <div className="v6-auth-brandbar">
+          <a className="v6-auth-brand" href="/" aria-label="bits2bytes">
+            <img src="/logo/b2b-green-128.webp" width="36" height="36" alt="" decoding="async" />
+            <strong>bits<span className="site-brand-accent">2</span>bytes</strong>
+          </a>
+          <ThemeSwitcher />
+        </div>
         <div className="v6-auth-art" aria-hidden="true">
           <div className={`b2b-tarsier ${isTyping ? "is-typing" : ""} ${isPassword ? "is-password" : ""} ${eyeOpen ? "eye-open" : ""} ${isLaughing ? "is-laughing" : ""}`}>
           <svg className="v6-mascot" viewBox="0 0 320 300">
@@ -70,11 +78,6 @@ export default function LoginTabs({
           </div>
         </div>
         <Card className="v6-auth-card" padding="lg">
-          <header className="v6-auth-header">
-            <img src="/logo/b2b-green-128.webp" width="72" height="72" alt="" decoding="async" className="v6-auth-logo" />
-            <h1>Bits2Bytes</h1>
-          </header>
-
           {configWarning ? (
             <p className="v6-alert v6-auth-alert" role="alert">
               {configWarning}
