@@ -4545,3 +4545,31 @@ html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
 .site-wordmark { text-transform:none; letter-spacing:normal; white-space:nowrap; }
 .v6-auth-main { padding-top:64px !important; }
 .v6-auth-card { max-height:calc(100svh - 76px) !important; }
+
+/* Compact header alignment: brand stays at upper-left, appearance toggle at upper-right. */
+@media (max-width:760px) {
+  .admin-topbar,.tutor-topbar,.student-topbar {
+    justify-content:stretch !important;
+    width:100%;
+  }
+  .admin-topbar-identity,.tutor-topbar-identity,.student-topbar-identity {
+    display:flex !important;
+    width:100%;
+    min-width:0;
+    align-items:center;
+    justify-content:space-between;
+    gap:12px;
+  }
+  .admin-topbar-identity > .admin-brand,
+  .tutor-topbar-identity > .tutor-brand,
+  .student-topbar-identity > .student-mobile-brand {
+    flex:0 1 auto;
+    margin-right:auto;
+  }
+  .admin-topbar-identity > .workspace-theme-control,
+  .tutor-topbar-identity > .workspace-theme-control,
+  .student-topbar-identity > .workspace-theme-control {
+    flex:0 0 auto;
+    margin-left:auto;
+  }
+}
