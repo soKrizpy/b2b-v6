@@ -4473,3 +4473,22 @@ html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
     color:var(--palette-primary);
   }
 }
+
+
+/* Student brand placement: desktop sidebar; compact brand remains in the mobile topbar. */
+.student-sidebar-brand { display:none; }
+@media (min-width:761px) {
+  .student-sidebar-brand { display:flex; align-items:center; gap:10px; padding:4px 8px 28px; }
+  .student-sidebar-brand .student-brand-mark { flex:0 0 36px; }
+  .student-sidebar-brand .student-brand-copy strong { color:var(--palette-text); font-size:17px; font-weight:800; letter-spacing:-.035em; }
+  .student-mobile-brand { display:none; }
+  .student-topbar-identity { display:none; }
+  .student-nav-label { display:none !important; }
+}
+@media (max-width:760px) {
+  .student-sidebar-brand { display:none; }
+  .student-mobile-brand { display:flex; }
+  .student-topbar-identity { display:flex; align-items:center; }
+  .student-topbar-identity .student-topbar-divider,
+  .student-topbar-identity .student-topbar-title { display:none; }
+}
