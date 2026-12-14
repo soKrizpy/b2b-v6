@@ -18,7 +18,7 @@ Dokumen ini mencatat pengukuran performa, audit aksesibilitas, pengurangan log p
 
 ---
 
-## 2. Pengukuran Lighthouse (Mobile Throttling) — Sebelum vs Sesudah
+### Konfigurasi Kunci Server Supabase\n- `SUPABASE_SECRET_KEY` adalah kunci server yang diprioritaskan oleh `createSupabaseAdminClient`; `SUPABASE_SERVICE_ROLE_KEY` tetap didukung sebagai fallback untuk environment lama.\n- Jika kedua variabel tersedia selama transisi, kunci modern dipilih secara deterministik. Jangan menyalin nilai secret ke log, dokumentasi, atau source control.\n\n## 2. Pengukuran Lighthouse (Mobile Throttling) — Sebelum vs Sesudah
 
 Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`, viewport mobile Lighthouse default):
 
