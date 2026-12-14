@@ -26,15 +26,16 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
       <div className="admin-main-column">
         <header className="admin-topbar">
           <div className="admin-topbar-identity">
-            <Link className="admin-brand" href="/admin" aria-label="Bits2Bytes Ruang Admin">
+            <Link className="admin-brand" href="/admin" aria-label="bits2bytes Ruang Admin">
               <img src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
-              <span className="admin-brand-mark" aria-hidden="true">B2</span>
-              <span><strong>Bits2Bytes</strong><small>RUANG ADMIN</small></span>
+              
+              <span><strong>bits<span className="site-brand-accent">2</span>bytes</strong><small>RUANG ADMIN</small></span>
             </Link>
+            <ThemeSwitcher />
             <span className="admin-topbar-divider" aria-hidden="true" />
             <strong className="admin-topbar-title">Ruang Admin</strong>
           </div>
-          <div className="workspace-topbar-tools"><span className="admin-topbar-status"><i aria-hidden="true" /> Sistem operasional</span><ThemeSwitcher /></div>
+          <div className="workspace-topbar-tools"><span className="admin-topbar-status"><i aria-hidden="true" /> Sistem operasional</span></div>
         </header>
         <div id="main-content" className="admin-content" tabIndex={-1}>{children}</div>
       </div>
