@@ -107,9 +107,12 @@ body { background: var(--surface-subtle, #f8fafc); color: var(--text-primary, #1
 .student-dashboard-kicker { margin:0 0 10px; color:var(--theme-on-accent-soft, #bfdbfe); font-size:12px; font-weight:800; letter-spacing:.14em; }
 .student-dashboard-hero h2 { max-width:560px; margin:0; font-size:clamp(23px,4vw,34px); line-height:1.14; letter-spacing:-.035em; }
 .student-dashboard-hero p:not(.student-dashboard-kicker) { max-width:540px; margin:12px 0 18px; color:var(--theme-on-accent-soft, #dbeafe); line-height:1.55; }
-.student-dashboard-primary { display:inline-flex; min-height:42px; align-items:center; justify-content:center; padding:0 16px; border-radius:9px; background:var(--surface, #fff); color:#172554; font-size:14px; font-weight:700; text-decoration:none; }
+.student-dashboard-primary { display:inline-flex; min-height:48px; align-items:center; justify-content:center; padding:0 18px; border-radius:9px; background:var(--surface, #fff); color:#172554; font-size:14px; font-weight:800; text-decoration:none; }
+.student-dashboard-invitation { max-width:520px; margin:12px 0 0 !important; color:var(--theme-on-accent-soft, #dbeafe); font-size:14px; line-height:1.55; }
+.student-dashboard-progress-label { font-size:14px !important; font-weight:700 !important; letter-spacing:normal !important; text-transform:none; }
+.student-section-label { margin:0 0 5px; font-size:14px; font-weight:700; letter-spacing:normal; text-transform:none; }
 .student-dashboard-progress { padding:16px; border:1px solid rgba(255,255,255,.22); border-radius:14px; background:rgba(255,255,255,.08); }
-.student-dashboard-progress>span { display:block; color:var(--theme-on-accent-soft, #bfdbfe); font-size:12px; font-weight:800; letter-spacing:.1em; }
+.student-dashboard-progress>span { display:block; color:var(--theme-on-accent-soft, #bfdbfe); font-size:14px; font-weight:700; letter-spacing:normal; text-transform:none; }
 .student-dashboard-progress>strong { display:block; margin:8px 0 10px; font-size:36px; line-height:1; }
 .student-dashboard-progress small { display:block; margin-top:9px; color:var(--theme-on-accent-soft, #dbeafe); font-size:12px; }
 .student-dashboard-progress-track { height:8px; overflow:hidden; border-radius:99px; background:rgba(255,255,255,.2); }
@@ -530,7 +533,7 @@ body { background: var(--surface-subtle, #f8fafc); color: var(--text-primary, #1
 .tutor-dashboard-class-actions .tutor-dashboard-class-status { justify-self:end; }
 .tutor-dashboard-class-status.is-complete { background:var(--success-tint, #dcfce7); color:var(--success, #166534); }
 .tutor-dashboard-class-buttons { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:7px; }
-.tutor-dashboard-class-buttons .mpin-button { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:0 11px; font-size:12px; text-decoration:none; white-space:nowrap; }
+.tutor-dashboard-class-buttons .mpin-button { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 11px; font-size:12px; text-decoration:none; white-space:nowrap; }
 .tutor-dashboard-class-info small { margin-top:4px; }
 .tutor-reports-header { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; margin-bottom:22px; }
 .tutor-reports-header h1 { margin:5px 0; font-size:clamp(26px,3vw,32px); }
@@ -601,7 +604,7 @@ body { background: var(--surface-subtle, #f8fafc); color: var(--text-primary, #1
 .tutor-content :where(.tutor-dashboard-class-info h3) { margin:0 0 6px; line-height:1.4; }
 .tutor-content :where(.tutor-dashboard-class-info p,.tutor-dashboard-class-info small) { line-height:1.55; }
 .tutor-content :where(.tutor-dashboard-class-buttons) { gap:8px; }
-.tutor-content :where(.tutor-dashboard-class-buttons .mpin-button) { min-height:42px; padding:10px 13px; font-size:12px; }
+.tutor-content :where(.tutor-dashboard-class-buttons .mpin-button) { min-height:44px; padding:10px 13px; font-size:12px; }
 .tutor-content :where(.tutor-report-target) { gap:16px; padding:18px; }
 .tutor-content :where(.tutor-report-target .mpin-button) { min-width:150px; }
 .tutor-content :where(.tutor-class-student) { gap:14px; padding:15px; }
@@ -2781,9 +2784,10 @@ html[data-theme][data-mode="dark"] :is(
 .student-upcoming-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:6px 12px; margin-top:auto; color:var(--palette-text); opacity:.72; font-size:12px; line-height:1.5; }
 
 .student-upcoming-action { display:flex; align-items:center; min-height:42px; margin-top:2px; }
-.student-meeting-join { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:42px; padding:10px 14px; border-radius:10px; background:var(--theme-accent-strong,var(--palette-primary)); color:#fff; font-size:13px; font-weight:800; text-decoration:none; transition:filter .15s ease,transform .15s ease; }
+.student-meeting-join { display:inline-flex; align-items:center; justify-content:center; width:100%; min-height:48px; padding:10px 14px; border-radius:10px; background:var(--theme-accent-strong,var(--palette-primary)); color:#fff; font-size:13px; font-weight:800; text-decoration:none; transition:filter .15s ease,transform .15s ease; }
 .student-meeting-join:hover { filter:brightness(1.06); transform:translateY(-1px); }
 .student-meeting-join:focus-visible { outline:3px solid var(--palette-primary); outline-offset:3px; }
+.student-dashboard-primary:focus-visible { outline:3px solid var(--theme-on-accent, #fff); outline-offset:3px; }
 .student-meeting-countdown,.student-meeting-no-link,.student-meeting-finished { display:block; width:100%; padding:11px 12px; border:1px solid var(--palette-border); border-radius:10px; color:var(--palette-text); font-size:12px; font-weight:750; text-align:center; font-variant-numeric:tabular-nums; }
 .student-meeting-countdown { background:color-mix(in srgb,var(--palette-primary) 8%,var(--palette-surface)); }
 .student-meeting-no-link { background:var(--palette-surface); opacity:.78; }
@@ -2794,6 +2798,7 @@ html[data-theme][data-mode="dark"] :is(
   .student-upcoming-heading { align-items:flex-start; flex-direction:column; gap:6px; }
   .student-upcoming-grid { grid-template-columns:1fr; }
   .student-upcoming-card { padding:15px; }
+  .student-dashboard-primary { width:100%; }
 }
 
 

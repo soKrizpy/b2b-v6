@@ -8,6 +8,7 @@ import { getStudentUpcomingMeetings } from "@/lib/student/upcoming-meetings";
 import { ProgressBar } from "@/components/ui";
 import { logPerf } from "@/lib/perf-log";
 import UpcomingMeetingCard from "@/components/student/upcoming-meeting-card";
+import { getMeetingAccessState } from "@/lib/student/meeting-access";
 
 export const dynamic = "force-dynamic";
 
@@ -37,6 +38,9 @@ export default async function StudentHomePage() {
     ? await getBeginToScratchTopicList(user.id, activeModuleId)
     : { topics: [], totalPublishedTopics: 0 };
   const upcomingMeetings = upcomingMeetingsRaw.slice(0, 3);
+  const primaryMeeting = upcomingMeetings.find((meeting) =>
+    Boolean(meeting.linkUrl) && getMeetingAccessState(meeting.meetingDate, Date.parse(meeting.serverNow)).kind === "join"
+  ) ?? null;
   const summary = summarizeStudentDashboard(learning.topics, learning.totalPublishedTopics);
 
   logPerf({
@@ -61,9 +65,20 @@ export default async function StudentHomePage() {
           <p className="student-dashboard-kicker">BITS2BYTES · AREA SISWA</p>
           <h1 id="student-dashboard-title">Halo, {student?.full_name?.trim() || "Siswa"}!</h1>
           <p>Siap melanjutkan petualangan coding-mu hari ini?</p>
+          {primaryMeeting ? (
+            <a className="student-dashboard-primary" href={primaryMeeting.linkUrl!} target="_blank" rel="noopener noreferrer">
+              Masuk Kelas
+            </a>
+          ) : (
+            <p className="student-dashboard-invitation">
+              {upcomingMeetings.length
+                ? "Kelas berikutnya belum dimulai. Yuk, cek jadwal belajarmu di bawah!"
+                : "Belum ada jadwal kelas. Tetap semangat, petualangan coding-mu menunggu!"}
+            </p>
+          )}
         </div>
         <div className="student-dashboard-progress">
-          <span>PROGRES UTAMA</span>
+          <span className="student-dashboard-progress-label">Progres kamu</span>
           <strong>{summary.progressPercent}%</strong>
           <ProgressBar
             value={summary.progressPercent}
@@ -79,7 +94,7 @@ export default async function StudentHomePage() {
       <section className="student-upcoming" aria-labelledby="student-upcoming-title">
         <div className="student-upcoming-heading">
           <div>
-            <p className="mpin-eyebrow">AGENDA BELAJAR</p>
+            <p className="mpin-eyebrow student-section-label">Jadwal belajar</p>
             <h2 id="student-upcoming-title">Jadwal Mendatang</h2>
           </div>
           <span className="student-upcoming-count">{upcomingMeetings.length} jadwal terdekat</span>
@@ -88,7 +103,7 @@ export default async function StudentHomePage() {
         {upcomingMeetings.length ? (
           <div className="student-upcoming-grid">
             {upcomingMeetings.map((meeting) => (
-              <UpcomingMeetingCard key={meeting.id} meeting={meeting} />
+              <UpcomingMeetingCard key={meeting.id} meeting={meeting} isPrimaryJoinTarget={meeting.id === primaryMeeting?.id} />
             ))}
           </div>
         ) : (

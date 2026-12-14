@@ -5,8 +5,8 @@ import ThemeSwitcher from "@/components/theme-switcher";
 
 const navigation = [
   { href: "/student", label: "Beranda", description: "Progres dan langkah berikutnya" },
-  { href: "/student/lessons", label: "Quest Map", description: "Peta petualangan dan topik coding" },
-  { href: "/student/parent-hub", label: "Parent Hub", description: "Ringkasan progres dan hasil belajar" },
+  { href: "/student/lessons", label: "Peta Petualangan", description: "Jelajahi topik coding satu per satu" },
+  { href: "/student/parent-hub", label: "Laporan Belajar", description: "Ringkasan progres dan hasil belajarmu" },
 ];
 
 export default function StudentShell({ children }: Readonly<{ children: React.ReactNode }>) {

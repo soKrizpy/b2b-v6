@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { StudentUpcomingMeeting } from "@/lib/student/upcoming-meetings";
 import { getMeetingAccessState } from "@/lib/student/meeting-access";
 
-type Props = { meeting: StudentUpcomingMeeting };
+type Props = { meeting: StudentUpcomingMeeting; isPrimaryJoinTarget?: boolean };
 
 function countdownLabel(milliseconds: number) {
   const totalSeconds = Math.max(0, Math.ceil(milliseconds / 1000));
@@ -16,7 +16,7 @@ function countdownLabel(milliseconds: number) {
   return days ? `${days} hari ${clock}` : clock;
 }
 
-export default function UpcomingMeetingCard({ meeting }: Props) {
+export default function UpcomingMeetingCard({ meeting, isPrimaryJoinTarget = false }: Props) {
   const [now, setNow] = useState(() => Date.parse(meeting.serverNow));
   useEffect(() => {
     const offset = Date.parse(meeting.serverNow) - Date.now();
@@ -50,7 +50,11 @@ export default function UpcomingMeetingCard({ meeting }: Props) {
           <span className="student-meeting-finished" role="status">Kelas selesai</span>
         ) : access.kind === "join" ? (
           meeting.linkUrl ? (
-            <a className="student-meeting-join" href={meeting.linkUrl} target="_blank" rel="noopener noreferrer">Masuk Kelas</a>
+            isPrimaryJoinTarget ? (
+              <span className="student-meeting-no-link" role="status">Tombol Masuk Kelas tersedia di bagian atas</span>
+            ) : (
+              <a className="student-meeting-join" href={meeting.linkUrl} target="_blank" rel="noopener noreferrer">Masuk Kelas</a>
+            )
           ) : (
             <span className="student-meeting-no-link" role="status">Link kelas belum tersedia. Silakan cek lagi nanti.</span>
           )

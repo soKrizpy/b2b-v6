@@ -161,7 +161,7 @@ Gunakan label berikut untuk teks yang tampil ke pengguna. Label lama di bagian l
 | Login publik | Tab **Siswa** dan **Tutor**; "Nomor WhatsApp", "MPIN (6 digit angka)", "Email Tutor / Admin", "Kata sandi"; tombol "Masuk ke Ruang Belajar" dan "Masuk sebagai Tutor" |
 | Navigasi admin | **Beranda**, **Pengguna**, **Materi & Proyek**, **Operasional**; kicker "RUANG ADMIN" |
 | Navigasi tutor | **Beranda**, **Jadwal**, **Evaluasi & Penilaian**; kicker "RUANG TUTOR" |
-| Siswa | **Beranda**, **Ruang Belajar**, **Kuis** (bukan "Quiz"), **Final Boss** (nama fitur, tetap); halaman keluarga disebut **Laporan Belajar** |
+| Siswa | **Beranda**, **Peta Petualangan**, **Laporan Belajar**, **Kuis** (bukan "Quiz"), **Final Boss** (nama fitur, tetap) |
 | Operasional admin | **Kelas & Presensi**, **Penugasan Tutor**, **Invoice & Pembayaran**, **Laporan Progres Bulanan**, **Sertifikat**, **Pratinjau Topik**, **Atur Ulang** |
 | Laporan tutor | **Buat Laporan**, **Draf** (bukan "Draft"), **Penilaian**, **Pemecahan Masalah**, **Catatan Tutor**, **Kompetensi yang Terlihat** |
 | Modul siswa | **Terdaftar**, **Daftarkan & Aktifkan**, **Jeda Semua**, **dijeda** |
