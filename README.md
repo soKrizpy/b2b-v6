@@ -2473,3 +2473,7 @@ Admin can open any published topic within a student's active module from **Kelol
 
 ### E2E status — 2026-12-14
 CI #530: typecheck, unit tests, dan migration-smoke lulus; Production build dilewati; E2E menemukan strict-mode violation karena selector Quest Map cocok dengan dua tautan (kartu peta dan baris daftar modul). Selector test diperketat ke kartu `.quest-topic-card`. Menunggu CI berikutnya; tidak ada build/deploy manual atau perubahan Production.
+
+
+### E2E status — 2026-12-14 (CI #531)
+CI #531 membuktikan alur Admin release → Quest Map → Workspace telah terlewati. Parent Hub menampilkan laporan yang sudah terkirim, tetapi catatan yang tampil berasal dari draft lama Joni karena test hanya mengisi field jika kosong. E2E diperbaiki agar selalu menimpa Catatan Tutor dengan marker yang diuji; penanganan tombol Lewati Tantangan juga menunggu kondisi enabled saat penyimpanan progres. CI baru masih diperlukan; build dilewati dan tidak ada deploy.

@@ -283,8 +283,10 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
       const skipChallengeButton = page.getByRole("button", { name: "Lewati tantangan" });
       if (await skipChallengeButton.isVisible()) {
+        // Tombol bisa sementara disabled saat penyimpanan progres berlangsung.
+        await expect(skipChallengeButton).toBeEnabled({ timeout: 10_000 });
         await skipChallengeButton.click();
-        await page.waitForTimeout(300);
+        await expect(page.getByRole("heading", { name: "Kirim Tugas Utama" })).toBeVisible();
         continue;
       }
 
@@ -334,9 +336,10 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     }
 
     const tutorNoteField = page.getByLabel(/Catatan Tutor/i);
-    if (!(await tutorNoteField.inputValue()).trim()) {
-      await tutorNoteField.fill("Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi. (Uji E2E Joni)");
-    }
+    // Selalu tulis marker unik/deterministik agar draft lama dari run sebelumnya
+    // tidak membuat assertion Parent Hub membandingkan catatan yang salah.
+    const e2eTutorNote = "Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi. (Uji E2E Joni)";
+    await tutorNoteField.fill(e2eTutorNote);
 
     await page.getByRole("button", { name: "Simpan Draf" }).click();
     await expect(page.getByText(/Draf laporan tersimpan/i)).toBeVisible();

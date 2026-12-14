@@ -369,3 +369,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - CI #530 membuktikan topik Admin release tampil pada Quest Map, tetapi Playwright locator generik menemukan dua tautan identik: kartu Quest Map dan baris daftar modul. Strict-mode violation membuat assertion gagal meskipun akses terlihat.
 - Locator diperketat ke `a.quest-topic-card[href=...]` agar assertion memverifikasi kartu Quest Map yang dimaksud, bukan menghitung link duplikat dari daftar modul. Ini koreksi selector test, bukan perubahan perilaku aplikasi atau otorisasi.
 - CI #530: validate/typecheck, unit tests, dan migration-smoke PASS; E2E FAIL hanya pada selector ganda. Production build dilewati. Menunggu CI setelah koreksi; tidak ada build/deploy manual, Supabase mutation, main, atau Production.
+
+
+## 2026-12-14 — E2E laporan Parent Hub harus menimpa draft lama
+
+- CI #531 melewati autentikasi, Admin release, Quest Map, dan Workspace; kegagalan pertama terjadi pada assertion catatan Tutor di Parent Hub. Snapshot membuktikan laporan terbaru tampil, tetapi catatannya berasal dari draft Joni lama ("Joni melakukan hal yang luar biasa"). Test hanya mengisi Catatan Tutor jika field kosong, sehingga run berulang mempertahankan isi lama lalu mengharapkan teks baru.
+- Test kini selalu mengisi Catatan Tutor dengan marker E2E yang diharapkan sebelum menyimpan draft dan mengirim laporan. Ini membuat assertion menguji data yang benar-benar ditulis oleh run tersebut.
+- Retry CI #531 juga menemukan tombol Lewati Tantangan dapat masih disabled ketika penyimpanan progres berlangsung. Test kini menunggu tombol enabled dengan timeout terbatas, lalu memastikan heading Kirim Tugas Utama muncul setelah dilewati.
+- CI #531: validate/typecheck, unit tests, dan migration-smoke PASS; Production build dilewati; E2E mencapai Parent Hub tetapi gagal pada asumsi catatan draft lama. Tidak ada perubahan produk, schema, Supabase, main, atau Production.
