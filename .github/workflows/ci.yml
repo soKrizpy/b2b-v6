@@ -39,6 +39,79 @@ jobs:
         if: github.event_name == 'pull_request'
         run: npm run build
 
+  e2e:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/preview'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+      NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+      SUPABASE_SECRET_KEY: ${{ secrets.SUPABASE_SECRET_KEY }}
+      MPIN_KEK_ACTIVE_KEY_ID: ${{ secrets.MPIN_KEK_ACTIVE_KEY_ID }}
+      MPIN_KEK_KEYRING: ${{ secrets.MPIN_KEK_KEYRING }}
+      MPIN_V5_LOGIN_ENABLED: ${{ secrets.MPIN_V5_LOGIN_ENABLED }}
+      MPIN_V5_ADMIN_ENABLED: ${{ secrets.MPIN_V5_ADMIN_ENABLED }}
+      INVOICE_SHARE_SECRET: ${{ secrets.INVOICE_SHARE_SECRET }}
+      LESSON_ENGINE_OPERATIONAL_TABLES_ENABLED: ${{ secrets.LESSON_ENGINE_OPERATIONAL_TABLES_ENABLED }}
+      E2E_BASE_URL: ${{ secrets.E2E_BASE_URL }}
+      E2E_STUDENT_PHONE: ${{ secrets.E2E_STUDENT_PHONE }}
+      E2E_STUDENT_MPIN: ${{ secrets.E2E_STUDENT_MPIN }}
+      E2E_TUTOR_EMAIL: ${{ secrets.E2E_TUTOR_EMAIL }}
+      E2E_TUTOR_PASSWORD: ${{ secrets.E2E_TUTOR_PASSWORD }}
+      E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL }}
+      E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Require isolated Preview target for E2E
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${E2E_BASE_URL:-}" ]; then
+            echo "::error::E2E_BASE_URL must point to an isolated Preview deployment."
+            exit 1
+          fi
+          node -e 'const u = new URL(process.env.E2E_BASE_URL); if (!u.hostname.endsWith(".vercel.app") || u.hostname === "bits2bytes.vercel.app") { console.error("E2E_BASE_URL must be a Vercel Preview URL, never Production."); process.exit(1); }'
+      - name: Wait until Preview serves this exact commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint="${E2E_BASE_URL%/}/api/deployment-info"
+          for attempt in $(seq 1 120); do
+            response="$(curl --silent --show-error --fail --max-time 10 "${endpoint}?sha=${GITHUB_SHA}" || true)"
+            actual_sha="$(printf '%s' "$response" | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{process.stdout.write(JSON.parse(s).commitSha ?? "")}catch{process.stdout.write("")}})')"
+            if [ "$actual_sha" = "$GITHUB_SHA" ]; then
+              echo "Preview now serves expected commit $GITHUB_SHA."
+              exit 0
+            fi
+            echo "Waiting for Preview deployment of $GITHUB_SHA (attempt $attempt/120; current: ${actual_sha:-not-ready})."
+            sleep 5
+          done
+          echo "::error::Preview alias did not serve commit $GITHUB_SHA within 10 minutes. E2E was not started."
+          exit 1
+      - name: Run Playwright E2E
+        run: npm run test:e2e
+      - name: Upload Playwright report and responsive screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report-${{ github.run_number }}
+          path: |
+            playwright-report/
+            test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
   migration-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 10
