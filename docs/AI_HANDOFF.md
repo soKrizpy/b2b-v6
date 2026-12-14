@@ -2500,3 +2500,12 @@ Contrast refinement: Light Mode statistic Secondary/Tertiary values use a 68% ac
 - Perubahan test berada pada commit `844f648b336447dbe8aee16feb6939bd59816242`; README dan handoff diperbarui setelahnya. Run CI pada SHA ini belum terverifikasi pada saat penulisan. Jangan menyebut E2E PASS sebelum run terbaru selesai dan log membuktikannya.
 - Instruksi aktif: **jangan menjalankan build atau deploy manual; fokus perbaikan E2E**. CI boleh menjalankan job yang sudah dikonfigurasi; periksa workflow agar tidak menjalankan app build pada push Preview. Jangan ubah `main`, Production, Supabase, Auth/MPIN, atau data selain akun dummy Joni yang diizinkan.
 
+
+
+## 2026-12-14 — E2E #522: sesi Tutor belum ditutup sebelum login Admin
+
+- CI run #522 (`49142165549`): validate/typecheck/unit PASS, migration-smoke PASS, production build SKIPPED, E2E FAIL.
+- Log E2E menunjukkan timeout pada `loginAsStaff` baris 35 ketika mencari `Email Tutor / Admin`, dipanggil dari alur Admin baris 172. Ini terjadi karena preflight sebelumnya login Tutor dan mengambil data Joni dari `/tutor/reports`, tetapi tidak logout sebelum login Admin.
+- Root cause: `src/app/page.tsx` memeriksa sesi staff aktif dan redirect ke dashboard role yang sedang login sebelum merender LoginTabs. Query `?tab=staff` tidak mengalahkan sesi aktif.
+- Fix: commit `8825d293eb6eb85fed28236a41808561da11fa60`, tambahkan `await signOutViaBrowser(page)` setelah mengekstrak `releaseMeetingId` dan `joniStudentId`, sebelum login Admin.
+- Next: periksa CI pada commit ini. Bila E2E melewati login Admin, lanjutkan membaca kegagalan berikutnya; jangan menganggap alur Admin/Tutor/Workspace lulus sebelum bukti CI. Tetap tidak menjalankan build/deploy manual, tidak mengubah main/Production/Supabase.
