@@ -22,13 +22,17 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(workspaceCss).toContain('--theme-tertiary:var(--palette-tertiary)');
   });
 
-  it("does not reintroduce hardcoded purple Student hero overrides", () => {
+  it("keeps the Student hero on its explicit Light blue and Dark lime contract", () => {
     const heroRules = workspaceCss.slice(
-      workspaceCss.indexOf("/* Student hero follows the same semantic palette"),
-      workspaceCss.indexOf("/* Staff topic preview"),
+      workspaceCss.indexOf("/* Student dashboard hero: one authoritative"),
     );
-    expect(heroRules).toContain("var(--palette-primary)");
-    expect(heroRules).toContain("var(--palette-on-primary)");
+    expect(heroRules).toContain('html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero');
+    expect(heroRules).toContain('html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero');
+    expect(heroRules).toContain("#3B82F6");
+    expect(heroRules).toContain("#84CC16");
+    expect(heroRules).toContain("#1E40AF");
+    expect(heroRules).toContain("#172033");
     expect(heroRules).not.toMatch(/#8B70D8|#241638|#172554/);
+    expect(workspaceCss).not.toContain("/* Student hero follows the same semantic palette");
   });
 });
