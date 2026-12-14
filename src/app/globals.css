@@ -4541,3 +4541,7 @@ html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
   .student-topbar-identity { display:flex !important; }
   .student-mobile-brand { display:none !important; }
 }
+
+.site-wordmark { text-transform:none; letter-spacing:normal; white-space:nowrap; }
+.v6-auth-main { padding-top:64px !important; }
+.v6-auth-card { max-height:calc(100svh - 76px) !important; }
