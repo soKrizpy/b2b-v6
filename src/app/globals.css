@@ -4573,3 +4573,36 @@ html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
     margin-left:auto;
   }
 }
+
+/* Ensure the Student mobile wordmark is visible beside the mode control. */
+@media (max-width:760px) {
+  .student-topbar-identity > .student-mobile-brand {
+    display:inline-flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    flex:0 0 auto !important;
+    align-items:center !important;
+    gap:8px !important;
+    min-width:max-content !important;
+  }
+  .student-topbar-identity > .student-mobile-brand img {
+    display:block !important;
+    visibility:visible !important;
+    width:30px !important;
+    height:30px !important;
+    flex:0 0 30px !important;
+    object-fit:contain !important;
+  }
+  .student-topbar-identity > .student-mobile-brand .student-brand-copy,
+  .student-topbar-identity > .student-mobile-brand strong {
+    display:block !important;
+    visibility:visible !important;
+    opacity:1 !important;
+  }
+  .student-topbar-identity > .student-mobile-brand strong {
+    color:var(--palette-text) !important;
+    font-size:16px !important;
+    line-height:1.2 !important;
+    white-space:nowrap !important;
+  }
+}
