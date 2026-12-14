@@ -203,3 +203,13 @@ Nilai data yang disimpan (misalnya status "Quiz tersedia" atau kunci kriteria `p
 - Gunakan selector struktur stabil di atas dan assertion visibility/order. Jangan menulis assertion bahwa tagline tersembunyi pada mobile atau bahwa ThemeSwitcher harus berada di dalam `.student-topbar-identity`.
 - Perubahan ini adalah kontrak layout/presentasi. Jangan mengubah perilaku mode, navigasi, autentikasi, role, atau data saat memperbaiki test.
 
+
+
+## 14. Student hero fill dan progress card — 2026-12-14
+
+- **Light Mode:** hero solid blue `#3B82F6`; kicker, greeting, description, dan semua teks progress card putih. Progress card memakai fill gelap transparan dengan border putih transparan. Track putih transparan dan progress fill putih. CTA putih dengan teks biru tua `#1E40AF`.
+- **Dark Mode:** hero solid lime `#84CC16`; kicker, greeting, description, dan semua teks progress card gelap `#172033`. Progress card memakai fill gelap transparan dengan border hijau gelap transparan. Track hijau gelap transparan dan progress fill `#365314`. CTA `#172033` dengan teks putih.
+- Prioritas aksesibilitas: label "Progres kamu", angka persentase, label "Progres topik selesai", serta nilai selesai/total harus terbaca jelas pada kedua mode, termasuk progres 0%.
+- Cakupan hanya permukaan dan warna Student welcome hero/progress card. Jangan mengubah struktur, ukuran, data progres, navigasi, atau implementasi Light/Dark switch.
+- E2E/visual regression: buka `/student` pada Light dan Dark; verifikasi hero fill, seluruh copy, progress card labels/value, progress track/fill, dan CTA. Uji nilai progres 0% serta nilai non-zero bila fixture tersedia. Jangan menyatakan lolos hanya dari keberadaan elemen; pastikan warna/kontras per mode sesuai kontrak.
+
