@@ -5,7 +5,7 @@ import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
-export const metadata = { title: "Laporan Progres & Tagihan | Bits2Bytes", robots: { index: false, follow: false } };
+export const metadata = { title: "Laporan Progres & Tagihan | bits2bytes", robots: { index: false, follow: false } };
 const money = (amount: number) => new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(amount);
 const date = (value: string | null) => value ? new Date(value).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" }) : "—";
 function monthRange(period: string) {
@@ -79,10 +79,10 @@ export default async function SharedMonthlyReportPage({ params }: { params: Prom
   const topicById = new Map(topicsResult.data.map((row) => [Number(row.id), row.title]));
   const tutorById = new Map(tutorsResult.data.map((row) => [row.id, row.full_name]));
   const report = reportResult.data;
-  const name = studentResult.data?.full_name?.trim() || "Siswa Bits2Bytes";
+  const name = studentResult.data?.full_name?.trim() || "Siswa bits2bytes";
   return <main className="page" style={{ maxWidth: 820, margin: "0 auto", padding: "28px 18px" }}>
     <header style={{ marginBottom: 24 }}>
-      <p className="mpin-eyebrow">BITS2BYTES · LAPORAN BULANAN</p>
+      <p className="mpin-eyebrow"><span className="site-wordmark">bits<span className="site-brand-accent">2</span>bytes</span> · LAPORAN BULANAN</p>
       <h1 style={{ margin: "6px 0" }}>Laporan Progres</h1>
       <p style={{ opacity: .75 }}>{name} · Periode {invoice.month_year}</p>
     </header>
