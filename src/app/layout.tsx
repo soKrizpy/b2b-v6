@@ -11,8 +11,8 @@ const nunito = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Bits2Bytes",
-  description: "Platform pembelajaran coding Bits2Bytes",
+  title: "bits2bytes",
+  description: "Platform pembelajaran coding bits2bytes",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
