@@ -4507,3 +4507,31 @@ html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
   border:0;
   border-top:1px solid var(--palette-border);
 }
+
+
+/* Official Bits2Bytes wordmark: lowercase with lime numeral 2 on every surface. */
+.site-brand-accent { color:#84cc16 !important; }
+.admin-brand-mark,.tutor-brand-mark { display:none !important; }
+.admin-brand strong,.tutor-brand strong,.student-brand strong,.v6-auth-brand strong { text-transform:none; }
+
+/* Keep the brand and appearance toggle together at the upper-left on compact screens. */
+.admin-topbar-identity,.tutor-topbar-identity,.student-topbar-identity { display:flex; align-items:center; gap:12px; }
+.v6-auth-main { position:relative; }
+.v6-auth-brandbar { position:absolute; z-index:5; top:14px; left:18px; display:flex; align-items:center; gap:12px; }
+.v6-auth-brand { display:inline-flex; align-items:center; gap:9px; color:var(--theme-ink,#172d3d); text-decoration:none; }
+.v6-auth-brand img { width:36px; height:36px; object-fit:contain; }
+.v6-auth-brand strong { font-size:18px; font-weight:800; letter-spacing:-.04em; }
+.v6-auth-brandbar .workspace-theme-mode-button { width:38px; height:38px; }
+@media (max-width:760px) {
+  .admin-topbar,.tutor-topbar,.student-topbar { justify-content:flex-start; gap:12px; }
+  .admin-topbar-identity,.tutor-topbar-identity,.student-topbar-identity { gap:10px; }
+  .admin-topbar-identity > .admin-topbar-divider,.admin-topbar-identity > .admin-topbar-title,
+  .tutor-topbar-identity > .tutor-topbar-divider,.tutor-topbar-identity > .tutor-topbar-title { display:none; }
+  .workspace-topbar-tools { display:none !important; }
+  .admin-brand,.tutor-brand,.student-brand { padding:0 !important; gap:8px; }
+  .admin-brand img,.tutor-brand img,.student-brand img { width:30px; height:30px; }
+  .admin-brand strong,.tutor-brand strong,.student-brand strong { font-size:16px; }
+  .admin-brand small,.tutor-brand small { display:none; }
+  .v6-auth-brandbar { top:10px; left:12px; }
+  .v6-auth-brand strong { font-size:16px; }
+}
