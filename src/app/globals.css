@@ -4280,3 +4280,77 @@ html[data-mode="dark"] .v6-btn--primary:hover:not(:disabled) { background:var(--
 
 /* Dark mode: login hero tagline uses the light ink so it stays readable on the dark page */
 html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
+
+
+/* Student mobile navigation — icon + label, matching the approved dashboard mockup.
+   This is a flat bottom tab bar, not a raised/embossed button group. */
+@media (max-width:760px) {
+  .student-sidebar-nav {
+    left:12px;
+    right:12px;
+    bottom:max(8px,env(safe-area-inset-bottom));
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:4px;
+    padding:10px 8px calc(10px + env(safe-area-inset-bottom));
+    border:0;
+    border-top:1px solid var(--palette-border);
+    border-radius:0;
+    background:var(--palette-sidebar);
+    box-shadow:none;
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+  }
+  .student-sidebar-nav .workspace-nav-link {
+    min-height:66px;
+    flex-direction:column;
+    justify-content:center;
+    gap:4px;
+    padding:6px 3px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    color:var(--palette-text-secondary);
+    box-shadow:none;
+  }
+  .student-sidebar-nav .workspace-nav-link .workspace-nav-icon {
+    display:flex;
+    width:26px;
+    height:26px;
+    flex:0 0 26px;
+    align-items:center;
+    justify-content:center;
+    background:transparent;
+    color:inherit;
+  }
+  .student-sidebar-nav .workspace-nav-link .workspace-nav-icon svg {
+    width:25px;
+    height:25px;
+  }
+  .student-sidebar-nav .workspace-nav-link .workspace-nav-copy {
+    display:grid !important;
+    min-width:0;
+    gap:0;
+    text-align:center;
+  }
+  .student-sidebar-nav .workspace-nav-link .workspace-nav-copy strong {
+    overflow:hidden;
+    color:inherit;
+    font-size:11px;
+    font-weight:600;
+    line-height:1.35;
+    text-overflow:ellipsis;
+    white-space:nowrap;
+  }
+  .student-sidebar-nav .workspace-nav-link .workspace-nav-copy small {
+    display:none;
+  }
+  .student-sidebar-nav .workspace-nav-link.is-active {
+    border:0;
+    background:transparent;
+    color:var(--palette-primary);
+    box-shadow:none;
+  }
+  .student-content {
+    padding-bottom:calc(104px + env(safe-area-inset-bottom));
+  }
+}
