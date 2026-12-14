@@ -1,3 +1,12 @@
+## 2026-12-14 — Kontrak topbar Student dan acuan E2E (preview)
+
+- **Desktop/laptop (>760px):** wordmark Student tetap berada di sidebar. Topbar kanan menampilkan urutan `Belajar · Praktik · Berkarya`, lalu tombol Light/Dark Mode.
+- **Mobile (≤760px):** logo dan wordmark `bits2bytes` berada di kiri atas; di sisi kanan topbar, teks `Belajar · Praktik · Berkarya` tetap terlihat dan diikuti tombol Light/Dark Mode. Teks tersebut tidak boleh disembunyikan pada breakpoint mobile.
+- ThemeSwitcher Student menjadi anak dari `.workspace-topbar-tools`, bukan bagian dari kelompok identitas kiri. Jangan memindahkannya kembali ke sebelah wordmark.
+- **Acuan regresi E2E:** uji halaman `/student` pada viewport desktop (mis. 1280×800) dan mobile (mis. 390×844). Desktop: sidebar brand terlihat dan topbar tools menampilkan tagline + tombol mode. Mobile: `.student-mobile-brand` terlihat di kiri; `.workspace-topbar-tools > span` dan `.workspace-theme-control` terlihat bersama di kanan, dengan tagline sebelum tombol mode.
+- Gunakan selector struktur yang stabil (`.student-topbar`, `.student-mobile-brand`, `.workspace-topbar-tools`, `.workspace-theme-control`) dan assertion visibility/order. Jangan mengandalkan posisi absolut atau mengharapkan tagline hilang pada mobile.
+- Perubahan ini hanya layout/presentasi dan acuan pengujian; tidak mengubah autentikasi, role, navigasi, data, atau Supabase.
+
 ## 2026-12-14 — Palet dark produksi diperbaiki sesuai rencana (preview)
 
 - Blok `html[data-theme="dark"][data-mode="dark"]` yang sebelumnya ungu (`#120E1D`) diganti palet yang disetujui: canvas `#070A09`, surface `#10161A`, border dan teks sekunder biru-putih `#C3CFE9`.
