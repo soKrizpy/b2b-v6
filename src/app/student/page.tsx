@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { getBeginToScratchTopicList } from "@/lib/lesson-engine/student";
-import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
+import { getActiveStudentModule } from "@/lib/student/enrolled-modules";
 import { summarizeStudentDashboard } from "@/lib/student/dashboard";
 import { getStudentUpcomingMeetings } from "@/lib/student/upcoming-meetings";
 import { ProgressBar } from "@/components/ui";
@@ -23,8 +23,8 @@ export default async function StudentHomePage() {
   }
 
   const dataStarted = performance.now();
-  const [enrolledModules, student, upcomingMeetingsRaw] = await Promise.all([
-    getStudentEnrolledModules(user.id),
+  const [activeModule, student, upcomingMeetingsRaw] = await Promise.all([
+    getActiveStudentModule(user.id),
     (async () => {
       const supabase = await createSupabaseServerClient();
       const { data } = await supabase.from("students").select("full_name").eq("id", user.id).maybeSingle();
@@ -32,7 +32,6 @@ export default async function StudentHomePage() {
     })(),
     getStudentUpcomingMeetings(user.id),
   ]);
-  const activeModule = enrolledModules.find((module) => module.status === "active") ?? null;
   const activeModuleId = activeModule ? Number(activeModule.id) : undefined;
   const learning = Number.isSafeInteger(activeModuleId) && (activeModuleId ?? 0) > 0
     ? await getBeginToScratchTopicList(user.id, activeModuleId)
