@@ -39,7 +39,7 @@ function query(table: string) {
     };
   }
   const response = table === "module_assessments"
-    ? { data: { id: 2, title: "Ujian Begin to Scratch" }, error: null }
+    ? { data: { id: 2, title: "Ujian Modul Scratch Beginner" }, error: null }
     : table === "module_assessment_questions"
       ? { data: questionRows, error: null }
       : { data: [{ attempt_number: 1, score: 80, best_score: 80, total_questions: 20, correct_count: 16, submitted_at: "2026-12-08T10:00:00.000Z" }], error: null };
