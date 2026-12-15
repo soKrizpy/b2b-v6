@@ -2,6 +2,10 @@
 
 Read this file and `README.md` before every task. README is the project authority; this file defines the operational routine. This repository is `soKrizpy/b2b-v6`; do not apply old-repository assumptions without verification.
 
+## Mandatory AI agent responsibility boundaries
+
+Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **GAS is UI/UX-only** and must not touch Supabase/database/schema/data/migrations, backend/API/server actions/middleware/data access, Auth/MPIN/session/token/security, environment variables/secrets, Vercel/infrastructure/CI secrets, deployment, or Git synchronization. The primary development agent owns system/backend/integration work; sensitive operations still require explicit owner approval. If a UI task reveals a backend/data-contract blocker, GAS must stop at the UI boundary and report it; no backend workaround or mock fallback is allowed. Only the owner may change this division in writing.
+
 ## Before changing anything
 
 The v5-era notes retained in `docs/` are historical source material. Current v6 code, migrations, branch state, and fresh verification take precedence over any old v5 status or deployment claim.
