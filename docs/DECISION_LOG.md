@@ -1,3 +1,15 @@
+## 2026-12-15 — Scratch Beginner dipilih; Begin to Scratch diarsipkan
+
+- Keputusan pemilik: **Scratch Beginner — 16 Topik** (module ID 29) menjadi satu-satunya modul Scratch pemula yang dipilih untuk alur kurikulum aktif.
+- **Begin to Scratch** (module ID 11) diarsipkan dengan `modules.is_active = false`; bukan dihapus secara fisik. Topik, lesson content, kuis, release events, progres, laporan, jadwal/meeting, sertifikat, dan data historis tetap disimpan.
+- Siswa yang sebelumnya memiliki assignment aktif pada modul 11 mendapat assignment aktif pada modul 29. Assignment lama dipertahankan sebagai paused; assignment modul 29 yang sudah ada tidak dihapus.
+- Final Boss assessment ID 2 beserta 20 soal dipindahkan keterkaitannya ke modul 29. Sertifikat historis tetap mengacu pada modul asalnya.
+- Student module resolver hanya mengembalikan modul yang aktif, sehingga modul 11 tidak muncul lagi di Dashboard/Quest Map. Admin editor dan Final Boss diarahkan ke modul 29.
+- Paket editorial source `begin-to-scratch-steps.ts` tetap terikat ke ID 11 untuk menjaga batas konten historis; konten Scratch Beginner berasal dari `topics.lesson_content` modul 29.
+- Tidak ada penghapusan permanen, perubahan Auth/MPIN, merge ke `main`, atau Production deployment dalam keputusan arsip ini. Verifikasi build/E2E perlu dilakukan sebelum rilis.
+
+---
+
 ## 2026-12-14 — Release authority, Student visual contract, and dashboard performance
 
 - **Active source:** soKrizpy/b2b-v6, branch preview. The v5 repository is historical for the current Vercel project.
