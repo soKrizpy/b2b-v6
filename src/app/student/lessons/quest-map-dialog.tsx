@@ -54,7 +54,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
   const activeModules = useMemo(() => modules.filter((module) => module.status === "active"), [modules]);
   const [selectedId, setSelectedId] = useState("");
   const selected = modules.find((module) => module.id === selectedId) ?? activeModules[0] ?? modules[0] ?? null;
-  const isBeginToScratch = Number(selected?.id) === SCRATCH_BEGINNER_MODULE_ID;
+  const isScratchBeginner = Number(selected?.id) === SCRATCH_BEGINNER_MODULE_ID;
   const topics: Array<EnrolledModuleTopic | StudentQuestNode> =
     selected?.id === modules.find((module) => module.status === "active")?.id && questNodes.length
       ? questNodes
@@ -133,7 +133,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
                   </div>
                 ))}
               </div>
-              {isBeginToScratch ? (
+              {isScratchBeginner ? (
                 <div className={`quest-final-boss-card ${finalBossUnlocked && selected?.status === "active" ? "is-unlocked" : "is-locked"}`}>
                   <span aria-hidden="true">{finalBossUnlocked && selected?.status === "active" ? "🏆" : "🔒"}</span>
                   <div>
