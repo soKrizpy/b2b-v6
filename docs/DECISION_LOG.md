@@ -1,3 +1,13 @@
+## 2026-12-15 — Pembagian tugas agent AI: GAS UI/UX only
+
+- Keputusan pemilik: Google AI Studio (GAS) hanya bertanggung jawab atas UI/UX dan presentasi antarmuka Bits2Bytes v6.
+- GAS dilarang mengubah database/Supabase/schema/data/migration/RPC/policy, backend/API/server actions/middleware/data access, Auth/MPIN/session/token/security, environment variables/secrets, Vercel/infrastruktur/CI secrets, deployment, merge, atau Git synchronization.
+- Agent pengembang utama bertanggung jawab atas sistem aplikasi, backend, integrasi, Auth/security, environment, dan infrastruktur. Perubahan sensitif tetap memerlukan persetujuan eksplisit pemilik.
+- Jika kebutuhan UI memerlukan perubahan backend atau data contract, GAS wajib melaporkan blocker dan berhenti pada batas UI; tidak boleh membuat mock/fallback atau mengubah backend.
+- Aturan rinci: `docs/AI_AGENT_RESPONSIBILITIES.md`; dirujuk dari `README.md` dan `AGENTS.md` dan wajib dibaca semua agent.
+
+---
+
 ## 2026-12-15 — Koreksi build label modul Student Workspace (preview)
 
 - CI pada commit `43120c38980295a59755543d561c4f0e7c334ee3` menemukan query judul modul membaca `topic.module_id` sebelum hasil query topik tersedia. Query judul modul dipindahkan setelah topik terverifikasi ada.
