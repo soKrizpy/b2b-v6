@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
+import { SCRATCH_BEGINNER_MODULE_ID } from "@/lib/constants/curriculum";
 import { canUnlockFinalBoss, type QuestNodeState } from "@/lib/lesson-engine/quest-map-state";
 
 export type StudentQuestNode = {
