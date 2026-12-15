@@ -2,13 +2,13 @@ import "server-only";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
-  BEGIN_TO_SCRATCH_ASSESSMENT_ID,
-  BEGIN_TO_SCRATCH_MODULE_ID,
+  SCRATCH_BEGINNER_ASSESSMENT_ID,
+  SCRATCH_BEGINNER_MODULE_ID,
   FINAL_BOSS_QUESTION_COUNT,
 } from "@/lib/constants/curriculum";
 import { getStudentQuestMap } from "@/lib/lesson-engine/quest-map";
 
-export { BEGIN_TO_SCRATCH_ASSESSMENT_ID, FINAL_BOSS_QUESTION_COUNT };
+export { SCRATCH_BEGINNER_ASSESSMENT_ID, FINAL_BOSS_QUESTION_COUNT };
 
 export type FinalBossQuestion = {
   id: number;
@@ -28,7 +28,7 @@ export type FinalBossAttempt = {
 export async function getStudentFinalBoss(studentId: string) {
   const quest = await getStudentQuestMap(studentId);
   if (!quest.activeModule || !quest.finalBossUnlocked) {
-    return { unlocked: false as const, title: "Ujian Modul Begin to Scratch", questions: [] as FinalBossQuestion[], attempts: [] as FinalBossAttempt[] };
+    return { unlocked: false as const, title: "Ujian Modul Scratch Beginner", questions: [] as FinalBossQuestion[], attempts: [] as FinalBossAttempt[] };
   }
 
   const admin = createSupabaseAdminClient();
@@ -38,17 +38,17 @@ export async function getStudentFinalBoss(studentId: string) {
     { data: attemptRows, error: attemptsError },
   ] = await Promise.all([
     admin.from("module_assessments").select("id,title")
-      .eq("id", BEGIN_TO_SCRATCH_ASSESSMENT_ID)
-      .eq("module_id", BEGIN_TO_SCRATCH_MODULE_ID)
+      .eq("id", SCRATCH_BEGINNER_ASSESSMENT_ID)
+      .eq("module_id", SCRATCH_BEGINNER_MODULE_ID)
       .maybeSingle(),
     admin.from("module_assessment_questions")
       .select("id,question_text,option_a,option_b,option_c,option_d")
-      .eq("assessment_id", BEGIN_TO_SCRATCH_ASSESSMENT_ID)
+      .eq("assessment_id", SCRATCH_BEGINNER_ASSESSMENT_ID)
       .order("order_index", { ascending: true }),
     admin.from("module_assessment_attempts")
       .select("attempt_number,score,best_score,total_questions,correct_count,submitted_at")
       .eq("student_id", studentId)
-      .eq("assessment_id", BEGIN_TO_SCRATCH_ASSESSMENT_ID)
+      .eq("assessment_id", SCRATCH_BEGINNER_ASSESSMENT_ID)
       .order("attempt_number", { ascending: true }),
   ]);
 
