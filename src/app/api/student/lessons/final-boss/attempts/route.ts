@@ -3,7 +3,7 @@ import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isSameOriginRequest } from "@/lib/security/request-origin";
 import { readJsonBody } from "@/lib/security/read-json-body";
-import { getStudentFinalBoss, BEGIN_TO_SCRATCH_ASSESSMENT_ID, FINAL_BOSS_QUESTION_COUNT } from "@/lib/lesson-engine/final-boss";
+import { getStudentFinalBoss, SCRATCH_BEGINNER_ASSESSMENT_ID, FINAL_BOSS_QUESTION_COUNT } from "@/lib/lesson-engine/final-boss";
 import { FINAL_BOSS_MAX_ATTEMPTS } from "@/lib/constants/curriculum";
 import { scoreFinalBossAnswers } from "@/lib/lesson-engine/final-boss-scoring";
 
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     const admin = createSupabaseAdminClient();
     const { data: keyRows, error: keyError } = await admin.from("module_assessment_questions")
       .select("id,correct_option")
-      .eq("assessment_id", BEGIN_TO_SCRATCH_ASSESSMENT_ID)
+      .eq("assessment_id", SCRATCH_BEGINNER_ASSESSMENT_ID)
       .order("order_index", { ascending: true });
     if (keyError || !keyRows || keyRows.length !== FINAL_BOSS_QUESTION_COUNT) {
       return json(503, { error: "Kunci jawaban Final Boss belum dapat diverifikasi." });
@@ -56,7 +56,7 @@ export async function POST(request: Request) {
     const { data: saved, error: saveError } = await admin.from("module_assessment_attempts")
       .insert({
         student_id: user.id,
-        assessment_id: BEGIN_TO_SCRATCH_ASSESSMENT_ID,
+        assessment_id: SCRATCH_BEGINNER_ASSESSMENT_ID,
         attempt_number: attemptNumber,
         score,
         best_score: bestScore,
