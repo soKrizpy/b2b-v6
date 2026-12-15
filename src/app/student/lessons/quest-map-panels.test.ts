@@ -23,8 +23,8 @@ const topic = (id: number, state: StudentQuestNode["state"]): StudentQuestNode =
 
 const modules: StudentEnrolledModule[] = [
   {
-    id: "11",
-    title: "Begin to Scratch",
+    id: "29",
+    title: "Scratch Beginner",
     status: "active",
     completedCount: 1,
     totalTopics: 16,
@@ -58,9 +58,9 @@ describe("QuestMapPanel", () => {
     expect(html).toContain("quest-map-card-layout");
     expect(html).toContain("quest-topic-card-grid");
     expect(html).not.toContain("Scratch Archipelago");
-    expect(html).toContain("Begin to Scratch");
+    expect(html).toContain("Scratch Beginner");
     expect(html).toContain("Python Dasar · Pause");
-    expect(html).toContain("value=\"11\" selected");
+    expect(html).toContain("value=\"29\" selected");
     expect(html).toContain("id=\"quest-map-module-select\"");
     expect(html).toContain("value=\"12\"");
   });
@@ -141,7 +141,7 @@ describe("ModuleEnrollmentPanel", () => {
     expect(html).toContain("Python Dasar");
     expect(html).toContain("Aktif");
     expect(html).toContain("Pause");
-    expect(html).toContain("Progres Begin to Scratch");
+    expect(html).toContain("Progres Scratch Beginner");
     expect(html).toContain("aria-expanded=\"false\"");
     expect(html).toContain("aria-valuenow=\"6\"");
   });
