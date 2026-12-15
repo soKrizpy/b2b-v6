@@ -1,6 +1,14 @@
+/** The selected beginner Scratch curriculum (database module 29). */
+export const SCRATCH_BEGINNER_MODULE_ID = 29;
+export const SCRATCH_BEGINNER_ASSESSMENT_ID = 2;
+export const SCRATCH_BEGINNER_TOTAL_TOPICS = 16;
+
+/** Historical module 11 is archived; retain this ID only for its old authored content. */
 export const BEGIN_TO_SCRATCH_MODULE_ID = 11;
-export const BEGIN_TO_SCRATCH_ASSESSMENT_ID = 2;
-export const BEGIN_TO_SCRATCH_TOTAL_TOPICS = 16;
+/** @deprecated The Final Boss assessment now belongs to Scratch Beginner. */
+export const BEGIN_TO_SCRATCH_ASSESSMENT_ID = SCRATCH_BEGINNER_ASSESSMENT_ID;
+/** @deprecated Use SCRATCH_BEGINNER_TOTAL_TOPICS. */
+export const BEGIN_TO_SCRATCH_TOTAL_TOPICS = SCRATCH_BEGINNER_TOTAL_TOPICS;
 
 export const QUIZ_QUESTION_COUNT = 5;
 export const QUIZ_OPTION_COUNT = 4;
