@@ -1,5 +1,7 @@
 # Bits2Bytes v6 — Current Project Authority
 
+> **AI agent ownership:** GAS is strictly UI/UX-only. The primary development agent owns system/backend/integration work. All agents must follow [docs/AI_AGENT_RESPONSIBILITIES.md](docs/AI_AGENT_RESPONSIBILITIES.md) and `AGENTS.md`. GAS must not touch database/Supabase, backend, Auth/MPIN, secrets/environment, Vercel/infrastructure, CI secrets, or deployment.
+
 > **Updated:** 2026-12-15. This block is the current release/source-of-truth summary. Dated notes below it are historical work records unless explicitly reaffirmed here.
 
 ## Active repository and infrastructure
