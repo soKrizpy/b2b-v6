@@ -34,6 +34,11 @@ describe("getStudentQuestMap", () => {
     expect(result.finalBossUnlocked).toBe(false);
   });
 
+  it("unlocks Final Boss after all sixteen Scratch Beginner topics are completed", async () => {
+    const result = await getStudentQuestMap("student-a", 29);
+    expect(result.finalBossUnlocked).toBe(true);
+  });
+
   it("keeps Final Boss restricted to the selected Scratch Beginner module", async () => {
     mocks.getStudentEnrolledModules.mockResolvedValue([{
       ...module29, id: "11", title: "Begin to Scratch",
