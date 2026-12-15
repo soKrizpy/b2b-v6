@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import type { StudentEnrolledModule, EnrolledModuleTopic } from "@/lib/student/enrolled-modules";
 import type { StudentQuestNode } from "@/lib/lesson-engine/quest-map";
-import { BEGIN_TO_SCRATCH_MODULE_ID, BEGIN_TO_SCRATCH_TOTAL_TOPICS } from "@/lib/constants/curriculum";
+import { SCRATCH_BEGINNER_MODULE_ID, SCRATCH_BEGINNER_TOTAL_TOPICS } from "@/lib/constants/curriculum";
 
 const labels: Record<EnrolledModuleTopic["state"], string> = {
   locked: "Terkunci",
@@ -54,7 +54,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
   const activeModules = useMemo(() => modules.filter((module) => module.status === "active"), [modules]);
   const [selectedId, setSelectedId] = useState("");
   const selected = modules.find((module) => module.id === selectedId) ?? activeModules[0] ?? modules[0] ?? null;
-  const isBeginToScratch = Number(selected?.id) === BEGIN_TO_SCRATCH_MODULE_ID;
+  const isBeginToScratch = Number(selected?.id) === SCRATCH_BEGINNER_MODULE_ID;
   const topics: Array<EnrolledModuleTopic | StudentQuestNode> =
     selected?.id === modules.find((module) => module.status === "active")?.id && questNodes.length
       ? questNodes
@@ -140,7 +140,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
                     <strong>Final Boss</strong>
                     <small>{finalBossUnlocked && selected?.status === "active"
                       ? "Ujian akhir modul sudah terbuka."
-                      : `Selesaikan seluruh ${BEGIN_TO_SCRATCH_TOTAL_TOPICS} topik untuk membuka ujian akhir.`}</small>
+                      : `Selesaikan seluruh ${SCRATCH_BEGINNER_TOTAL_TOPICS} topik untuk membuka ujian akhir.`}</small>
                   </div>
                   {finalBossUnlocked && selected?.status === "active" ? (
                     <Link href="/student/lessons/final-boss">Mulai ujian <span aria-hidden="true">→</span></Link>
