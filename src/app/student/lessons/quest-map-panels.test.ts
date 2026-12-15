@@ -60,9 +60,9 @@ describe("QuestMapPanel", () => {
     expect(html).not.toContain("Scratch Archipelago");
     expect(html).toContain("Scratch Beginner");
     expect(html).toContain("Python Dasar · Pause");
-    expect(html).toContain("value=\"29\" selected");
-    expect(html).toContain("id=\"quest-map-module-select\"");
-    expect(html).toContain("value=\"12\"");
+    expect(html).toContain("value=\\"29\\" selected");
+    expect(html).toContain('id="quest-map-module-select"');
+    expect(html).toContain('value="12"');
   });
 
   it("shows a paused-state explanation and does not render navigable topic links", () => {
@@ -137,13 +137,13 @@ describe("ModuleEnrollmentPanel", () => {
 
     expect(html).toContain("Modul Saya");
     expect(html).toContain("2 modul");
-    expect(html).toContain("Begin to Scratch");
+    expect(html).toContain("Scratch Beginner");
     expect(html).toContain("Python Dasar");
     expect(html).toContain("Aktif");
     expect(html).toContain("Pause");
     expect(html).toContain("Progres Scratch Beginner");
-    expect(html).toContain("aria-expanded=\"false\"");
-    expect(html).toContain("aria-valuenow=\"6\"");
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-valuenow="6"');
   });
 
   it("shows a clear empty state when the student has no assigned modules", () => {
