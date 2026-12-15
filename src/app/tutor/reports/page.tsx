@@ -26,14 +26,14 @@ export default async function TutorReportsPage({ searchParams }: { searchParams?
         <div>
           <p className="mpin-eyebrow">BITS2BYTES · AREA TUTOR</p>
           <h1>{meetingId ? "Laporan Kelas #" + meetingId : "Laporan Sesi"}</h1>
-          <p>Proyek dari siswa yang kamu bimbing dan sesi Begin to Scratch akan muncul di sini.</p>
+          <p>Proyek dari siswa yang kamu bimbing dan sesi Scratch Beginner akan muncul di sini.</p>
         </div>
         {meetingId && <Link href="/tutor/reports" prefetch className="mpin-button mpin-button-secondary">Semua laporan</Link>}
       </header>
       {targets.length === 0 ? (
         <section className="tutor-reports-empty">
           <h2>{meetingId ? "Belum ada laporan untuk kelas ini" : "Belum ada proyek atau sesi"}</h2>
-          <p>{meetingId ? "Pastikan kelas memiliki siswa dan topik yang sudah diterbitkan." : "Proyek yang sudah dikumpulkan oleh siswa bimbinganmu dan sesi Begin to Scratch akan muncul di sini."}</p>
+          <p>{meetingId ? "Pastikan kelas memiliki siswa dan topik yang sudah diterbitkan." : "Proyek yang sudah dikumpulkan oleh siswa bimbinganmu dan sesi Scratch Beginner akan muncul di sini."}</p>
         </section>
       ) : (
         <TutorEvaluationWorkspace targets={targets} />
