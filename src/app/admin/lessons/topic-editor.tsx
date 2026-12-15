@@ -94,7 +94,7 @@ export default function TopicEditor({ topics, initialSelectedId }: { topics: Top
   const field: React.CSSProperties = { width: "100%", padding: 11, border: "1px solid var(--border, #d1d5db)", borderRadius: 9, background: "var(--card, #fff)" };
   if (!topicList.length) return <p>Belum ada topik yang dapat dikelola.</p>;
   return <div className="admin-topic-editor">
-    <nav className="admin-topic-list" aria-label="Pilih topik dalam modul Begin to Scratch">
+    <nav className="admin-topic-list" aria-label="Pilih topik dalam modul Scratch Beginner">
       <div className="admin-topic-list-heading"><strong>Daftar topik</strong><span>{topicList.length} bagian</span></div>
       {topicList.map((topic) => <button key={topic.id} type="button" onClick={() => choose(topic.id)}
         aria-pressed={selectedId === topic.id} className={selectedId === topic.id ? "is-selected" : ""}>
