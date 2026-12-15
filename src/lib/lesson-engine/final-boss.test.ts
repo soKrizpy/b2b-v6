@@ -79,7 +79,7 @@ describe("getStudentFinalBoss", () => {
     })]);
     expect(mocks.getStudentQuestMap).toHaveBeenCalledWith("student-a");
     expect(mocks.queries.find((entry) => entry.table === "module_assessments")?.calls).toContainEqual([
-      "eq", "module_id", 11,
+      "eq", "module_id", 29,
     ]);
     expect(mocks.queries.find((entry) => entry.table === "module_assessment_attempts")?.calls).toEqual(expect.arrayContaining([
       ["eq", "student_id", "student-a"],
