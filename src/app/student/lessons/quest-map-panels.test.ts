@@ -60,7 +60,7 @@ describe("QuestMapPanel", () => {
     expect(html).not.toContain("Scratch Archipelago");
     expect(html).toContain("Scratch Beginner");
     expect(html).toContain("Python Dasar · Pause");
-    expect(html).toContain("value=\\"29\\" selected");
+    expect(html).toContain('value="29" selected');
     expect(html).toContain('id="quest-map-module-select"');
     expect(html).toContain('value="12"');
   });
