@@ -33,7 +33,7 @@ type ProjectHistoryRow = {
 };
 type Submission = { submission_url: string | null; submission_note: string | null; status: string; submitted_at: string } | null;
 type Props = {
-  topic: { id: number; module_id: number; title: string; description: string | null; order_index: number; engine_topic_id: string };
+  topic: { id: number; module_id: number; module_title: string; title: string; description: string | null; order_index: number; engine_topic_id: string };
   content: {
     learningPath: Node[];
     challenge: Challenge[];
@@ -510,7 +510,7 @@ export default function LessonWorkspace({
         ← Kembali ke Peta Petualangan
       </Link>
       <header className="lesson-slide-topic-header" style={{ margin: "20px 0 16px" }}>
-        <p className="mpin-eyebrow">BEGIN TO SCRATCH · TOPIK {topic.order_index}</p>
+        <p className="mpin-eyebrow">{topic.module_title.toUpperCase()} · TOPIK {topic.order_index}</p>
         <h1 style={{ fontSize: 30, margin: "6px 0" }}>{topic.title}</h1>
         {topic.description && <p style={{ lineHeight: 1.6, opacity: 0.8 }}>{topic.description}</p>}
         {content.estimatedDurationMinutes && <small>Estimasi {content.estimatedDurationMinutes} menit</small>}

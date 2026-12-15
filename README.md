@@ -24,6 +24,7 @@
 - Active assignments from module 11 are carried forward as active assignments to module 29. Existing module-29 assignments are preserved. Historical module-11 assignments are retained and paused.
 - Final Boss assessment ID `2` and its 20 questions are reassigned to module 29; historical certificate records remain attached to module 11.
 - Module 29's database-authored topic content is authoritative. The old source-authored `begin-to-scratch-steps.ts` pack remains explicitly scoped to archived module 11 and must not be rendered for module 29.
+- Student lesson workspace headings use the topic's actual module title from the database; never hardcode `BEGIN TO SCRATCH` for shared workspace UI.
 - The earlier 12-topic course outline and Begin to Scratch delivery notes below are historical and superseded where they conflict with this decision. Keep them for traceability, not as active curriculum instructions.
 
 ## Current visual and performance contracts

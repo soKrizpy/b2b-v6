@@ -261,6 +261,7 @@ export async function getReleasedTopicWorkspace(studentId: string, topicId: numb
     { data: projectSubmissions, error: projectSubmissionsError },
     { data: projectReviews, error: projectReviewsError },
     { data: reports, error: reportsError },
+    { data: module, error: moduleError },
   ] = await Promise.all([
     admin.from("topics")
       .select("id,module_id,title,description,order_index,engine_topic_id,lesson_content")
@@ -283,8 +284,9 @@ export async function getReleasedTopicWorkspace(studentId: string, topicId: numb
       .select("status,evaluation,tutor_note,submitted_at")
       .eq("student_id", studentId).eq("topic_id", topicId)
       .eq("status", "submitted").not("submitted_at", "is", null).limit(5),
+    admin.from("modules").select("title").eq("id", topic.module_id).maybeSingle(),
   ]);
-  if (topicError || stagesError || submissionError || projectSubmissionsError || projectReviewsError || reportsError) {
+  if (topicError || stagesError || submissionError || projectSubmissionsError || projectReviewsError || reportsError || moduleError) {
     fail("Unable to load Lesson Workspace.");
   }
   logPerf({
@@ -307,6 +309,7 @@ export async function getReleasedTopicWorkspace(studentId: string, topicId: numb
     topic: {
       id: Number(topic.id),
       module_id: Number(topic.module_id),
+      module_title: String(module?.title ?? "Modul Pembelajaran"),
       title: String(topic.title),
       description: typeof topic.description === "string" ? topic.description : null,
       order_index: Number(topic.order_index),

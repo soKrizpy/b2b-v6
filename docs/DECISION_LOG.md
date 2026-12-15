@@ -1,3 +1,12 @@
+## 2026-12-15 — Label modul dinamis pada Student Lesson Workspace
+
+- Bug: halaman `/student/lessons/[topicId]` selalu menampilkan kicker `BEGIN TO SCRATCH` karena teks tersebut di-hardcode, meskipun topic ID 147 tercatat pada modul aktif `Scratch Beginner — 16 Topik` (module ID 29).
+- Perbaikan: server workspace mengambil judul modul berdasarkan `topics.module_id`, lalu UI menampilkan nama modul aktual dan nomor topik. Paket materi source lama tetap hanya digunakan untuk module ID 11; konten module 29 tetap berasal dari database.
+- Query metadata modul dijalankan paralel dengan query workspace yang sudah ada. Tidak ada perubahan aturan akses, progres, konten, schema, atau data Supabase.
+- Regresi diverifikasi melalui CI Preview; tidak ada merge ke `main` atau Production deployment.
+
+---
+
 ## 2026-12-15 — Scratch Beginner dipilih; Begin to Scratch diarsipkan
 
 - Keputusan pemilik: **Scratch Beginner — 16 Topik** (module ID 29) menjadi satu-satunya modul Scratch pemula yang dipilih untuk alur kurikulum aktif.

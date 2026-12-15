@@ -47,6 +47,7 @@ Use server actions/route handlers for sensitive operations. Keep service-role cr
 Selected initial course: **Scratch Beginner — 16 Topik** (curriculum title: **Scratch Beginner: Petualangan Pertama**).
 - 16 topics/meetings for grades 1–3 (approximately ages 6–9). The earlier 12-topic outline was a preliminary blueprint and is superseded by the owner-approved 16-topic module selection on 2026-12-15.
 - The separate **Begin to Scratch** module (database module 11) is archived. Preserve its historical student records, but do not enroll new students in it or show it in the Student module picker.
+- Student Lesson Workspace identifies each lesson with the actual module title resolved from the topic's `module_id`; do not hardcode the archived curriculum name into shared workspace UI.
 - Approximately 10–20 learning nodes per topic.
 - One main project per meeting.
 - Introductory material appears first.
