@@ -1,3 +1,14 @@
+# 2026-12-15 — AI agent responsibility boundary (current and mandatory)
+
+- GAS (Google AI Studio) is authorized for **UI/UX only**: visual audit, layout, responsive behavior, styling, presentation components, accessibility, and UI-focused tests.
+- GAS must not modify/configure Supabase/database/schema/data/migrations, backend/API/server actions/middleware/data access, Auth/MPIN/session/tokens/security, environment variables/secrets, Vercel/infrastructure/CI secrets, deployment, merge, or Git synchronization.
+- The primary development agent owns system, backend, integration, authentication/security, environment/infrastructure, and database work. Sensitive operations still require explicit owner approval.
+- If GAS finds a UI requirement that needs backend/API/data-contract work, it must stop at the boundary and report the blocker. No mock/localStorage fallback or backend changes to make the UI appear functional.
+- Production theme selection is Light/Dark only; follow `docs/v6/DESIGN-SYSTEM.md`.
+- Mandatory detailed contract: `docs/AI_AGENT_RESPONSIBILITIES.md`. This supersedes earlier prompts/handoffs assigning GAS backend, Supabase, environment, secret, or deployment work.
+
+---
+
 ## 2026-12-14 — Current release handoff (authoritative; supersedes older pending checkpoints)
 
 - **Active repository:** soKrizpy/b2b-v6. The older bits2bytes-v5 repository is not the current Vercel deployment source.
