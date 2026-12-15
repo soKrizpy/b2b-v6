@@ -1,4 +1,4 @@
-import { BEGIN_TO_SCRATCH_TOTAL_TOPICS } from "@/lib/constants/curriculum";
+import { SCRATCH_BEGINNER_TOTAL_TOPICS } from "@/lib/constants/curriculum";
 
 export type QuestNodeState = "locked" | "available" | "in_progress" | "completed";
 
