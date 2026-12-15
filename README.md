@@ -17,6 +17,15 @@
 - Release scope includes the Student hero/progress-card contrast contract, Student topbar layout, responsive workspace navigation, and Student dashboard query optimization. The latest main Supabase server-key precedence fix is included.
 - No live Supabase schema/data migration, Auth/MPIN change, student-data mutation, or Vercel relink is part of this release.
 
+## Scratch curriculum authority — 2026-12-15
+
+- **Selected beginner Scratch module:** `Scratch Beginner — 16 Topik`, database module ID `29`. This is the sole selected Scratch curriculum for current Student, Tutor, and Admin workflows.
+- **Archived curriculum:** `Begin to Scratch`, database module ID `11`, is archived (`modules.is_active = false`). It is excluded from the Student module resolver and module picker. Its topics, lesson content, quiz records, release history, student progress, reports, meetings, and certificates are retained as historical data; they are not physically deleted.
+- Active assignments from module 11 are carried forward as active assignments to module 29. Existing module-29 assignments are preserved. Historical module-11 assignments are retained and paused.
+- Final Boss assessment ID `2` and its 20 questions are reassigned to module 29; historical certificate records remain attached to module 11.
+- Module 29's database-authored topic content is authoritative. The old source-authored `begin-to-scratch-steps.ts` pack remains explicitly scoped to archived module 11 and must not be rendered for module 29.
+- The earlier 12-topic course outline and Begin to Scratch delivery notes below are historical and superseded where they conflict with this decision. Keep them for traceability, not as active curriculum instructions.
+
 ## Current visual and performance contracts
 - Workspace theme selector has exactly two production modes: Light and Dark. The retired four-gemstone direction is not an active theme specification.
 - Student hero fill is blue (#3B82F6) in Light Mode and lime (#84CC16) in Dark Mode. Keep the progress-card copy readable in both modes, including at 0%.
