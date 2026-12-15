@@ -1,6 +1,6 @@
 # Bits2Bytes v6 — Current Project Authority
 
-> **Updated:** 2026-12-14. This block is the current release/source-of-truth summary. Dated notes below it are historical work records unless explicitly reaffirmed here.
+> **Updated:** 2026-12-15. This block is the current release/source-of-truth summary. Dated notes below it are historical work records unless explicitly reaffirmed here.
 
 ## Active repository and infrastructure
 - **Active application repository:** soKrizpy/b2b-v6. The older soKrizpy/bits2bytes-v5 repository is historical and is not the source for the current Vercel project.
