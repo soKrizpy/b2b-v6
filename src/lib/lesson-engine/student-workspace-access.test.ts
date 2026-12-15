@@ -57,7 +57,7 @@ function query(table: string) {
   } else if (table === "student_modules") {
     data = { id: "assignment-1" };
   } else if (table === "modules") {
-    data = { id: mocks.moduleId, is_active: mocks.moduleActive };
+    data = { id: mocks.moduleId, title: mocks.moduleId === 11 ? "Begin to Scratch" : "Scratch Beginner — 16 Topik", is_active: mocks.moduleActive };
   } else if (table === "stage3_test_topic_release_events") {
     data = mocks.released
       ? [{ topic_id: 101, release_source: mocks.releaseSource, source_ref: mocks.releaseSource === "admin_release" ? "admin:student-a:101" : "tutor:meeting-1" }]

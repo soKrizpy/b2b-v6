@@ -1,3 +1,9 @@
+## 2026-12-15 — Koreksi build label modul Student Workspace (preview)
+
+- CI pada commit `43120c38980295a59755543d561c4f0e7c334ee3` menemukan query judul modul membaca `topic.module_id` sebelum hasil query topik tersedia. Query judul modul dipindahkan setelah topik terverifikasi ada.
+- Dua fixture render Workspace dilengkapi `module_title`; mock akses Workspace kini juga menyediakan judul modul.
+- Perubahan hanya source, regression tests, dan catatan keputusan. Tidak ada perubahan database, Auth/MPIN, `main`, atau Production.
+
 ## 2026-12-15 — Label modul dinamis pada Student Lesson Workspace
 
 - Bug: halaman `/student/lessons/[topicId]` selalu menampilkan kicker `BEGIN TO SCRATCH` karena teks tersebut di-hardcode, meskipun topic ID 147 tercatat pada modul aktif `Scratch Beginner — 16 Topik` (module ID 29).

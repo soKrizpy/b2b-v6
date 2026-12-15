@@ -273,7 +273,7 @@ describe("Fase 3 student learning flow", () => {
   it("renders all 6 workspace stages with completion status and next-step guidance", () => {
     const html = renderToStaticMarkup(
       createElement(LessonWorkspace, {
-        topic: { id: 28, module_id: 11, title: "Kucing Berjalan", description: "Topik 1", order_index: 1, engine_topic_id: "beginner-scratch-01" },
+        topic: { id: 28, module_id: 11, module_title: "Begin to Scratch", title: "Kucing Berjalan", description: "Topik 1", order_index: 1, engine_topic_id: "beginner-scratch-01" },
         content: { learningPath: [], challenge: [], project: null, estimatedDurationMinutes: 45 },
         stages: [
           { stage_key: "brief", status: "completed" },
@@ -304,6 +304,7 @@ describe("Fase 3 student learning flow", () => {
           topic: {
             id: moduleId === 11 ? 28 : 301,
             module_id: moduleId,
+            module_title: moduleId === 11 ? "Begin to Scratch" : "Scratch Beginner — 16 Topik",
             title: "Topik 1",
             description: "Mengenal struktur dasar halaman web.",
             order_index: 1,
