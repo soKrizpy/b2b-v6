@@ -14,7 +14,7 @@ vi.mock("@/lib/lesson-engine/quest-map", () => ({
   getStudentQuestMap: mocks.getStudentQuestMap,
 }));
 vi.mock("@/lib/lesson-engine/student", () => ({
-  BEGIN_TO_SCRATCH_MODULE_ID: 11,
+  BEGIN_TO_SCRATCH_MODULE_ID: 29,
 }));
 
 import { getStudentFinalBoss } from "./final-boss";
