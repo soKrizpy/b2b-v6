@@ -5,8 +5,9 @@
 1. `AGENTS.md`
 2. `README.md`
 3. `docs/CURRICULUM_AUTHORITY.md` for any curriculum work
-4. `docs/AI_AGENT_RESPONSIBILITIES.md`
-5. Relevant feature contracts and `docs/v6/TESTING_AND_E2E_POLICY.md`
+4. `docs/CURRICULUM_COMPLETION_RUNBOOK.md` for the full end-to-end curriculum completion task, acceptance criteria, and current Quiz save blocker
+5. `docs/AI_AGENT_RESPONSIBILITIES.md`
+6. Relevant feature contracts and `docs/v6/TESTING_AND_E2E_POLICY.md`
 
 ## Current curriculum — authoritative
 
