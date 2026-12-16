@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
@@ -20,15 +20,15 @@ function quizFeedbackSigningKey() {
 }
 
 export function createQuizFeedbackToken(
-  studentId: string, topicId: number, attemptCount: number, questionIndex: number,
+  studentId: string, topicId: number, attemptCount: number, questionIndex: number, quizFingerprint: string,
 ) {
-  const payload = Buffer.from(JSON.stringify({ studentId, topicId, attemptCount, questionIndex })).toString("base64url");
+  const payload = Buffer.from(JSON.stringify({ studentId, topicId, attemptCount, questionIndex, quizFingerprint })).toString("base64url");
   const signature = createHmac("sha256", quizFeedbackSigningKey()).update(payload).digest("base64url");
   return `${payload}.${signature}`;
 }
 
 export function verifyQuizFeedbackToken(
-  token: string, studentId: string, topicId: number, attemptCount: number, questionIndex: number,
+  token: string, studentId: string, topicId: number, attemptCount: number, questionIndex: number, quizFingerprint: string,
 ) {
   const [payload, suppliedSignature, extra] = token.split(".");
   if (!payload || !suppliedSignature || extra !== undefined) return false;
@@ -39,7 +39,8 @@ export function verifyQuizFeedbackToken(
   try {
     const value = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as Record<string, unknown>;
     return value.studentId === studentId && value.topicId === topicId &&
-      value.attemptCount === attemptCount && value.questionIndex === questionIndex;
+      value.attemptCount === attemptCount && value.questionIndex === questionIndex &&
+      value.quizFingerprint === quizFingerprint;
   } catch { return false; }
 }
 
@@ -100,6 +101,7 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
     };
   });
 
+  const quizFingerprint = createHash("sha256").update(JSON.stringify(rawQuiz)).digest("base64url");
   const attemptRows = attempts ?? [];
   let progress: {
     current_question_index: number;
@@ -189,7 +191,7 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
     savedAnswers,
     resumeFeedback,
     feedbackToken: attemptRows.length < QUIZ_MAX_ATTEMPTS && currentQuestionIndex < QUIZ_QUESTION_COUNT
-      ? createQuizFeedbackToken(studentId, topicId, attemptRows.length, currentQuestionIndex)
+      ? createQuizFeedbackToken(studentId, topicId, attemptRows.length, currentQuestionIndex, quizFingerprint)
       : null,
     attempts: attemptRows.map((row) => ({
       attemptNumber: Number(row.attempt_num),
@@ -248,7 +250,7 @@ export async function getStudentQuizAnswerFeedback(
 
   const quiz = await getStudentQuizData(studentId, topicId);
   if (!quiz || quiz.attemptCount >= QUIZ_MAX_ATTEMPTS ||
-      !verifyQuizFeedbackToken(feedbackToken, studentId, topicId, quiz.attemptCount, questionIndex)) return null;
+      !verifyQuizFeedbackToken(feedbackToken, studentId, topicId, quiz.attemptCount, questionIndex, quiz.quizFingerprint)) return null;
 
   if (quiz.questionIndex !== questionIndex) return null;
 
@@ -274,7 +276,7 @@ export async function getStudentQuizAnswerFeedback(
     correctAnswer: feedback.correctAnswer,
     explanation: feedback.explanation,
     nextToken: questionIndex < QUIZ_QUESTION_COUNT - 1
-      ? createQuizFeedbackToken(studentId, topicId, quiz.attemptCount, questionIndex + 1)
+      ? createQuizFeedbackToken(studentId, topicId, quiz.attemptCount, questionIndex + 1, quiz.quizFingerprint)
       : null,
   };
 }
