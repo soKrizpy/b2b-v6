@@ -1,3 +1,7 @@
+> **Current authority notice — 2026-12-16:** Historical decisions below are retained for engineering traceability only. They are not current curriculum instructions. The only active curriculum is **Scratch Beginner — 16 Topik** (Supabase module ID 29), exactly 16 topics / 16 learning meetings. See [docs/CURRICULUM_AUTHORITY.md](CURRICULUM_AUTHORITY.md). The other curriculum modules and their related assignment/progress/content data have been removed from the live database after owner approval. Do not recreate them from historical entries below.
+
+---
+
 ## 2026-12-15 — Pembagian tugas agent AI: GAS UI/UX only
 
 - Keputusan pemilik: Google AI Studio (GAS) hanya bertanggung jawab atas UI/UX dan presentasi antarmuka Bits2Bytes v6.

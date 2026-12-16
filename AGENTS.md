@@ -74,3 +74,11 @@ Use clear Indonesian for user-facing explanations. Be concise but specific. Do n
 - The current production workspace supports Light and Dark only. Four-gemstone/violet directions in older notes are historical and superseded by docs/v6/DESIGN-SYSTEM.md.
 - Owner authorization on 2026-12-14 is scoped only to release PR #11 (preview to main) and its resulting Production promotion after the exact PR-head CI and Preview deployment are verified. This does not authorize future releases, Vercel relinking, Supabase changes, Auth/MPIN changes, or student-data mutations.
 - Older no-merge/no-deploy notes in dated handoffs remain historical records. They do not block this one explicitly approved release, but remain the default rule for all future releases unless the owner approves again.
+
+
+## Sole active curriculum — mandatory
+- Before any curriculum task, read `docs/CURRICULUM_AUTHORITY.md`. It is the single source of truth.
+- Only `Scratch Beginner — 16 Topik` (Supabase module ID 29) exists as an active curriculum. It has 16 topics = 16 meetings; never use a 12-meeting JSON or old Begin to Scratch drafts.
+- Scratch Intermediate and Scratch Advance are deferred. Do not create/import other modules without explicit owner approval.
+- Old curriculum audit/draft files removed from active documentation are not to be reconstructed from chat history. Preserve module 29 topic IDs, ordering, content, quiz keys, Final Boss, and student progress.
+- The Supabase backup schema `backup_curriculum_cleanup_20261216` is recovery-only. Do not restore or delete it without explicit owner approval.
