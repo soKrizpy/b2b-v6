@@ -26,6 +26,7 @@
 - Root cause addressed: progress rows previously retained selected answers/feedback while the RPCs read the latest published topics.lesson_content.quiz. Editing a question mid-attempt could therefore combine an old answer with a new key/explanation.
 - Migration 20261216150000_reset_quiz_progress_on_content_change.sql adds a database trigger. When the published Quiz array changes, it serializes against feedback/scoring RPCs with the same student/topic advisory lock and resets only unfinished progress (answers, question index, and feedback).
 - Completed attempts and immutable snapshots are not changed. A student with an unfinished attempt starts that attempt again at question 1 after a Quiz edit.
+- Signed feedback tokens also include a SHA-256 fingerprint of the exact published Quiz array. A stale browser tab cannot submit an answer against a newer question revision; the server rejects its old token and requires a fresh page load.
 - Regression coverage added to supabase/tests/lesson_engine_operational_smoke.sql.
 - The trigger is installed and verified in existing Supabase project enfqoofluceqrlcjemfu; it is not executable directly by anon or authenticated.
 - Do not remove the trigger or weaken the shared advisory-lock synchronization. Keep the client-side stale-feedback validation as defense in depth, not the primary consistency mechanism.
