@@ -43,6 +43,17 @@ export function verifyQuizFeedbackToken(
   } catch { return false; }
 }
 
+export function isQuizFeedbackCurrent(
+  feedback: unknown,
+  question: { options: string[]; answer_index: number; explanation: string },
+) {
+  if (!feedback || typeof feedback !== "object" || Array.isArray(feedback)) return false;
+  const value = feedback as Record<string, unknown>;
+  return value.correctAnswer === question.options[question.answer_index] &&
+    value.explanation === question.explanation &&
+    typeof value.isCorrect === "boolean";
+}
+
 function fail(message: string): never {
   throw new Error(message);
 }
@@ -75,7 +86,9 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
   const questions = rawQuiz.map((item, index) => {
     const question = item as Record<string, unknown>;
     if (typeof question.question !== "string" || !Array.isArray(question.options) || question.options.length !== QUIZ_OPTION_COUNT ||
-        question.options.some((option) => typeof option !== "string")) {
+        question.options.some((option) => typeof option !== "string") ||
+        !Number.isInteger(question.answer_index) || Number(question.answer_index) < 0 ||
+        Number(question.answer_index) >= QUIZ_OPTION_COUNT || typeof question.explanation !== "string") {
       fail("Published Quiz content is invalid.");
     }
     return {
@@ -116,6 +129,40 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
       .maybeSingle();
     if (progressError || !progressRow) fail("Unable to load Quiz progress.");
     progress = progressRow;
+
+    // A published Quiz can be edited while an older in-progress attempt still exists.
+    // Never resume its feedback against the new question text/options.
+    const feedbackIndex = progressRow.last_feedback_question_index;
+    if (feedbackIndex !== null && feedbackIndex !== undefined) {
+      const currentQuestion = rawQuiz[Number(feedbackIndex)] as Record<string, unknown> | undefined;
+      const feedbackIsCurrent = currentQuestion && isQuizFeedbackCurrent(progressRow.last_feedback, {
+        options: currentQuestion.options as string[],
+        answer_index: Number(currentQuestion.answer_index),
+        explanation: String(currentQuestion.explanation),
+      });
+      if (!feedbackIsCurrent) {
+        const { error: resetError } = await admin
+          .from(operational ? "lesson_engine_topic_quiz_feedback_progress" : "stage3_test_topic_quiz_feedback_progress")
+          .update({
+            current_question_index: 0,
+            answers: [],
+            last_feedback_question_index: null,
+            last_feedback: null,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("student_id", studentId)
+          .eq("topic_id", topicId)
+          .eq("attempt_num", attemptNum)
+          .is("completed_at", null);
+        if (resetError) fail("Unable to refresh outdated Quiz progress.");
+        progress = {
+          current_question_index: 0,
+          answers: [],
+          last_feedback_question_index: null,
+          last_feedback: null,
+        };
+      }
+    }
   }
 
   const currentQuestionIndex = Number(progress?.current_question_index ?? 0);
