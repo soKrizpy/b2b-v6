@@ -279,8 +279,7 @@ export default function QuizRunner({
         <section className="student-quiz-panel" style={panel}>
           <p className="mpin-eyebrow">SEMUA PERTANYAAN SELESAI</p>
           <h2>Hebat! Kamu sudah menjawab {QUIZ_QUESTION_COUNT} pertanyaan.</h2>
-          <p>Langkah berikutnya: klik tombol di bawah untuk menyimpan hasil percobaan dan melihat nilaimu.</p>
-          <button
+                    <button
             type="button"
             style={{
               ...button,

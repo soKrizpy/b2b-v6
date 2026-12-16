@@ -298,7 +298,8 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("📖");
     expect(html).toContain("🏁");
     expect(html).toContain("🔒 Terkunci");
-    expect(html).toContain("Langkah berikutnya");
+    expect(html).not.toContain("Langkah berikutnya");
+    expect(html).not.toContain("lesson-next-guidance");
     expect(html).toContain("lesson-slide-mode");
     expect(html).toContain("lesson-slide-card");
     expect(html).toContain("lesson-slide-actions");

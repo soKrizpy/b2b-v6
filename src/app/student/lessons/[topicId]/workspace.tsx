@@ -409,34 +409,6 @@ export default function LessonWorkspace({
     }
   }
 
-  const nextStageGuidance = useMemo(() => {
-    const lastInStage = stageStepIndex === stageSteps.length - 1;
-    switch (currentStage) {
-      case "brief":
-        return "Setelah memahami misi di atas, tekan Selanjutnya untuk masuk ke tahap 2 (Materi).";
-      case "materials":
-        return lastInStage
-          ? "Materi selesai! Tekan Selanjutnya untuk mulai mencoba di tahap 3 (Latihan)."
-          : "Baca materi ini, lalu tekan Selanjutnya untuk melihat materi berikutnya.";
-      case "practice":
-        return lastInStage
-          ? "Latihan selesai! Tekan Selanjutnya untuk masuk ke tahap 4 (Cek Pemahaman)."
-          : "Ikuti langkah latihan di Scratch, lalu tekan Selanjutnya untuk langkah berikutnya.";
-      case "check":
-        return "Tulis ketiga jawaban dengan bahasamu sendiri lalu buka panduan jawaban. Setelah itu, lanjut ke tahap 5 (Tantangan opsional).";
-      case "challenge":
-        return "Tantangan ini opsional untuk mengasah ide kreatifmu. Jika sudah siap atau ingin melewatinya, lanjut ke tahap 6 (Kirim tugas).";
-      case "submission":
-        if (quizUnlocked) {
-          return "Laporan sesi Tutormu sudah siap! Langkah berikutnya: buka Kuis topik untuk menyelesaikan pulau ini.";
-        }
-        if (submission && !canResubmit) {
-          return "Hebat, tugasmu sudah terkirim! Langkah berikutnya: tunggu Tutor mengirim laporan sesi agar Kuis terbuka.";
-        }
-        return "Isi tautan atau catatan proyekmu lalu kirim tugas utama agar Tutor dapat meninjaunya.";
-    }
-  }, [canResubmit, currentStage, quizUnlocked, stageStepIndex, stageSteps.length, submission]);
-
   const completedStagesCount = stageOrder.filter((key) =>
     isDone(completed.find((row) => row.stage_key === key)),
   ).length;
@@ -909,11 +881,6 @@ export default function LessonWorkspace({
             )}
           </>
         )}
-
-        <aside className="lesson-next-guidance" aria-label="Langkah berikutnya">
-          <strong>Langkah berikutnya</strong>
-          <p>{nextStageGuidance}</p>
-        </aside>
 
         {message && (
           <p
