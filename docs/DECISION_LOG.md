@@ -452,3 +452,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Test kini selalu mengisi Catatan Tutor dengan marker E2E yang diharapkan sebelum menyimpan draft dan mengirim laporan. Ini membuat assertion menguji data yang benar-benar ditulis oleh run tersebut.
 - Retry CI #531 juga menemukan tombol Lewati Tantangan dapat masih disabled ketika penyimpanan progres berlangsung. Test kini menunggu tombol enabled dengan timeout terbatas, lalu memastikan heading Kirim Tugas Utama muncul setelah dilewati.
 - CI #531: validate/typecheck, unit tests, dan migration-smoke PASS; Production build dilewati; E2E mencapai Parent Hub tetapi gagal pada asumsi catatan draft lama. Tidak ada perubahan produk, schema, Supabase, main, atau Production.
+
+
+## 2026-12-16 — Student Workspace numbering and progress presentation
+
+- Browser QA confirmed that Quest Map positions are one-based (1–16), while Workspace printed the active module's zero-based `topics.order_index` (0–15). Student-facing labels must use `order_index + 1`; database IDs/order remain unchanged.
+- Workspace must show workflow-stage completion percentage from completed stages out of six, separately from the current navigable slide position. Topic/module evaluation completion remains a distinct Dashboard/Quest Map metric.
+- The 12 authored learning nodes remain unchanged. The Workspace's navigable steps combine those authored nodes with four workflow steps; this is a renderer/presentation distinction, not a database mismatch.
+- This UI correction must not change student progress, topic completion rules, Quiz gates, Final Boss unlocks, primary Supabase data, Auth/MPIN, or Production.
+- `docs/LESSON_ENGINE_CONTRACT.md` is inherited historical material; current v6 curriculum and behavior authority is `docs/CURRICULUM_AUTHORITY.md` plus the latest dated owner decisions.
