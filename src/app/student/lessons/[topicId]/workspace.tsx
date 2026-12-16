@@ -4,8 +4,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { removeRepeatedLeadingParagraphs } from "@/lib/lesson-engine/presentation";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
-import { getAuthoredBeginToScratchTopic } from "@/lib/lesson-engine/begin-to-scratch-steps";
 import { formatJakartaDateTime } from "@/lib/date-format";
 
 type StageKey = "brief" | "materials" | "practice" | "check" | "challenge" | "submission";
@@ -72,7 +70,7 @@ function nodeTitle(node: Node, fallback: string) {
   return node.title?.trim() || fallback;
 }
 
-// Non-scored reflection used when a topic has no authored Check questions (every module other than Begin to Scratch).
+// Non-scored reflection used when a topic has no authored Check questions.
 // It keeps the server-enforced three-answer Check contract satisfiable without inventing curriculum facts.
 const GENERIC_SELF_CHECK = [
   {
@@ -101,18 +99,9 @@ export default function LessonWorkspace({
   quizUnlocked = false,
 }: Props) {
   const router = useRouter();
-  // The authored lesson pack belongs only to Begin to Scratch (module 11); other modules keep their own stored content.
-  const authoredTopic = useMemo(
-    () => (topic.module_id === BEGIN_TO_SCRATCH_MODULE_ID ? getAuthoredBeginToScratchTopic(topic.order_index) : null),
-    [topic.module_id, topic.order_index],
-  );
-  const checkQuestions = authoredTopic?.check ?? GENERIC_SELF_CHECK;
+  const checkQuestions = GENERIC_SELF_CHECK;
   const lessonSteps = useMemo<LessonStep[]>(() => {
-    const path = authoredTopic
-      ? [...authoredTopic.materials, ...authoredTopic.practice]
-      : Array.isArray(content.learningPath)
-        ? content.learningPath
-        : [];
+    const path = Array.isArray(content.learningPath) ? content.learningPath : [];
     const lessons = path.filter((node) => node.type === "lesson");
     const seenCode = new Set<string>();
     const practices = path.filter((node) => {
@@ -204,7 +193,7 @@ export default function LessonWorkspace({
       { id: "submission", stage: "submission", kind: "submission", title: "Kirim Tugas Utama" },
     ];
     return steps;
-  }, [content, authoredTopic]);
+  }, [content]);
 
   const [completed, setCompleted] = useState<StageRow[]>(initialStages);
   const firstIncompleteStage =
@@ -611,8 +600,7 @@ export default function LessonWorkspace({
           <>
             <h3>Ini yang Akan Kamu Buat!</h3>
             <p style={{ lineHeight: 1.8, whiteSpace: "pre-wrap" }}>
-              {authoredTopic?.mission ||
-                topic.description ||
+              {topic.description ||
                 "Di akhir topik ini, kamu akan menyelesaikan proyek Scratch sesuai tujuan belajar."}
             </p>
             <p>
@@ -705,8 +693,7 @@ export default function LessonWorkspace({
         {currentStep.kind === "challenge" && currentStep.challenge && (
           <>
             <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.75 }}>
-              {authoredTopic?.challenge ||
-                currentStep.challenge.instructions ||
+              {currentStep.challenge.instructions ||
                 "Coba kembangkan proyek dengan ide kreatifmu sendiri."}
             </p>
             <small>
@@ -731,8 +718,7 @@ export default function LessonWorkspace({
               </p>
             )}
             <p>
-              {authoredTopic?.submission ||
-                "Periksa kembali tautan atau catatan tugas sebelum dikirim. Setelah terkirim, bukti proyek akan disimpan dengan aman."}
+              "Periksa kembali tautan atau catatan tugas sebelum dikirim. Setelah terkirim, bukti proyek akan disimpan dengan aman."
             </p>
             {submission && !canResubmit ? (
               <div style={{ padding: 16, borderRadius: 14, background: "var(--muted, #f3f4f6)" }}>

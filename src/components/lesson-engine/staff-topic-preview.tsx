@@ -1,7 +1,5 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { getAuthoredBeginToScratchTopic } from "@/lib/lesson-engine/begin-to-scratch-steps";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
 import StaffTopicPreviewSlides from "@/components/lesson-engine/staff-topic-preview-slides";
 
 type PreviewNode = {
@@ -28,11 +26,10 @@ function questionList(value: unknown): PreviewQuestion[] {
 }
 
 export default function StaffTopicPreview({ backHref, backLabel, roleLabel, topic, lessonContent }: Props) {
-  const authored = topic.module_id === BEGIN_TO_SCRATCH_MODULE_ID ? getAuthoredBeginToScratchTopic(topic.order_index) : null;
   const learningPath = nodeList(lessonContent.learningPath);
-  const materials = authored?.materials ?? learningPath.filter((node) => node.type === "lesson");
-  const practices = authored?.practice ?? learningPath.filter((node) => node.type === "practice" || node.type === "code");
-  const questions = authored?.check ?? questionList(lessonContent.check);
+  const materials = learningPath.filter((node) => node.type === "lesson");
+  const practices = learningPath.filter((node) => node.type === "practice" || node.type === "code");
+  const questions = questionList(lessonContent.check);
   const challenges = Array.isArray(lessonContent.challenge) ? nodeList(lessonContent.challenge) : [];
   const project = objectValue(lessonContent.project);
 
@@ -49,9 +46,6 @@ export default function StaffTopicPreview({ backHref, backLabel, roleLabel, topi
   }
 
   const slides: PreviewSlide[] = [];
-  if (authored?.mission) {
-    slides.push({ section: "Misi topik", title: "Misi yang akan kamu selesaikan", content: <p>{authored.mission}</p> });
-  }
   materials.forEach((node, index) => slides.push({
     section: "Materi",
     title: node.title?.trim() || "Materi " + (index + 1),
@@ -67,15 +61,11 @@ export default function StaffTopicPreview({ backHref, backLabel, roleLabel, topi
     title: question.question?.trim() || "Pertanyaan " + (index + 1),
     content: <>{question.guidance && <p><strong>Panduan evaluasi:</strong> {question.guidance}</p>}</>,
   }));
-  if (authored?.challenge) {
-    slides.push({ section: "Tantangan", title: "Tantangan tambahan", content: <p>{authored.challenge}</p> });
-  } else {
-    challenges.forEach((node, index) => slides.push({
-      section: "Tantangan",
-      title: node.title?.trim() || "Tantangan " + (index + 1),
-      content: renderNode(node, index),
-    }));
-  }
+  challenges.forEach((node, index) => slides.push({
+    section: "Tantangan",
+    title: node.title?.trim() || "Tantangan " + (index + 1),
+    content: renderNode(node, index),
+  }));
   if (typeof project.title === "string" && project.title) {
     slides.push({
       section: "Proyek & Pengumpulan",
@@ -86,9 +76,6 @@ export default function StaffTopicPreview({ backHref, backLabel, roleLabel, topi
         {typeof project.referenceUrl === "string" && project.referenceUrl ? <p><a href={project.referenceUrl} target="_blank" rel="noreferrer">Buka referensi proyek</a></p> : null}
       </>,
     });
-  }
-  if (authored?.submission) {
-    slides.push({ section: "Proyek & Pengumpulan", title: "Instruksi pengumpulan", content: <p>{authored.submission}</p> });
   }
   if (!slides.length) {
     slides.push({ section: "Materi", title: "Konten belum tersedia", content: <p>Belum ada node materi, praktik, atau proyek untuk topik ini.</p> });

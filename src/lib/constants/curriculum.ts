@@ -3,8 +3,8 @@ export const SCRATCH_BEGINNER_MODULE_ID = 29;
 export const SCRATCH_BEGINNER_ASSESSMENT_ID = 2;
 export const SCRATCH_BEGINNER_TOTAL_TOPICS = 16;
 
-/** Historical module 11 is archived; retain this ID only for its old authored content. */
-export const BEGIN_TO_SCRATCH_MODULE_ID = 11;
+/** @deprecated Use SCRATCH_BEGINNER_MODULE_ID. Kept as a compatibility alias; Module 11 was retired. */
+export const BEGIN_TO_SCRATCH_MODULE_ID = SCRATCH_BEGINNER_MODULE_ID;
 /** @deprecated The Final Boss assessment now belongs to Scratch Beginner. */
 export const BEGIN_TO_SCRATCH_ASSESSMENT_ID = SCRATCH_BEGINNER_ASSESSMENT_ID;
 /** @deprecated Use SCRATCH_BEGINNER_TOTAL_TOPICS. */

@@ -185,7 +185,7 @@ export async function getBeginToScratchTopicList(studentId: string, moduleId = B
     attemptsByTopic.set(id, rows);
   }
   const result = {
-    module: module ?? { id: moduleId, title: "Begin to Scratch", level: null, is_active: false },
+    module: module ?? { id: moduleId, title: "Scratch Beginner", level: null, is_active: false },
     totalPublishedTopics: topicRows.length,
     topics: visibleTopics.map((topic) => {
       const topicId = Number(topic.id);

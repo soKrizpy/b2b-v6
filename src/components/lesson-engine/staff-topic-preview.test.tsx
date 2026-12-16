@@ -7,33 +7,37 @@ vi.mock("next/link", () => ({ default: "a" }));
 
 const topic = {
   id: 101,
-  module_id: 11,
+  module_id: 29,
   title: "Topik 1 - Kucing Berjalan",
   description: "Belajar membuat sprite berjalan.",
-  order_index: 1,
-  engine_topic_id: "begin-to-scratch-01",
+  order_index: 0,
+  engine_topic_id: "scratch-beginner-01",
 };
 
 describe("StaffTopicPreview", () => {
-  it("renders the authored Begin to Scratch lesson in read-only preview mode", () => {
+  it("renders the Scratch Beginner database curriculum in read-only preview mode", () => {
     const html = renderToStaticMarkup(createElement(StaffTopicPreview, {
       backHref: "/admin/lessons",
       backLabel: "Kembali",
       roleLabel: "ADMIN",
       topic,
-      lessonContent: {},
+      lessonContent: {
+        learningPath: [
+          { id: "scratch-m1", type: "lesson", title: "Materi dari Database", content: "Belajar sprite Scratch." },
+          { id: "scratch-c1", type: "code", title: "Kode dari Database", code: "move (10) steps" },
+        ],
+        challenge: [{ title: "Tantangan Database", instructions: "Uji gerakan sprite." }],
+        project: { title: "Proyek Database", description: "Buat animasi sederhana." },
+      },
     }));
 
     expect(html).toContain("Mode pratinjau");
     expect(html).toContain("Slide 1 dari");
-    expect(html).toContain("Misi yang akan kamu selesaikan");
+    expect(html).toContain("Materi dari Database");
     expect(html).not.toContain("Kenali Stage, sprite, dan titik awal");
     expect(html).toContain("Navigasi slide");
-    expect(html).not.toContain("Praktik 7 — Uji dan Perbaiki");
-    expect(html).not.toContain("Instruksi pengumpulan");
     expect(html).not.toContain("/api/student/lessons/");
   });
-
   it("uses stored curriculum content for modules other than Begin to Scratch", () => {
     const html = renderToStaticMarkup(createElement(StaffTopicPreview, {
       backHref: "/tutor",

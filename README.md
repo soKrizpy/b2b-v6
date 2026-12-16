@@ -2586,3 +2586,12 @@ CI #532 mengonfirmasi alur Quiz dapat mencapai pembahasan pertanyaan terakhir. K
 - Added Playwright browser-computed-style assertions for Light and Dark: hero fill, greeting, progress panel, labels, track, fill, and removal of legacy gradients. The test restores Light Mode before capturing screenshots.
 - Changes are limited to Student presentation and E2E coverage on `preview`; no dashboard data, navigation, authentication, Supabase, `main`, or Production changes.
 - CI and a fresh Preview visual check are required before calling the fix verified.
+
+
+## 2026-12-16 — Pensiun Modul 11 dan konsolidasi Scratch Beginner (preview)
+
+- Modul 11 **Begin to Scratch** beserta topik, enrollment, progres, sertifikat, data kuis/riwayat terkait, dan jadwal uji yang memang dummy telah dihapus dari database setelah persetujuan pemilik.
+- Snapshot pemulihan disimpan pada schema backup `backup_module11_20261216` (98 record). Jadwal kelas Keeva tetap dipertahankan, tetapi dilepas dari referensi Modul 11 agar tidak menghapus agenda kelas yang mungkin nyata.
+- Modul aktif yang digunakan aplikasi adalah **Scratch Beginner** (Module ID 29), dengan 16 topik. Data, ID topik, enrollment, dan progres Modul 29 tidak diubah dalam pembersihan Modul 11.
+- Kode aplikasi kini memakai Module 29 sebagai alias kompatibilitas lama; Student Workspace dan pratinjau Admin/Tutor membaca konten dari database Modul 29, bukan paket authored lama Module 11. Label laporan dan Final Boss diselaraskan menjadi Scratch Beginner.
+- Preview dan Production memakai database Supabase yang sama; perubahan data di atas berlaku pada keduanya. Perubahan kode pada catatan ini hanya ditujukan ke branch `preview`; tidak ada merge ke `main` atau deployment Production.
