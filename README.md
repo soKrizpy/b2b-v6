@@ -21,6 +21,14 @@
 - Scratch Intermediate and Scratch Advance are not active and must not be generated or imported yet.
 - Old curriculum drafts and the obsolete `scratch-beginner-12-pertemuan.json` are not sources of truth.
 
+## Formal Quiz consistency and versioning
+
+- Each formal Quiz has 5 questions, 4 options per question, and a maximum of 2 attempts. Server-side RPCs are the authority for feedback, answer keys, and scoring.
+- An unfinished attempt is bound to the currently published Quiz content. If the published Quiz array changes, the database trigger atomically resets only unfinished feedback progress before another answer can be accepted. The student resumes from question 1.
+- Completed attempts and their immutable question snapshots are preserved; editing a Quiz must never rewrite a student's historical score or explanations.
+- The trigger serializes Quiz edits with feedback/scoring RPCs using the same student/topic advisory lock. Never remove this synchronization or replace it with a client-only stale-feedback check.
+- Regression coverage: supabase/tests/lesson_engine_operational_smoke.sql verifies that editing question content mid-attempt resets unfinished progress while the two-attempt flow and completed snapshots remain intact.
+
 ## AI agent boundaries
 
 - Read `AGENTS.md` and [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md).
