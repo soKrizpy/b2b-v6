@@ -20,6 +20,16 @@
 - Do not use `scratch-beginner-12-pertemuan.json` or old Begin to Scratch drafts.
 
 
+## Formal Quiz consistency fix — 2026-12-16
+
+- Formal Quiz: 5 questions per topic, 4 options each, maximum 2 attempts. Feedback, answer keys, and scoring are server-authoritative.
+- Root cause addressed: progress rows previously retained selected answers/feedback while the RPCs read the latest published topics.lesson_content.quiz. Editing a question mid-attempt could therefore combine an old answer with a new key/explanation.
+- Migration 20261216150000_reset_quiz_progress_on_content_change.sql adds a database trigger. When the published Quiz array changes, it serializes against feedback/scoring RPCs with the same student/topic advisory lock and resets only unfinished progress (answers, question index, and feedback).
+- Completed attempts and immutable snapshots are not changed. A student with an unfinished attempt starts that attempt again at question 1 after a Quiz edit.
+- Regression coverage added to supabase/tests/lesson_engine_operational_smoke.sql.
+- The trigger is installed and verified in existing Supabase project enfqoofluceqrlcjemfu; it is not executable directly by anon or authenticated.
+- Do not remove the trigger or weaken the shared advisory-lock synchronization. Keep the client-side stale-feedback validation as defense in depth, not the primary consistency mechanism.
+
 ## Student Workspace QA — 2026-12-16
 
 - Browser audit on the authenticated Preview session found that Quest Map cards were numbered 1–16 while Workspace rendered the raw zero-based database `order_index` as TOPIK 0–15. Keep database ordering unchanged; render student-facing labels as `order_index + 1`.
