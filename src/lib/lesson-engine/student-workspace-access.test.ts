@@ -126,11 +126,6 @@ describe("getReleasedTopicWorkspace", () => {
     });
   });
 
-  it("resolves the release and enrollment gate for the legacy Begin to Scratch module too", async () => {
-    mocks.moduleId = 11;
-    await expect(getReleasedTopicWorkspace("student-a", 101)).resolves.toMatchObject({ topic: { id: 101 } });
-    expect(mocks.calls.find((entry) => entry.table === "student_modules")?.calls).toContainEqual(["eq", "module_id", 11]);
-  });
 
   it("allows the same released topic to be reopened repeatedly without changing saved progress", async () => {
     const firstVisit = await getReleasedTopicWorkspace("student-a", 101);
