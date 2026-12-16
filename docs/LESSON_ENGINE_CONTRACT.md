@@ -1,3 +1,17 @@
+> **Current v6 authority — 2026-12-16:** This document contains inherited historical design and implementation notes. Where any statement below conflicts with this notice, `README.md`, `AGENTS.md`, `docs/CURRICULUM_AUTHORITY.md`, or the dated decisions in `docs/DECISION_LOG.md`, the current v6 authority and latest owner decision take precedence. Old references to Begin to Scratch/module 11, 13-node content, and project-dependent Tutor reports are historical only; they are not active runtime instructions.
+
+## Current operational contract
+
+- The only active curriculum is **Scratch Beginner — 16 Topik**, Supabase module ID `29`, for kelas kecil including kelas 1 SD. Its 16 published topics are 16 learning meetings; preserve their IDs, order, mappings, content, quiz keys, Final Boss, and student progress.
+- Runtime curriculum data is the existing Supabase module 29. The verified structure is 12 authored learning nodes and 5 formal Quiz questions per topic (80 total), plus a 20-question Final Boss.
+- The Student Workspace uses six workflow stages: Brief, Materi, Latihan, Cek, Tantangan (opsional), and Kirim tugas. The renderer combines authored learning nodes with workflow steps; the UI's 16 navigable steps are not a replacement count for the 12 database learning nodes.
+- Database `order_index` for the active module is zero-based. Student-facing topic labels must be one-based (`order_index + 1`) and must match Quest Map positions 1–16. Do not renumber or update database rows to fix display labels.
+- Workflow-stage completion, current slide position, and topic/module evaluation completion are separate metrics. Never calculate a stage-completion percentage from the current slide index or label one metric as another.
+- A Tutor may submit a valid session report without a student project submission. Project evidence is a separate student portfolio/review concern; it must not block Tutor report submission. The formal Quiz gate remains separate and must follow the current server-side implementation and owner-approved decisions; do not infer its prerequisites from historical sections below.
+- Do not alter primary Supabase data/schema, Auth/MPIN, secrets, Vercel configuration, Production, or `main` without the specific owner approval required by `AGENTS.md`.
+
+---
+
 # Stage 3 — Lesson Engine implementation contract
 
 > Contract inherited from the v5 predecessor and retargeted to `soKrizpy/b2b-v6`. Historical audit findings and completion gates must be revalidated against v6 before being treated as current.
