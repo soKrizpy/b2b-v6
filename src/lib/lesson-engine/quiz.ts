@@ -46,12 +46,14 @@ export function verifyQuizFeedbackToken(
 export function isQuizFeedbackCurrent(
   feedback: unknown,
   question: { options: string[]; answer_index: number; explanation: string },
+  selectedAnswer: number,
 ) {
   if (!feedback || typeof feedback !== "object" || Array.isArray(feedback)) return false;
   const value = feedback as Record<string, unknown>;
   return value.correctAnswer === question.options[question.answer_index] &&
     value.explanation === question.explanation &&
-    typeof value.isCorrect === "boolean";
+    typeof value.isCorrect === "boolean" &&
+    value.isCorrect === (selectedAnswer === question.answer_index);
 }
 
 function fail(message: string): never {
