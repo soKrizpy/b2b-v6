@@ -99,6 +99,22 @@ begin
   insert into public.lesson_engine_topic_quiz_feedback_progress(student_id,topic_id,attempt_num)
   values ('10000000-0000-4000-8000-000000000005',28,1);
 
+  -- Editing a published Quiz mid-attempt must atomically reset only unfinished progress.
+  perform public.lesson_engine_record_quiz_feedback(
+    '10000000-0000-4000-8000-000000000005'::uuid,28::bigint,1::smallint,0::smallint,0::smallint
+  );
+  update public.topics
+  set lesson_content = jsonb_set(lesson_content, '{quiz,0,explanation}', '"Updated explanation"')
+  where id = 28;
+  if (select current_question_index from public.lesson_engine_topic_quiz_feedback_progress
+      where student_id='10000000-0000-4000-8000-000000000005' and topic_id=28 and attempt_num=1) <> 0
+     or (select answers from public.lesson_engine_topic_quiz_feedback_progress
+         where student_id='10000000-0000-4000-8000-000000000005' and topic_id=28 and attempt_num=1) <> '[]'::jsonb
+     or (select last_feedback from public.lesson_engine_topic_quiz_feedback_progress
+         where student_id='10000000-0000-4000-8000-000000000005' and topic_id=28 and attempt_num=1) is not null then
+    raise exception 'Editing Quiz content did not reset unfinished attempt progress';
+  end if;
+
   for i in 0..4 loop
     perform public.lesson_engine_record_quiz_feedback(
       '10000000-0000-4000-8000-000000000005'::uuid,28::bigint,1::smallint,i::smallint,(case when i=4 then 0 else i end)::smallint
