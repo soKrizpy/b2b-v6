@@ -433,7 +433,7 @@ export default function LessonWorkspace({
   const completedStagesCount = stageOrder.filter((key) =>
     isDone(completed.find((row) => row.stage_key === key)),
   ).length;
-  const progressPercent = Math.round(((stepIndex + 1) / lessonSteps.length) * 100);
+  const stageProgressPercent = Math.round((completedStagesCount / stageOrder.length) * 100);
   const stepNumber = stepIndex + 1;
 
   const panelStyle: React.CSSProperties = {
@@ -499,7 +499,7 @@ export default function LessonWorkspace({
         ← Kembali ke Peta Petualangan
       </Link>
       <header className="lesson-slide-topic-header" style={{ margin: "20px 0 16px" }}>
-        <p className="mpin-eyebrow">{topic.module_title.toUpperCase()} · TOPIK {topic.order_index}</p>
+        <p className="mpin-eyebrow">{topic.module_title.toUpperCase()} · TOPIK {topic.order_index + 1}</p>
         <h1 style={{ fontSize: 30, margin: "6px 0" }}>{topic.title}</h1>
         {topic.description && <p style={{ lineHeight: 1.6, opacity: 0.8 }}>{topic.description}</p>}
         {content.estimatedDurationMinutes && <small>Estimasi {content.estimatedDurationMinutes} menit</small>}
@@ -508,19 +508,19 @@ export default function LessonWorkspace({
       <section className="lesson-workspace-progress lesson-slide-progress" aria-label="Progres langkah belajar" style={panelStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
           <strong>
-            Tahap {stageOrder.indexOf(currentStage) + 1} dari {stageOrder.length} · Langkah {stepNumber} dari{" "}
+            Tahap {stageOrder.indexOf(currentStage) + 1} dari {stageOrder.length} · Posisi langkah {stepNumber} dari{" "}
             {lessonSteps.length}
           </strong>
           <span style={{ fontSize: 13, opacity: 0.8 }}>
-            {completedStagesCount} dari {stageOrder.length} tahap selesai ({progressPercent}%)
+            Tahap workflow selesai: {completedStagesCount}/{stageOrder.length} ({stageProgressPercent}%)
           </span>
         </div>
         <div
           role="progressbar"
-          aria-label="Progres materi"
+          aria-label="Progres tahap workflow"
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-valuenow={progressPercent}
+          aria-valuenow={stageProgressPercent}
           style={{
             height: 10,
             borderRadius: 99,
@@ -531,7 +531,7 @@ export default function LessonWorkspace({
         >
           <div
             style={{
-              width: `${progressPercent}%`,
+              width: `${stageProgressPercent}%`,
               height: "100%",
               borderRadius: 99,
               background: "var(--v6-color-primary, #1d4ed8)",
@@ -539,6 +539,10 @@ export default function LessonWorkspace({
             }}
           />
         </div>
+
+        <small style={{ display: "block", marginTop: 10, lineHeight: 1.5, opacity: 0.75 }}>
+          12 node pembelajaran ditampilkan bersama 4 langkah workflow tambahan. Jumlah langkah navigasi bukan jumlah node di database; progres tahap workflow juga berbeda dari status penyelesaian topik di Peta Petualangan.
+        </small>
 
         <nav className="lesson-stage-stepper lesson-slide-stage-nav" aria-label="Progres enam tahap belajar">
           {stageOrder.map((key, idx) => {
