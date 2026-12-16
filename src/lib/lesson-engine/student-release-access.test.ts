@@ -67,7 +67,7 @@ describe("getReleasedBeginToScratchTopicIds", () => {
     ]));
     expect(mocks.queries.find((entry) => entry.table === "student_modules")?.calls).toEqual(expect.arrayContaining([
       ["eq", "student_id", "student-a"],
-      ["eq", "module_id", 11],
+      ["eq", "module_id", 29],
       ["eq", "status", "active"],
     ]));
     expect(mocks.queries.find((entry) => entry.table === "stage3_test_topic_release_events")?.calls).toEqual(expect.arrayContaining([
