@@ -19,6 +19,15 @@
 - Scratch Intermediate and Scratch Advance are deferred. Do not author their blueprints/content unless the owner reopens that scope.
 - Do not use `scratch-beginner-12-pertemuan.json` or old Begin to Scratch drafts.
 
+
+## Student Workspace QA — 2026-12-16
+
+- Browser audit on the authenticated Preview session found that Quest Map cards were numbered 1–16 while Workspace rendered the raw zero-based database `order_index` as TOPIK 0–15. Keep database ordering unchanged; render student-facing labels as `order_index + 1`.
+- Workspace progress must distinguish three concepts: workflow-stage completion (6 stages), current slide position (the renderer's navigable steps), and topic/module evaluation completion shown by Dashboard/Quest Map. The stage percentage must derive from completed workflow stages, never from `stepIndex`.
+- The 12 authored learning nodes are database content; the Workspace combines them with four workflow steps for its navigable UI. Do not change node data or treat 16 UI steps as the database node count.
+- Topic completion/evaluation rules, Quiz gates, and Final Boss unlock logic are not part of this presentational fix. Preserve them and all student progress.
+- Historical statements in `docs/LESSON_ENGINE_CONTRACT.md` about module 11/Begin to Scratch and project-dependent Tutor report submission are superseded by `docs/CURRICULUM_AUTHORITY.md` and the 2026-12-13/16 owner decisions.
+
 ## Supabase cleanup completed
 
 - Database: existing project `enfqoofluceqrlcjemfu`.
