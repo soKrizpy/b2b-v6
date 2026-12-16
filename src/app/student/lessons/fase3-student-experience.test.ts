@@ -294,7 +294,8 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain('aria-label="Cek: Terkunci"');
     expect(html).toContain('aria-label="Tantangan: Terkunci"');
     expect(html).toContain('aria-label="Kirim tugas: Terkunci"');
-    expect(html).toContain("🧭");
+    expect(html).toContain("⭐");
+    expect(html).toContain("📖");
     expect(html).toContain("🏁");
     expect(html).toContain("🔒 Terkunci");
     expect(html).toContain("Langkah berikutnya");
