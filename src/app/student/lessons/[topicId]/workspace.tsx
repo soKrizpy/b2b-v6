@@ -544,7 +544,19 @@ export default function LessonWorkspace({
           12 node pembelajaran ditampilkan bersama 4 langkah workflow tambahan. Jumlah langkah navigasi bukan jumlah node di database; progres tahap workflow juga berbeda dari status penyelesaian topik di Peta Petualangan.
         </small>
 
-        <nav className="lesson-stage-stepper lesson-slide-stage-nav" aria-label="Progres enam tahap belajar">
+        <nav
+          className="quest-workflow-map"
+          aria-label="Jalur misi belajar"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 0,
+            overflowX: "auto",
+            padding: "18px 4px 12px",
+            marginTop: 8,
+            scrollbarWidth: "thin",
+          }}
+        >
           {stageOrder.map((key, idx) => {
             const row = completed.find((item) => item.stage_key === key);
             const done = isDone(row);
@@ -555,40 +567,88 @@ export default function LessonWorkspace({
             const canJump = done || isCurrent || prevStagesDone;
             const targetStep = lessonSteps.findIndex((step) => step.stage === key);
             const statusText =
-              row?.status === "completed" ? (
-                <><span aria-hidden="true">✓ </span>Selesai</>
-              ) : row?.status === "skipped" ? (
-                <><span aria-hidden="true">↷ </span>Dilewati</>
-              ) : isCurrent ? (
-                <><span aria-hidden="true">● </span>Aktif</>
-              ) : (
-                "Belum"
-              );
-
+              row?.status === "completed" ? "Selesai" : row?.status === "skipped" ? "Dilewati" : isCurrent ? "Misi aktif" : "Terkunci";
+            const nodeIcon: Record<StageKey, string> = {
+              brief: "🧭",
+              materials: "📖",
+              practice: "🛠️",
+              check: "💡",
+              challenge: "🎁",
+              submission: "🏁",
+            };
             return (
-              <button
-                key={key}
-                type="button"
-                className={
-                  "lesson-stage-pill" +
-                  (isCurrent ? " is-current" : "") +
-                  (done ? " is-done" : "")
-                }
-                disabled={!canJump || targetStep < 0 || busy}
-                aria-current={isCurrent ? "step" : undefined}
-                onClick={() => {
-                  if (targetStep >= 0) {
-                    setStepIndex(targetStep);
-                    setMessage("");
-                  }
-                }}
-              >
-                <span className="lesson-stage-pill-name">
-                  {idx + 1}. {stageLabels[key]}
-                  {key === "challenge" ? " (Opsional)" : ""}
-                </span>
-                <span className="lesson-stage-pill-status">{statusText}</span>
-              </button>
+              <div key={key} style={{ display: "flex", alignItems: "center", flex: "0 0 auto" }}>
+                <button
+                  type="button"
+                  disabled={!canJump || targetStep < 0 || busy}
+                  aria-current={isCurrent ? "step" : undefined}
+                  aria-label={`${stageLabels[key]}: ${statusText}`}
+                  onClick={() => {
+                    if (targetStep >= 0) {
+                      setStepIndex(targetStep);
+                      setMessage("");
+                    }
+                  }}
+                  style={{
+                    width: 94,
+                    minHeight: 112,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "flex-start",
+                    gap: 7,
+                    padding: "4px 5px",
+                    border: 0,
+                    borderRadius: 14,
+                    background: isCurrent ? "var(--v6-color-primary-soft, #dbeafe)" : "transparent",
+                    color: "inherit",
+                    opacity: canJump ? 1 : 0.48,
+                    cursor: canJump ? "pointer" : "not-allowed",
+                    font: "inherit",
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 54,
+                      height: 54,
+                      display: "grid",
+                      placeItems: "center",
+                      borderRadius: "50%",
+                      fontSize: 25,
+                      background: done
+                        ? "var(--v6-color-success-soft, #dcfce7)"
+                        : isCurrent
+                          ? "var(--v6-color-primary, #2563eb)"
+                          : "var(--surface, var(--muted, #eef2f7))",
+                      color: isCurrent ? "white" : "inherit",
+                      border: isCurrent ? "3px solid var(--v6-color-primary, #2563eb)" : "2px solid var(--border, #d1d5db)",
+                      boxShadow: isCurrent ? "0 0 0 5px color-mix(in srgb, var(--v6-color-primary, #2563eb) 16%, transparent)" : done ? "0 3px 0 var(--v6-color-success-border, #86efac)" : "0 3px 0 var(--border, #d1d5db)",
+                    }}
+                  >
+                    {done ? "⭐" : nodeIcon[key]}
+                  </span>
+                  <strong style={{ fontSize: 12, lineHeight: 1.25, textAlign: "center" }}>
+                    {key === "challenge" ? "Bonus" : stageLabels[key]}
+                  </strong>
+                  <small style={{ fontSize: 10, lineHeight: 1.2, textAlign: "center", color: isCurrent ? "var(--v6-color-primary, #2563eb)" : "var(--muted-foreground, #64748b)" }}>
+                    {done ? "✓ Selesai" : isCurrent ? "● Misi aktif" : "🔒 Terkunci"}
+                  </small>
+                </button>
+                {idx < stageOrder.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 20,
+                      height: 5,
+                      flex: "0 0 20px",
+                      borderRadius: 99,
+                      margin: "0 -2px 34px",
+                      background: done ? "var(--v6-color-success, #22c55e)" : "var(--border, #cbd5e1)",
+                    }}
+                  />
+                )}
+              </div>
             );
           })}
         </nav>
