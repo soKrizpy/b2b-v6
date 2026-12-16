@@ -230,12 +230,6 @@ export default function LessonWorkspace({
     };
   }, [router, submission?.submitted_at]);
 
-  useEffect(() => {
-    if (!message || feedbackTone !== "success") return;
-    const timeout = window.setTimeout(() => setMessage(""), 2200);
-    return () => window.clearTimeout(timeout);
-  }, [feedbackTone, message]);
-
   const latestProject = projectHistory[projectHistory.length - 1] ?? null;
   const canResubmit = latestProject?.review?.decision === "revision_requested";
   const projectApproved = latestProject?.review?.decision === "approved";
@@ -244,6 +238,13 @@ export default function LessonWorkspace({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [feedbackTone, setFeedbackTone] = useState<"encourage" | "success">("encourage");
+
+  useEffect(() => {
+    if (!message || feedbackTone !== "success") return;
+    const timeout = window.setTimeout(() => setMessage(""), 2200);
+    return () => window.clearTimeout(timeout);
+  }, [feedbackTone, message]);
+
   const [restored, setRestored] = useState(false);
   const savedCheckAnswers = initialStages.find((row) => row.stage_key === "check")?.check_answers ?? [];
   const [checkAnswers, setCheckAnswers] = useState<Record<number, string>>(() =>
