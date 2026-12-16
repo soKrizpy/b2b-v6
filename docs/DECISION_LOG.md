@@ -461,3 +461,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - The 12 authored learning nodes remain unchanged. The Workspace's navigable steps combine those authored nodes with four workflow steps; this is a renderer/presentation distinction, not a database mismatch.
 - This UI correction must not change student progress, topic completion rules, Quiz gates, Final Boss unlocks, primary Supabase data, Auth/MPIN, or Production.
 - `docs/LESSON_ENGINE_CONTRACT.md` is inherited historical material; current v6 curriculum and behavior authority is `docs/CURRICULUM_AUTHORITY.md` plus the latest dated owner decisions.
+
+## 2026-12-16 — Quiz save failure fix (Claude, preview only)
+
+- Decision: fix the Quiz submit error mapping and client reload behavior; no migration, no data change, no curriculum or progress change.
+- Reason: reproduced a valid server rule (sequential/already-processed submit) that was surfaced as a generic 503 and stale UI.
+- Superseded: none. Quiz server rules (two attempts, gates, snapshots, locking) are unchanged.

@@ -32,6 +32,13 @@
 - The trigger is installed and verified in existing Supabase project enfqoofluceqrlcjemfu; it is not executable directly by anon or authenticated.
 - Do not remove the trigger or weaken the shared advisory-lock synchronization. Keep the client-side stale-feedback validation as defense in depth, not the primary consistency mechanism.
 
+## Quiz save blocker — resolved in code (2026-12-16)
+
+- Topic 146 attempt 1 was stored correctly; the reported "Jawaban Quiz belum dapat disimpan" came from a second submit for the attempt-2 slot (`42501` sequential check) mapped to 503 by the route, plus a stale page after failure.
+- Fixed without migration: `quiz-submit-error.ts` mapper, attempts route, quiz runner reload/lock. See runbook section 5 "Quiz save blocker — evidence".
+- Also fixed: `getStudentQuizData` now returns `quizFingerprint` (typecheck on preview HEAD was failing).
+- Browser E2E still BLOCKED in sandbox (Playwright browser download not allowed). Needs CI/authenticated QA evidence before release.
+
 ## Student Workspace QA — 2026-12-16
 
 - Browser audit on the authenticated Preview session found that Quest Map cards were numbered 1–16 while Workspace rendered the raw zero-based database `order_index` as TOPIK 0–15. Keep database ordering unchanged; render student-facing labels as `order_index + 1`.

@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { QUIZ_MAX_ATTEMPTS, QUIZ_QUESTION_COUNT } from "@/lib/constants/curriculum";
 
 type Question = { id: number; question: string; options: string[] };
@@ -51,6 +52,8 @@ export default function QuizRunner({
   const [feedbackToken, setFeedbackToken] = useState<string | null>(initialFeedbackToken);
   const [result, setResult] = useState<Result | null>(null);
   const [busy, setBusy] = useState(false);
+  const submitLock = useRef(false);
+  const router = useRouter();
   const [message, setMessage] = useState("");
 
   const attemptCount = attempts.length;
@@ -99,7 +102,8 @@ export default function QuizRunner({
   }
 
   async function finishQuiz() {
-    if (!allQuestionsAnswered || busy) return;
+    if (!allQuestionsAnswered || busy || submitLock.current) return;
+    submitLock.current = true;
     setBusy(true);
     setMessage("");
     try {
@@ -109,7 +113,13 @@ export default function QuizRunner({
         body: JSON.stringify({ answers }),
       });
       const data = await response.json();
-      if (!response.ok) throw new Error(data.error || "Jawaban belum dapat dikirim.");
+      if (!response.ok) {
+        // The server may already have saved this attempt (for example if the response was lost).
+        // Reload server state so the page shows the saved attempts instead of a stale 0-used view.
+        setMessage(data.error || "Jawaban belum dapat dikirim.");
+        router.refresh();
+        return;
+      }
       const attemptResult = data.result as Result;
       setResult(attemptResult);
       setAttempts((current) => [
@@ -122,10 +132,12 @@ export default function QuizRunner({
       ]);
       setBestScore(Number(data.bestScore));
       setFeedbackToken(data.nextFeedbackToken ?? null);
-    } catch (error) {
-      setMessage(error instanceof Error ? error.message : "Yuk coba selesaikan Kuis sekali lagi.");
+    } catch {
+      setMessage("Yuk coba selesaikan Kuis sekali lagi.");
+      router.refresh();
     } finally {
       setBusy(false);
+      submitLock.current = false;
     }
   }
 

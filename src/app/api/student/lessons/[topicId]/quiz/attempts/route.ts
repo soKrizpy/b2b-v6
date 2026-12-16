@@ -6,6 +6,7 @@ import { readJsonBody } from "@/lib/security/read-json-body";
 import { getQuizAttemptSnapshot, getStudentQuizData } from "@/lib/lesson-engine/quiz";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import { QUIZ_MAX_ATTEMPTS, QUIZ_OPTION_COUNT, QUIZ_QUESTION_COUNT } from "@/lib/constants/curriculum";
+import { mapQuizSubmitRpcError } from "@/lib/lesson-engine/quiz-submit-error";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -45,11 +46,10 @@ export async function POST(request: Request, context: { params: Promise<{ topicI
       p_answers: body.answers,
     });
     if (error) {
-      if (/Maximum of two Quiz attempts/i.test(error.message)) return json(409, { error: "Kesempatan Quiz sudah habis." });
-      if (/Tutor report|Main project|Topic has not been released|Topic is not published/i.test(error.message)) {
-        return json(409, { error: "Syarat Quiz belum terpenuhi. Periksa pengumpulan proyek dan laporan tutor." });
-      }
-      return json(503, { error: "Jawaban Quiz belum dapat disimpan." });
+      // Log only the Postgres error class/message category; never secrets or personal data.
+      console.warn("quiz_submit_rpc_failed", { topicId, message: error.message?.slice(0, 160) });
+      const mapped = mapQuizSubmitRpcError(error.message ?? "");
+      return json(mapped.status, { error: mapped.error, reload: mapped.reload });
     }
 
     const result = data as { attemptId?: string; attemptNumber?: number; score?: number; bestScore?: number };

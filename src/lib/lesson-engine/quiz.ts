@@ -200,6 +200,8 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
     })),
     attemptCount: attemptRows.length,
     bestScore: attemptRows.length ? Math.max(...attemptRows.map((row) => Number(row.score))) : null,
+    // Server-side only: hash of the exact published Quiz content, used to reject stale feedback tokens.
+    quizFingerprint,
   };
 }
 

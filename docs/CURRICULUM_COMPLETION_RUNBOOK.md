@@ -118,6 +118,8 @@ Do not remove or weaken these safeguards.
 
 ## 5. Current known blocker — reproduce before changing code
 
+**Status (2026-12-16, Claude):** Root cause reproduced and fixed in the `preview` branch. See "Quiz save blocker — evidence" at the end of this section. Browser E2E evidence still required before release.
+
 A real authenticated Preview browser session was inspected on 2026-12-16 at:
 
 `/student/lessons/146/quiz`
@@ -270,3 +272,30 @@ At the end, provide a concise evidence-based report with:
 - [ ] Stop before merge/Production deployment and request owner approval.
 
 **Final rule:** Do not report “curriculum complete” until the end-to-end student journey has passed with evidence. A green build alone is not completion.
+
+### Quiz save blocker — evidence (2026-12-16)
+
+Root cause (verified, not guessed):
+- Topic 146, student `2be67fe5…` (real account, values abbreviated): attempt 1 was saved correctly at 09:40:02 (one attempt row, score 40, one immutable snapshot with 5 questions, progress completed). Attempt 2 progress was created at 09:40:03 with `idx=0, answers=[]`.
+- A second submit for the attempt-2 slot is rejected by `lesson_engine_submit_quiz_attempt` with SQLSTATE `42501` "All five Quiz questions must be answered sequentially before submission" (reproduced read-only inside a rolled-back transaction).
+- The attempts route mapped every unclassified RPC error to HTTP 503 "Jawaban Quiz belum dapat disimpan.", and the client kept the stale page state (0 used) after the failure. The user therefore saw a misleading failure although attempt 1 was stored.
+- Secondary defect found while typechecking: `getStudentQuizData` did not return `quizFingerprint`, so feedback-token verification compared against `undefined`. `tsc --noEmit` failed on `preview` HEAD (`src/lib/lesson-engine/quiz.ts`).
+
+Fix (no migration, no data changes, no auth/secret/env changes):
+- `src/lib/lesson-engine/quiz-submit-error.ts` (new, with unit tests): maps RPC failures to actionable responses. Sequential/already-processed submits return 409 with "Muat ulang halaman…"; attempt-limit and gate errors keep their meaning; unknown errors stay 503 without internals.
+- `src/app/api/student/lessons/[topicId]/quiz/attempts/route.ts`: uses the mapper; logs only a truncated RPC message.
+- `src/app/student/lessons/[topicId]/quiz/quiz-runner.tsx`: submit lock (no double-submit before re-render); on any failed submit the page reloads server state (`router.refresh()`), so a saved attempt is shown instead of a stale view.
+- `src/lib/lesson-engine/quiz.ts`: returns `quizFingerprint` (server-side only; the page still forwards explicit fields only).
+
+Database evidence (read-only or rolled back; no persistent change):
+- Probe A: attempt-2 slot submit with five answers while progress was empty → `42501 All five Quiz questions must be answered sequentially…` (reproduces the user-visible failure).
+- Probe B (transaction rolled back, real student account — NOT a disposable fixture, see outstanding blockers): attempt 2 succeeds (`attemptNumber 2`, `score 40`, `bestScore 40`), creates exactly one snapshot, and a third attempt is rejected with `P0001 Maximum of two Quiz attempts reached`. Post-probe check confirmed attempts=1 and progress unchanged.
+
+Verification run locally (sandbox, commit pending push):
+- `npx tsc --noEmit`: PASS (exit 0; was failing on preview HEAD before the fingerprint fix).
+- `npx vitest run`: PASS — 99 files, 530 tests (includes 4 new quiz-submit-error tests).
+- `npx next build`: PASS (exit 0; compiled all routes in the sandbox).
+- `npx playwright install chromium`: BLOCKED — browser download host is not in the sandbox network allowlist, so no browser E2E was run here.
+
+Still required before release: GitHub Actions `validate`/`e2e` results for the exact pushed commit, and authenticated browser QA for the 18 checks in section 8, using a disposable test student/topic fixture.
+
