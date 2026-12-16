@@ -230,6 +230,12 @@ export default function LessonWorkspace({
     };
   }, [router, submission?.submitted_at]);
 
+  useEffect(() => {
+    if (!message || feedbackTone !== "success") return;
+    const timeout = window.setTimeout(() => setMessage(""), 2200);
+    return () => window.clearTimeout(timeout);
+  }, [feedbackTone, message]);
+
   const latestProject = projectHistory[projectHistory.length - 1] ?? null;
   const canResubmit = latestProject?.review?.decision === "revision_requested";
   const projectApproved = latestProject?.review?.decision === "approved";
@@ -335,7 +341,7 @@ export default function LessonWorkspace({
       }
       setStepIndex((index) => Math.min(index + 1, lessonSteps.length - 1));
       setFeedbackTone("success");
-      setMessage("Bagus! Langkahmu tersimpan. Ayo lanjut ke langkah berikutnya!");
+      setMessage("Tersimpan");
     } catch (error) {
       setFeedbackTone("encourage");
       setMessage(error instanceof Error ? error.message : "Sebentar ya, progres belum tersimpan. Yuk coba lagi.");
@@ -911,10 +917,16 @@ export default function LessonWorkspace({
         {message && (
           <p
             role="status"
+            aria-live="polite"
             style={{
-              marginTop: 16,
-              padding: 14,
-              borderRadius: 12,
+              position: feedbackTone === "success" ? "fixed" : "relative",
+              left: feedbackTone === "success" ? "50%" : undefined,
+              bottom: feedbackTone === "success" ? 24 : undefined,
+              transform: feedbackTone === "success" ? "translateX(-50%)" : undefined,
+              zIndex: feedbackTone === "success" ? 1000 : undefined,
+              marginTop: feedbackTone === "success" ? 0 : 16,
+              padding: "10px 18px",
+              borderRadius: 999,
               background:
                 feedbackTone === "success"
                   ? "var(--v6-color-success-soft, #dcfce7)"
