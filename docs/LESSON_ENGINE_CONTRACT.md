@@ -10,7 +10,18 @@
 - A Tutor may submit a valid session report without a student project submission. Project evidence is a separate student portfolio/review concern; it must not block Tutor report submission. The formal Quiz gate remains separate and must follow the current server-side implementation and owner-approved decisions; do not infer its prerequisites from historical sections below.
 - Do not alter primary Supabase data/schema, Auth/MPIN, secrets, Vercel configuration, Production, or `main` without the specific owner approval required by `AGENTS.md`.
 
+## Formal Quiz consistency invariant — current v6
+
+- A student's unfinished Quiz attempt must never mix questions, options, answer keys, or explanations from different published content revisions.
+- Feedback and score calculation are server-side. If topics.lesson_content.quiz changes during an unfinished attempt, a database trigger resets that unfinished attempt to question 1 and clears its saved answers/feedback.
+- The trigger uses the same student/topic advisory transaction lock as the operational feedback and scoring RPCs. This serializes an edit against an in-flight answer or final submission: either the old-version submission completes first and its immutable snapshot is retained, or the edit completes first and the old attempt is reset before another answer is accepted.
+- Completed attempts and lesson_engine_topic_quiz_attempt_snapshots are immutable history and must not be reset or rewritten by a later content edit.
+- Regression coverage is maintained in supabase/tests/lesson_engine_operational_smoke.sql. Migration: supabase/migrations/20261216150000_reset_quiz_progress_on_content_change.sql.
+- Historical sections below may describe older quiz prerequisites or modules. Follow current v6 authority and latest owner decisions instead.
+
 ---
+
+# Stage 3 — Lesson Engine implementation contract---
 
 # Stage 3 — Lesson Engine implementation contract
 
