@@ -125,6 +125,18 @@ begin
     '10000000-0000-4000-8000-000000000005'::uuid,28::bigint,'[0,1,2,3,0]'::jsonb
   );
 
+  -- Later edits must not rewrite a completed attempt or its immutable snapshot.
+  update public.topics
+  set lesson_content = jsonb_set(lesson_content, '{quiz,0,explanation}', '"Changed after attempt completion"')
+  where id = 28;
+  if (select s.quiz_snapshot #>> '{questions,0,explanation}'
+      from public.lesson_engine_topic_quiz_attempt_snapshots s
+      join public.lesson_engine_topic_quiz_attempts a on a.id=s.attempt_id
+      where a.student_id='10000000-0000-4000-8000-000000000005'
+        and a.topic_id=28 and a.attempt_num=1) <> 'Updated explanation' then
+    raise exception 'Editing Quiz content rewrote a completed attempt snapshot';
+  end if;
+
   insert into public.lesson_engine_topic_quiz_feedback_progress(student_id,topic_id,attempt_num)
   values ('10000000-0000-4000-8000-000000000005',28,2);
 
