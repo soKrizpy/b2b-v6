@@ -139,7 +139,7 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
         options: currentQuestion.options as string[],
         answer_index: Number(currentQuestion.answer_index),
         explanation: String(currentQuestion.explanation),
-      });
+      }, Number((progressRow.answers as unknown[])[Number(feedbackIndex)]));
       if (!feedbackIsCurrent) {
         const { error: resetError } = await admin
           .from(operational ? "lesson_engine_topic_quiz_feedback_progress" : "stage3_test_topic_quiz_feedback_progress")
