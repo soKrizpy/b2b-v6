@@ -521,3 +521,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Workflow `.github/workflows/ci.yml` kini menerapkan migration `20261217132956_lesson_engine_quiz_progress_reset_trigger.sql` pada fixture PostgreSQL disposable sebelum menjalankan `lesson_engine_operational_smoke.sql`.
 - Perubahan ini menutup gap antara schema Supabase bersama dan schema CI yang sebelumnya tidak menjalankan trigger tersebut.
 - Deployment Preview dari commit sebelumnya dibatalkan saat masih BUILDING agar hanya commit final yang memicu deployment Preview berikutnya.
+
+
+## 2026-12-17 — Koreksi fixture attempt kedua pada smoke test
+
+- Run CI membuktikan migration trigger diterapkan pada database disposable, tetapi smoke test gagal karena baris attempt kedua dibuat dua kali: sekali untuk menguji reset dan sekali lagi pada fixture lama sebelum melanjutkan attempt.
+- Fixture diperbaiki agar baris attempt kedua yang telah direset digunakan kembali; tidak ada insert duplikat. Ini hanya koreksi test, bukan perubahan perilaku database atau data siswa.
+- Preview build sementara dibatalkan saat masih BUILDING agar hanya commit final yang dilanjutkan ke deployment.

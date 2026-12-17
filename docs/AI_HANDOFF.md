@@ -123,3 +123,6 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 
 
 - Workflow `.github/workflows/ci.yml` kini secara eksplisit menerapkan migration reset trigger Quiz pada database disposable sebelum operational smoke test. Build Preview sebelumnya dibatalkan sebelum READY agar final Preview cukup satu kali deploy.
+
+
+- Koreksi smoke fixture: attempt kedua dibuat sebelum edit Quiz untuk menguji reset, lalu row yang sama dipakai kembali untuk melanjutkan pengisian lima jawaban. Hapus insert attempt kedua lama yang menyebabkan duplicate primary key. Run sebelumnya membuktikan migration trigger berhasil diterapkan; kegagalan berasal dari fixture ganda.

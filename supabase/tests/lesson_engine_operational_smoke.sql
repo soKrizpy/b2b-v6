@@ -173,9 +173,7 @@ begin
     raise exception 'Editing Quiz content rewrote a completed attempt snapshot';
   end if;
 
-  insert into public.lesson_engine_topic_quiz_feedback_progress(student_id,topic_id,attempt_num)
-  values ('10000000-0000-4000-8000-000000000005',28,2);
-
+  -- Attempt 2 already exists and was reset by the preceding content edit.
   for i in 0..4 loop
     perform public.lesson_engine_record_quiz_feedback(
       '10000000-0000-4000-8000-000000000005'::uuid,28::bigint,2::smallint,
