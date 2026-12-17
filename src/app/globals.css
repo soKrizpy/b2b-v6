@@ -152,6 +152,7 @@ body { background: var(--surface-subtle, #f8fafc); color: var(--text-primary, #1
 .admin-danger-outline-button:disabled { opacity:.55; cursor:not-allowed; }
 .admin-operations-section { margin-top:26px; }
 .admin-operations-section-heading { display:flex; align-items:center; gap:16px; margin-bottom:14px; }
+.admin-operations-section-heading > .admin-operations-live { flex:0 0 auto; white-space:nowrap; }
 .admin-operations-section-heading h2 { margin:0; font-size:20px; letter-spacing:-.025em; }
 .admin-operations-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
 .admin-operations-metric { display:grid; align-content:space-between; gap:12px; min-width:0; min-height:96px; padding:16px 18px; border:1px solid var(--border, #e2e8f0); border-radius:12px; background:var(--surface, #fff); }
@@ -4215,8 +4216,7 @@ html[data-mode="dark"] .v6-auth-header p:last-child,
 html[data-mode="dark"] .v6-dev-muted,
 html[data-mode="dark"] .v6-dev-eyebrow { color:var(--theme-muted); }
 
-/* Dark mode tokens: replace the deep purple reference palette with the neutral dark palette used by the dashboards */
-html[data-mode="dark"][data-theme="dark"] { --v6-color-bg:#070a09; --v6-color-surface:#10161a; --v6-color-surface-muted:#1a2421; --v6-color-text:#f5f7f6; --v6-color-text-muted:#9aa7a2; }
+/* Dark mode base colors are owned by v6-tokens.css: deep violet surfaces with lime actions. */
 
 /* Dark mode login: labels, fields, tabs, and primary action follow the palette (lime action, dark text) */
 html[data-mode="dark"] .v6-auth-card .auth-form label,
