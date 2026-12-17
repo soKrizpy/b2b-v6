@@ -72,3 +72,11 @@
 ## Important implementation caution
 
 Some legacy source identifiers/files may still contain the old “Begin to Scratch” naming for compatibility. They do not represent a second database module. Before changing or removing any such code, inspect all imports, tests, RPCs, and migrations; make a coherent tested refactor rather than deleting files blindly. The database module 29 remains the sole runtime curriculum authority.
+
+## 2026-12-17 — Student Quest Map topic cards
+
+- The Student topic grid now uses individual reference-inspired cards with module/topic metadata, state badge, title, concise generic learning summary, and state-aware CTA.
+- Responsive grid target: 3 columns desktop, 2 tablet, 1 mobile. Light/Dark use existing palette tokens; keyboard focus and reduced-motion are covered.
+- Existing authorization/navigation rules remain unchanged: locked topics are non-interactive; available, in-progress, and completed topics keep their existing permitted routes; Final Boss gate remains server-derived.
+- Current Quest Map data contract contains only topic ID/title/order/state. The card summary is intentionally generic; no new data query, backend/API, database field, or curriculum content was introduced.
+- UI-only change on preview. No Supabase/data/Auth/MPIN/main/Production changes. CI/E2E status must be checked on the exact resulting commit before acceptance.

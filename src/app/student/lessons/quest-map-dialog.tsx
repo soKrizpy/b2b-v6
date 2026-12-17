@@ -13,36 +13,40 @@ const labels: Record<EnrolledModuleTopic["state"], string> = {
   completed: "Selesai",
 };
 
-function TopicCard({ topic, index, canNavigate }: {
+function TopicCard({ topic, index, canNavigate, moduleTitle }: {
   topic: EnrolledModuleTopic | StudentQuestNode;
   index: number;
   canNavigate: boolean;
+  moduleTitle: string;
 }) {
   const state = topic.state;
+  const topicNumber = String(index + 1).padStart(2, "0");
+  const actionLabel = state === "completed" ? "Pelajari Lagi" : state === "in_progress" ? "Lanjutkan Topik" : state === "available" ? "Mulai Topik" : "Menunggu Tutor";
   const content = (
     <>
-      <span className="quest-topic-card-number" aria-hidden="true">
-        {state === "completed" ? <span aria-hidden="true">✓</span> : String(index + 1).padStart(2, "0")}
+      <span className="quest-topic-card-top">
+        <span className="quest-topic-card-kicker">{moduleTitle} · TOPIK {topicNumber}</span>
+        <span className={`quest-topic-card-status quest-topic-card-status-${state}`}>{labels[state]}</span>
       </span>
-      <span className="quest-topic-card-copy">
-        <strong>{topic.title}</strong>
-        <small>{labels[state]}</small>
+      <span className="quest-topic-card-main">
+        <span className="quest-topic-card-number" aria-hidden="true">{state === "completed" ? "✓" : topicNumber}</span>
+        <span className="quest-topic-card-copy">
+          <strong>{topic.title}</strong>
+          <small>Pelajari materi, ikuti latihan, dan buat proyek untuk topik ini.</small>
+        </span>
       </span>
-      <span className={`quest-topic-card-status quest-topic-card-status-${state}`}>{labels[state]}</span>
+      <span className="quest-topic-card-footer">
+        <strong>{actionLabel}</strong>
+        <span className="quest-topic-card-arrow" aria-hidden="true">{state === "locked" ? "🔒" : "→"}</span>
+      </span>
     </>
   );
   const className = `quest-topic-card quest-topic-card-${state}`;
   const accessibleName = `Topik ${index + 1}: ${topic.title}, ${labels[state]}`;
-
   return canNavigate && state !== "locked" ? (
-    <Link className={className} href={`/student/lessons/${topic.id}`} aria-label={accessibleName}>
-      {content}
-      <span className="quest-topic-card-arrow" aria-hidden="true">→</span>
-    </Link>
+    <Link className={className} href={`/student/lessons/${topic.id}`} aria-label={accessibleName}>{content}</Link>
   ) : (
-    <div className={className} aria-label={accessibleName} aria-disabled="true">
-      {content}
-    </div>
+    <div className={className} aria-label={accessibleName} aria-disabled="true">{content}</div>
   );
 }
 
@@ -100,7 +104,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
                 <div className="quest-topic-card-grid" role="list" aria-label={`Daftar topik ${selected.title} (dijeda)`}>
                   {topics.map((topic, index) => (
                     <div role="listitem" key={topic.id}>
-                      <TopicCard topic={topic} index={index} canNavigate={false} />
+                      <TopicCard topic={topic} index={index} canNavigate={false} moduleTitle={selected.title} />
                     </div>
                   ))}
                 </div>
@@ -129,7 +133,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
               <div className="quest-topic-card-grid" role="list" aria-label={`Daftar topik ${selected?.title}`}>
                 {topics.map((topic, index) => (
                   <div role="listitem" key={topic.id}>
-                    <TopicCard topic={topic} index={index} canNavigate={selected?.status === "active"} />
+                    <TopicCard topic={topic} index={index} canNavigate={selected?.status === "active"} moduleTitle={selected?.title ?? "Modul"} />
                   </div>
                 ))}
               </div>

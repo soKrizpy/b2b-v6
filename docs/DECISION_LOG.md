@@ -467,3 +467,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Decision: fix the Quiz submit error mapping and client reload behavior; no migration, no data change, no curriculum or progress change.
 - Reason: reproduced a valid server rule (sequential/already-processed submit) that was surfaced as a generic 503 and stale UI.
 - Superseded: none. Quiz server rules (two attempts, gates, snapshots, locking) are unchanged.
+
+## 2026-12-17 — Student Quest Map: kartu topik individual
+
+- Daftar topik Student memakai kartu individual yang mengambil pola visual dari https://bits2bytes-lesson-engine.vercel.app/: metadata modul/nomor, status, judul, ringkasan singkat, dan CTA.
+- Grid responsif: tiga kolom desktop, dua kolom tablet, satu kolom mobile. Kartu memakai token Light/Dark v6, focus-visible, dan reduced-motion.
+- Status, link, topic ID, urutan, progres, Tutor/Admin release, serta Final Boss gate tetap berasal dari kontrak dan data yang sudah ada. Topik terkunci tetap non-interaktif; topik yang sudah terbuka/selesai tetap dapat dikunjungi sesuai aturan.
+- Ringkasan kartu bersifat presentasional karena kontrak data Quest Map saat ini hanya menyediakan judul dan status; tidak menambah query, API, database field, atau konten kurikulum.
+- Scope: UI Student `/student/lessons` di branch preview. Tidak ada perubahan Supabase, Auth/MPIN, backend, data, main, atau Production.

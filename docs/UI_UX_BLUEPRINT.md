@@ -220,3 +220,10 @@ Nilai data yang disimpan (misalnya status "Quiz tersedia" atau kunci kriteria `p
 - Satu blok final menjadi sumber kebenaran warna per mode dan menggunakan scope `html[data-theme][data-mode] body .student-content .student-dashboard-hero` agar cascade tidak dikalahkan aturan lama.
 - E2E wajib memeriksa nilai `getComputedStyle()` pada Light dan Dark untuk hero, judul, progress card, label, detail, track, dan fill; keberadaan elemen saja tidak cukup.
 - Setelah memeriksa kedua mode, kembalikan tampilan ke Light sebelum screenshot responsif.
+
+## 2026-12-17 — Student Quest Map topic card layout
+
+- Use individual topic cards inspired by the supplied standalone Lesson Engine reference, not a plain row list or illustrated island map.
+- Each card presents module + topic number, semantic state, topic title, concise learning summary, and a state-aware action label.
+- Responsive layout: 3 columns on desktop, 2 on tablet, 1 on mobile. Preserve existing Light/Dark tokens, contrast, keyboard focus, and reduced-motion behavior.
+- This is presentation only. Preserve topic IDs/order, server-derived status, explicit Tutor/Admin release, revisitable completed topics, student progress, and Final Boss gate. Do not add fake topic content or new backend/database fields to enrich the cards.

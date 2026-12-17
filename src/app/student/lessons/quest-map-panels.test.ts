@@ -57,6 +57,9 @@ describe("QuestMapPanel", () => {
 
     expect(html).toContain("quest-map-card-layout");
     expect(html).toContain("quest-topic-card-grid");
+    expect(html).toContain("quest-topic-card-footer");
+    expect(html).toContain("Pelajari materi, ikuti latihan, dan buat proyek untuk topik ini.");
+    expect(html).toContain("Mulai Topik");
     expect(html).not.toContain("Scratch Archipelago");
     expect(html).toContain("Scratch Beginner");
     expect(html).toContain("Python Dasar · Pause");
@@ -97,6 +100,7 @@ describe("QuestMapPanel", () => {
     expect(html).toContain('href="/student/lessons/3"');
     expect(html).not.toContain('href="/student/lessons/4"');
     expect(html).toContain("Terkunci");
+    expect(html).toContain("Menunggu Tutor");
     expect(html).toContain("Sedang dikerjakan");
     expect(html).toContain("Selesai");
   });

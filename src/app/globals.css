@@ -3521,45 +3521,46 @@ body:has(.v6-auth-main){min-height:100dvh;background:linear-gradient(135deg,#dce
 /* Mobile logout is rendered inside the shared bottom navigation. */
 
 
-/* Quest Map — plain topic cards replace the island illustration and path map. */
-.quest-map-card-layout { max-width:1040px; margin-inline:auto; }
+/* Quest Map — topic cards inspired by the standalone Lesson Engine reference. */
+.quest-map-card-layout { max-width:1120px; margin-inline:auto; }
 .quest-topic-list-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; margin:24px 0 14px; }
-.quest-topic-list-heading h3 { margin:0; color:var(--text-primary,#172033); font-size:19px; letter-spacing:-.02em; }
-.quest-topic-list-heading > div:first-child > p:last-child { margin:6px 0 0; color:var(--text-muted,#64748b); font-size:13px; }
-.quest-topic-card-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
-.quest-topic-card-grid > div { min-width:0; }
-.quest-topic-card { display:flex; align-items:center; gap:12px; width:100%; min-height:76px; padding:13px 14px; border:1px solid var(--border,#e2e8f0); border-radius:14px; background:var(--surface,#fff); color:var(--text-primary,#172033); text-align:left; text-decoration:none; transition:border-color .16s ease,background .16s ease,transform .16s ease; }
-a.quest-topic-card:hover { border-color:var(--accent-strong,var(--border-strong,#94a3b8)); transform:translateY(-1px); }
-.quest-topic-card-number { display:grid; place-items:center; flex:0 0 38px; width:38px; height:38px; border-radius:11px; background:var(--surface-subtle,#f1f5f9); color:var(--text-secondary,#475569); font-size:13px; font-weight:800; }
-.quest-topic-card-copy { display:grid; flex:1; min-width:0; gap:5px; }
-.quest-topic-card-copy strong { overflow-wrap:anywhere; font-size:14px; line-height:1.35; }
-.quest-topic-card-copy small { color:var(--text-muted,#64748b); font-size:12px; }
-.quest-topic-card-status { flex:0 0 auto; padding:5px 8px; border-radius:999px; background:var(--surface-subtle,#f1f5f9); color:var(--text-secondary,#475569); font-size:12px; font-weight:750; }
-.quest-topic-card-status-available { background:var(--accent-tint,#eff6ff); color:var(--accent-strong,#1d4ed8); }
-.quest-topic-card-status-in_progress { background:var(--warning-tint,#fff7ed); color:var(--warning,#9a3412); }
-.quest-topic-card-status-completed { background:var(--success-tint,#f0fdf4); color:var(--success,#166534); }
-.quest-topic-card-locked { background:var(--surface-subtle,#f8fafc); }
-.quest-topic-card-locked .quest-topic-card-number { color:var(--text-muted,#64748b); }
-.quest-topic-card-arrow { color:var(--text-muted,#64748b); font-size:18px; }
-.quest-final-boss-card { display:flex; align-items:center; gap:13px; margin-top:18px; padding:16px; border:1px solid var(--border,#e2e8f0); border-radius:14px; background:var(--surface,#fff); }
+.quest-topic-list-heading h3 { margin:0; color:var(--palette-text); font-size:19px; letter-spacing:-.02em; }
+.quest-topic-list-heading > div:first-child > p:last-child { margin:6px 0 0; color:var(--palette-text); opacity:.68; font-size:13px; }
+.quest-topic-card-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+.quest-topic-card-grid > div { display:flex; min-width:0; }
+.quest-topic-card { display:grid; grid-template-rows:auto 1fr auto; gap:18px; width:100%; min-width:0; min-height:206px; padding:17px; border:1px solid var(--palette-border); border-radius:18px; background:color-mix(in srgb,var(--palette-surface) 92%,transparent); color:var(--palette-text); text-align:left; text-decoration:none; box-shadow:0 5px 18px rgba(15,23,42,.045); transition:border-color .16s ease,background .16s ease,transform .16s ease,box-shadow .16s ease; }
+a.quest-topic-card:hover { border-color:var(--palette-primary); transform:translateY(-2px); box-shadow:0 10px 24px rgba(15,23,42,.09); }
+a.quest-topic-card:focus-visible { outline:3px solid var(--theme-accent,var(--palette-primary)); outline-offset:3px; }
+.quest-topic-card-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.quest-topic-card-kicker { color:var(--palette-text); opacity:.62; font-size:10px; font-weight:850; letter-spacing:.09em; text-transform:uppercase; }
+.quest-topic-card-main { display:flex; align-items:flex-start; gap:13px; min-width:0; }
+.quest-topic-card-number { display:grid; place-items:center; flex:0 0 42px; width:42px; height:42px; border-radius:13px; background:color-mix(in srgb,var(--palette-primary) 13%,var(--palette-surface)); color:var(--palette-primary); font-size:15px; font-weight:900; }
+.quest-topic-card-copy { display:grid; min-width:0; gap:8px; }
+.quest-topic-card-copy strong { overflow-wrap:anywhere; font-size:16px; line-height:1.35; letter-spacing:-.015em; }
+.quest-topic-card-copy small { color:var(--palette-text); opacity:.68; font-size:12px; line-height:1.55; }
+.quest-topic-card-status { flex:0 0 auto; max-width:112px; padding:6px 9px; border:1px solid var(--palette-border); border-radius:999px; background:var(--palette-canvas); color:var(--palette-text); font-size:10px; font-weight:800; line-height:1.2; text-align:center; }
+.quest-topic-card-status-available { border-color:var(--theme-accent,var(--palette-primary)); background:color-mix(in srgb,var(--palette-primary) 11%,var(--palette-surface)); color:var(--palette-primary); }
+.quest-topic-card-status-in_progress { border-color:var(--theme-secondary-border,var(--palette-border)); background:var(--theme-secondary-tint,var(--palette-canvas)); color:var(--theme-secondary-text,var(--palette-text)); }
+.quest-topic-card-status-completed { border-color:var(--v6-color-success-border,var(--palette-border)); background:var(--v6-color-success-soft,var(--palette-canvas)); color:var(--v6-color-success-text,var(--palette-text)); }
+.quest-topic-card-locked { background:color-mix(in srgb,var(--palette-canvas) 88%,var(--palette-surface)); box-shadow:none; }
+.quest-topic-card-locked .quest-topic-card-number { background:var(--palette-canvas); color:var(--palette-text); opacity:.55; }
+.quest-topic-card-locked .quest-topic-card-copy { opacity:.72; }
+.quest-topic-card-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:12px; border-top:1px solid var(--palette-border); }
+.quest-topic-card-footer strong { color:var(--palette-primary); font-size:12px; font-weight:850; }
+.quest-topic-card-locked .quest-topic-card-footer strong { color:var(--palette-text); opacity:.58; }
+.quest-topic-card-arrow { color:var(--palette-primary); font-size:18px; font-weight:800; }
+.quest-topic-card-locked .quest-topic-card-arrow { color:var(--palette-text); opacity:.55; }
+.quest-final-boss-card { display:flex; align-items:center; gap:13px; margin-top:18px; padding:16px; border:1px solid var(--palette-border); border-radius:14px; background:var(--palette-surface); }
 .quest-final-boss-card > span { font-size:25px; }
 .quest-final-boss-card > div { display:grid; flex:1; gap:4px; }
-.quest-final-boss-card strong { color:var(--text-primary,#172033); font-size:14px; }
-.quest-final-boss-card small { color:var(--text-muted,#64748b); font-size:12px; line-height:1.45; }
-.quest-final-boss-card.is-locked { background:var(--surface-subtle,#f8fafc); }
-.quest-final-boss-card a { color:var(--accent-strong,#1d4ed8); font-size:13px; font-weight:750; text-decoration:none; white-space:nowrap; }
-@media(max-width:680px) {
-  .quest-topic-list-heading { align-items:flex-start; flex-direction:column; }
-  .quest-topic-card-grid { grid-template-columns:1fr; }
-}
-@media(max-width:420px) {
-  .quest-topic-card { gap:9px; padding:11px; }
-  .quest-topic-card-status { max-width:90px; white-space:normal; text-align:center; }
-  .quest-final-boss-card { align-items:flex-start; flex-wrap:wrap; }
-  .quest-final-boss-card a { margin-left:38px; }
-}
-
-
+.quest-final-boss-card strong { color:var(--palette-text); font-size:14px; }
+.quest-final-boss-card small { color:var(--palette-text); opacity:.68; font-size:12px; line-height:1.45; }
+.quest-final-boss-card.is-locked { background:var(--palette-canvas); }
+.quest-final-boss-card a { color:var(--palette-primary); font-size:13px; font-weight:750; text-decoration:none; white-space:nowrap; }
+@media(max-width:960px) { .quest-topic-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:620px) { .quest-topic-list-heading { align-items:flex-start; flex-direction:column; } .quest-topic-card-grid { grid-template-columns:1fr; gap:11px; } .quest-topic-card { min-height:184px; padding:15px; } .quest-topic-card-copy strong { font-size:15px; } }
+@media(max-width:420px) { .quest-topic-card-top { align-items:flex-start; flex-direction:column; } .quest-topic-card-status { max-width:none; } .quest-final-boss-card { align-items:flex-start; flex-wrap:wrap; } .quest-final-boss-card a { margin-left:38px; } }
+@media(prefers-reduced-motion:reduce) { .quest-topic-card { transition:none; } a.quest-topic-card:hover { transform:none; } }
 /* Calendar date states and month navigation visibility */
 .admin-schedule-day.is-outside {
   background:var(--surface-subtle, #f1f5f9);
