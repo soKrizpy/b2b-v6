@@ -326,20 +326,11 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       const submissionFormHeading = page.getByRole("heading", { name: "Kirim Tugas Utama" });
       if (await submissionFormHeading.isVisible()) break;
 
-      const checkInputs = page.getByPlaceholder("Ketik jawabanmu dengan bahasamu sendiri di sini...");
-      const checkCount = await checkInputs.count();
-      if (checkCount > 0) {
-        for (let idx = 0; idx < checkCount; idx += 1) {
-          const input = checkInputs.nth(idx);
-          const current = (await input.inputValue()).trim();
-          if (!current) await input.fill(`Jawaban pemahaman uji E2E nomor ${idx + 1}.`);
-        }
-        const revealButtons = page.getByRole("button", { name: "Lihat panduan jawaban" });
-        const revealCount = await revealButtons.count();
-        for (let idx = 0; idx < revealCount; idx += 1) {
-          const btn = revealButtons.nth(idx);
-          if (await btn.isEnabled()) await btn.click();
-        }
+      const checkOptions = page.getByRole("radio");
+      if (await checkOptions.count()) {
+        const selectedOption = page.getByRole("radio", { checked: true });
+        if (!(await selectedOption.count())) await checkOptions.first().check();
+        await expect(page.getByRole("status").filter({ hasText: /jawabanmu tepat|belum tepat/i })).toBeVisible();
       }
 
       const skipChallengeButton = page.getByRole("button", { name: "Lewati tantangan" });

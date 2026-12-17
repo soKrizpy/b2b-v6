@@ -80,3 +80,13 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Existing authorization/navigation rules remain unchanged: locked topics are non-interactive; available, in-progress, and completed topics keep their existing permitted routes; Final Boss gate remains server-derived.
 - Current Quest Map data contract contains only topic ID/title/order/state. The card summary is intentionally generic; no new data query, backend/API, database field, or curriculum content was introduced.
 - UI-only change on preview. No Supabase/data/Auth/MPIN/main/Production changes. CI/E2E status must be checked on the exact resulting commit before acceptance.
+
+
+## 2026-12-17 — Cek Pemahaman two-option format
+
+- Student Workspace Cek Pemahaman is one topic-specific formative multiple-choice question per Scratch Beginner topic, with exactly two options (A/B).
+- Selecting an option shows immediate explanatory feedback. The student may change the selection before continuing.
+- The check remains unscored and does not consume formal Quiz attempts. Formal Quiz remains five questions with four options and its existing tutor-report gate.
+- Student progress stores one selected option key (A or B) in the existing `check_answers` array column. The progress API validates exactly one allowed key; existing legacy three-text-answer records remain readable and can be refreshed when the stage is revisited.
+- Questions are source-controlled in `src/lib/lesson-engine/check-questions.ts` for the 16 database topic order positions. No Supabase data/schema/migration or student record was changed as part of this implementation.
+- Added question-structure unit tests and updated the authenticated learning-flow E2E selector. Exact commit CI/E2E must be checked before acceptance.

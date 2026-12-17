@@ -41,9 +41,9 @@ export async function POST(request: Request, context: { params: Promise<{ topicI
     }
     const checkAnswers = stageKey === "check" && status === "completed" ? body?.checkAnswers : undefined;
     if (stageKey === "check" && status === "completed" &&
-        (!Array.isArray(checkAnswers) || checkAnswers.length !== 3 ||
-         checkAnswers.some((answer) => typeof answer !== "string" || !answer.trim() || answer.length > 2000))) {
-      return json(400, { error: "Jawab ketiga pertanyaan Cek Pemahaman sebelum melanjutkan." });
+        (!Array.isArray(checkAnswers) || checkAnswers.length !== 1 ||
+         (checkAnswers[0] !== "A" && checkAnswers[0] !== "B"))) {
+      return json(400, { error: "Pilih satu jawaban A atau B pada Cek Pemahaman sebelum melanjutkan." });
     }
 
     const admin = createSupabaseAdminClient();
@@ -58,8 +58,8 @@ export async function POST(request: Request, context: { params: Promise<{ topicI
     const currentStage = currentRows.find((row) => row.stage_key === stageKey);
     if (currentStage?.status === "completed" || currentStage?.status === "skipped") {
       const needsCheckAnswerBackfill = stageKey === "check" && status === "completed" &&
-        Array.isArray(checkAnswers) && checkAnswers.length === 3 &&
-        (!Array.isArray(currentStage.check_answers) || currentStage.check_answers.length !== 3);
+        Array.isArray(checkAnswers) && checkAnswers.length === 1 &&
+        (currentStage.check_answers?.length !== 1 || !["A", "B"].includes(currentStage.check_answers[0]));
       if (!needsCheckAnswerBackfill) {
         return json(200, { success: true, unchanged: true, status: currentStage.status });
       }

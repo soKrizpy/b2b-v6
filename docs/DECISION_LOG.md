@@ -1,3 +1,14 @@
+## 2026-12-17 — Cek Pemahaman: satu soal pilihan ganda dua opsi
+
+- Keputusan pemilik: Cek Pemahaman pada masing-masing 16 topik Scratch Beginner disederhanakan menjadi tepat satu soal pilihan ganda dengan dua opsi (A/B).
+- Pertanyaan harus spesifik pada topik terkait, menggunakan bahasa sederhana untuk kelas kecil/kelas 1 SD, dan memberi penjelasan langsung setelah siswa memilih.
+- Cek bersifat formatif, tidak diberi skor, dan tidak memakai jatah percobaan Quiz formal. Quiz formal tetap lima soal dengan empat opsi.
+- Pilihan siswa disimpan menggunakan kolom `check_answers` yang sudah ada sebagai satu elemen berisi `A` atau `B`; tidak ada perubahan schema/migration atau penulisan data kurikulum ke Supabase.
+- Catatan jawaban bebas lama tetap kompatibel untuk dibaca; saat tahap Check dibuka ulang, siswa dapat memilih format baru dan menyimpan pilihan A/B.
+- Implementasi pada Preview source dan E2E; verifikasi harus mengikuti hasil CI pada commit yang tepat.
+
+---
+
 > **Current authority notice — 2026-12-16:** Historical decisions below are retained for engineering traceability only. They are not current curriculum instructions. The only active curriculum is **Scratch Beginner — 16 Topik** (Supabase module ID 29), exactly 16 topics / 16 learning meetings. See [docs/CURRICULUM_AUTHORITY.md](CURRICULUM_AUTHORITY.md). The other curriculum modules and their related assignment/progress/content data have been removed from the live database after owner approval. Do not recreate them from historical entries below.
 
 ---

@@ -6,6 +6,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { removeRepeatedLeadingParagraphs } from "@/lib/lesson-engine/presentation";
 import { formatJakartaDateTime } from "@/lib/date-format";
 import { MissionCelebration } from "@/components/ui/studio-illustrations";
+import { getTopicCheckQuestion } from "@/lib/lesson-engine/check-questions";
 
 type StageKey = "brief" | "materials" | "practice" | "check" | "challenge" | "submission";
 type StageRow = { stage_key: StageKey; status: "in_progress" | "completed" | "skipped"; check_answers?: string[] };
@@ -71,26 +72,6 @@ function nodeTitle(node: Node, fallback: string) {
   return node.title?.trim() || fallback;
 }
 
-// Non-scored reflection used when a topic has no authored Check questions.
-// It keeps the server-enforced three-answer Check contract satisfiable without inventing curriculum facts.
-const GENERIC_SELF_CHECK = [
-  {
-    question: "Apa yang baru kamu pelajari di topik ini? Ceritakan dengan kalimatmu sendiri.",
-    guidance:
-      "Jawaban singkat pun boleh. Cocokkan dengan tujuan di bagian Brief: apakah kamu sudah bisa menjelaskan konsep utamanya dan memberi satu contoh?",
-  },
-  {
-    question: "Bagian latihan mana yang paling sulit, dan bagaimana kamu mengatasinya?",
-    guidance:
-      "Tidak ada jawaban yang salah. Jika masih bingung, catat bagian itu dan tanyakan kepada tutor pada sesi berikutnya.",
-  },
-  {
-    question: "Apa satu hal yang ingin kamu uji atau perbaiki pada proyekmu sebelum dikirim?",
-    guidance:
-      "Pilih satu perbaikan kecil yang bisa kamu coba sendiri, lalu periksa hasilnya sebelum mengirim tugas.",
-  },
-];
-
 export default function LessonWorkspace({
   topic,
   content,
@@ -100,7 +81,7 @@ export default function LessonWorkspace({
   quizUnlocked = false,
 }: Props) {
   const router = useRouter();
-  const checkQuestions = GENERIC_SELF_CHECK;
+  const checkQuestion = getTopicCheckQuestion(topic.order_index);
   const lessonSteps = useMemo<LessonStep[]>(() => {
     const path = Array.isArray(content.learningPath) ? content.learningPath : [];
     const lessons = path.filter((node) => node.type === "lesson");
@@ -290,8 +271,9 @@ export default function LessonWorkspace({
 
   async function saveStage(stageKey: StageKey, status: "completed" | "skipped", answers?: string[]) {
     const existing = completed.find((row) => row.stage_key === stageKey);
-    if (isDone(existing) && !(stageKey === "check" && answers?.length === 3 && (existing?.check_answers?.length ?? 0) !== 3))
-      return;
+    const isNewCheckAnswer = stageKey === "check" && answers?.length === 1 &&
+      (existing?.check_answers?.length !== 1 || !["A", "B"].includes(existing.check_answers[0]));
+    if (isDone(existing) && !isNewCheckAnswer) return;
     setBusy(true);
     setMessage("");
     try {
@@ -308,8 +290,8 @@ export default function LessonWorkspace({
       if (!response.ok) throw new Error(result.error || "Progres belum dapat disimpan.");
       setCompleted((rows) =>
         rows.some((row) => row.stage_key === stageKey)
-          ? rows.map((row) => (row.stage_key === stageKey ? { ...row, status } : row))
-          : [...rows, { stage_key: stageKey, status }],
+          ? rows.map((row) => (row.stage_key === stageKey ? { ...row, status, ...(stageKey === "check" && answers ? { check_answers: answers } : {}) } : row))
+          : [...rows, { stage_key: stageKey, status, ...(stageKey === "check" && answers ? { check_answers: answers } : {}) }],
       );
     } catch (error) {
       throw error;
@@ -325,18 +307,13 @@ export default function LessonWorkspace({
       const lastInStage = stageStepIndex === stageSteps.length - 1;
       if (lastInStage) {
         if (currentStage === "check") {
-          const questions = checkQuestions;
-          const answers = questions.map((_, index) => (checkAnswers[index] ?? "").trim());
-          if (
-            answers.length !== 3 ||
-            answers.some((answer) => !answer) ||
-            questions.some((_, index) => !checkRevealed[index])
-          ) {
+          const selected = checkAnswers[0];
+          if (!checkQuestion || (selected !== "A" && selected !== "B")) {
             setFeedbackTone("encourage");
-            setMessage("Tidak apa-apa pelan-pelan! Tulis ketiga jawaban dan buka panduan jawaban dulu sebelum lanjut.");
+            setMessage("Pilih satu jawaban dulu sebelum melanjutkan.");
             return;
           }
-          await saveStage(currentStage, "completed", answers);
+          await saveStage(currentStage, "completed", [selected]);
         } else {
           await saveStage(currentStage, "completed");
         }
@@ -665,73 +642,80 @@ export default function LessonWorkspace({
         {currentStep.kind === "check" && (
           <>
             <p>
-              Jawab pertanyaan berikut dengan bahasamu sendiri. Setelah menulis jawaban, tekan{" "}
-              <strong>Lihat panduan jawaban</strong> untuk membandingkan pemahamanmu. Ini latihan santai, bukan nilai
-              Kuis.
+              Pilih satu jawaban yang paling tepat. Setelah memilih, kamu langsung melihat penjelasannya.
+              Ini latihan santai, bukan nilai Kuis.
             </p>
-            {checkQuestions.map((item, index) => (
-              <div
-                key={index}
+            {checkQuestion ? (
+              <fieldset
                 style={{
                   padding: 16,
-                  border: "1px solid var(--border, #d1d5db)",
+                  border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
                   borderRadius: 14,
                   margin: "14px 0",
                   display: "grid",
-                  gap: 10,
+                  gap: 12,
+                  minWidth: 0,
                 }}
               >
-                <strong>
-                  {index + 1}. {item.question}
-                </strong>
-                <label style={{ display: "grid", gap: 6 }}>
-                  <span>Tulis jawabanmu:</span>
-                  <textarea
-                    value={checkAnswers[index] ?? ""}
-                    onChange={(event) => {
-                      setCheckAnswers((current) => ({ ...current, [index]: event.target.value }));
-                      setCheckRevealed((current) => ({ ...current, [index]: false }));
-                    }}
-                    rows={3}
-                    maxLength={2000}
-                    placeholder="Ketik jawabanmu dengan bahasamu sendiri di sini..."
+                <legend style={{ padding: "0 6px", fontWeight: 800, lineHeight: 1.5 }}>
+                  {checkQuestion.question}
+                </legend>
+                {checkQuestion.options.map((option) => (
+                  <label
+                    key={option.id}
                     style={{
-                      width: "100%",
-                      padding: 12,
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                      padding: 14,
+                      minHeight: 52,
                       border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
                       borderRadius: 12,
-                      background: "var(--v6-color-surface, #fff)",
-                      color: "var(--v6-color-text, inherit)",
+                      background: checkAnswers[0] === option.id
+                        ? "var(--v6-color-primary-soft, #e8f1ff)"
+                        : "var(--v6-color-surface, #fff)",
+                      cursor: "pointer",
                     }}
-                  />
-                </label>
-                <button
-                  type="button"
-                  disabled={!checkAnswers[index]?.trim()}
-                  onClick={() => setCheckRevealed((current) => ({ ...current, [index]: true }))}
-                  style={{ ...buttonStyle, justifySelf: "start", opacity: checkAnswers[index]?.trim() ? 1 : 0.55 }}
-                >
-                  Lihat panduan jawaban
-                </button>
-                {checkRevealed[index] && (
+                  >
+                    <input
+                      type="radio"
+                      name={`check-answer-${topic.id}`}
+                      value={option.id}
+                      checked={checkAnswers[0] === option.id}
+                      onChange={() => setCheckAnswers({ 0: option.id })}
+                      style={{ width: 20, height: 20, flex: "0 0 auto" }}
+                    />
+                    <span><strong>{option.id}.</strong> {option.label}</span>
+                  </label>
+                ))}
+                {(checkAnswers[0] === "A" || checkAnswers[0] === "B") && (
                   <aside
+                    role="status"
+                    aria-live="polite"
                     style={{
                       padding: 14,
                       borderRadius: 12,
-                      background: "var(--v6-color-encourage-soft, #fef3c7)",
-                      border: "1px solid var(--v6-color-encourage-border, #fcd34d)",
-                      color: "var(--v6-color-encourage-text, #78350f)",
+                      background: checkAnswers[0] === checkQuestion.correctOption
+                        ? "var(--v6-color-success-soft, #dcfce7)"
+                        : "var(--v6-color-encourage-soft, #fef3c7)",
+                      border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
+                      color: "var(--v6-color-text, inherit)",
                     }}
                   >
-                    <strong>Panduan jawaban (yuk bandingkan bersama!)</strong>
-                    <p style={{ marginBottom: 0, lineHeight: 1.7 }}>{item.guidance}</p>
+                    <strong>{checkAnswers[0] === checkQuestion.correctOption ? "Hebat, jawabanmu tepat!" : "Belum tepat, yuk coba lagi!"}</strong>
+                    <p style={{ margin: "6px 0 0", lineHeight: 1.65 }}>
+                      {checkAnswers[0] === checkQuestion.correctOption
+                        ? checkQuestion.correctFeedback
+                        : checkQuestion.incorrectFeedback}
+                    </p>
                   </aside>
                 )}
-              </div>
-            ))}
+              </fieldset>
+            ) : (
+              <p role="status">Pertanyaan untuk topik ini belum tersedia. Hubungi Tutor sebelum melanjutkan.</p>
+            )}
             <p>
-              Belum mirip sempurna dengan panduan? Tidak apa-apa! Latihan cek pemahaman ini tidak diberi skor dan
-              tidak mengurangi kesempatan Kuis.
+              Cek Pemahaman tidak diberi skor dan tidak mengurangi kesempatan Kuis. Kamu boleh mengganti pilihan sebelum lanjut.
             </p>
           </>
         )}

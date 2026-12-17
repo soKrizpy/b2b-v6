@@ -16,6 +16,7 @@
 - Only active module: **Scratch Beginner — 16 Topik**, module ID `29`.
 - Audience: kelas kecil, termasuk kelas 1 SD; keep the content simple and age-appropriate.
 - Exactly 16 topics = 16 learning meetings.
+- Each topic has one formative **Cek Pemahaman** multiple-choice question with exactly two options (A/B); it is unscored and separate from the formal Quiz.
 - Verified database state: 16 published topics, 12 learning nodes per topic, 5 formal quiz questions per topic (80 total), and a 20-question Final Boss.
 - Runtime curriculum data lives in Supabase module 29. Preserve its IDs, order, mappings, content, quizzes, assessment, and progress unless the owner approves a specific change.
 - Scratch Intermediate and Scratch Advance are not active and must not be generated or imported yet.

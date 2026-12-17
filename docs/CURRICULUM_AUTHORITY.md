@@ -9,6 +9,7 @@
 - **Status:** active
 - **Audience:** kelas kecil, termasuk kelas 1 SD. Keep language, concepts, quizzes, and projects age-appropriate and simple.
 - **Structure:** exactly **16 topics = 16 learning meetings**. Do not describe this module as 12 meetings.
+- **Formative Check:** exactly one topic-specific multiple-choice question per topic, with exactly two options (A/B), immediate explanatory feedback, and no score/attempt consumption. It is distinct from the formal Quiz.
 - **Verified database state:** 16/16 topics published; each topic has 12 learning nodes and 5 formal quiz questions (80 topic-quiz questions total).
 - **Final Boss:** 20 questions covering the 16 topics; keep the difficulty appropriate for Scratch Beginner.
 - The existing database content for module 29 is authoritative. Read the 16 topic records and their stored lesson content/quizzes from Supabase when working on this curriculum.
