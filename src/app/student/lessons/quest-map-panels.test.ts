@@ -156,7 +156,7 @@ describe("ModuleEnrollmentPanel", () => {
   it("shows a clear empty state when the student has no assigned modules", () => {
     const html = renderToStaticMarkup(createElement(ModuleEnrollmentPanel, { modules: [] }));
 
-    expect(html).toContain("Petualangan belum tersedia yang di-enroll untukmu");
+    expect(html).toContain("Belum ada modul yang di-enroll untukmu");
   });
 
   it("renders 1-based topic numbers even when database orderIndex starts at zero", () => {
