@@ -61,16 +61,18 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(contrastRatio("#FFFFFF", "#1677E8")).toBeGreaterThanOrEqual(3.0);
   });
 
-  it("keeps the Student hero on its explicit Light blue and Dark lime contract", () => {
+  it("keeps the Student hero on its explicit Light blue and Dark violet contract", () => {
     const heroRules = workspaceCss.slice(
       workspaceCss.indexOf("/* Student dashboard hero: one authoritative"),
     );
 
     expect(heroRules).toContain("background:#3B82F6 !important");
-    expect(heroRules).toContain("background:#84CC16 !important");
+    expect(heroRules).toContain("linear-gradient(135deg,#7C3AED 0%,#6D28D9 52%,#5B21B6 100%) !important");
+    expect(heroRules).toContain("background-color:#6D28D9 !important");
+    expect(heroRules).toContain("background:#D9F99D !important");
     expect(heroRules).toContain("color:#1E40AF !important");
-    expect(heroRules).toContain("color:#172033 !important");
-    expect(heroRules).not.toMatch(/#8B70D8|#241638|#172554/);
+    expect(heroRules).toContain("color:#5B21B6 !important");
+    expect(heroRules).not.toMatch(/#84CC16|#8B70D8|#241638|#172554/);
     expect(workspaceCss).not.toContain("/* Student hero follows the same semantic palette");
   });
 
