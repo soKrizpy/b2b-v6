@@ -143,3 +143,12 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Admin, Tutor, and Student desktop sidebars can collapse to an icon-only rail and expand again. Persist each workspace preference independently in local storage under `bits2bytes-sidebar-admin`, `bits2bytes-sidebar-tutor`, or `bits2bytes-sidebar-student`; keep accessible labels/tooltips and keyboard focus. Compact mobile navigation remains unchanged and does not expose the desktop collapse control.
 - Student dashboard `Progres petualangan` panel has no visible outline in either mode. Keep its translucent surface, readable text, and progress indicator; do not add a border back through mode-specific overrides.
 - UI-only change: do not alter navigation destinations, role permissions, lesson progression, data, Auth/MPIN, or Supabase.
+
+
+## 2026-12-18 — Parent Hub presentation refresh
+- `/student/parent-hub` remains a student-authenticated, read-only view; no new parent account, data model, or backend behavior was introduced.
+- Presentation was reorganized into a module progress overview, four compact existing metrics, Tutor session reports, and a per-topic list.
+- Tutor competency ratings and per-topic feedback, quiz history, project versions/reviews, and the reopen-material link are progressively disclosed with native `<details>` elements. Tutor notes remain visible in the report summary to preserve the authenticated E2E contract.
+- Existing server queries, authorization, source tables, scoring, and report/project mapping were not changed.
+- CSS uses semantic v6 theme tokens and responsive layouts for desktop/mobile. Parent Hub topic labels display `order_index + 1` without changing database ordering.
+- Preview implementation commits: `8ca6fbe` (page) and `211644e` (styles). Verify CI and Vercel Preview for the final combined branch head before owner visual acceptance.
