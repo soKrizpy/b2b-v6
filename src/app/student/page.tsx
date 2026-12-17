@@ -71,13 +71,7 @@ export default async function StudentHomePage() {
               <a className="student-dashboard-primary" href={primaryMeeting.linkUrl!} target="_blank" rel="noopener noreferrer">
                 Masuk Kelas
               </a>
-            ) : (
-              <p className="student-dashboard-invitation">
-                {upcomingMeetings.length
-                  ? "Kelas berikutnya belum dimulai. Yuk, cek jadwal belajarmu di bawah!"
-                  : "Belum ada jadwal kelas. Tetap semangat, petualangan coding-mu menunggu!"}
-              </p>
-            )}
+            ) : null}
           </div>
         </div>
         <div className="student-dashboard-progress">
