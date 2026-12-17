@@ -2,6 +2,7 @@ import Link from "next/link";
 import SessionLogoutButton from "@/components/session-logout-button";
 import WorkspaceNav from "@/components/workspace-nav";
 import ThemeSwitcher from "@/components/theme-switcher";
+import SidebarCollapseToggle from "@/components/sidebar-collapse-toggle";
 
 const navigation = [
   { href: "/admin", label: "Beranda", description: "Ringkasan aktivitas" },
@@ -13,9 +14,10 @@ const navigation = [
 
 export default function AdminShell({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="admin-shell">
+    <div className="admin-shell" data-workspace-shell="admin">
       <a className="v6-skip-link" href="#main-content">Lewati ke konten utama</a>
-      <aside className="admin-sidebar" aria-label="Navigasi Admin">
+      <aside id="admin-sidebar" className="admin-sidebar" aria-label="Navigasi Admin">
+        <SidebarCollapseToggle workspace="admin" />
         <p className="admin-nav-label">AREA KERJA</p>
         <WorkspaceNav items={navigation} className="admin-sidebar-nav" mobileAction={<SessionLogoutButton loginPath="/admin/login" />} />
         <div className="admin-sidebar-footer">
@@ -27,7 +29,8 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
         <header className="admin-topbar">
           <div className="admin-topbar-identity">
             <Link className="admin-brand" href="/admin" aria-label="bits2bytes Ruang Admin">
-              <img src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
+              <img className="workspace-brand-logo workspace-brand-logo--light" src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
+              <img className="workspace-brand-logo workspace-brand-logo--dark" src="/logo/b2b-white-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
               
               <span><strong>bits<span className="site-brand-accent">2</span>bytes</strong><small>RUANG ADMIN</small></span>
             </Link>

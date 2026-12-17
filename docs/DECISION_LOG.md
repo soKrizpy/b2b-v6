@@ -536,3 +536,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Light-mode lime progress/icons use the darker accessible shade `#6B8E0B`; Dark-mode progress/icons use `#B7E432`. Soft success/accent surfaces remain subtle and text contrast must remain accessible.
 - Student hero remains Blue in Light Mode and the approved Violet gradient in Dark Mode. Its progress fill uses light lime `#D9F99D` in both modes.
 - Update both CSS token layers and tests together. This entry supersedes all earlier Dark-Lime-primary notes in this handoff.
+
+
+## 2026-12-17 — Brand variants, collapsible sidebar, and clean Student progress panel
+
+- Wordmark numeral `2` stays lime in both appearance modes: use a darker accessible lime on Light surfaces and bright lime (`#B7E432`) on Dark surfaces.
+- Use the supplied `/logo/b2b-green-128.webp` logo mark in Light Mode and `/logo/b2b-white-128.webp` in Dark Mode. Keep both variants paired with the lowercase `bits2bytes` wordmark.
+- Admin, Tutor, and Student desktop sidebars can collapse to an icon-only rail and expand again. Persist each workspace preference independently in local storage under `bits2bytes-sidebar-admin`, `bits2bytes-sidebar-tutor`, or `bits2bytes-sidebar-student`; keep accessible labels/tooltips and keyboard focus. Compact mobile navigation remains unchanged and does not expose the desktop collapse control.
+- Student dashboard `Progres petualangan` panel has no visible outline in either mode. Keep its translucent surface, readable text, and progress indicator; do not add a border back through mode-specific overrides.
+- UI-only change: do not alter navigation destinations, role permissions, lesson progression, data, Auth/MPIN, or Supabase.

@@ -113,3 +113,12 @@ Rules:
 - Do not restore “Lanjutkan Petualangan” or “Mulai Petualangan” when there is no joinable class. “Masuk Kelas” and “Lihat Misi” remain conditional on a joinable class.
 - Any future palette change requires explicit owner approval and must update this section and README in the same change.
 - The gemstone selector is retired; theme selection remains Light/Dark only.
+
+
+## 2026-12-17 — Brand variants, collapsible sidebar, and clean Student progress panel
+
+- Wordmark numeral `2` stays lime in both appearance modes: use a darker accessible lime on Light surfaces and bright lime (`#B7E432`) on Dark surfaces.
+- Use the supplied `/logo/b2b-green-128.webp` logo mark in Light Mode and `/logo/b2b-white-128.webp` in Dark Mode. Keep both variants paired with the lowercase `bits2bytes` wordmark.
+- Admin, Tutor, and Student desktop sidebars can collapse to an icon-only rail and expand again. Persist each workspace preference independently in local storage under `bits2bytes-sidebar-admin`, `bits2bytes-sidebar-tutor`, or `bits2bytes-sidebar-student`; keep accessible labels/tooltips and keyboard focus. Compact mobile navigation remains unchanged and does not expose the desktop collapse control.
+- Student dashboard `Progres petualangan` panel has no visible outline in either mode. Keep its translucent surface, readable text, and progress indicator; do not add a border back through mode-specific overrides.
+- UI-only change: do not alter navigation destinations, role permissions, lesson progression, data, Auth/MPIN, or Supabase.
