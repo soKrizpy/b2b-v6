@@ -5388,3 +5388,6 @@ html[data-mode="dark"] :is(.admin-brand strong,.tutor-brand strong,.student-bran
   .student-sidebar-brand-divider { margin-inline:4px; }
 }
 
+
+/* Manual collapse is hidden on every non-laptop viewport, including small tablets. */
+@media (max-width:1023px) { .workspace-sidebar-toggle { display:none !important; } }
