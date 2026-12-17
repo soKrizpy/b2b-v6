@@ -1,3 +1,13 @@
+## 2026-12-18 — Parent Hub layout hierarchy
+- Keputusan pemilik: rapikan Parent Hub sebagai pusat ringkasan perkembangan belajar yang ringkas dan mudah dipindai.
+- Urutan UI: ringkasan modul + progres, empat indikator yang memang sudah tersedia, laporan sesi Tutor, lalu perkembangan per topik.
+- Detail kompetensi, penilaian per topik, riwayat kuis, dan riwayat proyek dibuka saat diperlukan melalui disclosure native. Catatan Tutor pada laporan sesi tetap terlihat agar orang tua langsung mendapat konteks dan kontrak E2E yang ada tetap terjaga.
+- Tidak menambah fitur kehadiran, pembayaran, atau sertifikat karena data/fitur tersebut tidak tersedia pada kontrak halaman ini. Tidak ada perubahan backend, query, database, Supabase, Auth/MPIN, atau business logic.
+- Topik ditampilkan dengan nomor 1–16 (`order_index + 1`) tanpa mengubah urutan database.
+- Implementasi pada `preview`: `src/app/student/parent-hub/page.tsx` dan `src/app/globals.css`.
+
+---
+
 ## 2026-12-17 — Cek Pemahaman: satu soal pilihan ganda dua opsi
 
 - Keputusan pemilik: Cek Pemahaman pada masing-masing 16 topik Scratch Beginner disederhanakan menjadi tepat satu soal pilihan ganda dengan dua opsi (A/B).
