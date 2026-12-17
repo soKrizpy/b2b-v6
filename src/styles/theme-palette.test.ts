@@ -68,9 +68,9 @@ describe("Bits2Bytes two-mode palette", () => {
   });
 
   it("keeps the Student hero on its explicit Light blue and Dark violet contract", () => {
-    const heroRules = workspaceCss.slice(
-      workspaceCss.indexOf("/* Student dashboard hero: one authoritative"),
-    );
+    const heroStart = workspaceCss.indexOf("/* Student dashboard hero: one authoritative");
+    const heroEnd = workspaceCss.indexOf("/* ==========================================================================", heroStart);
+    const heroRules = workspaceCss.slice(heroStart, heroEnd === -1 ? undefined : heroEnd);
 
     expect(heroRules).toContain("background:#3B82F6 !important");
     expect(heroRules).toContain("linear-gradient(135deg,#7C3AED 0%,#6D28D9 52%,#5B21B6 100%) !important");
