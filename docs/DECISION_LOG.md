@@ -528,3 +528,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Run CI membuktikan migration trigger diterapkan pada database disposable, tetapi smoke test gagal karena baris attempt kedua dibuat dua kali: sekali untuk menguji reset dan sekali lagi pada fixture lama sebelum melanjutkan attempt.
 - Fixture diperbaiki agar baris attempt kedua yang telah direset digunakan kembali; tidak ada insert duplikat. Ini hanya koreksi test, bukan perubahan perilaku database atau data siswa.
 - Preview build sementara dibatalkan saat masih BUILDING agar hanya commit final yang dilanjutkan ke deployment.
+
+## 2026-12-17 — Approved Violet primary and Lime micro-accent system
+
+- Current visual authority: Light Mode primary Blue (`#1677E8`); Dark Mode primary Violet (`#A78BFA`). Lime (`#B7E432`) is no longer a primary color.
+- Use Lime only in small accents: progress fills, filled stars, success markers/badges, and future XP/streak/reward indicators once those features are implemented. Do not create gamification UI in this palette task.
+- Light-mode lime progress/icons use the darker accessible shade `#6B8E0B`; Dark-mode progress/icons use `#B7E432`. Soft success/accent surfaces remain subtle and text contrast must remain accessible.
+- Student hero remains Blue in Light Mode and the approved Violet gradient in Dark Mode. Its progress fill uses light lime `#D9F99D` in both modes.
+- Update both CSS token layers and tests together. This entry supersedes all earlier Dark-Lime-primary notes in this handoff.

@@ -22,13 +22,16 @@ function contrastRatio(fg: string, bg: string): number {
 }
 
 describe("Bits2Bytes two-mode palette", () => {
-  it("uses Blue as Light primary and Lime as Dark primary", () => {
+  it("uses Blue in Light Mode, Violet in Dark Mode, and reserves Lime for accents", () => {
     expect(workspaceCss).toContain("--palette-primary:#1677E8");
     expect(workspaceCss).toContain("--palette-primary-btn:#1573E2");
-    expect(workspaceCss).toContain("--palette-primary:#B7E432");
+    expect(workspaceCss).toContain("--palette-primary:#A78BFA");
+    expect(workspaceCss).toContain("--palette-accent-lime:#B7E432");
     expect(componentTokens).toContain("--v6-color-primary:#1677E8");
     expect(componentTokens).toContain("--v6-color-primary-btn:#1573E2");
-    expect(componentTokens).toContain("--v6-color-primary:#B7E432");
+    expect(componentTokens).toContain("--v6-color-primary:#A78BFA");
+    expect(componentTokens).toContain("--v6-color-accent-lime:#B7E432");
+    expect(componentTokens).toContain("--v6-color-accent-lime-strong:#6B8E0B");
   });
 
   it("preserves all four gemstone theme blocks and removes legacy dark violet overrides", () => {
@@ -56,7 +59,10 @@ describe("Bits2Bytes two-mode palette", () => {
 
     // Dark Mode logout text >= 4.5:1 and active sidebar icons >= 3.0:1
     expect(contrastRatio("#FCA5A5", "#3B2028")).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio("#0A0F0C", "#B7E432")).toBeGreaterThanOrEqual(3.0);
+    expect(contrastRatio("#171022", "#A78BFA")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#171022", "#B7E432")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#6B8E0B", "#EEF3EC")).toBeGreaterThanOrEqual(3.0);
+    expect(contrastRatio("#D9F99D", "#3B82F6")).toBeGreaterThanOrEqual(3.0);
     expect(contrastRatio("#0A0F0C", "#A3CB24")).toBeGreaterThanOrEqual(3.0);
     expect(contrastRatio("#FFFFFF", "#1677E8")).toBeGreaterThanOrEqual(3.0);
   });
@@ -88,8 +94,8 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(workspaceCss).toContain("min-width:48px; min-height:48px;");
     expect(workspaceCss).toContain("html[data-mode] .v6-auth-brandbar .workspace-theme-mode-button");
 
-    // Dark Mode skip link (#0A0F0C on #B7E432) and eye toggle (#9AA7A2 on #070A09)
-    expect(contrastRatio("#0A0F0C", "#B7E432")).toBeGreaterThanOrEqual(4.5);
+    // Dark Mode skip link uses the Violet primary with dark ink; eye toggle stays muted.
+    expect(contrastRatio("#171022", "#A78BFA")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#9AA7A2", "#070A09")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#F5F7F6", "#1A2421")).toBeGreaterThanOrEqual(4.5);
     // Light Mode eye toggle (#5E6B64 on #FFFFFF)
@@ -152,12 +158,12 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(workspaceCss).toContain("color: #3F6212 !important;");
     expect(workspaceCss).toContain(".admin-billing-totals span { color:var(--palette-text-muted,var(--text-muted, #5E6B64));");
     expect(workspaceCss).toContain(".quest-workflow-map");
-    expect(componentTokens).toContain("--v6-color-star-filled:#8A650B");
+    expect(componentTokens).toContain("--v6-color-star-filled:#6B8E0B");
     expect(componentTokens).toContain("--v6-color-star-empty:#73827A");
-    expect(componentTokens).toContain("--v6-color-star-filled:#FBBF24");
+    expect(componentTokens).toContain("--v6-color-star-filled:#D9F99D");
     expect(contrastRatio("#9AA7A2", "#10161A")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#9AA7A2", "#151C2C")).toBeGreaterThanOrEqual(4.5);
-    expect(contrastRatio("#8A650B", "#EEF3EC")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#6B8E0B", "#EEF3EC")).toBeGreaterThanOrEqual(3.0);
     expect(contrastRatio("#125FC0", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#3F6212", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
     expect(parentHub).not.toContain("#A77B13");

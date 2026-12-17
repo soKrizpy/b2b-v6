@@ -3924,18 +3924,20 @@ html[data-theme="light"][data-mode="light"] {
  --palette-primary:#1677E8; --palette-primary-btn:#1573E2; --palette-primary-end:#125FC0; --palette-primary-hover:#0F5FC4; --palette-primary-soft:#E8F1FF; --palette-primary-soft-text:#125FC0; --palette-primary-text:#125FC0; --palette-on-primary:#FFFFFF;
  --palette-secondary:#087F78; --palette-secondary-hover:#06665F; --palette-secondary-soft:#D9F3EF; --palette-secondary-soft-text:#075E59;
  --palette-tertiary:#A77B13; --palette-tertiary-hover:#89630D; --palette-tertiary-soft:#FFF3D2; --palette-tertiary-soft-text:#75540A;
- --palette-success:#15803D; --palette-danger:#DC2626; --palette-code-bg:#1E293B; --palette-code-text:#E2E8F0;
+ --palette-accent-lime:#B7E432; --palette-accent-lime-strong:#6B8E0B; --palette-accent-lime-soft:#F2F8D8; --palette-accent-lime-text:#49610B;
+ --palette-success:#6B8E0B; --palette-danger:#DC2626; --palette-code-bg:#1E293B; --palette-code-text:#E2E8F0;
  --palette-shadow-brand:rgba(22,119,232,.18);
 }
 html[data-theme="dark"][data-mode="dark"] {
  color-scheme:dark;
  --palette-canvas:#120E1F; --palette-sidebar:#171128; --palette-surface:#1B1530; --palette-input:#29213F; --palette-border:rgba(196,165,253,.20);
  --palette-text:#F7F3FF; --palette-text-secondary:#D0C5E5; --palette-text-muted:#B9ACD0;
- --palette-primary:#B7E432; --palette-primary-btn:#B7E432; --palette-primary-end:#A3CB24; --palette-primary-hover:#D4F56A; --palette-primary-soft:rgba(183,228,50,.14); --palette-primary-soft-text:#D4F56A; --palette-primary-text:#D4F56A; --palette-on-primary:#171022;
+ --palette-primary:#A78BFA; --palette-primary-btn:#A78BFA; --palette-primary-end:#C4B5FD; --palette-primary-hover:#C4B5FD; --palette-primary-soft:rgba(167,139,250,.16); --palette-primary-soft-text:#D8C2FF; --palette-primary-text:#D8C2FF; --palette-on-primary:#171022;
  --palette-secondary:#C4A5FD; --palette-secondary-hover:#D8C2FF; --palette-secondary-soft:rgba(196,165,253,.14); --palette-secondary-soft-text:#D8C2FF;
  --palette-tertiary:#DEBA4A; --palette-tertiary-hover:#F0D27A; --palette-tertiary-soft:rgba(222,186,74,.12); --palette-tertiary-soft-text:#F0D27A;
- --palette-success:#A7E6C0; --palette-danger:#EF4444; --palette-code-bg:#171128; --palette-code-text:#F7F3FF;
- --palette-shadow-brand:rgba(183,228,50,.20);
+ --palette-accent-lime:#B7E432; --palette-accent-lime-strong:#B7E432; --palette-accent-lime-soft:rgba(183,228,50,.14); --palette-accent-lime-text:#D9F99D;
+ --palette-success:#B7E432; --palette-danger:#EF4444; --palette-code-bg:#171128; --palette-code-text:#F7F3FF;
+ --palette-shadow-brand:rgba(167,139,250,.20);
 }
 html[data-mode] {
  --surface:var(--palette-surface); --card:var(--palette-surface); --surface-default:var(--palette-surface);
@@ -3953,7 +3955,7 @@ html[data-mode] {
  --theme-tertiary:var(--palette-tertiary); --theme-tertiary-strong:var(--palette-tertiary-soft-text);
  --theme-tint:var(--palette-primary-soft); --theme-secondary-tint:var(--palette-secondary-soft); --theme-tertiary-tint:var(--palette-tertiary-soft);
  --theme-border:var(--palette-border); --theme-secondary-border:var(--palette-secondary); --theme-tertiary-border:var(--palette-tertiary);
- --focus-ring:var(--palette-primary-end); --success:var(--palette-success); --success-tint:var(--palette-secondary-soft);
+ --focus-ring:var(--palette-primary-end); --success:var(--palette-success); --success-tint:var(--palette-accent-lime-soft);
  --danger:var(--palette-danger); --danger-strong:var(--palette-danger); --danger-tint:color-mix(in srgb,var(--palette-danger) 10%,var(--palette-surface));
  --warning:var(--palette-tertiary); --warning-tint:var(--palette-tertiary-soft);
 }
@@ -4237,10 +4239,10 @@ html[data-mode="dark"] .v6-auth-card .v6-tabs { background:var(--surface-subtle)
 html[data-mode="dark"] .v6-auth-card .v6-tab { color:var(--theme-muted); }
 html[data-mode="dark"] .v6-auth-card .v6-tab[aria-selected="true"] { background:var(--theme-card); color:var(--theme-accent); box-shadow:none; }
 /* Dark mode: v6 primary tokens use the palette lime so buttons, active tabs, and focus accents match across roles */
-html[data-mode="dark"][data-theme="dark"] { --v6-color-primary:#b7e432; --v6-color-primary-btn:#b7e432; --v6-color-primary-hover:#d4f56a; --v6-color-primary-active:#a3cb24; --v6-color-on-primary:#0a0f0c; --v6-color-primary-soft:rgba(183,228,50,.12); --v6-color-primary-text:#b7e432; }
+html[data-mode="dark"][data-theme="dark"] { --v6-color-primary:#A78BFA; --v6-color-primary-btn:#A78BFA; --v6-color-primary-hover:#C4B5FD; --v6-color-primary-active:#9169E8; --v6-color-on-primary:#171022; --v6-color-primary-soft:rgba(167,139,250,.16); --v6-color-primary-text:#D8C2FF; --v6-color-focus-ring:#C4B5FD; --v6-color-accent-lime:#B7E432; --v6-color-accent-lime-strong:#B7E432; --v6-color-accent-lime-soft:rgba(183,228,50,.14); --v6-color-accent-lime-text:#D9F99D; }
 
 /* Dark mode: palette tokens use the lime accent */
-html[data-mode="dark"][data-theme="dark"] { --palette-primary:#b7e432; --palette-primary-btn:#b7e432; --palette-primary-end:#a3cb24; --palette-primary-hover:#d4f56a; --palette-primary-soft:rgba(183,228,50,.12); --palette-primary-text:#b7e432; }
+html[data-mode="dark"][data-theme="dark"] { --palette-primary:#A78BFA; --palette-primary-btn:#A78BFA; --palette-primary-end:#C4B5FD; --palette-primary-hover:#C4B5FD; --palette-primary-soft:rgba(167,139,250,.16); --palette-primary-soft-text:#D8C2FF; --palette-primary-text:#D8C2FF; --palette-on-primary:#171022; --palette-accent-lime:#B7E432; --palette-accent-lime-strong:#B7E432; --palette-accent-lime-soft:rgba(183,228,50,.14); --palette-accent-lime-text:#D9F99D; --palette-success:#B7E432; }
 
 /* Dark mode: login hero tagline uses the light ink so it stays readable on the dark page */
 html[data-mode="dark"] .v6-auth-art-caption { color:var(--theme-ink); }
@@ -4682,13 +4684,13 @@ html[data-theme][data-mode="light"] body .student-content .student-dashboard-her
   border-color:rgba(255,255,255,.48) !important;
 }
 html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .v6-progress-fill {
-  background:#FFFFFF !important;
+  background:#D9F99D !important;
 }
 html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .student-dashboard-progress-track {
   background:rgba(255,255,255,.24) !important;
 }
 html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .student-dashboard-progress-track span {
-  background:#FFFFFF !important;
+  background:#D9F99D !important;
 }
 html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .student-dashboard-primary {
   background:#FFFFFF !important;
@@ -5208,7 +5210,7 @@ html[data-mode] :is(.admin-content, .tutor-content, .student-content) :is(
 .quest-adventure-progress-top strong { color:var(--palette-text); font-size:16px; }
 .quest-adventure-progress-percent { color:var(--palette-primary); font-size:26px; font-weight:900; font-variant-numeric:tabular-nums; }
 .quest-adventure-progress-track { height:12px; overflow:hidden; border-radius:99px; background:color-mix(in srgb,var(--palette-primary) 12%,var(--palette-surface-muted)); }
-.quest-adventure-progress-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--palette-primary),var(--palette-secondary)); transition:width .3s ease; }
+.quest-adventure-progress-track span { display:block; height:100%; border-radius:inherit; background:var(--palette-accent-lime-strong); transition:width .3s ease; }
 .quest-adventure-progress-bottom small { color:var(--palette-text-muted); font-size:12px; font-weight:700; }
 .quest-topic-list-heading { align-items:center; margin:8px 0 0; }
 .quest-topic-list-heading .mpin-eyebrow { margin:0 0 5px; color:var(--palette-primary); font-size:10px; font-weight:900; letter-spacing:.12em; }

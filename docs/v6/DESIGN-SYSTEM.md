@@ -56,51 +56,60 @@ Mode tema dikendalikan lewat atribut `data-theme` pada elemen `html` (`html[data
 5. **Karakter avatar**: hanya gunakan 6 karakter dasar yang tersedia di `AvatarSvg` (tanpa karakter peliharaan).
 
 
-## 5. Approved workspace appearance palette (2026-12-14)
+## 5. Approved workspace appearance palette (updated 2026-12-17)
 
-The production workspace supports exactly two modes via `html[data-theme]` and `html[data-mode]`. The mode selector persists `bits2bytes-mode=light|dark`; gemstone themes are not selectable.
+The production workspace supports exactly two modes via `html[data-theme]` and `html[data-mode]`. The mode selector persists `bits2bytes-mode=light|dark`; gemstone themes are retired.
 
 | Token | Light | Dark |
 |---|---|---|
-| Canvas | `#F6F8F5` | `#070A09` |
-| Sidebar | `#FFFFFF` | `#0C1211` |
-| Surface | `#FFFFFF` | `#10161A` |
-| Input / muted surface | `#EEF3EC` | `#161E1C` |
-| Primary | `#1677E8` (Blue) | `#B7E432` (Lime) |
-| On Primary | `#FFFFFF` | `#0A0F0C` |
-| Secondary | `#087F78` (Teal) | `#31D3C4` (Teal) |
-| Tertiary / achievement | `#A77B13` (Gold) | `#DEBA4A` (Gold) |
-| Text | `#18211D` | `#F5F7F6` |
-| Secondary text | `#66736C` | `#C3CFE9` |
-| Muted text | `#929D96` | `#9AA7A2` |
-| Border | `#DCE4DE` | `rgba(195,207,233,.16)` |
+| Canvas | `#F6F8F5` | `#120E1F` |
+| Sidebar | `#FFFFFF` | `#171128` |
+| Surface | `#FFFFFF` | `#1B1530` |
+| Input / muted surface | `#EEF3EC` | `#29213F` |
+| Primary | `#1677E8` (Blue) | `#A78BFA` (Violet) |
+| On Primary | `#FFFFFF` | `#171022` |
+| Secondary | `#087F78` (Teal) | `#C4A5FD` (Lavender) |
+| Tertiary | `#A77B13` (Gold) | `#DEBA4A` (Gold) |
+| Text | `#18211D` | `#F7F3FF` |
+| Secondary text | `#66736C` | `#D0C5E5` |
+| Muted text | `#5E6B64` | `#B9ACD0` |
+| Border | `#DCE4DE` | `rgba(196,165,253,.20)` |
+
+### Lime accent — limited use
+
+| Token | Light | Dark |
+|---|---|---|
+| Accent swatch | `#B7E432` | `#B7E432` |
+| Progress / icon accent | `#6B8E0B` | `#B7E432` |
+| Soft surface | `#F2F8D8` | `rgba(183,228,50,.14)` |
+| Accent text | `#49610B` | `#D9F99D` |
 
 Rules:
-- Light is Blue-primary, fresh, and playful. Dark is Lime-primary, graphite, and premium.
-- Teal is reserved for secondary information/actions; Gold is reserved for achievement/tertiary semantics.
-- All role workspaces consume semantic palette tokens; do not hardcode role-specific accent colors.
-- Student hero, progress fill, and primary CTA follow the active mode's semantic Primary/On-Primary pair. Hero content remains readable on the neutral Surface.
-- Keep geometry, navigation, role permissions, learning logic, and data unchanged when adjusting palette tokens.
-
+- Light Mode is Blue-led; Dark Mode is Violet-led. Violet, not Lime, is the Dark Mode primary for buttons, active navigation, links, and focus accents.
+- Lime is a small supporting accent only: progress fills, filled stars, success markers/badges, and future XP/streak/reward indicators when those features exist. Do not invent XP/streak UI as part of a palette change.
+- Never use Lime for page backgrounds, large cards, hero backgrounds, large primary buttons, long text, or the overall Dark Mode primary palette.
+- On Light surfaces, use the darker accessible lime shade `#6B8E0B` for small icons/progress indicators; the brighter `#B7E432` is suitable as a small swatch or when placed on a dark surface. Keep text contrast at WCAG AA and non-text controls at least 3:1 where applicable.
+- Success keeps clear semantics but uses a subtle lime-tinted surface and high-contrast text/icon. Do not recolor warnings or errors as success.
+- Keep the two semantic CSS token layers synchronized: `src/app/globals.css` and `src/styles/v6-tokens.css`.
+- Preserve geometry, navigation, role permissions, learning logic, and data when adjusting palette tokens.
 
 ## 6. Student hero-specific visual contract (approved 2026-12-17)
 
-The Student dashboard hero has an explicit component-level palette. This is the current approved direction and overrides any older Student-hero palette descriptions in this document or other handoff notes.
+The Student dashboard hero has an explicit component-level palette. This overrides older Student-hero palette descriptions in historical docs.
 
 | Element | Light Mode | Dark Mode |
 |---|---|---|
 | Hero fill | Blue (`#3B82F6`) | Violet gradient (`#7C3AED` → `#6D28D9` → `#5B21B6`) |
 | Hero copy | White (`#FFFFFF`) | White (`#FFFFFF`) |
-| Progress panel | Translucent light-blue/white treatment with readable copy | Translucent dark-violet treatment with readable white copy |
+| Progress panel | Translucent blue/white treatment with readable copy | Translucent dark-violet treatment with readable white copy |
 | Progress track | Subtle translucent track | Subtle translucent violet/white track |
-| Progress fill | High-contrast light accent | Light lime accent (small progress-only accent; not a hero background) |
+| Progress fill | Light lime (`#D9F99D`) | Light lime (`#D9F99D`) |
 | Primary CTA | White surface with blue text | White surface with violet text |
 
 Rules:
-- **Never use Lime as the Dark Mode Student hero background.** The approved Dark Mode hero is violet/purple.
-- The hero title, description, progress labels, and percentage must remain clearly readable in both modes, including at 0% progress.
-- Keep the progress panel visually coordinated with the hero; preserve sufficient contrast and avoid opaque, unrelated card styling.
-- The Student hero intentionally differs from the general semantic Primary token palette. The global Dark Mode Primary token may remain Lime for other components, but it must not override the Student hero's violet fill.
-- Do not restore the removed fallback hero actions “Lanjutkan Petualangan” or “Mulai Petualangan” when there is no joinable class. “Masuk Kelas” and “Lihat Misi” remain conditional on a joinable class.
-- Any future palette change requires explicit owner approval and must update this section and the README in the same change.
+- Never use Lime as the Student hero background. The approved Dark Mode hero is violet/purple.
+- Hero title, description, progress labels, and percentage remain readable in both modes, including at 0% progress.
+- Keep the progress panel coordinated with the hero and preserve sufficient contrast.
+- Do not restore “Lanjutkan Petualangan” or “Mulai Petualangan” when there is no joinable class. “Masuk Kelas” and “Lihat Misi” remain conditional on a joinable class.
+- Any future palette change requires explicit owner approval and must update this section and README in the same change.
 - The gemstone selector is retired; theme selection remains Light/Dark only.

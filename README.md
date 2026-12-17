@@ -54,6 +54,14 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 
 ## 2026-12-17 — Student hero CTA and dark-mode color
 - Removed the hero's fallback adventure CTA ("Lanjutkan Petualangan" / "Mulai Petualangan") when there is no currently joinable class. The "Masuk Kelas" and "Lihat Misi" actions remain available only when a joinable class exists.
-- **Approved Student hero palette:** Light Mode uses a blue hero; Dark Mode uses a violet/purple gradient (`#7C3AED` → `#6D28D9` → `#5B21B6`), never a lime hero. Hero copy stays white; the progress panel is translucent violet and the progress fill may use light lime as a small accent for contrast. This component-specific rule overrides older Student-hero color notes in historical docs. The general Dark Mode semantic Primary token may remain lime; do not apply it to the Student hero.
+- **Approved Student hero palette:** Light Mode uses a blue hero; Dark Mode uses a violet/purple gradient (`#7C3AED` → `#6D28D9` → `#5B21B6`), never a lime hero. Hero copy stays white; the progress panel is translucent violet and the progress fill may use light lime as a small accent for contrast. This component-specific rule overrides older Student-hero color notes in historical docs. Dark Mode's general semantic Primary is also violet; lime is reserved for small supporting accents such as progress, stars, and success markers.
 - Added a server-rendered page test to ensure the hero does not show an adventure CTA when no class is joinable.
 - Preview only; no database, authentication, MPIN, secrets, or Production changes.
+
+## 2026-12-17 — Approved Blue/Violet palette with limited Lime accents
+
+- Light Mode primary is Blue (`#1677E8`); Dark Mode primary is Violet (`#A78BFA`). Buttons, active navigation, links, and focus accents follow those primary colors.
+- Lime (`#B7E432`) is a supporting accent only: progress fills, filled stars, small success markers/badges, and future XP/streak/reward indicators when those features are implemented.
+- On light surfaces, use the accessible darker lime shade (`#6B8E0B`) for small icons/progress; use bright lime on dark surfaces or in tiny decorative details. Soft lime surfaces use `#F2F8D8` (Light) and translucent lime (Dark).
+- Never use lime as a page/large-card/hero background, a large primary button, or long-form text color. Do not create gamification features as part of a palette-only task.
+- Keep `src/app/globals.css`, `src/styles/v6-tokens.css`, and `docs/v6/DESIGN-SYSTEM.md` aligned. This decision supersedes earlier Dark-Lime-primary notes.

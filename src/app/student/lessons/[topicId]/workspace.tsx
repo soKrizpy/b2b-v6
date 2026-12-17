@@ -488,7 +488,7 @@ export default function LessonWorkspace({
               width: `${stageProgressPercent}%`,
               height: "100%",
               borderRadius: 99,
-              background: "var(--v6-color-primary, #1d4ed8)",
+              background: "var(--v6-color-accent-lime-strong, var(--v6-color-primary, #1d4ed8))",
               transition: "width .2s ease",
             }}
           />

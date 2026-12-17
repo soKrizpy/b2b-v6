@@ -126,3 +126,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 
 
 - Koreksi smoke fixture: attempt kedua dibuat sebelum edit Quiz untuk menguji reset, lalu row yang sama dipakai kembali untuk melanjutkan pengisian lima jawaban. Hapus insert attempt kedua lama yang menyebabkan duplicate primary key. Run sebelumnya membuktikan migration trigger berhasil diterapkan; kegagalan berasal dari fixture ganda.
+
+## 2026-12-17 — Approved Violet primary and Lime micro-accent system
+
+- Current visual authority: Light Mode primary Blue (`#1677E8`); Dark Mode primary Violet (`#A78BFA`). Lime (`#B7E432`) is no longer a primary color.
+- Use Lime only in small accents: progress fills, filled stars, success markers/badges, and future XP/streak/reward indicators once those features are implemented. Do not create gamification UI in this palette task.
+- Light-mode lime progress/icons use the darker accessible shade `#6B8E0B`; Dark-mode progress/icons use `#B7E432`. Soft success/accent surfaces remain subtle and text contrast must remain accessible.
+- Student hero remains Blue in Light Mode and the approved Violet gradient in Dark Mode. Its progress fill uses light lime `#D9F99D` in both modes.
+- Update both CSS token layers and tests together. This entry supersedes all earlier Dark-Lime-primary notes in this handoff.
