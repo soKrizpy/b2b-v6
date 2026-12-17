@@ -5342,3 +5342,53 @@ html[data-mode="dark"] .site-brand-accent { color:#B7E432 !important; }
 }
 @media (max-width:680px) { .workspace-sidebar-toggle { display:none; } }
 @media (prefers-reduced-motion:reduce) { .admin-shell,.tutor-shell,.student-shell,.admin-sidebar,.tutor-sidebar,.student-sidebar,.workspace-sidebar-toggle { transition:none !important; } }
+
+
+/* Responsive brand and workspace navigation correction — Dec 2026. */
+/* Exactly one mode-specific logo asset may be visible at a time. */
+.workspace-brand-logo--light { display:block !important; }
+.workspace-brand-logo--dark { display:none !important; }
+html[data-mode="dark"] .workspace-brand-logo--light { display:none !important; }
+html[data-mode="dark"] .workspace-brand-logo--dark { display:block !important; }
+
+/* Light mode wordmark uses the brand blue rather than the legacy dark palette text. */
+html:not([data-mode="dark"]) :is(.admin-brand strong,.tutor-brand strong,.student-brand strong) {
+  color:#1677E8 !important;
+}
+html[data-mode="dark"] :is(.admin-brand strong,.tutor-brand strong,.student-brand strong) {
+  color:#F7F3FF !important;
+}
+
+/* The user-controlled collapse toggle is a laptop-only affordance (>=1024px). */
+@media (min-width:1024px) {
+  .workspace-sidebar-toggle { display:flex; }
+}
+
+/* Tablets and compact notebooks get an automatically compact icon rail. */
+@media (min-width:761px) and (max-width:1023px) {
+  .admin-shell,.tutor-shell,.student-shell { grid-template-columns:76px minmax(0,1fr) !important; }
+  :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) { width:76px !important; min-width:76px !important; padding-inline:10px !important; }
+  .workspace-sidebar-toggle { display:none !important; }
+  :is(.admin-nav-label,.tutor-nav-label,.student-brand-copy,.admin-sidebar-footer > span,.tutor-sidebar-footer > span,.student-sidebar-footer > span) { display:none !important; }
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-link {
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    min-height:48px; padding:8px 4px !important;
+  }
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy { display:none !important; }
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-icon {
+    display:grid !important; place-items:center; width:24px; height:24px; margin:0;
+  }
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-icon svg { width:22px; height:22px; }
+  :is(.admin-sidebar-footer,.tutor-sidebar-footer,.student-sidebar-footer) { justify-items:center; padding-inline:0; }
+  :is(.admin-sidebar-footer,.tutor-sidebar-footer,.student-sidebar-footer) .mpin-button {
+    width:48px; min-width:48px; justify-content:center; padding-inline:0;
+  }
+  :is(.admin-sidebar-footer,.tutor-sidebar-footer,.student-sidebar-footer) .mpin-button span { display:none; }
+  .student-sidebar-brand { justify-content:center; gap:0; padding-inline:0; }
+  .student-sidebar-brand-divider { margin-inline:4px; }
+}
+
+/* No sidebar collapse state is retained or applied below laptop width. */
+@media (max-width:1023px) {
+  .admin-shell,.tutor-shell,.student-shell { grid-template-columns:76px minmax(0,1fr); }
+}

@@ -4,23 +4,38 @@ import { useEffect, useState } from "react";
 
 type Workspace = "admin" | "tutor" | "student";
 
+const LAPTOP_QUERY = "(min-width: 1024px)";
+
 export default function SidebarCollapseToggle({ workspace }: { workspace: Workspace }) {
   const [collapsed, setCollapsed] = useState(false);
   const storageKey = "bits2bytes-sidebar-" + workspace;
   const shellSelector = '[data-workspace-shell="' + workspace + '"]';
 
   useEffect(() => {
-    let initial = false;
-    try {
-      initial = window.localStorage.getItem(storageKey) === "collapsed";
-    } catch {
-      // Keep the sidebar usable when browser storage is unavailable.
+    const media = window.matchMedia(LAPTOP_QUERY);
+    const shell = document.querySelector(shellSelector);
+
+    function syncForViewport() {
+      const canManuallyCollapse = media.matches;
+      let saved = false;
+      if (canManuallyCollapse) {
+        try {
+          saved = window.localStorage.getItem(storageKey) === "collapsed";
+        } catch {
+          // Keep the sidebar usable when browser storage is unavailable.
+        }
+      }
+      setCollapsed(canManuallyCollapse && saved);
+      shell?.classList.toggle("is-sidebar-collapsed", canManuallyCollapse && saved);
     }
-    setCollapsed(initial);
-    document.querySelector(shellSelector)?.classList.toggle("is-sidebar-collapsed", initial);
+
+    syncForViewport();
+    media.addEventListener("change", syncForViewport);
+    return () => media.removeEventListener("change", syncForViewport);
   }, [shellSelector, storageKey]);
 
   function toggle() {
+    if (!window.matchMedia(LAPTOP_QUERY).matches) return;
     const next = !collapsed;
     setCollapsed(next);
     document.querySelector(shellSelector)?.classList.toggle("is-sidebar-collapsed", next);

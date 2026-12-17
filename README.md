@@ -74,3 +74,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Admin, Tutor, and Student desktop sidebars can collapse to an icon-only rail and expand again. Persist each workspace preference independently in local storage under `bits2bytes-sidebar-admin`, `bits2bytes-sidebar-tutor`, or `bits2bytes-sidebar-student`; keep accessible labels/tooltips and keyboard focus. Compact mobile navigation remains unchanged and does not expose the desktop collapse control.
 - Student dashboard `Progres petualangan` panel has no visible outline in either mode. Keep its translucent surface, readable text, and progress indicator; do not add a border back through mode-specific overrides.
 - UI-only change: do not alter navigation destinations, role permissions, lesson progression, data, Auth/MPIN, or Supabase.
+
+
+## Responsive brand and navigation
+- The Light workspace wordmark uses Bits2Bytes blue; the numeral `2` remains lime. Dark mode uses a white wordmark and white logo asset.
+- Only one logo image variant may be visible at a time: green on Light, white on Dark.
+- Manual sidebar collapse is available only on laptop/desktop viewports (1024px and wider). Tablet widths use an automatic compact icon rail; mobile uses the compact mobile navigation.
+- Sidebar collapse preferences are read and saved only on laptop/desktop viewports.
