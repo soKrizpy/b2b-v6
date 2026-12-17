@@ -120,3 +120,6 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Smoke test kini memverifikasi reset unfinished attempt 1 setelah edit pertama, kemudian memastikan edit berikutnya mereset attempt 2 yang aktif sambil mempertahankan attempt 1 dan snapshot.
 - Migration telah diterapkan ke Supabase bersama `enfqoofluceqrlcjemfu` dengan persetujuan eksplisit owner. Database tersebut juga dipakai Production; perubahan terbatas pada DDL trigger/function, tanpa update massal data.
 - Status CI dan deployment harus diperiksa pada commit Preview terbaru sebelum menyatakan siap. Jangan merge/deploy ke main/Production.
+
+
+- Workflow `.github/workflows/ci.yml` kini secara eksplisit menerapkan migration reset trigger Quiz pada database disposable sebelum operational smoke test. Build Preview sebelumnya dibatalkan sebelum READY agar final Preview cukup satu kali deploy.

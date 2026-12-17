@@ -514,3 +514,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Migration telah diterapkan ke proyek Supabase bersama setelah persetujuan eksplisit pemilik; proyek ini juga dipakai Production. Tidak ada data siswa, Auth, MPIN, secret, atau konfigurasi yang diubah.
 - Smoke test diperkuat untuk membuktikan reset segera pada attempt aktif kedua sekaligus mempertahankan attempt pertama yang telah selesai dan snapshot-nya.
 - E2E Tutor diperbaiki agar memilih kartu Joni yang benar-benar memiliki tautan laporan, bukan kartu informasi proyek tanpa sesi.
+
+
+## 2026-12-17 — Migration smoke menerapkan trigger Quiz
+
+- Workflow `.github/workflows/ci.yml` kini menerapkan migration `20261217132956_lesson_engine_quiz_progress_reset_trigger.sql` pada fixture PostgreSQL disposable sebelum menjalankan `lesson_engine_operational_smoke.sql`.
+- Perubahan ini menutup gap antara schema Supabase bersama dan schema CI yang sebelumnya tidak menjalankan trigger tersebut.
+- Deployment Preview dari commit sebelumnya dibatalkan saat masih BUILDING agar hanya commit final yang memicu deployment Preview berikutnya.
