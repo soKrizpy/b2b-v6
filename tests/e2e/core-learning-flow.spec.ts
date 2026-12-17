@@ -202,6 +202,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     const preflightJoniCard = page
       .locator(".tutor-report-target")
       .filter({ has: page.locator("h2").filter({ hasText: /\bJoni\b/i }) })
+      .filter({ has: page.locator('a[href^="/tutor/reports/"]') })
       .first();
     await expect(preflightJoniCard, "Tutor harus menemukan jadwal/topik aktif milik Joni sebelum E2E belajar").toBeVisible();
     const preflightReportLink = preflightJoniCard.getByRole("link", { name: /Buka Laporan|Lihat \/ Edit Laporan/ });
@@ -373,6 +374,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     const joniCard = page
       .locator(".tutor-report-target")
       .filter({ has: page.locator("h2").filter({ hasText: /\bJoni\b/i }) })
+      .filter({ has: page.locator('a[href^="/tutor/reports/"]') })
       .first();
     await expect(joniCard, "Tutor harus menemukan kartu laporan milik Joni").toBeVisible();
     await expect(joniCard.locator("h2")).toContainText(/\bJoni\b/i);

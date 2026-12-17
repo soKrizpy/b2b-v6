@@ -504,3 +504,13 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Judul area kartu menggunakan "Jelajahi Semua Misi" agar fokus siswa langsung tertuju pada pilihan misi.
 - Kartu mempertahankan nomor misi, status dari server, judul topik, ilustrasi dekoratif, dan CTA sesuai status.
 - Tidak mengubah urutan/ID topik, progres, akses Tutor/Admin, atau Final Boss.
+
+
+## 2026-12-17 — Sinkronisasi migration reset progres Quiz
+
+- Audit menemukan trigger `lesson_engine_reset_stale_quiz_progress` sudah ada pada database bersama, tetapi definisinya belum tercatat dalam migration source repository. Migration baru menyinkronkan definisi tersebut agar database CI yang dibangun dari migration memiliki perilaku yang sama.
+- Saat array `topics.lesson_content.quiz` berubah, trigger mengunci pasangan student/topic menggunakan advisory transaction lock yang sama dengan RPC Quiz, lalu mereset hanya baris feedback progress dengan `completed_at IS NULL`.
+- Baris percobaan selesai, skor, dan snapshot pertanyaan immutable tidak diubah.
+- Migration telah diterapkan ke proyek Supabase bersama setelah persetujuan eksplisit pemilik; proyek ini juga dipakai Production. Tidak ada data siswa, Auth, MPIN, secret, atau konfigurasi yang diubah.
+- Smoke test diperkuat untuk membuktikan reset segera pada attempt aktif kedua sekaligus mempertahankan attempt pertama yang telah selesai dan snapshot-nya.
+- E2E Tutor diperbaiki agar memilih kartu Joni yang benar-benar memiliki tautan laporan, bukan kartu informasi proyek tanpa sesi.

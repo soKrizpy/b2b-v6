@@ -110,3 +110,13 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Kept each card's topic title, mission number, state badge, decorative artwork, and action label.
 - Updated component regression coverage to guard against reintroducing repeated module labels.
 - Presentation-only; no topic data, APIs, progress rules, access rules, database, Auth, or deployment configuration changed.
+
+
+## 2026-12-17 — Quiz progress trigger dan Tutor report E2E
+
+- Akar masalah E2E Tutor: daftar evaluasi dapat berisi kartu proyek tanpa sesi/tautan laporan. Selector test kini mensyaratkan kartu Joni memiliki tautan `/tutor/reports/` sebelum mengambil meeting/student ID.
+- Akar masalah migration smoke: database bersama sudah memiliki trigger `lesson_engine_reset_stale_quiz_progress`, tetapi definisi trigger belum disertakan dalam migration source repository. Migration source kini mencatat trigger/function tersebut agar environment CI baru mereproduksi perilaku yang sama.
+- Trigger membandingkan `old.lesson_content -> 'quiz'` dengan versi baru, mengunci setiap student/topic yang memiliki progress belum selesai, lalu mereset indeks, jawaban, dan feedback unfinished. Progress completed serta snapshot tidak tersentuh.
+- Smoke test kini memverifikasi reset unfinished attempt 1 setelah edit pertama, kemudian memastikan edit berikutnya mereset attempt 2 yang aktif sambil mempertahankan attempt 1 dan snapshot.
+- Migration telah diterapkan ke Supabase bersama `enfqoofluceqrlcjemfu` dengan persetujuan eksplisit owner. Database tersebut juga dipakai Production; perubahan terbatas pada DDL trigger/function, tanpa update massal data.
+- Status CI dan deployment harus diperiksa pada commit Preview terbaru sebelum menyatakan siap. Jangan merge/deploy ke main/Production.

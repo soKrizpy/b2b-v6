@@ -94,3 +94,10 @@ Sertakan juga branch, commit SHA, file yang diubah, link GitHub Actions, kegagal
 - Ambil meeting ID dan student ID dari tautan laporan Joni yang sudah ditampilkan aplikasi; minta endpoint Tutor merilis topik dengan `studentId` Joni saja.
 - Jangan memakai aksi batch `allStudents: true` pada test karena dapat membuka topik untuk siswa lain dalam kelas yang sama.
 - Jika kartu Joni tidak tersedia atau release ditolak karena meeting/topik/enrollment tidak valid, hentikan test dengan pesan prasyarat yang jelas. Jangan membuat jadwal, mengubah enrollment, atau mengubah data siswa lain untuk memaksa test lulus.
+
+
+## Selector laporan Tutor untuk data campuran
+
+- Daftar evaluasi Tutor dapat memuat kartu sesi (memiliki tautan laporan) dan kartu informasi proyek (tidak memiliki sesi/tautan laporan).
+- E2E yang membutuhkan laporan harus memilih kartu siswa yang memuat tautan `/tutor/reports/{meetingId}/{studentId}`, bukan kartu pertama yang hanya cocok dengan nama siswa.
+- Jika tidak ada kartu yang memiliki tautan laporan, test harus gagal dengan pesan prasyarat yang jelas; jangan mengubah UI atau menyamarkan kegagalan sebagai keberhasilan.
