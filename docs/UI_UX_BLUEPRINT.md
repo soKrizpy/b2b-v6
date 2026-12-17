@@ -227,3 +227,14 @@ Nilai data yang disimpan (misalnya status "Quiz tersedia" atau kunci kriteria `p
 - Each card presents module + topic number, semantic state, topic title, concise learning summary, and a state-aware action label.
 - Responsive layout: 3 columns on desktop, 2 on tablet, 1 on mobile. Preserve existing Light/Dark tokens, contrast, keyboard focus, and reduced-motion behavior.
 - This is presentation only. Preserve topic IDs/order, server-derived status, explicit Tutor/Admin release, revisitable completed topics, student progress, and Final Boss gate. Do not add fake topic content or new backend/database fields to enrich the cards.
+
+
+## 2026-12-17 — Student child-first adventure experience
+
+- Student Home and Quest Map should feel like a welcoming coding adventure for early-primary learners, not an administrative course dashboard.
+- Use short, encouraging Indonesian copy, one clear next action, large touch-friendly controls, distinct decorative SVG artwork for each of the 16 topic cards, and clear server-derived states.
+- Quest Map removes duplicated module overview content. The module selector remains available only when more than one enrollment exists; paused-module behavior and server-owned access rules remain intact.
+- The current mission is visually emphasized. Completed topics remain revisitable; locked topics remain non-interactive; Final Boss remains server-gated.
+- Do not invent topic descriptions or change curriculum content. Topic artwork is decorative and mapped by the existing 1–16 display order.
+- Preserve Light/Dark mode, brand, semantic color tokens, focus visibility, 48px touch targets, and reduced-motion support.
+- This is a presentation-only change: no API, server data contract, database, Auth, role, permission, progress, or deployment configuration changes.

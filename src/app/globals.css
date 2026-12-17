@@ -5184,3 +5184,116 @@ html[data-mode] :is(.admin-content, .tutor-content, .student-content) :is(
     padding: 4px 2px;
   }
 }
+
+
+/* Student child-first adventure refresh — presentation only. */
+.quest-map-page { max-width:1160px; padding-top:18px !important; }
+.quest-map-header { align-items:center; margin-bottom:22px; padding:clamp(18px,3vw,28px); border:1px solid var(--palette-border); border-radius:26px; background:linear-gradient(115deg,color-mix(in srgb,var(--palette-primary) 10%,var(--palette-surface)),var(--palette-surface)); box-shadow:0 8px 24px rgba(15,23,42,.045); }
+.quest-map-header .mpin-eyebrow { margin:0 0 8px; color:var(--palette-primary); font-size:11px; font-weight:900; letter-spacing:.12em; }
+.quest-map-header h1 { margin:0 0 8px; color:var(--palette-text); font-size:clamp(28px,4vw,40px); line-height:1.12; letter-spacing:-.04em; }
+.quest-map-header p:not(.mpin-eyebrow) { max-width:560px; margin:0; color:var(--palette-text-muted); font-size:15px; line-height:1.55; }
+.quest-map-header-sticker { display:grid; width:84px; height:84px; flex:0 0 84px; place-items:center; border-radius:24px; background:color-mix(in srgb,var(--palette-primary) 12%,var(--palette-surface)); color:var(--palette-primary); transform:rotate(7deg); }
+.quest-map-header-sticker svg { width:68px; height:68px; }
+.quest-map-content { margin-top:0; }
+.quest-map-panel-adventure { gap:20px; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; }
+.quest-map-panel-adventure .quest-map-panel-top { align-items:center; }
+.quest-map-panel-adventure .quest-map-panel-top h2 { margin:2px 0 6px; color:var(--palette-text); font-size:clamp(23px,3vw,30px); }
+.quest-map-panel-adventure .quest-map-panel-top p:not(.mpin-eyebrow) { max-width:600px; color:var(--palette-text-muted); font-size:14px; opacity:1; }
+.quest-map-panel-adventure .quest-map-panel-top .mpin-eyebrow { margin:0 0 6px; color:var(--palette-primary); font-size:10px; font-weight:900; letter-spacing:.12em; }
+.quest-map-panel-adventure .quest-map-module-picker { width:min(100%,280px); }
+.quest-adventure-progress { display:grid; gap:11px; padding:17px 20px; border:1px solid var(--palette-border); border-radius:20px; background:var(--palette-surface); box-shadow:0 5px 18px rgba(15,23,42,.04); }
+.quest-adventure-progress-top,.quest-adventure-progress-bottom { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.quest-adventure-progress-top > div { display:grid; gap:4px; }
+.quest-adventure-progress-kicker { color:var(--palette-text-muted); font-size:10px; font-weight:900; letter-spacing:.12em; }
+.quest-adventure-progress-top strong { color:var(--palette-text); font-size:16px; }
+.quest-adventure-progress-percent { color:var(--palette-primary); font-size:26px; font-weight:900; font-variant-numeric:tabular-nums; }
+.quest-adventure-progress-track { height:12px; overflow:hidden; border-radius:99px; background:color-mix(in srgb,var(--palette-primary) 12%,var(--palette-surface-muted)); }
+.quest-adventure-progress-track span { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,var(--palette-primary),var(--palette-secondary)); transition:width .3s ease; }
+.quest-adventure-progress-bottom small { color:var(--palette-text-muted); font-size:12px; font-weight:700; }
+.quest-topic-list-heading { align-items:center; margin:8px 0 0; }
+.quest-topic-list-heading .mpin-eyebrow { margin:0 0 5px; color:var(--palette-primary); font-size:10px; font-weight:900; letter-spacing:.12em; }
+.quest-topic-list-heading h3 { font-size:21px; }
+.quest-topic-list-heading > div:first-child > p:last-child { color:var(--palette-text-muted); opacity:1; font-size:13px; }
+.quest-topic-count { display:inline-flex; min-height:34px; align-items:center; padding:0 12px; border:1px solid var(--palette-border); border-radius:999px; background:var(--palette-surface); color:var(--palette-text-muted); font-size:10px; font-weight:900; letter-spacing:.08em; }
+.quest-topic-card-grid { grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
+.quest-topic-card { min-height:224px; gap:15px; padding:17px; border:1px solid var(--palette-border); border-radius:22px; background:var(--palette-surface); box-shadow:0 6px 18px rgba(15,23,42,.045); }
+.quest-topic-card-top { align-items:center; }
+.quest-topic-card-kicker { color:var(--palette-text-muted); opacity:1; font-size:10px; letter-spacing:.12em; }
+.quest-topic-card-status { display:inline-flex; min-height:29px; align-items:center; justify-content:center; max-width:none; padding:5px 10px; font-size:11px; }
+.quest-topic-card-main { align-items:center; gap:14px; }
+.quest-topic-card-art { display:grid; width:72px; height:72px; flex:0 0 72px; place-items:center; border-radius:21px; background:color-mix(in srgb,var(--palette-primary) 13%,var(--palette-surface)); color:var(--palette-primary); }
+.quest-topic-card-art svg { display:block; width:60px; height:60px; }
+.quest-topic-card-art[data-topic-art="1"],.quest-topic-card-art[data-topic-art="5"],.quest-topic-card-art[data-topic-art="9"],.quest-topic-card-art[data-topic-art="13"] { background:color-mix(in srgb,var(--palette-secondary) 15%,var(--palette-surface)); color:var(--palette-secondary); }
+.quest-topic-card-art[data-topic-art="2"],.quest-topic-card-art[data-topic-art="6"],.quest-topic-card-art[data-topic-art="10"],.quest-topic-card-art[data-topic-art="14"] { background:color-mix(in srgb,var(--palette-tertiary) 17%,var(--palette-surface)); color:var(--palette-tertiary); }
+.quest-topic-card-art[data-topic-art="3"],.quest-topic-card-art[data-topic-art="7"],.quest-topic-card-art[data-topic-art="11"],.quest-topic-card-art[data-topic-art="15"] { background:color-mix(in srgb,var(--palette-primary) 9%,color-mix(in srgb,var(--palette-secondary) 9%,var(--palette-surface))); color:var(--palette-primary); }
+.quest-topic-card-copy { gap:6px; }
+.quest-topic-card-copy strong { color:var(--palette-text); font-size:17px; line-height:1.3; letter-spacing:-.02em; }
+.quest-topic-card-copy small { color:var(--palette-text-muted); opacity:1; font-size:11px; font-weight:700; }
+.quest-topic-card-footer { padding-top:13px; }
+.quest-topic-card-footer strong { color:var(--palette-primary); font-size:13px; }
+.quest-topic-card-arrow { display:grid; width:32px; height:32px; place-items:center; border-radius:50%; background:color-mix(in srgb,var(--palette-primary) 11%,var(--palette-surface)); color:var(--palette-primary); }
+.quest-topic-card-current { border:2px solid var(--palette-primary); background:color-mix(in srgb,var(--palette-primary) 5%,var(--palette-surface)); box-shadow:0 8px 22px color-mix(in srgb,var(--palette-primary) 12%,transparent); }
+.quest-topic-card-current .quest-topic-card-kicker::after { content:" · MISI BERIKUTNYA"; color:var(--palette-primary); }
+.quest-topic-card-completed .quest-topic-card-art { background:var(--v6-color-success-soft,var(--palette-surface-muted)); color:var(--v6-color-success-text,var(--palette-primary)); }
+.quest-topic-card-locked { background:color-mix(in srgb,var(--palette-surface) 70%,var(--palette-canvas)); }
+.quest-topic-card-locked .quest-topic-card-art { opacity:.5; filter:grayscale(.45); }
+.quest-topic-card-locked .quest-topic-card-copy { opacity:.72; }
+.quest-topic-card-locked .quest-topic-card-footer { border-top-style:dashed; }
+.quest-topic-card:focus-visible { outline:3px solid var(--palette-primary); outline-offset:4px; }
+.quest-final-boss-card { gap:16px; margin-top:8px; padding:20px; border-radius:22px; background:color-mix(in srgb,var(--palette-tertiary) 12%,var(--palette-surface)); border-color:color-mix(in srgb,var(--palette-tertiary) 38%,var(--palette-border)); }
+.quest-final-boss-card > span { display:grid; width:52px; height:52px; flex:0 0 52px; place-items:center; border-radius:17px; background:color-mix(in srgb,var(--palette-tertiary) 18%,var(--palette-surface)); }
+.quest-final-boss-card strong { font-size:17px; }
+.quest-final-boss-card small { color:var(--palette-text-muted); opacity:1; font-size:13px; }
+.quest-final-boss-card a { display:inline-flex; min-height:44px; align-items:center; gap:7px; padding:0 14px; border-radius:999px; background:var(--palette-primary); color:var(--palette-on-primary,#fff); font-weight:850; }
+.student-dashboard-actions { display:flex; flex-wrap:wrap; gap:10px; }
+.student-dashboard-secondary { display:inline-flex; min-height:48px; align-items:center; justify-content:center; padding:0 18px; border:1px solid rgba(255,255,255,.62); border-radius:999px; background:rgba(15,23,42,.12); color:inherit; font-size:14px; font-weight:850; text-decoration:none; }
+.student-dashboard-hero { border-radius:26px; box-shadow:0 14px 30px rgba(15,23,42,.08); }
+.student-dashboard-progress { border-radius:18px; }
+.student-hero-companion { display:block; width:112px; height:112px; flex-basis:112px; }
+.student-hero-companion-wrap { gap:20px; }
+.student-dashboard-kicker { letter-spacing:.12em; }
+.student-upcoming { gap:16px; margin-top:28px; }
+.student-upcoming-heading h2 { font-size:clamp(22px,2.7vw,28px); }
+.student-upcoming-card { border-radius:19px; padding:18px; }
+@media(max-width:960px) { .student-hero-companion { width:88px; height:88px; flex-basis:88px; } }
+@media(max-width:760px) {
+  .quest-map-header { align-items:flex-start; padding:19px; border-radius:21px; }
+  .quest-map-header-sticker { width:62px; height:62px; flex-basis:62px; border-radius:18px; }
+  .quest-map-header-sticker svg { width:52px; height:52px; }
+  .quest-map-panel-adventure .quest-map-panel-top { align-items:stretch; }
+  .quest-map-panel-adventure .quest-map-module-picker { width:100%; }
+  .quest-adventure-progress { padding:15px; border-radius:17px; }
+  .quest-topic-card-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  .quest-topic-card { min-height:218px; padding:14px; border-radius:18px; }
+  .quest-topic-card-main { align-items:flex-start; flex-direction:column; gap:10px; }
+  .quest-topic-card-art { width:60px; height:60px; flex-basis:60px; border-radius:17px; }
+  .quest-topic-card-art svg { width:50px; height:50px; }
+  .quest-topic-card-copy strong { font-size:15px; }
+  .quest-topic-card-copy small { font-size:10px; }
+  .quest-topic-card-status { padding-inline:8px; font-size:10px; }
+  .quest-final-boss-card { align-items:flex-start; flex-wrap:wrap; }
+  .quest-final-boss-card a { margin-left:68px; }
+  .student-dashboard-actions { align-items:stretch; }
+}
+@media(max-width:520px) {
+  .student-dashboard { width:min(100% - 24px,1040px); padding-top:18px; }
+  .student-dashboard-hero { gap:16px; padding:18px; }
+  .student-hero-companion-wrap { align-items:flex-start; gap:12px; }
+  .student-hero-companion { width:66px; height:66px; flex-basis:66px; }
+  .student-dashboard-actions { display:grid; grid-template-columns:1fr; }
+  .student-dashboard-actions a { width:100%; }
+  .quest-map-page { padding:14px 0 24px !important; }
+  .quest-topic-card-grid { grid-template-columns:1fr; gap:11px; }
+  .quest-topic-card { min-height:164px; }
+  .quest-topic-card-main { align-items:center; flex-direction:row; gap:13px; }
+  .quest-topic-card-art { width:64px; height:64px; flex-basis:64px; }
+  .quest-topic-card-art svg { width:54px; height:54px; }
+  .quest-topic-card-copy strong { font-size:16px; }
+  .quest-topic-card-status { font-size:11px; }
+  .quest-adventure-progress-bottom { align-items:flex-start; flex-direction:column; gap:4px; }
+  .quest-topic-list-heading { align-items:flex-start; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .quest-adventure-progress-track span,.quest-topic-card { transition:none; }
+  .quest-topic-card:hover { transform:none; }
+}

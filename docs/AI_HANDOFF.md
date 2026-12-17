@@ -90,3 +90,14 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Student progress stores one selected option key (A or B) in the existing `check_answers` array column. The progress API validates exactly one allowed key; existing legacy three-text-answer records remain readable and can be refreshed when the stage is revisited.
 - Questions are source-controlled in `src/lib/lesson-engine/check-questions.ts` for the 16 database topic order positions. No Supabase data/schema/migration or student record was changed as part of this implementation.
 - Added question-structure unit tests and updated the authenticated learning-flow E2E selector. Exact commit CI/E2E must be checked before acceptance.
+
+
+## 2026-12-17 — Student child-first UI refresh (Preview)
+
+- Started a presentation-only redesign of Student Home and Quest Map for Scratch Beginner's early-primary audience.
+- Quest Map now uses short mission-oriented copy, topic-specific decorative SVG artwork, a clearer adventure progress panel, and a highlighted next mission.
+- Removed the duplicated ModuleEnrollmentPanel from the Quest Map page; the multi-module selector remains available when a student has more than one enrollment. No module data or enrollment logic changed.
+- Student Home now has an explicit action to continue/start the adventure, while the scheduled class join action remains unchanged.
+- Topic IDs/order, server-derived state, tutor/admin release, completed-topic revisits, and Final Boss gate are preserved.
+- No backend/API/Supabase/Auth/MPIN/secrets/CI/Vercel settings or Production/main changes.
+- Verify the exact Preview commit with typecheck, unit tests, build, authenticated E2E, and desktop/mobile screenshots before acceptance.

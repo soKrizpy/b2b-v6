@@ -486,3 +486,13 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Status, link, topic ID, urutan, progres, Tutor/Admin release, serta Final Boss gate tetap berasal dari kontrak dan data yang sudah ada. Topik terkunci tetap non-interaktif; topik yang sudah terbuka/selesai tetap dapat dikunjungi sesuai aturan.
 - Ringkasan kartu bersifat presentasional karena kontrak data Quest Map saat ini hanya menyediakan judul dan status; tidak menambah query, API, database field, atau konten kurikulum.
 - Scope: UI Student `/student/lessons` di branch preview. Tidak ada perubahan Supabase, Auth/MPIN, backend, data, main, atau Production.
+
+
+## 2026-12-17 — Student UI diarahkan menjadi petualangan ramah anak
+
+- Keputusan desain: Student Home dan Quest Map harus lebih sederhana, hangat, dan berorientasi aksi untuk siswa kelas kecil, termasuk kelas 1 SD.
+- Quest Map menampilkan kartu misi dengan ilustrasi SVG dekoratif yang berbeda menurut urutan topik, status yang jelas, dan penekanan visual pada misi berikutnya.
+- Panel daftar modul yang mengulang informasi Quest Map dihapus dari halaman. Pemilih modul tetap muncul bila siswa memiliki lebih dari satu enrollment; status modul jeda tetap dihormati.
+- Beranda siswa menampilkan tindakan utama untuk mulai/melanjutkan petualangan. Tombol Masuk Kelas tetap memakai meeting link dan aturan akses yang sama.
+- Tidak mengubah konten kurikulum, urutan/ID topik, data progres, status release tutor/admin, aturan Quiz, atau Final Boss.
+- UI-only; tidak ada perubahan backend/API/Supabase/Auth/MPIN/secrets/infrastruktur.

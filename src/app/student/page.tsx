@@ -6,7 +6,6 @@ import { getActiveStudentModule } from "@/lib/student/enrolled-modules";
 import { summarizeStudentDashboard } from "@/lib/student/dashboard";
 import { getStudentUpcomingMeetings } from "@/lib/student/upcoming-meetings";
 import { ProgressBar } from "@/components/ui";
-import { logPerf } from "@/lib/perf-log";
 import UpcomingMeetingCard from "@/components/student/upcoming-meeting-card";
 import { getMeetingAccessState } from "@/lib/student/meeting-access";
 import { StudentHeroCompanionSvg, StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
@@ -64,49 +63,46 @@ export default async function StudentHomePage() {
         <div className="student-hero-companion-wrap">
           <StudentHeroCompanionSvg />
           <div className="student-hero-copy-block">
-            <p className="student-dashboard-kicker">BITS2BYTES · AREA SISWA</p>
+            <p className="student-dashboard-kicker">PETUALANGAN CODING</p>
             <h1 id="student-dashboard-title">Halo, {student?.full_name?.trim() || "Siswa"}!</h1>
-            <p>Siap melanjutkan petualangan coding-mu hari ini?</p>
-            {primaryMeeting ? (
-              <a className="student-dashboard-primary" href={primaryMeeting.linkUrl!} target="_blank" rel="noopener noreferrer">
-                Masuk Kelas
-              </a>
-            ) : null}
+            <p>Siap membuat game dan animasi keren hari ini?</p>
+            <div className="student-dashboard-actions">
+              {primaryMeeting ? (
+                <a className="student-dashboard-primary" href={primaryMeeting.linkUrl!} target="_blank" rel="noopener noreferrer">Masuk Kelas</a>
+              ) : (
+                <a className="student-dashboard-primary" href="/student/lessons">
+                  {summary.completedTopics > 0 ? "Lanjutkan Petualangan" : "Mulai Petualangan"}
+                </a>
+              )}
+              {primaryMeeting ? <a className="student-dashboard-secondary" href="/student/lessons">Lihat Misi</a> : null}
+            </div>
           </div>
         </div>
         <div className="student-dashboard-progress">
-          <span className="student-dashboard-progress-label">Progres kamu</span>
+          <span className="student-dashboard-progress-label">Progres petualangan</span>
           <strong>{summary.progressPercent}%</strong>
-          <ProgressBar
-            value={summary.progressPercent}
-            label="Progres topik selesai"
-            showValueText={false}
-          />
-          <small>
-            {summary.completedTopics} dari {summary.totalTopics} topik selesai
-          </small>
+          <ProgressBar value={summary.progressPercent} label="Progres topik selesai" showValueText={false} />
+          <small>{summary.completedTopics} dari {summary.totalTopics} misi selesai</small>
         </div>
       </section>
 
       <section className="student-upcoming" aria-labelledby="student-upcoming-title">
         <div className="student-upcoming-heading">
           <div>
-            <p className="mpin-eyebrow student-section-label">Jadwal belajar</p>
-            <h2 id="student-upcoming-title">Jadwal Mendatang</h2>
+            <p className="mpin-eyebrow student-section-label">WAKTU BELAJAR</p>
+            <h2 id="student-upcoming-title">Kelas Berikutnya</h2>
           </div>
           <span className="student-upcoming-count">{upcomingMeetings.length} jadwal terdekat</span>
         </div>
-
         {upcomingMeetings.length ? (
           <div className="student-upcoming-grid">
-            {upcomingMeetings.map((meeting) => (
-              <UpcomingMeetingCard key={meeting.id} meeting={meeting} isPrimaryJoinTarget={meeting.id === primaryMeeting?.id} />
-            ))}
+            {upcomingMeetings.map((meeting) => <UpcomingMeetingCard key={meeting.id} meeting={meeting} isPrimaryJoinTarget={meeting.id === primaryMeeting?.id} />)}
           </div>
         ) : (
           <div className="student-upcoming-empty studio-empty-state">
             <StudioEmptyIllustration variant="schedule" />
-            <p>Belum ada jadwal kelas dalam waktu dekat. Jadwal baru akan muncul di sini.</p>
+            <strong>Belum ada kelas terjadwal</strong>
+            <p>Kalau jadwal kelas sudah dibuat, kamu bisa melihatnya di sini.</p>
           </div>
         )}
       </section>
