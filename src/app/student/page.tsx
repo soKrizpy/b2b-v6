@@ -9,6 +9,7 @@ import { ProgressBar } from "@/components/ui";
 import UpcomingMeetingCard from "@/components/student/upcoming-meeting-card";
 import { getMeetingAccessState } from "@/lib/student/meeting-access";
 import { StudentHeroCompanionSvg, StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
+import { logPerf } from "@/lib/perf-log";
 
 export const dynamic = "force-dynamic";
 
@@ -101,7 +102,7 @@ export default async function StudentHomePage() {
         ) : (
           <div className="student-upcoming-empty studio-empty-state">
             <StudioEmptyIllustration variant="schedule" />
-            <strong>Belum ada kelas terjadwal</strong>
+            <strong>Belum ada jadwal kelas dalam waktu dekat</strong>
             <p>Kalau jadwal kelas sudah dibuat, kamu bisa melihatnya di sini.</p>
           </div>
         )}

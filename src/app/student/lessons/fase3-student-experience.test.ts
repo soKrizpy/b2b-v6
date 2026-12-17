@@ -174,7 +174,7 @@ describe("Fase 3 student learning flow", () => {
     ];
 
     const mapHtml = renderToStaticMarkup(createElement(QuestMapPanel, { modules, questNodes: nodes, finalBossUnlocked: false }));
-    expect(mapHtml).toContain("16 topik pembelajaran");
+    expect(mapHtml).toContain("16 misi seru untuk kamu selesaikan");
     expect(mapHtml).toContain('href="/student/lessons/100"');
     expect(mapHtml).toContain('aria-label="Topik 3: Pulau 3, Terkunci" aria-disabled="true"');
     expect(mapHtml).not.toContain('href="/student/lessons/102"');

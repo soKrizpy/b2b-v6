@@ -121,7 +121,7 @@ describe("Student dashboard upcoming schedule", () => {
     ]);
     const html = renderToStaticMarkup(await StudentHomePage());
 
-    expect(html).toContain("Jadwal Mendatang");
+    expect(html).toContain("Kelas Berikutnya");
     expect(html).toContain("Scratch: Animasi");
     expect(html).toContain("Scratch: Variabel");
     expect(html).toContain("Scratch: Kondisi");
@@ -169,7 +169,7 @@ describe("Student dashboard upcoming schedule", () => {
     });
 
     const html = renderToStaticMarkup(await StudentHomePage());
-    expect(html).toContain("Jadwal Mendatang");
+    expect(html).toContain("Kelas Berikutnya");
     expect(html).not.toContain("LANGKAH BERIKUTNYA");
     expect(html).not.toContain("Jelajahi Peta Petualangan");
     expect(html).not.toContain("Lanjutkan Topik: Kartu Digital");
