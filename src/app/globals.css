@@ -4589,7 +4589,6 @@ html[data-mode] .v6-auth-brandbar .workspace-theme-mode-button,
     min-width:max-content !important;
   }
   .student-topbar-identity > .student-mobile-brand img {
-    display:block !important;
     visibility:visible !important;
     width:30px !important;
     height:30px !important;
@@ -4603,7 +4602,7 @@ html[data-mode] .v6-auth-brandbar .workspace-theme-mode-button,
     opacity:1 !important;
   }
   .student-topbar-identity > .student-mobile-brand strong {
-    color:var(--palette-text) !important;
+    color:#142B4F !important;
     font-size:16px !important;
     line-height:1.2 !important;
     white-space:nowrap !important;
@@ -5391,3 +5390,22 @@ html[data-mode="dark"] :is(.admin-brand strong,.tutor-brand strong,.student-bran
 
 /* Manual collapse is hidden on every non-laptop viewport, including small tablets. */
 @media (max-width:1023px) { .workspace-sidebar-toggle { display:none !important; } }
+
+
+/* Final brand correction: mode-specific logo visibility and exact Light wordmark colors. */
+.workspace-brand-logo--light { display:block !important; }
+.workspace-brand-logo--dark { display:none !important; }
+html[data-mode="dark"] .workspace-brand-logo--light { display:none !important; }
+html[data-mode="dark"] .workspace-brand-logo--dark { display:block !important; }
+html:not([data-mode="dark"]) .student-brand strong,
+html:not([data-mode="dark"]) .admin-brand strong,
+html:not([data-mode="dark"]) .tutor-brand strong {
+  color:#142B4F !important;
+  -webkit-text-fill-color:#142B4F !important;
+}
+html:not([data-mode="dark"]) .student-brand .student-brand-accent,
+html:not([data-mode="dark"]) .admin-brand .site-brand-accent,
+html:not([data-mode="dark"]) .tutor-brand .site-brand-accent {
+  color:#84CC16 !important;
+  -webkit-text-fill-color:#84CC16 !important;
+}
