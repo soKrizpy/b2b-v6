@@ -66,7 +66,7 @@ describe("Student dashboard server-page authorization", () => {
     mocks.getActiveStudentModule.mockResolvedValue(null);
     const html = renderToStaticMarkup(await StudentHomePage());
     expect(mocks.getBeginToScratchTopicList).not.toHaveBeenCalled();
-    expect(html).toContain("0 dari 0 topik selesai");
+    expect(html).toContain("0 dari 0 misi selesai");
   });
 
   it("loads progress for the student's active enrolled module when it is not module 11", async () => {
