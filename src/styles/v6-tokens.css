@@ -43,9 +43,9 @@ html[data-theme="light"] {
 
   /* Light mode — Blue primary, Teal secondary, Gold achievement */
   --v6-color-bg:#F6F8F5; --v6-color-surface:#FFFFFF; --v6-color-surface-muted:#EEF3EC;
-  --v6-color-text:#18211D; --v6-color-text-muted:#66736C;
+  --v6-color-text:#18211D; --v6-color-text-muted:#5E6B64;
   --v6-color-border:#DCE4DE; --v6-color-border-strong:#C5D1C8; --v6-color-focus-ring:#1677E8;
-  --v6-color-primary:#1677E8; --v6-color-primary-hover:#0F5FC4; --v6-color-primary-active:#124EA3;
+  --v6-color-primary:#1677E8; --v6-color-primary-btn:#1573E2; --v6-color-primary-hover:#0F5FC4; --v6-color-primary-active:#124EA3;
   --v6-color-on-primary:#FFFFFF; --v6-color-primary-soft:#E8F1FF; --v6-color-primary-text:#125FC0;
   --v6-color-secondary:#087F78; --v6-color-secondary-hover:#06665F; --v6-color-secondary-active:#075E59;
   --v6-color-on-secondary:#FFFFFF; --v6-color-secondary-soft:#D9F3EF; --v6-color-secondary-text:#075E59;
@@ -66,7 +66,7 @@ html[data-theme="dark"] {
   --v6-color-bg:#070A09; --v6-color-surface:#10161A; --v6-color-surface-muted:#1A2220;
   --v6-color-text:#F5F7F6; --v6-color-text-muted:#9AA7A2;
   --v6-color-border:rgba(195,207,233,.16); --v6-color-border-strong:rgba(195,207,233,.28); --v6-color-focus-ring:#B7E432;
-  --v6-color-primary:#B7E432; --v6-color-primary-hover:#D4F56A; --v6-color-primary-active:#A3CB24;
+  --v6-color-primary:#B7E432; --v6-color-primary-btn:#B7E432; --v6-color-primary-hover:#D4F56A; --v6-color-primary-active:#A3CB24;
   --v6-color-on-primary:#0A0F0C; --v6-color-primary-soft:rgba(183,228,50,.12); --v6-color-primary-text:#B7E432;
   --v6-color-secondary:#31D3C4; --v6-color-secondary-hover:#6EE7DC; --v6-color-secondary-active:#22B8AA;
   --v6-color-on-secondary:#070A09; --v6-color-secondary-soft:rgba(49,211,196,.12); --v6-color-secondary-text:#6EE7DC;
@@ -140,7 +140,7 @@ html[data-theme="dark"] {
 }
 
 .v6-btn--primary {
-  background-color: var(--v6-color-primary);
+  background-color: var(--v6-color-primary-btn, var(--v6-color-primary));
   color: var(--v6-color-on-primary);
   box-shadow: var(--v6-shadow-sm);
 }

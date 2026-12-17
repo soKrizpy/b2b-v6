@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { QUIZ_MAX_ATTEMPTS, QUIZ_QUESTION_COUNT } from "@/lib/constants/curriculum";
+import { MissionCelebration } from "@/components/ui/studio-illustrations";
 
 type Question = { id: number; question: string; options: string[] };
 type Attempt = { attemptNumber: number; score: number; submittedAt: string };
@@ -143,19 +144,19 @@ export default function QuizRunner({
 
   const panel: React.CSSProperties = {
     padding: 20,
-    border: "1px solid var(--border, #e5e7eb)",
+    border: "1px solid var(--v6-color-border, var(--border, #e5e7eb))",
     borderRadius: 16,
-    background: "var(--card, #fff)",
+    background: "var(--v6-color-surface, var(--card, #fff))",
   };
   const button: React.CSSProperties = {
     padding: "12px 16px",
     minHeight: 48,
     minWidth: 48,
-    border: "1px solid var(--border, #d1d5db)",
+    border: "1px solid var(--v6-color-border-strong, var(--border, #d1d5db))",
     borderRadius: 14,
     cursor: "pointer",
-    background: "var(--card, #fff)",
-    color: "inherit",
+    background: "var(--v6-color-surface, var(--card, #fff))",
+    color: "var(--v6-color-text, inherit)",
     fontWeight: 700,
   };
 
@@ -167,7 +168,7 @@ export default function QuizRunner({
       <header className="student-quiz-header">
         <p className="mpin-eyebrow">BITS2BYTES · KUIS RESMI</p>
         <h1 style={{ fontSize: 28, margin: "6px 0" }}>{topic.title}</h1>
-        <p style={{ opacity: 0.78 }}>
+        <p style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>
           {QUIZ_QUESTION_COUNT} pertanyaan · Satu per satu · Maksimal {QUIZ_MAX_ATTEMPTS} kesempatan.
         </p>
       </header>
@@ -198,6 +199,10 @@ export default function QuizRunner({
 
       {result ? (
         <section className="student-quiz-panel" style={panel}>
+          <MissionCelebration
+            title={result.score >= 80 ? "Luar Biasa! Kuis Tuntas dengan Gemilang" : "Hebat! Kamu Berhasil Menyelesaikan Kuis"}
+            subtitle={`Skor percobaan ${result.attemptNumber}: ${result.score}/100 · Nilai terbaik: ${bestScore}/100`}
+          />
           <p className="mpin-eyebrow">HASIL PERCOBAAN {result.attemptNumber}</p>
           <h2 style={{ fontSize: 32, margin: "6px 0" }}>{result.score}/100</h2>
           <p>
@@ -284,8 +289,8 @@ export default function QuizRunner({
             style={{
               ...button,
               marginTop: 12,
-              background: "var(--v6-color-primary, #1d4ed8)",
-              color: "white",
+              background: "var(--v6-color-primary-btn, #1573E2)",
+              color: "var(--v6-color-on-primary, #ffffff)",
               border: 0,
             }}
             disabled={busy}
@@ -356,8 +361,8 @@ export default function QuizRunner({
             style={{
               ...button,
               marginTop: 18,
-              background: "var(--v6-color-primary, #1d4ed8)",
-              color: "white",
+              background: "var(--v6-color-primary-btn, #1573E2)",
+              color: "var(--v6-color-on-primary, #ffffff)",
               border: 0,
             }}
             disabled={selectedAnswer === null || busy}

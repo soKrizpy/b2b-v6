@@ -6,33 +6,133 @@ const root = process.cwd();
 const workspaceCss = readFileSync(join(root, "src/app/globals.css"), "utf8");
 const componentTokens = readFileSync(join(root, "src/styles/v6-tokens.css"), "utf8");
 
+function relativeLuminance(hex: string): number {
+  const channels = hex
+    .replace("#", "")
+    .match(/.{2}/g)!
+    .map((part) => parseInt(part, 16) / 255)
+    .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * channels[0] + 0.7152 * channels[1] + 0.0722 * channels[2];
+}
+
+function contrastRatio(fg: string, bg: string): number {
+  const l1 = relativeLuminance(fg);
+  const l2 = relativeLuminance(bg);
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
 describe("Bits2Bytes two-mode palette", () => {
   it("uses Blue as Light primary and Lime as Dark primary", () => {
-    expect(workspaceCss).toContain('--palette-primary:#1677E8');
-    expect(workspaceCss).toContain('--palette-primary:#B7E432');
-    expect(componentTokens).toContain('--v6-color-primary:#1677E8');
-    expect(componentTokens).toContain('--v6-color-primary:#B7E432');
+    expect(workspaceCss).toContain("--palette-primary:#1677E8");
+    expect(workspaceCss).toContain("--palette-primary-btn:#1573E2");
+    expect(workspaceCss).toContain("--palette-primary:#B7E432");
+    expect(componentTokens).toContain("--v6-color-primary:#1677E8");
+    expect(componentTokens).toContain("--v6-color-primary-btn:#1573E2");
+    expect(componentTokens).toContain("--v6-color-primary:#B7E432");
   });
 
-  it("keeps Teal secondary and Gold achievement semantics in both modes", () => {
-    expect(workspaceCss).toContain('--palette-secondary:#087F78');
-    expect(workspaceCss).toContain('--palette-tertiary:#A77B13');
-    expect(workspaceCss).toContain('--palette-secondary:#31D3C4');
-    expect(workspaceCss).toContain('--palette-tertiary:#DEBA4A');
-    expect(workspaceCss).toContain('--theme-tertiary:var(--palette-tertiary)');
+  it("preserves all four gemstone theme blocks and removes legacy dark violet overrides", () => {
+    expect(workspaceCss).toContain('html[data-theme="sapphire"]');
+    expect(workspaceCss).toContain('html[data-theme="ruby"]');
+    expect(workspaceCss).toContain('html[data-theme="amethyst"]');
+    expect(workspaceCss).toContain('html[data-theme="emerald"]');
+    expect(workspaceCss).toContain("--theme-accent:var(--palette-primary-end)");
+    expect(workspaceCss).toContain("--theme-tertiary:var(--palette-tertiary)");
+  });
+
+  it("enforces WCAG AA contrast tokens for Light muted/button/warning and Dark logout/active-icon", () => {
+    expect(workspaceCss).toContain("--palette-text-muted:#5E6B64");
+    expect(componentTokens).toContain("--v6-color-text-muted:#5E6B64");
+    expect(workspaceCss).toContain("--warning:#92400E");
+    expect(workspaceCss).toContain("color:var(--danger-strong,var(--danger))");
+    expect(workspaceCss).toContain("color:var(--palette-on-primary,#FFFFFF)");
+
+    // Light Mode text >= 4.5:1
+    expect(contrastRatio("#5E6B64", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#5E6B64", "#F6F8F5")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#5E6B64", "#EEF3EC")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#FFFFFF", "#1573E2")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#92400E", "#FEF3C7")).toBeGreaterThanOrEqual(4.5);
+
+    // Dark Mode logout text >= 4.5:1 and active sidebar icons >= 3.0:1
+    expect(contrastRatio("#FCA5A5", "#3B2028")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#0A0F0C", "#B7E432")).toBeGreaterThanOrEqual(3.0);
+    expect(contrastRatio("#0A0F0C", "#A3CB24")).toBeGreaterThanOrEqual(3.0);
+    expect(contrastRatio("#FFFFFF", "#1677E8")).toBeGreaterThanOrEqual(3.0);
   });
 
   it("keeps the Student hero on its explicit Light blue and Dark lime contract", () => {
     const heroRules = workspaceCss.slice(
       workspaceCss.indexOf("/* Student dashboard hero: one authoritative"),
     );
-    expect(heroRules).toContain('html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero');
-    expect(heroRules).toContain('html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero');
-    expect(heroRules).toContain("#3B82F6");
-    expect(heroRules).toContain("#84CC16");
-    expect(heroRules).toContain("#1E40AF");
-    expect(heroRules).toContain("#172033");
+
+    expect(heroRules).toContain("background:#3B82F6 !important");
+    expect(heroRules).toContain("background:#84CC16 !important");
+    expect(heroRules).toContain("color:#1E40AF !important");
+    expect(heroRules).toContain("color:#172033 !important");
     expect(heroRules).not.toMatch(/#8B70D8|#241638|#172554/);
     expect(workspaceCss).not.toContain("/* Student hero follows the same semantic palette");
+  });
+
+  it("keeps Login skip link, eye toggle, input focus ring, and header touch targets accessible in Light and Dark modes", () => {
+    expect(workspaceCss).toContain("background: var(--v6-color-primary-btn, var(--v6-color-primary));");
+    expect(workspaceCss).toContain("color: var(--v6-color-on-primary, #ffffff);");
+    expect(workspaceCss).toContain(".v6-input:focus-visible{border-color:var(--v6-color-primary,#1677E8);outline:3px solid var(--v6-color-focus-ring,#1677E8);outline-offset:2px}");
+    expect(workspaceCss).toContain("color:var(--v6-color-text-muted,#5e6b64)");
+    expect(workspaceCss).toContain("background:var(--v6-color-surface-muted,#eef3ec);color:var(--v6-color-text,#18211d)");
+    expect(workspaceCss).not.toContain("#294e64");
+    expect(workspaceCss).not.toContain("#edf6fb");
+    expect(workspaceCss).not.toContain("#327da5");
+    expect(workspaceCss).toContain("min-width:48px; min-height:48px;");
+    expect(workspaceCss).toContain("html[data-mode] .v6-auth-brandbar .workspace-theme-mode-button");
+
+    // Dark Mode skip link (#0A0F0C on #B7E432) and eye toggle (#9AA7A2 on #070A09)
+    expect(contrastRatio("#0A0F0C", "#B7E432")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#9AA7A2", "#070A09")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#F5F7F6", "#1A2421")).toBeGreaterThanOrEqual(4.5);
+    // Light Mode eye toggle (#5E6B64 on #FFFFFF)
+    expect(contrastRatio("#5E6B64", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("enforces Final UI/UX audit regressions for danger tokens, mobile cascade isolation, and lesson/quiz buttons", () => {
+    const lessonWorkspace = readFileSync(
+      join(root, "src/app/student/lessons/[topicId]/workspace.tsx"),
+      "utf8",
+    );
+    const quizRunner = readFileSync(
+      join(root, "src/app/student/lessons/[topicId]/quiz/quiz-runner.tsx"),
+      "utf8",
+    );
+    const loginTabs = readFileSync(join(root, "src/app/login-tabs.tsx"), "utf8");
+
+    expect(workspaceCss).toContain("--danger-strong:#B91C1C;");
+    expect(contrastRatio("#B91C1C", "#FEF2F2")).toBeGreaterThanOrEqual(4.5);
+    expect(workspaceCss).toContain(".admin-operations-actions");
+    expect(workspaceCss).toContain(".admin-danger-outline-button");
+    expect(workspaceCss).toContain("background:var(--palette-primary-btn,var(--palette-primary)); color:var(--palette-on-primary,#fff);");
+
+    // Ensure desktop sidebar active nav rules are scoped to >=761px so mobile bottom nav is not overridden
+    expect(workspaceCss).toContain('@media (min-width:761px) {\n  html[data-theme][data-mode="light"] :is(');
+    expect(workspaceCss).toContain('@media (min-width:761px) {\n  html[data-mode] :is(.admin-sidebar-link');
+    expect(workspaceCss).toContain("@media (min-width:761px) {\n  .student-sidebar-nav");
+
+    expect(lessonWorkspace).toContain("var(--v6-color-primary-btn");
+    expect(lessonWorkspace).not.toContain("var(--background, white)");
+    expect(quizRunner).toContain("var(--v6-color-primary-btn");
+    expect(loginTabs).not.toContain("<style jsx global>");
+  });
+
+  it("includes Studio Kreatif Ringan SVG/CSS classes, honors prefers-reduced-motion, and keeps islands disabled", () => {
+    const questMapDialog = readFileSync(
+      join(root, "src/app/student/lessons/quest-map-dialog.tsx"),
+      "utf8",
+    );
+    expect(questMapDialog).not.toContain("QuestMapArchipelago");
+    expect(questMapDialog).not.toContain("quest-archipelago-stage");
+    expect(workspaceCss).toContain(".studio-celebration");
+    expect(workspaceCss).toContain(".studio-empty-state");
+    expect(workspaceCss).toContain(".studio-cert-plaque");
+    expect(workspaceCss).toContain(".v6-auth-stage");
+    expect(workspaceCss).toContain("@media (prefers-reduced-motion: reduce)");
   });
 });

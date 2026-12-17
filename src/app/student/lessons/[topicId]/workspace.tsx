@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { removeRepeatedLeadingParagraphs } from "@/lib/lesson-engine/presentation";
 import { formatJakartaDateTime } from "@/lib/date-format";
+import { MissionCelebration } from "@/components/ui/studio-illustrations";
 
 type StageKey = "brief" | "materials" | "practice" | "check" | "challenge" | "submission";
 type StageRow = { stage_key: StageKey; status: "in_progress" | "completed" | "skipped"; check_answers?: string[] };
@@ -416,18 +417,19 @@ export default function LessonWorkspace({
   const stepNumber = stepIndex + 1;
 
   const panelStyle: React.CSSProperties = {
-    background: "var(--card, #fff)",
-    border: "1px solid var(--border, #e5e7eb)",
+    background: "var(--v6-color-surface, var(--card, #fff))",
+    border: "1px solid var(--v6-color-border, var(--border, #e5e7eb))",
     borderRadius: 18,
     padding: 22,
   };
   const buttonStyle: React.CSSProperties = {
-    border: "1px solid var(--border, #d1d5db)",
+    border: "1px solid var(--v6-color-border-strong, var(--border, #d1d5db))",
     borderRadius: 14,
     padding: "12px 16px",
     minHeight: 48,
     minWidth: 48,
-    background: "var(--card, #fff)",
+    background: "var(--v6-color-surface, var(--card, #fff))",
+    color: "var(--v6-color-text, inherit)",
     cursor: "pointer",
     fontWeight: 700,
   };
@@ -650,7 +652,7 @@ export default function LessonWorkspace({
               Di topik ini kamu akan melewati 6 tahap: Brief, Materi, Latihan, Cek, Tantangan (opsional), lalu Kirim
               tugas. Ikuti satu langkah demi satu langkah.
             </p>
-            <aside style={{ padding: 14, borderRadius: 12, background: "var(--muted, #f3f4f6)", marginTop: 16 }}>
+            <aside style={{ padding: 14, borderRadius: 12, background: "var(--v6-color-surface-muted, var(--muted, #f3f4f6))", marginTop: 16 }}>
               <strong>Tips Belajar</strong>
               <p style={{ marginBottom: 0 }}>
                 Kamu boleh membuka kembali tahap yang sudah selesai. Membaca ulang materi tidak mengubah progres atau
@@ -696,10 +698,10 @@ export default function LessonWorkspace({
                     style={{
                       width: "100%",
                       padding: 12,
-                      border: "1px solid var(--border, #d1d5db)",
+                      border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
                       borderRadius: 12,
-                      background: "var(--background, white)",
-                      color: "inherit",
+                      background: "var(--v6-color-surface, #fff)",
+                      color: "var(--v6-color-text, inherit)",
                     }}
                   />
                 </label>
@@ -764,12 +766,17 @@ export default function LessonWorkspace({
               "Periksa kembali tautan atau catatan tugas sebelum dikirim. Setelah terkirim, bukti proyek akan disimpan dengan aman."
             </p>
             {submission && !canResubmit ? (
-              <div style={{ padding: 16, borderRadius: 14, background: "var(--muted, #f3f4f6)" }}>
-                <strong>
-                  {projectApproved
-                    ? "Keren! Tugasmu disetujui Tutor"
-                    : "Tugas sudah terkirim · Menunggu peninjauan Tutor"}
-                </strong>
+              <div>
+                <MissionCelebration
+                  title={projectApproved ? "Misi Tuntas! Karyamu Disetujui Tutor" : "Hebat! Tugas Berhasil Dikirim"}
+                  subtitle="Langkah belajarmu tersimpan rapi. Kamu bisa meninjau kembali materi kapan saja."
+                />
+                <div style={{ padding: 16, borderRadius: 14, background: "var(--v6-color-surface-muted, var(--muted, #f3f4f6))" }}>
+                  <strong>
+                    {projectApproved
+                      ? "Keren! Tugasmu disetujui Tutor"
+                      : "Tugas sudah terkirim · Menunggu peninjauan Tutor"}
+                  </strong>
                 {submission.submission_url && (
                   <p>
                     <a href={submission.submission_url} target="_blank" rel="noreferrer">
@@ -799,6 +806,7 @@ export default function LessonWorkspace({
                     </Link>
                   </div>
                 ) : null}
+                </div>
               </div>
             ) : (
               <form onSubmit={submitProject} style={{ display: "grid", gap: 12 }}>
@@ -849,8 +857,8 @@ export default function LessonWorkspace({
                   disabled={busy || (!url.trim() && !note.trim())}
                   style={{
                     ...buttonStyle,
-                    background: "var(--v6-color-primary, #1d4ed8)",
-                    color: "white",
+                    background: "var(--v6-color-primary-btn, #1573E2)",
+                    color: "var(--v6-color-on-primary, #ffffff)",
                     border: 0,
                     justifySelf: "start",
                   }}
@@ -945,8 +953,8 @@ export default function LessonWorkspace({
                 type="button"
                 style={{
                   ...buttonStyle,
-                  background: "var(--v6-color-primary, #1d4ed8)",
-                  color: "white",
+                  background: "var(--v6-color-primary-btn, #1573E2)",
+                  color: "var(--v6-color-on-primary, #ffffff)",
                   border: 0,
                 }}
                 disabled={busy}

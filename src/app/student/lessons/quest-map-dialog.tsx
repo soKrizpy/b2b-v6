@@ -5,6 +5,7 @@ import Link from "next/link";
 import type { StudentEnrolledModule, EnrolledModuleTopic } from "@/lib/student/enrolled-modules";
 import type { StudentQuestNode } from "@/lib/lesson-engine/quest-map";
 import { SCRATCH_BEGINNER_MODULE_ID, SCRATCH_BEGINNER_TOTAL_TOPICS } from "@/lib/constants/curriculum";
+import { StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
 
 const labels: Record<EnrolledModuleTopic["state"], string> = {
   locked: "Terkunci",
@@ -96,7 +97,8 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
 
           {selected?.status === "paused" ? (
             <>
-              <div className="quest-map-empty">
+              <div className="quest-map-empty studio-empty-state">
+                <StudioEmptyIllustration variant="modules" />
                 <h3>Modul sedang dijeda</h3>
                 <p>Topik dapat dilihat, tetapi belum bisa dibuka sampai Admin atau Tutor mengaktifkan kembali modul ini.</p>
               </div>
@@ -111,7 +113,8 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
               ) : null}
             </>
           ) : topics.length === 0 ? (
-            <div className="quest-map-empty">
+            <div className="quest-map-empty studio-empty-state">
+              <StudioEmptyIllustration variant="modules" />
               <h3>Belum ada topik</h3>
               <p>Topik akan muncul di sini setelah tersedia untuk modul ini.</p>
             </div>
@@ -139,7 +142,20 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
               </div>
               {isScratchBeginner ? (
                 <div className={`quest-final-boss-card ${finalBossUnlocked && selected?.status === "active" ? "is-unlocked" : "is-locked"}`}>
-                  <span aria-hidden="true">{finalBossUnlocked && selected?.status === "active" ? "🏆" : "🔒"}</span>
+                  <span aria-hidden="true">
+                    {finalBossUnlocked && selected?.status === "active" ? (
+                      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <path d="M8 5h12v6a6 6 0 0 1-12 0V5Z" fill="var(--v6-color-star-filled, #A77B13)" />
+                        <path d="M8 7H5a2 2 0 0 0 0 4h3M20 7h3a2 2 0 0 1 0 4h-3M14 17v4M10 23h8" stroke="var(--v6-color-star-filled, #A77B13)" strokeWidth="2.2" strokeLinecap="round" />
+                      </svg>
+                    ) : (
+                      <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+                        <rect x="6" y="12" width="16" height="11" rx="3" fill="var(--v6-color-text-muted, #5E6B64)" opacity="0.22" stroke="var(--v6-color-text-muted, #5E6B64)" strokeWidth="2" />
+                        <path d="M10 12V9a4 4 0 0 1 8 0v3" stroke="var(--v6-color-text-muted, #5E6B64)" strokeWidth="2" strokeLinecap="round" />
+                        <circle cx="14" cy="17.5" r="1.5" fill="var(--v6-color-text-muted, #5E6B64)" />
+                      </svg>
+                    )}
+                  </span>
                   <div>
                     <strong>Final Boss</strong>
                     <small>{finalBossUnlocked && selected?.status === "active"
@@ -155,7 +171,8 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
           )}
         </>
       ) : (
-        <div className="quest-map-empty">
+        <div className="quest-map-empty studio-empty-state">
+          <StudioEmptyIllustration variant="modules" />
           <h3>Belum ada modul</h3>
           <p>Modul akan muncul setelah Admin menambahkan modul untukmu.</p>
         </div>

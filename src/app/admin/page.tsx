@@ -5,6 +5,7 @@ import OverviewMeetingActions from "./overview-meeting-actions";
 import { countAdminStudents } from "@/lib/admin/list-students";
 import { getAdminOverviewSummary } from "@/lib/admin/overview-summary";
 import Link from "next/link";
+import { StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
 
 export const dynamic = "force-dynamic";
 
@@ -51,7 +52,12 @@ export default async function AdminOverviewPage() {
     </section>
     <section className="admin-operations-section" aria-labelledby="today-classes-heading">
       <div className="admin-operations-section-heading"><div><p className="mpin-eyebrow">JADWAL HARI INI · {todayLabel}</p><h2 id="today-classes-heading">Kelas hari ini</h2></div><span className="admin-operations-live">{todayClasses.length} kelas</span></div>
-      {todayClasses.length === 0 ? <div className="admin-operations-empty" role="status">Tidak ada kelas hari ini.</div> :
+      {todayClasses.length === 0 ? (
+        <div className="admin-operations-empty studio-empty-state" role="status">
+          <StudioEmptyIllustration variant="schedule" />
+          <p>Tidak ada kelas hari ini.</p>
+        </div>
+      ) :
         <div className="admin-today-class-grid">{todayClasses.map((meeting) => <article className="admin-today-class-card" key={meeting.id}>
           <div className="admin-today-class-heading"><div><p className="mpin-eyebrow">KELAS #{meeting.id}</p><h3>{meeting.title}</h3></div><span className="admin-operations-live">{statusLabel(meeting.status)}</span></div>
           <p className="admin-today-class-time">{new Date(meeting.meetingDate).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" })} · {meeting.durationMinutes} menit</p>

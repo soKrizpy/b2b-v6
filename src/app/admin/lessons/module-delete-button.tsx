@@ -30,8 +30,7 @@ export default function ModuleDeleteButton({ moduleId, moduleTitle }: { moduleId
   }
 
   return <div style={{ display: "grid", justifyItems: "end", gap: 6 }}>
-    <button type="button" onClick={removeModule} disabled={busy}
-      style={{ border: "1px solid #dc2626", color: "#b91c1c", background: "transparent", borderRadius: 9, padding: "9px 12px", fontWeight: 600, cursor: busy ? "not-allowed" : "pointer" }}>
+    <button type="button" onClick={removeModule} disabled={busy} className="admin-danger-outline-button">
       {busy ? "Memproses..." : "Hapus / Arsipkan Modul"}
     </button>
     {error && <p role="alert" className="mpin-error">{error}</p>}

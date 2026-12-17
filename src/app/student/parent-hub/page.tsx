@@ -8,6 +8,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { attachParentHubProjectReviews } from "@/lib/student/parent-hub";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import { logPerf } from "@/lib/perf-log";
+import { StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
 
 export const dynamic = "force-dynamic";
 
@@ -152,7 +153,7 @@ export default async function StudentParentHubPage() {
         <div>
           <p className="mpin-eyebrow">BITS2BYTES · LAPORAN BELAJAR</p>
           <h1 style={{ margin: "6px 0" }}>Ringkasan Belajar</h1>
-          <p style={{ opacity: .75 }}>Ringkasan ini hanya untuk dilihat dan bisa dibuka kembali kapan saja.</p>
+          <p style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>Ringkasan ini hanya untuk dilihat dan bisa dibuka kembali kapan saja.</p>
         </div>
       </header>
       <section style={{ marginTop: 22, padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14 }}>
@@ -168,15 +169,18 @@ export default async function StudentParentHubPage() {
           ["Proyek perlu revisi", String(revisionVersionCount)],
         ].map(([label, value]) => (
           <div key={label} style={{ padding: 14, border: "1px solid var(--border, #e5e7eb)", borderRadius: 12, background: "var(--card, #fff)" }}>
-            <small style={{ opacity: .7 }}>{label}</small>
-            <p style={{ margin: "5px 0 0", fontSize: 24, fontWeight: 700 }}>{value}</p>
+            <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>{label}</small>
+            <p className="studio-stat-value" style={{ margin: "5px 0 0", fontSize: 24, fontWeight: 700 }}>{value}</p>
           </div>
         ))}
       </section>
       <section aria-label="Laporan Sesi Tutor" style={{ marginTop: 18 }}>
         <h2>Laporan Sesi Tutor</h2>
         {submittedReports.length === 0 ? (
-          <p style={{ opacity: .7 }}>Belum ada laporan sesi yang dikirim Tutor.</p>
+          <div className="studio-empty-state">
+            <StudioEmptyIllustration variant="reports" />
+            <p>Belum ada laporan sesi yang dikirim Tutor.</p>
+          </div>
         ) : (
           <div style={{ display: "grid", gap: 12 }}>
             {submittedReports.map((report) => {
@@ -191,7 +195,7 @@ export default async function StudentParentHubPage() {
                       <p className="mpin-eyebrow" style={{ margin: 0 }}>SESI TUTOR · TERKIRIM</p>
                       <h3 style={{ margin: "5px 0" }}>{reportTopic}</h3>
                     </div>
-                    <small style={{ opacity: .7 }}>Dikirim {formatDate(String(report.submitted_at))}</small>
+                    <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>Dikirim {formatDate(String(report.submitted_at))}</small>
                   </div>
                   {typeof report.taught_content === "string" && report.taught_content.trim() && (
                     <p style={{ margin: "8px 0" }}>{report.taught_content}</p>
@@ -210,8 +214,8 @@ export default async function StudentParentHubPage() {
                       return (
                         <div key={key} style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
                           <span>{label}</span>
-                          {score === null ? <span style={{ opacity: .65 }}>Belum dinilai</span> : (
-                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "#D99A18", whiteSpace: "nowrap" }}>
+                          {score === null ? <span style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>Belum dinilai</span> : (
+                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "var(--v6-color-star-filled, #A77B13)", whiteSpace: "nowrap" }}>
                               <span role="img" aria-label={`${score} dari 5 bintang`}>{"★".repeat(score)}{"☆".repeat(5 - score)}</span> <small>({score}/5)</small>
                             </span>
                           )}
@@ -233,8 +237,9 @@ export default async function StudentParentHubPage() {
         )}
       </section>
       {data.topics.length === 0 ? (
-        <section style={{ marginTop: 16, padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14 }}>
-          Belum ada topik yang tersedia untuk siswa ini.
+        <section className="studio-empty-state" style={{ marginTop: 16 }}>
+          <StudioEmptyIllustration variant="modules" />
+          <p>Belum ada topik yang tersedia untuk siswa ini.</p>
         </section>
       ) : (
         <section style={{ display: "grid", gap: 12, marginTop: 16 }}>
@@ -247,26 +252,26 @@ export default async function StudentParentHubPage() {
                 <h2 style={{ margin: "5px 0 12px" }}>{topic.title}</h2>
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 12 }}>
                   <div>
-                    <small style={{ opacity: .65 }}>PROGRES</small>
+                    <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>PROGRES</small>
                     <p style={{ margin: "4px 0" }}>{topic.stageCount}/6 tahap · {topic.status}</p>
                   </div>
                   <div>
-                    <small style={{ opacity: .65 }}>PROYEK</small>
+                    <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>PROYEK</small>
                     <p style={{ margin: "4px 0" }}>{topic.hasSubmission ? "Sudah dikumpulkan" : "Belum dikumpulkan"}</p>
                   </div>
                   <div>
-                    <small style={{ opacity: .65 }}>LAPORAN TUTOR</small>
+                    <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>LAPORAN TUTOR</small>
                     <p style={{ margin: "4px 0" }}>{topic.reportStatus === "submitted" ? "Sudah dikirim" : topic.hasSubmission ? "Menunggu laporan Tutor" : "Belum ada laporan"}</p>
                   </div>
                   <div>
-                    <small style={{ opacity: .65 }}>NILAI TERBAIK QUIZ</small>
-                    <p style={{ margin: "4px 0", fontSize: 20, fontWeight: 700 }}>{topic.bestScore === null ? "Belum dinilai" : `${topic.bestScore}/100`}</p>
-                    <small style={{ opacity: .65 }}>{topic.attemptCount}/2 kesempatan digunakan</small>
+                    <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>NILAI TERBAIK QUIZ</small>
+                    <p className="studio-stat-value" style={{ margin: "4px 0", fontSize: 20, fontWeight: 700 }}>{topic.bestScore === null ? "Belum dinilai" : `${topic.bestScore}/100`}</p>
+                    <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>{topic.attemptCount}/2 kesempatan digunakan</small>
                   </div>
                 </div>
 
                 {(topic.reportStatus === "submitted" && (topic.tutorNote || evaluation)) && (
-                  <section style={{ marginTop: 14, padding: 14, borderRadius: 12, background: "var(--muted, #f3f4f6)" }}>
+                  <section style={{ marginTop: 14, padding: 14, borderRadius: 12, background: "var(--v6-color-surface-muted, var(--muted, #f3f4f6))" }}>
                     <h3 style={{ margin: "0 0 10px" }}>Penilaian Tutor</h3>
                     {([
                       ["participation", "Keaktifan"],
@@ -281,8 +286,8 @@ export default async function StudentParentHubPage() {
                       return (
                         <div key={key} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "4px 0" }}>
                           <span>{label}</span>
-                          {score === null ? <span style={{ opacity: .65 }}>Belum dinilai</span> : (
-                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "#D99A18", whiteSpace: "nowrap" }}>
+                          {score === null ? <span style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>Belum dinilai</span> : (
+                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "var(--v6-color-star-filled, #A77B13)", whiteSpace: "nowrap" }}>
                               <span role="img" aria-label={`${score} dari 5 bintang`}>{"★".repeat(score)}{"☆".repeat(5 - score)}</span> <small>({score}/5)</small>
                             </span>
                           )}
@@ -304,19 +309,19 @@ export default async function StudentParentHubPage() {
                         <li key={attempt.attemptNumber}>Percobaan {attempt.attemptNumber}: {attempt.score}/100</li>
                       ))}
                     </ul>
-                    {topic.attemptCount === 1 && <small style={{ opacity: .7 }}>Nilai di atas adalah nilai terbaik sementara.</small>}
+                    {topic.attemptCount === 1 && <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>Nilai di atas adalah nilai terbaik sementara.</small>}
                   </div>
                 )}
 
                 <section style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid var(--border, #e5e7eb)" }}>
                   <h3 style={{ margin: "0 0 8px" }}>Riwayat Proyek</h3>
-                  {topicProjects.length === 0 ? <p style={{ margin: 0, opacity: .7 }}>Belum ada riwayat proyek yang tercatat.</p> : (
+                  {topicProjects.length === 0 ? <p style={{ margin: 0, color: "var(--v6-color-text-muted, #5E6B64)" }}>Belum ada riwayat proyek yang tercatat.</p> : (
                     <div style={{ display: "grid", gap: 10 }}>
                       {topicProjects.map((project) => (
                         <div key={project.id} style={{ padding: 12, border: "1px solid var(--border, #e5e7eb)", borderRadius: 10 }}>
                           <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
                             <strong>Versi {project.version}</strong>
-                            <small style={{ opacity: .7 }}>Dikirim {formatDate(project.submitted_at)}</small>
+                            <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>Dikirim {formatDate(project.submitted_at)}</small>
                           </div>
                           {project.submission_note && <p style={{ margin: "8px 0" }}>{project.submission_note}</p>}
                           {safeHttpUrl(project.submission_url) && (
@@ -328,9 +333,9 @@ export default async function StudentParentHubPage() {
                             <div style={{ marginTop: 8 }}>
                               <strong>{project.review.decision === "approved" ? "Disetujui Tutor" : "Perlu revisi"}</strong>
                               <p style={{ margin: "4px 0" }}>{project.review.feedback}</p>
-                              <small style={{ opacity: .7 }}>Ditinjau {formatDate(project.review.reviewed_at)}</small>
+                              <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>Ditinjau {formatDate(project.review.reviewed_at)}</small>
                             </div>
-                          ) : <p style={{ margin: "8px 0 0", opacity: .7 }}>Menunggu penilaian Tutor.</p>}
+                          ) : <p style={{ margin: "8px 0 0", color: "var(--v6-color-text-muted, #5E6B64)" }}>Menunggu penilaian Tutor.</p>}
                         </div>
                       ))}
                     </div>

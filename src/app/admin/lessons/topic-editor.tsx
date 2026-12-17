@@ -115,8 +115,7 @@ export default function TopicEditor({ topics, initialSelectedId }: { topics: Top
       <label>Tautan referensi (opsional)<input type="url" maxLength={2048} value={referenceUrl} onChange={(e) => setReferenceUrl(e.target.value)} style={field} placeholder="https://..." /></label>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
         <button type="submit" disabled={busy} className="admin-topic-save">{busy ? "Memproses..." : "Simpan Perubahan"}</button>
-        <button type="button" disabled={busy} onClick={removeTopic}
-          style={{ border: "1px solid #dc2626", color: "#b91c1c", background: "transparent", borderRadius: 9, padding: "10px 14px", fontWeight: 600, cursor: busy ? "not-allowed" : "pointer" }}>
+        <button type="button" disabled={busy} onClick={removeTopic} className="admin-danger-outline-button">
           {busy ? "Memproses..." : "Hapus / Arsipkan Topik"}
         </button>
       </div>

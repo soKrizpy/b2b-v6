@@ -86,7 +86,7 @@ export default function MonthlyReportEditor({ student, generatedDraft }: { stude
     <details className="admin-billing-details" open>
       <summary>Sumber laporan Tutor ({student.sessions.length} sesi)</summary>
       {student.sessions.map((session) => <section key={session.meetingId} style={{ padding: "12px 0", borderBottom: "1px solid var(--border, #e5e7eb)" }}>
-        <strong>{session.topicTitle}</strong><p style={{ margin: "4px 0", opacity: .7 }}>{formatJakartaDate(session.date)} · {session.tutorName}</p>
+        <strong>{session.topicTitle}</strong><p style={{ margin: "4px 0", color: "var(--v6-color-text-muted, #5E6B64)" }}>{formatJakartaDate(session.date)} · {session.tutorName}</p>
         {session.taughtContent && <p><b>Materi:</b> {session.taughtContent}</p>}
         {session.strengths && <p><b>Kekuatan:</b> {session.strengths}</p>}
         {session.difficulties && <p><b>Tantangan:</b> {session.difficulties}</p>}
@@ -96,7 +96,7 @@ export default function MonthlyReportEditor({ student, generatedDraft }: { stude
         <small>Rating: {Object.entries(session.evaluation).map(([key, value]) => key.replaceAll("_", " ") + " " + value + "/5").join(" · ") || "Belum lengkap"}</small>
       </section>)}
     </details>
-    <p style={{ marginTop: 12, fontSize: 13, opacity: .72 }}>Draf dibuat memakai Gemini API Free Tier. Nama siswa/Tutor dan ID akun tidak dikirim; nama yang cocok pada catatan bebas disamarkan. Google dapat menggunakan konten Free Tier untuk meningkatkan produknya. Gunakan fitur ini hanya jika kebijakan tersebut dapat diterima. Draf belum disimpan atau dipublikasikan sampai Admin meninjau dan menyetujuinya.</p>
+    <p style={{ marginTop: 12, fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)" }}>Draf dibuat memakai Gemini API Free Tier. Nama siswa/Tutor dan ID akun tidak dikirim; nama yang cocok pada catatan bebas disamarkan. Google dapat menggunakan konten Free Tier untuk meningkatkan produknya. Gunakan fitur ini hanya jika kebijakan tersebut dapat diterima. Draf belum disimpan atau dipublikasikan sampai Admin meninjau dan menyetujuinya.</p>
     <label style={field}><b>Evaluasi keseluruhan</b><select value={rating} onChange={(event) => setRating(event.target.value)} style={control}><option value="">Pilih evaluasi</option>{MONTHLY_REPORT_RATINGS.map((value) => <option key={value} value={value}>{value}</option>)}</select></label>
     <label style={field}><b>Ringkasan perkembangan</b><textarea rows={4} maxLength={5000} value={summary} onChange={(event) => setSummary(event.target.value)} style={control} placeholder="Rangkum perkembangan kompetensi, pemahaman, kemandirian, dan kualitas proyek siswa selama bulan ini." /></label>
     <label style={field}><b>Kekuatan dan pencapaian</b><textarea rows={3} maxLength={3000} value={strengths} onChange={(event) => setStrengths(event.target.value)} style={control} placeholder="Tuliskan kekuatan yang konsisten terlihat dari laporan sesi." /></label>

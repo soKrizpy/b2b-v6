@@ -9,6 +9,7 @@ import { ProgressBar } from "@/components/ui";
 import { logPerf } from "@/lib/perf-log";
 import UpcomingMeetingCard from "@/components/student/upcoming-meeting-card";
 import { getMeetingAccessState } from "@/lib/student/meeting-access";
+import { StudentHeroCompanionSvg, StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
 
 export const dynamic = "force-dynamic";
 
@@ -60,21 +61,24 @@ export default async function StudentHomePage() {
   return (
     <main className="student-dashboard">
       <section className="student-dashboard-hero" aria-labelledby="student-dashboard-title">
-        <div>
-          <p className="student-dashboard-kicker">BITS2BYTES · AREA SISWA</p>
-          <h1 id="student-dashboard-title">Halo, {student?.full_name?.trim() || "Siswa"}!</h1>
-          <p>Siap melanjutkan petualangan coding-mu hari ini?</p>
-          {primaryMeeting ? (
-            <a className="student-dashboard-primary" href={primaryMeeting.linkUrl!} target="_blank" rel="noopener noreferrer">
-              Masuk Kelas
-            </a>
-          ) : (
-            <p className="student-dashboard-invitation">
-              {upcomingMeetings.length
-                ? "Kelas berikutnya belum dimulai. Yuk, cek jadwal belajarmu di bawah!"
-                : "Belum ada jadwal kelas. Tetap semangat, petualangan coding-mu menunggu!"}
-            </p>
-          )}
+        <div className="student-hero-companion-wrap">
+          <StudentHeroCompanionSvg />
+          <div className="student-hero-copy-block">
+            <p className="student-dashboard-kicker">BITS2BYTES · AREA SISWA</p>
+            <h1 id="student-dashboard-title">Halo, {student?.full_name?.trim() || "Siswa"}!</h1>
+            <p>Siap melanjutkan petualangan coding-mu hari ini?</p>
+            {primaryMeeting ? (
+              <a className="student-dashboard-primary" href={primaryMeeting.linkUrl!} target="_blank" rel="noopener noreferrer">
+                Masuk Kelas
+              </a>
+            ) : (
+              <p className="student-dashboard-invitation">
+                {upcomingMeetings.length
+                  ? "Kelas berikutnya belum dimulai. Yuk, cek jadwal belajarmu di bawah!"
+                  : "Belum ada jadwal kelas. Tetap semangat, petualangan coding-mu menunggu!"}
+              </p>
+            )}
+          </div>
         </div>
         <div className="student-dashboard-progress">
           <span className="student-dashboard-progress-label">Progres kamu</span>
@@ -106,8 +110,9 @@ export default async function StudentHomePage() {
             ))}
           </div>
         ) : (
-          <div className="student-upcoming-empty">
-            Belum ada jadwal kelas dalam waktu dekat. Jadwal baru akan muncul di sini.
+          <div className="student-upcoming-empty studio-empty-state">
+            <StudioEmptyIllustration variant="schedule" />
+            <p>Belum ada jadwal kelas dalam waktu dekat. Jadwal baru akan muncul di sini.</p>
           </div>
         )}
       </section>

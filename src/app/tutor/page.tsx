@@ -4,6 +4,7 @@ import { AuthorizationError, requireTeacher } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import TutorScheduleCardActions from "./tutor-schedule-card-actions";
+import { StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
 
 export const dynamic = "force-dynamic";
 
@@ -171,7 +172,10 @@ export default async function TutorHomePage() {
           <span>{(meetingResult.count ?? classes.length).toLocaleString("id-ID")} kelas</span>
         </div>
         {classes.length === 0 ? (
-          <div className="tutor-dashboard-empty">Tidak ada jadwal mengajar untuk hari ini.</div>
+          <div className="tutor-dashboard-empty studio-empty-state">
+            <StudioEmptyIllustration variant="schedule" />
+            <p>Tidak ada jadwal mengajar untuk hari ini.</p>
+          </div>
         ) : (
           <div className="tutor-dashboard-class-list">
             {classesWithEligibility.map((meeting) => (
@@ -231,7 +235,10 @@ export default async function TutorHomePage() {
           <span>{studentsToAssess.length.toLocaleString("id-ID")} siswa</span>
         </div>
         {studentsToAssess.length === 0 ? (
-          <div className="tutor-dashboard-empty">Semua peserta kelas hari ini sudah memiliki laporan terkirim.</div>
+          <div className="tutor-dashboard-empty studio-empty-state">
+            <StudioEmptyIllustration variant="reports" />
+            <p>Semua peserta kelas hari ini sudah memiliki laporan terkirim.</p>
+          </div>
         ) : (
           <div className="tutor-dashboard-class-list">
             {studentsToAssess.map((item) => (

@@ -171,7 +171,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
             <Badge key={item} tone="secondary">{item}</Badge>
           ))}
         </div>
-        <p style={{ opacity: .7, fontSize: 13 }}>
+        <p style={{ color: "var(--v6-color-text-muted, #5E6B64)", fontSize: 13 }}>
           {formatJakartaDateTime(meeting.date)} · Versi {version} · Status: {status === "submitted" ? "Terkirim" : status === "draft" ? "Draft" : "Belum dibuat"}
         </p>
       </header>
@@ -199,11 +199,11 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
 
       <form onSubmit={saveDraft} style={{ padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14 }}>
         <h2 style={{ marginTop: 0 }}>Penilaian Perkembangan Siswa</h2>
-        <p style={{ opacity: .7, fontSize: 13 }}>Pilih 1–5 bintang berdasarkan perilaku yang benar-benar diamati selama sesi, bukan perbandingan dengan siswa lain.</p>
+        <p style={{ color: "var(--v6-color-text-muted, #5E6B64)", fontSize: 13 }}>Pilih 1–5 bintang berdasarkan perilaku yang benar-benar diamati selama sesi, bukan perbandingan dengan siswa lain.</p>
         {ratingItems.map(({ key, label, description }) => (
           <fieldset key={key} style={{ border: 0, borderTop: "1px solid var(--border, #e5e7eb)", padding: "14px 0", margin: 0 }}>
             <legend style={{ fontWeight: 700, padding: "0 0 6px" }}>{label}</legend>
-            <p style={{ fontSize: 13, opacity: .72, margin: "0 0 8px" }}>{description}</p>
+            <p style={{ fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)", margin: "0 0 8px" }}>{description}</p>
             <div role="radiogroup" aria-label={label} style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
               {[1, 2, 3, 4, 5].map((value) => (
                 <button
@@ -215,20 +215,21 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
                   disabled={busy}
                   onClick={() => setRatings((current) => ({ ...current, [key]: value }))}
                   style={{
+                    minWidth: 48, minHeight: 48,
                     border: "1px solid var(--border, #d1d5db)", borderRadius: 8,
-                    padding: "6px 10px", background: ratings[key] >= value ? "var(--muted, #f3f4f6)" : "transparent",
-                    color: ratings[key] >= value ? "#D99A18" : "inherit", fontSize: 24, cursor: "pointer",
+                    padding: "6px 10px", background: ratings[key] >= value ? "var(--v6-color-surface-muted, var(--muted, #f3f4f6))" : "transparent",
+                    color: ratings[key] >= value ? "var(--v6-color-star-filled, #A77B13)" : "var(--v6-color-star-empty, #929D96)", fontSize: 24, cursor: "pointer",
                   }}
                 >★</button>
               ))}
-              <small style={{ opacity: .7 }}>{ratings[key] ? `${ratings[key]}/5` : "Belum dinilai"}</small>
+              <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>{ratings[key] ? `${ratings[key]}/5` : "Belum dinilai"}</small>
             </div>
           </fieldset>
         ))}
 
         <fieldset style={{ border: 0, borderTop: "1px solid var(--border, #e5e7eb)", padding: "14px 0", margin: 0 }}>
           <legend style={{ fontWeight: 700, padding: "0 0 6px" }}>Kompetensi yang Terlihat</legend>
-          <p style={{ fontSize: 13, opacity: .72, margin: "0 0 10px" }}>Pilih kompetensi yang tampak pada sesi ini agar muncul di daftar laporan.</p>
+          <p style={{ fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)", margin: "0 0 10px" }}>Pilih kompetensi yang tampak pada sesi ini agar muncul di daftar laporan.</p>
           <div className="flex flex-wrap gap-2 mb-3">
             {Array.from(new Set([...COMPETENCY_PRESETS, ...competencies])).map((item) => {
               const active = competencies.includes(item);
@@ -267,7 +268,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
 
         <label style={fieldStyle}>
           <strong>Catatan Tutor</strong>
-          <span style={{ fontSize: 13, opacity: .72 }}>Tuliskan kalimat positif, personal, dan membangun berdasarkan pengamatan selama sesi.</span>
+          <span style={{ fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)" }}>Tuliskan kalimat positif, personal, dan membangun berdasarkan pengamatan selama sesi.</span>
           <textarea
             rows={4} maxLength={2000} required value={tutorNote}
             onChange={(event) => setTutorNote(event.target.value)}
@@ -280,13 +281,13 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
           <button type="submit" disabled={busy} className="mpin-button">{busy ? "Menyimpan..." : "Simpan Draf"}</button>
           <button type="button" disabled={busy || !canSubmit} onClick={submitReport} className="mpin-button mpin-button-secondary">Kirim Laporan</button>
         </div>
-        {!completeRatings && <p style={{ fontSize: 13, opacity: .7 }}>Lengkapi kelima rating sebelum mengirim laporan.</p>}
+        {!completeRatings && <p style={{ fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)" }}>Lengkapi kelima rating sebelum mengirim laporan.</p>}
       </form>
 
       {latestProject && status === "submitted" && !latestProject.review && (
         <section style={{ padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14, marginTop: 18 }}>
           <h2 style={{ marginTop: 0 }}>Review proyek siswa · Versi {latestProject.version}</h2>
-          <p style={{ opacity: .75 }}>Pilih keputusan berdasarkan hasil karya. Umpan balik wajib ditulis secara spesifik, positif, dan membantu siswa memahami langkah perbaikannya.</p>
+          <p style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>Pilih keputusan berdasarkan hasil karya. Umpan balik wajib ditulis secara spesifik, positif, dan membantu siswa memahami langkah perbaikannya.</p>
           <label style={{ display: "grid", gap: 7, marginBottom: 14 }}>
             <strong>Catatan untuk siswa</strong>
             <textarea rows={4} maxLength={3000} minLength={5} required value={reviewFeedback}
@@ -319,7 +320,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
           {message}
         </p>
       )}
-      <p style={{ marginTop: 16, fontSize: 13, opacity: .7 }}>
+      <p style={{ marginTop: 16, fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)" }}>
         Mengubah laporan yang sudah dikirim akan mengembalikannya menjadi draft sampai tutor mengirim ulang. Riwayat Quiz siswa tidak dihapus.
       </p>
     </main>
