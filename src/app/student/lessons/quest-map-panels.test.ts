@@ -62,10 +62,10 @@ describe("QuestMapPanel", () => {
     expect(html).toContain("quest-topic-card-art");
     expect(html).toContain("Pilih Misi");
     expect(html).toContain("quest-topic-card-current");
-    expect(html).toContain("Mulai Topik");
+    expect(html).toContain("Ayo mulai");
     expect(html).not.toContain("Scratch Archipelago");
     expect(html).toContain("Scratch Beginner");
-    expect(html).toContain("Python Dasar · Pause");
+    expect(html).toContain("Python Dasar · Dijeda");
     expect(html).toContain('value="29" selected');
     expect(html).toContain('id="quest-map-module-select"');
     expect(html).toContain('value="12"');
@@ -78,8 +78,8 @@ describe("QuestMapPanel", () => {
       finalBossUnlocked: false,
     }));
 
-    expect(html).toContain("Modul sedang dijeda");
-    expect(html).toContain("Topik dapat dilihat, tetapi belum bisa dibuka sampai Admin atau Tutor mengaktifkan kembali modul ini.");
+    expect(html).toContain("Petualangan sedang istirahat");
+    expect(html).toContain("Tutor atau Admin perlu mengaktifkan kembali modul ini sebelum kamu bisa melanjutkan.");
     expect(html).toContain("Variabel Python");
     expect(html).not.toContain('href="/student/lessons/201"');
   });
@@ -97,7 +97,7 @@ describe("QuestMapPanel", () => {
     }));
 
     expect(html).toContain('href="/student/lessons/1"');
-    expect(html).toContain('aria-label="Topik 1: Topik 1, Terbuka"');
+    expect(html).toContain('aria-label="Topik 1: Topik 1, Siap dimulai"');
     expect(html).toContain('aria-label="Topik 4: Topik 4, Terkunci" aria-disabled="true"');
     expect(html).toContain('href="/student/lessons/2"');
     expect(html).toContain('href="/student/lessons/3"');
@@ -120,10 +120,10 @@ describe("QuestMapPanel", () => {
       finalBossUnlocked: true,
     }));
 
-    expect(locked).toContain("Selesaikan seluruh 16 topik untuk membuka ujian akhir.");
+    expect(locked).toContain("Selesaikan semua 16 misi untuk membuka tantangan terakhir.");
     expect(locked).not.toContain('href="/student/lessons/final-boss"');
     expect(unlocked).toContain('href="/student/lessons/final-boss"');
-    expect(unlocked).toContain("Ujian akhir modul sudah terbuka.");
+    expect(unlocked).toContain("Keren! Tantangan terakhir sudah terbuka.");
   });
 
   it("shows an explicit empty state when the student has no module enrollment", () => {
@@ -133,8 +133,8 @@ describe("QuestMapPanel", () => {
       finalBossUnlocked: false,
     }));
 
-    expect(html).toContain("Belum ada modul");
-    expect(html).toContain("Admin menambahkan modul");
+    expect(html).toContain("Petualangan belum tersedia");
+    expect(html).toContain("Admin menyiapkannya");
   });
 });
 
@@ -156,7 +156,7 @@ describe("ModuleEnrollmentPanel", () => {
   it("shows a clear empty state when the student has no assigned modules", () => {
     const html = renderToStaticMarkup(createElement(ModuleEnrollmentPanel, { modules: [] }));
 
-    expect(html).toContain("Belum ada modul yang di-enroll untukmu");
+    expect(html).toContain("Petualangan belum tersedia yang di-enroll untukmu");
   });
 
   it("renders 1-based topic numbers even when database orderIndex starts at zero", () => {
