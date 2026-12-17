@@ -160,7 +160,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
 
   return (
     <main className="page" style={{ maxWidth: 900, margin: "0 auto", padding: "28px 18px" }}>
-      <Link href="/tutor/reports">← Kembali ke daftar laporan</Link>
+      <Link href="/tutor/reports" className="tutor-class-back">← Kembali ke daftar laporan</Link>
       <header style={{ margin: "20px 0" }}>
         <p className="mpin-eyebrow">BITS2BYTES · LAPORAN SESI TUTOR</p>
         <h1 style={{ fontSize: 28, margin: "6px 0" }}>{student.name}</h1>
@@ -218,7 +218,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
                     minWidth: 48, minHeight: 48,
                     border: "1px solid var(--border, #d1d5db)", borderRadius: 8,
                     padding: "6px 10px", background: ratings[key] >= value ? "var(--v6-color-surface-muted, var(--muted, #f3f4f6))" : "transparent",
-                    color: ratings[key] >= value ? "var(--v6-color-star-filled, #A77B13)" : "var(--v6-color-star-empty, #929D96)", fontSize: 24, cursor: "pointer",
+                    color: ratings[key] >= value ? "var(--v6-color-star-filled, #8A650B)" : "var(--v6-color-star-empty, #73827A)", fontSize: 24, cursor: "pointer",
                   }}
                 >★</button>
               ))}

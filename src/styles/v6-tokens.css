@@ -53,7 +53,7 @@ html[data-theme="light"] {
   --v6-color-success-border:#86EFAC; --v6-color-success-text:#14532D;
   --v6-color-encourage:#A77B13; --v6-color-on-encourage:#18211D; --v6-color-encourage-soft:#FFF3D2;
   --v6-color-encourage-border:#E6C878; --v6-color-encourage-text:#75540A;
-  --v6-color-star-filled:#A77B13; --v6-color-star-empty:#929D96;
+  --v6-color-star-filled:#8A650B; --v6-color-star-empty:#73827A;
 }
 
 html[data-theme="dark"] {
@@ -74,7 +74,7 @@ html[data-theme="dark"] {
   --v6-color-success-border:#397B5B; --v6-color-success-text:#C9F3D8;
   --v6-color-encourage:#DEBA4A; --v6-color-on-encourage:#070A09; --v6-color-encourage-soft:rgba(222,186,74,.12);
   --v6-color-encourage-border:#A98516; --v6-color-encourage-text:#F0D27A;
-  --v6-color-star-filled:#DEBA4A; --v6-color-star-empty:#64716C;
+  --v6-color-star-filled:#FBBF24; --v6-color-star-empty:#6E7D75;
 }
 
 .v6-scope {

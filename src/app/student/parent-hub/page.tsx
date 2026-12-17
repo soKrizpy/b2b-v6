@@ -215,7 +215,7 @@ export default async function StudentParentHubPage() {
                         <div key={key} style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
                           <span>{label}</span>
                           {score === null ? <span style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>Belum dinilai</span> : (
-                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "var(--v6-color-star-filled, #A77B13)", whiteSpace: "nowrap" }}>
+                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "var(--v6-color-star-filled, #8A650B)", whiteSpace: "nowrap" }}>
                               <span role="img" aria-label={`${score} dari 5 bintang`}>{"★".repeat(score)}{"☆".repeat(5 - score)}</span> <small>({score}/5)</small>
                             </span>
                           )}
@@ -287,7 +287,7 @@ export default async function StudentParentHubPage() {
                         <div key={key} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "4px 0" }}>
                           <span>{label}</span>
                           {score === null ? <span style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>Belum dinilai</span> : (
-                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "var(--v6-color-star-filled, #A77B13)", whiteSpace: "nowrap" }}>
+                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "var(--v6-color-star-filled, #8A650B)", whiteSpace: "nowrap" }}>
                               <span role="img" aria-label={`${score} dari 5 bintang`}>{"★".repeat(score)}{"☆".repeat(5 - score)}</span> <small>({score}/5)</small>
                             </span>
                           )}
@@ -341,7 +341,7 @@ export default async function StudentParentHubPage() {
                     </div>
                   )}
                 </section>
-                <Link href={`/student/lessons/${topic.id}`} style={{ display: "inline-block", marginTop: 12 }}>Buka kembali materi</Link>
+                <Link href={`/student/lessons/${topic.id}`} style={{ display: "inline-flex", alignItems: "center", minHeight: 48, marginTop: 8 }}>Buka kembali materi</Link>
               </article>
             );
           })}

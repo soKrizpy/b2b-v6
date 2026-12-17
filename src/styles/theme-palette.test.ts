@@ -135,4 +135,33 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(workspaceCss).toContain(".v6-auth-stage");
     expect(workspaceCss).toContain("@media (prefers-reduced-motion: reduce)");
   });
+  it("resolves live Preview contrast and touch-target audit fixes without breaking themes", () => {
+    const parentHub = readFileSync(join(root, "src/app/student/parent-hub/page.tsx"), "utf8");
+    const reportForm = readFileSync(
+      join(root, "src/app/tutor/reports/[meetingId]/[studentId]/report-form.tsx"),
+      "utf8",
+    );
+    const lessonWorkspace = readFileSync(
+      join(root, "src/app/student/lessons/[topicId]/workspace.tsx"),
+      "utf8",
+    );
+    expect(workspaceCss).toContain("--palette-text-muted:#9AA7A2");
+    expect(workspaceCss).toContain("--palette-primary-text:#125FC0");
+    expect(workspaceCss).toContain("color: #3F6212 !important;");
+    expect(workspaceCss).toContain(".admin-billing-totals span { color:var(--palette-text-muted,var(--text-muted, #5E6B64));");
+    expect(workspaceCss).toContain(".quest-workflow-map");
+    expect(componentTokens).toContain("--v6-color-star-filled:#8A650B");
+    expect(componentTokens).toContain("--v6-color-star-empty:#73827A");
+    expect(componentTokens).toContain("--v6-color-star-filled:#FBBF24");
+    expect(contrastRatio("#9AA7A2", "#10161A")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#9AA7A2", "#151C2C")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#8A650B", "#EEF3EC")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#125FC0", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
+    expect(contrastRatio("#3F6212", "#FFFFFF")).toBeGreaterThanOrEqual(4.5);
+    expect(parentHub).not.toContain("#A77B13");
+    expect(reportForm).not.toContain("#A77B13");
+    expect(reportForm).toContain("className=\"tutor-class-back\"");
+    expect(lessonWorkspace).toContain("var(--v6-color-success-text, #14532D)");
+  });
 });
+

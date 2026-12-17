@@ -602,7 +602,7 @@ export default function LessonWorkspace({
                         : isCurrent
                           ? "var(--v6-color-primary, #2563eb)"
                           : "var(--surface, var(--muted, #eef2f7))",
-                      color: isCurrent ? "white" : "inherit",
+                      color: done ? "var(--v6-color-success-text, #14532D)" : isCurrent ? "var(--v6-color-on-primary, #FFFFFF)" : "inherit",
                       border: isCurrent ? "3px solid var(--v6-color-primary, #2563eb)" : "2px solid var(--border, #d1d5db)",
                       boxShadow: isCurrent ? "0 0 0 5px color-mix(in srgb, var(--v6-color-primary, #2563eb) 16%, transparent)" : done ? "0 3px 0 var(--v6-color-success-border, #86efac)" : "0 3px 0 var(--border, #d1d5db)",
                     }}
@@ -612,7 +612,7 @@ export default function LessonWorkspace({
                   <strong style={{ fontSize: 12, lineHeight: 1.25, textAlign: "center" }}>
                     {key === "challenge" ? "Bonus" : stageLabels[key]}
                   </strong>
-                  <small style={{ fontSize: 10, lineHeight: 1.2, textAlign: "center", color: isCurrent ? "var(--v6-color-primary, #2563eb)" : "var(--muted-foreground, #64748b)" }}>
+                  <small style={{ fontSize: 10, lineHeight: 1.2, textAlign: "center", color: isCurrent ? "var(--v6-color-primary-text, var(--v6-color-primary, #125FC0))" : "var(--v6-color-text-muted, #5E6B64)" }}>
                     {done ? "✓ Selesai" : isCurrent ? "● Misi aktif" : "🔒 Terkunci"}
                   </small>
                 </button>
