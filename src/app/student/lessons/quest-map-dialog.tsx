@@ -45,7 +45,7 @@ function TopicArtwork({ index }: { index: number }) {
   );
 }
 
-function TopicCard({ topic, index, canNavigate, moduleTitle, isNextStep }: {
+function TopicCard({ topic, index, canNavigate, isNextStep }: {
   topic: EnrolledModuleTopic | StudentQuestNode;
   index: number;
   canNavigate: boolean;
