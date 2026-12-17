@@ -51,3 +51,9 @@
 The Supabase cleanup has been completed and verified. Only module 29 remains. Other module/topic/assignment/progress/quiz/challenge/assessment/certificate data was removed after explicit owner approval. Historical meeting rows were preserved and detached from deleted curriculum references. A pre-deletion snapshot is retained in the backup schema above.
 
 For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historical implementation details are not active curriculum instructions.
+
+## 2026-12-17 — Student hero CTA and dark-mode color
+- Removed the hero's fallback adventure CTA ("Lanjutkan Petualangan" / "Mulai Petualangan") when there is no currently joinable class. The "Masuk Kelas" and "Lihat Misi" actions remain available only when a joinable class exists.
+- Changed the Student dashboard dark-mode hero from lime to a violet gradient with white text, a translucent progress panel, and a light lime progress fill for contrast.
+- Added a server-rendered page test to ensure the hero does not show an adventure CTA when no class is joinable.
+- Preview only; no database, authentication, MPIN, secrets, or Production changes.

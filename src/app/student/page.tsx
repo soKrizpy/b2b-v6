@@ -67,16 +67,12 @@ export default async function StudentHomePage() {
             <p className="student-dashboard-kicker">PETUALANGAN CODING</p>
             <h1 id="student-dashboard-title">Halo, {student?.full_name?.trim() || "Siswa"}!</h1>
             <p>Siap membuat game dan animasi keren hari ini?</p>
-            <div className="student-dashboard-actions">
-              {primaryMeeting ? (
+            {primaryMeeting ? (
+              <div className="student-dashboard-actions">
                 <a className="student-dashboard-primary" href={primaryMeeting.linkUrl!} target="_blank" rel="noopener noreferrer">Masuk Kelas</a>
-              ) : (
-                <a className="student-dashboard-primary" href="/student/lessons">
-                  {summary.completedTopics > 0 ? "Lanjutkan Petualangan" : "Mulai Petualangan"}
-                </a>
-              )}
-              {primaryMeeting ? <a className="student-dashboard-secondary" href="/student/lessons">Lihat Misi</a> : null}
-            </div>
+                <a className="student-dashboard-secondary" href="/student/lessons">Lihat Misi</a>
+              </div>
+            ) : null}
           </div>
         </div>
         <div className="student-dashboard-progress">
