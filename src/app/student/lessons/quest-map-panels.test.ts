@@ -62,6 +62,8 @@ describe("QuestMapPanel", () => {
     expect(html).toContain("quest-topic-card-art");
     expect(html).toContain("Pilih Misi");
     expect(html).toContain("quest-topic-card-current");
+    expect(html).toContain("Jelajahi Semua Misi");
+    expect(html).not.toContain("<small>Scratch Beginner</small>");
     expect(html).toContain("Ayo mulai");
     expect(html).not.toContain("Scratch Archipelago");
     expect(html).toContain("Scratch Beginner");

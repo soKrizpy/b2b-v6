@@ -101,3 +101,12 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Topic IDs/order, server-derived state, tutor/admin release, completed-topic revisits, and Final Boss gate are preserved.
 - No backend/API/Supabase/Auth/MPIN/secrets/CI/Vercel settings or Production/main changes.
 - Verify the exact Preview commit with typecheck, unit tests, build, authenticated E2E, and desktop/mobile screenshots before acceptance.
+
+
+## 2026-12-17 — Quest Map card de-cluttering
+
+- Removed repeated "Scratch Beginner" module labels from each of the 16 cards; the module title remains in the adventure progress panel.
+- Replaced the repeated module heading above the grid with "Jelajahi Semua Misi" and one short child-facing instruction.
+- Kept each card's topic title, mission number, state badge, decorative artwork, and action label.
+- Updated component regression coverage to guard against reintroducing repeated module labels.
+- Presentation-only; no topic data, APIs, progress rules, access rules, database, Auth, or deployment configuration changed.

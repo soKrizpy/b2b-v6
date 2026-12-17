@@ -49,7 +49,6 @@ function TopicCard({ topic, index, canNavigate, moduleTitle, isNextStep }: {
   topic: EnrolledModuleTopic | StudentQuestNode;
   index: number;
   canNavigate: boolean;
-  moduleTitle: string;
   isNextStep: boolean;
 }) {
   const state = topic.state;
@@ -65,7 +64,6 @@ function TopicCard({ topic, index, canNavigate, moduleTitle, isNextStep }: {
         <TopicArtwork index={index} />
         <span className="quest-topic-card-copy">
           <strong>{topic.title}</strong>
-          <small>{moduleTitle}</small>
         </span>
       </span>
       <span className="quest-topic-card-footer">
@@ -149,7 +147,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
             </div>
             {topics.length > 0 ? (
               <div className="quest-topic-card-grid" role="list" aria-label={`Daftar misi ${selected.title} yang dijeda`}>
-                {topics.map((topic, index) => <div role="listitem" key={topic.id}><TopicCard topic={topic} index={index} canNavigate={false} moduleTitle={selected.title} isNextStep={false} /></div>)}
+                {topics.map((topic, index) => <div role="listitem" key={topic.id}><TopicCard topic={topic} index={index} canNavigate={false} isNextStep={false} /></div>)}
               </div>
             ) : null}
           </>
@@ -164,15 +162,15 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
             <div className="quest-topic-list-heading">
               <div>
                 <p className="mpin-eyebrow">PETA MISI</p>
-                <h3>{selected?.title}</h3>
-                <p>{topics.length} misi seru untuk kamu selesaikan</p>
+                <h3>Jelajahi Semua Misi</h3>
+                <p>Pilih satu kartu untuk melanjutkan petualanganmu.</p>
               </div>
               <span className="quest-topic-count">{topics.length} MISI</span>
             </div>
             <div className="quest-topic-card-grid" role="list" aria-label={`Daftar misi ${selected?.title}`}>
               {topics.map((topic, index) => (
                 <div role="listitem" key={topic.id}>
-                  <TopicCard topic={topic} index={index} canNavigate={selected?.status === "active"} moduleTitle={selected?.title ?? "Petualangan"} isNextStep={topic.id === nextTopic?.id} />
+                  <TopicCard topic={topic} index={index} canNavigate={selected?.status === "active"} isNextStep={topic.id === nextTopic?.id} />
                 </div>
               ))}
             </div>

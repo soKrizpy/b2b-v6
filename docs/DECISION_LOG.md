@@ -496,3 +496,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Beranda siswa menampilkan tindakan utama untuk mulai/melanjutkan petualangan. Tombol Masuk Kelas tetap memakai meeting link dan aturan akses yang sama.
 - Tidak mengubah konten kurikulum, urutan/ID topik, data progres, status release tutor/admin, aturan Quiz, atau Final Boss.
 - UI-only; tidak ada perubahan backend/API/Supabase/Auth/MPIN/secrets/infrastruktur.
+
+
+## 2026-12-17 — Mengurangi pengulangan informasi pada kartu Quest Map
+
+- Nama modul cukup ditampilkan pada panel progres petualangan, tidak perlu diulang di setiap kartu topik.
+- Judul area kartu menggunakan "Jelajahi Semua Misi" agar fokus siswa langsung tertuju pada pilihan misi.
+- Kartu mempertahankan nomor misi, status dari server, judul topik, ilustrasi dekoratif, dan CTA sesuai status.
+- Tidak mengubah urutan/ID topik, progres, akses Tutor/Admin, atau Final Boss.

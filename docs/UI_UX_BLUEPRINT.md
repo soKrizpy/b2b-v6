@@ -238,3 +238,11 @@ Nilai data yang disimpan (misalnya status "Quiz tersedia" atau kunci kriteria `p
 - Do not invent topic descriptions or change curriculum content. Topic artwork is decorative and mapped by the existing 1–16 display order.
 - Preserve Light/Dark mode, brand, semantic color tokens, focus visibility, 48px touch targets, and reduced-motion support.
 - This is a presentation-only change: no API, server data contract, database, Auth, role, permission, progress, or deployment configuration changes.
+
+
+## 2026-12-17 — Quest Map visual refinement
+
+- Remove repeated module names from every topic card; the active module is already identified in the progress panel.
+- Use the section heading "Jelajahi Semua Misi" and a short instruction instead of repeating the module title and mission count.
+- Keep the card hierarchy focused on mission number, server-derived state, topic title, and one clear action.
+- Preserve all existing navigation, status, progress, module-selection, and Final Boss rules.

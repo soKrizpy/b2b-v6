@@ -5226,8 +5226,8 @@ html[data-mode] :is(.admin-content, .tutor-content, .student-content) :is(
 .quest-topic-card-art[data-topic-art="1"],.quest-topic-card-art[data-topic-art="5"],.quest-topic-card-art[data-topic-art="9"],.quest-topic-card-art[data-topic-art="13"] { background:color-mix(in srgb,var(--palette-secondary) 15%,var(--palette-surface)); color:var(--palette-secondary); }
 .quest-topic-card-art[data-topic-art="2"],.quest-topic-card-art[data-topic-art="6"],.quest-topic-card-art[data-topic-art="10"],.quest-topic-card-art[data-topic-art="14"] { background:color-mix(in srgb,var(--palette-tertiary) 17%,var(--palette-surface)); color:var(--palette-tertiary); }
 .quest-topic-card-art[data-topic-art="3"],.quest-topic-card-art[data-topic-art="7"],.quest-topic-card-art[data-topic-art="11"],.quest-topic-card-art[data-topic-art="15"] { background:color-mix(in srgb,var(--palette-primary) 9%,color-mix(in srgb,var(--palette-secondary) 9%,var(--palette-surface))); color:var(--palette-primary); }
-.quest-topic-card-copy { gap:6px; }
-.quest-topic-card-copy strong { color:var(--palette-text); font-size:17px; line-height:1.3; letter-spacing:-.02em; }
+.quest-topic-card-copy { gap:0; }
+.quest-topic-card-copy strong { color:var(--palette-text); font-size:17px; line-height:1.35; letter-spacing:-.02em; }
 .quest-topic-card-copy small { color:var(--palette-text-muted); opacity:1; font-size:11px; font-weight:700; }
 .quest-topic-card-footer { padding-top:13px; }
 .quest-topic-card-footer strong { color:var(--palette-primary); font-size:13px; }
