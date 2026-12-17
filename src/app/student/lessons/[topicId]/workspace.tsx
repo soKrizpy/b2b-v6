@@ -232,10 +232,6 @@ export default function LessonWorkspace({
   const [checkAnswers, setCheckAnswers] = useState<Record<number, string>>(() =>
     Object.fromEntries(savedCheckAnswers.map((answer, index) => [index, answer])),
   );
-  const [checkRevealed, setCheckRevealed] = useState<Record<number, boolean>>(() =>
-    Object.fromEntries(savedCheckAnswers.map((_, index) => [index, true])),
-  );
-
   const currentStep = lessonSteps[Math.min(stepIndex, lessonSteps.length - 1)];
   const currentStage = currentStep.stage;
   const stageSteps = lessonSteps.filter((step) => step.stage === currentStage);
