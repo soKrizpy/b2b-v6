@@ -83,20 +83,24 @@ Rules:
 - Keep geometry, navigation, role permissions, learning logic, and data unchanged when adjusting palette tokens.
 
 
-## 6. Student hero-specific visual contract (2026-12-14)
+## 6. Student hero-specific visual contract (approved 2026-12-17)
 
-The Student welcome hero intentionally uses a stronger, role-specific fill than the general semantic Primary token. This is an approved component-level exception, not a replacement for the workspace palette above.
+The Student dashboard hero has an explicit component-level palette. This is the current approved direction and overrides any older Student-hero palette descriptions in this document or other handoff notes.
 
 | Element | Light Mode | Dark Mode |
 |---|---|---|
-| Hero fill | #3B82F6 (blue) | #84CC16 (lime) |
-| Hero copy | #FFFFFF | #172033 |
-| Progress-card copy | #FFFFFF | #172033 |
-| Progress track | translucent white | translucent dark green |
-| Progress fill | #FFFFFF | #365314 |
-| Primary CTA | white surface with dark-blue text | #172033 surface with white text |
+| Hero fill | Blue (`#3B82F6`) | Violet gradient (`#7C3AED` → `#6D28D9` → `#5B21B6`) |
+| Hero copy | White (`#FFFFFF`) | White (`#FFFFFF`) |
+| Progress panel | Translucent light-blue/white treatment with readable copy | Translucent dark-violet treatment with readable white copy |
+| Progress track | Subtle translucent track | Subtle translucent violet/white track |
+| Progress fill | High-contrast light accent | Light lime accent (small progress-only accent; not a hero background) |
+| Primary CTA | White surface with blue text | White surface with violet text |
 
-- Preserve readable progress labels and percentage when progress is 0%.
-- Keep the hero and progress card visually coordinated; do not let an older high-specificity rule override these mode-specific styles.
-- Do not replace these hero fills with the general Primary token values unless the owner approves a new visual direction.
-- The gemstone selector is retired; production theme selection remains Light/Dark only.
+Rules:
+- **Never use Lime as the Dark Mode Student hero background.** The approved Dark Mode hero is violet/purple.
+- The hero title, description, progress labels, and percentage must remain clearly readable in both modes, including at 0% progress.
+- Keep the progress panel visually coordinated with the hero; preserve sufficient contrast and avoid opaque, unrelated card styling.
+- The Student hero intentionally differs from the general semantic Primary token palette. The global Dark Mode Primary token may remain Lime for other components, but it must not override the Student hero's violet fill.
+- Do not restore the removed fallback hero actions “Lanjutkan Petualangan” or “Mulai Petualangan” when there is no joinable class. “Masuk Kelas” and “Lihat Misi” remain conditional on a joinable class.
+- Any future palette change requires explicit owner approval and must update this section and the README in the same change.
+- The gemstone selector is retired; theme selection remains Light/Dark only.
