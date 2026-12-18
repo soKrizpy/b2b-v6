@@ -209,3 +209,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Reflection-like learningPath nodes are excluded, leaving one optional Reflection step after Cek Pemahaman.
 - The persisted six-stage progress contract remains unchanged; the combined Materi + Praktik UI completes the existing materials and practice stages using their existing progress endpoint.
 - UI/test/docs only. No Supabase, schema, API, Auth/MPIN, student data, main, or Production changes.
+
+
+## 2026-12-18 — Reference-led Student Lesson Workspace composition
+- Adopted the user's `bits2bytes-lesson-engine` reference composition: Brief outcome/instructions, sequential authored Materi and Praktik steps, visible code with Copy, Tips/Variasi labels, and topic-specific Challenge code/instructions.
+- Removed heuristic bucketing and code deduplication from the presentation layer so stored learning-node order is respected.
+- Cek Pemahaman and one optional Refleksi remain separate; the formal five-question Quiz remains on its separate Quiz route.
+- Preserved the six workflow stages, progress endpoints, challenge skip behavior, project submission, and Tutor/Quiz gates. No curriculum content/data/schema/API/Auth/MPIN/Supabase changes.
+- Verify the exact Preview commit with typecheck, unit tests, build, and configured Playwright E2E. No deployment was requested or performed.
