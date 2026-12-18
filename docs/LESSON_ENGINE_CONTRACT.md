@@ -348,3 +348,7 @@ Implementation-critical findings:
 - API siswa memperoleh identitas dari sesi terverifikasi dan memeriksa topic release; klien tidak dapat memilih `student_id`. Tutor hanya menerima data setelah pemeriksaan kepemilikan meeting, kehadiran siswa pada meeting, topik, dan enrollment aktif yang sudah digunakan halaman detail laporan.
 - Tabel baru mengaktifkan RLS dan tidak memberi akses langsung kepada `anon` atau `authenticated`. Akses hanya melalui server menggunakan `service_role` setelah otorisasi aplikasi; Tutor bersifat read-only.
 - Migration dan smoke test hanya disiapkan di repository. Audit 2026-12-18 menemukan tidak ada database staging/preview terpisah; project Supabase yang terhubung juga merupakan Production. Migration tidak diterapkan, environment tidak diubah, dan persistensi belum dapat dinyatakan aktif sampai diuji pada database staging/disposable yang sesuai.
+
+
+## 2026-12-18 — Presentation refinement: Materi + Praktik
+The six persisted workflow stage keys remain unchanged for compatibility. In the Student Workspace presentation, Materials and Practice are now one guided “Materi + Praktik” section: each lesson node is grouped with its related practice/code nodes, and completing the combined section records both existing stage keys. Long secondary explanation paragraphs are collapsed, while the first concise explanation, practice instructions, and code examples remain immediately visible. Reflection-like learningPath nodes are excluded; the single optional Reflection step remains after the formative Check.
