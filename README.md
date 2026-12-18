@@ -114,3 +114,9 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Brief surfaces the existing project outcome and project instructions when present. Nodes titled Tips/Variasi and Kode Lengkap receive matching labels; code retains its Copy action.
 - Challenge nodes keep topic-specific instructions/code; Cek Pemahaman and the single optional Refleksi remain separate from the formal five-question Quiz.
 - Existing six persisted workflow stages, project submission, Tutor report gate, Quiz gate, topic IDs/content, and student progress contract are unchanged. UI, regression test, and documentation only; no database/API/Auth/MPIN/Production changes.
+
+
+## UI/UX polish — 2026-12-18
+- Student Experience includes the Student Dashboard, 16-topic Quest Map, reference-led Lesson Workspace, separate optional Reflection, and topic-specific bonus challenges. Preserve the six-stage progress contract and all existing server-owned access/progress rules.
+- Operational Experience includes Parent Hub, Tutor Workspace, and Admin operations workspace. Keep the compact mobile header consistent across roles: Bits2Bytes wordmark at left, then the learning tagline and Light/Dark control at right.
+- Responsive role screenshots and authenticated workflow assertions are part of the Preview quality gate; see `docs/v6/TESTING_AND_E2E_POLICY.md`.

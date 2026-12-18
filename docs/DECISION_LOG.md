@@ -627,3 +627,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Increased the small metadata label/value sizes slightly. Desktop layout and the underlying Parent Hub data/query contract are unchanged.
 - Authenticated E2E asserts the mobile grid structure and retains desktop/mobile full-page screenshots plus horizontal-overflow checks.
 - CSS and E2E only. No database, API, Auth/MPIN, secrets, infrastructure, main, or Production changes.
+
+
+## 2026-12-18 — Consistent compact topbar for Tutor and Admin
+- Tutor and Admin use the same responsive header contract as Student: Bits2Bytes wordmark at the left; `Belajar · Praktik · Berkarya` followed by the Light/Dark control at the right on compact screens.
+- The ThemeSwitcher belongs in `.workspace-topbar-tools`; desktop role title remains beside the brand. The mobile tagline must remain visible and must not be hidden by the generic workspace-tools rule.
+- Add authenticated Playwright assertions for brand, tagline, and theme control at 390px and 1280px. Presentation-only; no navigation, role, workflow, data, API, or permission changes.

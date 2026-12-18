@@ -411,6 +411,13 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     // 5. Tutor login dan screenshot dashboard. Semua tindakan laporan wajib memilih kartu Joni.
     await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator(".tutor-topbar .tutor-brand")).toBeVisible();
+    await expect(page.locator(".tutor-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
+    await expect(page.locator(".tutor-topbar .workspace-topbar-tools .workspace-theme-control")).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(page.locator(".tutor-topbar .tutor-brand")).toBeVisible();
+    await expect(page.locator(".tutor-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
     await expect(page.getByRole("heading", { level: 2, name: "Jadwal kelas hari ini" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Siswa yang perlu dinilai" })).toBeVisible();
@@ -529,6 +536,14 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByRole("textbox", { name: "Kata sandi" }).fill(ADMIN_PASSWORD);
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
     await page.waitForURL(/\/admin(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator(".admin-topbar .admin-brand")).toBeVisible();
+    await expect(page.locator(".admin-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
+    await expect(page.locator(".admin-topbar .workspace-topbar-tools .workspace-theme-control")).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(page.locator(".admin-topbar .admin-brand")).toBeVisible();
+    await expect(page.locator(".admin-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
 
     await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();

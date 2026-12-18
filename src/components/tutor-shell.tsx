@@ -32,11 +32,13 @@ export default function TutorShell({ children }: Readonly<{ children: React.Reac
               
               <span><strong>bits<span className="site-brand-accent">2</span>bytes</strong><small>RUANG TUTOR</small></span>
             </Link>
-            <ThemeSwitcher />
             <span className="tutor-topbar-divider" aria-hidden="true" />
             <strong className="tutor-topbar-title">Ruang Tutor</strong>
           </div>
-          <div className="workspace-topbar-tools"><span>Ruang kerja pembelajaran</span></div>
+          <div className="workspace-topbar-tools">
+            <span>Belajar · Praktik · Berkarya</span>
+            <ThemeSwitcher />
+          </div>
         </header>
         <div id="main-content" className="tutor-content" tabIndex={-1}>{children}</div>
       </div>

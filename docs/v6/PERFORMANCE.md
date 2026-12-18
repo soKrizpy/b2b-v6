@@ -104,3 +104,9 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
 - Mobile topic summaries use a two-column metadata grid with the project status on its own full-width row. This improves scanability without adding client-side state, dependencies, images, or network requests.
 - Desktop topic-card composition remains unchanged. Existing authenticated E2E screenshot capture and horizontal-overflow checks cover 1280px and 390px viewports; a focused assertion protects the mobile grid structure.
 - No measured performance gain is claimed; this is a CSS-only layout refinement.
+
+
+## 2026-12-18 — Tutor/Admin responsive topbar consistency
+- Tutor and Admin move the existing ThemeSwitcher into the existing topbar tools slot and reuse the same short learning tagline as Student.
+- This is a small DOM/CSS presentation change: no new client provider, state, dependency, image, request, or data query. No measured performance gain is claimed.
+- Authenticated E2E checks brand, tagline, and appearance-control visibility at 390px and 1280px, alongside the existing responsive screenshots and overflow assertions.

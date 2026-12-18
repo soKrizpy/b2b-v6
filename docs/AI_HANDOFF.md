@@ -225,3 +225,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Increased the small metadata label/value sizes slightly. Desktop layout and the underlying Parent Hub data/query contract are unchanged.
 - Authenticated E2E asserts the mobile grid structure and retains desktop/mobile full-page screenshots plus horizontal-overflow checks.
 - CSS and E2E only. No database, API, Auth/MPIN, secrets, infrastructure, main, or Production changes.
+
+
+## 2026-12-18 — Student and Operational Experience visual audit
+- Rechecked the exact Preview baseline `103dd1fb7c086aced060d3eb7c5eda53a41f729b` using its Playwright artifact (1280px and 390px captures for Student, Lesson, Quest Map, Tutor, Admin, and Parent Hub).
+- Student Dashboard, 16-topic Quest Map, and reference-led Lesson Workspace are present in the authenticated flow. Reflection was visible with autosave feedback in the captured Student lesson; the Tutor report flow includes the separate read-only Reflection region.
+- Supabase read-only inspection confirmed `public.lesson_engine_student_topic_reflections` exists with RLS enabled and migration `20261218081528` recorded. Preview-only `LESSON_ENGINE_OPERATIONAL_TABLES_ENABLED` is configured as true. No schema or data change was made during this audit.
+- The 390px Tutor/Admin captures showed their topbars did not present the same compact brand + learning tagline + appearance-control composition as Student. The follow-up correction moves the ThemeSwitcher into each role's topbar tools and adds authenticated E2E assertions for both mobile and desktop.
+- Keep all changes on `preview`. Do not change Auth/MPIN, secrets, student data, Supabase schema, deployment configuration, or Production.

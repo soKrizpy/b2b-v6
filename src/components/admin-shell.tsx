@@ -34,11 +34,13 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
               
               <span><strong>bits<span className="site-brand-accent">2</span>bytes</strong><small>RUANG ADMIN</small></span>
             </Link>
-            <ThemeSwitcher />
             <span className="admin-topbar-divider" aria-hidden="true" />
             <strong className="admin-topbar-title">Ruang Admin</strong>
           </div>
-          <div className="workspace-topbar-tools"><span className="admin-topbar-status"><i aria-hidden="true" /> Sistem operasional</span></div>
+          <div className="workspace-topbar-tools">
+            <span>Belajar · Praktik · Berkarya</span>
+            <ThemeSwitcher />
+          </div>
         </header>
         <div id="main-content" className="admin-content" tabIndex={-1}>{children}</div>
       </div>

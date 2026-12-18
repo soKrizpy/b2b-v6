@@ -5931,3 +5931,74 @@ html[data-theme="dark"] .lesson-node--code .lesson-node-icon {
 html[data-theme="dark"] .lesson-node--challenge .lesson-node-icon {
   color: #FCD34D;
 }
+
+
+/* Admin/Tutor compact header: keep the brand at left and tagline + mode control at right. */
+.admin-topbar .workspace-topbar-tools,
+.tutor-topbar .workspace-topbar-tools {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:14px;
+  margin-left:auto;
+}
+.admin-topbar .workspace-topbar-tools > span,
+.tutor-topbar .workspace-topbar-tools > span {
+  display:inline;
+  white-space:nowrap;
+}
+@media (max-width:760px) {
+  .admin-topbar,
+  .tutor-topbar {
+    justify-content:space-between !important;
+    gap:10px;
+  }
+  .admin-topbar-identity,
+  .tutor-topbar-identity {
+    display:flex !important;
+    width:auto !important;
+    min-width:0;
+    flex:0 1 auto;
+    justify-content:flex-start !important;
+    margin-right:auto;
+    gap:8px;
+  }
+  .admin-topbar-identity > .admin-brand,
+  .tutor-topbar-identity > .tutor-brand {
+    display:inline-flex !important;
+    visibility:visible !important;
+    opacity:1 !important;
+    flex:0 0 auto;
+    min-width:max-content;
+    align-items:center;
+  }
+  .admin-topbar .workspace-topbar-tools,
+  .tutor-topbar .workspace-topbar-tools {
+    display:flex !important;
+    width:auto;
+    min-width:0;
+    flex:0 0 auto;
+    align-items:center;
+    justify-content:flex-end;
+    gap:8px;
+    margin-left:auto;
+  }
+  .admin-topbar .workspace-topbar-tools > span,
+  .tutor-topbar .workspace-topbar-tools > span {
+    display:inline !important;
+    font-size:11px;
+    line-height:1.2;
+    white-space:nowrap;
+  }
+  .admin-topbar .workspace-topbar-tools .workspace-theme-control,
+  .tutor-topbar .workspace-topbar-tools .workspace-theme-control {
+    display:flex !important;
+    flex:0 0 auto;
+  }
+}
+@media (max-width:360px) {
+  .admin-topbar .workspace-topbar-tools,
+  .tutor-topbar .workspace-topbar-tools { gap:5px; }
+  .admin-topbar .workspace-topbar-tools > span,
+  .tutor-topbar .workspace-topbar-tools > span { font-size:9px; }
+}
