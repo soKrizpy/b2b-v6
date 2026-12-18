@@ -71,7 +71,7 @@ describe("Admin default Overview", () => {
     expect(mocks.getAdminOverviewSummary).toHaveBeenCalledOnce();
   });
 
-  it("renders today's class data, Tutor, students, and quick actions", async () => {
+  it("renders today's class data, Tutor, and students without quick navigation", async () => {
     mocks.getAdminScheduleCalendar.mockResolvedValue({
       events: [{
         id: 42, title: "Scratch Class", meetingDate: today() + "T12:00:00+07:00",
@@ -89,6 +89,8 @@ describe("Admin default Overview", () => {
     expect(rendered).toContain("Joni");
     expect(rendered).toContain("Gerak dan Suara");
     expect(containsComponent(page, "OverviewMeetingActions")).toBe(true);
+    expect(rendered).not.toContain("NAVIGASI CEPAT");
+    expect(rendered).not.toContain("Aksi cepat");
     expect(rendered).not.toContain("Semua jadwal");
   });
 
