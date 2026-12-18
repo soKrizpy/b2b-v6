@@ -612,3 +612,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Hapus node bertipe/berjudul Refleksi dari jalur materi sebelum Cek Pemahaman. Pertahankan hanya satu Refleksi opsional setelah Cek Pemahaman.
 - Enam stage progress yang tersimpan tetap dipertahankan; penyelesaian tampilan “Materi + Praktik” menyelesaikan kedua stage lama secara berurutan melalui API yang sudah ada. Tidak ada perubahan backend, API, Supabase, schema, data kurikulum, Auth/MPIN, atau data siswa.
 - Regression test mencakup penghapusan Refleksi pra-cek dan penggabungan materi/praktik.
+
+
+## 2026-12-18 — Reference-led Student Lesson Workspace composition
+- Owner-approved direction: adopt the composition of `bits2bytes-lesson-engine.vercel.app/lesson/beginner-scratch-05` as the UI reference rather than inventing a new lesson layout.
+- Preserve authored learning-node order and present each Materi/Praktik/code node as its own guided step. Brief uses existing project outcome/instructions; Tips/Variasi and Kode Lengkap receive explicit visual labels; Challenge keeps its authored code/instructions.
+- Cek Pemahaman and one optional Refleksi remain separate from the five-question formal Quiz.
+- No curriculum records, database/schema, API, Auth/MPIN, student progress, main, or Production changes. Six workflow-stage contract remains unchanged.
