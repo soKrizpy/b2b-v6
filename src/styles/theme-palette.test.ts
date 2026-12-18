@@ -225,6 +225,12 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(workspaceCss).toContain("color: #D8C2FF;");
     expect(workspaceCss).toContain("html[data-theme=\"dark\"][data-mode=\"dark\"] .lesson-node--challenge");
     expect(workspaceCss).toContain("html[data-theme=\"dark\"][data-mode=\"dark\"] .student-brand-accent");
+    expect(workspaceCss).toContain("--v6-color-accent-lime-strong:#C4B5FD;");
+    expect(workspaceCss).toContain("--v6-color-accent-lime-strong: #C4B5FD;");
+    expect(workspaceCss).not.toContain("--v6-color-accent-lime-strong:#B7E432;");
+    expect(workspaceCss).toContain(".admin-attendance-person .is-recorded");
+    expect(workspaceCss).not.toContain("color:#83c9a8;");
+    expect(workspaceCss).not.toContain("color: #5EEAD4;");
   });
 
 });
