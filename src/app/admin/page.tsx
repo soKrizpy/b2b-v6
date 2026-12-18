@@ -14,7 +14,7 @@ function jakartaToday() {
 }
 function formatJakartaDate(ymd: string): string {
   return new Date(ymd + "T00:00:00+07:00").toLocaleDateString("id-ID", {
-    timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric",
+    timeZone: "Asia/Jakarta", weekday: "long", day: "numeric", month: "long", year: "numeric",
   });
 }
 function statusLabel(status: string | null) {
@@ -37,35 +37,77 @@ export default async function AdminOverviewPage() {
   ]);
   const todayClasses = calendar.events.filter((meeting) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(meeting.meetingDate)) === today);
   const metrics = [
-    { label: "Siswa aktif", value: studentCount, href: "/admin/students", linkLabel: "Daftar siswa" },
+    { label: "Siswa aktif", value: studentCount, href: "/admin/students", linkLabel: "Kelola siswa" },
     { label: "Sesi minggu ini", value: summary.weeklySessions, href: "/admin/schedule", linkLabel: "Lihat jadwal" },
     { label: "Tagihan belum lunas", value: summary.unpaidInvoices, href: "/admin/operations/billing", linkLabel: "Kelola tagihan" },
-    { label: "Laporan belum selesai", value: summary.incompleteReports, href: "/admin/operations/reports", linkLabel: "Buka laporan" },
+    { label: "Laporan belum selesai", value: summary.incompleteReports, href: "/admin/operations/reports", linkLabel: "Tinjau laporan" },
   ];
-  return <main className="page admin-operations">
-    <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · RUANG ADMIN</p><h1>Beranda</h1><p>Ringkasan siswa aktif, sesi minggu ini, tagihan, dan laporan.</p></div></header>
-    <section className="admin-operations-section" aria-label="Ringkasan utama">
-      <div className="admin-operations-metrics admin-overview-metrics">{metrics.map((metric) => <article className="admin-operations-metric" key={metric.label}>
-        <span>{metric.label}</span><strong>{metric.value.toLocaleString("id-ID")}</strong>
-        <Link href={metric.href}>{metric.linkLabel} <span aria-hidden="true">→</span></Link>
-      </article>)}</div>
+  const shortcuts = [
+    { title: "Kelola siswa", description: "Profil dan status siswa", href: "/admin/students" },
+    { title: "Atur jadwal", description: "Buat dan perbarui kelas", href: "/admin/schedule" },
+    { title: "Tagihan", description: "Pantau pembayaran", href: "/admin/operations/billing" },
+    { title: "Laporan belajar", description: "Periksa laporan progres", href: "/admin/operations/reports" },
+  ];
+
+  return <main className="page admin-operations admin-overview-page">
+    <header className="admin-operations-header admin-overview-hero">
+      <div>
+        <p className="mpin-eyebrow">BITS2BYTES · RUANG ADMIN</p>
+        <h1>Beranda</h1>
+        <p className="admin-overview-date">{todayLabel}</p>
+        <p className="admin-overview-intro">Semua hal penting untuk mengelola kegiatan belajar, dalam satu tempat.</p>
+      </div>
+      <Link className="mpin-button admin-overview-primary-action" href="/admin/schedule">+ Buat jadwal kelas</Link>
+    </header>
+
+    <section className="admin-operations-section admin-overview-summary" aria-labelledby="overview-summary-heading">
+      <div className="admin-overview-section-title">
+        <div><p className="mpin-eyebrow">SEKILAS OPERASIONAL</p><h2 id="overview-summary-heading">Ringkasan hari ini</h2></div>
+      </div>
+      <div className="admin-operations-metrics admin-overview-metrics">
+        {metrics.map((metric) => <article className="admin-operations-metric" key={metric.label}>
+          <span>{metric.label}</span>
+          <strong>{metric.value.toLocaleString("id-ID")}</strong>
+          <Link href={metric.href}>{metric.linkLabel} <span aria-hidden="true">→</span></Link>
+        </article>)}
+      </div>
     </section>
-    <section className="admin-operations-section" aria-labelledby="today-classes-heading">
-      <div className="admin-operations-section-heading"><div><p className="mpin-eyebrow">JADWAL HARI INI · {todayLabel}</p><h2 id="today-classes-heading">Kelas hari ini</h2></div><span className="admin-operations-live">{todayClasses.length} kelas</span></div>
-      {todayClasses.length === 0 ? (
-        <div className="admin-operations-empty studio-empty-state" role="status">
-          <StudioEmptyIllustration variant="schedule" />
-          <p>Tidak ada kelas hari ini.</p>
+
+    <div className="admin-overview-workspace">
+      <section className="admin-operations-section admin-overview-agenda" aria-labelledby="today-classes-heading">
+        <div className="admin-operations-section-heading">
+          <div><p className="mpin-eyebrow">AGENDA · {todayLabel}</p><h2 id="today-classes-heading">Kelas hari ini</h2></div>
+          <span className="admin-operations-live">{todayClasses.length} kelas</span>
         </div>
-      ) :
-        <div className="admin-today-class-grid">{todayClasses.map((meeting) => <article className="admin-today-class-card" key={meeting.id}>
-          <div className="admin-today-class-heading"><div><p className="mpin-eyebrow">KELAS #{meeting.id}</p><h3>{meeting.title}</h3></div><span className="admin-operations-live">{statusLabel(meeting.status)}</span></div>
-          <p className="admin-today-class-time">{new Date(meeting.meetingDate).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" })} · {meeting.durationMinutes} menit</p>
-          <p className="admin-today-class-topic">Topik: {meeting.topicTitle || "Belum ditentukan"}</p>
-          <dl><div><dt>Tutor</dt><dd>{meeting.tutorName}</dd></div><div><dt>Siswa ({meeting.studentNames.length})</dt><dd>{meeting.studentNames.length ? meeting.studentNames.join(", ") : "Belum ada siswa"}</dd></div></dl>
-          <OverviewMeetingActions meetingId={meeting.id} version={meeting.version} meetingDate={meeting.meetingDate} status={meeting.status} hasAttendance={meeting.hasAttendance} linkUrl={meeting.linkUrl} topicId={meeting.topicId} />
-        </article>)}</div>}
-      
-    </section>
+        {todayClasses.length === 0 ? (
+          <div className="admin-operations-empty studio-empty-state" role="status">
+            <StudioEmptyIllustration variant="schedule" />
+            <p>Belum ada kelas yang dijadwalkan hari ini.</p>
+            <Link href="/admin/schedule">Lihat kalender jadwal <span aria-hidden="true">→</span></Link>
+          </div>
+        ) : (
+          <div className="admin-today-class-grid">{todayClasses.map((meeting) => <article className="admin-today-class-card" key={meeting.id}>
+            <div className="admin-today-class-heading">
+              <div><p className="mpin-eyebrow">KELAS #{meeting.id}</p><h3>{meeting.title}</h3></div>
+              <span className="admin-operations-live">{statusLabel(meeting.status)}</span>
+            </div>
+            <p className="admin-today-class-time">{new Date(meeting.meetingDate).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" })} · {meeting.durationMinutes} menit</p>
+            <p className="admin-today-class-topic">Topik: {meeting.topicTitle || "Belum ditentukan"}</p>
+            <dl><div><dt>Tutor</dt><dd>{meeting.tutorName}</dd></div><div><dt>Siswa ({meeting.studentNames.length})</dt><dd>{meeting.studentNames.length ? meeting.studentNames.join(", ") : "Belum ada siswa"}</dd></div></dl>
+            <OverviewMeetingActions meetingId={meeting.id} version={meeting.version} meetingDate={meeting.meetingDate} status={meeting.status} hasAttendance={meeting.hasAttendance} linkUrl={meeting.linkUrl} topicId={meeting.topicId} />
+          </article>)}</div>
+        )}
+      </section>
+
+      <aside className="admin-overview-shortcuts" aria-labelledby="admin-shortcuts-heading">
+        <div><p className="mpin-eyebrow">NAVIGASI CEPAT</p><h2 id="admin-shortcuts-heading">Aksi cepat</h2><p>Pilih area yang ingin kamu kelola.</p></div>
+        <nav aria-label="Aksi cepat Admin">
+          {shortcuts.map((item) => <Link href={item.href} key={item.title}>
+            <span><strong>{item.title}</strong><small>{item.description}</small></span>
+            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
+          </Link>)}
+        </nav>
+      </aside>
+    </div>
   </main>;
 }
