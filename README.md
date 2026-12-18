@@ -107,3 +107,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Long secondary paragraphs in lesson explanations are collapsed behind “Baca penjelasan tambahan”; practice instructions and code examples remain visible.
 - Reflection curriculum nodes are filtered from the pre-check learning path. The single optional Reflection activity remains after Cek Pemahaman.
 - No curriculum records, database schema, API, Auth/MPIN, or student progress data were changed.
+
+
+## 2026-12-18 — Lesson Workspace adopts the reference lesson sequence
+- Student Workspace now renders stored learning nodes in authored order as individual guided steps instead of heuristically grouping practice/code nodes under lesson nodes.
+- Brief surfaces the existing project outcome and project instructions when present. Nodes titled Tips/Variasi and Kode Lengkap receive matching labels; code retains its Copy action.
+- Challenge nodes keep topic-specific instructions/code; Cek Pemahaman and the single optional Refleksi remain separate from the formal five-question Quiz.
+- Existing six persisted workflow stages, project submission, Tutor report gate, Quiz gate, topic IDs/content, and student progress contract are unchanged. UI, regression test, and documentation only; no database/API/Auth/MPIN/Production changes.
