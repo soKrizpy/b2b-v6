@@ -267,7 +267,9 @@ export default function LessonWorkspace({
       const saved = Number(window.localStorage.getItem(storageKey));
       if (Number.isInteger(saved) && saved >= 0 && saved < lessonSteps.length) {
         const candidate = lessonSteps[saved];
-        const candidateStageIndex = stageOrder.indexOf(candidate.stage);
+        const candidateStageIndex = candidate.stage === "reflection"
+          ? stageOrder.indexOf("check") + 1
+          : stageOrder.indexOf(candidate.stage);
         const allowed = stageOrder
           .slice(0, candidateStageIndex)
           .every((key) => isDone(initialStages.find((row) => row.stage_key === key)));
@@ -530,7 +532,7 @@ export default function LessonWorkspace({
       <section className="lesson-workspace-progress lesson-slide-progress" aria-label="Progres langkah belajar" style={panelStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
           <strong>
-            Tahap {stageOrder.indexOf(currentStage) + 1} dari {stageOrder.length} · Posisi langkah {stepNumber} dari{" "}
+            {currentStage === "reflection" ? "Refleksi opsional" : `Tahap ${stageOrder.indexOf(currentStage) + 1} dari ${stageOrder.length}`} · Posisi langkah {stepNumber} dari{" "}
             {lessonSteps.length}
           </strong>
           <span style={{ fontSize: 13, opacity: 0.8 }}>
