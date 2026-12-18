@@ -34,13 +34,16 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(componentTokens).toContain("--v6-color-accent-lime-strong:#6B8E0B");
   });
 
-  it("preserves all four gemstone theme blocks and removes legacy dark violet overrides", () => {
-    expect(workspaceCss).toContain('html[data-theme="sapphire"]');
-    expect(workspaceCss).toContain('html[data-theme="ruby"]');
-    expect(workspaceCss).toContain('html[data-theme="amethyst"]');
-    expect(workspaceCss).toContain('html[data-theme="emerald"]');
-    expect(workspaceCss).toContain("--theme-accent:var(--palette-primary-end)");
-    expect(workspaceCss).toContain("--theme-tertiary:var(--palette-tertiary)");
+  it("keeps the active Dark Mode legacy workspace layer violet instead of green or teal", () => {
+    const darkPalette = workspaceCss.slice(workspaceCss.lastIndexOf("/* Authoritative two-mode Dark palette"));
+    expect(darkPalette).toContain("--theme-shell: #120E1F;");
+    expect(darkPalette).toContain("--theme-card: #1B1530;");
+    expect(darkPalette).toContain("--theme-accent: #A78BFA;");
+    expect(darkPalette).toContain("--theme-secondary: #C4A5FD;");
+    expect(darkPalette).toContain("--success: #C4A5FD;");
+    expect(darkPalette).not.toContain("#070a09");
+    expect(darkPalette).not.toContain("#31d3c4");
+    expect(darkPalette).not.toContain("#86efac");
   });
 
   it("enforces WCAG AA contrast tokens for Light muted/button/warning and Dark logout/active-icon", () => {
@@ -203,12 +206,16 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(accessDenied).toContain("v6-color-danger-border");
   });
 
-  it("keeps dark success and completed lesson states violet instead of lime", () => {
+  it("keeps Dark Mode progress and lesson practice accents violet while preserving the lime wordmark", () => {
     expect(componentTokens).toContain("--v6-color-success:#C4A5FD");
     expect(componentTokens).toContain("--v6-color-success-text:#D8C2FF");
+    expect(componentTokens).toContain("--v6-color-accent-lime:#B7E432; --v6-color-accent-lime-strong:#C4B5FD;");
     expect(workspaceCss).toContain("--palette-success:#C4A5FD; --palette-success-soft:rgba(167,139,250,.16);");
     expect(workspaceCss).toContain(".module-topic-state.is-completed { color:var(--v6-color-success-text,var(--success)); opacity:1; }");
-    expect(workspaceCss).toContain(".lesson-node--challenge { border-top: 3px solid var(--v6-color-secondary, #087F78); }");
+    expect(workspaceCss).toContain("html[data-mode=\"dark\"] .lesson-node--practice .lesson-node-kicker");
+    expect(workspaceCss).toContain("color: #D8C2FF;");
+    expect(workspaceCss).toContain("html[data-mode=\"dark\"] .lesson-node--challenge");
+    expect(workspaceCss).toContain("html[data-mode=\"dark\"] .student-brand-accent");
   });
 
 });
