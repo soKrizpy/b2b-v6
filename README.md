@@ -61,9 +61,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 ## 2026-12-17 — Approved Blue/Violet palette with limited Lime accents
 
 - Light Mode primary is Blue (`#1677E8`); Dark Mode primary is Violet (`#A78BFA`). Buttons, active navigation, links, and focus accents follow those primary colors.
-- Lime (`#B7E432`) is reserved for the Bits2Bytes brand numeral and tiny decorative brand details. Do not use it as the general Dark Mode success, progress, navigation, card, or button color.
-- Dark Mode progress, completed states, stars, and practice accents use the violet semantic palette. Status meaning remains explicit through labels/icons; warning and danger retain their own semantic colors.
-- Never use lime as a page/large-card/hero background, a large primary button, progress fill, or long-form text color. Do not create gamification features as part of a palette-only task.
+- Lime (`#B7E432`) remains the Bits2Bytes brand numeral color and is now the mandatory fill for every progress bar in both Light and Dark Mode, including Student hero, shared ProgressBar, Quest Map, Lesson Workspace, Tutor preview, and Parent Hub.
+- Progress tracks use a subtle mode-appropriate surface with a darker lime outline (`#6B8E0B`) so the lime fill remains distinguishable on light and dark surfaces. Progress labels retain their normal text contrast.
+- Stars use yellow fill (`#FACC15`) with a golden outline (`#A16207` in Light, `#D4A017` in Dark). Logout/Exit actions remain danger red in every workspace and appearance mode.
+- Lime is not a general success, navigation, card, or primary-button color. Do not create gamification features as part of a palette-only task.
 - Keep `src/app/globals.css`, `src/styles/v6-tokens.css`, and `docs/v6/DESIGN-SYSTEM.md` aligned. This decision supersedes earlier Dark-Lime-primary notes.
 
 
@@ -125,3 +126,12 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 ## 2026-12-18 — Semantic status colors
 - Shared v6 UI tokens distinguish warning, danger, and encourage for both appearance modes. Encourage is reserved for supportive learning feedback; system errors and access denial use danger.
 - Access Denied uses the approved appearance-specific logo asset. Workspace legacy color consumers are being migrated incrementally; do not remove their palette layer until all consumers are covered by regression tests.
+
+
+## 2026-12-18 — Owner-approved shared accent rules
+
+- Every progress bar, including the Student hero and all shared/specialized progress indicators, uses lime fill `#B7E432` in both Light and Dark Mode. Keep the surrounding track subtle and use the darker lime outline `#6B8E0B` for edge definition.
+- Filled stars are yellow `#FACC15` with a golden outline; use `#A16207` in Light and `#D4A017` in Dark. Empty stars retain the gold outline.
+- Every Exit/Logout/Keluar action is danger red in both modes. Its icon and text share the danger color.
+- When an Admin, Tutor, or Student desktop sidebar is manually collapsed, navigation links, the collapse toggle, and logout display icons only; accessible labels and tooltips remain available. Expanded state restores the text labels. Tablet/mobile behavior remains unchanged.
+- This owner-approved decision supersedes earlier notes that assigned Dark Mode progress bars or stars to violet.
