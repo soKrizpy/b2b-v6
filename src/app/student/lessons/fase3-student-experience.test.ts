@@ -323,6 +323,33 @@ describe("Fase 3 student learning flow", () => {
     expect(html).not.toContain("Buat kucing yang berjalan bolak-balik");
   });
 
+  it("presents each topic's optional challenge as a named bonus mission with its own instructions and XP", () => {
+    const html = renderToStaticMarkup(
+      createElement(LessonWorkspace, {
+        topic: { id: 309, module_id: 29, module_title: "Scratch Beginner", title: "Robot Pengantar Pesan", description: "Buat dua robot saling mengirim pesan.", order_index: 8, engine_topic_id: "scratch-beginner-09" },
+        content: {
+          learningPath: [],
+          challenge: [{ title: "Pesan Rahasia", instructions: "Tambahkan pesan kedua yang hanya muncul setelah menerima broadcast.", xp: 15 }],
+          project: null,
+          estimatedDurationMinutes: 45,
+        },
+        stages: [
+          { stage_key: "brief", status: "completed" },
+          { stage_key: "materials", status: "completed" },
+          { stage_key: "practice", status: "completed" },
+          { stage_key: "check", status: "completed" },
+        ],
+        submission: null, projectHistory: [], quizUnlocked: false,
+      }),
+    );
+    expect(html).toContain('aria-label="Tantangan topik"');
+    expect(html).toContain("MISI BONUS");
+    expect(html).toContain("Pesan Rahasia");
+    expect(html).toContain("Tambahkan pesan kedua yang hanya muncul setelah menerima broadcast.");
+    expect(html).toContain("+15 XP");
+    expect(html).toContain("Kamu boleh meminta bantuan Tutor.");
+  });
+
   it("shows the topic-specific project outcome and lets students copy its code example", () => {
     const topic = {
       id: 301, module_id: 29, module_title: "Scratch Beginner", title: "Robot Pengantar Pesan",

@@ -745,15 +745,46 @@ export default function LessonWorkspace({
           </>
         )}
         {currentStep.kind === "challenge" && currentStep.challenge && (
-          <>
-            <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.75 }}>
-              {currentStep.challenge.instructions ||
-                "Coba kembangkan proyek dengan ide kreatifmu sendiri."}
+          <section
+            aria-label="Tantangan topik"
+            style={{
+              display: "grid",
+              gap: 14,
+              padding: 18,
+              borderRadius: 16,
+              border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
+              background: "var(--v6-color-surface-muted, var(--muted, #f8fafc))",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+              <span className="mpin-eyebrow" style={{ margin: 0 }}>MISI BONUS · COBA DENGAN CARA KREATIFMU</span>
+              {currentStep.challenge.xp ? (
+                <strong
+                  style={{
+                    padding: "6px 10px",
+                    borderRadius: 999,
+                    background: "var(--v6-color-success-soft, #dcfce7)",
+                    color: "var(--v6-color-success-text, #166534)",
+                    fontSize: 12,
+                  }}
+                >
+                  +{currentStep.challenge.xp} XP
+                </strong>
+              ) : null}
+            </div>
+            <div>
+              <h3 style={{ margin: "0 0 8px", fontSize: 20 }}>
+                {currentStep.challenge.title || "Tantangan tambahan"}
+              </h3>
+              <p style={{ margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.75 }}>
+                {currentStep.challenge.instructions ||
+                  "Coba kembangkan proyek dengan ide kreatifmu sendiri."}
+              </p>
+            </div>
+            <p style={{ margin: 0, fontSize: 13, color: "var(--v6-color-text-muted, #64748b)" }}>
+              Tidak harus langsung berhasil. Coba, jalankan proyek, lalu perhatikan apa yang terjadi. Kamu boleh meminta bantuan Tutor.
             </p>
-            <small>
-              Tantangan opsional · {currentStep.challenge.xp ? `+${currentStep.challenge.xp} XP` : "Boleh dilewati"}
-            </small>
-          </>
+          </section>
         )}
         {currentStep.kind === "submission" && (
           <>

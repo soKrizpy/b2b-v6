@@ -87,3 +87,9 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Student Lesson Workspace now surfaces the active topic's own project title and description as its mission outcome, sourced from the existing module 29 lesson content.
 - Code examples in lesson nodes have an accessible copy action so students can transfer the topic-specific example into Scratch and experiment with it.
 - Existing lesson nodes, six workflow stages, progress persistence, submission, Quiz gates, and all database content remain unchanged. No Supabase, Auth/MPIN, secrets, or Production changes.
+
+
+## 2026-12-18 — Topic-specific Bonus Challenges
+- Student Lesson Workspace now presents each existing topic challenge as a named bonus mission, retaining the database-authored instructions and XP value.
+- Challenge framing encourages experimentation and asking the Tutor for help; the existing optional-skip behavior and stage progress contract are unchanged.
+- No curriculum records, XP award logic, Supabase schema, Auth/MPIN, or production settings were changed.

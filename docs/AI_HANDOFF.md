@@ -186,3 +186,10 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - The 16-topic data, topic IDs/order, 12 learning nodes/topic, six workflow stages, stage progress, submission flow, Tutor/Quiz gates, and student history are unchanged.
 - Regression coverage added to src/app/student/lessons/fase3-student-experience.test.ts. Exact Preview CI and authenticated browser E2E still need to be checked before acceptance.
 - No Supabase/database, API, Auth/MPIN, secret, infrastructure, main, or Production changes.
+
+
+## 2026-12-18 — Topic-specific Bonus Challenges (Preview)
+- Existing topic challenge entries are now displayed as distinct named bonus-mission cards with their own stored instructions and XP label.
+- The UI encourages trying, observing the result, and asking the Tutor for help. Challenge remains optional and existing skip/progress behavior is preserved.
+- No XP award backend or curriculum content was changed; XP shown is the value already present in the topic challenge record.
+- Regression coverage added in `src/app/student/lessons/fase3-student-experience.test.ts`.

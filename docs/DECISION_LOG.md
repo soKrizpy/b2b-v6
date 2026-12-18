@@ -1,3 +1,10 @@
+## 2026-12-18 — Topic-specific Bonus Challenges
+- Tampilan challenge dari konten topik yang sudah ada diperjelas menjadi kartu Misi Bonus bernama, dengan instruksi spesifik dan nilai XP yang bersumber dari data topik.
+- Tantangan tetap opsional; alur skip, penyimpanan progress, dan aturan quiz tidak diubah. Label XP hanya menampilkan nilai yang sudah tersimpan, bukan mengklaim penambahan XP baru.
+- Tidak mengubah database, isi kurikulum, Auth/MPIN, atau Production. Ditambahkan regression test.
+
+---
+
 ## 2026-12-18 — Topic-specific Lesson Experience
 - Keputusan implementasi: Lesson Workspace menampilkan hasil misi dari lesson_content.project.title dan lesson_content.project.description untuk setiap topik aktif, sehingga tujuan karya mengikuti topik aktual dari modul 29.
 - Contoh kode pada node materi/praktik kini memiliki aksi Salin Kode dengan umpan balik sukses dan fallback bila clipboard tidak tersedia.
