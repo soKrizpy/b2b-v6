@@ -324,7 +324,10 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       `Workspace untuk topik Admin release ${topicId} harus terbuka; URL aktual: ${page.url()}`,
     ).toBeVisible();
 
-    // 3. Selesaikan tahap Brief -> Materi -> Latihan -> Cek -> Tantangan -> Kirim Tugas.
+    // 3. Selesaikan Brief -> Materi -> Latihan -> Cek -> Refleksi opsional -> Tantangan -> Kirim Tugas.
+    const reflectionE2EAnswer = "Aku belajar membuat sprite bergerak. (Uji refleksi E2E)";
+    let reflectionWasSaved = false;
+    let reflectionResponsiveCaptured = false;
     for (let step = 0; step < 30; step += 1) {
       const submissionFormHeading = page.getByRole("heading", { name: "Kirim Tugas Utama" });
       if (await submissionFormHeading.isVisible()) break;
@@ -336,6 +339,28 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
         await expect(page.getByRole("status").filter({ hasText: /jawabanmu tepat|belum tepat/i })).toBeVisible();
       }
 
+      const reflectionQuestion = page.getByText("Apa hal baru yang kamu pelajari hari ini?", { exact: true });
+      if (await reflectionQuestion.isVisible()) {
+        await expect(page.getByText("Bagian mana yang paling kamu sukai?", { exact: true })).toBeVisible();
+        await expect(page.getByText("Bagian mana yang masih terasa sulit?", { exact: true })).toBeVisible();
+        const reflectionFields = page.locator('textarea[maxlength="2000"]');
+        await expect(reflectionFields).toHaveCount(3);
+        if (await reflectionFields.first().isEnabled()) {
+          await reflectionFields.first().fill(reflectionE2EAnswer);
+          await expect(page.getByRole("status").filter({ hasText: "Jawaban tersimpan otomatis" })).toBeVisible({ timeout: 10_000 });
+          await page.reload();
+          await expect(page.getByText("Apa hal baru yang kamu pelajari hari ini?", { exact: true })).toBeVisible();
+          await expect(page.locator('textarea[maxlength="2000"]').first()).toHaveValue(reflectionE2EAnswer);
+          reflectionWasSaved = true;
+        } else {
+          await expect(page.getByText(/Penyimpanan refleksi belum tersedia/i)).toBeVisible();
+        }
+        if (!reflectionResponsiveCaptured) {
+          await captureResponsiveScreenshots(page, testInfo, "student-topic-reflection");
+          reflectionResponsiveCaptured = true;
+        }
+      }
+
       const skipChallengeButton = page.getByRole("button", { name: "Lewati tantangan" });
       if (await skipChallengeButton.isVisible()) {
         // Tombol bisa sementara disabled saat penyimpanan progres berlangsung.
@@ -345,7 +370,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
         continue;
       }
 
-      const nextButton = page.getByRole("button", { name: /Selanjutnya →|Lanjut ke Kirim tugas →/ });
+      const nextButton = page.getByRole("button", { name: /Selanjutnya →|Lanjut ke Tantangan →|Lanjut ke Kirim tugas →/ });
       if (await nextButton.isVisible()) {
         await nextButton.click();
         await page.waitForTimeout(300);
@@ -386,6 +411,13 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(joniReportLink).toHaveAttribute("href", /^\/tutor\/reports\/\d+\/[^/]+$/);
     await joniReportLink.click();
     await page.waitForURL(/\/tutor\/reports\/\d+\/[^/]+/);
+    const tutorReflection = page.getByRole("region", { name: "Refleksi Siswa" });
+    await expect(tutorReflection).toBeVisible();
+    if (reflectionWasSaved) {
+      await expect(tutorReflection).toContainText(reflectionE2EAnswer);
+    } else {
+      await expect(tutorReflection).toContainText(/Penyimpanan refleksi belum tersedia/i);
+    }
 
     const radiogroups = page.locator('[role="radiogroup"]');
     const groupCount = await radiogroups.count();
