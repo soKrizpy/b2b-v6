@@ -335,16 +335,16 @@ html[data-theme="dark"] {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background-color: var(--v6-color-accent-lime-strong, var(--v6-color-primary));
+  background-color: var(--v6-color-progress-fill, #B7E432);
+  border: 1px solid var(--v6-color-progress-outline, #6B8E0B);
+  box-sizing: border-box;
   transition: width var(--v6-transition-base);
 }
 
-.v6-progress-fill--secondary {
-  background-color: var(--v6-color-secondary);
-}
-
+/* Progress color is intentionally consistent regardless of semantic tone. */
+.v6-progress-fill--secondary,
 .v6-progress-fill--success {
-  background-color: var(--v6-color-success);
+  background-color: var(--v6-color-progress-fill, #B7E432);
 }
 
 /* StarRating */
