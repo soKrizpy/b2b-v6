@@ -246,3 +246,12 @@ Nilai data yang disimpan (misalnya status "Quiz tersedia" atau kunci kriteria `p
 - Use the section heading "Jelajahi Semua Misi" and a short instruction instead of repeating the module title and mission count.
 - Keep the card hierarchy focused on mission number, server-derived state, topic title, and one clear action.
 - Preserve all existing navigation, status, progress, module-selection, and Final Boss rules.
+
+
+## 2026-12-18 — Owner-approved shared progress, star, and logout rules
+
+- All progress bars use lime green `#B7E432` in both Light and Dark Mode. Use a darker lime outline `#6B8E0B` to distinguish the fill from the track.
+- Stars use yellow fill `#FACC15` and a gold outline (`#A16207` Light / `#D4A017` Dark); empty stars retain the outline.
+- Exit/Logout/Keluar controls use danger red in both modes, including their icons and labels.
+- Collapsed desktop sidebars show icons only; keep accessible names and tooltips. This includes the logout control. Expanding restores labels. Tablet/mobile compact navigation remains unchanged.
+- This rule supersedes earlier conflicting progress/star accent notes while leaving the Light Blue / Dark Violet primary colors intact.
