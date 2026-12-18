@@ -6018,3 +6018,76 @@ html[data-theme="dark"] .lesson-node--challenge .lesson-node-icon {
     transition-delay: 0ms !important;
   }
 }
+
+
+/* Authoritative two-mode Dark palette — override the retired green/teal legacy layer.
+   Lime is reserved for the Bits2Bytes wordmark mark; workspace surfaces and states are violet-led. */
+html[data-mode="dark"] {
+  color-scheme: dark;
+  --theme-shell: #120E1F;
+  --theme-sidebar: #171128;
+  --theme-card: #1B1530;
+  --theme-ink: #F7F3FF;
+  --theme-muted: #B9ACD0;
+  --theme-accent: #A78BFA;
+  --theme-accent-strong: #C4B5FD;
+  --theme-tint: rgba(167,139,250,.16);
+  --theme-border: rgba(196,165,253,.20);
+  --theme-secondary: #C4A5FD;
+  --theme-secondary-strong: #D8C2FF;
+  --theme-secondary-tint: rgba(196,165,253,.14);
+  --theme-secondary-border: rgba(196,165,253,.30);
+  --theme-tertiary: #DEBA4A;
+  --theme-tertiary-strong: #F0D27A;
+  --theme-tertiary-tint: rgba(222,186,74,.12);
+  --theme-tertiary-border: rgba(222,186,74,.28);
+  --surface: #1B1530;
+  --surface-subtle: #120E1F;
+  --surface-canvas: #120E1F;
+  --surface-sidebar: #171128;
+  --surface-default: #1B1530;
+  --surface-raised: #241D3A;
+  --surface-overlay: #2D2448;
+  --surface-input: #29213F;
+  --card: #1B1530;
+  --text-primary: #F7F3FF;
+  --text-secondary: #D0C5E5;
+  --text-muted: #B9ACD0;
+  --text-subtle: #9F91B8;
+  --border: rgba(196,165,253,.20);
+  --border-subtle: rgba(196,165,253,.20);
+  --border-strong: rgba(196,165,253,.34);
+  --success: #C4A5FD;
+  --success-tint: rgba(167,139,250,.16);
+  --warning: #FCD34D;
+  --warning-tint: rgba(252,211,77,.12);
+  --danger: #FCA5A5;
+  --danger-strong: #FECACA;
+  --danger-tint: #3B2028;
+  --danger-border: #71333E;
+  --danger-border-strong: #9F4655;
+  --danger-hover: #512631;
+  --theme-on-accent: #171022;
+  --theme-on-accent-soft: rgba(23,16,34,.82);
+}
+
+html[data-mode="dark"] .lesson-node--practice .lesson-node-kicker,
+html[data-mode="dark"] .lesson-node--practice .lesson-node-icon {
+  color: #D8C2FF;
+}
+html[data-mode="dark"] .lesson-node--practice .lesson-node-icon {
+  background: color-mix(in srgb, #A78BFA 16%, var(--v6-color-surface, #1B1530));
+}
+html[data-mode="dark"] .lesson-node--practice {
+  border-top-color: #A78BFA;
+}
+html[data-mode="dark"] .lesson-node--challenge {
+  border-top-color: #DEBA4A;
+}
+html[data-mode="dark"] .lesson-node-callout-label {
+  color: #F0D27A;
+}
+html[data-mode="dark"] .lesson-node--code .lesson-node-kicker,
+html[data-mode="dark"] .lesson-node--code .lesson-node-icon {
+  color: #C4B5FD;
+}
