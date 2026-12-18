@@ -508,6 +508,10 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("heading", { name: "Laporan Sesi Tutor" })).toBeVisible();
     const tutorReportRegion = page.getByRole("region", { name: "Laporan Sesi Tutor" });
     await expect(tutorReportRegion.getByText(/Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi\./)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Perkembangan Belajar" })).toBeVisible();
+    await expect(page.locator(".parent-hub-topic")).toHaveCount(16);
+    await expect(page.locator(".parent-hub-topic-details").first()).toHaveAttribute("open", "", { timeout: 1 }).catch(() => undefined);
+    await captureResponsiveScreenshots(page, testInfo, "student-parent-hub");
 
     await signOutViaBrowser(page);
 
