@@ -6158,3 +6158,70 @@ html[data-theme="dark"][data-mode="dark"] .student-brand-accent,
 html[data-theme="dark"][data-mode="dark"] .site-brand-accent {
   color: #B7E432 !important;
 }
+
+/* Owner-approved shared visual accents — lime progress, gold stars, red logout. */
+html[data-theme][data-mode] {
+  --v6-color-progress-fill: #B7E432;
+  --v6-color-progress-outline: #6B8E0B;
+  --palette-progress-fill: #B7E432;
+  --palette-progress-outline: #6B8E0B;
+}
+
+html[data-theme][data-mode] :is(
+  .v6-progress-fill,
+  [role="progressbar"] > span,
+  .student-dashboard-progress-track > span,
+  .quest-adventure-progress-track > span,
+  .parent-hub-progress-track > span,
+  .staff-preview-deck-track > span,
+  .quest-enrollment-progress > span
+) {
+  background: #B7E432 !important;
+  border: 1px solid #6B8E0B;
+  box-sizing: border-box;
+}
+
+html[data-theme][data-mode] .lesson-slide-mode .lesson-slide-stage-nav .lesson-stage-pill:is(.is-current,.is-done) {
+  background: #B7E432 !important;
+  border: 1px solid #6B8E0B;
+}
+
+html[data-theme][data-mode] :is(.parent-hub-stars,.tutor-rating-stars) {
+  -webkit-text-stroke: .8px var(--v6-color-star-outline, #A16207);
+}
+
+html[data-theme][data-mode] .v6-star-icon path {
+  stroke: var(--v6-color-star-outline, #A16207);
+}
+
+html[data-theme][data-mode] .workspace-logout-button {
+  color: var(--danger-strong, var(--v6-color-danger-text, #B91C1C)) !important;
+  border-color: var(--danger-border, var(--v6-color-danger-border, #FECACA)) !important;
+  background: var(--danger-tint, var(--v6-color-danger-soft, #FEF2F2)) !important;
+}
+
+html[data-theme][data-mode] .workspace-logout-button :is(svg,span) {
+  color: inherit;
+}
+
+.workspace-logout-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+@media (min-width: 1024px) {
+  :is(.admin-shell,.tutor-shell,.student-shell).is-sidebar-collapsed :is(.admin-sidebar-footer,.tutor-sidebar-footer,.student-sidebar-footer) .workspace-logout-button {
+    display: inline-flex;
+    width: 48px;
+    min-width: 48px;
+    min-height: 48px;
+    justify-content: center;
+    gap: 0;
+    padding-inline: 0;
+  }
+  :is(.admin-shell,.tutor-shell,.student-shell).is-sidebar-collapsed .workspace-logout-button > span {
+    display: none !important;
+  }
+}
