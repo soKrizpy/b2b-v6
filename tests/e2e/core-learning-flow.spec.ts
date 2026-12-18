@@ -144,6 +144,8 @@ test("login mascot stays idle until the user types", async ({ page }) => {
   await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
   await password.pressSequentially("123456");
   await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
+  await password.evaluate((element) => (element as HTMLInputElement).blur());
+  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
 });
 
 async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, pageName: string) {
@@ -208,9 +210,17 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
 
     const mascot = page.locator(".v6-mascot-image");
     await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
-    await page.getByLabel("Nomor WhatsApp").focus();
+    const phone = page.getByLabel("Nomor WhatsApp");
+    const mpin = page.getByLabel("MPIN (6 digit angka)");
+    await phone.focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await phone.pressSequentially("081234");
     await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
-    await page.getByLabel("MPIN (6 digit angka)").focus();
+    await phone.evaluate((element) => (element as HTMLInputElement).blur());
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await mpin.focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await mpin.pressSequentially("123456");
     await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
     const studentEye = page.getByRole("button", { name: "Tahan untuk melihat MPIN" });
     await studentEye.hover();
@@ -220,9 +230,17 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
     await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
 
     await staffTab.click();
-    await page.getByLabel("Email Tutor / Admin").focus();
+    const staffEmail = page.getByLabel("Email Tutor / Admin");
+    const staffPassword = page.getByLabel("Kata sandi");
+    await staffEmail.focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await staffEmail.pressSequentially("tutor@example.com");
     await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
-    await page.getByLabel("Kata sandi").focus();
+    await staffEmail.evaluate((element) => (element as HTMLInputElement).blur());
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await staffPassword.focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await staffPassword.pressSequentially("sample-password");
     await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
     const staffEye = page.getByRole("button", { name: "Tahan untuk melihat kata sandi" });
     await staffEye.hover();
