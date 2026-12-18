@@ -17,7 +17,7 @@ export default function AccessDeniedPage() {
           </a>
           <ThemeSwitcher />
         </div>
-        <Card className="v6-auth-card v6-denied-card" padding="lg" className="v6-denied-card v6-card--danger">
+        <Card className="v6-auth-card v6-denied-card v6-card--danger" padding="lg">
           <svg
             className="v6-denied-badge-svg"
             aria-hidden="true"
@@ -28,8 +28,8 @@ export default function AccessDeniedPage() {
             <circle cx="34" cy="34" r="30" fill="var(--v6-color-danger-soft, #FEF2F2)" stroke="var(--v6-color-danger-border, #FECACA)" strokeWidth="2" />
             <polygon points="34,14 52,22 50,38 34,54 18,38 16,22" fill="var(--v6-color-danger, #B91C1C)" opacity="0.2" />
             <path d="M34 15L50 22V35C50 44 43 50.5 34 54C25 50.5 18 44 18 35V22L34 15Z" fill="var(--v6-color-surface, #FFFFFF)" stroke="var(--v6-color-danger-text, #B91C1C)" strokeWidth="2.4" strokeLinejoin="round" />
-            <circle cx="34" cy="34" r="7" fill="var(--v6-color-encourage-soft, #FEF3C7)" stroke="var(--v6-color-encourage-text, #92400E)" strokeWidth="2.2" />
-            <path d="M34 23V27M34 41V45M23 34H27M41 34H45" stroke="var(--v6-color-encourage-text, #92400E)" strokeWidth="2.2" strokeLinecap="round" />
+            <circle cx="34" cy="34" r="7" fill="var(--v6-color-encourage-soft, #FEF3C7)" stroke="var(--v6-color-danger-text, #B91C1C)" strokeWidth="2.2" />
+            <path d="M34 23V27M34 41V45M23 34H27M41 34H45" stroke="var(--v6-color-danger-text, #B91C1C)" strokeWidth="2.2" strokeLinecap="round" />
           </svg>
           <header className="v6-auth-header">
             <p className="v6-dev-eyebrow"><span className="site-wordmark">bits<span className="site-brand-accent">2</span>bytes</span> · AKSES DIBATASI</p>
