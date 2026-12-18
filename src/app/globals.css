@@ -4684,13 +4684,13 @@ html[data-theme][data-mode="light"] body .student-content .student-dashboard-her
   border-color:rgba(255,255,255,.48) !important;
 }
 html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .v6-progress-fill {
-  background:#D9F99D !important;
+  background:#B7E432 !important;
 }
 html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .student-dashboard-progress-track {
   background:rgba(255,255,255,.24) !important;
 }
 html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .student-dashboard-progress-track span {
-  background:#D9F99D !important;
+  background:#B7E432 !important;
 }
 html[data-theme][data-mode="light"] body .student-content .student-dashboard-hero .student-dashboard-primary {
   background:#FFFFFF !important;
@@ -4721,13 +4721,13 @@ html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero
   border-color:rgba(255,255,255,.28) !important;
 }
 html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero .v6-progress-fill {
-  background:#D9F99D !important;
+  background:#B7E432 !important;
 }
 html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero .student-dashboard-progress-track {
   background:rgba(255,255,255,.22) !important;
 }
 html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero .student-dashboard-progress-track span {
-  background:#D9F99D !important;
+  background:#B7E432 !important;
 }
 html[data-theme][data-mode="dark"] body .student-content .student-dashboard-hero .student-dashboard-primary {
   background:#FFFFFF !important;

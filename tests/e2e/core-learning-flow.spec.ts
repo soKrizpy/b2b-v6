@@ -121,7 +121,7 @@ async function assertStudentHeroColors(page: Page, mode: "light" | "dark") {
     expect(styles.progressDetail).toBe("rgb(255, 255, 255)");
     expect(styles.track).toBe("rgba(255, 255, 255, 0.22)");
   }
-  expect(styles.fill, "Student hero progress fill must use lime in both modes").toBe("rgb(183, 228, 50)");
+  expect(styles.fill, "Student hero progress fill must use the approved lime token in both modes").toBe("rgb(183, 228, 50)");
 }
 
 
@@ -137,6 +137,7 @@ test("login mascot stays idle until the user types", async ({ page }) => {
   await identity.fill("081234567890");
   await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
   await identity.fill("");
+  await identity.focus();
   await identity.pressSequentially("081234");
   await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
 
@@ -231,7 +232,7 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
 
     await staffTab.click();
     const staffEmail = page.getByLabel("Email Tutor / Admin");
-    const staffPassword = page.getByLabel("Kata sandi");
+    const staffPassword = page.locator("#staff-password");
     await staffEmail.focus();
     await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
     await staffEmail.pressSequentially("tutor@example.com");
