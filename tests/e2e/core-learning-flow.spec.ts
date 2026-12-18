@@ -448,6 +448,9 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     const radiogroups = page.locator('[role="radiogroup"]');
     const groupCount = await radiogroups.count();
+    for (let idx = 0; idx < groupCount; idx += 1) {
+      await radiogroups.nth(idx).getByRole("radio", { name: "5 dari 5 bintang" }).click();
+    }
     const firstRatingStar = radiogroups.first().getByRole("radio", { name: "5 dari 5 bintang" });
     const starStyle = await firstRatingStar.evaluate((element) => ({
       fill: getComputedStyle(element).color,
@@ -457,9 +460,6 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     expect(starStyle.fill).toBe("rgb(250, 204, 21)");
     expect(starStyle.outline).toBe("rgb(161, 98, 7)");
     expect(starStyle.outlineWidth).toBe("1px");
-    for (let idx = 0; idx < groupCount; idx += 1) {
-      await radiogroups.nth(idx).getByRole("radio", { name: "5 dari 5 bintang" }).click();
-    }
 
     const tutorNoteField = page.getByLabel(/Catatan Tutor/i);
     // Selalu tulis marker unik/deterministik agar draft lama dari run sebelumnya
