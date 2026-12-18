@@ -117,3 +117,11 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
 - The rule reduces animation and transition duration, clears their delays, and disables smooth scrolling when the operating system requests reduced motion.
 - CSS-only: no JavaScript, dependency, image, network request, or database change. No performance gain is claimed.
 - A unit regression test protects the global rule and its coverage.
+
+
+## 2026-12-18 — Login mascot idle behavior
+
+- Mascot remains in `idle.webp` on initial page load, field focus, and browser autofill.
+- `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively; eye hold continues to use `peek.webp`.
+- This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
+- No new dependencies, images, network requests, timers, or background work are introduced.

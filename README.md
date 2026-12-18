@@ -157,3 +157,11 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Tutor and Admin password visibility now uses the same press-and-hold interaction as Student MPIN. The password is hidden automatically on pointer release, cancellation, leaving the control, or blur.
 - Dark Mode login brand uses the white logo asset. Login/authentication requests, credentials, sessions, role checks, and MPIN logic are unchanged.
 - Playwright public login coverage verifies all four mascot states and hold/release behavior for Student and Staff without authenticating.
+
+
+## 2026-12-18 — Login mascot idle behavior
+
+- Mascot remains in `idle.webp` on initial page load, field focus, and browser autofill.
+- `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively; eye hold continues to use `peek.webp`.
+- This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
+- No new dependencies, images, network requests, timers, or background work are introduced.

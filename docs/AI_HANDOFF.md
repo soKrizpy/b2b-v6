@@ -291,3 +291,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Tutor/Admin password reveal now matches Student: visible only while the eye control is held, and hidden on release/cancel/leave/blur. No auth/session/role/MPIN processing changes.
 - Dark login wordmark now pairs with `/logo/b2b-white-128.webp`.
 - E2E coverage is added to the public login accessibility test; check exact Preview CI before declaring PASS.
+
+
+## 2026-12-18 — Login mascot idle behavior
+
+- Mascot remains in `idle.webp` on initial page load, field focus, and browser autofill.
+- `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively; eye hold continues to use `peek.webp`.
+- This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
+- No new dependencies, images, network requests, timers, or background work are introduced.

@@ -38,12 +38,10 @@ export default function LoginTabs({
         Lewati ke konten utama
       </a>
       <main id="main-content" className="v6-auth-main" tabIndex={-1}
-        onFocusCapture={(event) => {
-          const target = event.target as HTMLInputElement;
-          if (target.type === "email" || target.type === "tel") { setIsTyping(true); setIsPassword(false); }
-          if (target.type === "password") { setIsPassword(true); setIsTyping(false); }
-        }}
-        onChangeCapture={(event) => {
+        onKeyDownCapture={(event) => {
+          // Only real keyboard input changes the pose. Focus/autofill alone
+          // must leave the mascot in its calm idle state.
+          if (event.key.length !== 1 && event.key !== "Backspace" && event.key !== "Delete") return;
           const target = event.target as HTMLInputElement;
           if (target.type === "email" || target.type === "tel") { setIsTyping(true); setIsPassword(false); }
           if (target.id === "staff-password" || target.id === "student-mpin") { setIsPassword(true); setIsTyping(false); }

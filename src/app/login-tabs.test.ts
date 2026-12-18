@@ -26,9 +26,14 @@ expect(s).toContain('id="staff-login-panel" role="tabpanel"');
 });
 
 describe("interactive login mascot",()=>{
-it("maps focus and hold-to-reveal states to the four optimized WebP poses",()=>{
+it("keeps idle on focus/autofill and changes pose only on deliberate keyboard input or eye hold",()=>{
 const s=read("src/app/login-tabs.tsx");
 expect(s).toContain('src={eyeOpen ? "/mascot/peek.webp" : isPassword ? "/mascot/cover-eyes.webp" : isTyping ? "/mascot/typing.webp" : "/mascot/idle.webp"}');
+expect(s).toContain("onKeyDownCapture={(event) => {");
+expect(s).toContain("if (event.key.length !== 1 && event.key !== \"Backspace\" && event.key !== \"Delete\") return;");
+expect(s).not.toContain("onFocusCapture=");
+expect(s).not.toContain("onChangeCapture=");
+expect(s).toContain("Focus/autofill alone");
 expect(s).toContain('onPointerDownCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(true); }}');
 expect(s).toContain('onPointerUpCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(false); }}');
 const c=read("src/app/globals.css");

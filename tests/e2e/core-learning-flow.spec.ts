@@ -124,6 +124,28 @@ async function assertStudentHeroColors(page: Page, mode: "light" | "dark") {
   expect(styles.fill, "Student hero progress fill must use lime in both modes").toBe("rgb(183, 228, 50)");
 }
 
+
+test("login mascot stays idle until the user types", async ({ page }) => {
+  await page.goto("/");
+  const mascot = page.locator(".v6-mascot-image");
+  const identity = page.getByLabel("Nomor WhatsApp");
+  const password = page.getByLabel("MPIN (6 digit angka)");
+
+  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+  await identity.focus();
+  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+  await identity.fill("081234567890");
+  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+  await identity.fill("");
+  await identity.pressSequentially("081234");
+  await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
+
+  await password.focus();
+  await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
+  await password.pressSequentially("123456");
+  await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
+});
+
 async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, pageName: string) {
   const originalViewport = page.viewportSize();
   const viewports = [

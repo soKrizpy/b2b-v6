@@ -691,3 +691,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Tutor and Admin use press-and-hold to reveal password, matching the Student MPIN interaction; release, cancel, pointer leave, or blur hides it again.
 - Use the owner-uploaded WebP blobs in `public/mascot/`; no GIF/video, animation library, or new dependency. Respect reduced-motion preferences.
 - Dark Mode login logo uses the white asset. Authentication logic, session, role authorization, password/MPIN validation and server calls remain untouched.
+
+
+## 2026-12-18 — Login mascot idle behavior
+
+- Mascot remains in `idle.webp` on initial page load, field focus, and browser autofill.
+- `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively; eye hold continues to use `peek.webp`.
+- This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
+- No new dependencies, images, network requests, timers, or background work are introduced.
