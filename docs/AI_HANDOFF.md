@@ -254,3 +254,12 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Dark Lesson Engine Practice labels/icons now use violet, and practice icon surfaces use a violet tint. Dark progress accent token is violet while the separate brand lime token remains unchanged for the wordmark numeral.
 - No route, role, navigation, business logic, API, database, Supabase, Auth/MPIN, secrets, or deployment changes.
 - Regression test updated to assert the active Dark Mode legacy layer is violet-led and not the retired green/teal palette.
+
+
+## 2026-12-18 — Owner-approved lime progress, gold stars, and red logout
+
+- Every progress bar uses lime fill `#B7E432` in both Light and Dark Mode, including Student hero, shared ProgressBar, Quest Map, module enrollment, Lesson Workspace, Tutor preview, and Parent Hub. A darker lime outline `#6B8E0B` keeps the fill visually distinct on both surfaces.
+- Filled stars use yellow `#FACC15` with golden outline (`#A16207` Light / `#D4A017` Dark); empty stars retain the gold outline. Tutor rating controls and Parent Hub star glyphs follow the same visual treatment.
+- All Exit/Logout/Keluar controls use danger red for icon and text in both modes.
+- Manually collapsed desktop sidebars show navigation icons only; text labels and the logout label are hidden while accessible names/tooltips remain. Logout becomes an icon-only control. Expanded and tablet/mobile navigation behavior remains unchanged.
+- UI-only. No navigation destinations, role permissions, logout/session logic, data, API, Supabase, Auth/MPIN, secrets, CI configuration, or deployment settings changed.
