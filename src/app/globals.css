@@ -1532,7 +1532,7 @@ html[data-mode="dark"] .admin-content :is(
 ) { border-color:var(--border-subtle); }
 html[data-mode="dark"] .admin-content :is(
   .admin-meeting-students .is-recorded
-) { color:#83c9a8; }
+) { color:#D8C2FF; }
 html[data-mode="dark"] .admin-content :is(
   .admin-meeting-students .is-unrecorded
 ) { color:#e5bd78; }
@@ -4240,7 +4240,7 @@ html[data-mode="dark"] .v6-auth-card .v6-tabs { background:var(--surface-subtle)
 html[data-mode="dark"] .v6-auth-card .v6-tab { color:var(--theme-muted); }
 html[data-mode="dark"] .v6-auth-card .v6-tab[aria-selected="true"] { background:var(--theme-card); color:var(--theme-accent); box-shadow:none; }
 /* Dark mode: v6 primary tokens use violet; lime remains a small brand accent only */
-html[data-mode="dark"][data-theme="dark"] { --v6-color-primary:#A78BFA; --v6-color-primary-btn:#A78BFA; --v6-color-primary-hover:#C4B5FD; --v6-color-primary-active:#9169E8; --v6-color-on-primary:#171022; --v6-color-primary-soft:rgba(167,139,250,.16); --v6-color-primary-text:#D8C2FF; --v6-color-focus-ring:#C4B5FD; --v6-color-accent-lime:#B7E432; --v6-color-accent-lime-strong:#B7E432; --v6-color-accent-lime-soft:rgba(183,228,50,.14); --v6-color-accent-lime-text:#D9F99D; }
+html[data-mode="dark"][data-theme="dark"] { --v6-color-primary:#A78BFA; --v6-color-primary-btn:#A78BFA; --v6-color-primary-hover:#C4B5FD; --v6-color-primary-active:#9169E8; --v6-color-on-primary:#171022; --v6-color-primary-soft:rgba(167,139,250,.16); --v6-color-primary-text:#D8C2FF; --v6-color-focus-ring:#C4B5FD; --v6-color-accent-lime:#B7E432; --v6-color-accent-lime-strong:#C4B5FD; --v6-color-accent-lime-soft:rgba(167,139,250,.16); --v6-color-accent-lime-text:#D8C2FF; }
 
 /* Dark mode: palette tokens keep violet success semantics and reserve lime for brand details */
 html[data-mode="dark"][data-theme="dark"] { --palette-primary:#A78BFA; --palette-primary-btn:#A78BFA; --palette-primary-end:#C4B5FD; --palette-primary-hover:#C4B5FD; --palette-primary-soft:rgba(167,139,250,.16); --palette-primary-soft-text:#D8C2FF; --palette-primary-text:#D8C2FF; --palette-on-primary:#171022; --palette-accent-lime:#B7E432; --palette-accent-lime-strong:#B7E432; --palette-accent-lime-soft:rgba(183,228,50,.14); --palette-accent-lime-text:#D9F99D; --palette-success:#C4A5FD; --palette-success-soft:rgba(167,139,250,.16); }
@@ -5912,7 +5912,7 @@ html[data-mode="dark"] .tutor-dashboard-hero {
 
 /* Lesson semantic labels — preserve category identity with readable dark-theme contrast. */
 html[data-theme="dark"] .lesson-node--practice .lesson-node-kicker {
-  color: #5EEAD4;
+  color: #D8C2FF;
 }
 html[data-theme="dark"] .lesson-node--code .lesson-node-kicker {
   color: #C4B5FD;
@@ -5924,7 +5924,7 @@ html[data-theme="dark"] .lesson-node-callout-label {
   color: #F0D27A;
 }
 html[data-theme="dark"] .lesson-node--practice .lesson-node-icon {
-  color: #5EEAD4;
+  color: #D8C2FF;
 }
 html[data-theme="dark"] .lesson-node--code .lesson-node-icon {
   color: #C4B5FD;
@@ -6094,8 +6094,19 @@ html[data-theme="dark"][data-mode="dark"] {
   --danger-border-strong: #9F4655;
   --danger-hover: #512631;
   --v6-color-on-encourage: #171022;
+  --v6-color-accent-lime: #B7E432;
+  --v6-color-accent-lime-strong: #C4B5FD;
+  --v6-color-accent-lime-soft: rgba(167,139,250,.16);
+  --v6-color-accent-lime-text: #D8C2FF;
   --theme-on-accent: #171022;
   --theme-on-accent-soft: rgba(23,16,34,.82);
+}
+
+html[data-theme="dark"][data-mode="dark"] .admin-content :is(
+  .admin-meeting-students .is-recorded,
+  .admin-attendance-person .is-recorded
+) {
+  color: #D8C2FF;
 }
 
 html[data-theme="dark"][data-mode="dark"] :is(
