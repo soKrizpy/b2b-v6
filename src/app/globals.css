@@ -6093,12 +6093,31 @@ html[data-theme="dark"][data-mode="dark"] {
   --danger-border: #71333E;
   --danger-border-strong: #9F4655;
   --danger-hover: #512631;
+  --v6-color-on-encourage: #171022;
   --theme-on-accent: #171022;
   --theme-on-accent-soft: rgba(23,16,34,.82);
 }
 
-html[data-mode="dark"] .lesson-node--practice .lesson-node-kicker,
-html[data-mode="dark"] .lesson-node--practice .lesson-node-icon {
+html[data-theme="dark"][data-mode="dark"] :is(
+  .admin-student-module-status.is-active,
+  .student-enrolled-module-status.is-active,
+  .quest-enrollment-status.is-active
+) {
+  border-color: rgba(196,165,253,.38);
+  background: rgba(167,139,250,.16);
+  color: #D8C2FF;
+}
+html[data-theme="dark"][data-mode="dark"] .lesson-stage-card--check {
+  background: linear-gradient(145deg, color-mix(in srgb, #A78BFA 10%, var(--v6-color-surface, #1B1530)), var(--v6-color-surface, #1B1530) 58%) !important;
+}
+html[data-theme="dark"][data-mode="dark"] .lesson-node--practice {
+  border-color: color-mix(in srgb, #A78BFA 32%, var(--v6-color-border, rgba(196,165,253,.20)));
+}
+html[data-theme="dark"][data-mode="dark"] .lesson-node--practice .lesson-node-icon {
+  background: color-mix(in srgb, #A78BFA 16%, var(--v6-color-surface, #1B1530));
+}
+html[data-theme="dark"][data-mode="dark"] .lesson-node--practice .lesson-node-kicker,
+html[data-theme="dark"][data-mode="dark"] .lesson-node--practice .lesson-node-icon {
   color: #D8C2FF;
 }
 html[data-mode="dark"] .lesson-node--practice .lesson-node-icon {
