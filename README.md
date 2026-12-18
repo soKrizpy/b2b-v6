@@ -61,9 +61,9 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 ## 2026-12-17 — Approved Blue/Violet palette with limited Lime accents
 
 - Light Mode primary is Blue (`#1677E8`); Dark Mode primary is Violet (`#A78BFA`). Buttons, active navigation, links, and focus accents follow those primary colors.
-- Lime (`#B7E432`) is a supporting accent only: progress fills, filled stars, small success markers/badges, and future XP/streak/reward indicators when those features are implemented.
-- On light surfaces, use the accessible darker lime shade (`#6B8E0B`) for small icons/progress; use bright lime on dark surfaces or in tiny decorative details. Soft lime surfaces use `#F2F8D8` (Light) and translucent lime (Dark).
-- Never use lime as a page/large-card/hero background, a large primary button, or long-form text color. Do not create gamification features as part of a palette-only task.
+- Lime (`#B7E432`) is reserved for the Bits2Bytes brand numeral and tiny decorative brand details. Do not use it as the general Dark Mode success, progress, navigation, card, or button color.
+- Dark Mode progress, completed states, stars, and practice accents use the violet semantic palette. Status meaning remains explicit through labels/icons; warning and danger retain their own semantic colors.
+- Never use lime as a page/large-card/hero background, a large primary button, progress fill, or long-form text color. Do not create gamification features as part of a palette-only task.
 - Keep `src/app/globals.css`, `src/styles/v6-tokens.css`, and `docs/v6/DESIGN-SYSTEM.md` aligned. This decision supersedes earlier Dark-Lime-primary notes.
 
 
