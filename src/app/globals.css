@@ -6152,3 +6152,9 @@ html[data-mode="dark"] .lesson-node--code .lesson-node-icon {
 html[data-theme="dark"][data-mode="dark"] .lesson-node--challenge {
   border-top-color: #DEBA4A;
 }
+
+/* Keep the approved lime wordmark mark explicit in the two-attribute Dark Mode scope. */
+html[data-theme="dark"][data-mode="dark"] .student-brand-accent,
+html[data-theme="dark"][data-mode="dark"] .site-brand-accent {
+  color: #B7E432 !important;
+}
