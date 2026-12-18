@@ -5510,3 +5510,195 @@ html:not([data-mode="dark"]) .tutor-brand .site-brand-accent {
 @media(prefers-reduced-motion:reduce) {
  .student-parent-hub .parent-hub-progress-track span { transition:none; }
 }
+
+
+/* Tutor Workspace refresh — agenda first, actions close to their context. */
+.tutor-dashboard {
+  width:min(100%,1240px);
+  padding:clamp(22px,3vw,38px) clamp(16px,2.4vw,30px) 52px;
+  color:var(--v6-color-text);
+}
+.tutor-dashboard-hero {
+  align-items:center;
+  margin:0 0 22px;
+  padding:clamp(22px,3vw,32px);
+  border:1px solid var(--v6-color-border);
+  border-radius:22px;
+  background:linear-gradient(115deg,var(--v6-color-primary-soft),var(--v6-color-surface) 72%);
+}
+html[data-mode="dark"] .tutor-dashboard-hero {
+  background:linear-gradient(115deg,rgba(167,139,250,.16),var(--v6-color-surface) 74%);
+}
+.tutor-dashboard-hero-copy { min-width:0; }
+.tutor-dashboard-hero-copy h1 {
+  margin:7px 0 8px;
+  color:var(--v6-color-text);
+  font-size:clamp(28px,3.2vw,38px);
+  line-height:1.12;
+  letter-spacing:-.04em;
+}
+.tutor-dashboard-hero-copy > p:last-child {
+  max-width:620px;
+  margin:0;
+  color:var(--v6-color-text-muted);
+  font-size:14px;
+  line-height:1.65;
+}
+.tutor-dashboard-hero-actions {
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:10px;
+}
+.tutor-dashboard-date {
+  display:inline-flex;
+  min-height:44px;
+  align-items:center;
+  padding:0 13px;
+  border:1px solid var(--v6-color-border);
+  border-radius:12px;
+  background:var(--v6-color-surface);
+  color:var(--v6-color-text-muted);
+  font-size:12px;
+  font-weight:750;
+  white-space:nowrap;
+}
+.tutor-dashboard-metrics {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+  margin:0 0 22px;
+}
+.tutor-dashboard-metric {
+  min-height:116px;
+  gap:7px;
+  padding:17px 19px;
+  border-color:var(--v6-color-border);
+  border-radius:17px;
+  background:var(--v6-color-surface);
+  box-shadow:var(--v6-shadow-sm);
+}
+.tutor-dashboard-metric > span {
+  color:var(--v6-color-text-muted);
+  font-size:12px;
+  font-weight:750;
+}
+.tutor-dashboard-metric strong {
+  color:var(--v6-color-text);
+  font-size:32px;
+  font-variant-numeric:tabular-nums;
+}
+.tutor-dashboard-metric small { color:var(--v6-color-text-muted); }
+.tutor-dashboard-flow {
+  display:grid;
+  grid-template-columns:minmax(0,1.45fr) minmax(300px,.85fr);
+  align-items:start;
+  gap:18px;
+}
+.tutor-dashboard-section {
+  min-width:0;
+  padding:21px;
+  border:1px solid var(--v6-color-border);
+  border-radius:19px;
+  background:var(--v6-color-surface);
+  box-shadow:var(--v6-shadow-sm);
+}
+.tutor-dashboard-section-heading { align-items:flex-end; }
+.tutor-dashboard-section-heading h2 {
+  color:var(--v6-color-text);
+  font-size:clamp(18px,2vw,21px);
+}
+.tutor-dashboard-section-heading > span {
+  padding:5px 9px;
+  border-radius:999px;
+  background:var(--v6-color-surface-muted);
+  color:var(--v6-color-text-muted);
+  font-weight:750;
+  white-space:nowrap;
+}
+.tutor-dashboard-class-list { gap:11px; }
+.tutor-dashboard-class {
+  grid-template-columns:70px minmax(0,1fr) minmax(170px,auto);
+  gap:13px;
+  padding:14px;
+  border-color:var(--v6-color-border);
+  border-radius:15px;
+  background:var(--v6-color-surface);
+}
+.tutor-dashboard-class-date {
+  min-height:64px;
+  border-radius:12px;
+  background:var(--v6-color-primary-soft);
+  color:var(--v6-color-primary-text);
+}
+.tutor-dashboard-class-info h3 { color:var(--v6-color-text); font-size:15px; }
+.tutor-dashboard-class-info p,.tutor-dashboard-class-info small { color:var(--v6-color-text-muted); }
+.tutor-dashboard-class-status {
+  background:var(--v6-color-surface-muted);
+  color:var(--v6-color-text-muted);
+}
+.tutor-dashboard-class-status.is-complete {
+  background:var(--v6-color-success-soft);
+  color:var(--v6-color-success-text);
+}
+.tutor-dashboard-class-buttons .mpin-button {
+  border-radius:11px;
+  font-weight:750;
+}
+.tutor-dashboard-pending .tutor-dashboard-class {
+  grid-template-columns:58px minmax(0,1fr);
+  align-items:start;
+}
+.tutor-dashboard-pending .tutor-dashboard-class-actions {
+  grid-column:2;
+  justify-items:start;
+}
+.tutor-dashboard-pending .tutor-dashboard-class-date { min-height:54px; }
+.tutor-dashboard-empty {
+  border-color:var(--v6-color-border);
+  border-radius:14px;
+  color:var(--v6-color-text-muted);
+}
+.tutor-dashboard :where(a:focus-visible) {
+  outline:3px solid var(--v6-color-focus-ring);
+  outline-offset:3px;
+}
+@media(max-width:1080px) {
+  .tutor-dashboard-flow { grid-template-columns:minmax(0,1fr); }
+  .tutor-dashboard-pending .tutor-dashboard-class {
+    grid-template-columns:70px minmax(0,1fr) auto;
+    align-items:center;
+  }
+  .tutor-dashboard-pending .tutor-dashboard-class-actions {
+    grid-column:auto;
+    justify-items:end;
+  }
+}
+@media(max-width:760px) {
+  .tutor-dashboard { padding:20px 14px 36px; }
+  .tutor-dashboard-hero { align-items:flex-start; flex-direction:column; gap:16px; padding:20px; }
+  .tutor-dashboard-hero-actions { width:100%; justify-content:space-between; }
+  .tutor-dashboard-metrics { grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .tutor-dashboard-metric { min-height:104px; padding:13px 12px; }
+  .tutor-dashboard-metric strong { font-size:26px; }
+  .tutor-dashboard-metric small { font-size:10px; line-height:1.4; }
+  .tutor-dashboard-section { padding:16px; }
+  .tutor-dashboard-class { grid-template-columns:58px minmax(0,1fr); gap:10px; }
+  .tutor-dashboard-class-actions { grid-column:2; justify-items:start; }
+  .tutor-dashboard-class-actions .tutor-dashboard-class-status { justify-self:start; }
+  .tutor-dashboard-pending .tutor-dashboard-class { grid-template-columns:52px minmax(0,1fr); }
+  .tutor-dashboard-pending .tutor-dashboard-class-actions { grid-column:2; justify-items:start; }
+}
+@media(max-width:420px) {
+  .tutor-dashboard { padding-inline:10px; }
+  .tutor-dashboard-metrics { gap:6px; }
+  .tutor-dashboard-metric { padding:11px 9px; }
+  .tutor-dashboard-metric > span { font-size:10px; }
+  .tutor-dashboard-metric strong { font-size:23px; }
+  .tutor-dashboard-hero-actions { align-items:stretch; flex-direction:column; }
+  .tutor-dashboard-hero-actions > * { justify-content:center; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .tutor-dashboard-metric { transition:none; }
+  .tutor-dashboard-metric:hover { transform:none; }
+}
