@@ -160,7 +160,11 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(workspaceCss).toContain(".quest-workflow-map");
     expect(componentTokens).toContain("--v6-color-star-filled:#6B8E0B");
     expect(componentTokens).toContain("--v6-color-star-empty:#73827A");
-    expect(componentTokens).toContain("--v6-color-star-filled:#D9F99D");
+    expect(componentTokens).toContain("--v6-color-star-filled:#C4A5FD");
+    expect(componentTokens).toContain("--v6-color-success:#C4A5FD");
+    expect(componentTokens).toContain("--v6-color-success-soft:rgba(167,139,250,.16)");
+    expect(workspaceCss).toContain("--palette-success:#C4A5FD; --palette-success-soft:rgba(167,139,250,.16);");
+    expect(workspaceCss).toContain("--success-tint:var(--palette-success-soft,var(--palette-accent-lime-soft));");
     expect(contrastRatio("#9AA7A2", "#10161A")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#9AA7A2", "#151C2C")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#6B8E0B", "#EEF3EC")).toBeGreaterThanOrEqual(3.0);
