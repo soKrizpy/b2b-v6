@@ -6240,3 +6240,20 @@ html[data-theme][data-mode] .v6-btn--danger {
 html[data-theme][data-mode] .v6-btn--danger:hover:not(:disabled) {
   background: var(--danger-hover, var(--v6-color-danger-soft, #FEE2E2)) !important;
 }
+
+/* Login primary action matches the approved Dark Mode Student hero gradient. */
+html[data-theme="dark"][data-mode="dark"] body .v6-auth-card .v6-btn--primary {
+  background: linear-gradient(135deg, #7C3AED 0%, #6D28D9 52%, #5B21B6 100%) !important;
+  background-color: #6D28D9 !important;
+  border-color: rgba(196, 165, 253, .38) !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 8px 20px rgba(109, 40, 217, .24) !important;
+}
+html[data-theme="dark"][data-mode="dark"] body .v6-auth-card .v6-btn--primary:hover:not(:disabled) {
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 52%, #6D28D9 100%) !important;
+  background-color: #7C3AED !important;
+}
+html[data-theme="dark"][data-mode="dark"] body .v6-auth-card .v6-btn--primary:active:not(:disabled) {
+  background: linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%) !important;
+  background-color: #5B21B6 !important;
+}
