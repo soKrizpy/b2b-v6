@@ -25,6 +25,9 @@ export default function LoginTabs({
     event.preventDefault();
     const nextTab: LoginTab = activeTab === "student" ? "staff" : "student";
     setActiveTab(nextTab);
+    setIsTyping(false);
+    setIsPassword(false);
+    setEyeOpen(false);
     const nextId = nextTab === "student" ? "student-login-tab" : "staff-login-tab";
     document.getElementById(nextId)?.focus();
   }
@@ -99,7 +102,7 @@ export default function LoginTabs({
               role="tab"
               aria-selected={activeTab === "student"}
               aria-controls="student-login-panel"
-              onClick={() => setActiveTab("student")}
+              onClick={() => { setActiveTab("student"); setIsTyping(false); setIsPassword(false); setEyeOpen(false); }}
             >
               Siswa
             </button>
@@ -110,7 +113,7 @@ export default function LoginTabs({
               role="tab"
               aria-selected={activeTab === "staff"}
               aria-controls="staff-login-panel"
-              onClick={() => setActiveTab("staff")}
+              onClick={() => { setActiveTab("staff"); setIsTyping(false); setIsPassword(false); setEyeOpen(false); }}
             >
               Tutor
             </button>
