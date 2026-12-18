@@ -203,5 +203,13 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(accessDenied).toContain("v6-color-danger-border");
   });
 
+  it("keeps dark success and completed lesson states violet instead of lime", () => {
+    expect(componentTokens).toContain("--v6-color-success:#C4A5FD");
+    expect(componentTokens).toContain("--v6-color-success-text:#D8C2FF");
+    expect(workspaceCss).toContain("--palette-success:#C4A5FD; --palette-success-soft:rgba(167,139,250,.16);");
+    expect(workspaceCss).toContain(".module-topic-state.is-completed { color:var(--v6-color-success-text,var(--success)); opacity:1; }");
+    expect(workspaceCss).toContain(".lesson-node--challenge { border-top: 3px solid var(--v6-color-secondary, #087F78); }");
+  });
+
 });
 
