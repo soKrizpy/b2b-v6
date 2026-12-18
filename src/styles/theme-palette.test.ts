@@ -218,6 +218,7 @@ describe("Bits2Bytes two-mode palette", () => {
   it("uses lime for every progress bar, gold-outlined yellow stars, red logout, and icon-only collapsed navigation", () => {
     const starRating = readFileSync(join(root, "src/components/ui/StarRating.tsx"), "utf8");
     const sessionLogout = readFileSync(join(root, "src/components/session-logout-button.tsx"), "utf8");
+    const accessDeniedActions = readFileSync(join(root, "src/app/akses-ditolak/actions.tsx"), "utf8");
     const workspaceNav = readFileSync(join(root, "src/components/workspace-nav.tsx"), "utf8");
     const reportForm = readFileSync(
       join(root, "src/app/tutor/reports/[meetingId]/[studentId]/report-form.tsx"),
@@ -240,6 +241,8 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(reportForm).toContain("var(--v6-color-star-filled, #FACC15)");
     expect(workspaceCss).toContain("color: var(--danger-strong, var(--v6-color-danger-text, #B91C1C)) !important;");
     expect(sessionLogout).toContain("workspace-logout-icon");
+    expect(accessDeniedActions).toContain('className="v6-btn--danger"');
+    expect(workspaceCss).toContain("html[data-theme][data-mode] .v6-btn--danger");
     expect(sessionLogout).toContain('aria-label={busy ? "Sedang keluar" : "Keluar"}');
     expect(workspaceNav).toContain("aria-label={item.label} title={item.label}");
     expect(workspaceCss).toContain(".workspace-nav-copy");
