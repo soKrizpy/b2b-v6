@@ -296,6 +296,6 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 ## 2026-12-18 — Login mascot idle behavior
 
 - Mascot remains in `idle.webp` on initial page load, field focus, and browser autofill.
-- `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively; eye hold continues to use `peek.webp`.
+- `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively. Leaving the active field returns the mascot to `idle.webp`; moving focus to the eye-hold control preserves Cover Eyes until Peek is released.
 - This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
 - No new dependencies, images, network requests, timers, or background work are introduced.

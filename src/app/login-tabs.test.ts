@@ -32,7 +32,7 @@ expect(s).toContain('src={eyeOpen ? "/mascot/peek.webp" : isPassword ? "/mascot/
 expect(s).toContain("onKeyDownCapture={(event) => {");
 expect(s).toContain("if (event.key.length !== 1 && event.key !== \"Backspace\" && event.key !== \"Delete\") return;");
 expect(s).not.toContain("onFocusCapture=");
-expect(s).not.toContain("onChangeCapture=");
+expect(s).not.toContain("onChangeCapture=");\nexpect(s).toContain("onBlurCapture={(event) => {");\nexpect(s).toContain("if (nextTarget?.closest(\".v6-eye-toggle\")) return;");\nexpect(s).toContain("setIsTyping(false);");\nexpect(s).toContain("setIsPassword(false);");
 expect(s).toContain("Focus/autofill alone");
 expect(s).toContain('onPointerDownCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(true); }}');
 expect(s).toContain('onPointerUpCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(false); }}');

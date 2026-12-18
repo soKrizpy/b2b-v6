@@ -46,7 +46,7 @@ export default function LoginTabs({
           if (target.type === "email" || target.type === "tel") { setIsTyping(true); setIsPassword(false); }
           if (target.id === "staff-password" || target.id === "student-mpin") { setIsPassword(true); setIsTyping(false); }
         }}
-        onPointerDownCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(true); }}
+        onBlurCapture={(event) => {\n          const nextTarget = event.relatedTarget as HTMLElement | null;\n          if (nextTarget?.closest(".v6-eye-toggle")) return;\n          setIsTyping(false);\n          setIsPassword(false);\n        }}\n        onPointerDownCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(true); }}
         onPointerUpCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(false); }}
         onPointerCancelCapture={() => setEyeOpen(false)}
       >
