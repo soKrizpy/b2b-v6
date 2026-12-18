@@ -246,3 +246,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Access Denied presentation now uses danger semantics and switches between the approved green Light logo and white Dark logo. Logout/auth behavior is unchanged.
 - Legacy workspace palette blocks remain in place because multiple workspace components still consume their variables. Do not remove them until the consumers are migrated and regression-tested.
 - Next audit: trace remaining legacy token consumers across Admin, Tutor, Student, Parent Hub, Lesson Engine, and shared status components; capture both modes at desktop/mobile sizes.
+
+
+## 2026-12-18 — Dark Mode green/teal cleanup
+- Root cause: active legacy workspace layer still assigned Dark Mode a near-green canvas, lime primary, teal secondary, and green success colors. Later dark palette refinements changed some surfaces but did not fully replace those legacy variables.
+- Preview UI-only fix: append an authoritative Dark Mode variable layer using violet canvas/surfaces/primary/secondary/success; gold remains warning/challenge-only and red remains danger-only.
+- Dark Lesson Engine Practice labels/icons now use violet, and practice icon surfaces use a violet tint. Dark progress accent token is violet while the separate brand lime token remains unchanged for the wordmark numeral.
+- No route, role, navigation, business logic, API, database, Supabase, Auth/MPIN, secrets, or deployment changes.
+- Regression test updated to assert the active Dark Mode legacy layer is violet-led and not the retired green/teal palette.
