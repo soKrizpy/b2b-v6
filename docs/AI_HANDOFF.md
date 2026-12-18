@@ -299,3 +299,9 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively. Leaving the active field returns the mascot to `idle.webp`; moving focus to the eye-hold control preserves Cover Eyes until Peek is released.
 - This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
 - No new dependencies, images, network requests, timers, or background work are introduced.
+
+
+## 2026-12-18 — Admin dashboard quick navigation removed
+- Dashboard `/admin` no longer renders the "NAVIGASI CEPAT / Aksi cepat" aside. Main content remains the operational summary and today's classes.
+- Existing destinations remain reachable from Admin primary navigation and summary-card links. No route, permission, or business behavior changed.
+- Unit and authenticated E2E assertions now verify the quick-navigation section is absent; inspect CI for the exact Preview commit before declaring test PASS.
