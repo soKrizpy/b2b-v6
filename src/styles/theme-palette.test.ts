@@ -229,7 +229,7 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(componentTokens).toContain("--v6-color-star-filled:#FACC15");
     expect(componentTokens).toContain("--v6-color-star-outline:#A16207");
     expect(componentTokens).toContain("--v6-color-star-outline:#D4A017");
-    expect(workspaceCss).toContain('[role="progressbar"] > span');
+    expect(workspaceCss).toContain('[role="progressbar"] > :is(span,div)');
     expect(workspaceCss).toContain(".student-dashboard-progress-track > span");
     expect(workspaceCss).toContain(".quest-adventure-progress-track > span");
     expect(workspaceCss).toContain(".parent-hub-progress-track > span");
