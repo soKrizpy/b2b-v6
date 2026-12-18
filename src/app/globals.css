@@ -5847,3 +5847,31 @@ html[data-mode="dark"] .tutor-dashboard-hero {
   .lesson-stage-card { min-height: 220px; padding: 16px !important; }
   .lesson-current-step-title { font-size: 20px; }
 }
+
+
+/* Lesson Workspace — reference-led lesson composition */
+.lesson-slide-topic-header { display: grid; gap: 7px; }
+.lesson-slide-topic-header .mpin-eyebrow { margin: 0; color: var(--v6-color-primary, var(--accent, #1677e8)); font-weight: 800; letter-spacing: .1em; }
+.lesson-current-step-title { margin: 8px 0 0; }
+.lesson-node-stack { display: grid; gap: 16px; }
+.lesson-node { box-shadow: 0 2px 8px color-mix(in srgb, var(--v6-color-text, #172033) 5%, transparent); }
+.lesson-node-header { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.lesson-node-icon { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 12px; background: var(--v6-color-primary-soft, var(--muted, #eff6ff)); font-size: 21px; }
+.lesson-node-heading { min-width: 0; }
+.lesson-node-heading h3 { margin: 0; }
+.lesson-node--lesson { border-top: 3px solid var(--v6-color-primary, #1677e8); }
+.lesson-node--practice { border-top: 3px solid var(--v6-color-success, #6b8e0b); }
+.lesson-node--code { border-top: 3px solid var(--v6-color-primary, #1677e8); }
+.lesson-node--challenge { border-top: 3px solid var(--v6-color-accent-lime-strong, #6b8e0b); }
+.lesson-node-more { margin: 12px 0; padding: 11px 13px; border-radius: 10px; background: var(--v6-color-surface-muted, var(--muted, #f8fafc)); }
+.lesson-code-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: var(--v6-color-surface-muted, var(--muted, #f1f5f9)); }
+.lesson-code-language { font-size: 12px; font-weight: 800; letter-spacing: .06em; }
+.lesson-code-copy { min-height: 38px; padding: 7px 11px; border: 1px solid var(--v6-color-border, var(--border, #d1d5db)); border-radius: 9px; background: var(--v6-color-surface, #fff); color: var(--v6-color-text, inherit); font: inherit; font-size: 12px; font-weight: 700; cursor: pointer; }
+.lesson-code-copy:focus-visible, .lesson-workspace-actions button:focus-visible { outline: 3px solid var(--v6-color-primary, #1677e8); outline-offset: 3px; }
+.lesson-code-wrap pre { max-width: 100%; font-size: 13px; }
+@media (max-width: 640px) {
+  .lesson-node-header { gap: 10px; }
+  .lesson-node-icon { flex-basis: 38px; width: 38px; height: 38px; }
+  .lesson-code-header { align-items: flex-start; flex-direction: column; }
+  .lesson-code-copy { width: 100%; }
+}
