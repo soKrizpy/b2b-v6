@@ -632,7 +632,6 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Kelas hari ini" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Aksi cepat" })).toBeVisible();
     const collapseSidebar = page.getByRole("button", { name: "Ciutkan navigasi" });
     await collapseSidebar.click();
     const adminSidebar = page.locator(".admin-sidebar");
@@ -646,7 +645,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByRole("button", { name: "Perluas navigasi" }).click();
     await expect(adminSidebar.locator(".workspace-nav-copy").first()).toBeVisible();
     await expect(compactLogout.locator("span")).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Aksi cepat Admin" }).getByRole("link", { name: /Kelola siswa/ })).toHaveAttribute("href", "/admin/students");
+    await expect(page.getByText("NAVIGASI CEPAT")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Aksi cepat" })).toHaveCount(0);
     await expect(page.getByRole("link", { name: /Buat jadwal kelas/ })).toHaveAttribute("href", "/admin/schedule");
     await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
 
