@@ -6147,3 +6147,8 @@ html[data-mode="dark"] .lesson-node--code .lesson-node-kicker,
 html[data-mode="dark"] .lesson-node--code .lesson-node-icon {
   color: #C4B5FD;
 }
+
+/* Scope the Challenge accent to the explicit two-attribute Dark Mode contract. */
+html[data-theme="dark"][data-mode="dark"] .lesson-node--challenge {
+  border-top-color: #DEBA4A;
+}
