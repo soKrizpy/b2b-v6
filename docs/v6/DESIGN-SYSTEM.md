@@ -23,7 +23,7 @@ Mode tema dikendalikan lewat atribut `data-theme` pada elemen `html` (`html[data
 | Utama | `--v6-color-primary`, `--v6-color-primary-hover`, `--v6-color-primary-active`, `--v6-color-on-primary`, `--v6-color-primary-soft`, `--v6-color-primary-text` | Aksi utama, tautan fokus, sorotan aktif |
 | Sekunder | `--v6-color-secondary`, `--v6-color-secondary-hover`, `--v6-color-secondary-active`, `--v6-color-on-secondary`, `--v6-color-secondary-soft`, `--v6-color-secondary-text` | Aksi pendamping dan variasi progres |
 | Netral | `--v6-color-bg`, `--v6-color-surface`, `--v6-color-surface-muted`, `--v6-color-text`, `--v6-color-text-muted`, `--v6-color-border`, `--v6-color-border-strong`, `--v6-color-focus-ring` | Latar halaman, kartu, teks, garis batas, fokus keyboard |
-| Sukses | `--v6-color-success`, `--v6-color-on-success`, `--v6-color-success-soft`, `--v6-color-success-border`, `--v6-color-success-text` | Pencapaian dan misi yang sudah tuntas |
+| Sukses | `--v6-color-success`, `--v6-color-on-success`, `--v6-color-success-soft`, `--v6-color-success-border`, `--v6-color-success-text` | Pencapaian dan misi yang sudah tuntas; ungu lembut pada Dark Mode agar tidak bercampur dengan aksen lime brand |
 | Semangat | `--v6-color-encourage`, `--v6-color-on-encourage`, `--v6-color-encourage-soft`, `--v6-color-encourage-border`, `--v6-color-encourage-text` | Pengingat lembut dan umpan balik jawaban yang belum tepat; bukan error akses/sistem |
 | Peringatan | `--v6-color-warning`, `--v6-color-warning-soft`, `--v6-color-warning-border`, `--v6-color-warning-text` | Kondisi yang perlu perhatian, tetapi bukan kegagalan/penolakan |
 | Bahaya/Error | `--v6-color-danger`, `--v6-color-danger-soft`, `--v6-color-danger-border`, `--v6-color-danger-text` | Error sistem, aksi berisiko, dan penolakan akses |
@@ -61,7 +61,7 @@ Mode tema dikendalikan lewat atribut `data-theme` pada elemen `html` (`html[data
 
 ## 5. Approved workspace appearance palette (updated 2026-12-17)
 
-The production workspace supports exactly two modes via `html[data-theme]` and `html[data-mode]`. The mode selector persists `bits2bytes-mode=light|dark`; gemstone themes are retired.
+The production workspace supports exactly two modes via `html[data-theme]` and `html[data-mode]`. The mode selector persists `bits2bytes-mode=light|dark`; gemstone themes are retired. In Dark Mode, success, completed-state, and rating colors use violet semantic tokens; lime is reserved for small brand accents and must not be reused as a general success/progress color.
 
 | Token | Light | Dark |
 |---|---|---|
