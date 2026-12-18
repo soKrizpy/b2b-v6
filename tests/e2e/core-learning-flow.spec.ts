@@ -454,8 +454,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     const firstRatingStar = radiogroups.first().getByRole("radio", { name: "5 dari 5 bintang" });
     const starStyle = await firstRatingStar.evaluate((element) => ({
       fill: getComputedStyle(element).color,
-      outline: getComputedStyle(element).webkitTextStrokeColor,
-      outlineWidth: getComputedStyle(element).webkitTextStrokeWidth,
+      outline: getComputedStyle(element).getPropertyValue("-webkit-text-stroke-color"),
+      outlineWidth: getComputedStyle(element).getPropertyValue("-webkit-text-stroke-width"),
     }));
     expect(starStyle.fill).toBe("rgb(250, 204, 21)");
     expect(starStyle.outline).toBe("rgb(161, 98, 7)");
