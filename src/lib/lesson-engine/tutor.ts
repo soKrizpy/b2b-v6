@@ -113,7 +113,6 @@ export async function getTutorReportTargets(tutorId: string) {
     { data: topics, error: topicError },
     { data: meetingSubmissions, error: submissionError },
     { data: projectReviews, error: projectReviewsError },
-    { data: reflection, error: reflectionError },
   ] = await Promise.all([
     topicIds.length ? admin.from("topics").select("id,title,order_index,module_id")
       .in("id", topicIds).eq("status", "published")
@@ -246,6 +245,7 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
     { data: submission, error: submissionError },
     { data: projectSubmissions, error: projectSubmissionsError },
     { data: projectReviews, error: projectReviewsError },
+    { data: reflection, error: reflectionError },
   ] = await Promise.all([
     admin.from("students").select("id,full_name").eq("id", studentId).maybeSingle(),
     admin.from("topics").select("id,title,order_index,module_id,status,published_at").eq("id", meeting.topic_id)

@@ -563,7 +563,7 @@ export default function LessonWorkspace({
         </div>
 
         <small style={{ display: "block", marginTop: 10, lineHeight: 1.5, opacity: 0.75 }}>
-          12 node pembelajaran ditampilkan bersama 4 langkah workflow tambahan. Jumlah langkah navigasi bukan jumlah node di database; progres tahap workflow juga berbeda dari status penyelesaian topik di Peta Petualangan.
+          12 node pembelajaran ditampilkan bersama aktivitas tambahan, termasuk Refleksi opsional. Refleksi tidak menambah progres tahap, skor, atau syarat penyelesaian.
         </small>
 
         <nav
