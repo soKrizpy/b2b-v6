@@ -221,10 +221,10 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(componentTokens).toContain("--v6-color-accent-lime:#B7E432; --v6-color-accent-lime-strong:#C4B5FD;");
     expect(workspaceCss).toContain("--palette-success:#C4A5FD; --palette-success-soft:rgba(167,139,250,.16);");
     expect(workspaceCss).toContain(".module-topic-state.is-completed { color:var(--v6-color-success-text,var(--success)); opacity:1; }");
-    expect(workspaceCss).toContain("html[data-mode=\"dark\"] .lesson-node--practice .lesson-node-kicker");
+    expect(workspaceCss).toContain("html[data-theme=\"dark\"][data-mode=\"dark\"] .lesson-node--practice .lesson-node-kicker");
     expect(workspaceCss).toContain("color: #D8C2FF;");
-    expect(workspaceCss).toContain("html[data-mode=\"dark\"] .lesson-node--challenge");
-    expect(workspaceCss).toContain("html[data-mode=\"dark\"] .student-brand-accent");
+    expect(workspaceCss).toContain("html[data-theme=\"dark\"][data-mode=\"dark\"] .lesson-node--challenge");
+    expect(workspaceCss).toContain("html[data-theme=\"dark\"][data-mode=\"dark\"] .student-brand-accent");
   });
 
 });
