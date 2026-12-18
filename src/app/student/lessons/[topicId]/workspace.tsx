@@ -98,45 +98,20 @@ export default function LessonWorkspace({
     const learningNodes = path.filter((node) =>
       node.type !== "reflection" && !/refleksi|reflection/i.test(node.title?.trim() ?? ""),
     );
-    const lessons = learningNodes.filter((node) => node.type === "lesson");
-    const seenCode = new Set<string>();
-    const practices = learningNodes.filter((node) => {
-      if (node.type === "practice" && /^(cek pemahaman|pemeriksaan pemahaman)$/i.test(node.title?.trim() ?? ""))
-        return false;
-      if (node.type !== "code" && node.type !== "practice") return false;
-      if (node.type !== "code") return true;
-      const code = typeof node.code === "string" ? node.code : node.code?.content;
-      if (!code?.trim()) return true;
-      const normalized = code.trim().replace(/\s+/g, " ");
-      if (seenCode.has(normalized)) return false;
-      seenCode.add(normalized);
-      return true;
-    });
     const challenges = learningNodes.filter((node) => node.type === "challenge");
 
-    // Pair explanations with hands-on steps so students try each idea immediately.
-    const practiceBuckets = lessons.map(() => [] as Node[]);
-    if (lessons.length) {
-      practices.forEach((node, index) => {
-        const bucketIndex = Math.min(lessons.length - 1, Math.floor(index * lessons.length / Math.max(practices.length, 1)));
-        practiceBuckets[bucketIndex].push(node);
-      });
-    }
-    const guidedSteps: LessonStep[] = lessons.length
-      ? lessons.map((node, index) => ({
-          id: node.id || `guided-${index}`,
-          stage: "materials" as const,
-          kind: "node" as const,
-          title: nodeTitle(node, `Materi + Praktik ${index + 1}`),
-          nodes: [node, ...practiceBuckets[index]],
-        }))
-      : practices.map((node, index) => ({
-          id: node.id || `guided-practice-${index}`,
-          stage: "materials" as const,
-          kind: "node" as const,
-          title: nodeTitle(node, `Langsung Praktik ${index + 1}`),
-          nodes: [node],
-        }));
+    // Preserve the authored curriculum sequence: do not heuristically bucket practices or deduplicate code.
+    const guidedNodes = learningNodes.filter((node) =>
+      node.type !== "challenge" &&
+      !(node.type === "practice" && /^(cek pemahaman|pemeriksaan pemahaman)$/i.test(node.title?.trim() ?? "")),
+    );
+    const guidedSteps: LessonStep[] = guidedNodes.map((node, index) => ({
+      id: node.id || `guided-${index}`,
+      stage: "materials" as const,
+      kind: "node" as const,
+      title: nodeTitle(node, node.type === "practice" ? `Praktik ${index + 1}` : `Materi ${index + 1}`),
+      nodes: [node],
+    }));
     const steps: LessonStep[] = [
       { id: "brief", stage: "brief", kind: "intro", title: "Ini yang Akan Kamu Buat!" },
       ...(guidedSteps.length
@@ -503,7 +478,9 @@ export default function LessonWorkspace({
         <header className="lesson-node-header">
           <span className="lesson-node-icon" aria-hidden="true">{nodeVisual.icon}</span>
           <div className="lesson-node-heading">
-            <p className="lesson-node-kicker">{nodeVisual.label}</p>
+            <p className="lesson-node-kicker">
+              {/tips|variasi|eksplorasi/i.test(node.title ?? "") ? "TIPS & VARIASI" : /kode lengkap|program lengkap/i.test(node.title ?? "") ? "KODE LENGKAP" : nodeVisual.label}
+            </p>
             <h3>{node.title || "Langkah Pembelajaran"}</h3>
           </div>
         </header>
@@ -737,7 +714,7 @@ export default function LessonWorkspace({
         <p className="mpin-eyebrow" style={{ margin: "14px 0 4px" }}>
           {stageLabels[currentStage].toUpperCase()} · LANGKAH {stageStepIndex + 1} DARI {stageSteps.length}
         </p>
-        <h2 className="lesson-current-step-title">{currentStep.kind === "node" ? (currentStage === "materials" ? "Kenali Konsepnya" : currentStage === "practice" ? "Saatnya Mencoba" : "Misi Tantangan") : currentStep.title}</h2>
+        <h2 className="lesson-current-step-title">{currentStep.kind === "node" ? (currentStage === "challenge" ? "Misi Tantangan" : (currentStep.nodes?.[0]?.type === "practice" || currentStep.nodes?.[0]?.type === "code") ? "Saatnya Mencoba" : "Kenali Konsepnya") : currentStep.title}</h2>
       </section>
 
       <section key={currentStep.id} className={`lesson-stage-panel lesson-slide-card lesson-stage-card lesson-stage-card--${currentStep.kind}`} aria-label="Slide pembelajaran saat ini" style={panelStyle}>
@@ -749,8 +726,8 @@ export default function LessonWorkspace({
                 "Di akhir topik ini, kamu akan menyelesaikan proyek Scratch sesuai tujuan belajar."}
             </p>
             <p>
-              Di topik ini kamu akan melewati 6 tahap: Brief, Materi, Latihan, Cek, Tantangan (opsional), lalu Kirim
-              tugas. Ikuti satu langkah demi satu langkah.
+              Kenali misi lewat Brief, pahami konsepnya di Materi, lalu ikuti setiap langkah Praktik secara berurutan.
+              Setelah itu, cek pemahamanmu, coba tantangan bonus, dan kirim hasil karyamu.
             </p>
             {content.project?.title && (
               <section
@@ -760,6 +737,15 @@ export default function LessonWorkspace({
                 <p className="mpin-eyebrow" style={{ marginBottom: 6 }}>HASIL MISI TOPIK INI</p>
                 <h4 style={{ margin: "0 0 8px", fontSize: 18 }}>{content.project.title}</h4>
                 {content.project.description && <p style={{ margin: 0, lineHeight: 1.65 }}>{content.project.description}</p>}
+              </section>
+            )}
+            {content.project?.instructions && (
+              <section
+                aria-label="Petunjuk awal proyek"
+                style={{ marginTop: 14, padding: 18, borderRadius: 14, border: "1px solid var(--v6-color-border, var(--border, #d1d5db))" }}
+              >
+                <p className="mpin-eyebrow" style={{ marginBottom: 6 }}>PETUNJUK BRIEF</p>
+                <p style={{ margin: 0, lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{content.project.instructions}</p>
               </section>
             )}
             <aside style={{ padding: 14, borderRadius: 12, background: "var(--v6-color-surface-muted, var(--muted, #f3f4f6))", marginTop: 16 }}>
