@@ -178,3 +178,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - No new metrics, queries, APIs, business rules, data contracts, permissions, or routes were introduced. Existing student count, weekly session, unpaid invoice, incomplete report, and meeting data are unchanged.
 - E2E asserts the dashboard hierarchy and key navigation destinations; the existing authenticated desktop/mobile screenshot and horizontal-overflow checks remain in place.
 - Preview only. No Supabase/database, backend/API, Auth/MPIN, secrets, main, or Production changes. Exact-commit CI and browser visual acceptance remain required.
+
+
+## 2026-12-18 — Topic-specific Lesson Experience (Preview)
+- The Student Lesson Workspace now presents the current topic's existing project title/description as its mission outcome. The values are read from the already-authoritative module 29 lesson content; no topic content was authored or mutated.
+- Code blocks in stored lesson nodes now provide a copy action with clear success/fallback feedback, making the existing topic-specific examples easier to try in Scratch.
+- The 16-topic data, topic IDs/order, 12 learning nodes/topic, six workflow stages, stage progress, submission flow, Tutor/Quiz gates, and student history are unchanged.
+- Regression coverage added to src/app/student/lessons/fase3-student-experience.test.ts. Exact Preview CI and authenticated browser E2E still need to be checked before acceptance.
+- No Supabase/database, API, Auth/MPIN, secret, infrastructure, main, or Production changes.

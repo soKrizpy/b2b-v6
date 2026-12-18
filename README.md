@@ -81,3 +81,9 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Only one logo image variant may be visible at a time: green on Light, white on Dark.
 - Manual sidebar collapse is available only on laptop/desktop viewports (1024px and wider). Tablet widths use an automatic compact icon rail; mobile uses the compact mobile navigation.
 - Sidebar collapse preferences are read and saved only on laptop/desktop viewports.
+
+
+## 2026-12-18 — Topic-specific Lesson Experience
+- Student Lesson Workspace now surfaces the active topic's own project title and description as its mission outcome, sourced from the existing module 29 lesson content.
+- Code examples in lesson nodes have an accessible copy action so students can transfer the topic-specific example into Scratch and experiment with it.
+- Existing lesson nodes, six workflow stages, progress persistence, submission, Quiz gates, and all database content remain unchanged. No Supabase, Auth/MPIN, secrets, or Production changes.

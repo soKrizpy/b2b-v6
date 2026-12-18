@@ -1,3 +1,11 @@
+## 2026-12-18 — Topic-specific Lesson Experience
+- Keputusan implementasi: Lesson Workspace menampilkan hasil misi dari lesson_content.project.title dan lesson_content.project.description untuk setiap topik aktif, sehingga tujuan karya mengikuti topik aktual dari modul 29.
+- Contoh kode pada node materi/praktik kini memiliki aksi Salin Kode dengan umpan balik sukses dan fallback bila clipboard tidak tersedia.
+- Tidak membuat ulang cerita atau materi di source lama; runtime content module 29 tetap satu-satunya sumber materi. Tidak mengubah 16 topik, 12 node/topik, quiz, progress, API, Supabase, Auth/MPIN, atau data siswa.
+- Ditambahkan regression test untuk hasil misi spesifik topik dan affordance salin kode. Verifikasi CI/E2E pada commit Preview baru tetap wajib.
+
+---
+
 ## 2026-12-18 — Parent Hub layout hierarchy
 - Keputusan pemilik: rapikan Parent Hub sebagai pusat ringkasan perkembangan belajar yang ringkas dan mudah dipindai.
 - Urutan UI: ringkasan modul + progres, empat indikator yang memang sudah tersedia, laporan sesi Tutor, lalu perkembangan per topik.

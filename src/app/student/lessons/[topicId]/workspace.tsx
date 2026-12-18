@@ -430,7 +430,26 @@ export default function LessonWorkspace({
         {node.instructions && <p className="lesson-node-copy">{node.instructions}</p>}
         {codeText && (
           <div className="lesson-code-wrap">
-            {codeLanguage && <small>{codeLanguage}</small>}
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "8px 12px", background: "var(--muted, #f1f5f9)" }}>
+              {codeLanguage ? <small style={{ padding: 0, background: "transparent" }}>{codeLanguage}</small> : <span />}
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(codeText);
+                    setFeedbackTone("success");
+                    setMessage("Kode berhasil disalin. Sekarang kamu bisa mencobanya di Scratch!");
+                  } catch {
+                    setFeedbackTone("encourage");
+                    setMessage("Kode belum bisa disalin. Kamu tetap bisa membacanya dan menyusun blok di Scratch.");
+                  }
+                }}
+                style={{ minHeight: 36, padding: "6px 11px", border: "1px solid var(--v6-color-border, var(--border, #d1d5db))", borderRadius: 9, background: "var(--v6-color-surface, #fff)", color: "var(--v6-color-text, inherit)", font: "inherit", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+                aria-label={`Salin kode untuk ${node.title || "langkah ini"}`}
+              >
+                Salin kode
+              </button>
+            </div>
             <pre>
               <code>{codeText}</code>
             </pre>
@@ -625,6 +644,16 @@ export default function LessonWorkspace({
               Di topik ini kamu akan melewati 6 tahap: Brief, Materi, Latihan, Cek, Tantangan (opsional), lalu Kirim
               tugas. Ikuti satu langkah demi satu langkah.
             </p>
+            {content.project?.title && (
+              <section
+                aria-label="Hasil misi"
+                style={{ marginTop: 18, padding: 18, borderRadius: 14, border: "1px solid var(--v6-color-border, var(--border, #d1d5db))", background: "var(--v6-color-primary-soft, var(--muted, #f3f4f6))" }}
+              >
+                <p className="mpin-eyebrow" style={{ marginBottom: 6 }}>HASIL MISI TOPIK INI</p>
+                <h4 style={{ margin: "0 0 8px", fontSize: 18 }}>{content.project.title}</h4>
+                {content.project.description && <p style={{ margin: 0, lineHeight: 1.65 }}>{content.project.description}</p>}
+              </section>
+            )}
             <aside style={{ padding: 14, borderRadius: 12, background: "var(--v6-color-surface-muted, var(--muted, #f3f4f6))", marginTop: 16 }}>
               <strong>Tips Belajar</strong>
               <p style={{ marginBottom: 0 }}>
