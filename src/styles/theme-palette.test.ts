@@ -45,6 +45,11 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(darkPalette).toContain("--theme-accent: #A78BFA;");
     expect(darkPalette).toContain("--theme-secondary: #C4A5FD;");
     expect(darkPalette).toContain("--success: #C4A5FD;");
+    expect(darkPalette).toContain(".admin-student-module-status.is-active");
+    expect(darkPalette).toContain(".student-enrolled-module-status.is-active");
+    expect(darkPalette).toContain(".quest-enrollment-status.is-active");
+    expect(darkPalette).toContain(".lesson-stage-card--check");
+    expect(darkPalette).toContain("border-color: color-mix(in srgb, #A78BFA 32%");
     expect(darkPalette).not.toContain("#070a09");
     expect(darkPalette).not.toContain("#31d3c4");
     expect(darkPalette).not.toContain("#86efac");
