@@ -186,5 +186,18 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(reducedMotionRules).toContain("transition-delay: 0ms !important");
   });
 
+  it("uses semantic warning and danger tokens independently from learning encouragement", () => {
+    const accessDenied = readFileSync(join(root, "src/app/akses-ditolak/page.tsx"), "utf8");
+    expect(componentTokens).toContain("--v6-color-warning:#92400E");
+    expect(componentTokens).toContain("--v6-color-danger:#B91C1C");
+    expect(componentTokens).toContain("--v6-color-warning:#FCD34D");
+    expect(componentTokens).toContain("--v6-color-danger:#FCA5A5");
+    expect(componentTokens).toContain(".v6-card--danger");
+    expect(accessDenied).toContain('className="v6-denied-card v6-card--danger"');
+    expect(accessDenied).not.toContain('tone="encourage"');
+    expect(accessDenied).toContain('src="/logo/b2b-white-128.webp"');
+    expect(accessDenied).toContain("v6-color-danger-border");
+  });
+
 });
 
