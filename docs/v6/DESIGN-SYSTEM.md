@@ -24,7 +24,9 @@ Mode tema dikendalikan lewat atribut `data-theme` pada elemen `html` (`html[data
 | Sekunder | `--v6-color-secondary`, `--v6-color-secondary-hover`, `--v6-color-secondary-active`, `--v6-color-on-secondary`, `--v6-color-secondary-soft`, `--v6-color-secondary-text` | Aksi pendamping dan variasi progres |
 | Netral | `--v6-color-bg`, `--v6-color-surface`, `--v6-color-surface-muted`, `--v6-color-text`, `--v6-color-text-muted`, `--v6-color-border`, `--v6-color-border-strong`, `--v6-color-focus-ring` | Latar halaman, kartu, teks, garis batas, fokus keyboard |
 | Sukses | `--v6-color-success`, `--v6-color-on-success`, `--v6-color-success-soft`, `--v6-color-success-border`, `--v6-color-success-text` | Pencapaian dan misi yang sudah tuntas |
-| Semangat | `--v6-color-encourage`, `--v6-color-on-encourage`, `--v6-color-encourage-soft`, `--v6-color-encourage-border`, `--v6-color-encourage-text` | Pengingat lembut dan umpan balik jawaban yang belum tepat |
+| Semangat | `--v6-color-encourage`, `--v6-color-on-encourage`, `--v6-color-encourage-soft`, `--v6-color-encourage-border`, `--v6-color-encourage-text` | Pengingat lembut dan umpan balik jawaban yang belum tepat; bukan error akses/sistem |
+| Peringatan | `--v6-color-warning`, `--v6-color-warning-soft`, `--v6-color-warning-border`, `--v6-color-warning-text` | Kondisi yang perlu perhatian, tetapi bukan kegagalan/penolakan |
+| Bahaya/Error | `--v6-color-danger`, `--v6-color-danger-soft`, `--v6-color-danger-border`, `--v6-color-danger-text` | Error sistem, aksi berisiko, dan penolakan akses |
 | Bintang | `--v6-color-star-filled`, `--v6-color-star-empty` | Warna ikon bintang penilaian |
 
 ### Tipografi, Jarak, Radius, dan Bayangan
@@ -50,10 +52,11 @@ Mode tema dikendalikan lewat atribut `data-theme` pada elemen `html` (`html[data
 ## 4. Aturan Pemakaian
 
 1. **Jangan tampilkan angka `0` untuk nilai bintang kosong**: komponen `StarRating` otomatis menampilkan `"Belum dinilai"` saat `value` bernilai `null`, `undefined`, atau `<= 0`.
-2. **Gunakan `tone="encourage"` untuk kesalahan belajar**: hindari warna merah menyala dan kalimat menghakimi di ruang belajar siswa.
-3. **Pastikan fokus keyboard selalu terlihat**: jangan hapus `:focus-visible` pada elemen interaktif.
-4. **Halaman pratinjau `/dev/v6-ui`**: hanya untuk lingkungan development dan otomatis memanggil `notFound()` (HTTP 404) saat `process.env.NODE_ENV === "production"`.
-5. **Karakter avatar**: hanya gunakan 6 karakter dasar yang tersedia di `AvatarSvg` (tanpa karakter peliharaan).
+2. **Gunakan `tone="encourage"` hanya untuk umpan balik belajar**: jawaban yang belum tepat tidak memakai warna error.
+3. **Gunakan token `warning` dan `danger` sesuai semantik**: jangan memakai warna Encourage untuk error sistem atau penolakan akses.
+4. **Pastikan fokus keyboard selalu terlihat**: jangan hapus `:focus-visible` pada elemen interaktif.
+5. **Halaman pratinjau `/dev/v6-ui`**: hanya untuk lingkungan development dan otomatis memanggil `notFound()` (HTTP 404) saat `process.env.NODE_ENV === "production"`.
+6. **Karakter avatar**: hanya gunakan 6 karakter dasar yang tersedia di `AvatarSvg` (tanpa karakter peliharaan).
 
 
 ## 5. Approved workspace appearance palette (updated 2026-12-17)
