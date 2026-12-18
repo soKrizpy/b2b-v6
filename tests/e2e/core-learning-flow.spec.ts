@@ -104,22 +104,24 @@ async function assertStudentHeroColors(page: Page, mode: "light" | "dark") {
 
   if (mode === "light") {
     expect(styles.hero, "Light hero must be solid blue").toBe("rgb(59, 130, 246)");
+    expect(styles.heroImage).toBe("none");
     expect(styles.title).toBe("rgb(255, 255, 255)");
     expect(styles.progress).toBe("rgba(15, 23, 42, 0.16)");
     expect(styles.progressLabel).toBe("rgb(255, 255, 255)");
     expect(styles.progressDetail).toBe("rgb(255, 255, 255)");
     expect(styles.track).toBe("rgba(255, 255, 255, 0.24)");
-    expect(styles.fill).toBe("rgb(255, 255, 255)");
   } else {
-    expect(styles.hero, "Dark hero must be solid lime").toBe("rgb(132, 204, 22)");
-    expect(styles.title).toBe("rgb(23, 32, 51)");
-    expect(styles.progress).toBe("rgba(15, 23, 42, 0.1)");
-    expect(styles.progressLabel).toBe("rgb(23, 32, 51)");
-    expect(styles.progressDetail).toBe("rgb(23, 32, 51)");
-    expect(styles.track).toBe("rgba(54, 83, 20, 0.2)");
-    expect(styles.fill).toBe("rgb(54, 83, 20)");
+    expect(styles.hero, "Dark hero base color must be violet").toBe("rgb(109, 40, 217)");
+    expect(styles.heroImage, "Dark hero must use the approved violet gradient").toContain("linear-gradient");
+    expect(styles.heroImage).toContain("rgb(124, 58, 237)");
+    expect(styles.heroImage).toContain("rgb(91, 33, 182)");
+    expect(styles.title).toBe("rgb(255, 255, 255)");
+    expect(styles.progress).toBe("rgba(31, 16, 65, 0.3)");
+    expect(styles.progressLabel).toBe("rgb(255, 255, 255)");
+    expect(styles.progressDetail).toBe("rgb(255, 255, 255)");
+    expect(styles.track).toBe("rgba(255, 255, 255, 0.22)");
   }
-  expect(styles.heroImage, "Hero must not retain a legacy gradient").toBe("none");
+  expect(styles.fill, "Student hero progress fill must use the approved light-lime accent in both modes").toBe("rgb(217, 249, 157)");
 }
 
 async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, pageName: string) {
