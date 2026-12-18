@@ -3029,7 +3029,7 @@ html:not([data-mode="dark"]) :is(.admin-sidebar,.tutor-sidebar,.student-sidebar)
 .module-topic-copy strong { font-size:12px; line-height:1.4; }
 .module-topic-copy small { color:var(--palette-text); opacity:.65; font-size:12px; }
 .module-topic-state { flex:0 0 auto; font-size:12px; font-weight:800; opacity:.75; }
-.module-topic-state.is-completed { color:#16865A; opacity:1; }
+.module-topic-state.is-completed { color:var(--v6-color-success-text,var(--success)); opacity:1; }
 .module-topics-empty { padding:14px; border:1px dashed var(--palette-border); border-radius:12px; font-size:12px; opacity:.7; }
 @media(max-width:560px) { .quest-enrollment-grid { grid-template-columns:1fr; } .quest-enrollment-heading { align-items:flex-start; flex-direction:column; gap:6px; } .module-topics-backdrop { padding:10px; } .module-topics-dialog { max-height:90vh; padding:16px; border-radius:16px; } .module-topic-row { gap:8px; padding:10px; } .module-topic-state { max-width:84px; text-align:right; } }
 @media(prefers-reduced-motion:reduce) { .quest-enrollment-card,.quest-enrollment-progress span { transition:none; } }
@@ -5874,7 +5874,7 @@ html[data-mode="dark"] .tutor-dashboard-hero {
 .lesson-node--lesson { border-top: 3px solid var(--v6-color-primary, #1677e8); }
 .lesson-node--practice { border-top: 3px solid var(--v6-color-success, #6b8e0b); }
 .lesson-node--code { border-top: 3px solid var(--v6-color-primary, #1677e8); }
-.lesson-node--challenge { border-top: 3px solid var(--v6-color-accent-lime-strong, #6b8e0b); }
+.lesson-node--challenge { border-top: 3px solid var(--v6-color-secondary, #087F78); }
 .lesson-node-more { margin: 12px 0; padding: 11px 13px; border-radius: 10px; background: var(--v6-color-surface-muted, var(--muted, #f8fafc)); }
 .lesson-code-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; background: var(--v6-color-surface-muted, var(--muted, #f1f5f9)); }
 .lesson-code-language { font-size: 12px; font-weight: 800; letter-spacing: .06em; }
