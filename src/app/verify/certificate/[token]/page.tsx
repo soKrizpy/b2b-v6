@@ -39,11 +39,27 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
   if (profileResult.error || moduleResult.error || !moduleResult.data) notFound();
 
   return (
-    <main className="page" style={{ maxWidth: 760, margin: "0 auto", padding: "32px 18px" }}>
-      <section className="admin-meeting-card">
-        <p className="mpin-eyebrow"><span className="site-wordmark">bits<span className="site-brand-accent">2</span>bytes</span> · VERIFIKASI SERTIFIKAT</p>
-        <h1 style={{ margin: "8px 0 4px" }}>Sertifikat Valid</h1>
-        <p>Sertifikat ini tercatat dalam sistem bits2bytes.</p>
+    <main className="page studio-public-stage" style={{ maxWidth: 760, margin: "0 auto", padding: "32px 18px" }}>
+      <section className="admin-meeting-card studio-cert-plaque">
+        <div className="studio-cert-header">
+          <div>
+            <p className="mpin-eyebrow"><span className="site-wordmark">bits<span className="site-brand-accent">2</span>bytes</span> · VERIFIKASI SERTIFIKAT</p>
+            <h1 style={{ margin: "8px 0 4px" }}>Sertifikat Valid</h1>
+            <p style={{ marginTop: 4 }}>Sertifikat ini tercatat dalam sistem bits2bytes.</p>
+          </div>
+          <svg
+            className="studio-cert-seal"
+            aria-hidden="true"
+            focusable="false"
+            viewBox="0 0 56 56"
+            fill="none"
+          >
+            <circle cx="28" cy="28" r="24" fill="var(--v6-color-success-soft, #DCFCE7)" stroke="var(--v6-color-success-border, #86EFAC)" strokeWidth="2" />
+            <polygon points="28,9 33,19.5 44.5,21 36,29 38,40.5 28,35 18,40.5 20,29 11.5,21 23,19.5" fill="var(--v6-color-star-filled, #A77B13)" opacity="0.22" />
+            <circle cx="28" cy="28" r="14" fill="var(--v6-color-success, #16A34A)" />
+            <path d="M22 28.5L26 32.5L34.5 23.5" stroke="#FFFFFF" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+          </svg>
+        </div>
         <div className="admin-billing-totals">
           <div><span>Nomor sertifikat</span><strong>{certificate.certificate_number}</strong></div>
           <div><span>Nama penerima</span><strong>{profileResult.data?.full_name?.trim() || "Nama belum tersedia"}</strong></div>
@@ -55,7 +71,7 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
           <div><span>Predikat</span><strong>{tierLabel(certificate.tier)}</strong></div>
           <div><span>Tanggal terbit</span><strong>{dateLabel(certificate.issued_at)}</strong></div>
         </div>
-        <p style={{ marginBottom: 0, color: "#64748b", fontSize: 13 }}>Verifikasi dilakukan langsung terhadap catatan sertifikat bits2bytes. Data akun dan informasi internal siswa tidak ditampilkan.</p>
+        <p style={{ marginBottom: 0, color: "var(--v6-color-text-muted, #5E6B64)", fontSize: 13 }}>Verifikasi dilakukan langsung terhadap catatan sertifikat bits2bytes. Data akun dan informasi internal siswa tidak ditampilkan.</p>
       </section>
     </main>
   );

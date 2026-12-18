@@ -59,6 +59,18 @@ begin
     raise exception 'Operational Quiz RPC grants are unsafe';
   end if;
 
+  if not exists (
+    select 1
+    from pg_trigger tr
+    join pg_class c on c.oid = tr.tgrelid
+    join pg_namespace n on n.oid = c.relnamespace
+    where n.nspname = 'public' and c.relname = 'topics'
+      and tr.tgname = 'lesson_engine_reset_stale_quiz_progress'
+      and not tr.tgisinternal
+  ) then
+    raise exception 'Quiz content change trigger is missing from the operational schema';
+  end if;
+
   -- Exercise both sequential Quiz attempts against operational tables/RPCs.
   update public.topics
   set lesson_content = jsonb_build_object('quiz', jsonb_build_array(
@@ -99,6 +111,22 @@ begin
   insert into public.lesson_engine_topic_quiz_feedback_progress(student_id,topic_id,attempt_num)
   values ('10000000-0000-4000-8000-000000000005',28,1);
 
+  -- Editing a published Quiz mid-attempt must atomically reset only unfinished progress.
+  perform public.lesson_engine_record_quiz_feedback(
+    '10000000-0000-4000-8000-000000000005'::uuid,28::bigint,1::smallint,0::smallint,0::smallint
+  );
+  update public.topics
+  set lesson_content = jsonb_set(lesson_content, '{quiz,0,explanation}', '"Updated explanation"')
+  where id = 28;
+  if (select current_question_index from public.lesson_engine_topic_quiz_feedback_progress
+      where student_id='10000000-0000-4000-8000-000000000005' and topic_id=28 and attempt_num=1) <> 0
+     or (select answers from public.lesson_engine_topic_quiz_feedback_progress
+         where student_id='10000000-0000-4000-8000-000000000005' and topic_id=28 and attempt_num=1) <> '[]'::jsonb
+     or (select last_feedback from public.lesson_engine_topic_quiz_feedback_progress
+         where student_id='10000000-0000-4000-8000-000000000005' and topic_id=28 and attempt_num=1) is not null then
+    raise exception 'Editing Quiz content did not reset unfinished attempt progress';
+  end if;
+
   for i in 0..4 loop
     perform public.lesson_engine_record_quiz_feedback(
       '10000000-0000-4000-8000-000000000005'::uuid,28::bigint,1::smallint,i::smallint,(case when i=4 then 0 else i end)::smallint
@@ -109,9 +137,43 @@ begin
     '10000000-0000-4000-8000-000000000005'::uuid,28::bigint,'[0,1,2,3,0]'::jsonb
   );
 
+  -- Start attempt 2, then edit the Quiz again. The trigger must reset attempt 2
+  -- immediately while preserving attempt 1 and its immutable question snapshot.
   insert into public.lesson_engine_topic_quiz_feedback_progress(student_id,topic_id,attempt_num)
   values ('10000000-0000-4000-8000-000000000005',28,2);
+  perform public.lesson_engine_record_quiz_feedback(
+    '10000000-0000-4000-8000-000000000005'::uuid,28::bigint,2::smallint,0::smallint,1::smallint
+  );
 
+  update public.topics
+  set lesson_content = jsonb_set(lesson_content, '{quiz,0,explanation}', '"Changed after attempt completion"')
+  where id = 28;
+
+  if (select completed_at from public.lesson_engine_topic_quiz_feedback_progress
+      where student_id='10000000-0000-4000-8000-000000000005' and topic_id=28 and attempt_num=1) is null
+     or (select answers from public.lesson_engine_topic_quiz_feedback_progress
+         where student_id='10000000-0000-4000-8000-000000000005' and topic_id=28 and attempt_num=1) <> '[0,1,2,3,0]'::jsonb then
+    raise exception 'Editing Quiz content changed a completed attempt progress row';
+  end if;
+
+  if (select current_question_index from public.lesson_engine_topic_quiz_feedback_progress
+      where student_id='10000000-0000-4000-8000-000000000005' and topic_id=28 and attempt_num=2) <> 0
+     or (select answers from public.lesson_engine_topic_quiz_feedback_progress
+         where student_id='10000000-0000-4000-8000-000000000005' and topic_id=28 and attempt_num=2) <> '[]'::jsonb
+     or (select last_feedback from public.lesson_engine_topic_quiz_feedback_progress
+         where student_id='10000000-0000-4000-8000-000000000005' and topic_id=28 and attempt_num=2) is not null then
+    raise exception 'Editing Quiz content did not atomically reset the unfinished second attempt';
+  end if;
+
+  if (select s.quiz_snapshot #>> '{questions,0,explanation}'
+      from public.lesson_engine_topic_quiz_attempt_snapshots s
+      join public.lesson_engine_topic_quiz_attempts a on a.id=s.attempt_id
+      where a.student_id='10000000-0000-4000-8000-000000000005'
+        and a.topic_id=28 and a.attempt_num=1) <> 'Updated explanation' then
+    raise exception 'Editing Quiz content rewrote a completed attempt snapshot';
+  end if;
+
+  -- Attempt 2 already exists and was reset by the preceding content edit.
   for i in 0..4 loop
     perform public.lesson_engine_record_quiz_feedback(
       '10000000-0000-4000-8000-000000000005'::uuid,28::bigint,2::smallint,

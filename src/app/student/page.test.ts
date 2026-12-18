@@ -66,7 +66,7 @@ describe("Student dashboard server-page authorization", () => {
     mocks.getActiveStudentModule.mockResolvedValue(null);
     const html = renderToStaticMarkup(await StudentHomePage());
     expect(mocks.getBeginToScratchTopicList).not.toHaveBeenCalled();
-    expect(html).toContain("0 dari 0 topik selesai");
+    expect(html).toContain("0 dari 0 misi selesai");
   });
 
   it("loads progress for the student's active enrolled module when it is not module 11", async () => {
@@ -121,7 +121,7 @@ describe("Student dashboard upcoming schedule", () => {
     ]);
     const html = renderToStaticMarkup(await StudentHomePage());
 
-    expect(html).toContain("Jadwal Mendatang");
+    expect(html).toContain("Kelas Berikutnya");
     expect(html).toContain("Scratch: Animasi");
     expect(html).toContain("Scratch: Variabel");
     expect(html).toContain("Scratch: Kondisi");
@@ -133,11 +133,19 @@ describe("Student dashboard upcoming schedule", () => {
     expect(html).not.toContain("PENCAPAIAN BELAJAR");
   });
 
-  it("shows a clear empty state when the student has no upcoming classes", async () => {
+  it("shows a clear empty state and no adventure CTA in the hero when there is no joinable class", async () => {
     mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
     mocks.getStudentUpcomingMeetings.mockResolvedValue([]);
+    mocks.getBeginToScratchTopicList.mockResolvedValue({
+      module: { id: 29, title: "Scratch Beginner", level: "Beginner" },
+      totalPublishedTopics: 16,
+      topics: [{ id: 1, title: "Topik 1", order_index: 1, status: "Sedang dipelajari", stageCount: 2, attemptCount: 0, tutorNote: null, tutorReportSubmittedAt: null }],
+    });
     const html = renderToStaticMarkup(await StudentHomePage());
     expect(html).toContain("Belum ada jadwal kelas dalam waktu dekat");
+    expect(html).not.toContain("Lanjutkan Petualangan");
+    expect(html).not.toContain("Mulai Petualangan");
+    expect(html).not.toContain('href="/student/lessons"');
   });
 
   it("does not render the retired next-step section on the schedule-focused home page", async () => {
@@ -169,7 +177,7 @@ describe("Student dashboard upcoming schedule", () => {
     });
 
     const html = renderToStaticMarkup(await StudentHomePage());
-    expect(html).toContain("Jadwal Mendatang");
+    expect(html).toContain("Kelas Berikutnya");
     expect(html).not.toContain("LANGKAH BERIKUTNYA");
     expect(html).not.toContain("Jelajahi Peta Petualangan");
     expect(html).not.toContain("Lanjutkan Topik: Kartu Digital");

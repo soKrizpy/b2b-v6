@@ -57,7 +57,7 @@ function query(table: string) {
   } else if (table === "student_modules") {
     data = { id: "assignment-1" };
   } else if (table === "modules") {
-    data = { id: mocks.moduleId, is_active: mocks.moduleActive };
+    data = { id: mocks.moduleId, title: mocks.moduleId === 11 ? "Begin to Scratch" : "Scratch Beginner — 16 Topik", is_active: mocks.moduleActive };
   } else if (table === "stage3_test_topic_release_events") {
     data = mocks.released
       ? [{ topic_id: 101, release_source: mocks.releaseSource, source_ref: mocks.releaseSource === "admin_release" ? "admin:student-a:101" : "tutor:meeting-1" }]
@@ -126,11 +126,6 @@ describe("getReleasedTopicWorkspace", () => {
     });
   });
 
-  it("resolves the release and enrollment gate for the legacy Begin to Scratch module too", async () => {
-    mocks.moduleId = 11;
-    await expect(getReleasedTopicWorkspace("student-a", 101)).resolves.toMatchObject({ topic: { id: 101 } });
-    expect(mocks.calls.find((entry) => entry.table === "student_modules")?.calls).toContainEqual(["eq", "module_id", 11]);
-  });
 
   it("allows the same released topic to be reopened repeatedly without changing saved progress", async () => {
     const firstVisit = await getReleasedTopicWorkspace("student-a", 101);

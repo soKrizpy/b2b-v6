@@ -185,7 +185,7 @@ export async function getBeginToScratchTopicList(studentId: string, moduleId = B
     attemptsByTopic.set(id, rows);
   }
   const result = {
-    module: module ?? { id: moduleId, title: "Begin to Scratch", level: null, is_active: false },
+    module: module ?? { id: moduleId, title: "Scratch Beginner", level: null, is_active: false },
     totalPublishedTopics: topicRows.length,
     topics: visibleTopics.map((topic) => {
       const topicId = Number(topic.id);
@@ -294,6 +294,10 @@ export async function getReleasedTopicWorkspace(studentId: string, topicId: numb
   });
   if (!topic) return null;
 
+  const { data: module, error: moduleError } = await admin.from("modules")
+    .select("title").eq("id", topic.module_id).maybeSingle();
+  if (moduleError) fail("Unable to load lesson module.");
+
   const content = (topic.lesson_content ?? {}) as Record<string, unknown>;
   const safeContent = sanitizeStudentLessonContent(content);
   const projectHistory = (projectSubmissions ?? []).map((row) => ({
@@ -307,6 +311,7 @@ export async function getReleasedTopicWorkspace(studentId: string, topicId: numb
     topic: {
       id: Number(topic.id),
       module_id: Number(topic.module_id),
+      module_title: String(module?.title ?? "Modul Pembelajaran"),
       title: String(topic.title),
       description: typeof topic.description === "string" ? topic.description : null,
       order_index: Number(topic.order_index),

@@ -1,4 +1,4 @@
-import { BEGIN_TO_SCRATCH_TOTAL_TOPICS } from "@/lib/constants/curriculum";
+import { SCRATCH_BEGINNER_TOTAL_TOPICS } from "@/lib/constants/curriculum";
 
 export type StudentDashboardTopic = {
   id: number;
@@ -120,13 +120,13 @@ export function getStudentNextStep(summary: StudentDashboardSummary): StudentNex
   }
 
   if (
-    summary.totalTopics >= BEGIN_TO_SCRATCH_TOTAL_TOPICS &&
-    summary.completedTopics >= BEGIN_TO_SCRATCH_TOTAL_TOPICS
+    summary.totalTopics >= SCRATCH_BEGINNER_TOTAL_TOPICS &&
+    summary.completedTopics >= SCRATCH_BEGINNER_TOTAL_TOPICS
   ) {
     return {
       eyebrow: "LANGKAH BERIKUTNYA · FINAL BOSS",
       title: "Tantangan Terakhir: Final Boss",
-      description: "Hebat! Seluruh 16 pulau Begin to Scratch sudah selesai. Saatnya menaklukkan Final Boss!",
+      description: "Hebat! Seluruh 16 topik Scratch Beginner sudah selesai. Saatnya menaklukkan Final Boss!",
       actionLabel: "Buka Final Boss",
       href: "/student/lessons/final-boss",
     };

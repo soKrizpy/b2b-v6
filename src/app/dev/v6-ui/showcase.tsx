@@ -21,13 +21,23 @@ export default function V6UiShowcase() {
 
   useEffect(() => {
     const previousTheme = document.documentElement.getAttribute("data-theme");
+    const previousMode = document.documentElement.getAttribute("data-mode");
+    const previousColorScheme = document.documentElement.style.colorScheme;
     document.documentElement.setAttribute("data-theme", theme);
+    document.documentElement.setAttribute("data-mode", theme);
+    document.documentElement.style.colorScheme = theme;
     return () => {
       if (previousTheme === null) {
         document.documentElement.removeAttribute("data-theme");
       } else {
         document.documentElement.setAttribute("data-theme", previousTheme);
       }
+      if (previousMode === null) {
+        document.documentElement.removeAttribute("data-mode");
+      } else {
+        document.documentElement.setAttribute("data-mode", previousMode);
+      }
+      document.documentElement.style.colorScheme = previousColorScheme;
     };
   }, [theme]);
 

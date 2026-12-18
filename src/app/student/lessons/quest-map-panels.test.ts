@@ -23,8 +23,8 @@ const topic = (id: number, state: StudentQuestNode["state"]): StudentQuestNode =
 
 const modules: StudentEnrolledModule[] = [
   {
-    id: "11",
-    title: "Begin to Scratch",
+    id: "29",
+    title: "Scratch Beginner",
     status: "active",
     completedCount: 1,
     totalTopics: 16,
@@ -57,12 +57,20 @@ describe("QuestMapPanel", () => {
 
     expect(html).toContain("quest-map-card-layout");
     expect(html).toContain("quest-topic-card-grid");
+    expect(html).toContain("quest-topic-card-footer");
+    expect(html).not.toContain("Pelajari materi, ikuti latihan, dan buat proyek untuk topik ini.");
+    expect(html).toContain("quest-topic-card-art");
+    expect(html).toContain("Pilih Misi");
+    expect(html).toContain("quest-topic-card-current");
+    expect(html).toContain("Jelajahi Semua Misi");
+    expect(html).not.toContain("<small>Scratch Beginner</small>");
+    expect(html).toContain("Ayo mulai");
     expect(html).not.toContain("Scratch Archipelago");
-    expect(html).toContain("Begin to Scratch");
-    expect(html).toContain("Python Dasar · Pause");
-    expect(html).toContain("value=\"11\" selected");
-    expect(html).toContain("id=\"quest-map-module-select\"");
-    expect(html).toContain("value=\"12\"");
+    expect(html).toContain("Scratch Beginner");
+    expect(html).toContain("Python Dasar · Dijeda");
+    expect(html).toContain('value="29" selected');
+    expect(html).toContain('id="quest-map-module-select"');
+    expect(html).toContain('value="12"');
   });
 
   it("shows a paused-state explanation and does not render navigable topic links", () => {
@@ -72,8 +80,8 @@ describe("QuestMapPanel", () => {
       finalBossUnlocked: false,
     }));
 
-    expect(html).toContain("Modul sedang dijeda");
-    expect(html).toContain("Topik dapat dilihat, tetapi belum bisa dibuka sampai Admin atau Tutor mengaktifkan kembali modul ini.");
+    expect(html).toContain("Petualangan sedang istirahat");
+    expect(html).toContain("Tutor atau Admin perlu mengaktifkan kembali modul ini sebelum kamu bisa melanjutkan.");
     expect(html).toContain("Variabel Python");
     expect(html).not.toContain('href="/student/lessons/201"');
   });
@@ -91,12 +99,13 @@ describe("QuestMapPanel", () => {
     }));
 
     expect(html).toContain('href="/student/lessons/1"');
-    expect(html).toContain('aria-label="Topik 1: Topik 1, Terbuka"');
+    expect(html).toContain('aria-label="Topik 1: Topik 1, Siap dimulai"');
     expect(html).toContain('aria-label="Topik 4: Topik 4, Terkunci" aria-disabled="true"');
     expect(html).toContain('href="/student/lessons/2"');
     expect(html).toContain('href="/student/lessons/3"');
     expect(html).not.toContain('href="/student/lessons/4"');
     expect(html).toContain("Terkunci");
+    expect(html).toContain("Menunggu tutor");
     expect(html).toContain("Sedang dikerjakan");
     expect(html).toContain("Selesai");
   });
@@ -113,10 +122,10 @@ describe("QuestMapPanel", () => {
       finalBossUnlocked: true,
     }));
 
-    expect(locked).toContain("Selesaikan seluruh 16 topik untuk membuka ujian akhir.");
+    expect(locked).toContain("Selesaikan semua 16 misi untuk membuka tantangan terakhir.");
     expect(locked).not.toContain('href="/student/lessons/final-boss"');
     expect(unlocked).toContain('href="/student/lessons/final-boss"');
-    expect(unlocked).toContain("Ujian akhir modul sudah terbuka.");
+    expect(unlocked).toContain("Keren! Tantangan terakhir sudah terbuka.");
   });
 
   it("shows an explicit empty state when the student has no module enrollment", () => {
@@ -126,8 +135,8 @@ describe("QuestMapPanel", () => {
       finalBossUnlocked: false,
     }));
 
-    expect(html).toContain("Belum ada modul");
-    expect(html).toContain("Admin menambahkan modul");
+    expect(html).toContain("Petualangan belum tersedia");
+    expect(html).toContain("Admin menyiapkannya");
   });
 });
 
@@ -137,13 +146,13 @@ describe("ModuleEnrollmentPanel", () => {
 
     expect(html).toContain("Modul Saya");
     expect(html).toContain("2 modul");
-    expect(html).toContain("Begin to Scratch");
+    expect(html).toContain("Scratch Beginner");
     expect(html).toContain("Python Dasar");
     expect(html).toContain("Aktif");
     expect(html).toContain("Pause");
-    expect(html).toContain("Progres Begin to Scratch");
-    expect(html).toContain("aria-expanded=\"false\"");
-    expect(html).toContain("aria-valuenow=\"6\"");
+    expect(html).toContain("Progres Scratch Beginner");
+    expect(html).toContain('aria-expanded="false"');
+    expect(html).toContain('aria-valuenow="6"');
   });
 
   it("shows a clear empty state when the student has no assigned modules", () => {

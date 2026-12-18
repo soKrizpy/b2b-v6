@@ -2,11 +2,13 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { getBeginToScratchTopicList } from "@/lib/lesson-engine/student";
+import { SCRATCH_BEGINNER_MODULE_ID } from "@/lib/constants/curriculum";
 import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { attachParentHubProjectReviews } from "@/lib/student/parent-hub";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import { logPerf } from "@/lib/perf-log";
+import { StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
 
 export const dynamic = "force-dynamic";
 
@@ -42,7 +44,7 @@ export default async function StudentParentHubPage() {
   const orderedModules = enrolledModules.slice().sort((a, b) => (a.status === b.status ? 0 : a.status === "active" ? -1 : 1));
   const moduleLists = orderedModules.length
     ? await Promise.all(orderedModules.map((module) => getBeginToScratchTopicList(user.id, Number(module.id))))
-    : [await getBeginToScratchTopicList(user.id)];
+    : [await getBeginToScratchTopicList(user.id, SCRATCH_BEGINNER_MODULE_ID)];
   const primaryModule = moduleLists.find((item) => item.topics.length > 0)?.module ?? moduleLists[0].module;
   const moduleTitle = moduleLists.filter((item) => item.topics.length > 0).length > 1
     ? moduleLists.filter((item) => item.topics.length > 0).map((item) => item.module.title).join(" · ")
@@ -145,202 +147,253 @@ export default async function StudentParentHubPage() {
     projectsByTopic.set(project.topic_id, rows);
   }
 
+  const completionPercent = data.topics.length
+    ? Math.round((completedTopicCount / data.topics.length) * 100)
+    : 0;
+
   return (
     <main className="page student-parent-hub">
-      <header style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
+      <header className="parent-hub-header">
         <div>
           <p className="mpin-eyebrow">BITS2BYTES · LAPORAN BELAJAR</p>
-          <h1 style={{ margin: "6px 0" }}>Ringkasan Belajar</h1>
-          <p style={{ opacity: .75 }}>Ringkasan ini hanya untuk dilihat dan bisa dibuka kembali kapan saja.</p>
+          <h1>Perkembangan Belajar</h1>
+          <p>Ringkasan perjalanan belajar, masukan Tutor, dan karya yang sudah dibuat.</p>
         </div>
       </header>
-      <section style={{ marginTop: 22, padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14 }}>
-        <h2 style={{ marginTop: 0 }}>{data.module.title}</h2>
-        <p>{data.topics.length} topik tersedia untuk dipelajari.</p>
-        <p style={{ marginBottom: 0 }}>Laporan ini hanya menampilkan data belajar dari akun siswa ini.</p>
-      </section>
-      <section aria-label="Ringkasan perkembangan" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(155px,1fr))", gap: 10, marginTop: 14 }}>
-        {[
-          ["Topik selesai", String(completedTopicCount)],
-          ["Menunggu laporan Tutor", String(waitingTutorCount)],
-          ["Proyek disetujui", String(approvedVersionCount)],
-          ["Proyek perlu revisi", String(revisionVersionCount)],
-        ].map(([label, value]) => (
-          <div key={label} style={{ padding: 14, border: "1px solid var(--border, #e5e7eb)", borderRadius: 12, background: "var(--card, #fff)" }}>
-            <small style={{ opacity: .7 }}>{label}</small>
-            <p style={{ margin: "5px 0 0", fontSize: 24, fontWeight: 700 }}>{value}</p>
+
+      <section className="parent-hub-overview" aria-label="Ringkasan belajar">
+        <div className="parent-hub-overview-copy">
+          <span className="parent-hub-overline">MODUL PEMBELAJARAN</span>
+          <h2>{data.module.title}</h2>
+          <p>{data.topics.length} topik dalam perjalanan belajar ini.</p>
+        </div>
+        <div className="parent-hub-completion">
+          <div className="parent-hub-completion-label">
+            <span>Topik selesai</span>
+            <strong>{completedTopicCount} <small>/ {data.topics.length}</small></strong>
           </div>
+          <div
+            className="parent-hub-progress-track"
+            role="progressbar"
+            aria-label="Progres penyelesaian topik"
+            aria-valuemin={0}
+            aria-valuemax={data.topics.length}
+            aria-valuenow={completedTopicCount}
+          >
+            <span style={{ width: completionPercent + "%" }} />
+          </div>
+          <small>{completionPercent}% dari seluruh topik telah selesai dievaluasi</small>
+        </div>
+      </section>
+
+      <section className="parent-hub-stats" aria-label="Ringkasan perkembangan">
+        {[
+          { label: "Topik selesai", value: String(completedTopicCount), note: "Evaluasi tuntas" },
+          { label: "Menunggu Tutor", value: String(waitingTutorCount), note: "Laporan sesi" },
+          { label: "Proyek disetujui", value: String(approvedVersionCount), note: "Versi proyek" },
+          { label: "Perlu revisi", value: String(revisionVersionCount), note: "Masukan Tutor" },
+        ].map((item) => (
+          <article className="parent-hub-stat" key={item.label}>
+            <span>{item.label}</span>
+            <strong>{item.value}</strong>
+            <small>{item.note}</small>
+          </article>
         ))}
       </section>
-      <section aria-label="Laporan Sesi Tutor" style={{ marginTop: 18 }}>
-        <h2>Laporan Sesi Tutor</h2>
+
+      <section className="parent-hub-section" aria-label="Laporan Sesi Tutor">
+        <div className="parent-hub-section-heading">
+          <div>
+            <p className="mpin-eyebrow">CATATAN PERKEMBANGAN</p>
+            <h2>Laporan Sesi Tutor</h2>
+            <p>Masukan Tutor setelah sesi belajar berlangsung.</p>
+          </div>
+          <span className="parent-hub-count">{submittedReports.length} laporan</span>
+        </div>
         {submittedReports.length === 0 ? (
-          <p style={{ opacity: .7 }}>Belum ada laporan sesi yang dikirim Tutor.</p>
+          <div className="studio-empty-state">
+            <StudioEmptyIllustration variant="reports" />
+            <p>Belum ada laporan sesi yang dikirim Tutor.</p>
+          </div>
         ) : (
-          <div style={{ display: "grid", gap: 12 }}>
+          <div className="parent-hub-report-list">
             {submittedReports.map((report) => {
               const evaluation = report.evaluation && typeof report.evaluation === "object"
                 ? report.evaluation as Record<string, unknown> : {};
               const reportTopic = typeof report.topic === "string" && report.topic.trim()
-                ? report.topic : `Materi #${report.topic_id}`;
+                ? report.topic : "Materi #" + report.topic_id;
               return (
-                <article key={String(report.id)} style={{ padding: 18, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14, background: "var(--card, #fff)" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+                <article className="parent-hub-report" key={String(report.id)}>
+                  <div className="parent-hub-report-heading">
                     <div>
-                      <p className="mpin-eyebrow" style={{ margin: 0 }}>SESI TUTOR · TERKIRIM</p>
-                      <h3 style={{ margin: "5px 0" }}>{reportTopic}</h3>
+                      <span className="parent-hub-overline">SESI TUTOR · TERKIRIM</span>
+                      <h3>{reportTopic}</h3>
                     </div>
-                    <small style={{ opacity: .7 }}>Dikirim {formatDate(String(report.submitted_at))}</small>
+                    <time>{formatDate(String(report.submitted_at))}</time>
                   </div>
                   {typeof report.taught_content === "string" && report.taught_content.trim() && (
-                    <p style={{ margin: "8px 0" }}>{report.taught_content}</p>
+                    <p className="parent-hub-report-content">{report.taught_content}</p>
                   )}
-                  <div style={{ display: "grid", gap: 6, marginTop: 12 }}>
-                    {([
-                      ["participation", "Keaktifan"],
-                      ["problem_solving", "Pemecahan Masalah"],
-                      ["understanding", "Pemahaman Materi"],
-                      ["creativity", "Kreativitas"],
-                      ["independence", "Kemandirian"],
-                    ] as const).map(([key, label]) => {
-                      const rawScore = evaluation[key];
-                      const score = typeof rawScore === "number" && Number.isFinite(rawScore) && rawScore >= 1 && rawScore <= 5
-                        ? Math.round(rawScore) : null;
-                      return (
-                        <div key={key} style={{ display: "flex", justifyContent: "space-between", gap: 12 }}>
-                          <span>{label}</span>
-                          {score === null ? <span style={{ opacity: .65 }}>Belum dinilai</span> : (
-                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "#D99A18", whiteSpace: "nowrap" }}>
-                              <span role="img" aria-label={`${score} dari 5 bintang`}>{"★".repeat(score)}{"☆".repeat(5 - score)}</span> <small>({score}/5)</small>
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                  <div style={{ marginTop: 12, paddingTop: 10, borderTop: "1px solid var(--border, #d1d5db)" }}>
+                  <div className="parent-hub-tutor-note">
                     <strong>Catatan Tutor</strong>
-                    <p style={{ margin: "6px 0 0", whiteSpace: "pre-wrap" }}>
-                      {typeof report.tutor_note === "string" && report.tutor_note.trim()
-                        ? report.tutor_note : "Tidak ada catatan tertulis."}
-                    </p>
+                    <p>{typeof report.tutor_note === "string" && report.tutor_note.trim()
+                      ? report.tutor_note : "Tidak ada catatan tertulis."}</p>
                   </div>
+                  <details className="parent-hub-disclosure">
+                    <summary>Lihat penilaian kompetensi</summary>
+                    <div className="parent-hub-rating-list">
+                      {([
+                        ["participation", "Keaktifan"],
+                        ["problem_solving", "Pemecahan Masalah"],
+                        ["understanding", "Pemahaman Materi"],
+                        ["creativity", "Kreativitas"],
+                        ["independence", "Kemandirian"],
+                      ] as const).map(([key, label]) => {
+                        const rawScore = evaluation[key];
+                        const score = typeof rawScore === "number" && Number.isFinite(rawScore) && rawScore >= 1 && rawScore <= 5
+                          ? Math.round(rawScore) : null;
+                        return (
+                          <div className="parent-hub-rating-row" key={key}>
+                            <span>{label}</span>
+                            {score === null ? <span className="parent-hub-muted">Belum dinilai</span> : (
+                              <span className="parent-hub-stars" aria-label={score + " dari 5 bintang"}>
+                                {"★".repeat(score)}{"☆".repeat(5 - score)} <small>({score}/5)</small>
+                              </span>
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </details>
                 </article>
               );
             })}
           </div>
         )}
       </section>
-      {data.topics.length === 0 ? (
-        <section style={{ marginTop: 16, padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14 }}>
-          Belum ada topik yang tersedia untuk siswa ini.
-        </section>
-      ) : (
-        <section style={{ display: "grid", gap: 12, marginTop: 16 }}>
-          {data.topics.map((topic) => {
-            const topicProjects = projectsByTopic.get(Number(topic.id)) ?? [];
-            const evaluation = topic.tutorEvaluation as Record<string, unknown> | null;
-            return (
-              <article key={topic.id} style={{ padding: 18, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14, background: "var(--card, #fff)" }}>
-                <p className="mpin-eyebrow">TOPIK {topic.order_index}</p>
-                <h2 style={{ margin: "5px 0 12px" }}>{topic.title}</h2>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(150px,1fr))", gap: 12 }}>
-                  <div>
-                    <small style={{ opacity: .65 }}>PROGRES</small>
-                    <p style={{ margin: "4px 0" }}>{topic.stageCount}/6 tahap · {topic.status}</p>
-                  </div>
-                  <div>
-                    <small style={{ opacity: .65 }}>PROYEK</small>
-                    <p style={{ margin: "4px 0" }}>{topic.hasSubmission ? "Sudah dikumpulkan" : "Belum dikumpulkan"}</p>
-                  </div>
-                  <div>
-                    <small style={{ opacity: .65 }}>LAPORAN TUTOR</small>
-                    <p style={{ margin: "4px 0" }}>{topic.reportStatus === "submitted" ? "Sudah dikirim" : topic.hasSubmission ? "Menunggu laporan Tutor" : "Belum ada laporan"}</p>
-                  </div>
-                  <div>
-                    <small style={{ opacity: .65 }}>NILAI TERBAIK QUIZ</small>
-                    <p style={{ margin: "4px 0", fontSize: 20, fontWeight: 700 }}>{topic.bestScore === null ? "Belum dinilai" : `${topic.bestScore}/100`}</p>
-                    <small style={{ opacity: .65 }}>{topic.attemptCount}/2 kesempatan digunakan</small>
-                  </div>
-                </div>
 
-                {(topic.reportStatus === "submitted" && (topic.tutorNote || evaluation)) && (
-                  <section style={{ marginTop: 14, padding: 14, borderRadius: 12, background: "var(--muted, #f3f4f6)" }}>
-                    <h3 style={{ margin: "0 0 10px" }}>Penilaian Tutor</h3>
-                    {([
-                      ["participation", "Keaktifan"],
-                      ["problem_solving", "Pemecahan Masalah"],
-                      ["understanding", "Pemahaman Materi"],
-                      ["creativity", "Kreativitas"],
-                      ["independence", "Kemandirian"],
-                    ] as const).map(([key, label]) => {
-                      const rawScore = evaluation?.[key];
-                      const score = typeof rawScore === "number" && Number.isFinite(rawScore) && rawScore >= 1 && rawScore <= 5
-                        ? Math.round(rawScore) : null;
-                      return (
-                        <div key={key} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "4px 0" }}>
-                          <span>{label}</span>
-                          {score === null ? <span style={{ opacity: .65 }}>Belum dinilai</span> : (
-                            <span aria-label={`${score} dari 5 bintang`} style={{ color: "#D99A18", whiteSpace: "nowrap" }}>
-                              <span role="img" aria-label={`${score} dari 5 bintang`}>{"★".repeat(score)}{"☆".repeat(5 - score)}</span> <small>({score}/5)</small>
-                            </span>
-                          )}
-                        </div>
-                      );
-                    })}
-                    <div style={{ marginTop: 10, paddingTop: 10, borderTop: "1px solid var(--border, #d1d5db)" }}>
-                      <strong>Catatan Tutor</strong>
-                      <p style={{ margin: "6px 0 0", whiteSpace: "pre-wrap" }}>{topic.tutorNote || "Belum ada catatan tertulis dari Tutor."}</p>
+      <section className="parent-hub-section parent-hub-topics" aria-label="Perkembangan per topik">
+        <div className="parent-hub-section-heading">
+          <div>
+            <p className="mpin-eyebrow">JEJAK PEMBELAJARAN</p>
+            <h2>Perkembangan per Topik</h2>
+            <p>Pilih topik untuk melihat progres, hasil kuis, dan riwayat proyek.</p>
+          </div>
+          <span className="parent-hub-count">{data.topics.length} topik</span>
+        </div>
+        {data.topics.length === 0 ? (
+          <div className="studio-empty-state">
+            <StudioEmptyIllustration variant="modules" />
+            <p>Belum ada topik yang tersedia untuk siswa ini.</p>
+          </div>
+        ) : (
+          <div className="parent-hub-topic-list">
+            {data.topics.map((topic) => {
+              const topicProjects = projectsByTopic.get(Number(topic.id)) ?? [];
+              const evaluation = topic.tutorEvaluation as Record<string, unknown> | null;
+              return (
+                <article className="parent-hub-topic" key={topic.id}>
+                  <div className="parent-hub-topic-main">
+                    <span className="parent-hub-topic-number">TOPIK {topic.order_index + 1}</span>
+                    <div className="parent-hub-topic-title">
+                      <h3>{topic.title}</h3>
+                      <span>{topic.status}</span>
                     </div>
-                  </section>
-                )}
-
-                {topic.attemptHistory.length > 0 && (
-                  <div style={{ marginTop: 12 }}>
-                    <strong style={{ fontSize: 13 }}>Riwayat Kuis</strong>
-                    <ul style={{ margin: "6px 0" }}>
-                      {topic.attemptHistory.map((attempt) => (
-                        <li key={attempt.attemptNumber}>Percobaan {attempt.attemptNumber}: {attempt.score}/100</li>
-                      ))}
-                    </ul>
-                    {topic.attemptCount === 1 && <small style={{ opacity: .7 }}>Nilai di atas adalah nilai terbaik sementara.</small>}
+                    <div className="parent-hub-topic-quick">
+                      <div><small>TAHAP</small><strong>{topic.stageCount}/6</strong></div>
+                      <div><small>NILAI TERBAIK</small><strong>{topic.bestScore === null ? "—" : topic.bestScore + "/100"}</strong></div>
+                      <div><small>PROYEK</small><strong>{topic.hasSubmission ? "Terkumpul" : "Belum ada"}</strong></div>
+                    </div>
                   </div>
-                )}
+                  <details className="parent-hub-disclosure parent-hub-topic-details">
+                    <summary>Lihat detail topik</summary>
+                    <div className="parent-hub-topic-detail-body">
+                      <div className="parent-hub-detail-grid">
+                        <div><small>PROGRES BELAJAR</small><p>{topic.stageCount} dari 6 tahap · {topic.status}</p></div>
+                        <div><small>LAPORAN TUTOR</small><p>{topic.reportStatus === "submitted" ? "Sudah dikirim" : topic.hasSubmission ? "Menunggu laporan Tutor" : "Belum ada laporan"}</p></div>
+                        <div><small>KESEMPATAN KUIS</small><p>{topic.attemptCount} dari 2 kesempatan digunakan</p></div>
+                      </div>
 
-                <section style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid var(--border, #e5e7eb)" }}>
-                  <h3 style={{ margin: "0 0 8px" }}>Riwayat Proyek</h3>
-                  {topicProjects.length === 0 ? <p style={{ margin: 0, opacity: .7 }}>Belum ada riwayat proyek yang tercatat.</p> : (
-                    <div style={{ display: "grid", gap: 10 }}>
-                      {topicProjects.map((project) => (
-                        <div key={project.id} style={{ padding: 12, border: "1px solid var(--border, #e5e7eb)", borderRadius: 10 }}>
-                          <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-                            <strong>Versi {project.version}</strong>
-                            <small style={{ opacity: .7 }}>Dikirim {formatDate(project.submitted_at)}</small>
+                      {topic.reportStatus === "submitted" && (topic.tutorNote || evaluation) && (
+                        <section className="parent-hub-topic-feedback">
+                          <h4>Penilaian Tutor</h4>
+                          {([
+                            ["participation", "Keaktifan"],
+                            ["problem_solving", "Pemecahan Masalah"],
+                            ["understanding", "Pemahaman Materi"],
+                            ["creativity", "Kreativitas"],
+                            ["independence", "Kemandirian"],
+                          ] as const).map(([key, label]) => {
+                            const rawScore = evaluation?.[key];
+                            const score = typeof rawScore === "number" && Number.isFinite(rawScore) && rawScore >= 1 && rawScore <= 5
+                              ? Math.round(rawScore) : null;
+                            return (
+                              <div className="parent-hub-rating-row" key={key}>
+                                <span>{label}</span>
+                                {score === null ? <span className="parent-hub-muted">Belum dinilai</span> : (
+                                  <span className="parent-hub-stars" aria-label={score + " dari 5 bintang"}>
+                                    {"★".repeat(score)}{"☆".repeat(5 - score)} <small>({score}/5)</small>
+                                  </span>
+                                )}
+                              </div>
+                            );
+                          })}
+                          <div className="parent-hub-topic-note">
+                            <strong>Catatan Tutor</strong>
+                            <p>{topic.tutorNote || "Belum ada catatan tertulis dari Tutor."}</p>
                           </div>
-                          {project.submission_note && <p style={{ margin: "8px 0" }}>{project.submission_note}</p>}
-                          {safeHttpUrl(project.submission_url) && (
-                            <p style={{ margin: "6px 0" }}>
-                              <a href={safeHttpUrl(project.submission_url)!} target="_blank" rel="noreferrer">Buka hasil proyek</a>
-                            </p>
-                          )}
-                          {project.review ? (
-                            <div style={{ marginTop: 8 }}>
-                              <strong>{project.review.decision === "approved" ? "Disetujui Tutor" : "Perlu revisi"}</strong>
-                              <p style={{ margin: "4px 0" }}>{project.review.feedback}</p>
-                              <small style={{ opacity: .7 }}>Ditinjau {formatDate(project.review.reviewed_at)}</small>
-                            </div>
-                          ) : <p style={{ margin: "8px 0 0", opacity: .7 }}>Menunggu penilaian Tutor.</p>}
+                        </section>
+                      )}
+
+                      {topic.attemptHistory.length > 0 && (
+                        <div className="parent-hub-topic-history">
+                          <h4>Riwayat Kuis</h4>
+                          <ul>
+                            {topic.attemptHistory.map((attempt) => (
+                              <li key={attempt.attemptNumber}>Percobaan {attempt.attemptNumber}: {attempt.score}/100</li>
+                            ))}
+                          </ul>
+                          {topic.attemptCount === 1 && <small>Nilai di atas adalah nilai terbaik sementara.</small>}
                         </div>
-                      ))}
+                      )}
+
+                      <div className="parent-hub-topic-history">
+                        <h4>Riwayat Proyek</h4>
+                        {topicProjects.length === 0 ? (
+                          <p>Belum ada riwayat proyek yang tercatat.</p>
+                        ) : (
+                          <div className="parent-hub-project-list">
+                            {topicProjects.map((project) => (
+                              <article className="parent-hub-project" key={project.id}>
+                                <div className="parent-hub-project-heading">
+                                  <strong>Versi {project.version}</strong>
+                                  <time>{formatDate(project.submitted_at)}</time>
+                                </div>
+                                {project.submission_note && <p>{project.submission_note}</p>}
+                                {safeHttpUrl(project.submission_url) && (
+                                  <a href={safeHttpUrl(project.submission_url)!} target="_blank" rel="noreferrer">Buka hasil proyek</a>
+                                )}
+                                {project.review ? (
+                                  <div className="parent-hub-project-review">
+                                    <strong>{project.review.decision === "approved" ? "Disetujui Tutor" : "Perlu revisi"}</strong>
+                                    <p>{project.review.feedback}</p>
+                                    <small>Ditinjau {formatDate(project.review.reviewed_at)}</small>
+                                  </div>
+                                ) : <p className="parent-hub-muted">Menunggu penilaian Tutor.</p>}
+                              </article>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                      <Link className="parent-hub-reopen-link" href={"/student/lessons/" + topic.id}>Buka kembali materi</Link>
                     </div>
-                  )}
-                </section>
-                <Link href={`/student/lessons/${topic.id}`} style={{ display: "inline-block", marginTop: 12 }}>Buka kembali materi</Link>
-              </article>
-            );
-          })}
-        </section>
-      )}
+                  </details>
+                </article>
+              );
+            })}
+          </div>
+        )}
+      </section>
     </main>
   );
 }

@@ -43,7 +43,7 @@ beforeEach(() => {
   mocks.requireStudent.mockResolvedValue({ user: { id: "student-session-id" } });
   mocks.getStudentEnrolledModules.mockResolvedValue([]);
   mocks.getBeginToScratchTopicList.mockResolvedValue({
-    module: { id: 11, title: "Begin to Scratch" },
+    module: { id: 29, title: "Scratch Beginner" },
     topics: [{ id: 101, title: "Topik 1", order_index: 1, status: "Belum dimulai", stageCount: 0,
       hasSubmission: false, reportStatus: "pending", bestScore: null, attemptCount: 0,
       attemptHistory: [], tutorEvaluation: null, tutorNote: null }],
@@ -72,7 +72,7 @@ describe("Student Parent Hub server boundary", () => {
     await expect(
       pageWithSpoofedParams({ searchParams: Promise.resolve({ studentId: "student-b-id", id: "student-b-id" }) })
     ).resolves.toBeTruthy();
-    expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-session-id");
+    expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-session-id", 29);
     expect(mocks.getBeginToScratchTopicList).not.toHaveBeenCalledWith("student-b-id");
     expect(mocks.from).toHaveBeenNthCalledWith(1, "stage3_test_session_reports");
     expect(mocks.reportsQuery.select).toHaveBeenCalledWith("id,meeting_id,topic_id,taught_content,evaluation,tutor_note,submitted_at,status,topics(title)");
@@ -89,7 +89,7 @@ describe("Student Parent Hub server boundary", () => {
 
   it("shows Belum dinilai for empty scores, best quiz score over latest attempt, and allows http/https links only", async () => {
     mocks.getBeginToScratchTopicList.mockResolvedValue({
-      module: { id: 11, title: "Begin to Scratch" },
+      module: { id: 29, title: "Scratch Beginner" },
       topics: [
         {
           id: 101,
@@ -165,7 +165,7 @@ describe("Student Parent Hub server boundary", () => {
 
   it("does not issue project-history queries when no released topics exist", async () => {
     mocks.getBeginToScratchTopicList.mockResolvedValue({
-      module: { id: 11, title: "Begin to Scratch" }, topics: [],
+      module: { id: 29, title: "Scratch Beginner" }, topics: [],
     });
     await expect(StudentParentHubPage()).resolves.toBeTruthy();
     expect(mocks.createSupabaseAdminClient).toHaveBeenCalled();
@@ -174,7 +174,7 @@ describe("Student Parent Hub server boundary", () => {
   });
 
   it("shows submitted tutor reports even when their topic is not released in the Quest Map", async () => {
-    mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 11, title: "Begin to Scratch" }, topics: [] });
+    mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 29, title: "Scratch Beginner" }, topics: [] });
     mocks.reportsQuery = query({ data: [{
       id: "report-joni", meeting_id: 589, topic_id: 28,
       topics: { title: "Mengenal Scratch dan Area Kerja" }, taught_content: "Mengenal area kerja Scratch",
@@ -202,10 +202,10 @@ describe("Student Parent Hub server boundary", () => {
 
   it("loads released topics across enrolled non-default modules", async () => {
     mocks.getStudentEnrolledModules.mockResolvedValue([
-      { id: "29", title: "Python Dasar", status: "active", completedCount: 0, totalTopics: 1, progressPercent: 0, topics: [] },
+      { id: "12", title: "Python Dasar", status: "active", completedCount: 0, totalTopics: 1, progressPercent: 0, topics: [] },
     ]);
     mocks.getBeginToScratchTopicList.mockResolvedValue({
-      module: { id: 29, title: "Python Dasar" },
+      module: { id: 12, title: "Python Dasar" },
       topics: [{
         id: 201, title: "Variabel Python", order_index: 1, status: "Belum dimulai", stageCount: 0,
         hasSubmission: false, reportStatus: "pending", bestScore: null, attemptCount: 0,
@@ -213,7 +213,7 @@ describe("Student Parent Hub server boundary", () => {
       }],
     });
     const html = renderToStaticMarkup(await StudentParentHubPage());
-    expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-session-id", 29);
+    expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-session-id", 12);
     expect(html).toContain("Python Dasar");
     expect(html).toContain("Variabel Python");
   });

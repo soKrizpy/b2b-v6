@@ -43,17 +43,18 @@ html[data-theme="light"] {
 
   /* Light mode — Blue primary, Teal secondary, Gold achievement */
   --v6-color-bg:#F6F8F5; --v6-color-surface:#FFFFFF; --v6-color-surface-muted:#EEF3EC;
-  --v6-color-text:#18211D; --v6-color-text-muted:#66736C;
+  --v6-color-text:#18211D; --v6-color-text-muted:#5E6B64;
   --v6-color-border:#DCE4DE; --v6-color-border-strong:#C5D1C8; --v6-color-focus-ring:#1677E8;
-  --v6-color-primary:#1677E8; --v6-color-primary-hover:#0F5FC4; --v6-color-primary-active:#124EA3;
+  --v6-color-primary:#1677E8; --v6-color-primary-btn:#1573E2; --v6-color-primary-hover:#0F5FC4; --v6-color-primary-active:#124EA3;
   --v6-color-on-primary:#FFFFFF; --v6-color-primary-soft:#E8F1FF; --v6-color-primary-text:#125FC0;
   --v6-color-secondary:#087F78; --v6-color-secondary-hover:#06665F; --v6-color-secondary-active:#075E59;
   --v6-color-on-secondary:#FFFFFF; --v6-color-secondary-soft:#D9F3EF; --v6-color-secondary-text:#075E59;
-  --v6-color-success:#15803D; --v6-color-on-success:#FFFFFF; --v6-color-success-soft:#DCFCE7;
-  --v6-color-success-border:#86EFAC; --v6-color-success-text:#14532D;
+  --v6-color-accent-lime:#B7E432; --v6-color-accent-lime-strong:#6B8E0B; --v6-color-accent-lime-soft:#F2F8D8; --v6-color-accent-lime-text:#49610B;
+  --v6-color-success:#6B8E0B; --v6-color-on-success:#FFFFFF; --v6-color-success-soft:#F2F8D8;
+  --v6-color-success-border:#C8E27A; --v6-color-success-text:#49610B;
   --v6-color-encourage:#A77B13; --v6-color-on-encourage:#18211D; --v6-color-encourage-soft:#FFF3D2;
   --v6-color-encourage-border:#E6C878; --v6-color-encourage-text:#75540A;
-  --v6-color-star-filled:#A77B13; --v6-color-star-empty:#929D96;
+  --v6-color-star-filled:#6B8E0B; --v6-color-star-empty:#73827A;
 }
 
 html[data-theme="dark"] {
@@ -62,19 +63,20 @@ html[data-theme="dark"] {
   --v6-shadow-md: 0 10px 26px rgba(2, 6, 23, 0.45);
   --v6-shadow-lg: 0 16px 38px rgba(2, 6, 23, 0.55);
 
-  /* Dark mode — Graphite canvas, Lime primary, Teal secondary, Gold achievement */
-  --v6-color-bg:#070A09; --v6-color-surface:#10161A; --v6-color-surface-muted:#1A2220;
-  --v6-color-text:#F5F7F6; --v6-color-text-muted:#9AA7A2;
-  --v6-color-border:rgba(195,207,233,.16); --v6-color-border-strong:rgba(195,207,233,.28); --v6-color-focus-ring:#B7E432;
-  --v6-color-primary:#B7E432; --v6-color-primary-hover:#D4F56A; --v6-color-primary-active:#A3CB24;
-  --v6-color-on-primary:#0A0F0C; --v6-color-primary-soft:rgba(183,228,50,.12); --v6-color-primary-text:#B7E432;
-  --v6-color-secondary:#31D3C4; --v6-color-secondary-hover:#6EE7DC; --v6-color-secondary-active:#22B8AA;
-  --v6-color-on-secondary:#070A09; --v6-color-secondary-soft:rgba(49,211,196,.12); --v6-color-secondary-text:#6EE7DC;
-  --v6-color-success:#A7E6C0; --v6-color-on-success:#070A09; --v6-color-success-soft:#183A2C;
-  --v6-color-success-border:#397B5B; --v6-color-success-text:#C9F3D8;
+  /* Dark mode — deep violet surfaces, violet primary, lime reserved for micro-accents */
+  --v6-color-bg:#120E1F; --v6-color-surface:#1B1530; --v6-color-surface-muted:#29213F;
+  --v6-color-text:#F7F3FF; --v6-color-text-muted:#C2B8D6;
+  --v6-color-border:rgba(196,165,253,.20); --v6-color-border-strong:rgba(196,165,253,.34); --v6-color-focus-ring:#C4B5FD;
+  --v6-color-primary:#A78BFA; --v6-color-primary-btn:#A78BFA; --v6-color-primary-hover:#C4B5FD; --v6-color-primary-active:#9169E8;
+  --v6-color-on-primary:#171022; --v6-color-primary-soft:rgba(167,139,250,.16); --v6-color-primary-text:#D8C2FF;
+  --v6-color-secondary:#C4A5FD; --v6-color-secondary-hover:#D8C2FF; --v6-color-secondary-active:#A78BFA;
+  --v6-color-on-secondary:#171022; --v6-color-secondary-soft:rgba(196,165,253,.14); --v6-color-secondary-text:#D8C2FF;
+  --v6-color-accent-lime:#B7E432; --v6-color-accent-lime-strong:#B7E432; --v6-color-accent-lime-soft:rgba(183,228,50,.14); --v6-color-accent-lime-text:#D9F99D;
+  --v6-color-success:#B7E432; --v6-color-on-success:#171022; --v6-color-success-soft:rgba(183,228,50,.14);
+  --v6-color-success-border:rgba(183,228,50,.36); --v6-color-success-text:#D9F99D;
   --v6-color-encourage:#DEBA4A; --v6-color-on-encourage:#070A09; --v6-color-encourage-soft:rgba(222,186,74,.12);
   --v6-color-encourage-border:#A98516; --v6-color-encourage-text:#F0D27A;
-  --v6-color-star-filled:#DEBA4A; --v6-color-star-empty:#64716C;
+  --v6-color-star-filled:#D9F99D; --v6-color-star-empty:#6E7D75;
 }
 
 .v6-scope {
@@ -140,7 +142,7 @@ html[data-theme="dark"] {
 }
 
 .v6-btn--primary {
-  background-color: var(--v6-color-primary);
+  background-color: var(--v6-color-primary-btn, var(--v6-color-primary));
   color: var(--v6-color-on-primary);
   box-shadow: var(--v6-shadow-sm);
 }
@@ -321,7 +323,7 @@ html[data-theme="dark"] {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background-color: var(--v6-color-primary);
+  background-color: var(--v6-color-accent-lime-strong, var(--v6-color-primary));
   transition: width var(--v6-transition-base);
 }
 

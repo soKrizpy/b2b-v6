@@ -14,7 +14,7 @@ vi.mock("@/lib/lesson-engine/quest-map", () => ({
   getStudentQuestMap: mocks.getStudentQuestMap,
 }));
 vi.mock("@/lib/lesson-engine/student", () => ({
-  BEGIN_TO_SCRATCH_MODULE_ID: 11,
+  BEGIN_TO_SCRATCH_MODULE_ID: 29,
 }));
 
 import { getStudentFinalBoss } from "./final-boss";
@@ -39,7 +39,7 @@ function query(table: string) {
     };
   }
   const response = table === "module_assessments"
-    ? { data: { id: 2, title: "Ujian Begin to Scratch" }, error: null }
+    ? { data: { id: 2, title: "Ujian Modul Scratch Beginner" }, error: null }
     : table === "module_assessment_questions"
       ? { data: questionRows, error: null }
       : { data: [{ attempt_number: 1, score: 80, best_score: 80, total_questions: 20, correct_count: 16, submitted_at: "2026-12-08T10:00:00.000Z" }], error: null };
@@ -79,7 +79,7 @@ describe("getStudentFinalBoss", () => {
     })]);
     expect(mocks.getStudentQuestMap).toHaveBeenCalledWith("student-a");
     expect(mocks.queries.find((entry) => entry.table === "module_assessments")?.calls).toContainEqual([
-      "eq", "module_id", 11,
+      "eq", "module_id", 29,
     ]);
     expect(mocks.queries.find((entry) => entry.table === "module_assessment_attempts")?.calls).toEqual(expect.arrayContaining([
       ["eq", "student_id", "student-a"],

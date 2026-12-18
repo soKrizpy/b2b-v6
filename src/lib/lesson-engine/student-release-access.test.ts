@@ -43,7 +43,7 @@ function setup(options: {
   mocks.responses = {
     topics: { data: [{ id: 101 }, { id: 102 }], error: options.errorTable === "topics" ? new Error("read failed") : null },
     student_modules: { data: options.assignment === undefined ? { id: "assignment-1" } : options.assignment, error: options.errorTable === "student_modules" ? new Error("read failed") : null },
-    modules: { data: { id: 11, is_active: options.moduleActive ?? true }, error: options.errorTable === "modules" ? new Error("read failed") : null },
+    modules: { data: { id: 29, is_active: options.moduleActive ?? true }, error: options.errorTable === "modules" ? new Error("read failed") : null },
     stage3_test_topic_release_events: { data: options.releases ?? [{ topic_id: 101, release_source: "meeting", source_ref: "tutor:meeting-1" }], error: options.errorTable === "stage3_test_topic_release_events" ? new Error("read failed") : null },
   };
   mocks.createSupabaseAdminClient.mockReturnValue({ from: mocks.from });
@@ -61,13 +61,13 @@ describe("getReleasedBeginToScratchTopicIds", () => {
 
     expect(released).toEqual([101]);
     expect(mocks.queries.find((entry) => entry.table === "topics")?.calls).toEqual(expect.arrayContaining([
-      ["eq", "module_id", 11],
+      ["eq", "module_id", 29],
       ["eq", "status", "published"],
       ["not", "published_at", "is", null],
     ]));
     expect(mocks.queries.find((entry) => entry.table === "student_modules")?.calls).toEqual(expect.arrayContaining([
       ["eq", "student_id", "student-a"],
-      ["eq", "module_id", 11],
+      ["eq", "module_id", 29],
       ["eq", "status", "active"],
     ]));
     expect(mocks.queries.find((entry) => entry.table === "stage3_test_topic_release_events")?.calls).toEqual(expect.arrayContaining([

@@ -1,7 +1,7 @@
 import "server-only";
 
 import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
+import { SCRATCH_BEGINNER_MODULE_ID } from "@/lib/constants/curriculum";
 import { canUnlockFinalBoss, type QuestNodeState } from "@/lib/lesson-engine/quest-map-state";
 
 export type StudentQuestNode = {
@@ -30,7 +30,7 @@ export async function getStudentQuestMap(studentId: string, moduleId?: number) {
     stageCount: 0,
   }));
   const activeModule = selected?.status === "active";
-  const finalBossUnlocked = activeModule && Number(selected?.id) === BEGIN_TO_SCRATCH_MODULE_ID
+  const finalBossUnlocked = activeModule && Number(selected?.id) === SCRATCH_BEGINNER_MODULE_ID
     && canUnlockFinalBoss(nodes.map((node) => node.state));
   return {
     module: selected ? { id: Number(selected.id), title: selected.title, is_active: selected.status === "active" } : null,

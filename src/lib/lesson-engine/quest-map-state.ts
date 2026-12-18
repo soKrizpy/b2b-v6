@@ -1,4 +1,4 @@
-import { BEGIN_TO_SCRATCH_TOTAL_TOPICS } from "@/lib/constants/curriculum";
+import { SCRATCH_BEGINNER_TOTAL_TOPICS } from "@/lib/constants/curriculum";
 
 export type QuestNodeState = "locked" | "available" | "in_progress" | "completed";
 
@@ -16,7 +16,7 @@ export function resolveQuestNodeState(input: {
 
 export function canUnlockFinalBoss(
   states: QuestNodeState[],
-  expectedTopics = BEGIN_TO_SCRATCH_TOTAL_TOPICS,
+  expectedTopics = SCRATCH_BEGINNER_TOTAL_TOPICS,
 ): boolean {
   return states.length === expectedTopics && states.every((state) => state === "completed");
 }

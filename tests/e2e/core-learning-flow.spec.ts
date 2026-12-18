@@ -104,22 +104,24 @@ async function assertStudentHeroColors(page: Page, mode: "light" | "dark") {
 
   if (mode === "light") {
     expect(styles.hero, "Light hero must be solid blue").toBe("rgb(59, 130, 246)");
+    expect(styles.heroImage).toBe("none");
     expect(styles.title).toBe("rgb(255, 255, 255)");
     expect(styles.progress).toBe("rgba(15, 23, 42, 0.16)");
     expect(styles.progressLabel).toBe("rgb(255, 255, 255)");
     expect(styles.progressDetail).toBe("rgb(255, 255, 255)");
     expect(styles.track).toBe("rgba(255, 255, 255, 0.24)");
-    expect(styles.fill).toBe("rgb(255, 255, 255)");
   } else {
-    expect(styles.hero, "Dark hero must be solid lime").toBe("rgb(132, 204, 22)");
-    expect(styles.title).toBe("rgb(23, 32, 51)");
-    expect(styles.progress).toBe("rgba(15, 23, 42, 0.1)");
-    expect(styles.progressLabel).toBe("rgb(23, 32, 51)");
-    expect(styles.progressDetail).toBe("rgb(23, 32, 51)");
-    expect(styles.track).toBe("rgba(54, 83, 20, 0.2)");
-    expect(styles.fill).toBe("rgb(54, 83, 20)");
+    expect(styles.hero, "Dark hero base color must be violet").toBe("rgb(109, 40, 217)");
+    expect(styles.heroImage, "Dark hero must use the approved violet gradient").toContain("linear-gradient");
+    expect(styles.heroImage).toContain("rgb(124, 58, 237)");
+    expect(styles.heroImage).toContain("rgb(91, 33, 182)");
+    expect(styles.title).toBe("rgb(255, 255, 255)");
+    expect(styles.progress).toBe("rgba(31, 16, 65, 0.3)");
+    expect(styles.progressLabel).toBe("rgb(255, 255, 255)");
+    expect(styles.progressDetail).toBe("rgb(255, 255, 255)");
+    expect(styles.track).toBe("rgba(255, 255, 255, 0.22)");
   }
-  expect(styles.heroImage, "Hero must not retain a legacy gradient").toBe("none");
+  expect(styles.fill, "Student hero progress fill must use the approved light-lime accent in both modes").toBe("rgb(217, 249, 157)");
 }
 
 async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, pageName: string) {
@@ -202,6 +204,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     const preflightJoniCard = page
       .locator(".tutor-report-target")
       .filter({ has: page.locator("h2").filter({ hasText: /\bJoni\b/i }) })
+      .filter({ has: page.locator('a[href^="/tutor/reports/"]') })
       .first();
     await expect(preflightJoniCard, "Tutor harus menemukan jadwal/topik aktif milik Joni sebelum E2E belajar").toBeVisible();
     const preflightReportLink = preflightJoniCard.getByRole("link", { name: /Buka Laporan|Lihat \/ Edit Laporan/ });
@@ -306,7 +309,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     // 2. Dokumentasikan Quest Map Joni, lalu pilih topik aktif untuk alur belajar.
     await page.goto("/student/lessons");
-    await expect(page.getByRole("heading", { level: 1, name: "Quest Map" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1, name: "Petualangan Coding" })).toBeVisible();
     await captureResponsiveScreenshots(page, testInfo, "student-quest-map");
 
     // Quest Map must expose the exact topic just released by Admin.
@@ -326,20 +329,11 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       const submissionFormHeading = page.getByRole("heading", { name: "Kirim Tugas Utama" });
       if (await submissionFormHeading.isVisible()) break;
 
-      const checkInputs = page.getByPlaceholder("Ketik jawabanmu dengan bahasamu sendiri di sini...");
-      const checkCount = await checkInputs.count();
-      if (checkCount > 0) {
-        for (let idx = 0; idx < checkCount; idx += 1) {
-          const input = checkInputs.nth(idx);
-          const current = (await input.inputValue()).trim();
-          if (!current) await input.fill(`Jawaban pemahaman uji E2E nomor ${idx + 1}.`);
-        }
-        const revealButtons = page.getByRole("button", { name: "Lihat panduan jawaban" });
-        const revealCount = await revealButtons.count();
-        for (let idx = 0; idx < revealCount; idx += 1) {
-          const btn = revealButtons.nth(idx);
-          if (await btn.isEnabled()) await btn.click();
-        }
+      const checkOptions = page.getByRole("radio");
+      if (await checkOptions.count()) {
+        const selectedOption = page.getByRole("radio", { checked: true });
+        if (!(await selectedOption.count())) await checkOptions.first().check();
+        await expect(page.getByRole("status").filter({ hasText: /jawabanmu tepat|belum tepat/i })).toBeVisible();
       }
 
       const skipChallengeButton = page.getByRole("button", { name: "Lewati tantangan" });
@@ -376,12 +370,15 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // 5. Tutor login dan screenshot dashboard. Semua tindakan laporan wajib memilih kartu Joni.
     await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
+    await expect(page.getByRole("heading", { level: 2, name: "Jadwal kelas hari ini" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Siswa yang perlu dinilai" })).toBeVisible();
     await captureResponsiveScreenshots(page, testInfo, "tutor-dashboard");
 
     await page.goto("/tutor/reports");
     const joniCard = page
       .locator(".tutor-report-target")
       .filter({ has: page.locator("h2").filter({ hasText: /\bJoni\b/i }) })
+      .filter({ has: page.locator('a[href^="/tutor/reports/"]') })
       .first();
     await expect(joniCard, "Tutor harus menemukan kartu laporan milik Joni").toBeVisible();
     await expect(joniCard.locator("h2")).toContainText(/\bJoni\b/i);
@@ -473,7 +470,11 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.waitForURL(/\/admin(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
 
     await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();
-    await expect(page.getByText("Siswa aktif", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Kelas hari ini" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Aksi cepat" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Aksi cepat Admin" }).getByRole("link", { name: /Kelola siswa/ })).toHaveAttribute("href", "/admin/students");
+    await expect(page.getByRole("link", { name: /Buat jadwal kelas/ })).toHaveAttribute("href", "/admin/schedule");
     await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
 
     await page.goto("/admin/students");

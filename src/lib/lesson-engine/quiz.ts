@@ -1,6 +1,6 @@
 import "server-only";
 
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import {
@@ -20,15 +20,15 @@ function quizFeedbackSigningKey() {
 }
 
 export function createQuizFeedbackToken(
-  studentId: string, topicId: number, attemptCount: number, questionIndex: number,
+  studentId: string, topicId: number, attemptCount: number, questionIndex: number, quizFingerprint: string,
 ) {
-  const payload = Buffer.from(JSON.stringify({ studentId, topicId, attemptCount, questionIndex })).toString("base64url");
+  const payload = Buffer.from(JSON.stringify({ studentId, topicId, attemptCount, questionIndex, quizFingerprint })).toString("base64url");
   const signature = createHmac("sha256", quizFeedbackSigningKey()).update(payload).digest("base64url");
   return `${payload}.${signature}`;
 }
 
 export function verifyQuizFeedbackToken(
-  token: string, studentId: string, topicId: number, attemptCount: number, questionIndex: number,
+  token: string, studentId: string, topicId: number, attemptCount: number, questionIndex: number, quizFingerprint: string,
 ) {
   const [payload, suppliedSignature, extra] = token.split(".");
   if (!payload || !suppliedSignature || extra !== undefined) return false;
@@ -39,8 +39,22 @@ export function verifyQuizFeedbackToken(
   try {
     const value = JSON.parse(Buffer.from(payload, "base64url").toString("utf8")) as Record<string, unknown>;
     return value.studentId === studentId && value.topicId === topicId &&
-      value.attemptCount === attemptCount && value.questionIndex === questionIndex;
+      value.attemptCount === attemptCount && value.questionIndex === questionIndex &&
+      value.quizFingerprint === quizFingerprint;
   } catch { return false; }
+}
+
+export function isQuizFeedbackCurrent(
+  feedback: unknown,
+  question: { options: string[]; answer_index: number; explanation: string },
+  selectedAnswer: number,
+) {
+  if (!feedback || typeof feedback !== "object" || Array.isArray(feedback)) return false;
+  const value = feedback as Record<string, unknown>;
+  return value.correctAnswer === question.options[question.answer_index] &&
+    value.explanation === question.explanation &&
+    typeof value.isCorrect === "boolean" &&
+    value.isCorrect === (selectedAnswer === question.answer_index);
 }
 
 function fail(message: string): never {
@@ -75,7 +89,9 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
   const questions = rawQuiz.map((item, index) => {
     const question = item as Record<string, unknown>;
     if (typeof question.question !== "string" || !Array.isArray(question.options) || question.options.length !== QUIZ_OPTION_COUNT ||
-        question.options.some((option) => typeof option !== "string")) {
+        question.options.some((option) => typeof option !== "string") ||
+        !Number.isInteger(question.answer_index) || Number(question.answer_index) < 0 ||
+        Number(question.answer_index) >= QUIZ_OPTION_COUNT || typeof question.explanation !== "string") {
       fail("Published Quiz content is invalid.");
     }
     return {
@@ -85,6 +101,7 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
     };
   });
 
+  const quizFingerprint = createHash("sha256").update(JSON.stringify(rawQuiz)).digest("base64url");
   const attemptRows = attempts ?? [];
   let progress: {
     current_question_index: number;
@@ -116,6 +133,40 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
       .maybeSingle();
     if (progressError || !progressRow) fail("Unable to load Quiz progress.");
     progress = progressRow;
+
+    // A published Quiz can be edited while an older in-progress attempt still exists.
+    // Never resume its feedback against the new question text/options.
+    const feedbackIndex = progressRow.last_feedback_question_index;
+    if (feedbackIndex !== null && feedbackIndex !== undefined) {
+      const currentQuestion = rawQuiz[Number(feedbackIndex)] as Record<string, unknown> | undefined;
+      const feedbackIsCurrent = currentQuestion && isQuizFeedbackCurrent(progressRow.last_feedback, {
+        options: currentQuestion.options as string[],
+        answer_index: Number(currentQuestion.answer_index),
+        explanation: String(currentQuestion.explanation),
+      }, Number((progressRow.answers as unknown[])[Number(feedbackIndex)]));
+      if (!feedbackIsCurrent) {
+        const { error: resetError } = await admin
+          .from(operational ? "lesson_engine_topic_quiz_feedback_progress" : "stage3_test_topic_quiz_feedback_progress")
+          .update({
+            current_question_index: 0,
+            answers: [],
+            last_feedback_question_index: null,
+            last_feedback: null,
+            updated_at: new Date().toISOString(),
+          })
+          .eq("student_id", studentId)
+          .eq("topic_id", topicId)
+          .eq("attempt_num", attemptNum)
+          .is("completed_at", null);
+        if (resetError) fail("Unable to refresh outdated Quiz progress.");
+        progress = {
+          current_question_index: 0,
+          answers: [],
+          last_feedback_question_index: null,
+          last_feedback: null,
+        };
+      }
+    }
   }
 
   const currentQuestionIndex = Number(progress?.current_question_index ?? 0);
@@ -140,7 +191,7 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
     savedAnswers,
     resumeFeedback,
     feedbackToken: attemptRows.length < QUIZ_MAX_ATTEMPTS && currentQuestionIndex < QUIZ_QUESTION_COUNT
-      ? createQuizFeedbackToken(studentId, topicId, attemptRows.length, currentQuestionIndex)
+      ? createQuizFeedbackToken(studentId, topicId, attemptRows.length, currentQuestionIndex, quizFingerprint)
       : null,
     attempts: attemptRows.map((row) => ({
       attemptNumber: Number(row.attempt_num),
@@ -149,6 +200,8 @@ export async function getStudentQuizData(studentId: string, topicId: number) {
     })),
     attemptCount: attemptRows.length,
     bestScore: attemptRows.length ? Math.max(...attemptRows.map((row) => Number(row.score))) : null,
+    // Server-side only: hash of the exact published Quiz content, used to reject stale feedback tokens.
+    quizFingerprint,
   };
 }
 
@@ -199,7 +252,7 @@ export async function getStudentQuizAnswerFeedback(
 
   const quiz = await getStudentQuizData(studentId, topicId);
   if (!quiz || quiz.attemptCount >= QUIZ_MAX_ATTEMPTS ||
-      !verifyQuizFeedbackToken(feedbackToken, studentId, topicId, quiz.attemptCount, questionIndex)) return null;
+      !verifyQuizFeedbackToken(feedbackToken, studentId, topicId, quiz.attemptCount, questionIndex, quiz.quizFingerprint)) return null;
 
   if (quiz.questionIndex !== questionIndex) return null;
 
@@ -225,7 +278,7 @@ export async function getStudentQuizAnswerFeedback(
     correctAnswer: feedback.correctAnswer,
     explanation: feedback.explanation,
     nextToken: questionIndex < QUIZ_QUESTION_COUNT - 1
-      ? createQuizFeedbackToken(studentId, topicId, quiz.attemptCount, questionIndex + 1)
+      ? createQuizFeedbackToken(studentId, topicId, quiz.attemptCount, questionIndex + 1, quiz.quizFingerprint)
       : null,
   };
 }

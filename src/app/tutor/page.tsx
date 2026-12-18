@@ -4,6 +4,7 @@ import { AuthorizationError, requireTeacher } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import TutorScheduleCardActions from "./tutor-schedule-card-actions";
+import { StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
 
 export const dynamic = "force-dynamic";
 
@@ -138,16 +139,19 @@ export default async function TutorHomePage() {
 
   return (
     <main className="page tutor-dashboard">
-      <header className="tutor-dashboard-header">
-        <div>
-          <p className="mpin-eyebrow">BITS2BYTES · RUANG TUTOR</p>
+      <header className="tutor-dashboard-header tutor-dashboard-hero">
+        <div className="tutor-dashboard-hero-copy">
+          <p className="mpin-eyebrow">RUANG KERJA TUTOR · HARI INI</p>
           <h1>Halo, {profile.full_name?.trim() || "Tutor"}!</h1>
-          <p>Jadwal mengajar dan siswa yang perlu dinilai hari ini.</p>
+          <p>Selamat datang kembali. Berikut agenda mengajar dan hal yang perlu ditindaklanjuti hari ini.</p>
         </div>
-        <Link href="/tutor/reports" prefetch className="mpin-button">Buka laporan sesi</Link>
+        <div className="tutor-dashboard-hero-actions">
+          <span className="tutor-dashboard-date">{todayLabel}</span>
+          <Link href="/tutor/reports" prefetch className="mpin-button">Buka laporan sesi</Link>
+        </div>
       </header>
 
-      <section className="tutor-dashboard-metrics" aria-label="Ringkasan aktivitas">
+      <section className="tutor-dashboard-metrics" aria-label="Ringkasan aktivitas hari ini">
         <Link href="/tutor/reports" prefetch className="tutor-dashboard-metric">
           <span>Siswa bimbingan</span>
           <strong>{(assignmentCount.count ?? 0).toLocaleString("id-ID")}</strong>
@@ -165,13 +169,16 @@ export default async function TutorHomePage() {
         </a>
       </section>
 
-      <section className="tutor-dashboard-section" id="jadwal-tutor">
+      <div className="tutor-dashboard-flow"><section className="tutor-dashboard-section tutor-dashboard-agenda" id="jadwal-tutor">
         <div className="tutor-dashboard-section-heading">
           <div><p className="mpin-eyebrow">AGENDA · {todayLabel}</p><h2>Jadwal kelas hari ini</h2></div>
           <span>{(meetingResult.count ?? classes.length).toLocaleString("id-ID")} kelas</span>
         </div>
         {classes.length === 0 ? (
-          <div className="tutor-dashboard-empty">Tidak ada jadwal mengajar untuk hari ini.</div>
+          <div className="tutor-dashboard-empty studio-empty-state">
+            <StudioEmptyIllustration variant="schedule" />
+            <p>Tidak ada jadwal mengajar untuk hari ini.</p>
+          </div>
         ) : (
           <div className="tutor-dashboard-class-list">
             {classesWithEligibility.map((meeting) => (
@@ -225,13 +232,16 @@ export default async function TutorHomePage() {
         )}
       </section>
 
-      <section className="tutor-dashboard-section" id="perlu-dinilai">
+      <section className="tutor-dashboard-section tutor-dashboard-pending" id="perlu-dinilai">
         <div className="tutor-dashboard-section-heading">
           <div><p className="mpin-eyebrow">TINDAK LANJUT SESI</p><h2>Siswa yang perlu dinilai</h2></div>
           <span>{studentsToAssess.length.toLocaleString("id-ID")} siswa</span>
         </div>
         {studentsToAssess.length === 0 ? (
-          <div className="tutor-dashboard-empty">Semua peserta kelas hari ini sudah memiliki laporan terkirim.</div>
+          <div className="tutor-dashboard-empty studio-empty-state">
+            <StudioEmptyIllustration variant="reports" />
+            <p>Semua peserta kelas hari ini sudah memiliki laporan terkirim.</p>
+          </div>
         ) : (
           <div className="tutor-dashboard-class-list">
             {studentsToAssess.map((item) => (
@@ -258,7 +268,7 @@ export default async function TutorHomePage() {
             ))}
           </div>
         )}
-      </section>
+      </section></div>
     </main>
   );
 }

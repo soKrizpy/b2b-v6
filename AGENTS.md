@@ -2,6 +2,10 @@
 
 Read this file and `README.md` before every task. README is the project authority; this file defines the operational routine. This repository is `soKrizpy/b2b-v6`; do not apply old-repository assumptions without verification.
 
+## Mandatory AI agent responsibility boundaries
+
+Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **GAS is UI/UX-only** and must not touch Supabase/database/schema/data/migrations, backend/API/server actions/middleware/data access, Auth/MPIN/session/token/security, environment variables/secrets, Vercel/infrastructure/CI secrets, deployment, or Git synchronization. The primary development agent owns system/backend/integration work; sensitive operations still require explicit owner approval. If a UI task reveals a backend/data-contract blocker, GAS must stop at the UI boundary and report it; no backend workaround or mock fallback is allowed. Only the owner may change this division in writing.
+
 ## Before changing anything
 
 The v5-era notes retained in `docs/` are historical source material. Current v6 code, migrations, branch state, and fresh verification take precedence over any old v5 status or deployment claim.
@@ -70,3 +74,11 @@ Use clear Indonesian for user-facing explanations. Be concise but specific. Do n
 - The current production workspace supports Light and Dark only. Four-gemstone/violet directions in older notes are historical and superseded by docs/v6/DESIGN-SYSTEM.md.
 - Owner authorization on 2026-12-14 is scoped only to release PR #11 (preview to main) and its resulting Production promotion after the exact PR-head CI and Preview deployment are verified. This does not authorize future releases, Vercel relinking, Supabase changes, Auth/MPIN changes, or student-data mutations.
 - Older no-merge/no-deploy notes in dated handoffs remain historical records. They do not block this one explicitly approved release, but remain the default rule for all future releases unless the owner approves again.
+
+
+## Sole active curriculum — mandatory
+- Before any curriculum task, read `docs/CURRICULUM_AUTHORITY.md`. It is the single source of truth.
+- Only `Scratch Beginner — 16 Topik` (Supabase module ID 29) exists as an active curriculum. It has 16 topics = 16 meetings; never use a 12-meeting JSON or old Begin to Scratch drafts.
+- Scratch Intermediate and Scratch Advance are deferred. Do not create/import other modules without explicit owner approval.
+- Old curriculum audit/draft files removed from active documentation are not to be reconstructed from chat history. Preserve module 29 topic IDs, ordering, content, quiz keys, Final Boss, and student progress.
+- The Supabase backup schema `backup_curriculum_cleanup_20261216` is recovery-only. Do not restore or delete it without explicit owner approval.

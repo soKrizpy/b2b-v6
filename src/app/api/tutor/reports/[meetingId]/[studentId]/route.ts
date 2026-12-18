@@ -66,7 +66,7 @@ export async function PUT(request: Request, context: { params: Promise<{ meeting
       meeting_id: meetingId,
       session_date: detail.meeting.date.slice(0, 10),
       topic: detail.topic.title,
-      module_name: "Begin to Scratch",
+      module_name: "Scratch Beginner",
       topic_id: detail.topic.id,
       activities: values.taughtContent,
       achievements: values.strengths,

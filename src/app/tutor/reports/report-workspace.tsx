@@ -52,7 +52,7 @@ export default function TutorEvaluationWorkspace({ targets }: { targets: ReportT
       {visibleTargets.length === 0 ? (
         <section className="tutor-reports-empty">
           <h2>{filter === "projects" ? "Belum ada proyek untuk direview" : "Belum ada laporan sesi"}</h2>
-          <p>{filter === "projects" ? "Pengumpulan proyek siswa bimbinganmu akan muncul di sini." : "Sesi Begin to Scratch yang sudah berlangsung akan muncul di sini."}</p>
+          <p>{filter === "projects" ? "Pengumpulan proyek siswa bimbinganmu akan muncul di sini." : "Sesi Scratch Beginner yang sudah berlangsung akan muncul di sini."}</p>
         </section>
       ) : (
         <section className="tutor-report-target-list" aria-live="polite">

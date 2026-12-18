@@ -1,0 +1,37 @@
+# Curriculum Authority — Bits2Bytes v6
+
+**Status: SINGLE ACTIVE CURRICULUM.** This document is the only current curriculum authority for Student, Tutor, Admin, AI agents, and curriculum content work.
+
+## Active module
+
+- **Name:** Scratch Beginner — 16 Topik
+- **Supabase module ID:** `29`
+- **Status:** active
+- **Audience:** kelas kecil, termasuk kelas 1 SD. Keep language, concepts, quizzes, and projects age-appropriate and simple.
+- **Structure:** exactly **16 topics = 16 learning meetings**. Do not describe this module as 12 meetings.
+- **Formative Check:** exactly one topic-specific multiple-choice question per topic, with exactly two options (A/B), immediate explanatory feedback, and no score/attempt consumption. It is distinct from the formal Quiz.
+- **Verified database state:** 16/16 topics published; each topic has 12 learning nodes and 5 formal quiz questions (80 topic-quiz questions total).
+- **Final Boss:** 20 questions covering the 16 topics; keep the difficulty appropriate for Scratch Beginner.
+- The existing database content for module 29 is authoritative. Read the 16 topic records and their stored lesson content/quizzes from Supabase when working on this curriculum.
+
+## Rules for all agents
+
+1. Work only on Scratch Beginner module 29 unless the owner explicitly approves a different curriculum.
+2. Do not create, import, display, seed, or refer to another module as an active curriculum.
+3. Do not use the obsolete `scratch-beginner-12-pertemuan.json` as a source. It is an outdated 12-topic/12-meeting artifact and must not be restored or imported.
+4. Do not reconstruct, renumber, or overwrite the verified 16 topics from old drafts. Preserve existing topic IDs, order, `engine_topic_id` mappings, lesson content, quiz keys, Final Boss, and student progress unless the owner explicitly approves a specific change.
+5. Treat the database as runtime source of truth. Old source names/constants retained for application compatibility are not separate curricula and must not be used to create a second module.
+6. Scratch Intermediate and Scratch Advance are not active modules and are not part of the current curriculum scope. Do not generate their blueprints/content until the owner reopens that work.
+7. Any future curriculum change must update this document and README in the same Preview change. Never update Production or merge to `main` without separate owner approval.
+
+## Cleanup record — 2026-12-16
+
+- Supabase now contains only active module 29.
+- All other curriculum modules, their topic records, assignments/enrollments, progress, quizzes/challenges, assessment data, and related certificate records were removed after owner approval.
+- Historical meeting records were preserved but detached from deleted module/topic references.
+- A pre-deletion snapshot is retained in Supabase schema `backup_curriculum_cleanup_20261216`. It is a recovery archive, not an active curriculum source. Do not restore it unless the owner explicitly requests recovery.
+- The active module was rechecked after cleanup: 16 published topics, 12 learning nodes per topic, and 5 formal quiz questions per topic.
+
+## Required reading
+
+For curriculum work, read this file first. README and AI_HANDOFF link here. Historical audit notes, old drafts, prior module names/IDs, and old deployment checkpoints are not current instructions.

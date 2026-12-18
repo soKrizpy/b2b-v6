@@ -24,6 +24,7 @@ describe("getStudentQuestMap", () => {
   });
 
   it("builds the selected module map from the student's enrollment, including non-default module IDs", async () => {
+    mocks.getStudentEnrolledModules.mockResolvedValue([{ ...module29, topics: topics.map((topic, index) => index === 15 ? { ...topic, state: "in_progress" as const } : topic) }]);
     const result = await getStudentQuestMap("student-a", 29);
     expect(mocks.getStudentEnrolledModules).toHaveBeenCalledWith("student-a");
     expect(result.nodes).toHaveLength(16);
@@ -33,12 +34,17 @@ describe("getStudentQuestMap", () => {
     expect(result.finalBossUnlocked).toBe(false);
   });
 
-  it("keeps Final Boss restricted to the mapped Begin to Scratch module", async () => {
+  it("unlocks Final Boss after all sixteen Scratch Beginner topics are completed", async () => {
+    const result = await getStudentQuestMap("student-a", 29);
+    expect(result.finalBossUnlocked).toBe(true);
+  });
+
+  it("keeps Final Boss restricted to the selected Scratch Beginner module", async () => {
     mocks.getStudentEnrolledModules.mockResolvedValue([{
       ...module29, id: "11", title: "Begin to Scratch",
     }]);
     const result = await getStudentQuestMap("student-a", 11);
-    expect(result.finalBossUnlocked).toBe(true);
+    expect(result.finalBossUnlocked).toBe(false);
   });
 
   it("selects the first active enrollment when no module is specified", async () => {

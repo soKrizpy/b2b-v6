@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 import type { FinalBossAttempt, FinalBossQuestion } from "@/lib/lesson-engine/final-boss";
 import { FINAL_BOSS_MAX_ATTEMPTS, FINAL_BOSS_QUESTION_COUNT } from "@/lib/constants/curriculum";
+import { MissionCelebration } from "@/components/ui/studio-illustrations";
 
 type Result = {
   attemptNumber: number;
@@ -15,7 +16,7 @@ type Result = {
 
 function motivationCopy(score: number) {
   if (score >= 85) {
-    return "Luar biasa! Kamu berhasil menaklukkan Final Boss Begin to Scratch dengan gemilang!";
+    return "Luar biasa! Kamu berhasil menaklukkan Final Boss Scratch Beginner dengan gemilang!";
   }
   if (score >= 65) {
     return "Bagus sekali! Kamu sudah menguasai banyak konsep Scratch. Teruslah berkarya!";
@@ -108,6 +109,10 @@ export default function FinalBossRunner({
 
       {result ? (
         <div>
+          <MissionCelebration
+            title={result.score >= 85 ? "Juara! Final Boss Ditaklukkan" : "Hebat! Kamu Menuntaskan Final Boss"}
+            subtitle={`Skor percobaan ${result.attemptNumber}: ${result.score}/100 · Nilai terbaik: ${result.bestScore}/100`}
+          />
           <p className="mpin-eyebrow">HASIL FINAL BOSS · PERCOBAAN {result.attemptNumber}</p>
           <div className="final-boss-result-score">{result.score}/100</div>
           <p>{motivationCopy(result.score)}</p>
@@ -132,6 +137,10 @@ export default function FinalBossRunner({
         </div>
       ) : exhausted ? (
         <div>
+          <MissionCelebration
+            title="Misi Ujian Akhir Selesai"
+            subtitle={`Nilai terbaikmu: ${Math.max(...attempts.map((attempt) => attempt.bestScore))}/100`}
+          />
           <p className="mpin-eyebrow">UJIAN SELESAI</p>
           <h2>Kedua kesempatan sudah digunakan.</h2>
           <p>{motivationCopy(Math.max(...attempts.map((attempt) => attempt.bestScore)))}</p>

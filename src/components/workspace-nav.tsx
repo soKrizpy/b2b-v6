@@ -17,7 +17,7 @@ function NavigationIcon({ href }: { href: string }) {
   if (href === "/student/parent-hub" || href.startsWith("/student/parent-hub/")) return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" {...common}><rect x="4" y="4" width="13" height="17" rx="2"/><path d="M8 2v4m5-4v4M8 10h5m-5 4h4"/><circle cx="18" cy="17" r="4"/><path d="M18 15v2l1.3.8"/></svg>;
 
 
-  if (href.includes("students")) return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" {...common}><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.5a5.5 5.5 0 0 1 11 0V20M16 5.2a3.2 3.2 0 0 1 0 6.2m2 3a4.8 4.8 0 0 1 3 4.3V20"/></svg>;
+  if (href.includes("students") || href.includes("users")) return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" {...common}><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.5a5.5 5.5 0 0 1 11 0V20M16 5.2a3.2 3.2 0 0 1 0 6.2m2 3a4.8 4.8 0 0 1 3 4.3V20"/></svg>;
   if (href.includes("schedule")) return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" {...common}><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18M8 14h3m-3 3h7"/></svg>;
   if (href.includes("lessons")) return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" {...common}><path d="M3 5.5A2.5 2.5 0 0 1 5.5 3H20v17H5.5A2.5 2.5 0 0 1 3 17.5zM3 17.5A2.5 2.5 0 0 1 5.5 15H20M8 7h8m-8 4h6"/></svg>;
   if (href.includes("operations") || href.includes("reports")) return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" {...common}><path d="M4 19V5m0 14h17M8 16v-4m5 4V7m5 9V9"/></svg>;

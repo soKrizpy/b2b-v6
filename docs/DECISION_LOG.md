@@ -1,3 +1,80 @@
+## 2026-12-18 — Topic-specific Bonus Challenges
+- Tampilan challenge dari konten topik yang sudah ada diperjelas menjadi kartu Misi Bonus bernama, dengan instruksi spesifik dan nilai XP yang bersumber dari data topik.
+- Tantangan tetap opsional; alur skip, penyimpanan progress, dan aturan quiz tidak diubah. Label XP hanya menampilkan nilai yang sudah tersimpan, bukan mengklaim penambahan XP baru.
+- Tidak mengubah database, isi kurikulum, Auth/MPIN, atau Production. Ditambahkan regression test.
+
+---
+
+## 2026-12-18 — Topic-specific Lesson Experience
+- Keputusan implementasi: Lesson Workspace menampilkan hasil misi dari lesson_content.project.title dan lesson_content.project.description untuk setiap topik aktif, sehingga tujuan karya mengikuti topik aktual dari modul 29.
+- Contoh kode pada node materi/praktik kini memiliki aksi Salin Kode dengan umpan balik sukses dan fallback bila clipboard tidak tersedia.
+- Tidak membuat ulang cerita atau materi di source lama; runtime content module 29 tetap satu-satunya sumber materi. Tidak mengubah 16 topik, 12 node/topik, quiz, progress, API, Supabase, Auth/MPIN, atau data siswa.
+- Ditambahkan regression test untuk hasil misi spesifik topik dan affordance salin kode. Verifikasi CI/E2E pada commit Preview baru tetap wajib.
+
+---
+
+## 2026-12-18 — Parent Hub layout hierarchy
+- Keputusan pemilik: rapikan Parent Hub sebagai pusat ringkasan perkembangan belajar yang ringkas dan mudah dipindai.
+- Urutan UI: ringkasan modul + progres, empat indikator yang memang sudah tersedia, laporan sesi Tutor, lalu perkembangan per topik.
+- Detail kompetensi, penilaian per topik, riwayat kuis, dan riwayat proyek dibuka saat diperlukan melalui disclosure native. Catatan Tutor pada laporan sesi tetap terlihat agar orang tua langsung mendapat konteks dan kontrak E2E yang ada tetap terjaga.
+- Tidak menambah fitur kehadiran, pembayaran, atau sertifikat karena data/fitur tersebut tidak tersedia pada kontrak halaman ini. Tidak ada perubahan backend, query, database, Supabase, Auth/MPIN, atau business logic.
+- Topik ditampilkan dengan nomor 1–16 (`order_index + 1`) tanpa mengubah urutan database.
+- Implementasi pada `preview`: `src/app/student/parent-hub/page.tsx` dan `src/app/globals.css`.
+
+---
+
+## 2026-12-17 — Cek Pemahaman: satu soal pilihan ganda dua opsi
+
+- Keputusan pemilik: Cek Pemahaman pada masing-masing 16 topik Scratch Beginner disederhanakan menjadi tepat satu soal pilihan ganda dengan dua opsi (A/B).
+- Pertanyaan harus spesifik pada topik terkait, menggunakan bahasa sederhana untuk kelas kecil/kelas 1 SD, dan memberi penjelasan langsung setelah siswa memilih.
+- Cek bersifat formatif, tidak diberi skor, dan tidak memakai jatah percobaan Quiz formal. Quiz formal tetap lima soal dengan empat opsi.
+- Pilihan siswa disimpan menggunakan kolom `check_answers` yang sudah ada sebagai satu elemen berisi `A` atau `B`; tidak ada perubahan schema/migration atau penulisan data kurikulum ke Supabase.
+- Catatan jawaban bebas lama tetap kompatibel untuk dibaca; saat tahap Check dibuka ulang, siswa dapat memilih format baru dan menyimpan pilihan A/B.
+- Implementasi pada Preview source dan E2E; verifikasi harus mengikuti hasil CI pada commit yang tepat.
+
+---
+
+> **Current authority notice — 2026-12-16:** Historical decisions below are retained for engineering traceability only. They are not current curriculum instructions. The only active curriculum is **Scratch Beginner — 16 Topik** (Supabase module ID 29), exactly 16 topics / 16 learning meetings. See [docs/CURRICULUM_AUTHORITY.md](CURRICULUM_AUTHORITY.md). The other curriculum modules and their related assignment/progress/content data have been removed from the live database after owner approval. Do not recreate them from historical entries below.
+
+---
+
+## 2026-12-15 — Pembagian tugas agent AI: GAS UI/UX only
+
+- Keputusan pemilik: Google AI Studio (GAS) hanya bertanggung jawab atas UI/UX dan presentasi antarmuka Bits2Bytes v6.
+- GAS dilarang mengubah database/Supabase/schema/data/migration/RPC/policy, backend/API/server actions/middleware/data access, Auth/MPIN/session/token/security, environment variables/secrets, Vercel/infrastruktur/CI secrets, deployment, merge, atau Git synchronization.
+- Agent pengembang utama bertanggung jawab atas sistem aplikasi, backend, integrasi, Auth/security, environment, dan infrastruktur. Perubahan sensitif tetap memerlukan persetujuan eksplisit pemilik.
+- Jika kebutuhan UI memerlukan perubahan backend atau data contract, GAS wajib melaporkan blocker dan berhenti pada batas UI; tidak boleh membuat mock/fallback atau mengubah backend.
+- Aturan rinci: `docs/AI_AGENT_RESPONSIBILITIES.md`; dirujuk dari `README.md` dan `AGENTS.md` dan wajib dibaca semua agent.
+
+---
+
+## 2026-12-15 — Koreksi build label modul Student Workspace (preview)
+
+- CI pada commit `43120c38980295a59755543d561c4f0e7c334ee3` menemukan query judul modul membaca `topic.module_id` sebelum hasil query topik tersedia. Query judul modul dipindahkan setelah topik terverifikasi ada.
+- Dua fixture render Workspace dilengkapi `module_title`; mock akses Workspace kini juga menyediakan judul modul.
+- Perubahan hanya source, regression tests, dan catatan keputusan. Tidak ada perubahan database, Auth/MPIN, `main`, atau Production.
+
+## 2026-12-15 — Label modul dinamis pada Student Lesson Workspace
+
+- Bug: halaman `/student/lessons/[topicId]` selalu menampilkan kicker `BEGIN TO SCRATCH` karena teks tersebut di-hardcode, meskipun topic ID 147 tercatat pada modul aktif `Scratch Beginner — 16 Topik` (module ID 29).
+- Perbaikan: server workspace mengambil judul modul berdasarkan `topics.module_id`, lalu UI menampilkan nama modul aktual dan nomor topik. Paket materi source lama tetap hanya digunakan untuk module ID 11; konten module 29 tetap berasal dari database.
+- Query metadata modul dijalankan paralel dengan query workspace yang sudah ada. Tidak ada perubahan aturan akses, progres, konten, schema, atau data Supabase.
+- Regresi diverifikasi melalui CI Preview; tidak ada merge ke `main` atau Production deployment.
+
+---
+
+## 2026-12-15 — Scratch Beginner dipilih; Begin to Scratch diarsipkan
+
+- Keputusan pemilik: **Scratch Beginner — 16 Topik** (module ID 29) menjadi satu-satunya modul Scratch pemula yang dipilih untuk alur kurikulum aktif.
+- **Begin to Scratch** (module ID 11) diarsipkan dengan `modules.is_active = false`; bukan dihapus secara fisik. Topik, lesson content, kuis, release events, progres, laporan, jadwal/meeting, sertifikat, dan data historis tetap disimpan.
+- Siswa yang sebelumnya memiliki assignment aktif pada modul 11 mendapat assignment aktif pada modul 29. Assignment lama dipertahankan sebagai paused; assignment modul 29 yang sudah ada tidak dihapus.
+- Final Boss assessment ID 2 beserta 20 soal dipindahkan keterkaitannya ke modul 29. Sertifikat historis tetap mengacu pada modul asalnya.
+- Student module resolver hanya mengembalikan modul yang aktif, sehingga modul 11 tidak muncul lagi di Dashboard/Quest Map. Admin editor dan Final Boss diarahkan ke modul 29.
+- Paket editorial source `begin-to-scratch-steps.ts` tetap terikat ke ID 11 untuk menjaga batas konten historis; konten Scratch Beginner berasal dari `topics.lesson_content` modul 29.
+- Tidak ada penghapusan permanen, perubahan Auth/MPIN, merge ke `main`, atau Production deployment dalam keputusan arsip ini. Verifikasi build/E2E perlu dilakukan sebelum rilis.
+
+---
+
 ## 2026-12-14 — Release authority, Student visual contract, and dashboard performance
 
 - **Active source:** soKrizpy/b2b-v6, branch preview. The v5 repository is historical for the current Vercel project.
@@ -411,3 +488,111 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Test kini selalu mengisi Catatan Tutor dengan marker E2E yang diharapkan sebelum menyimpan draft dan mengirim laporan. Ini membuat assertion menguji data yang benar-benar ditulis oleh run tersebut.
 - Retry CI #531 juga menemukan tombol Lewati Tantangan dapat masih disabled ketika penyimpanan progres berlangsung. Test kini menunggu tombol enabled dengan timeout terbatas, lalu memastikan heading Kirim Tugas Utama muncul setelah dilewati.
 - CI #531: validate/typecheck, unit tests, dan migration-smoke PASS; Production build dilewati; E2E mencapai Parent Hub tetapi gagal pada asumsi catatan draft lama. Tidak ada perubahan produk, schema, Supabase, main, atau Production.
+
+
+## 2026-12-16 — Student Workspace numbering and progress presentation
+
+- Browser QA confirmed that Quest Map positions are one-based (1–16), while Workspace printed the active module's zero-based `topics.order_index` (0–15). Student-facing labels must use `order_index + 1`; database IDs/order remain unchanged.
+- Workspace must show workflow-stage completion percentage from completed stages out of six, separately from the current navigable slide position. Topic/module evaluation completion remains a distinct Dashboard/Quest Map metric.
+- The 12 authored learning nodes remain unchanged. The Workspace's navigable steps combine those authored nodes with four workflow steps; this is a renderer/presentation distinction, not a database mismatch.
+- This UI correction must not change student progress, topic completion rules, Quiz gates, Final Boss unlocks, primary Supabase data, Auth/MPIN, or Production.
+- `docs/LESSON_ENGINE_CONTRACT.md` is inherited historical material; current v6 curriculum and behavior authority is `docs/CURRICULUM_AUTHORITY.md` plus the latest dated owner decisions.
+
+## 2026-12-16 — Quiz save failure fix (Claude, preview only)
+
+- Decision: fix the Quiz submit error mapping and client reload behavior; no migration, no data change, no curriculum or progress change.
+- Reason: reproduced a valid server rule (sequential/already-processed submit) that was surfaced as a generic 503 and stale UI.
+- Superseded: none. Quiz server rules (two attempts, gates, snapshots, locking) are unchanged.
+
+## 2026-12-17 — Student Quest Map: kartu topik individual
+
+- Daftar topik Student memakai kartu individual yang mengambil pola visual dari https://bits2bytes-lesson-engine.vercel.app/: metadata modul/nomor, status, judul, ringkasan singkat, dan CTA.
+- Grid responsif: tiga kolom desktop, dua kolom tablet, satu kolom mobile. Kartu memakai token Light/Dark v6, focus-visible, dan reduced-motion.
+- Status, link, topic ID, urutan, progres, Tutor/Admin release, serta Final Boss gate tetap berasal dari kontrak dan data yang sudah ada. Topik terkunci tetap non-interaktif; topik yang sudah terbuka/selesai tetap dapat dikunjungi sesuai aturan.
+- Ringkasan kartu bersifat presentasional karena kontrak data Quest Map saat ini hanya menyediakan judul dan status; tidak menambah query, API, database field, atau konten kurikulum.
+- Scope: UI Student `/student/lessons` di branch preview. Tidak ada perubahan Supabase, Auth/MPIN, backend, data, main, atau Production.
+
+
+## 2026-12-17 — Student UI diarahkan menjadi petualangan ramah anak
+
+- Keputusan desain: Student Home dan Quest Map harus lebih sederhana, hangat, dan berorientasi aksi untuk siswa kelas kecil, termasuk kelas 1 SD.
+- Quest Map menampilkan kartu misi dengan ilustrasi SVG dekoratif yang berbeda menurut urutan topik, status yang jelas, dan penekanan visual pada misi berikutnya.
+- Panel daftar modul yang mengulang informasi Quest Map dihapus dari halaman. Pemilih modul tetap muncul bila siswa memiliki lebih dari satu enrollment; status modul jeda tetap dihormati.
+- Beranda siswa menampilkan tindakan utama untuk mulai/melanjutkan petualangan. Tombol Masuk Kelas tetap memakai meeting link dan aturan akses yang sama.
+- Tidak mengubah konten kurikulum, urutan/ID topik, data progres, status release tutor/admin, aturan Quiz, atau Final Boss.
+- UI-only; tidak ada perubahan backend/API/Supabase/Auth/MPIN/secrets/infrastruktur.
+
+
+## 2026-12-17 — Mengurangi pengulangan informasi pada kartu Quest Map
+
+- Nama modul cukup ditampilkan pada panel progres petualangan, tidak perlu diulang di setiap kartu topik.
+- Judul area kartu menggunakan "Jelajahi Semua Misi" agar fokus siswa langsung tertuju pada pilihan misi.
+- Kartu mempertahankan nomor misi, status dari server, judul topik, ilustrasi dekoratif, dan CTA sesuai status.
+- Tidak mengubah urutan/ID topik, progres, akses Tutor/Admin, atau Final Boss.
+
+
+## 2026-12-17 — Sinkronisasi migration reset progres Quiz
+
+- Audit menemukan trigger `lesson_engine_reset_stale_quiz_progress` sudah ada pada database bersama, tetapi definisinya belum tercatat dalam migration source repository. Migration baru menyinkronkan definisi tersebut agar database CI yang dibangun dari migration memiliki perilaku yang sama.
+- Saat array `topics.lesson_content.quiz` berubah, trigger mengunci pasangan student/topic menggunakan advisory transaction lock yang sama dengan RPC Quiz, lalu mereset hanya baris feedback progress dengan `completed_at IS NULL`.
+- Baris percobaan selesai, skor, dan snapshot pertanyaan immutable tidak diubah.
+- Migration telah diterapkan ke proyek Supabase bersama setelah persetujuan eksplisit pemilik; proyek ini juga dipakai Production. Tidak ada data siswa, Auth, MPIN, secret, atau konfigurasi yang diubah.
+- Smoke test diperkuat untuk membuktikan reset segera pada attempt aktif kedua sekaligus mempertahankan attempt pertama yang telah selesai dan snapshot-nya.
+- E2E Tutor diperbaiki agar memilih kartu Joni yang benar-benar memiliki tautan laporan, bukan kartu informasi proyek tanpa sesi.
+
+
+## 2026-12-17 — Migration smoke menerapkan trigger Quiz
+
+- Workflow `.github/workflows/ci.yml` kini menerapkan migration `20261217132956_lesson_engine_quiz_progress_reset_trigger.sql` pada fixture PostgreSQL disposable sebelum menjalankan `lesson_engine_operational_smoke.sql`.
+- Perubahan ini menutup gap antara schema Supabase bersama dan schema CI yang sebelumnya tidak menjalankan trigger tersebut.
+- Deployment Preview dari commit sebelumnya dibatalkan saat masih BUILDING agar hanya commit final yang memicu deployment Preview berikutnya.
+
+
+## 2026-12-17 — Koreksi fixture attempt kedua pada smoke test
+
+- Run CI membuktikan migration trigger diterapkan pada database disposable, tetapi smoke test gagal karena baris attempt kedua dibuat dua kali: sekali untuk menguji reset dan sekali lagi pada fixture lama sebelum melanjutkan attempt.
+- Fixture diperbaiki agar baris attempt kedua yang telah direset digunakan kembali; tidak ada insert duplikat. Ini hanya koreksi test, bukan perubahan perilaku database atau data siswa.
+- Preview build sementara dibatalkan saat masih BUILDING agar hanya commit final yang dilanjutkan ke deployment.
+
+## 2026-12-17 — Approved Violet primary and Lime micro-accent system
+
+- Current visual authority: Light Mode primary Blue (`#1677E8`); Dark Mode primary Violet (`#A78BFA`). Lime (`#B7E432`) is no longer a primary color.
+- Use Lime only in small accents: progress fills, filled stars, success markers/badges, and future XP/streak/reward indicators once those features are implemented. Do not create gamification UI in this palette task.
+- Light-mode lime progress/icons use the darker accessible shade `#6B8E0B`; Dark-mode progress/icons use `#B7E432`. Soft success/accent surfaces remain subtle and text contrast must remain accessible.
+- Student hero remains Blue in Light Mode and the approved Violet gradient in Dark Mode. Its progress fill uses light lime `#D9F99D` in both modes.
+- Update both CSS token layers and tests together. This entry supersedes all earlier Dark-Lime-primary notes in this handoff.
+
+
+## 2026-12-17 — Brand variants, collapsible sidebar, and clean Student progress panel
+
+- Wordmark numeral `2` stays lime in both appearance modes: use a darker accessible lime on Light surfaces and bright lime (`#B7E432`) on Dark surfaces.
+- Use the supplied `/logo/b2b-green-128.webp` logo mark in Light Mode and `/logo/b2b-white-128.webp` in Dark Mode. Keep both variants paired with the lowercase `bits2bytes` wordmark.
+- Admin, Tutor, and Student desktop sidebars can collapse to an icon-only rail and expand again. Persist each workspace preference independently in local storage under `bits2bytes-sidebar-admin`, `bits2bytes-sidebar-tutor`, or `bits2bytes-sidebar-student`; keep accessible labels/tooltips and keyboard focus. Compact mobile navigation remains unchanged and does not expose the desktop collapse control.
+- Student dashboard `Progres petualangan` panel has no visible outline in either mode. Keep its translucent surface, readable text, and progress indicator; do not add a border back through mode-specific overrides.
+- UI-only change: do not alter navigation destinations, role permissions, lesson progression, data, Auth/MPIN, or Supabase.
+
+
+## 2026-12-18 — Koreksi assertion E2E warna Student Hero
+
+- CI 50184956645 gagal pada assertion assertStudentHeroColors, bukan karena perubahan Parent Hub. Progress fill yang tampil adalah #D9F99D, sesuai kontrak desain yang disetujui; test lama masih mengharapkan putih.
+- Audit menemukan assertion Dark Mode juga sudah usang: test mengharapkan hero lime solid, teks gelap, dan fill hijau tua, sedangkan kontrak desain menetapkan hero gradient violet, teks putih, panel/track transparan, dan fill lime muda #D9F99D.
+- Keputusan: pertahankan UI sesuai desain yang disetujui dan perbarui assertion E2E untuk Light/Dark agar menguji warna hero, gradient, teks, panel, track, dan fill yang benar. Jangan mengubah CSS aplikasi demi meluluskan test usang.
+- Scope: test dan dokumentasi saja. Tidak ada perubahan backend, data, Supabase, Auth/MPIN, secret, main, atau Production. Hasil E2E commit baru masih harus diverifikasi.
+
+
+## 2026-12-18 — Tutor dashboard as a teaching workspace
+
+- Decision: organize /tutor around the tutor's immediate work: greeting/date, compact assigned-student/today-class/pending-report indicators, today's agenda, and student evaluations that still need follow-up.
+- Keep schedule actions and report actions in their current meeting/student context. On desktop, the agenda and pending-evaluation sections sit side by side; on smaller screens they stack.
+- Preserve the existing data contract and all existing server-side reads, role checks, meeting ownership, topic eligibility, report eligibility, and action destinations. No new metric or backend data is introduced.
+- E2E verifies both main section headings and retains authenticated responsive screenshots at 1280px and 390px plus horizontal-overflow assertions.
+- Preview only. No Supabase/database, backend/API, Auth/MPIN, secrets, main, or Production changes. CI and browser visual acceptance on the latest commit remain required.
+
+
+## 2026-12-18 — Admin operations workspace refresh
+
+- /admin overview is reorganized around the admin's operational flow: date/context header with a direct schedule action, four existing summary metrics, today's class agenda, and a compact quick-navigation rail for students, schedule, billing, and reports.
+- Empty agenda state now offers a direct route to the schedule calendar. Existing meeting actions (join, open/release topic, edit, archive) remain attached to their current meeting records and use their existing handlers.
+- No new metrics, queries, APIs, business rules, data contracts, permissions, or routes were introduced. Existing student count, weekly session, unpaid invoice, incomplete report, and meeting data are unchanged.
+- E2E asserts the dashboard hierarchy and key navigation destinations; the existing authenticated desktop/mobile screenshot and horizontal-overflow checks remain in place.
+- Preview only. No Supabase/database, backend/API, Auth/MPIN, secrets, main, or Production changes. Exact-commit CI and browser visual acceptance remain required.

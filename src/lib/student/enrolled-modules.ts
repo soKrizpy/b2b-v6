@@ -49,7 +49,11 @@ export async function getStudentEnrolledModules(studentId:string):Promise<Studen
     admin.from("topics").select("id,module_id,title,order_index,status,published_at").in("module_id",moduleIds).eq("status","published").not("published_at","is",null).order("order_index",{ascending:true}),
   ]);
   if (moduleError||topicError) throw new Error("Unable to load enrolled module curriculum.");
-  const topicRows=topics??[];
+  // Archived modules remain in the database for historical records, but must not
+  // appear in the student's selectable modules or progress map.
+  const availableModules=(modules??[]).filter(module=>module.is_active===true);
+  const availableModuleIds=new Set(availableModules.map(module=>Number(module.id)));
+  const topicRows=(topics??[]).filter(topic=>availableModuleIds.has(Number(topic.module_id)));
   const topicIds=topicRows.map(row=>Number(row.id));
   const scope=topicIds.length?topicIds:[-1];
   const operational=isOperationalLessonEngineEnabled();
@@ -71,7 +75,7 @@ export async function getStudentEnrolledModules(studentId:string):Promise<Studen
   const attemptsByTopic=new Map<number,number>();
   for (const row of attemptResult.data??[]) { const id=Number(row.topic_id); attemptsByTopic.set(id,(attemptsByTopic.get(id)??0)+1); }
   const statusByModule=new Map(assignments.map(row=>[String(row.module_id),row.status==="active"?"active" as const:"paused" as const]));
-  const activeModuleIds=new Set((modules??[]).filter(module=>module.is_active===true&&statusByModule.get(String(module.id))==="active").map(module=>Number(module.id)));
+  const activeModuleIds=new Set(availableModules.filter(module=>statusByModule.get(String(module.id))==="active").map(module=>Number(module.id)));
   const topicsByModule=new Map<number,EnrolledModuleTopic[]>();
   for (const topic of topicRows) {
     const id=Number(topic.id); const moduleId=Number(topic.module_id); const rows=stagesByTopic.get(id)??[];
@@ -87,7 +91,7 @@ export async function getStudentEnrolledModules(studentId:string):Promise<Studen
     const list=topicsByModule.get(moduleId)??[];
     list.push({id,title:String(topic.title),orderIndex:Number(topic.order_index),state}); topicsByModule.set(moduleId,list);
   }
-  return (modules??[]).map(module=>{
+  return availableModules.map(module=>{
     const moduleTopics=topicsByModule.get(Number(module.id))??[];
     const completedCount=moduleTopics.filter(topic=>topic.state==="completed").length;
     return {id:String(module.id),title:String(module.title),status:activeModuleIds.has(Number(module.id))?"active":"paused",completedCount,totalTopics:moduleTopics.length,progressPercent:moduleTopics.length?Math.round(completedCount/moduleTopics.length*100):0,topics:moduleTopics};

@@ -2,7 +2,6 @@ import { redirect } from "next/navigation";
 import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { getStudentQuestMap } from "@/lib/lesson-engine/quest-map";
 import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
-import ModuleEnrollmentPanel from "./module-enrollment-panel";
 import QuestMapPanel from "./quest-map-dialog";
 import { logPerf } from "@/lib/perf-log";
 
@@ -35,19 +34,21 @@ export default async function StudentLessonsPage() {
     <main className="page student-lessons-page quest-map-page">
       <header className="quest-map-header">
         <div>
-          <p className="mpin-eyebrow">BITS2BYTES · PETUALANGAN CODING</p>
-          <h1>Quest Map</h1>
-          <p>Pilih petualanganmu, jelajahi setiap pulau, dan selesaikan misi bersama tutormu!</p>
+          <p className="mpin-eyebrow">QUEST MAP · SCRATCH BEGINNER</p>
+          <h1>Petualangan Coding</h1>
+          <p>Yuk, pilih satu misi dan buat sesuatu yang keren hari ini!</p>
         </div>
+        <span className="quest-map-header-sticker" aria-hidden="true">
+          <svg viewBox="0 0 88 88" fill="none">
+            <path d="m44 8 8.5 21.5L75 38l-17 15.5L62 76 44 64 26 76l4-22.5L13 38l22.5-8.5L44 8Z" fill="currentColor" opacity=".18" />
+            <path d="m44 16 6.5 17 18 6.5-13.5 12.5L58 70 44 60.5 30 70l3-18-13.5-12.5 18-6.5L44 16Z" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+            <circle cx="69" cy="18" r="5" fill="currentColor" />
+            <circle cx="17" cy="66" r="4" fill="currentColor" opacity=".65" />
+          </svg>
+        </span>
       </header>
-
       <div className="quest-map-content">
-        <QuestMapPanel
-          modules={enrolledModules}
-          questNodes={quest.nodes}
-          finalBossUnlocked={quest.finalBossUnlocked}
-        />
-        <ModuleEnrollmentPanel modules={enrolledModules} />
+        <QuestMapPanel modules={enrolledModules} questNodes={quest.nodes} finalBossUnlocked={quest.finalBossUnlocked} />
       </div>
     </main>
   );

@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { removeRepeatedLeadingParagraphs } from "@/lib/lesson-engine/presentation";
-import { BEGIN_TO_SCRATCH_MODULE_ID } from "@/lib/constants/curriculum";
-import { getAuthoredBeginToScratchTopic } from "@/lib/lesson-engine/begin-to-scratch-steps";
 import { formatJakartaDateTime } from "@/lib/date-format";
+import { MissionCelebration } from "@/components/ui/studio-illustrations";
+import { getTopicCheckQuestion } from "@/lib/lesson-engine/check-questions";
 
 type StageKey = "brief" | "materials" | "practice" | "check" | "challenge" | "submission";
 type StageRow = { stage_key: StageKey; status: "in_progress" | "completed" | "skipped"; check_answers?: string[] };
@@ -33,7 +33,7 @@ type ProjectHistoryRow = {
 };
 type Submission = { submission_url: string | null; submission_note: string | null; status: string; submitted_at: string } | null;
 type Props = {
-  topic: { id: number; module_id: number; title: string; description: string | null; order_index: number; engine_topic_id: string };
+  topic: { id: number; module_id: number; module_title: string; title: string; description: string | null; order_index: number; engine_topic_id: string };
   content: {
     learningPath: Node[];
     challenge: Challenge[];
@@ -72,26 +72,6 @@ function nodeTitle(node: Node, fallback: string) {
   return node.title?.trim() || fallback;
 }
 
-// Non-scored reflection used when a topic has no authored Check questions (every module other than Begin to Scratch).
-// It keeps the server-enforced three-answer Check contract satisfiable without inventing curriculum facts.
-const GENERIC_SELF_CHECK = [
-  {
-    question: "Apa yang baru kamu pelajari di topik ini? Ceritakan dengan kalimatmu sendiri.",
-    guidance:
-      "Jawaban singkat pun boleh. Cocokkan dengan tujuan di bagian Brief: apakah kamu sudah bisa menjelaskan konsep utamanya dan memberi satu contoh?",
-  },
-  {
-    question: "Bagian latihan mana yang paling sulit, dan bagaimana kamu mengatasinya?",
-    guidance:
-      "Tidak ada jawaban yang salah. Jika masih bingung, catat bagian itu dan tanyakan kepada tutor pada sesi berikutnya.",
-  },
-  {
-    question: "Apa satu hal yang ingin kamu uji atau perbaiki pada proyekmu sebelum dikirim?",
-    guidance:
-      "Pilih satu perbaikan kecil yang bisa kamu coba sendiri, lalu periksa hasilnya sebelum mengirim tugas.",
-  },
-];
-
 export default function LessonWorkspace({
   topic,
   content,
@@ -101,18 +81,9 @@ export default function LessonWorkspace({
   quizUnlocked = false,
 }: Props) {
   const router = useRouter();
-  // The authored lesson pack belongs only to Begin to Scratch (module 11); other modules keep their own stored content.
-  const authoredTopic = useMemo(
-    () => (topic.module_id === BEGIN_TO_SCRATCH_MODULE_ID ? getAuthoredBeginToScratchTopic(topic.order_index) : null),
-    [topic.module_id, topic.order_index],
-  );
-  const checkQuestions = authoredTopic?.check ?? GENERIC_SELF_CHECK;
+  const checkQuestion = getTopicCheckQuestion(topic.order_index);
   const lessonSteps = useMemo<LessonStep[]>(() => {
-    const path = authoredTopic
-      ? [...authoredTopic.materials, ...authoredTopic.practice]
-      : Array.isArray(content.learningPath)
-        ? content.learningPath
-        : [];
+    const path = Array.isArray(content.learningPath) ? content.learningPath : [];
     const lessons = path.filter((node) => node.type === "lesson");
     const seenCode = new Set<string>();
     const practices = path.filter((node) => {
@@ -204,7 +175,7 @@ export default function LessonWorkspace({
       { id: "submission", stage: "submission", kind: "submission", title: "Kirim Tugas Utama" },
     ];
     return steps;
-  }, [content, authoredTopic]);
+  }, [content]);
 
   const [completed, setCompleted] = useState<StageRow[]>(initialStages);
   const firstIncompleteStage =
@@ -249,15 +220,18 @@ export default function LessonWorkspace({
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const [feedbackTone, setFeedbackTone] = useState<"encourage" | "success">("encourage");
+
+  useEffect(() => {
+    if (!message || feedbackTone !== "success") return;
+    const timeout = window.setTimeout(() => setMessage(""), 2200);
+    return () => window.clearTimeout(timeout);
+  }, [feedbackTone, message]);
+
   const [restored, setRestored] = useState(false);
   const savedCheckAnswers = initialStages.find((row) => row.stage_key === "check")?.check_answers ?? [];
   const [checkAnswers, setCheckAnswers] = useState<Record<number, string>>(() =>
     Object.fromEntries(savedCheckAnswers.map((answer, index) => [index, answer])),
   );
-  const [checkRevealed, setCheckRevealed] = useState<Record<number, boolean>>(() =>
-    Object.fromEntries(savedCheckAnswers.map((_, index) => [index, true])),
-  );
-
   const currentStep = lessonSteps[Math.min(stepIndex, lessonSteps.length - 1)];
   const currentStage = currentStep.stage;
   const stageSteps = lessonSteps.filter((step) => step.stage === currentStage);
@@ -293,8 +267,9 @@ export default function LessonWorkspace({
 
   async function saveStage(stageKey: StageKey, status: "completed" | "skipped", answers?: string[]) {
     const existing = completed.find((row) => row.stage_key === stageKey);
-    if (isDone(existing) && !(stageKey === "check" && answers?.length === 3 && (existing?.check_answers?.length ?? 0) !== 3))
-      return;
+    const isNewCheckAnswer = stageKey === "check" && answers?.length === 1 &&
+      (existing?.check_answers?.length !== 1 || !["A", "B"].includes(existing.check_answers[0]));
+    if (isDone(existing) && !isNewCheckAnswer) return;
     setBusy(true);
     setMessage("");
     try {
@@ -311,8 +286,8 @@ export default function LessonWorkspace({
       if (!response.ok) throw new Error(result.error || "Progres belum dapat disimpan.");
       setCompleted((rows) =>
         rows.some((row) => row.stage_key === stageKey)
-          ? rows.map((row) => (row.stage_key === stageKey ? { ...row, status } : row))
-          : [...rows, { stage_key: stageKey, status }],
+          ? rows.map((row) => (row.stage_key === stageKey ? { ...row, status, ...(stageKey === "check" && answers ? { check_answers: answers } : {}) } : row))
+          : [...rows, { stage_key: stageKey, status, ...(stageKey === "check" && answers ? { check_answers: answers } : {}) }],
       );
     } catch (error) {
       throw error;
@@ -328,25 +303,20 @@ export default function LessonWorkspace({
       const lastInStage = stageStepIndex === stageSteps.length - 1;
       if (lastInStage) {
         if (currentStage === "check") {
-          const questions = checkQuestions;
-          const answers = questions.map((_, index) => (checkAnswers[index] ?? "").trim());
-          if (
-            answers.length !== 3 ||
-            answers.some((answer) => !answer) ||
-            questions.some((_, index) => !checkRevealed[index])
-          ) {
+          const selected = checkAnswers[0];
+          if (!checkQuestion || (selected !== "A" && selected !== "B")) {
             setFeedbackTone("encourage");
-            setMessage("Tidak apa-apa pelan-pelan! Tulis ketiga jawaban dan buka panduan jawaban dulu sebelum lanjut.");
+            setMessage("Pilih satu jawaban dulu sebelum melanjutkan.");
             return;
           }
-          await saveStage(currentStage, "completed", answers);
+          await saveStage(currentStage, "completed", [selected]);
         } else {
           await saveStage(currentStage, "completed");
         }
       }
       setStepIndex((index) => Math.min(index + 1, lessonSteps.length - 1));
       setFeedbackTone("success");
-      setMessage("Bagus! Langkahmu tersimpan. Ayo lanjut ke langkah berikutnya!");
+      setMessage("Tersimpan");
     } catch (error) {
       setFeedbackTone("encourage");
       setMessage(error instanceof Error ? error.message : "Sebentar ya, progres belum tersimpan. Yuk coba lagi.");
@@ -413,53 +383,26 @@ export default function LessonWorkspace({
     }
   }
 
-  const nextStageGuidance = useMemo(() => {
-    const lastInStage = stageStepIndex === stageSteps.length - 1;
-    switch (currentStage) {
-      case "brief":
-        return "Setelah memahami misi di atas, tekan Selanjutnya untuk masuk ke tahap 2 (Materi).";
-      case "materials":
-        return lastInStage
-          ? "Materi selesai! Tekan Selanjutnya untuk mulai mencoba di tahap 3 (Latihan)."
-          : "Baca materi ini, lalu tekan Selanjutnya untuk melihat materi berikutnya.";
-      case "practice":
-        return lastInStage
-          ? "Latihan selesai! Tekan Selanjutnya untuk masuk ke tahap 4 (Cek Pemahaman)."
-          : "Ikuti langkah latihan di Scratch, lalu tekan Selanjutnya untuk langkah berikutnya.";
-      case "check":
-        return "Tulis ketiga jawaban dengan bahasamu sendiri lalu buka panduan jawaban. Setelah itu, lanjut ke tahap 5 (Tantangan opsional).";
-      case "challenge":
-        return "Tantangan ini opsional untuk mengasah ide kreatifmu. Jika sudah siap atau ingin melewatinya, lanjut ke tahap 6 (Kirim tugas).";
-      case "submission":
-        if (quizUnlocked) {
-          return "Laporan sesi Tutormu sudah siap! Langkah berikutnya: buka Kuis topik untuk menyelesaikan pulau ini.";
-        }
-        if (submission && !canResubmit) {
-          return "Hebat, tugasmu sudah terkirim! Langkah berikutnya: tunggu Tutor mengirim laporan sesi agar Kuis terbuka.";
-        }
-        return "Isi tautan atau catatan proyekmu lalu kirim tugas utama agar Tutor dapat meninjaunya.";
-    }
-  }, [canResubmit, currentStage, quizUnlocked, stageStepIndex, stageSteps.length, submission]);
-
   const completedStagesCount = stageOrder.filter((key) =>
     isDone(completed.find((row) => row.stage_key === key)),
   ).length;
-  const progressPercent = Math.round(((stepIndex + 1) / lessonSteps.length) * 100);
+  const stageProgressPercent = Math.round((completedStagesCount / stageOrder.length) * 100);
   const stepNumber = stepIndex + 1;
 
   const panelStyle: React.CSSProperties = {
-    background: "var(--card, #fff)",
-    border: "1px solid var(--border, #e5e7eb)",
+    background: "var(--v6-color-surface, var(--card, #fff))",
+    border: "1px solid var(--v6-color-border, var(--border, #e5e7eb))",
     borderRadius: 18,
     padding: 22,
   };
   const buttonStyle: React.CSSProperties = {
-    border: "1px solid var(--border, #d1d5db)",
+    border: "1px solid var(--v6-color-border-strong, var(--border, #d1d5db))",
     borderRadius: 14,
     padding: "12px 16px",
     minHeight: 48,
     minWidth: 48,
-    background: "var(--card, #fff)",
+    background: "var(--v6-color-surface, var(--card, #fff))",
+    color: "var(--v6-color-text, inherit)",
     cursor: "pointer",
     fontWeight: 700,
   };
@@ -487,7 +430,26 @@ export default function LessonWorkspace({
         {node.instructions && <p className="lesson-node-copy">{node.instructions}</p>}
         {codeText && (
           <div className="lesson-code-wrap">
-            {codeLanguage && <small>{codeLanguage}</small>}
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "8px 12px", background: "var(--muted, #f1f5f9)" }}>
+              {codeLanguage ? <small style={{ padding: 0, background: "transparent" }}>{codeLanguage}</small> : <span />}
+              <button
+                type="button"
+                onClick={async () => {
+                  try {
+                    await navigator.clipboard.writeText(codeText);
+                    setFeedbackTone("success");
+                    setMessage("Kode berhasil disalin. Sekarang kamu bisa mencobanya di Scratch!");
+                  } catch {
+                    setFeedbackTone("encourage");
+                    setMessage("Kode belum bisa disalin. Kamu tetap bisa membacanya dan menyusun blok di Scratch.");
+                  }
+                }}
+                style={{ minHeight: 36, padding: "6px 11px", border: "1px solid var(--v6-color-border, var(--border, #d1d5db))", borderRadius: 9, background: "var(--v6-color-surface, #fff)", color: "var(--v6-color-text, inherit)", font: "inherit", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
+                aria-label={`Salin kode untuk ${node.title || "langkah ini"}`}
+              >
+                Salin kode
+              </button>
+            </div>
             <pre>
               <code>{codeText}</code>
             </pre>
@@ -510,7 +472,7 @@ export default function LessonWorkspace({
         ← Kembali ke Peta Petualangan
       </Link>
       <header className="lesson-slide-topic-header" style={{ margin: "20px 0 16px" }}>
-        <p className="mpin-eyebrow">BEGIN TO SCRATCH · TOPIK {topic.order_index}</p>
+        <p className="mpin-eyebrow">{topic.module_title.toUpperCase()} · TOPIK {topic.order_index + 1}</p>
         <h1 style={{ fontSize: 30, margin: "6px 0" }}>{topic.title}</h1>
         {topic.description && <p style={{ lineHeight: 1.6, opacity: 0.8 }}>{topic.description}</p>}
         {content.estimatedDurationMinutes && <small>Estimasi {content.estimatedDurationMinutes} menit</small>}
@@ -519,19 +481,19 @@ export default function LessonWorkspace({
       <section className="lesson-workspace-progress lesson-slide-progress" aria-label="Progres langkah belajar" style={panelStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
           <strong>
-            Tahap {stageOrder.indexOf(currentStage) + 1} dari {stageOrder.length} · Langkah {stepNumber} dari{" "}
+            Tahap {stageOrder.indexOf(currentStage) + 1} dari {stageOrder.length} · Posisi langkah {stepNumber} dari{" "}
             {lessonSteps.length}
           </strong>
           <span style={{ fontSize: 13, opacity: 0.8 }}>
-            {completedStagesCount} dari {stageOrder.length} tahap selesai ({progressPercent}%)
+            Tahap workflow selesai: {completedStagesCount}/{stageOrder.length} ({stageProgressPercent}%)
           </span>
         </div>
         <div
           role="progressbar"
-          aria-label="Progres materi"
+          aria-label="Progres tahap workflow"
           aria-valuemin={0}
           aria-valuemax={100}
-          aria-valuenow={progressPercent}
+          aria-valuenow={stageProgressPercent}
           style={{
             height: 10,
             borderRadius: 99,
@@ -542,16 +504,32 @@ export default function LessonWorkspace({
         >
           <div
             style={{
-              width: `${progressPercent}%`,
+              width: `${stageProgressPercent}%`,
               height: "100%",
               borderRadius: 99,
-              background: "var(--v6-color-primary, #1d4ed8)",
+              background: "var(--v6-color-accent-lime-strong, var(--v6-color-primary, #1d4ed8))",
               transition: "width .2s ease",
             }}
           />
         </div>
 
-        <nav className="lesson-stage-stepper lesson-slide-stage-nav" aria-label="Progres enam tahap belajar">
+        <small style={{ display: "block", marginTop: 10, lineHeight: 1.5, opacity: 0.75 }}>
+          12 node pembelajaran ditampilkan bersama 4 langkah workflow tambahan. Jumlah langkah navigasi bukan jumlah node di database; progres tahap workflow juga berbeda dari status penyelesaian topik di Peta Petualangan.
+        </small>
+
+        <nav
+          className="quest-workflow-map"
+          aria-label="Jalur misi belajar"
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 0,
+            overflowX: "auto",
+            padding: "18px 4px 12px",
+            marginTop: 8,
+            scrollbarWidth: "thin",
+          }}
+        >
           {stageOrder.map((key, idx) => {
             const row = completed.find((item) => item.stage_key === key);
             const done = isDone(row);
@@ -562,40 +540,88 @@ export default function LessonWorkspace({
             const canJump = done || isCurrent || prevStagesDone;
             const targetStep = lessonSteps.findIndex((step) => step.stage === key);
             const statusText =
-              row?.status === "completed" ? (
-                <><span aria-hidden="true">✓ </span>Selesai</>
-              ) : row?.status === "skipped" ? (
-                <><span aria-hidden="true">↷ </span>Dilewati</>
-              ) : isCurrent ? (
-                <><span aria-hidden="true">● </span>Aktif</>
-              ) : (
-                "Belum"
-              );
-
+              row?.status === "completed" ? "Selesai" : row?.status === "skipped" ? "Dilewati" : isCurrent ? "Misi aktif" : "Terkunci";
+            const nodeIcon: Record<StageKey, string> = {
+              brief: "🧭",
+              materials: "📖",
+              practice: "🛠️",
+              check: "💡",
+              challenge: "🎁",
+              submission: "🏁",
+            };
             return (
-              <button
-                key={key}
-                type="button"
-                className={
-                  "lesson-stage-pill" +
-                  (isCurrent ? " is-current" : "") +
-                  (done ? " is-done" : "")
-                }
-                disabled={!canJump || targetStep < 0 || busy}
-                aria-current={isCurrent ? "step" : undefined}
-                onClick={() => {
-                  if (targetStep >= 0) {
-                    setStepIndex(targetStep);
-                    setMessage("");
-                  }
-                }}
-              >
-                <span className="lesson-stage-pill-name">
-                  {idx + 1}. {stageLabels[key]}
-                  {key === "challenge" ? " (Opsional)" : ""}
-                </span>
-                <span className="lesson-stage-pill-status">{statusText}</span>
-              </button>
+              <div key={key} style={{ display: "flex", alignItems: "center", flex: "0 0 auto" }}>
+                <button
+                  type="button"
+                  disabled={!canJump || targetStep < 0 || busy}
+                  aria-current={isCurrent ? "step" : undefined}
+                  aria-label={`${stageLabels[key]}: ${statusText}`}
+                  onClick={() => {
+                    if (targetStep >= 0) {
+                      setStepIndex(targetStep);
+                      setMessage("");
+                    }
+                  }}
+                  style={{
+                    width: 94,
+                    minHeight: 112,
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "center",
+                    justifyContent: "flex-start",
+                    gap: 7,
+                    padding: "4px 5px",
+                    border: 0,
+                    borderRadius: 14,
+                    background: isCurrent ? "var(--v6-color-primary-soft, #dbeafe)" : "transparent",
+                    color: "inherit",
+                    opacity: canJump ? 1 : 0.48,
+                    cursor: canJump ? "pointer" : "not-allowed",
+                    font: "inherit",
+                  }}
+                >
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 54,
+                      height: 54,
+                      display: "grid",
+                      placeItems: "center",
+                      borderRadius: "50%",
+                      fontSize: 25,
+                      background: done
+                        ? "var(--v6-color-success-soft, #dcfce7)"
+                        : isCurrent
+                          ? "var(--v6-color-primary, #2563eb)"
+                          : "var(--surface, var(--muted, #eef2f7))",
+                      color: done ? "var(--v6-color-success-text, #14532D)" : isCurrent ? "var(--v6-color-on-primary, #FFFFFF)" : "inherit",
+                      border: isCurrent ? "3px solid var(--v6-color-primary, #2563eb)" : "2px solid var(--border, #d1d5db)",
+                      boxShadow: isCurrent ? "0 0 0 5px color-mix(in srgb, var(--v6-color-primary, #2563eb) 16%, transparent)" : done ? "0 3px 0 var(--v6-color-success-border, #86efac)" : "0 3px 0 var(--border, #d1d5db)",
+                    }}
+                  >
+                    {done ? "⭐" : nodeIcon[key]}
+                  </span>
+                  <strong style={{ fontSize: 12, lineHeight: 1.25, textAlign: "center" }}>
+                    {key === "challenge" ? "Bonus" : stageLabels[key]}
+                  </strong>
+                  <small style={{ fontSize: 10, lineHeight: 1.2, textAlign: "center", color: isCurrent ? "var(--v6-color-primary-text, var(--v6-color-primary, #125FC0))" : "var(--v6-color-text-muted, #5E6B64)" }}>
+                    {done ? "✓ Selesai" : isCurrent ? "● Misi aktif" : "🔒 Terkunci"}
+                  </small>
+                </button>
+                {idx < stageOrder.length - 1 && (
+                  <span
+                    aria-hidden="true"
+                    style={{
+                      width: 20,
+                      height: 5,
+                      flex: "0 0 20px",
+                      borderRadius: 99,
+                      margin: "0 -2px 34px",
+                      background: done ? "var(--v6-color-success, #22c55e)" : "var(--border, #cbd5e1)",
+                    }}
+                  />
+                )}
+              </div>
             );
           })}
         </nav>
@@ -611,15 +637,24 @@ export default function LessonWorkspace({
           <>
             <h3>Ini yang Akan Kamu Buat!</h3>
             <p style={{ lineHeight: 1.8, whiteSpace: "pre-wrap" }}>
-              {authoredTopic?.mission ||
-                topic.description ||
+              {topic.description ||
                 "Di akhir topik ini, kamu akan menyelesaikan proyek Scratch sesuai tujuan belajar."}
             </p>
             <p>
               Di topik ini kamu akan melewati 6 tahap: Brief, Materi, Latihan, Cek, Tantangan (opsional), lalu Kirim
               tugas. Ikuti satu langkah demi satu langkah.
             </p>
-            <aside style={{ padding: 14, borderRadius: 12, background: "var(--muted, #f3f4f6)", marginTop: 16 }}>
+            {content.project?.title && (
+              <section
+                aria-label="Hasil misi"
+                style={{ marginTop: 18, padding: 18, borderRadius: 14, border: "1px solid var(--v6-color-border, var(--border, #d1d5db))", background: "var(--v6-color-primary-soft, var(--muted, #f3f4f6))" }}
+              >
+                <p className="mpin-eyebrow" style={{ marginBottom: 6 }}>HASIL MISI TOPIK INI</p>
+                <h4 style={{ margin: "0 0 8px", fontSize: 18 }}>{content.project.title}</h4>
+                {content.project.description && <p style={{ margin: 0, lineHeight: 1.65 }}>{content.project.description}</p>}
+              </section>
+            )}
+            <aside style={{ padding: 14, borderRadius: 12, background: "var(--v6-color-surface-muted, var(--muted, #f3f4f6))", marginTop: 16 }}>
               <strong>Tips Belajar</strong>
               <p style={{ marginBottom: 0 }}>
                 Kamu boleh membuka kembali tahap yang sudah selesai. Membaca ulang materi tidak mengubah progres atau
@@ -632,87 +667,124 @@ export default function LessonWorkspace({
         {currentStep.kind === "check" && (
           <>
             <p>
-              Jawab pertanyaan berikut dengan bahasamu sendiri. Setelah menulis jawaban, tekan{" "}
-              <strong>Lihat panduan jawaban</strong> untuk membandingkan pemahamanmu. Ini latihan santai, bukan nilai
-              Kuis.
+              Pilih satu jawaban yang paling tepat. Setelah memilih, kamu langsung melihat penjelasannya.
+              Ini latihan santai, bukan nilai Kuis.
             </p>
-            {checkQuestions.map((item, index) => (
-              <div
-                key={index}
+            {checkQuestion ? (
+              <fieldset
                 style={{
                   padding: 16,
-                  border: "1px solid var(--border, #d1d5db)",
+                  border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
                   borderRadius: 14,
                   margin: "14px 0",
                   display: "grid",
-                  gap: 10,
+                  gap: 12,
+                  minWidth: 0,
                 }}
               >
-                <strong>
-                  {index + 1}. {item.question}
-                </strong>
-                <label style={{ display: "grid", gap: 6 }}>
-                  <span>Tulis jawabanmu:</span>
-                  <textarea
-                    value={checkAnswers[index] ?? ""}
-                    onChange={(event) => {
-                      setCheckAnswers((current) => ({ ...current, [index]: event.target.value }));
-                      setCheckRevealed((current) => ({ ...current, [index]: false }));
-                    }}
-                    rows={3}
-                    maxLength={2000}
-                    placeholder="Ketik jawabanmu dengan bahasamu sendiri di sini..."
+                <legend style={{ padding: "0 6px", fontWeight: 800, lineHeight: 1.5 }}>
+                  {checkQuestion.question}
+                </legend>
+                {checkQuestion.options.map((option) => (
+                  <label
+                    key={option.id}
                     style={{
-                      width: "100%",
-                      padding: 12,
-                      border: "1px solid var(--border, #d1d5db)",
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                      padding: 14,
+                      minHeight: 52,
+                      border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
                       borderRadius: 12,
-                      background: "var(--background, white)",
-                      color: "inherit",
+                      background: checkAnswers[0] === option.id
+                        ? "var(--v6-color-primary-soft, #e8f1ff)"
+                        : "var(--v6-color-surface, #fff)",
+                      cursor: "pointer",
                     }}
-                  />
-                </label>
-                <button
-                  type="button"
-                  disabled={!checkAnswers[index]?.trim()}
-                  onClick={() => setCheckRevealed((current) => ({ ...current, [index]: true }))}
-                  style={{ ...buttonStyle, justifySelf: "start", opacity: checkAnswers[index]?.trim() ? 1 : 0.55 }}
-                >
-                  Lihat panduan jawaban
-                </button>
-                {checkRevealed[index] && (
+                  >
+                    <input
+                      type="radio"
+                      name={`check-answer-${topic.id}`}
+                      value={option.id}
+                      checked={checkAnswers[0] === option.id}
+                      onChange={() => setCheckAnswers({ 0: option.id })}
+                      style={{ width: 20, height: 20, flex: "0 0 auto" }}
+                    />
+                    <span><strong>{option.id}.</strong> {option.label}</span>
+                  </label>
+                ))}
+                {(checkAnswers[0] === "A" || checkAnswers[0] === "B") && (
                   <aside
+                    role="status"
+                    aria-live="polite"
                     style={{
                       padding: 14,
                       borderRadius: 12,
-                      background: "var(--v6-color-encourage-soft, #fef3c7)",
-                      border: "1px solid var(--v6-color-encourage-border, #fcd34d)",
-                      color: "var(--v6-color-encourage-text, #78350f)",
+                      background: checkAnswers[0] === checkQuestion.correctOption
+                        ? "var(--v6-color-success-soft, #dcfce7)"
+                        : "var(--v6-color-encourage-soft, #fef3c7)",
+                      border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
+                      color: "var(--v6-color-text, inherit)",
                     }}
                   >
-                    <strong>Panduan jawaban (yuk bandingkan bersama!)</strong>
-                    <p style={{ marginBottom: 0, lineHeight: 1.7 }}>{item.guidance}</p>
+                    <strong>{checkAnswers[0] === checkQuestion.correctOption ? "Hebat, jawabanmu tepat!" : "Belum tepat, yuk coba lagi!"}</strong>
+                    <p style={{ margin: "6px 0 0", lineHeight: 1.65 }}>
+                      {checkAnswers[0] === checkQuestion.correctOption
+                        ? checkQuestion.correctFeedback
+                        : checkQuestion.incorrectFeedback}
+                    </p>
                   </aside>
                 )}
-              </div>
-            ))}
+              </fieldset>
+            ) : (
+              <p role="status">Pertanyaan untuk topik ini belum tersedia. Hubungi Tutor sebelum melanjutkan.</p>
+            )}
             <p>
-              Belum mirip sempurna dengan panduan? Tidak apa-apa! Latihan cek pemahaman ini tidak diberi skor dan
-              tidak mengurangi kesempatan Kuis.
+              Cek Pemahaman tidak diberi skor dan tidak mengurangi kesempatan Kuis. Kamu boleh mengganti pilihan sebelum lanjut.
             </p>
           </>
         )}
         {currentStep.kind === "challenge" && currentStep.challenge && (
-          <>
-            <p style={{ whiteSpace: "pre-wrap", lineHeight: 1.75 }}>
-              {authoredTopic?.challenge ||
-                currentStep.challenge.instructions ||
-                "Coba kembangkan proyek dengan ide kreatifmu sendiri."}
+          <section
+            aria-label="Tantangan topik"
+            style={{
+              display: "grid",
+              gap: 14,
+              padding: 18,
+              borderRadius: 16,
+              border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
+              background: "var(--v6-color-surface-muted, var(--muted, #f8fafc))",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
+              <span className="mpin-eyebrow" style={{ margin: 0 }}>MISI BONUS · COBA DENGAN CARA KREATIFMU</span>
+              {currentStep.challenge.xp ? (
+                <strong
+                  style={{
+                    padding: "6px 10px",
+                    borderRadius: 999,
+                    background: "var(--v6-color-success-soft, #dcfce7)",
+                    color: "var(--v6-color-success-text, #166534)",
+                    fontSize: 12,
+                  }}
+                >
+                  +{currentStep.challenge.xp} XP
+                </strong>
+              ) : null}
+            </div>
+            <div>
+              <h3 style={{ margin: "0 0 8px", fontSize: 20 }}>
+                {currentStep.challenge.title || "Tantangan tambahan"}
+              </h3>
+              <p style={{ margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.75 }}>
+                {currentStep.challenge.instructions ||
+                  "Coba kembangkan proyek dengan ide kreatifmu sendiri."}
+              </p>
+            </div>
+            <p style={{ margin: 0, fontSize: 13, color: "var(--v6-color-text-muted, #64748b)" }}>
+              Tidak harus langsung berhasil. Coba, jalankan proyek, lalu perhatikan apa yang terjadi. Kamu boleh meminta bantuan Tutor.
             </p>
-            <small>
-              Tantangan opsional · {currentStep.challenge.xp ? `+${currentStep.challenge.xp} XP` : "Boleh dilewati"}
-            </small>
-          </>
+          </section>
         )}
         {currentStep.kind === "submission" && (
           <>
@@ -731,16 +803,20 @@ export default function LessonWorkspace({
               </p>
             )}
             <p>
-              {authoredTopic?.submission ||
-                "Periksa kembali tautan atau catatan tugas sebelum dikirim. Setelah terkirim, bukti proyek akan disimpan dengan aman."}
+              "Periksa kembali tautan atau catatan tugas sebelum dikirim. Setelah terkirim, bukti proyek akan disimpan dengan aman."
             </p>
             {submission && !canResubmit ? (
-              <div style={{ padding: 16, borderRadius: 14, background: "var(--muted, #f3f4f6)" }}>
-                <strong>
-                  {projectApproved
-                    ? "Keren! Tugasmu disetujui Tutor"
-                    : "Tugas sudah terkirim · Menunggu peninjauan Tutor"}
-                </strong>
+              <div>
+                <MissionCelebration
+                  title={projectApproved ? "Misi Tuntas! Karyamu Disetujui Tutor" : "Hebat! Tugas Berhasil Dikirim"}
+                  subtitle="Langkah belajarmu tersimpan rapi. Kamu bisa meninjau kembali materi kapan saja."
+                />
+                <div style={{ padding: 16, borderRadius: 14, background: "var(--v6-color-surface-muted, var(--muted, #f3f4f6))" }}>
+                  <strong>
+                    {projectApproved
+                      ? "Keren! Tugasmu disetujui Tutor"
+                      : "Tugas sudah terkirim · Menunggu peninjauan Tutor"}
+                  </strong>
                 {submission.submission_url && (
                   <p>
                     <a href={submission.submission_url} target="_blank" rel="noreferrer">
@@ -770,6 +846,7 @@ export default function LessonWorkspace({
                     </Link>
                   </div>
                 ) : null}
+                </div>
               </div>
             ) : (
               <form onSubmit={submitProject} style={{ display: "grid", gap: 12 }}>
@@ -820,8 +897,8 @@ export default function LessonWorkspace({
                   disabled={busy || (!url.trim() && !note.trim())}
                   style={{
                     ...buttonStyle,
-                    background: "var(--v6-color-primary, #1d4ed8)",
-                    color: "white",
+                    background: "var(--v6-color-primary-btn, #1573E2)",
+                    color: "var(--v6-color-on-primary, #ffffff)",
                     border: 0,
                     justifySelf: "start",
                   }}
@@ -853,18 +930,19 @@ export default function LessonWorkspace({
           </>
         )}
 
-        <aside className="lesson-next-guidance" aria-label="Langkah berikutnya">
-          <strong>Langkah berikutnya</strong>
-          <p>{nextStageGuidance}</p>
-        </aside>
-
         {message && (
           <p
             role="status"
+            aria-live="polite"
             style={{
-              marginTop: 16,
-              padding: 14,
-              borderRadius: 12,
+              position: feedbackTone === "success" ? "fixed" : "relative",
+              left: feedbackTone === "success" ? "50%" : undefined,
+              bottom: feedbackTone === "success" ? 24 : undefined,
+              transform: feedbackTone === "success" ? "translateX(-50%)" : undefined,
+              zIndex: feedbackTone === "success" ? 1000 : undefined,
+              marginTop: feedbackTone === "success" ? 0 : 16,
+              padding: "10px 18px",
+              borderRadius: 999,
               background:
                 feedbackTone === "success"
                   ? "var(--v6-color-success-soft, #dcfce7)"
@@ -915,8 +993,8 @@ export default function LessonWorkspace({
                 type="button"
                 style={{
                   ...buttonStyle,
-                  background: "var(--v6-color-primary, #1d4ed8)",
-                  color: "white",
+                  background: "var(--v6-color-primary-btn, #1573E2)",
+                  color: "var(--v6-color-on-primary, #ffffff)",
                   border: 0,
                 }}
                 disabled={busy}

@@ -79,7 +79,7 @@ export default function MonthlyReportWorkspace({ students }: { students: Monthly
       <button type="button" className="mpin-button" onClick={generateAll} disabled={busy || students.length === 0}>
         {busy ? "Sedang membuat draf..." : `Generate Semua Draf dengan Gemini AI (${students.length})`}
       </button>
-      <span style={{ fontSize: 13, opacity: .75 }}>Memproses satu per satu. Tidak menyimpan atau memublikasikan otomatis.</span>
+      <span style={{ fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)" }}>Memproses satu per satu. Tidak menyimpan atau memublikasikan otomatis.</span>
     </section>
     {progress && <p role="status" aria-live="polite" style={{ margin: "8px 0" }}>{progress}</p>}
     {errors.length > 0 && <section className="mpin-error" role="alert" style={{ margin: "8px 0", padding: 12 }}>
