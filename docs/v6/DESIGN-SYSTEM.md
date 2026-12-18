@@ -144,3 +144,8 @@ Rules:
 - Exit/Logout/Keluar controls are red in all workspaces and modes.
 - A manually collapsed desktop sidebar is icon-only, including its logout control; accessible names and hover tooltips remain intact. Expanded sidebar labels remain visible. Existing tablet/mobile compact navigation is unchanged.
 - This is the current owner-approved rule and supersedes the previous Dark Mode violet progress/star notes.
+
+
+## Dark Mode login action — 2026-12-18
+- Primary login buttons for Student and Tutor/Admin use the same Dark Mode Student hero gradient: `#7C3AED → #6D28D9 → #5B21B6`.
+- Keep the label white; hover/active states remain within the same violet family. Light Mode and secondary actions are unchanged.
