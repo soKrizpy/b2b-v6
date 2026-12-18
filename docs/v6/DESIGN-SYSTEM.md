@@ -129,8 +129,9 @@ Rules:
 
 
 ## 5. Brand and responsive workspace navigation
-- Light mode: use the green logo asset with a blue wordmark (`#1677E8`) and lime numeral `2`.
-- Dark mode: use the white logo asset with a light wordmark and lime numeral `2`.
+- Light mode: use the green logo asset; the `bits` and `bytes` wordmark letters are navy (`#142B4F`) and numeral `2` is lime (`#84CC16`).
+- Dark mode: use the green logo asset variant as requested for the current Preview brand treatment; keep the wordmark light and numeral `2` lime.
+- Placeholders use a softer muted tone (`#667085` Light / `#9B8FB3` Dark) while entered values retain normal text contrast.
 - The inactive logo asset must always be hidden; never render both logo variants visibly.
 - Manual sidebar collapse is laptop/desktop-only (viewport width >= 1024px).
 - Tablet widths (761–1023px) automatically use a compact icon-only sidebar. Mobile widths use the existing compact mobile navigation.
@@ -154,5 +155,5 @@ Rules:
 ## 2026-12-18 — Centered login brand header
 - Student and Tutor/Admin login share one centered identity block above the login card: theme-aware logo mark, lowercase `bits2bytes` wordmark with lime numeral `2`, and the tagline “Belajar · Praktik · Berkarya”.
 - Keep the appearance switcher at the upper-right. Desktop retains the existing decorative learning illustration beside the centered login column; mobile presents the brand and card in one readable vertical flow.
-- Light Mode uses the green logo asset; Dark Mode uses the white logo asset. The login card remains the primary focus with a 24–28px brand-to-card gap.
+- Light Mode and Dark Mode both use the green logo asset variant; Dark Mode wordmark text remains light. The Light Mode wordmark letters `bits` and `bytes` are navy (`#142B4F`) and the numeral `2` is lime (`#84CC16`). The login card remains the primary focus with a 24–28px brand-to-card gap.
 - Presentation and regression tests only. Student and Tutor/Admin login forms, role tabs, validation, MPIN/password handling, and authentication behavior are unchanged.
