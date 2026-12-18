@@ -470,7 +470,11 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.waitForURL(/\/admin(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
 
     await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();
-    await expect(page.getByText("Siswa aktif", { exact: true })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Kelas hari ini" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Aksi cepat" })).toBeVisible();
+    await expect(page.getByRole("navigation", { name: "Aksi cepat Admin" }).getByRole("link", { name: /Kelola siswa/ })).toHaveAttribute("href", "/admin/students");
+    await expect(page.getByRole("link", { name: /Buat jadwal kelas/ })).toHaveAttribute("href", "/admin/schedule");
     await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
 
     await page.goto("/admin/students");
