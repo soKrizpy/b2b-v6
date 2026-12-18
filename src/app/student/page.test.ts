@@ -72,7 +72,7 @@ describe("Student dashboard server-page authorization", () => {
   it("loads progress for the student's active enrolled module Scratch Beginner module", async () => {
     mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
     mocks.getActiveStudentModule.mockResolvedValue({ id: "29", title: "Scratch Beginner" });
-    mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 29, title: "Python Dasar", level: "Beginner" }, totalPublishedTopics: 16, topics: [] });
+    mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 29, title: "Scratch Beginner", level: "Beginner" }, totalPublishedTopics: 16, topics: [] });
     await expect(StudentHomePage()).resolves.toBeTruthy();
     expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-1", 29);
   });
@@ -151,7 +151,7 @@ describe("Student dashboard upcoming schedule", () => {
   it("does not render the retired next-step section on the schedule-focused home page", async () => {
     mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
     mocks.getBeginToScratchTopicList.mockResolvedValue({
-      module: { id: 11, title: "Begin to Scratch", level: "Beginner" },
+      module: { id: 29, title: "Scratch Beginner", level: "Beginner" },
       topics: [
         {
           id: 28,
