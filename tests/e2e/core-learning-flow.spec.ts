@@ -134,6 +134,13 @@ async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, page
   for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await expect(page.locator("main").first()).toBeVisible();
+    // Capture from a deterministic top-of-page state. Sticky headers, fixed
+    // mobile navigation, and keyboard skip links otherwise appear mid-page
+    // in full-page screenshots and can falsely look like content overlap.
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    });
     await page.waitForTimeout(150);
 
     const hasHorizontalOverflow = await page.evaluate(
