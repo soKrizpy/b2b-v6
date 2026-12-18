@@ -3745,7 +3745,8 @@ html[data-theme][data-mode="dark"] {
   --palette-on-primary:#FFFFFF;
   --palette-code-bg:#070A11;
   --palette-code-text:#F8FAFC;
-  --palette-success:#10B981;
+  --palette-success:#C4A5FD;
+  --palette-success-soft:rgba(167,139,250,.16);
   --palette-danger:#EF4444;
 
   --surface:#151C2C;
@@ -3770,7 +3771,7 @@ html[data-theme][data-mode="dark"] {
   --theme-sidebar:#0B0F19;
   --theme-card:#151C2C;
   --success:var(--palette-success);
-  --success-tint:#0C3326;
+  --success-tint:var(--palette-success-soft);
   --danger:var(--palette-danger);
   --danger-strong:#FCA5A5;
   --danger-tint:#3B2028;
@@ -3936,7 +3937,7 @@ html[data-theme="dark"][data-mode="dark"] {
  --palette-secondary:#C4A5FD; --palette-secondary-hover:#D8C2FF; --palette-secondary-soft:rgba(196,165,253,.14); --palette-secondary-soft-text:#D8C2FF;
  --palette-tertiary:#DEBA4A; --palette-tertiary-hover:#F0D27A; --palette-tertiary-soft:rgba(222,186,74,.12); --palette-tertiary-soft-text:#F0D27A;
  --palette-accent-lime:#B7E432; --palette-accent-lime-strong:#B7E432; --palette-accent-lime-soft:rgba(183,228,50,.14); --palette-accent-lime-text:#D9F99D;
- --palette-success:#B7E432; --palette-danger:#EF4444; --palette-code-bg:#171128; --palette-code-text:#F7F3FF;
+ --palette-success:#C4A5FD; --palette-success-soft:rgba(167,139,250,.16); --palette-danger:#EF4444; --palette-code-bg:#171128; --palette-code-text:#F7F3FF;
  --palette-shadow-brand:rgba(167,139,250,.20);
 }
 html[data-mode] {
@@ -3955,7 +3956,7 @@ html[data-mode] {
  --theme-tertiary:var(--palette-tertiary); --theme-tertiary-strong:var(--palette-tertiary-soft-text);
  --theme-tint:var(--palette-primary-soft); --theme-secondary-tint:var(--palette-secondary-soft); --theme-tertiary-tint:var(--palette-tertiary-soft);
  --theme-border:var(--palette-border); --theme-secondary-border:var(--palette-secondary); --theme-tertiary-border:var(--palette-tertiary);
- --focus-ring:var(--palette-primary-end); --success:var(--palette-success); --success-tint:var(--palette-accent-lime-soft);
+ --focus-ring:var(--palette-primary-end); --success:var(--palette-success); --success-tint:var(--palette-success-soft,var(--palette-accent-lime-soft));
  --danger:var(--palette-danger); --danger-strong:var(--palette-danger); --danger-tint:color-mix(in srgb,var(--palette-danger) 10%,var(--palette-surface));
  --warning:var(--palette-tertiary); --warning-tint:var(--palette-tertiary-soft);
 }
