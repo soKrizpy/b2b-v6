@@ -334,6 +334,9 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       `Workspace untuk topik Admin release ${topicId} harus terbuka; URL aktual: ${page.url()}`,
     ).toBeVisible();
     await expect(page.locator("main.lesson-workspace .lesson-stage-card")).toBeVisible();
+    const lessonWorkflowFill = page.locator('main.lesson-workspace [role="progressbar"] > div').first();
+    await expect(lessonWorkflowFill, "Lesson workflow progress fill must be lime").toBeVisible();
+    await expect(lessonWorkflowFill).toHaveCSS("background-color", "rgb(183, 228, 50)");
     await captureResponsiveScreenshots(page, testInfo, "student-lesson-brief");
 
     // 3. Selesaikan Brief -> Materi + Praktik -> Cek -> Refleksi opsional -> Tantangan -> Kirim Tugas.
