@@ -6365,3 +6365,22 @@ html[data-mode="dark"] .v6-auth-brand-tagline {
   .v6-auth-brand-header .v6-auth-brand strong { font-size:22px; }
   .v6-auth-panel .v6-auth-card { max-height:none !important; }
 }
+
+
+/* Owner-requested wordmark and placeholder refinement — Light/Dark. */
+html:not([data-mode="dark"]) :is(.v6-auth-brand-header .v6-auth-brand strong,.admin-brand strong,.tutor-brand strong,.student-brand strong) {
+  color:#142B4F !important;
+  -webkit-text-fill-color:#142B4F !important;
+}
+html:not([data-mode="dark"]) :is(.v6-auth-brand-header .v6-auth-brand .site-brand-accent,.admin-brand .site-brand-accent,.tutor-brand .site-brand-accent,.student-brand .student-brand-accent) {
+  color:#84CC16 !important;
+  -webkit-text-fill-color:#84CC16 !important;
+}
+html[data-theme][data-mode="light"] :is(input,textarea,select)::placeholder {
+  color:#667085 !important;
+  opacity:1;
+}
+html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder {
+  color:#9B8FB3 !important;
+  opacity:1;
+}
