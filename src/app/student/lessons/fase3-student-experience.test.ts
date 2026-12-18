@@ -519,7 +519,7 @@ describe("Fase 3 student learning flow", () => {
 
     expect(html).toContain("Tahap workflow selesai: 6/6 (100%)");
     expect(html).toContain('aria-valuenow="100"');
-    expect(html).toContain("Posisi langkah 12 dari 12");
+    expect(html).toContain("Posisi langkah 17 dari 17");
   });
 
   it("derives Final Boss as the next step when all 16 topics are completed", () => {
