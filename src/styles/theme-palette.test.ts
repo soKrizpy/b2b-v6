@@ -193,7 +193,7 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(componentTokens).toContain("--v6-color-warning:#FCD34D");
     expect(componentTokens).toContain("--v6-color-danger:#FCA5A5");
     expect(componentTokens).toContain(".v6-card--danger");
-    expect(accessDenied).toContain('className="v6-denied-card v6-card--danger"');
+    expect(accessDenied).toContain('v6-auth-card v6-denied-card v6-card--danger');
     expect(accessDenied).not.toContain('tone="encourage"');
     expect(accessDenied).toContain('src="/logo/b2b-white-128.webp"');
     expect(accessDenied).toContain("v6-color-danger-border");
