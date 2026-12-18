@@ -292,7 +292,7 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain('aria-label="Materi: Misi aktif"');
     expect(html).toContain('aria-label="Latihan: Terkunci"');
     expect(html).toContain('aria-label="Cek: Terkunci"');
-    expect(html).toContain('aria-label="Refleksi: Terkunci"');
+    expect(html).toContain('aria-label="Refleksi: Opsional"');
     expect(html).toContain('aria-label="Tantangan: Terkunci"');
     expect(html).toContain('aria-label="Kirim tugas: Terkunci"');
     expect(html).toContain("⭐");
@@ -385,6 +385,7 @@ describe("Fase 3 student learning flow", () => {
           { stage_key: "materials", status: "completed" },
           { stage_key: "practice", status: "completed" },
           { stage_key: "check", status: "completed" },
+          { stage_key: "challenge", status: "in_progress" },
         ],
         submission: null, projectHistory: [], quizUnlocked: false,
       }),
@@ -491,7 +492,7 @@ describe("Fase 3 student learning flow", () => {
 
     expect(html).toContain("Tahap workflow selesai: 6/6 (100%)");
     expect(html).toContain('aria-valuenow="100"');
-    expect(html).toContain("Posisi langkah 16 dari 16");
+    expect(html).toContain("Posisi langkah 17 dari 17");
   });
 
   it("derives Final Boss as the next step when all 16 topics are completed", () => {

@@ -190,7 +190,7 @@ export default function LessonWorkspace({
   const firstIncompleteStage =
     stageOrder.find((key) => !isDone(initialStages.find((row) => row.stage_key === key))) ?? "submission";
   const shouldOfferReflection = isDone(initialStages.find((row) => row.stage_key === "check"))
-    && !isDone(initialStages.find((row) => row.stage_key === "challenge"));
+    && !initialStages.some((row) => row.stage_key === "challenge");
   const firstIndex = Math.max(
     0,
     lessonSteps.findIndex((step) => step.stage === (shouldOfferReflection ? "reflection" : firstIncompleteStage)),
@@ -658,7 +658,9 @@ export default function LessonWorkspace({
                     {key === "challenge" ? "Bonus" : stageLabels[key]}
                   </strong>
                   <small style={{ fontSize: 10, lineHeight: 1.2, textAlign: "center", color: isCurrent ? "var(--v6-color-primary-text, var(--v6-color-primary, #125FC0))" : "var(--v6-color-text-muted, #5E6B64)" }}>
-                    {done ? "✓ Selesai" : isCurrent ? "● Misi aktif" : "🔒 Terkunci"}
+                    {key === "reflection"
+                      ? (reflectionDone ? "✓ Ada cerita" : canJump ? "Opsional" : "🔒 Terkunci")
+                      : done ? "✓ Selesai" : isCurrent ? "● Misi aktif" : "🔒 Terkunci"}
                   </small>
                 </button>
                 {idx < displayOrder.length - 1 && (
