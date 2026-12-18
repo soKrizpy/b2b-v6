@@ -239,3 +239,10 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Final global CSS now honors `prefers-reduced-motion: reduce` in both Light and Dark modes, including pseudo-elements, transitions, animations, and smooth scrolling.
 - Added a regression assertion in `src/styles/theme-palette.test.ts`.
 - CSS and test only. No database, API, Auth/MPIN, secrets, environment, or production changes.
+
+
+## 2026-12-18 — Color consistency audit continuation
+- Added distinct v6 semantic warning and danger tokens for Light/Dark; encourage remains reserved for supportive learning feedback.
+- Access Denied presentation now uses danger semantics and switches between the approved green Light logo and white Dark logo. Logout/auth behavior is unchanged.
+- Legacy workspace palette blocks remain in place because multiple workspace components still consume their variables. Do not remove them until the consumers are migrated and regression-tested.
+- Next audit: trace remaining legacy token consumers across Admin, Tutor, Student, Parent Hub, Lesson Engine, and shared status components; capture both modes at desktop/mobile sizes.
