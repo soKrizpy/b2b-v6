@@ -6194,6 +6194,10 @@ html[data-theme][data-mode] .v6-star-icon path {
   stroke: var(--v6-color-star-outline, #A16207);
 }
 
+html[data-theme][data-mode] .parent-hub-stars small {
+  -webkit-text-stroke: 0;
+}
+
 html[data-theme][data-mode] .workspace-logout-button {
   color: var(--danger-strong, var(--v6-color-danger-text, #B91C1C)) !important;
   border-color: var(--danger-border, var(--v6-color-danger-border, #FECACA)) !important;
