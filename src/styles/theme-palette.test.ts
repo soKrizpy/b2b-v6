@@ -263,7 +263,7 @@ describe("Bits2Bytes two-mode palette", () => {
     const adminShell = readFileSync(join(root, "src/components/admin-shell.tsx"), "utf8");
     const tutorShell = readFileSync(join(root, "src/components/tutor-shell.tsx"), "utf8");
     const studentShell = readFileSync(join(root, "src/components/student-shell.tsx"), "utf8");
-    expect(loginTabs).toContain('v6-auth-brand-logo--dark" src="/logo/b2b-green-128.webp"');
+    expect(loginTabs).toContain('v6-auth-brand-logo--dark" src="/logo/b2b-white-128.webp"');
     for (const shell of [adminShell, tutorShell, studentShell]) {
       expect(shell).toContain('workspace-brand-logo--dark" src="/logo/b2b-green-128.webp"');
     }

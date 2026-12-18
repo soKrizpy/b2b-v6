@@ -6403,6 +6403,3 @@ html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder {
     to { opacity:1; transform:translateY(0) scale(1); }
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .v6-mascot-image { animation:none !important; transition:none !important; }
-}
