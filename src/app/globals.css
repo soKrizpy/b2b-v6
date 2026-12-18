@@ -5497,7 +5497,18 @@ html:not([data-mode="dark"]) .tutor-brand .site-brand-accent {
  .student-parent-hub .parent-hub-report-heading { flex-direction:column; gap:5px; }
  .student-parent-hub .parent-hub-report-heading time { white-space:normal; }
  .student-parent-hub .parent-hub-topic-main { grid-template-columns:1fr; gap:8px; }
- .student-parent-hub .parent-hub-topic-quick { grid-column:auto; }
+ .student-parent-hub .parent-hub-topic-quick {
+   grid-column:auto;
+   grid-template-columns:repeat(2,minmax(0,1fr));
+   gap:10px 14px;
+ }
+ .student-parent-hub .parent-hub-topic-quick > div:nth-child(3) {
+   grid-column:1 / -1;
+   padding-top:8px;
+   border-top:1px solid var(--v6-color-border);
+ }
+ .student-parent-hub .parent-hub-topic-quick small { font-size:10px; }
+ .student-parent-hub .parent-hub-topic-quick strong { font-size:13px; }
  .student-parent-hub .parent-hub-detail-grid { grid-template-columns:1fr 1fr; }
 }
 @media(max-width:380px) {
