@@ -171,5 +171,20 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(reportForm).toContain("className=\"tutor-class-back\"");
     expect(lessonWorkspace).toContain("var(--v6-color-success-text, #14532D)");
   });
+
+  it("applies reduced-motion preferences globally in Light and Dark modes", () => {
+    const reducedMotionIndex = workspaceCss.lastIndexOf("@media (prefers-reduced-motion: reduce)");
+    expect(reducedMotionIndex).toBeGreaterThan(-1);
+    const reducedMotionRules = workspaceCss.slice(reducedMotionIndex);
+    expect(reducedMotionRules).toContain("*,");
+    expect(reducedMotionRules).toContain("*::before");
+    expect(reducedMotionRules).toContain("*::after");
+    expect(reducedMotionRules).toContain("scroll-behavior: auto !important");
+    expect(reducedMotionRules).toContain("animation-duration: 0.01ms !important");
+    expect(reducedMotionRules).toContain("animation-iteration-count: 1 !important");
+    expect(reducedMotionRules).toContain("transition-duration: 0.01ms !important");
+    expect(reducedMotionRules).toContain("transition-delay: 0ms !important");
+  });
+
 });
 

@@ -233,3 +233,9 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Supabase read-only inspection confirmed `public.lesson_engine_student_topic_reflections` exists with RLS enabled and migration `20261218081528` recorded. Preview-only `LESSON_ENGINE_OPERATIONAL_TABLES_ENABLED` is configured as true. No schema or data change was made during this audit.
 - The 390px Tutor/Admin captures showed their topbars did not present the same compact brand + learning tagline + appearance-control composition as Student. The follow-up correction moves the ThemeSwitcher into each role's topbar tools and adds authenticated E2E assertions for both mobile and desktop.
 - Keep all changes on `preview`. Do not change Auth/MPIN, secrets, student data, Supabase schema, deployment configuration, or Production.
+
+
+## 2026-12-18 — Reduced motion across both appearance modes
+- Final global CSS now honors `prefers-reduced-motion: reduce` in both Light and Dark modes, including pseudo-elements, transitions, animations, and smooth scrolling.
+- Added a regression assertion in `src/styles/theme-palette.test.ts`.
+- CSS and test only. No database, API, Auth/MPIN, secrets, environment, or production changes.

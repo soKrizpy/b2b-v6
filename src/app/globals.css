@@ -6002,3 +6002,18 @@ html[data-theme="dark"] .lesson-node--challenge .lesson-node-icon {
   .admin-topbar .workspace-topbar-tools > span,
   .tutor-topbar .workspace-topbar-tools > span { font-size:9px; }
 }
+
+
+/* Global reduced-motion support — applies consistently in Light and Dark modes. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}

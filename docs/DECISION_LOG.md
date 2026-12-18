@@ -633,3 +633,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Tutor and Admin use the same responsive header contract as Student: Bits2Bytes wordmark at the left; `Belajar · Praktik · Berkarya` followed by the Light/Dark control at the right on compact screens.
 - The ThemeSwitcher belongs in `.workspace-topbar-tools`; desktop role title remains beside the brand. The mobile tagline must remain visible and must not be hidden by the generic workspace-tools rule.
 - Add authenticated Playwright assertions for brand, tagline, and theme control at 390px and 1280px. Presentation-only; no navigation, role, workflow, data, API, or permission changes.
+
+
+## 2026-12-18 — Honor reduced-motion preference globally
+- QA found the previous broad reduced-motion override was scoped to Light Mode, leaving Dark Mode dependent on scattered component-specific rules.
+- Apply one final global `prefers-reduced-motion: reduce` override to all elements and pseudo-elements, independent of appearance mode.
+- Keep this CSS-only: no client-side preference state, dependency, network request, or business-flow change. A source-level regression test protects the contract.

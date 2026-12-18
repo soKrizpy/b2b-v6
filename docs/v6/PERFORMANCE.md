@@ -110,3 +110,10 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
 - Tutor and Admin move the existing ThemeSwitcher into the existing topbar tools slot and reuse the same short learning tagline as Student.
 - This is a small DOM/CSS presentation change: no new client provider, state, dependency, image, request, or data query. No measured performance gain is claimed.
 - Authenticated E2E checks brand, tagline, and appearance-control visibility at 390px and 1280px, alongside the existing responsive screenshots and overflow assertions.
+
+
+## 2026-12-18 — Global reduced-motion coverage
+- A final global `prefers-reduced-motion: reduce` rule now applies to elements and pseudo-elements regardless of Light/Dark appearance mode.
+- The rule reduces animation and transition duration, clears their delays, and disables smooth scrolling when the operating system requests reduced motion.
+- CSS-only: no JavaScript, dependency, image, network request, or database change. No performance gain is claimed.
+- A unit regression test protects the global rule and its coverage.
