@@ -619,3 +619,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Preserve authored learning-node order and present each Materi/Praktik/code node as its own guided step. Brief uses existing project outcome/instructions; Tips/Variasi and Kode Lengkap receive explicit visual labels; Challenge keeps its authored code/instructions.
 - Cek Pemahaman and one optional Refleksi remain separate from the five-question formal Quiz.
 - No curriculum records, database/schema, API, Auth/MPIN, student progress, main, or Production changes. Six workflow-stage contract remains unchanged.
+
+
+## 2026-12-18 — Parent Hub mobile readability
+
+- On viewports up to 640px, each topic's quick summary now uses two readable columns for learning stage and best score; project status spans the full second row.
+- Increased the small metadata label/value sizes slightly. Desktop layout and the underlying Parent Hub data/query contract are unchanged.
+- Authenticated E2E asserts the mobile grid structure and retains desktop/mobile full-page screenshots plus horizontal-overflow checks.
+- CSS and E2E only. No database, API, Auth/MPIN, secrets, infrastructure, main, or Production changes.
