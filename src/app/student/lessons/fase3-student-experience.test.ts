@@ -289,8 +289,8 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("Progres tahap workflow");
     expect(html).toContain('aria-label="Jalur misi belajar"');
     expect(html).toContain('aria-label="Brief: Selesai"');
-    expect(html).toContain('aria-label="Materi: Misi aktif"');
-    expect(html).toContain('aria-label="Latihan: Terkunci"');
+    expect(html).toContain('aria-label="Materi + Praktik: Misi aktif"');
+    expect(html).not.toContain('aria-label="Latihan: Terkunci"');
     expect(html).toContain('aria-label="Cek: Terkunci"');
     expect(html).toContain('aria-label="Refleksi: Opsional"');
     expect(html).toContain('aria-label="Tantangan: Terkunci"');
@@ -304,6 +304,33 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("lesson-slide-mode");
     expect(html).toContain("lesson-slide-card");
     expect(html).toContain("lesson-slide-actions");
+  });
+
+  it("combines short explanations with hands-on practice and removes any pre-check Reflection node", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 28, module_id: 29, module_title: "Scratch Beginner", title: "Kucing Berjalan", description: "Topik 1", order_index: 0, engine_topic_id: "beginner-scratch-01" },
+      content: {
+        learningPath: [
+          { id: "lesson-a", type: "lesson", title: "Kenali Blok Gerak", content: "Blok gerak membuat sprite berpindah. Pilih blok sesuai arah yang kamu mau.\n\nPenjelasan tambahan yang tidak harus langsung dibaca." },
+          { id: "practice-a", type: "practice", title: "Coba Gerakkan Sprite", content: "Tarik blok gerak ke area kode lalu jalankan." },
+          { id: "reflection-old", type: "practice", title: "Refleksi Sebelum Cek", content: "Konten refleksi lama tidak boleh muncul." },
+          { id: "code-a", type: "code", title: "Contoh Blok", code: "move 10 steps" },
+        ],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain("Blok gerak membuat sprite berpindah.");
+    expect(html).toContain("Coba Gerakkan Sprite");
+    expect(html).toContain("Tarik blok gerak ke area kode lalu jalankan.");
+    expect(html).toContain("Contoh Blok");
+    expect(html).toContain("Baca penjelasan tambahan");
+    expect(html).not.toContain("Penjelasan tambahan yang tidak harus langsung dibaca.");
+    expect(html).not.toContain("Refleksi Sebelum Cek");
+    expect(html).not.toContain("Konten refleksi lama tidak boleh muncul.");
+    expect(html.match(/aria-label="Refleksi: Opsional"/g) ?? []).toHaveLength(1);
   });
 
   it("shows optional Reflection after Cek Pemahaman without adding a workflow completion requirement", () => {
