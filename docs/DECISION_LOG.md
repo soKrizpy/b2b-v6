@@ -1,3 +1,11 @@
+## 2026-12-18 — Dark Mode palette consistency
+- A legacy workspace color layer was still applying green-black surfaces, lime primary accents, teal secondary accents, and green success states in Dark Mode.
+- Dark Mode now has one authoritative violet-led override for workspace surfaces, primary/secondary accents, success states, and Lesson Engine Practice accents. Warning remains gold; danger remains red.
+- Lime is reserved for the brand numeral and tiny decorative brand details. Dark progress/completion/star accents use violet; the brand lime token remains separate.
+- UI-only change on Preview. No business logic, navigation, API, database, Supabase, Auth/MPIN, secrets, or Production changes.
+
+---
+
 ## 2026-12-18 — Topic-specific Bonus Challenges
 - Tampilan challenge dari konten topik yang sudah ada diperjelas menjadi kartu Misi Bonus bernama, dengan instruksi spesifik dan nilai XP yang bersumber dari data topik.
 - Tantangan tetap opsional; alur skip, penyimpanan progress, dan aturan quiz tidak diubah. Label XP hanya menampilkan nilai yang sudah tersimpan, bukan mengklaim penambahan XP baru.
