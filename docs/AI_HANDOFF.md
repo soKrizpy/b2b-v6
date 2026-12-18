@@ -217,3 +217,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Cek Pemahaman and one optional Refleksi remain separate; the formal five-question Quiz remains on its separate Quiz route.
 - Preserved the six workflow stages, progress endpoints, challenge skip behavior, project submission, and Tutor/Quiz gates. No curriculum content/data/schema/API/Auth/MPIN/Supabase changes.
 - Verify the exact Preview commit with typecheck, unit tests, build, and configured Playwright E2E. No deployment was requested or performed.
+
+
+## 2026-12-18 — Parent Hub mobile readability
+
+- On viewports up to 640px, each topic's quick summary now uses two readable columns for learning stage and best score; project status spans the full second row.
+- Increased the small metadata label/value sizes slightly. Desktop layout and the underlying Parent Hub data/query contract are unchanged.
+- Authenticated E2E asserts the mobile grid structure and retains desktop/mobile full-page screenshots plus horizontal-overflow checks.
+- CSS and E2E only. No database, API, Auth/MPIN, secrets, infrastructure, main, or Production changes.
