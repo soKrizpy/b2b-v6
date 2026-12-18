@@ -45,8 +45,8 @@ type Props = {
   stages: StageRow[];
   submission: Submission;
   projectHistory: ProjectHistoryRow[];
-  reflection: ReflectionAnswers | null;
-  reflectionStorageReady: boolean;
+  reflection?: ReflectionAnswers | null;
+  reflectionStorageReady?: boolean;
   quizUnlocked?: boolean;
 };
 type LessonStep = {
@@ -85,7 +85,7 @@ export default function LessonWorkspace({
   submission: initialSubmission,
   projectHistory: initialProjectHistory,
   reflection: initialReflection,
-  reflectionStorageReady,
+  reflectionStorageReady = false,
   quizUnlocked = false,
 }: Props) {
   const router = useRouter();
@@ -606,7 +606,7 @@ export default function LessonWorkspace({
                   type="button"
                   disabled={!canJump || targetStep < 0 || busy}
                   aria-current={isCurrent ? "step" : undefined}
-                  aria-label={`${stageLabels[key]}: ${statusText}`}
+                  aria-label={`${key === "check" ? "Cek" : stageLabels[key]}: ${statusText}`}
                   onClick={() => {
                     if (targetStep >= 0) {
                       setStepIndex(targetStep);

@@ -292,6 +292,7 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain('aria-label="Materi: Misi aktif"');
     expect(html).toContain('aria-label="Latihan: Terkunci"');
     expect(html).toContain('aria-label="Cek: Terkunci"');
+    expect(html).toContain('aria-label="Refleksi: Terkunci"');
     expect(html).toContain('aria-label="Tantangan: Terkunci"');
     expect(html).toContain('aria-label="Kirim tugas: Terkunci"');
     expect(html).toContain("⭐");
@@ -303,6 +304,31 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("lesson-slide-mode");
     expect(html).toContain("lesson-slide-card");
     expect(html).toContain("lesson-slide-actions");
+  });
+
+  it("shows optional Reflection after Cek Pemahaman without adding a workflow completion requirement", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 28, module_id: 29, module_title: "Scratch Beginner", title: "Kucing Berjalan", description: "Topik 1", order_index: 0, engine_topic_id: "beginner-scratch-01" },
+      content: { learningPath: [], challenge: [], project: null, estimatedDurationMinutes: 45 },
+      stages: [
+        { stage_key: "brief", status: "completed" },
+        { stage_key: "materials", status: "completed" },
+        { stage_key: "practice", status: "completed" },
+        { stage_key: "check", status: "completed" },
+        { stage_key: "challenge", status: "in_progress" },
+      ],
+      submission: null, projectHistory: [],
+      reflection: { learnedToday: "Aku belajar sprite.", favoritePart: "", difficultPart: "", updatedAt: null },
+      reflectionStorageReady: true,
+      quizUnlocked: false,
+    }));
+    expect(html).toContain("Apa hal baru yang kamu pelajari hari ini?");
+    expect(html).toContain("Bagian mana yang paling kamu sukai?");
+    expect(html).toContain("Bagian mana yang masih terasa sulit?");
+    expect(html).toContain("Tidak ada jawaban benar atau salah.");
+    expect(html).toContain("Tahap workflow selesai: 4/6 (67%)");
+    expect(html).toContain("Aku belajar sprite.");
+    expect(html).not.toContain("Cek Pemahaman tidak diberi skor");
   });
 
   it("uses stored database lesson content for Scratch Beginner", () => {
