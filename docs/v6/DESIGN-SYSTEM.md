@@ -83,14 +83,14 @@ The production workspace supports exactly two modes via `html[data-theme]` and `
 | Token | Light | Dark |
 |---|---|---|
 | Accent swatch | `#B7E432` | `#B7E432` |
-| Progress / icon accent | `#6B8E0B` | `#B7E432` |
-| Soft surface | `#F2F8D8` | `rgba(183,228,50,.14)` |
-| Accent text | `#49610B` | `#D9F99D` |
+| Progress / icon accent | `#6B8E0B` | `#C4B5FD` |
+| Soft surface | `#F2F8D8` | `rgba(167,139,250,.16)` |
+| Accent text | `#49610B` | `#D8C2FF` |
 
 Rules:
 - Light Mode is Blue-led; Dark Mode is Violet-led. Violet, not Lime, is the Dark Mode primary for buttons, active navigation, links, and focus accents.
-- Lime is a small supporting accent only: progress fills, filled stars, success markers/badges, and future XP/streak/reward indicators when those features exist. Do not invent XP/streak UI as part of a palette change.
-- Never use Lime for page backgrounds, large cards, hero backgrounds, large primary buttons, long text, or the overall Dark Mode primary palette.
+- Lime is reserved for the Bits2Bytes wordmark numeral and tiny decorative brand details. In Dark Mode, progress fills, completed states, filled stars, navigation, and practice accents use violet semantic tokens.
+- Never use Lime for page backgrounds, large cards, hero backgrounds, large primary buttons, progress fills, long text, or the overall Dark Mode primary palette.
 - On Light surfaces, use the darker accessible lime shade `#6B8E0B` for small icons/progress indicators; the brighter `#B7E432` is suitable as a small swatch or when placed on a dark surface. Keep text contrast at WCAG AA and non-text controls at least 3:1 where applicable.
 - Success keeps clear semantics but uses a subtle lime-tinted surface and high-contrast text/icon. Do not recolor warnings or errors as success.
 - Keep the two semantic CSS token layers synchronized: `src/app/globals.css` and `src/styles/v6-tokens.css`.
