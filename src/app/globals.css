@@ -6257,3 +6257,111 @@ html[data-theme="dark"][data-mode="dark"] body .v6-auth-card .v6-btn--primary:ac
   background: linear-gradient(135deg, #6D28D9 0%, #5B21B6 100%) !important;
   background-color: #5B21B6 !important;
 }
+
+
+/* Centered login identity: one brand header above the shared Student/Staff card. */
+.v6-auth-main {
+  grid-template-columns:minmax(0,1fr);
+  justify-items:center;
+  align-content:center;
+  row-gap:28px;
+  padding:80px 18px 28px !important;
+}
+.v6-auth-brandbar {
+  top:14px;
+  right:18px;
+  left:auto;
+}
+.v6-auth-panel {
+  display:grid;
+  justify-items:center;
+  gap:26px;
+  width:min(100%,500px);
+  min-width:0;
+}
+.v6-auth-brand-header {
+  display:grid;
+  justify-items:center;
+  gap:6px;
+  width:100%;
+  text-align:center;
+}
+.v6-auth-brand-header .v6-auth-brand {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  min-height:48px;
+}
+.v6-auth-brand-logo {
+  display:block;
+  width:48px;
+  height:48px;
+  object-fit:contain;
+}
+.v6-auth-brand-logo--dark { display:none; }
+html[data-mode="dark"] .v6-auth-brand-logo--light { display:none; }
+html[data-mode="dark"] .v6-auth-brand-logo--dark { display:block; }
+.v6-auth-brand-header .v6-auth-brand strong {
+  color:var(--v6-color-primary-text,#1677E8);
+  font-size:clamp(24px,3vw,30px);
+  font-weight:850;
+  letter-spacing:-.045em;
+  line-height:1;
+}
+html[data-mode="dark"] .v6-auth-brand-header .v6-auth-brand strong {
+  color:var(--theme-ink,#F7F3FF);
+}
+.v6-auth-brand-tagline {
+  margin:0;
+  color:var(--v6-color-text-muted,#64748B);
+  font-size:12px;
+  font-weight:700;
+  letter-spacing:.035em;
+  line-height:1.4;
+}
+html[data-mode="dark"] .v6-auth-brand-tagline {
+  color:var(--theme-muted,#B9ACD0);
+}
+.v6-auth-panel .v6-auth-card {
+  width:100%;
+  max-height:calc(100svh - 172px) !important;
+}
+@media (min-width:900px) {
+  .v6-auth-main {
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    column-gap:clamp(24px,5vw,76px);
+    row-gap:28px;
+    padding:76px clamp(28px,5vw,84px) 36px !important;
+  }
+  .v6-auth-art {
+    grid-column:1;
+    grid-row:1;
+  }
+  .v6-auth-panel {
+    grid-column:2;
+    grid-row:1;
+    align-self:center;
+  }
+}
+@media (max-width:760px) {
+  .v6-auth-main {
+    min-height:100svh;
+    align-content:center;
+    padding:76px 16px 24px !important;
+    row-gap:24px;
+  }
+  .v6-auth-brandbar { top:10px; right:12px; left:auto; }
+  .v6-auth-panel { gap:24px; }
+  .v6-auth-panel .v6-auth-card {
+    max-height:none !important;
+    overflow:visible;
+  }
+}
+@media (max-height:560px) {
+  .v6-auth-main { align-content:start; padding-top:68px !important; }
+  .v6-auth-panel { gap:12px; }
+  .v6-auth-brand-logo { width:36px; height:36px; }
+  .v6-auth-brand-header .v6-auth-brand strong { font-size:22px; }
+  .v6-auth-panel .v6-auth-card { max-height:none !important; }
+}

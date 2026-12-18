@@ -50,10 +50,6 @@ export default function LoginTabs({
         onSubmitCapture={() => { setIsLaughing(true); setEyeOpen(false); }}
       >
         <div className="v6-auth-brandbar">
-          <a className="v6-auth-brand" href="/" aria-label="bits2bytes">
-            <img src="/logo/b2b-green-128.webp" width="36" height="36" alt="" decoding="async" />
-            <strong>bits<span className="site-brand-accent">2</span>bytes</strong>
-          </a>
           <ThemeSwitcher />
         </div>
         <div className="v6-auth-art" aria-hidden="true">
@@ -81,7 +77,16 @@ export default function LoginTabs({
             </div>
           </div>
         </div>
-        <Card className="v6-auth-card" padding="lg">
+        <section className="v6-auth-panel" aria-label="Masuk ke Bits2Bytes">
+          <header className="v6-auth-brand-header">
+            <a className="v6-auth-brand" href="/" aria-label="bits2bytes">
+              <img className="v6-auth-brand-logo v6-auth-brand-logo--light" src="/logo/b2b-green-128.webp" width="48" height="48" alt="" decoding="async" />
+              <img className="v6-auth-brand-logo v6-auth-brand-logo--dark" src="/logo/b2b-white-128.webp" width="48" height="48" alt="" decoding="async" />
+              <strong>bits<span className="site-brand-accent">2</span>bytes</strong>
+            </a>
+            <p className="v6-auth-brand-tagline">Belajar · Praktik · Berkarya</p>
+          </header>
+          <Card className="v6-auth-card" padding="lg">
           {configWarning ? (
             <p className="v6-alert v6-auth-alert" role="alert">
               {configWarning}
@@ -129,7 +134,8 @@ export default function LoginTabs({
               <StaffLoginForm />
             </div>
           )}
-        </Card>
+          </Card>
+        </section>
       </main>
     </div>
   );

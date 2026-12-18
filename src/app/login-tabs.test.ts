@@ -4,6 +4,23 @@ import { describe, expect, it } from "vitest";
 const read=(path:string)=>readFileSync(resolve(process.cwd(),path),"utf8");
 describe("login visual and password controls",()=>{
 it("keeps staff password toggle reversible and outside form submission",()=>{const s=read("src/app/staff-login-form.tsx");expect(s).toContain('type={showPassword ? "text" : "password"}');expect(s).toContain('onClick={() => setShowPassword((visible) => !visible)}');expect(s).toContain('type="button"');expect(s).toContain('aria-pressed={showPassword}');expect(s).toContain('"Tampilkan kata sandi"');expect(s).toContain('"Sembunyikan kata sandi"');});
-it("preserves login copy, empty-alt logo, and decorative panel semantics",()=>{const s=read("src/app/login-tabs.tsx");expect(s).toContain('className="v6-auth-brandbar"');expect(s).toContain('aria-label="bits2bytes"');expect(s).toContain('<strong>bits<span className="site-brand-accent">2</span>bytes</strong>');expect(s).toContain('<ThemeSwitcher />');expect(s).toContain("Siswa");expect(s).toContain("Tutor");expect(s).toContain('id="student-login-panel" role="tabpanel"');expect(s).toContain('id="staff-login-panel" role="tabpanel"');expect(s).toContain("Lewati ke konten utama");expect(s).toContain('src="/logo/b2b-green-128.webp" width="36" height="36" alt=""');expect(s).toContain('className="v6-auth-art" aria-hidden="true"');expect(s).toContain("Belajar coding itu seru!");});
+it("preserves login copy, empty-alt logo, and decorative panel semantics",()=>{const s=read("src/app/login-tabs.tsx");expect(s).toContain('className="v6-auth-brandbar"');expect(s).toContain('className="v6-auth-brand-header"');expect(s).toContain('className="v6-auth-brand-tagline">Belajar · Praktik · Berkarya</p>');expect(s).toContain('aria-label="bits2bytes"');expect(s).toContain('<strong>bits<span className="site-brand-accent">2</span>bytes</strong>');expect(s).toContain('<ThemeSwitcher />');expect(s).toContain("Siswa");expect(s).toContain("Tutor");expect(s).toContain('id="student-login-panel" role="tabpanel"');expect(s).toContain('id="staff-login-panel" role="tabpanel"');expect(s).toContain("Lewati ke konten utama");expect(s).toContain('src="/logo/b2b-green-128.webp" width="36" height="36" alt=""');expect(s).toContain('className="v6-auth-art" aria-hidden="true"');expect(s).toContain("Belajar coding itu seru!");});
 it("uses pointer hold only to change the existing MPIN input type",()=>{const s=read("src/app/student/login/form.tsx");expect(s).toContain('aria-label="Tahan untuk melihat MPIN"');expect(s).toContain('onPointerDown={() => document.getElementById("student-mpin")?.setAttribute("type", "text")}');expect(s).toContain('onPointerUp={() => document.getElementById("student-mpin")?.setAttribute("type", "password")}');expect(s).toContain('onPointerLeave={() => document.getElementById("student-mpin")?.setAttribute("type", "password")}');expect(s).toContain('onBlur={() => document.getElementById("student-mpin")?.setAttribute("type", "password")}');expect(s).not.toContain("setMpinVisible");});
+});
+describe("centered login brand layout",()=>{
+it("places the responsive brand header above the shared login card without changing login roles",()=>{
+const s=read("src/app/login-tabs.tsx");
+const c=read("src/app/globals.css");
+expect(s).toContain('className="v6-auth-panel"');
+expect(s).toContain('className="v6-auth-brand-header"');
+expect(s).toContain("Belajar · Praktik · Berkarya");
+expect(s).toContain('className="v6-auth-card"');
+expect(c).toContain(".v6-auth-panel {");
+expect(c).toContain("row-gap:28px;");
+expect(c).toContain("html[data-mode=\"dark\"] .v6-auth-brand-logo--dark { display:block; }");
+expect(c).toContain("@media (min-width:900px)");
+expect(c).toContain("@media (max-width:760px)");
+expect(s).toContain('id="student-login-panel" role="tabpanel"');
+expect(s).toContain('id="staff-login-panel" role="tabpanel"');
+});
 });

@@ -269,3 +269,10 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Student and Tutor/Admin primary login actions now use the Dark Mode Student hero gradient (`#7C3AED`, `#6D28D9`, `#5B21B6`) with white text.
 - Hover and active states remain violet. Light Mode, secondary actions, form submission, authentication, and session behavior are unchanged.
 - CSS and source-level palette regression only; no backend/API, Auth/MPIN, Supabase, secrets, CI configuration, or deployment settings changed.
+
+
+## 2026-12-18 — Centered login brand header
+- Student and Tutor/Admin login share one centered identity block above the login card: theme-aware logo mark, lowercase `bits2bytes` wordmark with lime numeral `2`, and the tagline “Belajar · Praktik · Berkarya”.
+- Keep the appearance switcher at the upper-right. Desktop retains the existing decorative learning illustration beside the centered login column; mobile presents the brand and card in one readable vertical flow.
+- Light Mode uses the green logo asset; Dark Mode uses the white logo asset. The login card remains the primary focus with a 24–28px brand-to-card gap.
+- Presentation and regression tests only. Student and Tutor/Admin login forms, role tabs, validation, MPIN/password handling, and authentication behavior are unchanged.
