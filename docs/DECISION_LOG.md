@@ -664,3 +664,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Exit, logout, and Keluar controls are danger red in both appearance modes.
 - When a desktop sidebar is collapsed, show icons only (including logout); preserve accessible labels and tooltips. Expanding restores text. Tablet/mobile compact navigation is unchanged.
 - This decision supersedes earlier Dark Mode violet progress and star accent decisions. The overall Light Blue / Dark Violet primary palette remains unchanged.
+
+
+## 2026-12-18 — Owner decision: Dark Mode login button matches Student hero
+- Primary login buttons for Student and Tutor/Admin use the same Dark Mode Student hero gradient: `#7C3AED → #6D28D9 → #5B21B6`, with white text.
+- Hover and active states stay within the violet family. Light Mode and secondary actions remain unchanged.
+- Presentation-only; authentication and form behavior are not changed.
