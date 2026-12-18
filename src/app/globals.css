@@ -6227,3 +6227,12 @@ html[data-theme][data-mode] .workspace-logout-button :is(svg,span) {
     display: none !important;
   }
 }
+
+html[data-theme][data-mode] .v6-btn--danger {
+  color: var(--danger-strong, var(--v6-color-danger-text, #B91C1C)) !important;
+  border-color: var(--danger-border, var(--v6-color-danger-border, #FECACA)) !important;
+  background: var(--danger-tint, var(--v6-color-danger-soft, #FEF2F2)) !important;
+}
+html[data-theme][data-mode] .v6-btn--danger:hover:not(:disabled) {
+  background: var(--danger-hover, var(--v6-color-danger-soft, #FEE2E2)) !important;
+}
