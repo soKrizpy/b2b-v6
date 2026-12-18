@@ -54,6 +54,8 @@ html[data-theme="light"] {
   --v6-color-success-border:#C8E27A; --v6-color-success-text:#49610B;
   --v6-color-encourage:#A77B13; --v6-color-on-encourage:#18211D; --v6-color-encourage-soft:#FFF3D2;
   --v6-color-encourage-border:#E6C878; --v6-color-encourage-text:#75540A;
+  --v6-color-warning:#92400E; --v6-color-warning-soft:#FFFBEB; --v6-color-warning-border:#FDE68A; --v6-color-warning-text:#92400E;
+  --v6-color-danger:#B91C1C; --v6-color-danger-soft:#FEF2F2; --v6-color-danger-border:#FECACA; --v6-color-danger-text:#B91C1C;
   --v6-color-star-filled:#6B8E0B; --v6-color-star-empty:#73827A;
 }
 
@@ -76,6 +78,8 @@ html[data-theme="dark"] {
   --v6-color-success-border:rgba(183,228,50,.36); --v6-color-success-text:#D9F99D;
   --v6-color-encourage:#DEBA4A; --v6-color-on-encourage:#070A09; --v6-color-encourage-soft:rgba(222,186,74,.12);
   --v6-color-encourage-border:#A98516; --v6-color-encourage-text:#F0D27A;
+  --v6-color-warning:#FCD34D; --v6-color-warning-soft:rgba(252,211,77,.12); --v6-color-warning-border:#A98516; --v6-color-warning-text:#FCD34D;
+  --v6-color-danger:#FCA5A5; --v6-color-danger-soft:#3B2028; --v6-color-danger-border:#71333E; --v6-color-danger-text:#FCA5A5;
   --v6-color-star-filled:#D9F99D; --v6-color-star-empty:#6E7D75;
 }
 
@@ -235,6 +239,12 @@ html[data-theme="dark"] {
   border-color: var(--v6-color-encourage-border);
   background-color: var(--v6-color-encourage-soft);
   color: var(--v6-color-encourage-text);
+}
+
+.v6-card--danger {
+  border-color: var(--v6-color-danger-border);
+  background-color: var(--v6-color-danger-soft);
+  color: var(--v6-color-danger-text);
 }
 
 .v6-card--interactive:hover {
@@ -630,9 +640,9 @@ html[data-theme="dark"] {
   margin: 0;
   padding: var(--v6-space-3) var(--v6-space-4);
   border-radius: var(--v6-radius-md);
-  border: 1px solid var(--v6-color-encourage-border);
-  background-color: var(--v6-color-encourage-soft);
-  color: var(--v6-color-encourage-text);
+  border: 1px solid var(--v6-color-danger-border);
+  background-color: var(--v6-color-danger-soft);
+  color: var(--v6-color-danger-text);
   font-size: var(--v6-text-sm);
   font-weight: 700;
   line-height: var(--v6-leading-normal);
@@ -663,3 +673,9 @@ html[data-theme="dark"] {
     transform: none;
   }
 }
+
+
+/* Auth brand variants: render only the logo matching the active appearance. */
+.v6-auth-brand-mark--dark { display: none; }
+html[data-theme="dark"] .v6-auth-brand-mark--light { display: none; }
+html[data-theme="dark"] .v6-auth-brand-mark--dark { display: block; }
