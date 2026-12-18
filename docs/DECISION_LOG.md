@@ -572,3 +572,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Preserve the existing data contract and all existing server-side reads, role checks, meeting ownership, topic eligibility, report eligibility, and action destinations. No new metric or backend data is introduced.
 - E2E verifies both main section headings and retains authenticated responsive screenshots at 1280px and 390px plus horizontal-overflow assertions.
 - Preview only. No Supabase/database, backend/API, Auth/MPIN, secrets, main, or Production changes. CI and browser visual acceptance on the latest commit remain required.
+
+
+## 2026-12-18 — Admin operations workspace refresh
+
+- /admin overview is reorganized around the admin's operational flow: date/context header with a direct schedule action, four existing summary metrics, today's class agenda, and a compact quick-navigation rail for students, schedule, billing, and reports.
+- Empty agenda state now offers a direct route to the schedule calendar. Existing meeting actions (join, open/release topic, edit, archive) remain attached to their current meeting records and use their existing handlers.
+- No new metrics, queries, APIs, business rules, data contracts, permissions, or routes were introduced. Existing student count, weekly session, unpaid invoice, incomplete report, and meeting data are unchanged.
+- E2E asserts the dashboard hierarchy and key navigation destinations; the existing authenticated desktop/mobile screenshot and horizontal-overflow checks remain in place.
+- Preview only. No Supabase/database, backend/API, Auth/MPIN, secrets, main, or Production changes. Exact-commit CI and browser visual acceptance remain required.
