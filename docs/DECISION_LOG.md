@@ -699,3 +699,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively. Leaving the active field returns the mascot to `idle.webp`; moving focus to the eye-hold control preserves Cover Eyes until Peek is released.
 - This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
 - No new dependencies, images, network requests, timers, or background work are introduced.
+
+
+## 2026-12-18 — Admin dashboard: remove quick navigation
+- Seksi "Navigasi Cepat / Aksi cepat" dihapus dari dashboard Admin agar area utama fokus pada ringkasan operasional dan kelas hari ini.
+- Tautan operasional tetap tersedia melalui navigasi utama Admin dan tautan pada kartu ringkasan; tidak ada route, hak akses, atau alur bisnis yang diubah.
+- Regression coverage diperbarui pada unit test dashboard dan authenticated Playwright E2E.
+- UI-only; tidak menyentuh backend, database, Supabase, Auth/MPIN, atau konfigurasi deployment.
