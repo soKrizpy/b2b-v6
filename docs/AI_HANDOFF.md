@@ -160,3 +160,12 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Source of truth: the approved Student hero contract in this handoff and docs/v6/DESIGN-SYSTEM.md: Light hero solid Blue; Dark hero violet gradient; white hero copy; translucent mode-specific progress panel/track; light-lime fill #D9F99D in both modes.
 - Corrected only the E2E color assertions to match that contract, including explicit checks for the Dark Mode violet gradient. No application CSS, page component, data, backend, Supabase, Auth, MPIN, or environment configuration changed.
 - Verify the authenticated E2E again on the exact new Preview commit before acceptance.
+
+
+## 2026-12-18 — Tutor Workspace layout refresh
+
+- /tutor now presents a task-oriented Tutor Workspace: a greeting/date header, three compact activity indicators, today's teaching agenda, and pending student evaluations.
+- The agenda and follow-up sections use a responsive two-column desktop composition and stack on compact screens. Class actions remain attached to their existing meeting/student rows.
+- This is a presentation-only reorganization. Existing server queries, data sources, ownership checks, report eligibility, topic release, schedule actions, routes, and role permissions are unchanged.
+- Playwright's authenticated Tutor flow now explicitly asserts both agenda and follow-up section headings, then captures the existing 1280px and 390px screenshots and checks horizontal overflow.
+- No Supabase/database, backend/API, Auth/MPIN, secrets, infrastructure, main, or Production changes.
