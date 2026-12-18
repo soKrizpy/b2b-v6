@@ -54,7 +54,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 
 ## 2026-12-17 — Student hero CTA and dark-mode color
 - Removed the hero's fallback adventure CTA ("Lanjutkan Petualangan" / "Mulai Petualangan") when there is no currently joinable class. The "Masuk Kelas" and "Lihat Misi" actions remain available only when a joinable class exists.
-- **Approved Student hero palette:** Light Mode uses a blue hero; Dark Mode uses a violet/purple gradient (`#7C3AED` → `#6D28D9` → `#5B21B6`), never a lime hero. Hero copy stays white; the progress panel is translucent violet and the progress fill may use light lime as a small accent for contrast. This component-specific rule overrides older Student-hero color notes in historical docs. Dark Mode's general semantic Primary is also violet; lime is reserved for small supporting accents such as progress, stars, and success markers.
+- **Approved Student hero palette:** Light Mode uses a blue hero; Dark Mode uses a violet/purple gradient (`#7C3AED` → `#6D28D9` → `#5B21B6`), never a lime hero. Hero copy stays white; the progress panel is translucent violet and the progress fill may use light lime as a small accent for contrast. This component-specific rule overrides older Student-hero color notes in historical docs. Dark Mode's general semantic Primary, progress, completed states, stars, and practice accents use violet. Lime is reserved for the brand numeral; the Student hero's approved progress fill is a component-specific exception.
 - Added a server-rendered page test to ensure the hero does not show an adventure CTA when no class is joinable.
 - Preview only; no database, authentication, MPIN, secrets, or Production changes.
 
