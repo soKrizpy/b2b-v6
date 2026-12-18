@@ -655,3 +655,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Kartu Akses Ditolak dan alert error menggunakan token danger; logo halaman tersebut mengikuti aset Light/Dark yang disetujui.
 - Perubahan hanya pada presentasi, token, tes regresi, dan dokumentasi. Alur logout, autentikasi, otorisasi, navigasi, database, dan data tidak diubah.
 - Palet workspace legacy/gemstone belum dihapus karena masih ada halaman yang membaca variabel tersebut; migrasi menyeluruh harus dilakukan bertahap dengan audit komponen dan regresi tersendiri.
+
+
+## 2026-12-18 — Owner decision: lime progress, gold outlined stars, red logout
+
+- Every progress bar is lime green (`#B7E432`) in Light and Dark Mode, including the Student hero and all general/specialized progress bars. Add a darker lime edge (`#6B8E0B`) for clear definition against tracks.
+- Stars are yellow (`#FACC15`) with a golden outline (`#A16207` Light, `#D4A017` Dark). Empty stars remain gold-outlined.
+- Exit, logout, and Keluar controls are danger red in both appearance modes.
+- When a desktop sidebar is collapsed, show icons only (including logout); preserve accessible labels and tooltips. Expanding restores text. Tablet/mobile compact navigation is unchanged.
+- This decision supersedes earlier Dark Mode violet progress and star accent decisions. The overall Light Blue / Dark Violet primary palette remains unchanged.
