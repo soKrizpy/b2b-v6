@@ -250,5 +250,13 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(workspaceCss).toContain(".workspace-sidebar-toggle span");
   });
 
+  it("matches the Dark Mode login primary action to the Student hero violet gradient", () => {
+    expect(workspaceCss).toContain('html[data-theme="dark"][data-mode="dark"] body .v6-auth-card .v6-btn--primary');
+    expect(workspaceCss).toContain('linear-gradient(135deg, #7C3AED 0%, #6D28D9 52%, #5B21B6 100%)');
+    expect(workspaceCss).toContain('background-color: #6D28D9 !important;');
+    expect(workspaceCss).toContain('color: #FFFFFF !important;');
+    expect(workspaceCss).toContain('.v6-auth-card .v6-btn--primary:hover:not(:disabled)');
+  });
+
 });
 
