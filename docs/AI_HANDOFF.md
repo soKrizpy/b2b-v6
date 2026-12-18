@@ -152,3 +152,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Existing server queries, authorization, source tables, scoring, and report/project mapping were not changed.
 - CSS uses semantic v6 theme tokens and responsive layouts for desktop/mobile. Parent Hub topic labels display `order_index + 1` without changing database ordering.
 - Preview implementation commits: `8ca6fbe` (page) and `211644e` (styles). Verify CI and Vercel Preview for the final combined branch head before owner visual acceptance.
+
+
+## 2026-12-18 — Student hero E2E palette contract correction
+
+- CI run 50184956645 reached the authenticated Joni–Tutor–Admin flow, then failed in assertStudentHeroColors; the app rendered the approved light-lime progress fill #D9F99D, while the test still expected white. The same test also retained obsolete Dark Mode expectations (solid lime hero, dark text, and dark green progress fill).
+- Source of truth: the approved Student hero contract in this handoff and docs/v6/DESIGN-SYSTEM.md: Light hero solid Blue; Dark hero violet gradient; white hero copy; translucent mode-specific progress panel/track; light-lime fill #D9F99D in both modes.
+- Corrected only the E2E color assertions to match that contract, including explicit checks for the Dark Mode violet gradient. No application CSS, page component, data, backend, Supabase, Auth, MPIN, or environment configuration changed.
+- Verify the authenticated E2E again on the exact new Preview commit before acceptance.
