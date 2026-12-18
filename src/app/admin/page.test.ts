@@ -65,7 +65,7 @@ describe("Admin default Overview", () => {
     expect(rendered).toContain("Laporan belum selesai");
     expect(rendered).toContain("4");
     expect(rendered).toContain("Kelas hari ini");
-    expect(rendered).toContain("Tidak ada kelas hari ini.");
+    expect(rendered).toContain("Belum ada kelas yang dijadwalkan hari ini.");
     expect(mocks.getAdminScheduleCalendar).toHaveBeenCalledWith(today().slice(0, 7));
     expect(mocks.countAdminStudents).toHaveBeenCalledOnce();
     expect(mocks.getAdminOverviewSummary).toHaveBeenCalledOnce();
@@ -104,7 +104,7 @@ describe("Admin default Overview", () => {
     });
     const page = await AdminOverviewPage();
     expect(JSON.stringify(page)).not.toContain("Besok");
-    expect(JSON.stringify(page)).toContain("Tidak ada kelas hari ini.");
+    expect(JSON.stringify(page)).toContain("Belum ada kelas yang dijadwalkan hari ini.");
   });
 
   it("propagates authorization infrastructure failures", async () => {
