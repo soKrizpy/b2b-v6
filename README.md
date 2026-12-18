@@ -100,3 +100,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Refleksi siswa adalah aktivitas opsional setelah Cek Pemahaman, dengan tiga jawaban terbuka yang disimpan terpisah dari `check_answers`.
 - Refleksi tidak memiliki skor dan tidak memengaruhi XP, Lives, penyelesaian topik, Quiz, atau Final Boss.
 - Migration `20261218100000_lesson_engine_student_topic_reflections.sql` disiapkan bersama smoke test least-privilege. Jangan menerapkannya ke Supabase Production; database staging terpisah diperlukan untuk uji persistensi dan otorisasi lintas-role.
+
+
+## 2026-12-18 — Student lesson flow simplification
+- Student Workspace now pairs lesson explanations with the related practice/code nodes in the same guided slide. The six persisted workflow stages remain intact; Materials + Practice are completed together in the existing progress contract.
+- Long secondary paragraphs in lesson explanations are collapsed behind “Baca penjelasan tambahan”; practice instructions and code examples remain visible.
+- Reflection curriculum nodes are filtered from the pre-check learning path. The single optional Reflection activity remains after Cek Pemahaman.
+- No curriculum records, database schema, API, Auth/MPIN, or student progress data were changed.
