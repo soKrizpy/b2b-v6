@@ -169,3 +169,12 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - This is a presentation-only reorganization. Existing server queries, data sources, ownership checks, report eligibility, topic release, schedule actions, routes, and role permissions are unchanged.
 - Playwright's authenticated Tutor flow now explicitly asserts both agenda and follow-up section headings, then captures the existing 1280px and 390px screenshots and checks horizontal overflow.
 - No Supabase/database, backend/API, Auth/MPIN, secrets, infrastructure, main, or Production changes.
+
+
+## 2026-12-18 — Admin operations workspace refresh
+
+- /admin overview is reorganized around the admin's operational flow: date/context header with a direct schedule action, four existing summary metrics, today's class agenda, and a compact quick-navigation rail for students, schedule, billing, and reports.
+- Empty agenda state now offers a direct route to the schedule calendar. Existing meeting actions (join, open/release topic, edit, archive) remain attached to their current meeting records and use their existing handlers.
+- No new metrics, queries, APIs, business rules, data contracts, permissions, or routes were introduced. Existing student count, weekly session, unpaid invoice, incomplete report, and meeting data are unchanged.
+- E2E asserts the dashboard hierarchy and key navigation destinations; the existing authenticated desktop/mobile screenshot and horizontal-overflow checks remain in place.
+- Preview only. No Supabase/database, backend/API, Auth/MPIN, secrets, main, or Production changes. Exact-commit CI and browser visual acceptance remain required.
