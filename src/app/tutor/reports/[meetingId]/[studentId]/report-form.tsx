@@ -246,7 +246,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
                     minWidth: 48, minHeight: 48,
                     border: "1px solid var(--border, #d1d5db)", borderRadius: 8,
                     padding: "6px 10px", background: ratings[key] >= value ? "var(--v6-color-surface-muted, var(--muted, #f3f4f6))" : "transparent",
-                    color: ratings[key] >= value ? "var(--v6-color-star-filled, #8A650B)" : "var(--v6-color-star-empty, #73827A)", fontSize: 24, cursor: "pointer",
+                    color: ratings[key] >= value ? "var(--v6-color-star-filled, #FACC15)" : "transparent", WebkitTextStroke: "1px var(--v6-color-star-outline, #A16207)", fontSize: 24, cursor: "pointer",
                   }}
                 >★</button>
               ))}
