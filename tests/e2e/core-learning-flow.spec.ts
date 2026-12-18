@@ -121,7 +121,7 @@ async function assertStudentHeroColors(page: Page, mode: "light" | "dark") {
     expect(styles.progressDetail).toBe("rgb(255, 255, 255)");
     expect(styles.track).toBe("rgba(255, 255, 255, 0.22)");
   }
-  expect(styles.fill, "Student hero progress fill must use the approved light-lime accent in both modes").toBe("rgb(217, 249, 157)");
+  expect(styles.fill, "Student hero progress fill must use lime in both modes").toBe("rgb(183, 228, 50)");
 }
 
 async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, pageName: string) {
@@ -317,6 +317,9 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // 2. Dokumentasikan Quest Map Joni, lalu pilih topik aktif untuk alur belajar.
     await page.goto("/student/lessons");
     await expect(page.getByRole("heading", { level: 1, name: "Petualangan Coding" })).toBeVisible();
+    const questProgressFill = page.locator(".quest-adventure-progress-track > span").first();
+    await expect(questProgressFill, "Quest Map progress fill must be lime").toBeVisible();
+    await expect(questProgressFill).toHaveCSS("background-color", "rgb(183, 228, 50)");
     await captureResponsiveScreenshots(page, testInfo, "student-quest-map");
 
     // Quest Map must expose the exact topic just released by Admin.
@@ -445,6 +448,15 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     const radiogroups = page.locator('[role="radiogroup"]');
     const groupCount = await radiogroups.count();
+    const firstRatingStar = radiogroups.first().getByRole("radio", { name: "5 dari 5 bintang" });
+    const starStyle = await firstRatingStar.evaluate((element) => ({
+      fill: getComputedStyle(element).color,
+      outline: getComputedStyle(element).webkitTextStrokeColor,
+      outlineWidth: getComputedStyle(element).webkitTextStrokeWidth,
+    }));
+    expect(starStyle.fill).toBe("rgb(250, 204, 21)");
+    expect(starStyle.outline).toBe("rgb(161, 98, 7)");
+    expect(starStyle.outlineWidth).toBe("1px");
     for (let idx = 0; idx < groupCount; idx += 1) {
       await radiogroups.nth(idx).getByRole("radio", { name: "5 dari 5 bintang" }).click();
     }
@@ -516,6 +528,9 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     const tutorReportRegion = page.getByRole("region", { name: "Laporan Sesi Tutor" });
     await expect(tutorReportRegion.getByText(/Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi\./)).toBeVisible();
     await expect(page.getByRole("heading", { name: "Perkembangan Belajar" })).toBeVisible();
+    const parentProgressFill = page.locator(".parent-hub-progress-track > span").first();
+    await expect(parentProgressFill, "Parent Hub progress fill must be lime").toBeVisible();
+    await expect(parentProgressFill).toHaveCSS("background-color", "rgb(183, 228, 50)");
     await expect(page.locator(".parent-hub-topic")).toHaveCount(16);
     await captureResponsiveScreenshots(page, testInfo, "student-parent-hub");
 
@@ -549,6 +564,19 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Kelas hari ini" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Aksi cepat" })).toBeVisible();
+    const collapseSidebar = page.getByRole("button", { name: "Ciutkan navigasi" });
+    await collapseSidebar.click();
+    const adminSidebar = page.locator(".admin-sidebar");
+    await expect(adminSidebar.locator(".workspace-nav-copy").first()).toBeHidden();
+    await expect(adminSidebar.locator(".workspace-nav-icon svg").first()).toBeVisible();
+    const compactLogout = adminSidebar.locator(".admin-sidebar-footer .workspace-logout-button");
+    await expect(compactLogout.locator("span")).toBeHidden();
+    await expect(compactLogout.locator("svg")).toBeVisible();
+    const logoutColor = await compactLogout.evaluate((element) => getComputedStyle(element).color);
+    expect(logoutColor).toMatch(/^rgb\((185, 28, 28|254, 202, 202)\)$/);
+    await page.getByRole("button", { name: "Perluas navigasi" }).click();
+    await expect(adminSidebar.locator(".workspace-nav-copy").first()).toBeVisible();
+    await expect(compactLogout.locator("span")).toBeVisible();
     await expect(page.getByRole("navigation", { name: "Aksi cepat Admin" }).getByRole("link", { name: /Kelola siswa/ })).toHaveAttribute("href", "/admin/students");
     await expect(page.getByRole("link", { name: /Buat jadwal kelas/ })).toHaveAttribute("href", "/admin/schedule");
     await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
