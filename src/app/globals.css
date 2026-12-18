@@ -6204,6 +6204,8 @@ html[data-theme][data-mode] .workspace-logout-button :is(svg,span) {
   color: inherit;
 }
 
+.workspace-logout-button { gap: 8px; }
+
 .workspace-logout-icon {
   display: block;
   width: 18px;
