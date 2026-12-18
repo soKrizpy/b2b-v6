@@ -563,3 +563,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Audit menemukan assertion Dark Mode juga sudah usang: test mengharapkan hero lime solid, teks gelap, dan fill hijau tua, sedangkan kontrak desain menetapkan hero gradient violet, teks putih, panel/track transparan, dan fill lime muda #D9F99D.
 - Keputusan: pertahankan UI sesuai desain yang disetujui dan perbarui assertion E2E untuk Light/Dark agar menguji warna hero, gradient, teks, panel, track, dan fill yang benar. Jangan mengubah CSS aplikasi demi meluluskan test usang.
 - Scope: test dan dokumentasi saja. Tidak ada perubahan backend, data, Supabase, Auth/MPIN, secret, main, atau Production. Hasil E2E commit baru masih harus diverifikasi.
+
+
+## 2026-12-18 — Tutor dashboard as a teaching workspace
+
+- Decision: organize /tutor around the tutor's immediate work: greeting/date, compact assigned-student/today-class/pending-report indicators, today's agenda, and student evaluations that still need follow-up.
+- Keep schedule actions and report actions in their current meeting/student context. On desktop, the agenda and pending-evaluation sections sit side by side; on smaller screens they stack.
+- Preserve the existing data contract and all existing server-side reads, role checks, meeting ownership, topic eligibility, report eligibility, and action destinations. No new metric or backend data is introduced.
+- E2E verifies both main section headings and retains authenticated responsive screenshots at 1280px and 390px plus horizontal-overflow assertions.
+- Preview only. No Supabase/database, backend/API, Auth/MPIN, secrets, main, or Production changes. CI and browser visual acceptance on the latest commit remain required.
