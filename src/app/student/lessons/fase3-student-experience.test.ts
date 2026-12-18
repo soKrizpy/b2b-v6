@@ -306,7 +306,7 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("lesson-slide-actions");
   });
 
-  it("combines short explanations with hands-on practice and removes any pre-check Reflection node", () => {
+  it("preserves authored learning-node order as individual steps and removes pre-check Reflection nodes", () => {
     const html = renderToStaticMarkup(createElement(LessonWorkspace, {
       topic: { id: 28, module_id: 29, module_title: "Scratch Beginner", title: "Kucing Berjalan", description: "Topik 1", order_index: 0, engine_topic_id: "beginner-scratch-01" },
       content: {
@@ -323,9 +323,10 @@ describe("Fase 3 student learning flow", () => {
     }));
 
     expect(html).toContain("Blok gerak membuat sprite berpindah.");
-    expect(html).toContain("Coba Gerakkan Sprite");
-    expect(html).toContain("Tarik blok gerak ke area kode lalu jalankan.");
-    expect(html).toContain("Contoh Blok");
+    expect(html).not.toContain("Coba Gerakkan Sprite");
+    expect(html).not.toContain("Tarik blok gerak ke area kode lalu jalankan.");
+    expect(html).not.toContain("Contoh Blok");
+    expect(html).toContain("Posisi langkah 2 dari 8");
     expect(html).toContain("Baca penjelasan tambahan");
     expect(html).toContain("Penjelasan tambahan yang tidak harus langsung dibaca.");
     expect(html).toContain('<details class="lesson-node-more">');
