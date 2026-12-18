@@ -604,3 +604,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Refleksi bersifat opsional, tanpa skor/XP/Lives dan tidak memengaruhi stage completion, Quiz, atau Final Boss. Tutor hanya membaca refleksi untuk siswa yang hadir pada meeting milik Tutor tersebut dan topik/enrollment yang tervalidasi.
 - Database audit menemukan Supabase Preview tidak terpisah dari Production. Karena itu hanya source migration + disposable smoke test yang disiapkan; tidak ada migration live, perubahan environment, atau data uji Production.
 - Persistensi dan acceptance lintas-role tetap BLOCKED sampai database staging terisolasi tersedia. Student UI harus menampilkan status storage unavailable dan tidak mengklaim autosave aktif.
+
+
+## 2026-12-18 — Student learning flow: practice-first and single Reflection
+- Keputusan pemilik: penjelasan materi tidak lagi dipisahkan jauh dari praktik. Setiap slide menggabungkan konsep singkat dengan langkah praktik/contoh blok terkait agar siswa segera mencoba.
+- Penjelasan tambahan pada node materi yang panjang disembunyikan secara progresif; instruksi praktik dan contoh kode tetap terlihat.
+- Hapus node bertipe/berjudul Refleksi dari jalur materi sebelum Cek Pemahaman. Pertahankan hanya satu Refleksi opsional setelah Cek Pemahaman.
+- Enam stage progress yang tersimpan tetap dipertahankan; penyelesaian tampilan “Materi + Praktik” menyelesaikan kedua stage lama secara berurutan melalui API yang sudah ada. Tidak ada perubahan backend, API, Supabase, schema, data kurikulum, Auth/MPIN, atau data siswa.
+- Regression test mencakup penghapusan Refleksi pra-cek dan penggabungan materi/praktik.
