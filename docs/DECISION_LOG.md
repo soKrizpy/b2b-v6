@@ -596,3 +596,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - No new metrics, queries, APIs, business rules, data contracts, permissions, or routes were introduced. Existing student count, weekly session, unpaid invoice, incomplete report, and meeting data are unchanged.
 - E2E asserts the dashboard hierarchy and key navigation destinations; the existing authenticated desktop/mobile screenshot and horizontal-overflow checks remain in place.
 - Preview only. No Supabase/database, backend/API, Auth/MPIN, secrets, main, or Production changes. Exact-commit CI and browser visual acceptance remain required.
+
+
+## 2026-12-18 — Refleksi siswa terpisah dari Cek Pemahaman
+
+- Keputusan: tambahkan tiga pertanyaan refleksi terbuka setelah Cek Pemahaman; jawaban per siswa/topik disimpan pada tabel khusus, bukan `check_answers`.
+- Refleksi bersifat opsional, tanpa skor/XP/Lives dan tidak memengaruhi stage completion, Quiz, atau Final Boss. Tutor hanya membaca refleksi untuk siswa yang hadir pada meeting milik Tutor tersebut dan topik/enrollment yang tervalidasi.
+- Database audit menemukan Supabase Preview tidak terpisah dari Production. Karena itu hanya source migration + disposable smoke test yang disiapkan; tidak ada migration live, perubahan environment, atau data uji Production.
+- Persistensi dan acceptance lintas-role tetap BLOCKED sampai database staging terisolasi tersedia. Student UI harus menampilkan status storage unavailable dan tidak mengklaim autosave aktif.

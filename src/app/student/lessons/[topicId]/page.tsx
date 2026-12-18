@@ -32,6 +32,8 @@ export default async function StudentLessonPage({ params }: { params: Promise<{ 
     stages={workspace.stages as Array<{stage_key:"brief"|"materials"|"practice"|"check"|"challenge"|"submission";status:"in_progress"|"completed"|"skipped";check_answers?:string[]}>}
     submission={workspace.submission}
     projectHistory={workspace.projectHistory}
+    reflection={workspace.reflection}
+    reflectionStorageReady={workspace.reflectionStorageReady}
     quizUnlocked={workspace.quizUnlocked}
   />;
 }

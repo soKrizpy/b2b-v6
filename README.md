@@ -93,3 +93,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Student Lesson Workspace now presents each existing topic challenge as a named bonus mission, retaining the database-authored instructions and XP value.
 - Challenge framing encourages experimentation and asking the Tutor for help; the existing optional-skip behavior and stage progress contract are unchanged.
 - No curriculum records, XP award logic, Supabase schema, Auth/MPIN, or production settings were changed.
+
+
+## Refleksi Lesson Engine — Preview
+
+- Refleksi siswa adalah aktivitas opsional setelah Cek Pemahaman, dengan tiga jawaban terbuka yang disimpan terpisah dari `check_answers`.
+- Refleksi tidak memiliki skor dan tidak memengaruhi XP, Lives, penyelesaian topik, Quiz, atau Final Boss.
+- Migration `20261218100000_lesson_engine_student_topic_reflections.sql` disiapkan bersama smoke test least-privilege. Jangan menerapkannya ke Supabase Production; database staging terpisah diperlukan untuk uji persistensi dan otorisasi lintas-role.

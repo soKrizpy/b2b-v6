@@ -40,6 +40,8 @@ type Props = {
   } | null;
   submission: { submission_url: string | null; submission_note: string | null; status: string; submitted_at: string } | null;
   projectHistory: ProjectHistoryRow[];
+  reflection: { learnedToday: string; favoritePart: string; difficultPart: string; updatedAt: string | null } | null;
+  reflectionStorageReady: boolean;
 };
 
 function parseInitialCompetencies(raw: unknown): string[] {
@@ -55,7 +57,7 @@ function parseInitialCompetencies(raw: unknown): string[] {
   return [];
 }
 
-export default function TutorReportForm({ meeting, student, topic, report: initialReport, submission, projectHistory: initialProjectHistory }: Props) {
+export default function TutorReportForm({ meeting, student, topic, report: initialReport, submission, projectHistory: initialProjectHistory, reflection, reflectionStorageReady }: Props) {
   const initialEvaluation = initialReport?.evaluation && typeof initialReport.evaluation === "object"
     ? initialReport.evaluation as Partial<Ratings>
     : {};
@@ -195,6 +197,32 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
             </li>)}
           </ol>
         </details>}
+      </section>
+
+      <section aria-label="Refleksi Siswa" style={{ padding: 18, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14, marginBottom: 18 }}>
+        <h2 style={{ marginTop: 0 }}>Refleksi Siswa</h2>
+        <p style={{ color: "var(--v6-color-text-muted, #5E6B64)", fontSize: 13 }}>
+          Jawaban siswa ditampilkan apa adanya dan hanya dapat dibaca oleh Tutor pada sesi ini.
+        </p>
+        {!reflectionStorageReady ? (
+          <p role="status">Penyimpanan refleksi belum tersedia pada lingkungan ini.</p>
+        ) : (
+          <div style={{ display: "grid", gap: 14 }}>
+            {([
+              ["Apa hal baru yang kamu pelajari hari ini?", reflection?.learnedToday],
+              ["Bagian mana yang paling kamu sukai?", reflection?.favoritePart],
+              ["Bagian mana yang masih terasa sulit?", reflection?.difficultPart],
+            ] as const).map(([question, answer]) => (
+              <div key={question} style={{ padding: 14, borderRadius: 12, background: "var(--v6-color-surface-muted, var(--muted, #f8fafc))" }}>
+                <strong>{question}</strong>
+                <p style={{ margin: "8px 0 0", whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+                  {answer?.trim() ? answer : "Belum dijawab."}
+                </p>
+              </div>
+            ))}
+            {reflection?.updatedAt && <small style={{ color: "var(--v6-color-text-muted, #5E6B64)" }}>Terakhir disimpan: {formatJakartaDateTime(reflection.updatedAt)}</small>}
+          </div>
+        )}
       </section>
 
       <form onSubmit={saveDraft} style={{ padding: 20, border: "1px solid var(--border, #e5e7eb)", borderRadius: 14 }}>

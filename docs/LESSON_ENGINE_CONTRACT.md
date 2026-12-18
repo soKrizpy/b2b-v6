@@ -339,3 +339,12 @@ Implementation-critical findings:
 - Draft tidak ditampilkan. Data laporan yang ditampilkan read-only: materi/topik, tanggal, lima rating, dan Catatan Tutor.
 - Aturan akses materi, progres Quest Map, pengumpulan proyek, dan Quiz tetap terpisah. Menampilkan laporan tidak membuat topic release, tidak menulis progres, dan tidak membuka Quiz.
 - Gunakan tabel laporan yang sudah dipilih oleh feature flag storage saat ini; tidak perlu schema atau migrasi baru.
+
+
+## 2026-12-18 — Refleksi siswa per topik (Preview)
+
+- Refleksi adalah aktivitas terbuka yang terpisah dari Cek Pemahaman dan formal Quiz, ditempatkan tepat setelah Cek Pemahaman.
+- Tiga jawaban disimpan per pasangan siswa/topik pada `lesson_engine_student_topic_reflections`; setiap jawaban dibatasi 2.000 karakter. Refleksi boleh kosong dan tidak memengaruhi penyelesaian materi, XP, Lives, skor, Quiz, atau Final Boss.
+- API siswa memperoleh identitas dari sesi terverifikasi dan memeriksa topic release; klien tidak dapat memilih `student_id`. Tutor hanya menerima data setelah pemeriksaan kepemilikan meeting, kehadiran siswa pada meeting, topik, dan enrollment aktif yang sudah digunakan halaman detail laporan.
+- Tabel baru mengaktifkan RLS dan tidak memberi akses langsung kepada `anon` atau `authenticated`. Akses hanya melalui server menggunakan `service_role` setelah otorisasi aplikasi; Tutor bersifat read-only.
+- Migration dan smoke test hanya disiapkan di repository. Audit 2026-12-18 menemukan tidak ada database staging/preview terpisah; project Supabase yang terhubung juga merupakan Production. Migration tidak diterapkan, environment tidak diubah, dan persistensi belum dapat dinyatakan aktif sampai diuji pada database staging/disposable yang sesuai.

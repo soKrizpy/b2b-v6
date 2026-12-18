@@ -3,6 +3,7 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { keepMeetingsWithPublishedTopics } from "@/lib/lesson-engine/tutor-targets";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
+import { canTutorReadTopicReflection } from "@/lib/lesson-engine/reflection";
 
 function fail(message: string): never {
   throw new Error(message);
@@ -112,6 +113,7 @@ export async function getTutorReportTargets(tutorId: string) {
     { data: topics, error: topicError },
     { data: meetingSubmissions, error: submissionError },
     { data: projectReviews, error: projectReviewsError },
+    { data: reflection, error: reflectionError },
   ] = await Promise.all([
     topicIds.length ? admin.from("topics").select("id,title,order_index,module_id")
       .in("id", topicIds).eq("status", "published")
@@ -262,6 +264,11 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
       .select("submission_version_id,decision,feedback,reviewed_at,reviewed_by")
       .eq("student_id", studentId).eq("topic_id", meeting.topic_id)
       .order("reviewed_at", { ascending: false }).limit(20),
+    operational
+      ? admin.from("lesson_engine_student_topic_reflections")
+          .select("learned_today,favorite_part,difficult_part,updated_at")
+          .eq("student_id", studentId).eq("topic_id", meeting.topic_id).maybeSingle()
+      : Promise.resolve({ data: null, error: null }),
   ]);
   if (studentError || topicError || reportError || submissionError || projectSubmissionsError || projectReviewsError) {
     fail("Unable to load tutor report.");
@@ -275,6 +282,16 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
   if (moduleAssignmentError) fail("Unable to verify student module enrollment.");
   if (!moduleAssignment) return null;
 
+  const reflectionScopeAllowed = canTutorReadTopicReflection({
+    tutorId,
+    meetingTeacherId: String(meeting.teacher_id),
+    studentId,
+    attendeeStudentId: String(attendee.student_id),
+    meetingTopicId: Number(meeting.topic_id),
+    reflectionTopicId: Number(meeting.topic_id),
+    hasActiveEnrollment: true,
+  });
+
   return {
     meeting: { id: Number(meeting.id), title: String(meeting.title), date: String(meeting.meeting_date) },
     student: { id: studentId, name: String(student.full_name ?? "Siswa") },
@@ -285,5 +302,12 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
       ...row,
       review: (projectReviews ?? []).find((review) => review.submission_version_id === row.id) ?? null,
     })).sort((a, b) => Number(a.version) - Number(b.version)),
+    reflection: reflectionScopeAllowed && reflection ? {
+      learnedToday: String(reflection.learned_today ?? ""),
+      favoritePart: String(reflection.favorite_part ?? ""),
+      difficultPart: String(reflection.difficult_part ?? ""),
+      updatedAt: typeof reflection.updated_at === "string" ? reflection.updated_at : null,
+    } : null,
+    reflectionStorageReady: operational && !reflectionError && reflectionScopeAllowed,
   };
 }
