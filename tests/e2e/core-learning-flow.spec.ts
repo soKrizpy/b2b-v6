@@ -323,14 +323,24 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       page.locator("main.lesson-workspace h1"),
       `Workspace untuk topik Admin release ${topicId} harus terbuka; URL aktual: ${page.url()}`,
     ).toBeVisible();
+    await expect(page.locator("main.lesson-workspace .lesson-stage-card")).toBeVisible();
+    await captureResponsiveScreenshots(page, testInfo, "student-lesson-brief");
 
-    // 3. Selesaikan Brief -> Materi -> Latihan -> Cek -> Refleksi opsional -> Tantangan -> Kirim Tugas.
+    // 3. Selesaikan Brief -> Materi + Praktik -> Cek -> Refleksi opsional -> Tantangan -> Kirim Tugas.
     const reflectionE2EAnswer = "Aku belajar membuat sprite bergerak. (Uji refleksi E2E)";
+    let lessonNodeResponsiveCaptured = false;
     let reflectionWasSaved = false;
     let reflectionResponsiveCaptured = false;
     for (let step = 0; step < 30; step += 1) {
       const submissionFormHeading = page.getByRole("heading", { name: "Kirim Tugas Utama" });
       if (await submissionFormHeading.isVisible()) break;
+
+      const activeLessonNodes = page.locator("main.lesson-workspace .lesson-node");
+      if (!lessonNodeResponsiveCaptured && await activeLessonNodes.count()) {
+        await expect(activeLessonNodes).toHaveCount(1);
+        await captureResponsiveScreenshots(page, testInfo, "student-lesson-material");
+        lessonNodeResponsiveCaptured = true;
+      }
 
       const checkOptions = page.getByRole("radio");
       if (await checkOptions.count()) {
