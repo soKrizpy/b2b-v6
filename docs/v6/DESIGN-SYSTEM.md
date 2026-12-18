@@ -89,9 +89,10 @@ The production workspace supports exactly two modes via `html[data-theme]` and `
 
 Rules:
 - Light Mode is Blue-led; Dark Mode is Violet-led. Violet, not Lime, is the Dark Mode primary for buttons, active navigation, links, and focus accents.
-- Lime is reserved for the Bits2Bytes wordmark numeral and tiny decorative brand details. In Dark Mode, progress fills, completed states, filled stars, navigation, and practice accents use violet semantic tokens.
-- Never use Lime for page backgrounds, large cards, hero backgrounds, large primary buttons, progress fills, long text, or the overall Dark Mode primary palette.
-- On Light surfaces, use the darker accessible lime shade `#6B8E0B` for small icons/progress indicators; the brighter `#B7E432` is suitable as a small swatch or when placed on a dark surface. Keep text contrast at WCAG AA and non-text controls at least 3:1 where applicable.
+- Lime remains the Bits2Bytes wordmark numeral and the mandatory fill for every progress bar in both modes. Use `#B7E432` for progress fill with a `#6B8E0B` outline; this rule applies to the Student hero and all shared/specialized progress indicators.
+- Filled stars use yellow `#FACC15` with a gold outline (`#A16207` Light, `#D4A017` Dark); empty stars keep the gold outline.
+- Logout/Exit/Keluar actions always use danger red, including icon and text, in both modes.
+- Do not use Lime for page backgrounds, large cards, hero backgrounds, large primary buttons, long text, or the overall Dark Mode primary palette. Keep all progress labels at WCAG AA text contrast and progress boundaries visually distinguishable.
 - Success keeps clear semantics: Light Mode may use its accessible lime-tinted surface; Dark Mode uses a violet-tinted surface with high-contrast text/icon. Do not recolor warnings or errors as success.
 - Keep the two semantic CSS token layers synchronized: `src/app/globals.css` and `src/styles/v6-tokens.css`.
 - Preserve geometry, navigation, role permissions, learning logic, and data when adjusting palette tokens.
@@ -106,7 +107,7 @@ The Student dashboard hero has an explicit component-level palette. This overrid
 | Hero copy | White (`#FFFFFF`) | White (`#FFFFFF`) |
 | Progress panel | Translucent blue/white treatment with readable copy | Translucent dark-violet treatment with readable white copy |
 | Progress track | Subtle translucent track | Subtle translucent violet/white track |
-| Progress fill | Light lime (`#D9F99D`) | Light lime (`#D9F99D`) |
+| Progress fill | Lime (`#B7E432`) with darker lime outline (`#6B8E0B`) | Lime (`#B7E432`) with darker lime outline (`#6B8E0B`) |
 | Primary CTA | White surface with blue text | White surface with violet text |
 
 Rules:
@@ -134,3 +135,12 @@ Rules:
 - Manual sidebar collapse is laptop/desktop-only (viewport width >= 1024px).
 - Tablet widths (761–1023px) automatically use a compact icon-only sidebar. Mobile widths use the existing compact mobile navigation.
 - Do not apply or restore a persisted collapsed state below 1024px.
+
+
+## 2026-12-18 — Owner-approved shared accent override
+
+- All progress fills are lime `#B7E432` in Light and Dark Mode, with a `#6B8E0B` outline. This includes hero, shared ProgressBar, Quest Map, Lesson Workspace, Tutor preview, module enrollment, and Parent Hub bars.
+- Rating stars are yellow `#FACC15` with a gold outline (`#A16207` Light / `#D4A017` Dark). Empty stars retain the gold outline.
+- Exit/Logout/Keluar controls are red in all workspaces and modes.
+- A manually collapsed desktop sidebar is icon-only, including its logout control; accessible names and hover tooltips remain intact. Expanded sidebar labels remain visible. Existing tablet/mobile compact navigation is unchanged.
+- This is the current owner-approved rule and supersedes the previous Dark Mode violet progress/star notes.
