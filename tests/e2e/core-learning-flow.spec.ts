@@ -512,6 +512,15 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.locator(".parent-hub-topic")).toHaveCount(16);
     await captureResponsiveScreenshots(page, testInfo, "student-parent-hub");
 
+    await page.setViewportSize({ width: 390, height: 844 });
+    const quickSummary = page.locator(".parent-hub-topic-quick").first();
+    const quickColumns = await quickSummary.evaluate((element) =>
+      getComputedStyle(element).gridTemplateColumns.split(" ").length,
+    );
+    expect(quickColumns, "Ringkasan topik mobile harus memakai dua kolom yang mudah dibaca").toBe(2);
+    await expect(quickSummary.locator("> div").nth(2)).toHaveCSS("grid-column-start", "1");
+    await expect(quickSummary.locator("> div").nth(2)).toHaveCSS("grid-column-end", "-1");
+
     await signOutViaBrowser(page);
 
     // 8. Admin login dan screenshot dashboard; halaman operasional diverifikasi setelahnya.
