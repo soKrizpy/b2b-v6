@@ -2,6 +2,7 @@
 - A legacy workspace color layer was still applying green-black surfaces, lime primary accents, teal secondary accents, and green success states in Dark Mode.
 - Dark Mode now has one authoritative violet-led override for workspace surfaces, primary/secondary accents, success states, and Lesson Engine Practice accents. Warning remains gold; danger remains red.
 - Lime is reserved for the brand numeral and tiny decorative brand details. Dark progress/completion/star accents use violet; the brand lime token remains separate.
+- Follow-up cascade correction: the legacy global CSS had reset `--v6-color-accent-lime-strong` to lime, which affected generic progress fills despite the token file being correct. Dark progress now resolves to violet; the bright lime hero progress fill remains only in its explicitly approved Student hero treatment. Recorded attendance and Lesson Engine Practice accents are also violet in Dark Mode.
 - UI-only change on Preview. No business logic, navigation, API, database, Supabase, Auth/MPIN, secrets, or Production changes.
 
 ---
