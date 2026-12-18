@@ -202,3 +202,10 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Migration `20261218100000_lesson_engine_student_topic_reflections.sql` and disposable PostgreSQL smoke assertions are committed in source only. RLS is enabled; anon/authenticated have no table privileges or policies; service_role has SELECT/INSERT/UPDATE only.
 - **BLOCKED for live persistence/acceptance:** the connected Supabase project is the shared Production project; no isolated Preview database branch is available. Do not apply the migration or change environment flags. Student editor stays disabled and reports storage unavailable until the schema is deployed to an approved isolated database.
 - Required follow-up: provision/identify isolated staging, apply migration there, run SQL smoke + authenticated student A/B and authorized/unauthorized Tutor E2E, then verify autosave/reopen and responsive screenshots. No main, Production, Supabase project, Auth/MPIN, secret, or deployment changes were made.
+
+
+## 2026-12-18 — Student lesson flow simplification
+- Preview UI now combines each lesson node with its related practice/code nodes in one guided slide. Long secondary lesson paragraphs are collapsed under “Baca penjelasan tambahan”; hands-on instructions stay visible.
+- Reflection-like learningPath nodes are excluded, leaving one optional Reflection step after Cek Pemahaman.
+- The persisted six-stage progress contract remains unchanged; the combined Materi + Praktik UI completes the existing materials and practice stages using their existing progress endpoint.
+- UI/test/docs only. No Supabase, schema, API, Auth/MPIN, student data, main, or Production changes.
