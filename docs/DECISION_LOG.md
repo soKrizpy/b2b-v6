@@ -684,3 +684,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Dark Mode logo mark switches to the alternate green asset `/logo/b2b-green-128.webp`; wordmark lettering remains light and the numeral remains lime.
 - Placeholder text is softened consistently: `#667085` in Light Mode and `#9B8FB3` in Dark Mode. Entered input values and focus behavior are unchanged.
 - UI/CSS, regression tests, and documentation only. No form submission, navigation, Auth/MPIN, API, database, Supabase, secrets, or deployment configuration changes.
+
+
+## 2026-12-18 — Interactive Bits2Bytes login mascot
+- Approved four-pose interaction: Idle, Typing, Cover Eyes, and Peek. Pose changes are driven by existing form focus/change and press/release UI events.
+- Tutor and Admin use press-and-hold to reveal password, matching the Student MPIN interaction; release, cancel, pointer leave, or blur hides it again.
+- Use the owner-uploaded WebP blobs in `public/mascot/`; no GIF/video, animation library, or new dependency. Respect reduced-motion preferences.
+- Dark Mode login logo uses the white asset. Authentication logic, session, role authorization, password/MPIN validation and server calls remain untouched.

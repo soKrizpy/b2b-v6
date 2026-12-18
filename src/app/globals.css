@@ -6384,3 +6384,25 @@ html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder {
   color:#9B8FB3 !important;
   opacity:1;
 }
+
+
+/* Interactive login mascot — lightweight, preloaded WebP pose swaps. */
+.v6-mascot-image {
+  display:block;
+  width:min(100%, 420px);
+  height:auto;
+  aspect-ratio:837 / 566;
+  object-fit:contain;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .v6-mascot-image { animation:v6-mascot-arrive 220ms ease-out both; }
+  @keyframes v6-mascot-arrive {
+    from { opacity:.88; transform:translateY(3px) scale(.99); }
+    to { opacity:1; transform:translateY(0) scale(1); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .v6-mascot-image { animation:none !important; transition:none !important; }
+}

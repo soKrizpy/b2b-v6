@@ -184,6 +184,31 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
     await expect(page.getByLabel("Nomor WhatsApp")).toBeVisible();
     await expect(page.getByLabel("MPIN (6 digit angka)")).toBeVisible();
 
+    const mascot = page.locator(".v6-mascot-image");
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await page.getByLabel("Nomor WhatsApp").focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
+    await page.getByLabel("MPIN (6 digit angka)").focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
+    const studentEye = page.getByRole("button", { name: "Tahan untuk melihat MPIN" });
+    await studentEye.hover();
+    await page.mouse.down();
+    await expect(mascot).toHaveAttribute("src", "/mascot/peek.webp");
+    await page.mouse.up();
+    await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
+
+    await staffTab.click();
+    await page.getByLabel("Email Tutor / Admin").focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
+    await page.getByLabel("Kata sandi").focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
+    const staffEye = page.getByRole("button", { name: "Tahan untuk melihat kata sandi" });
+    await staffEye.hover();
+    await page.mouse.down();
+    await expect(mascot).toHaveAttribute("src", "/mascot/peek.webp");
+    await page.mouse.up();
+    await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
+
     await page.goto("/akses-ditolak");
     await expect(page.getByRole("heading", { name: "Akses Ditolak" })).toBeVisible();
     await page.keyboard.press("Tab");

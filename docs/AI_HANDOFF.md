@@ -283,3 +283,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Dark Mode logo mark switches to the alternate green asset `/logo/b2b-green-128.webp`; wordmark lettering remains light and the numeral remains lime.
 - Placeholder text is softened consistently: `#667085` in Light Mode and `#9B8FB3` in Dark Mode. Entered input values and focus behavior are unchanged.
 - UI/CSS, regression tests, and documentation only. No form submission, navigation, Auth/MPIN, API, database, Supabase, secrets, or deployment configuration changes.
+
+
+## 2026-12-18 — Interactive login mascot
+- Owner added the four WebP poses to the repository root `mascot/`; the exact same Git blobs are referenced under `public/mascot/` for Next.js static serving. Original uploaded files are preserved.
+- LoginTabs swaps the decorative image between idle, typing, cover-eyes, and peek based on existing form focus/change events and pointer hold on the visibility control.
+- Tutor/Admin password reveal now matches Student: visible only while the eye control is held, and hidden on release/cancel/leave/blur. No auth/session/role/MPIN processing changes.
+- Dark login wordmark now pairs with `/logo/b2b-white-128.webp`.
+- E2E coverage is added to the public login accessibility test; check exact Preview CI before declaring PASS.

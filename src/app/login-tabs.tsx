@@ -19,7 +19,6 @@ export default function LoginTabs({
   const [isTyping, setIsTyping] = useState(false);
   const [isPassword, setIsPassword] = useState(false);
   const [eyeOpen, setEyeOpen] = useState(false);
-  const [isLaughing, setIsLaughing] = useState(false);
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -38,16 +37,17 @@ export default function LoginTabs({
       <main id="main-content" className="v6-auth-main" tabIndex={-1}
         onFocusCapture={(event) => {
           const target = event.target as HTMLInputElement;
-          if (target.type === "email" || target.type === "tel") { setIsTyping(true); setIsPassword(false); setIsLaughing(false); }
-          if (target.type === "password") { setIsPassword(true); setIsTyping(false); setIsLaughing(false); }
+          if (target.type === "email" || target.type === "tel") { setIsTyping(true); setIsPassword(false); }
+          if (target.type === "password") { setIsPassword(true); setIsTyping(false); }
         }}
         onChangeCapture={(event) => {
           const target = event.target as HTMLInputElement;
           if (target.type === "email" || target.type === "tel") { setIsTyping(true); setIsPassword(false); }
           if (target.id === "staff-password" || target.id === "student-mpin") { setIsPassword(true); setIsTyping(false); }
         }}
-        onClickCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen((open) => !open); }}
-        onSubmitCapture={() => { setIsLaughing(true); setEyeOpen(false); }}
+        onPointerDownCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(true); }}
+        onPointerUpCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(false); }}
+        onPointerCancelCapture={() => setEyeOpen(false)}
       >
         <div className="v6-auth-brandbar">
           <ThemeSwitcher />
@@ -55,33 +55,26 @@ export default function LoginTabs({
         <div className="v6-auth-art" aria-hidden="true">
           <div className="v6-auth-stage">
             <div className="v6-auth-stage-aura" />
-            <div className={`b2b-tarsier ${isTyping ? "is-typing" : ""} ${isPassword ? "is-password" : ""} ${eyeOpen ? "eye-open" : ""} ${isLaughing ? "is-laughing" : ""}`}>
-            <svg className="v6-mascot" viewBox="0 0 320 300">
-            <ellipse cx="160" cy="270" rx="112" ry="13" fill="#102B55" opacity=".12"/>
-            <path className="tarsier-tail" d="M88 198C35 213 31 258 65 262c25 3 36-19 18-31 31 2 46-18 35-37" fill="none" stroke="#102B55" strokeWidth="13" strokeLinecap="round"/>
-            <path d="M116 188c-26 10-35 35-23 51 10 13 29 9 39-5M204 188c26 10 35 35 23 51-10 13-29 9-39-5" fill="#102B55" stroke="#102B55" strokeWidth="8"/>
-            <path d="M111 91c-25-48-2-69 29-39l13 28M209 91c25-48 2-69-29-39l-13 28" fill="#102B55" stroke="#102B55" strokeWidth="9"/>
-            <path d="M118 82c-12-25-1-34 17-17l8 19M202 82c12-25 1-34-17-17l-8 19" fill="#B7E432"/>
-            <path d="M91 136c0-51 30-83 69-83s69 32 69 83c0 48-29 76-69 76s-69-28-69-76Z" fill="#102B55" stroke="#0A1D3B" strokeWidth="8"/>
-            <ellipse cx="132" cy="128" rx="28" ry="32" fill="#B7E432"/><ellipse cx="188" cy="128" rx="28" ry="32" fill="#B7E432"/>
-            <ellipse cx="134" cy="130" rx="17" ry="23" fill="#071A36"/><ellipse cx="186" cy="130" rx="17" ry="23" fill="#071A36"/>
-            <circle cx="140" cy="119" r="6" fill="white"/><circle cx="192" cy="119" r="6" fill="white"/>
-            <path className="tarsier-smile" d="M143 166q17 15 34 0" fill="none" stroke="#B7E432" strokeWidth="6" strokeLinecap="round"/>
-            <path className="tarsier-laugh" d="M143 160q17 32 34 0" fill="#B7E432" stroke="#B7E432" strokeWidth="4"/>
-            <path className="tarsier-cover-tail" d="M111 104C132 76 185 76 207 105c-16 7-27 20-39 27-18-13-37-21-57-28Z" fill="#B7E432" stroke="#102B55" strokeWidth="7"/>
-            <path d="M110 214h100l25 39H85l25-39Z" fill="#102B55"/><path d="M79 252h162l-12 13H91l-12-13Z" fill="#B7E432" stroke="#102B55" strokeWidth="5"/>
-            <path d="M120 221h80l10 23h-100l10-23Z" fill="#173D70"/><path d="M151 230h18" stroke="#B7E432" strokeWidth="4" strokeLinecap="round"/>
-          </svg>
+            <img
+              className="v6-mascot-image"
+              src={eyeOpen ? "/mascot/peek.webp" : isPassword ? "/mascot/cover-eyes.webp" : isTyping ? "/mascot/typing.webp" : "/mascot/idle.webp"}
+              width="420"
+              height="284"
+              alt=""
+              aria-hidden="true"
+              decoding="async"
+              fetchPriority="high"
+              draggable={false}
+            />
             <p className="v6-auth-art-caption">Belajar coding itu seru!</p>
             <p className="v6-auth-art-subtitle">Bangun game, animasi, dan proyek kreatifmu bersama tutor.</p>
-            </div>
           </div>
         </div>
         <section className="v6-auth-panel" aria-label="Masuk ke Bits2Bytes">
           <header className="v6-auth-brand-header">
             <a className="v6-auth-brand" href="/" aria-label="bits2bytes">
               <img className="v6-auth-brand-logo v6-auth-brand-logo--light" src="/logo/b2b-green-128.webp" width="48" height="48" alt="" decoding="async" />
-              <img className="v6-auth-brand-logo v6-auth-brand-logo--dark" src="/logo/b2b-green-128.webp" width="48" height="48" alt="" decoding="async" />
+              <img className="v6-auth-brand-logo v6-auth-brand-logo--dark" src="/logo/b2b-white-128.webp" width="48" height="48" alt="" decoding="async" />
               <strong>bits<span className="site-brand-accent">2</span>bytes</strong>
             </a>
             <p className="v6-auth-brand-tagline">Belajar · Praktik · Berkarya</p>

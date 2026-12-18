@@ -149,3 +149,11 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Dark Mode logo mark switches to the alternate green asset `/logo/b2b-green-128.webp`; wordmark lettering remains light and the numeral remains lime.
 - Placeholder text is softened consistently: `#667085` in Light Mode and `#9B8FB3` in Dark Mode. Entered input values and focus behavior are unchanged.
 - UI/CSS, regression tests, and documentation only. No form submission, navigation, Auth/MPIN, API, database, Supabase, secrets, or deployment configuration changes.
+
+
+## 2026-12-18 — Interactive login mascot and press-to-reveal staff password
+- The login companion uses four optimized WebP poses from `public/mascot/`: idle, typing, cover-eyes, and peek.
+- Focusing/typing in the identity field selects Typing; focusing the password/MPIN field selects Cover Eyes; holding the visibility control selects Peek; releasing restores Cover Eyes.
+- Tutor and Admin password visibility now uses the same press-and-hold interaction as Student MPIN. The password is hidden automatically on pointer release, cancellation, leaving the control, or blur.
+- Dark Mode login brand uses the white logo asset. Login/authentication requests, credentials, sessions, role checks, and MPIN logic are unchanged.
+- Playwright public login coverage verifies all four mascot states and hold/release behavior for Student and Staff without authenticating.
