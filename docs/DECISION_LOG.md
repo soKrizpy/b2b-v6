@@ -639,3 +639,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - QA found the previous broad reduced-motion override was scoped to Light Mode, leaving Dark Mode dependent on scattered component-specific rules.
 - Apply one final global `prefers-reduced-motion: reduce` override to all elements and pseudo-elements, independent of appearance mode.
 - Keep this CSS-only: no client-side preference state, dependency, network request, or business-flow change. A source-level regression test protects the contract.
+
+
+## 2026-12-18 — Semantic status colors and Access Denied
+- Token v6 kini memisahkan warna warning dan danger dari encourage pada Light dan Dark Mode. Encourage tetap khusus untuk umpan balik belajar yang suportif.
+- Kartu Akses Ditolak dan alert error menggunakan token danger; logo halaman tersebut mengikuti aset Light/Dark yang disetujui.
+- Perubahan hanya pada presentasi, token, tes regresi, dan dokumentasi. Alur logout, autentikasi, otorisasi, navigasi, database, dan data tidak diubah.
+- Palet workspace legacy/gemstone belum dihapus karena masih ada halaman yang membaca variabel tersebut; migrasi menyeluruh harus dilakukan bertahap dengan audit komponen dan regresi tersendiri.
