@@ -16,7 +16,7 @@ vi.mock("@/lib/auth/require-admin", async (importOriginal) => {
   return { ...actual, requireStudent: mocks.requireStudent };
 });
 vi.mock("@/lib/supabase/server", () => ({ createSupabaseServerClient: mocks.createSupabaseServerClient }));
-vi.mock("@/lib/lesson-engine/student", () => ({ BEGIN_TO_SCRATCH_MODULE_ID: 11, getBeginToScratchTopicList: mocks.getBeginToScratchTopicList }));
+vi.mock("@/lib/lesson-engine/student", () => ({ BEGIN_TO_SCRATCH_MODULE_ID: 29, getBeginToScratchTopicList: mocks.getBeginToScratchTopicList }));
 vi.mock("@/lib/student/enrolled-modules", () => ({ getActiveStudentModule: mocks.getActiveStudentModule }));
 vi.mock("@/lib/student/upcoming-meetings", () => ({ getStudentUpcomingMeetings: mocks.getStudentUpcomingMeetings }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
@@ -34,7 +34,7 @@ beforeEach(() => {
   const from = vi.fn().mockReturnValue({ select });
   mocks.createSupabaseServerClient.mockResolvedValue({ from });
   mocks.getActiveStudentModule.mockResolvedValue(null);
-  mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 11, title: "Begin to Scratch", level: "Beginner" }, totalPublishedTopics: 16, topics: [] });
+  mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 29, title: "Scratch Beginner", level: "Beginner" }, totalPublishedTopics: 16, topics: [] });
   mocks.getStudentUpcomingMeetings.mockResolvedValue([]);
 });
 
@@ -69,10 +69,10 @@ describe("Student dashboard server-page authorization", () => {
     expect(html).toContain("0 dari 0 misi selesai");
   });
 
-  it("loads progress for the student's active enrolled module when it is not module 11", async () => {
+  it("loads progress for the student's active enrolled module Scratch Beginner module", async () => {
     mocks.requireStudent.mockResolvedValue({ user: { id: "student-1" } });
-    mocks.getActiveStudentModule.mockResolvedValue({ id: "29", title: "Python Dasar" });
-    mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 29, title: "Python Dasar", level: "Beginner" }, totalPublishedTopics: 8, topics: [] });
+    mocks.getActiveStudentModule.mockResolvedValue({ id: "29", title: "Scratch Beginner" });
+    mocks.getBeginToScratchTopicList.mockResolvedValue({ module: { id: 29, title: "Python Dasar", level: "Beginner" }, totalPublishedTopics: 16, topics: [] });
     await expect(StudentHomePage()).resolves.toBeTruthy();
     expect(mocks.getBeginToScratchTopicList).toHaveBeenCalledWith("student-1", 29);
   });
@@ -155,7 +155,7 @@ describe("Student dashboard upcoming schedule", () => {
       topics: [
         {
           id: 28,
-          title: "Kucing Berjalan",
+          title: "Mengenal Scratch",
           order_index: 1,
           status: "Evaluasi selesai",
           stageCount: 6,
@@ -165,7 +165,7 @@ describe("Student dashboard upcoming schedule", () => {
         },
         {
           id: 29,
-          title: "Kartu Digital",
+          title: "Mengenal Area Kerja",
           order_index: 2,
           status: "Sedang dipelajari",
           stageCount: 2,
@@ -180,7 +180,7 @@ describe("Student dashboard upcoming schedule", () => {
     expect(html).toContain("Kelas Berikutnya");
     expect(html).not.toContain("LANGKAH BERIKUTNYA");
     expect(html).not.toContain("Jelajahi Peta Petualangan");
-    expect(html).not.toContain("Lanjutkan Topik: Kartu Digital");
+    expect(html).not.toContain("Lanjutkan Topik: Mengenal Area Kerja");
     expect(html).not.toContain('href="/student/lessons/29"');
   });
 });
