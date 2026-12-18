@@ -81,7 +81,7 @@ export default function LoginTabs({
           <header className="v6-auth-brand-header">
             <a className="v6-auth-brand" href="/" aria-label="bits2bytes">
               <img className="v6-auth-brand-logo v6-auth-brand-logo--light" src="/logo/b2b-green-128.webp" width="48" height="48" alt="" decoding="async" />
-              <img className="v6-auth-brand-logo v6-auth-brand-logo--dark" src="/logo/b2b-white-128.webp" width="48" height="48" alt="" decoding="async" />
+              <img className="v6-auth-brand-logo v6-auth-brand-logo--dark" src="/logo/b2b-green-128.webp" width="48" height="48" alt="" decoding="async" />
               <strong>bits<span className="site-brand-accent">2</span>bytes</strong>
             </a>
             <p className="v6-auth-brand-tagline">Belajar · Praktik · Berkarya</p>
