@@ -6022,8 +6022,34 @@ html[data-theme="dark"] .lesson-node--challenge .lesson-node-icon {
 
 /* Authoritative two-mode Dark palette — override the retired green/teal legacy layer.
    Lime is reserved for the Bits2Bytes wordmark mark; workspace surfaces and states are violet-led. */
-html[data-mode="dark"] {
+html[data-theme="dark"][data-mode="dark"] {
   color-scheme: dark;
+  --palette-canvas: #120E1F;
+  --palette-sidebar: #171128;
+  --palette-surface: #1B1530;
+  --palette-input: #29213F;
+  --palette-border: rgba(196,165,253,.20);
+  --palette-text: #F7F3FF;
+  --palette-text-secondary: #D0C5E5;
+  --palette-text-muted: #B9ACD0;
+  --palette-primary: #A78BFA;
+  --palette-primary-btn: #A78BFA;
+  --palette-primary-end: #C4B5FD;
+  --palette-primary-hover: #C4B5FD;
+  --palette-primary-soft: rgba(167,139,250,.16);
+  --palette-primary-soft-text: #D8C2FF;
+  --palette-primary-text: #D8C2FF;
+  --palette-on-primary: #171022;
+  --palette-secondary: #C4A5FD;
+  --palette-secondary-hover: #D8C2FF;
+  --palette-secondary-soft: rgba(196,165,253,.14);
+  --palette-secondary-soft-text: #D8C2FF;
+  --palette-accent-lime: #B7E432;
+  --palette-accent-lime-strong: #C4B5FD;
+  --palette-accent-lime-soft: rgba(167,139,250,.16);
+  --palette-accent-lime-text: #D8C2FF;
+  --palette-success: #C4A5FD;
+  --palette-success-soft: rgba(167,139,250,.16);
   --theme-shell: #120E1F;
   --theme-sidebar: #171128;
   --theme-card: #1B1530;
