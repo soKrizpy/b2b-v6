@@ -370,6 +370,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // 5. Tutor login dan screenshot dashboard. Semua tindakan laporan wajib memilih kartu Joni.
     await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
+    await expect(page.getByRole("heading", { level: 2, name: "Jadwal kelas hari ini" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 2, name: "Siswa yang perlu dinilai" })).toBeVisible();
     await captureResponsiveScreenshots(page, testInfo, "tutor-dashboard");
 
     await page.goto("/tutor/reports");
