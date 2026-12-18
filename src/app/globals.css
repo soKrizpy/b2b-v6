@@ -5877,20 +5877,20 @@ html[data-mode="dark"] .tutor-dashboard-hero {
 }
 
 
-/* Mobile workspace navigation — dark theme uses the violet primary accent. */
+/* Mobile workspace navigation — violet active accent in dark mode. */
 @media (max-width:760px) {
-  html[data-theme="dark"][data-mode="dark"] :is(
+  html[data-mode="dark"] :is(
     .admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav
   ) .workspace-nav-link:is(.is-active,:hover,:focus-visible) {
     background:rgba(167,139,250,.16);
     color:#D8C2FF;
   }
-  html[data-theme="dark"][data-mode="dark"] :is(
+  html[data-mode="dark"] :is(
     .admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav
   ) .workspace-nav-link.is-active .workspace-nav-icon {
     color:#D8C2FF;
   }
-  html[data-theme="dark"][data-mode="dark"] :is(
+  html[data-mode="dark"] :is(
     .admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav
   ) .workspace-nav-link:focus-visible {
     outline:2px solid #C4B5FD;
