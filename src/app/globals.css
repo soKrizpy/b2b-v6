@@ -5897,3 +5897,26 @@ html[data-mode="dark"] .tutor-dashboard-hero {
     outline-offset:2px;
   }
 }
+
+/* Lesson semantic labels — preserve category identity with readable dark-theme contrast. */
+html[data-theme="dark"] .lesson-node--practice .lesson-node-kicker {
+  color: #5EEAD4;
+}
+html[data-theme="dark"] .lesson-node--code .lesson-node-kicker {
+  color: #C4B5FD;
+}
+html[data-theme="dark"] .lesson-node--challenge .lesson-node-kicker {
+  color: #FCD34D;
+}
+html[data-theme="dark"] .lesson-node-callout-label {
+  color: #F0D27A;
+}
+html[data-theme="dark"] .lesson-node--practice .lesson-node-icon {
+  color: #5EEAD4;
+}
+html[data-theme="dark"] .lesson-node--code .lesson-node-icon {
+  color: #C4B5FD;
+}
+html[data-theme="dark"] .lesson-node--challenge .lesson-node-icon {
+  color: #FCD34D;
+}
