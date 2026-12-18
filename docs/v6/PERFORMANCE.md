@@ -97,3 +97,10 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
 - Keep the all-enrolled-modules helper for views that explicitly need every assigned module and each module's progress.
 - This is a query-work reduction, not a claim of a specific millisecond improvement. Record new timing numbers only from a measured trace with the route, commit, and deployment identified.
 - No authentication, authorization, progress calculation, schedule, or Supabase data contract was changed by this optimization.
+
+
+## Parent Hub responsive rendering — 2026-12-18
+
+- Mobile topic summaries use a two-column metadata grid with the project status on its own full-width row. This improves scanability without adding client-side state, dependencies, images, or network requests.
+- Desktop topic-card composition remains unchanged. Existing authenticated E2E screenshot capture and horizontal-overflow checks cover 1280px and 390px viewports; a focused assertion protects the mobile grid structure.
+- No measured performance gain is claimed; this is a CSS-only layout refinement.
