@@ -263,3 +263,9 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - All Exit/Logout/Keluar controls use danger red for icon and text in both modes.
 - Manually collapsed desktop sidebars show navigation icons only; text labels and the logout label are hidden while accessible names/tooltips remain. Logout becomes an icon-only control. Expanded and tablet/mobile navigation behavior remains unchanged.
 - UI-only. No navigation destinations, role permissions, logout/session logic, data, API, Supabase, Auth/MPIN, secrets, CI configuration, or deployment settings changed.
+
+
+## 2026-12-18 — Dark Mode login button follows Student hero
+- Student and Tutor/Admin primary login actions now use the Dark Mode Student hero gradient (`#7C3AED`, `#6D28D9`, `#5B21B6`) with white text.
+- Hover and active states remain violet. Light Mode, secondary actions, form submission, authentication, and session behavior are unchanged.
+- CSS and source-level palette regression only; no backend/API, Auth/MPIN, Supabase, secrets, CI configuration, or deployment settings changed.
