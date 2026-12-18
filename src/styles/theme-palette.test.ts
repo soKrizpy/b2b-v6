@@ -258,5 +258,20 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(workspaceCss).toContain('.v6-auth-card .v6-btn--primary:hover:not(:disabled)');
   });
 
+  it("keeps the Light wordmark navy with a lime numeral, swaps Dark logo asset, and softens placeholders", () => {
+    const loginTabs = readFileSync(join(root, "src/app/login-tabs.tsx"), "utf8");
+    const adminShell = readFileSync(join(root, "src/components/admin-shell.tsx"), "utf8");
+    const tutorShell = readFileSync(join(root, "src/components/tutor-shell.tsx"), "utf8");
+    const studentShell = readFileSync(join(root, "src/components/student-shell.tsx"), "utf8");
+    expect(loginTabs).toContain('v6-auth-brand-logo--dark" src="/logo/b2b-green-128.webp"');
+    for (const shell of [adminShell, tutorShell, studentShell]) {
+      expect(shell).toContain('workspace-brand-logo--dark" src="/logo/b2b-green-128.webp"');
+    }
+    expect(workspaceCss).toContain("color:#142B4F !important;");
+    expect(workspaceCss).toContain("-webkit-text-fill-color:#84CC16 !important;");
+    expect(workspaceCss).toContain('html[data-theme][data-mode="light"] :is(input,textarea,select)::placeholder');
+    expect(workspaceCss).toContain("color:#667085 !important;");
+    expect(workspaceCss).toContain('html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder');
+    expect(workspaceCss).toContain("color:#9B8FB3 !important;");
+  });
 });
-
