@@ -555,3 +555,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Admin, Tutor, and Student desktop sidebars can collapse to an icon-only rail and expand again. Persist each workspace preference independently in local storage under `bits2bytes-sidebar-admin`, `bits2bytes-sidebar-tutor`, or `bits2bytes-sidebar-student`; keep accessible labels/tooltips and keyboard focus. Compact mobile navigation remains unchanged and does not expose the desktop collapse control.
 - Student dashboard `Progres petualangan` panel has no visible outline in either mode. Keep its translucent surface, readable text, and progress indicator; do not add a border back through mode-specific overrides.
 - UI-only change: do not alter navigation destinations, role permissions, lesson progression, data, Auth/MPIN, or Supabase.
+
+
+## 2026-12-18 — Koreksi assertion E2E warna Student Hero
+
+- CI 50184956645 gagal pada assertion assertStudentHeroColors, bukan karena perubahan Parent Hub. Progress fill yang tampil adalah #D9F99D, sesuai kontrak desain yang disetujui; test lama masih mengharapkan putih.
+- Audit menemukan assertion Dark Mode juga sudah usang: test mengharapkan hero lime solid, teks gelap, dan fill hijau tua, sedangkan kontrak desain menetapkan hero gradient violet, teks putih, panel/track transparan, dan fill lime muda #D9F99D.
+- Keputusan: pertahankan UI sesuai desain yang disetujui dan perbarui assertion E2E untuk Light/Dark agar menguji warna hero, gradient, teks, panel, track, dan fill yang benar. Jangan mengubah CSS aplikasi demi meluluskan test usang.
+- Scope: test dan dokumentasi saja. Tidak ada perubahan backend, data, Supabase, Auth/MPIN, secret, main, atau Production. Hasil E2E commit baru masih harus diverifikasi.
