@@ -36,6 +36,10 @@ describe("Bits2Bytes two-mode palette", () => {
 
   it("keeps the active Dark Mode legacy workspace layer violet instead of green or teal", () => {
     const darkPalette = workspaceCss.slice(workspaceCss.lastIndexOf("/* Authoritative two-mode Dark palette"));
+    expect(darkPalette).toContain('html[data-theme="dark"][data-mode="dark"] {');
+    expect(darkPalette).toContain("--palette-canvas: #120E1F;");
+    expect(darkPalette).toContain("--palette-primary: #A78BFA;");
+    expect(darkPalette).toContain("--palette-accent-lime-strong: #C4B5FD;");
     expect(darkPalette).toContain("--theme-shell: #120E1F;");
     expect(darkPalette).toContain("--theme-card: #1B1530;");
     expect(darkPalette).toContain("--theme-accent: #A78BFA;");
