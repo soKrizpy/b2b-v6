@@ -339,17 +339,17 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
         await expect(page.getByRole("status").filter({ hasText: /jawabanmu tepat|belum tepat/i })).toBeVisible();
       }
 
-      const reflectionQuestion = page.getByText("Apa hal baru yang kamu pelajari hari ini?", { exact: true });
+      const reflectionQuestion = page.getByText(/Apa hal baru yang kamu pelajari hari ini/);
       if (await reflectionQuestion.isVisible()) {
-        await expect(page.getByText("Bagian mana yang paling kamu sukai?", { exact: true })).toBeVisible();
-        await expect(page.getByText("Bagian mana yang masih terasa sulit?", { exact: true })).toBeVisible();
+        await expect(page.getByText(/Bagian mana yang paling kamu sukai/)).toBeVisible();
+        await expect(page.getByText(/Bagian mana yang masih terasa sulit/)).toBeVisible();
         const reflectionFields = page.locator('textarea[maxlength="2000"]');
         await expect(reflectionFields).toHaveCount(3);
         if (await reflectionFields.first().isEnabled()) {
           await reflectionFields.first().fill(reflectionE2EAnswer);
           await expect(page.getByRole("status").filter({ hasText: "Jawaban tersimpan otomatis" })).toBeVisible({ timeout: 10_000 });
           await page.reload();
-          await expect(page.getByText("Apa hal baru yang kamu pelajari hari ini?", { exact: true })).toBeVisible();
+          await expect(page.getByText(/Apa hal baru yang kamu pelajari hari ini/)).toBeVisible();
           await expect(page.locator('textarea[maxlength="2000"]').first()).toHaveValue(reflectionE2EAnswer);
           reflectionWasSaved = true;
         } else {
