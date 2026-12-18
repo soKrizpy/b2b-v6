@@ -120,3 +120,8 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Student Experience includes the Student Dashboard, 16-topic Quest Map, reference-led Lesson Workspace, separate optional Reflection, and topic-specific bonus challenges. Preserve the six-stage progress contract and all existing server-owned access/progress rules.
 - Operational Experience includes Parent Hub, Tutor Workspace, and Admin operations workspace. Keep the compact mobile header consistent across roles: Bits2Bytes wordmark at left, then the learning tagline and Light/Dark control at right.
 - Responsive role screenshots and authenticated workflow assertions are part of the Preview quality gate; see `docs/v6/TESTING_AND_E2E_POLICY.md`.
+
+
+## 2026-12-18 — Semantic status colors
+- Shared v6 UI tokens distinguish warning, danger, and encourage for both appearance modes. Encourage is reserved for supportive learning feedback; system errors and access denial use danger.
+- Access Denied uses the approved appearance-specific logo asset. Workspace legacy color consumers are being migrated incrementally; do not remove their palette layer until all consumers are covered by regression tests.
