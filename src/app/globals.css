@@ -6169,7 +6169,7 @@ html[data-theme][data-mode] {
 
 html[data-theme][data-mode] :is(
   .v6-progress-fill,
-  [role="progressbar"] > span,
+  [role="progressbar"] > :is(span,div),
   .student-dashboard-progress-track > span,
   .quest-adventure-progress-track > span,
   .parent-hub-progress-track > span,
