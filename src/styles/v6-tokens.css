@@ -50,13 +50,14 @@ html[data-theme="light"] {
   --v6-color-secondary:#087F78; --v6-color-secondary-hover:#06665F; --v6-color-secondary-active:#075E59;
   --v6-color-on-secondary:#FFFFFF; --v6-color-secondary-soft:#D9F3EF; --v6-color-secondary-text:#075E59;
   --v6-color-accent-lime:#B7E432; --v6-color-accent-lime-strong:#6B8E0B; --v6-color-accent-lime-soft:#F2F8D8; --v6-color-accent-lime-text:#49610B;
+  --v6-color-progress-fill:#B7E432; --v6-color-progress-outline:#6B8E0B;
   --v6-color-success:#6B8E0B; --v6-color-on-success:#FFFFFF; --v6-color-success-soft:#F2F8D8;
   --v6-color-success-border:#C8E27A; --v6-color-success-text:#49610B;
   --v6-color-encourage:#A77B13; --v6-color-on-encourage:#18211D; --v6-color-encourage-soft:#FFF3D2;
   --v6-color-encourage-border:#E6C878; --v6-color-encourage-text:#75540A;
   --v6-color-warning:#92400E; --v6-color-warning-soft:#FFFBEB; --v6-color-warning-border:#FDE68A; --v6-color-warning-text:#92400E;
   --v6-color-danger:#B91C1C; --v6-color-danger-soft:#FEF2F2; --v6-color-danger-border:#FECACA; --v6-color-danger-text:#B91C1C;
-  --v6-color-star-filled:#6B8E0B; --v6-color-star-empty:#73827A;
+  --v6-color-star-filled:#FACC15; --v6-color-star-outline:#A16207; --v6-color-star-empty:#A16207;
 }
 
 html[data-theme="dark"] {
@@ -74,13 +75,14 @@ html[data-theme="dark"] {
   --v6-color-secondary:#C4A5FD; --v6-color-secondary-hover:#D8C2FF; --v6-color-secondary-active:#A78BFA;
   --v6-color-on-secondary:#171022; --v6-color-secondary-soft:rgba(196,165,253,.14); --v6-color-secondary-text:#D8C2FF;
   --v6-color-accent-lime:#B7E432; --v6-color-accent-lime-strong:#C4B5FD; --v6-color-accent-lime-soft:rgba(167,139,250,.16); --v6-color-accent-lime-text:#D8C2FF;
+  --v6-color-progress-fill:#B7E432; --v6-color-progress-outline:#6B8E0B;
   --v6-color-success:#C4A5FD; --v6-color-on-success:#171022; --v6-color-success-soft:rgba(167,139,250,.16);
   --v6-color-success-border:rgba(196,165,253,.38); --v6-color-success-text:#D8C2FF;
   --v6-color-encourage:#DEBA4A; --v6-color-on-encourage:#070A09; --v6-color-encourage-soft:rgba(222,186,74,.12);
   --v6-color-encourage-border:#A98516; --v6-color-encourage-text:#F0D27A;
   --v6-color-warning:#FCD34D; --v6-color-warning-soft:rgba(252,211,77,.12); --v6-color-warning-border:#A98516; --v6-color-warning-text:#FCD34D;
   --v6-color-danger:#FCA5A5; --v6-color-danger-soft:#3B2028; --v6-color-danger-border:#71333E; --v6-color-danger-text:#FCA5A5;
-  --v6-color-star-filled:#C4A5FD; --v6-color-star-empty:#8B7DA6;
+  --v6-color-star-filled:#FACC15; --v6-color-star-outline:#D4A017; --v6-color-star-empty:#D4A017;
 }
 
 .v6-scope {
