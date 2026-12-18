@@ -331,7 +331,7 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain('<details class="lesson-node-more">');
     expect(html).not.toContain("Refleksi Sebelum Cek");
     expect(html).not.toContain("Konten refleksi lama tidak boleh muncul.");
-    expect(html.match(/aria-label="Refleksi: Terkunci"/g) ?? []).toHaveLength(1);
+    expect(html.match(/aria-label="Refleksi: Opsional"/g) ?? []).toHaveLength(1);
   });
 
   it("shows optional Reflection after Cek Pemahaman without adding a workflow completion requirement", () => {
@@ -518,7 +518,7 @@ describe("Fase 3 student learning flow", () => {
 
     expect(html).toContain("Tahap workflow selesai: 6/6 (100%)");
     expect(html).toContain('aria-valuenow="100"');
-    expect(html).toContain("Posisi langkah 17 dari 17");
+    expect(html).toContain("Posisi langkah 12 dari 12");
   });
 
   it("derives Final Boss as the next step when all 16 topics are completed", () => {
