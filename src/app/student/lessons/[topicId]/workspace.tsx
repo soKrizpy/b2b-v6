@@ -474,45 +474,69 @@ export default function LessonWorkspace({
               "\n\nJika semua poin terpenuhi, proyek utama siap dikirim untuk ditinjau tutor.",
             )
           : node.content;
+    const nodeKind = node.type === "practice" ? "practice" : node.type === "code" ? "code" : node.type === "challenge" ? "challenge" : "lesson";
+    const nodeVisual = {
+      lesson: { icon: "📘", label: "KENALI KONSEPNYA" },
+      practice: { icon: "🧪", label: "COBA SENDIRI" },
+      code: { icon: "🧩", label: "CONTOH LANGKAH" },
+      challenge: { icon: "🚀", label: "MISI TANTANGAN" },
+    }[nodeKind];
     return (
-      <article className="lesson-node" key={node.id ?? node.title}>
-        {cleanContent && <p className="lesson-node-copy">{cleanContent}</p>}
-        {explanation && <p className="lesson-node-copy lesson-node-explanation">{explanation}</p>}
-        {node.instructions && <p className="lesson-node-copy">{node.instructions}</p>}
-        {codeText && (
-          <div className="lesson-code-wrap">
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "8px 12px", background: "var(--muted, #f1f5f9)" }}>
-              {codeLanguage ? <small style={{ padding: 0, background: "transparent" }}>{codeLanguage}</small> : <span />}
-              <button
-                type="button"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(codeText);
-                    setFeedbackTone("success");
-                    setMessage("Kode berhasil disalin. Sekarang kamu bisa mencobanya di Scratch!");
-                  } catch {
-                    setFeedbackTone("encourage");
-                    setMessage("Kode belum bisa disalin. Kamu tetap bisa membacanya dan menyusun blok di Scratch.");
-                  }
-                }}
-                style={{ minHeight: 36, padding: "6px 11px", border: "1px solid var(--v6-color-border, var(--border, #d1d5db))", borderRadius: 9, background: "var(--v6-color-surface, #fff)", color: "var(--v6-color-text, inherit)", font: "inherit", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
-                aria-label={`Salin kode untuk ${node.title || "langkah ini"}`}
-              >
-                Salin kode
-              </button>
-            </div>
-            <pre>
-              <code>{codeText}</code>
-            </pre>
+      <article className={`lesson-node lesson-node--${nodeKind}`} key={node.id ?? node.title}>
+        <header className="lesson-node-header">
+          <span className="lesson-node-icon" aria-hidden="true">{nodeVisual.icon}</span>
+          <div className="lesson-node-heading">
+            <p className="lesson-node-kicker">{nodeVisual.label}</p>
+            <h3>{node.title || "Langkah Pembelajaran"}</h3>
           </div>
-        )}
-        {node.options && (
-          <ul className="lesson-node-options">
-            {node.options.map((option, index) => (
-              <li key={index}>{option}</li>
-            ))}
-          </ul>
-        )}
+        </header>
+        <div className="lesson-node-body">
+          {cleanContent && <p className="lesson-node-copy">{cleanContent}</p>}
+          {explanation && (
+            <aside className="lesson-node-explanation">
+              <span className="lesson-node-callout-label">💡 INGAT!</span>
+              <p className="lesson-node-copy">{explanation}</p>
+            </aside>
+          )}
+          {node.instructions && (
+            <div className="lesson-node-instructions">
+              <span aria-hidden="true">👉</span>
+              <p className="lesson-node-copy">{node.instructions}</p>
+            </div>
+          )}
+          {codeText && (
+            <div className="lesson-code-wrap">
+              <div className="lesson-code-header">
+                <span className="lesson-code-language"><span aria-hidden="true">🧩</span> {codeLanguage || "CONTOH BLOK"}</span>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(codeText);
+                      setFeedbackTone("success");
+                      setMessage("Kode berhasil disalin. Sekarang kamu bisa mencobanya di Scratch!");
+                    } catch {
+                      setFeedbackTone("encourage");
+                      setMessage("Kode belum bisa disalin. Kamu tetap bisa membacanya dan menyusun blok di Scratch.");
+                    }
+                  }}
+                  className="lesson-code-copy"
+                  aria-label={`Salin kode untuk ${node.title || "langkah ini"}`}
+                >
+                  <span aria-hidden="true">📋</span> Salin kode
+                </button>
+              </div>
+              <pre><code>{codeText}</code></pre>
+            </div>
+          )}
+          {node.options && (
+            <ul className="lesson-node-options">
+              {node.options.map((option, index) => (
+                <li key={index}><span aria-hidden="true">✓</span>{option}</li>
+              ))}
+            </ul>
+          )}
+        </div>
       </article>
     );
   };
@@ -522,7 +546,7 @@ export default function LessonWorkspace({
       <Link className="lesson-workspace-back" href="/student/lessons">
         ← Kembali ke Peta Petualangan
       </Link>
-      <header className="lesson-slide-topic-header" style={{ margin: "20px 0 16px" }}>
+      <header className="lesson-slide-topic-header lesson-topic-hero" style={{ margin: "20px 0 16px" }}>
         <p className="mpin-eyebrow">{topic.module_title.toUpperCase()} · TOPIK {topic.order_index + 1}</p>
         <h1 style={{ fontSize: 30, margin: "6px 0" }}>{topic.title}</h1>
         {topic.description && <p style={{ lineHeight: 1.6, opacity: 0.8 }}>{topic.description}</p>}
@@ -684,10 +708,10 @@ export default function LessonWorkspace({
         <p className="mpin-eyebrow" style={{ margin: "14px 0 4px" }}>
           {stageLabels[currentStage].toUpperCase()} · LANGKAH {stageStepIndex + 1} DARI {stageSteps.length}
         </p>
-        <h2 style={{ margin: 0, fontSize: 24 }}>{currentStep.title}</h2>
+        <h2 className="lesson-current-step-title">{currentStep.kind === "node" ? (currentStage === "materials" ? "Kenali Konsepnya" : currentStage === "practice" ? "Saatnya Mencoba" : "Misi Tantangan") : currentStep.title}</h2>
       </section>
 
-      <section key={currentStep.id} className="lesson-stage-panel lesson-slide-card" aria-label="Slide pembelajaran saat ini" style={panelStyle}>
+      <section key={currentStep.id} className={`lesson-stage-panel lesson-slide-card lesson-stage-card lesson-stage-card--${currentStep.kind}`} aria-label="Slide pembelajaran saat ini" style={panelStyle}>
         {currentStep.kind === "intro" && (
           <>
             <h3>Ini yang Akan Kamu Buat!</h3>
