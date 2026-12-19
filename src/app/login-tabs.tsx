@@ -51,6 +51,8 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
   const displayedPoseRef = useRef<MascotPose>("idle");
   const isVisibleRef = useRef(true);
   const transitionToken = useRef(0);
+  const fadeFallbackTimer = useRef<number | null>(null);
+  const pendingPoseRef = useRef<MascotPose | null>(null);
 
   function updateVisibility(visible: boolean) {
     isVisibleRef.current = visible;
@@ -74,13 +76,20 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
     let cancelled = false;
     const requestToken = ++transitionToken.current;
 
+    if (fadeFallbackTimer.current !== null) {
+      window.clearTimeout(fadeFallbackTimer.current);
+      fadeFallbackTimer.current = null;
+    }
+
     if (pose === displayedPoseRef.current) {
+      pendingPoseRef.current = null;
       setPendingPose(null);
       updateVisibility(true);
       return () => { cancelled = true; };
     }
 
     // Discard an older queued pose immediately when a newer request arrives.
+    pendingPoseRef.current = null;
     setPendingPose(null);
     void preloadMascotPose(pose).then(() => {
       if (cancelled || requestToken !== transitionToken.current) return;
@@ -103,8 +112,26 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
       }
 
       // Fade the only visible image completely out before changing its source.
+      pendingPoseRef.current = pose;
       setPendingPose(pose);
       updateVisibility(false);
+
+      // Browsers can occasionally omit transitionend (e.g. when a tab is
+      // backgrounded or the transition is interrupted). Never leave the
+      // mascot permanently hidden: complete the same guarded swap as fallback.
+      fadeFallbackTimer.current = window.setTimeout(() => {
+        if (requestToken !== transitionToken.current || isVisibleRef.current) return;
+        const nextPose = pendingPoseRef.current;
+        if (!nextPose) return;
+        displayedPoseRef.current = nextPose;
+        setDisplayedPose(nextPose);
+        pendingPoseRef.current = null;
+        setPendingPose(null);
+        window.requestAnimationFrame(() => {
+          if (requestToken === transitionToken.current) updateVisibility(true);
+        });
+        fadeFallbackTimer.current = null;
+      }, 220);
     }).catch(() => {
       // Keep the last decoded pose visible if an asset cannot be loaded.
     });
@@ -116,17 +143,26 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
     if (
       event.target !== event.currentTarget ||
       event.propertyName !== "opacity" ||
-      isVisible ||
-      !pendingPose
+      isVisibleRef.current ||
+      !pendingPoseRef.current
     ) return;
 
-    const nextPose = pendingPose;
+    if (fadeFallbackTimer.current !== null) {
+      window.clearTimeout(fadeFallbackTimer.current);
+      fadeFallbackTimer.current = null;
+    }
+
+    const nextPose = pendingPoseRef.current;
     displayedPoseRef.current = nextPose;
     setDisplayedPose(nextPose);
+    pendingPoseRef.current = null;
     setPendingPose(null);
 
     // The source changes while opacity is zero; reveal only the new pose.
-    window.requestAnimationFrame(() => updateVisibility(true));
+    const completedToken = transitionToken.current;
+    window.requestAnimationFrame(() => {
+      if (completedToken === transitionToken.current) updateVisibility(true);
+    });
   }
 
   return (
