@@ -22,6 +22,7 @@ describe("student Lesson Engine content boundary", () => {
       challenge: [{ title: "Tantangan", instructions: "Buat proyek" }],
       project: { title: "Proyek", instructions: "Buat game" },
       estimatedDurationMinutes: 45,
+      introduction: null, objectives: [], review: null, completion: null,
     });
     expect(JSON.stringify(safe)).not.toMatch(/answer_index|correctOption|correct_answer|correct_option|Quiz rahasia/i);
   });
@@ -35,6 +36,7 @@ describe("student Lesson Engine content boundary", () => {
   it("preserves ordinary learning text and returns empty arrays for absent sections", () => {
     expect(sanitizeStudentLessonContent({ title: "Aman" })).toEqual({
       learningPath: [], challenge: [], project: null, estimatedDurationMinutes: null,
+      introduction: null, objectives: [], review: null, completion: null,
     });
   });
 });

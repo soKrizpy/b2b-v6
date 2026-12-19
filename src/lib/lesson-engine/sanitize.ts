@@ -17,5 +17,9 @@ export function sanitizeStudentLessonContent(content: Record<string, unknown>) {
     challenge: removeLessonAnswerKeys(content.challenge ?? []),
     project: removeLessonAnswerKeys(content.project ?? null),
     estimatedDurationMinutes: content.estimatedDurationMinutes ?? null,
+    introduction: removeLessonAnswerKeys(content.introduction ?? null),
+    objectives: removeLessonAnswerKeys(content.objectives ?? []),
+    review: removeLessonAnswerKeys(content.review ?? null),
+    completion: removeLessonAnswerKeys(content.completion ?? null),
   };
 }
