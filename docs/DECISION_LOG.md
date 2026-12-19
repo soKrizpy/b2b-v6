@@ -715,3 +715,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Backups: schema backup_m29_20261218 (topics, challenges, Final Boss before Indonesian rename, Quiz RPC definitions).
 - Open: introduction, objectives, review, and completion fields are stored in lesson_content but the student lesson UI does not read them yet. Layout work owned by UI/UX.
 - Open: no lesson was tested in the Scratch editor and no child-testing has been done.
+
+## 2026-12-18 — Temuan status Scratch Beginner (catatan sederhana)
+
+- Isi topik 1–16 sudah sesuai dan tampil dengan baik.
+- Layout, warna, gambar, dan ikon belum sesuai untuk konten baru. Teks pembuka, tujuan, ringkasan, dan penutup tersimpan tetapi belum ditampilkan di halaman belajar.
+- Kode contoh belum diuji di aplikasi Scratch. Pemeriksaan yang sudah dilakukan hanya soal aturan dan struktur.
+- Langkah berikutnya: (1) tim UI menampilkan bagian baru dan merapikan tampilan, (2) satu topik dicek dari awal sampai akhir, (3) kode diuji di Scratch, (4) baru diuji dengan anak.
