@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type TransitionEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Card } from "@/components/ui";
 import StudentLoginForm from "./student/login/form";
 import StaffLoginForm from "./staff-login-form";
@@ -110,17 +110,7 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
     };
   }, [pose]);
 
-  function finishFadeOut(event: TransitionEvent<HTMLImageElement>, token: number) {
-    if (event.target !== event.currentTarget || event.propertyName !== "opacity") return;
-    if (token !== transitionToken.current) return;
-    if (fadeFallbackTimer.current !== null) {
-      window.clearTimeout(fadeFallbackTimer.current);
-      fadeFallbackTimer.current = null;
-    }
-    setOutgoingPose(null);
-  }
 
-  const activeToken = transitionToken.current;
 
   return (
     <div className="v6-mascot-frame">
@@ -135,7 +125,6 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
           aria-hidden="true"
           decoding="async"
           draggable={false}
-          onTransitionEnd={(event) => finishFadeOut(event, activeToken)}
         />
       ) : null}
       <img
