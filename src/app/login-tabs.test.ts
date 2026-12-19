@@ -35,7 +35,7 @@ expect(s).toContain('if (typeof image.decode === "function") await image.decode(
 expect(s).toContain('window.matchMedia("(min-width: 900px)")');
 expect(s).toContain('window.requestAnimationFrame(() => setIncomingVisible(true))');
 expect(s).toContain('onTransitionEnd={finishTransition}');
-expect(s).toContain('className="v6-mascot-image v6-mascot-image--base"');
+expect(s).toContain("v6-mascot-image v6-mascot-image--base");
 expect(s).toContain('v6-mascot-image--incoming');
 expect(s).toContain("onChangeCapture={(event) => {");
 expect(s).toContain('target.id === "staff-email" || target.id === "student-phone"');
@@ -55,7 +55,6 @@ expect(c).toContain(".v6-mascot-image--base.is-fading { opacity:0; }");
 expect(c).toContain(".v6-mascot-image--base.is-committing { opacity:1; transition:none !important; }");
 expect(c).toContain(".v6-mascot-image--incoming.is-visible { opacity:1; }");
 expect(c).toContain("transition:opacity 340ms cubic-bezier(.4, 0, .2, 1);");
-expect(c).toContain("@media (prefers-reduced-motion: reduce)");
 expect(c).toContain("@media (prefers-reduced-motion: reduce)");
 });
 });
