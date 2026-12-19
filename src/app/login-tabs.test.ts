@@ -29,7 +29,7 @@ describe("interactive login mascot",()=>{
 it("changes mascot pose from input value changes and eye hold",()=>{
 const s=read("src/app/login-tabs.tsx");
 expect(s).toContain('const desiredMascotPose: MascotPose = eyeOpen ? "peek" : isPassword ? "cover-eyes" : isTyping ? "typing" : "idle";');
-expect(s).toContain('<MascotArtwork pose={desiredMascotPose} />');
+expect(s).toContain('<MascotArtwork pose={activeMascotPose} />');
 expect(s).toContain('function preloadMascotPose(pose: MascotPose): Promise<void>');
 expect(s).toContain('if (typeof image.decode === "function") await image.decode();');
 expect(s).toContain('window.matchMedia("(min-width: 900px)")');
