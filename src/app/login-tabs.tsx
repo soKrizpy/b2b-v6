@@ -38,13 +38,18 @@ export default function LoginTabs({
         Lewati ke konten utama
       </a>
       <main id="main-content" className="v6-auth-main" tabIndex={-1}
-        onKeyDownCapture={(event) => {
-          // Only real keyboard input changes the pose. Focus/autofill alone
-          // must leave the mascot in its calm idle state.
-          if (event.key.length !== 1 && event.key !== "Backspace" && event.key !== "Delete") return;
+        onChangeCapture={(event) => {
+          // Read actual value changes: mobile keyboards and assistive input
+          // methods may not emit conventional keyboard events.
           const target = event.target as HTMLInputElement;
-          if (target.type === "email" || target.type === "tel") { setIsTyping(true); setIsPassword(false); }
-          if (target.id === "staff-password" || target.id === "student-mpin") { setIsPassword(true); setIsTyping(false); }
+          if (target.id === "staff-email" || target.id === "student-phone") {
+            setIsTyping(Boolean(target.value));
+            setIsPassword(false);
+          }
+          if (target.id === "staff-password" || target.id === "student-mpin") {
+            setIsPassword(Boolean(target.value));
+            setIsTyping(false);
+          }
         }}
         onBlurCapture={(event) => {
           const nextTarget = event.relatedTarget as HTMLElement | null;
