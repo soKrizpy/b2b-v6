@@ -62,3 +62,22 @@ expect(c).not.toContain("v6-mascot-image--incoming");
 expect(c).toContain("@media (prefers-reduced-motion: reduce)");
 });
 });
+
+
+describe("login mascot feedback poses",()=>{
+ it("maps verified login outcomes to happy and confuse without changing auth endpoints",()=>{
+  const parent=read("src/app/login-tabs.tsx");
+  const student=read("src/app/student/login/form.tsx");
+  const staff=read("src/app/staff-login-form.tsx");
+  expect(parent).toContain('happy: "/mascot/happy.webp"');
+  expect(parent).toContain('confuse: "/mascot/confuse.webp"');
+  expect(parent).toContain('onLoginSuccess={() => setFeedbackPose("happy")}');
+  expect(parent).toContain('onLoginFailure={() => setFeedbackPose("confuse")}');
+  expect(student).toContain("onLoginFailure?.();");
+  expect(student).toContain("onLoginSuccess?.();");
+  expect(staff).toContain("onLoginFailure?.();");
+  expect(staff).toContain("onLoginSuccess?.();");
+  expect(student).toContain('fetch("/api/student/login"');
+  expect(staff).toContain("supabase.auth.signInWithPassword");
+ });
+});

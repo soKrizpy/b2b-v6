@@ -8,13 +8,15 @@ import ThemeSwitcher from "@/components/theme-switcher";
 
 type LoginTab = "student" | "staff";
 
-type MascotPose = "idle" | "typing" | "cover-eyes" | "peek";
+type MascotPose = "idle" | "typing" | "cover-eyes" | "peek" | "happy" | "confuse";
 
 const MASCOT_POSES: Record<MascotPose, string> = {
   idle: "/mascot/idle.webp",
   typing: "/mascot/typing.webp",
   "cover-eyes": "/mascot/cover-eyes.webp",
   peek: "/mascot/peek.webp",
+  happy: "/mascot/happy.webp",
+  confuse: "/mascot/confuse.webp",
 };
 
 const mascotPoseLoads = new Map<MascotPose, Promise<void>>();
@@ -155,6 +157,7 @@ export default function LoginTabs({
   const [isTyping, setIsTyping] = useState(false);
   const [isPassword, setIsPassword] = useState(false);
   const [eyeOpen, setEyeOpen] = useState(false);
+  const [feedbackPose, setFeedbackPose] = useState<"happy" | "confuse" | null>(null);
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -169,6 +172,7 @@ export default function LoginTabs({
   }
 
   const desiredMascotPose: MascotPose = eyeOpen ? "peek" : isPassword ? "cover-eyes" : isTyping ? "typing" : "idle";
+  const activeMascotPose: MascotPose = feedbackPose ?? desiredMascotPose;
 
   return (
     <div className="v6-scope">
@@ -181,10 +185,12 @@ export default function LoginTabs({
           // methods may not emit conventional keyboard events.
           const target = event.target as HTMLInputElement;
           if (target.id === "staff-email" || target.id === "student-phone") {
+            setFeedbackPose(null);
             setIsTyping(Boolean(target.value));
             setIsPassword(false);
           }
           if (target.id === "staff-password" || target.id === "student-mpin") {
+            setFeedbackPose(null);
             setIsPassword(Boolean(target.value));
             setIsTyping(false);
           }
@@ -205,7 +211,7 @@ export default function LoginTabs({
         <div className="v6-auth-art" aria-hidden="true">
           <div className="v6-auth-stage">
             <div className="v6-auth-stage-aura" />
-            <MascotArtwork pose={desiredMascotPose} />
+            <MascotArtwork pose={activeMascotPose} />
             <p className="v6-auth-art-caption">Belajar coding itu seru!</p>
             <p className="v6-auth-art-subtitle">Bangun game, animasi, dan proyek kreatifmu bersama tutor.</p>
           </div>
@@ -259,12 +265,12 @@ export default function LoginTabs({
           {activeTab === "student" ? (
             <div id="student-login-panel" role="tabpanel" aria-labelledby="student-login-tab">
               <h2 className="v6-auth-panel-title">Masuk sebagai Siswa</h2>
-              <StudentLoginForm />
+              <StudentLoginForm onLoginSuccess={() => setFeedbackPose("happy")} onLoginFailure={() => setFeedbackPose("confuse")} />
             </div>
           ) : (
             <div id="staff-login-panel" role="tabpanel" aria-labelledby="staff-login-tab">
               <h2 className="v6-auth-panel-title">Masuk sebagai Tutor</h2>
-              <StaffLoginForm />
+              <StaffLoginForm onLoginSuccess={() => setFeedbackPose("happy")} onLoginFailure={() => setFeedbackPose("confuse")} />
             </div>
           )}
           </Card>

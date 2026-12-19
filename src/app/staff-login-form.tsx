@@ -11,7 +11,9 @@ type StaffSessionResponse = {
   error?: string;
 };
 
-export default function StaffLoginForm() {
+type StaffLoginFormProps = { onLoginSuccess?: () => void; onLoginFailure?: () => void };
+
+export default function StaffLoginForm({ onLoginSuccess, onLoginFailure }: StaffLoginFormProps) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,6 +37,7 @@ export default function StaffLoginForm() {
         password,
       });
       if (signInError) {
+        onLoginFailure?.();
         setError("Email atau kata sandi belum sesuai.");
         return;
       }
@@ -48,6 +51,7 @@ export default function StaffLoginForm() {
       if (!check.ok || !result.success ||
           (result.destination !== "/tutor" && result.destination !== "/admin")) {
         await supabase.auth.signOut();
+        onLoginFailure?.();
         setError(check.status === 401 || check.status === 403
           ? "Akun ini tidak memiliki akses Tutor atau Admin."
           : "Kami belum bisa memverifikasi akunmu. Coba lagi beberapa saat.");
@@ -61,9 +65,13 @@ export default function StaffLoginForm() {
         // Timing storage is optional; login must work when browser storage is blocked.
       }
       setPassword("");
-      router.replace(result.destination);
-      router.refresh();
+      onLoginSuccess?.();
+      window.setTimeout(() => {
+        router.replace(result.destination!);
+        router.refresh();
+      }, 500);
     } catch {
+      onLoginFailure?.();
       setError("Layanan masuk Tutor/Admin belum tersedia. Periksa koneksi dan coba lagi.");
     } finally {
       setBusy(false);
