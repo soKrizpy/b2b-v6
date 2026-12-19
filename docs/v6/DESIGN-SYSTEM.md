@@ -23,8 +23,10 @@ Mode tema dikendalikan lewat atribut `data-theme` pada elemen `html` (`html[data
 | Utama | `--v6-color-primary`, `--v6-color-primary-hover`, `--v6-color-primary-active`, `--v6-color-on-primary`, `--v6-color-primary-soft`, `--v6-color-primary-text` | Aksi utama, tautan fokus, sorotan aktif |
 | Sekunder | `--v6-color-secondary`, `--v6-color-secondary-hover`, `--v6-color-secondary-active`, `--v6-color-on-secondary`, `--v6-color-secondary-soft`, `--v6-color-secondary-text` | Aksi pendamping dan variasi progres |
 | Netral | `--v6-color-bg`, `--v6-color-surface`, `--v6-color-surface-muted`, `--v6-color-text`, `--v6-color-text-muted`, `--v6-color-border`, `--v6-color-border-strong`, `--v6-color-focus-ring` | Latar halaman, kartu, teks, garis batas, fokus keyboard |
-| Sukses | `--v6-color-success`, `--v6-color-on-success`, `--v6-color-success-soft`, `--v6-color-success-border`, `--v6-color-success-text` | Pencapaian dan misi yang sudah tuntas |
-| Semangat | `--v6-color-encourage`, `--v6-color-on-encourage`, `--v6-color-encourage-soft`, `--v6-color-encourage-border`, `--v6-color-encourage-text` | Pengingat lembut dan umpan balik jawaban yang belum tepat |
+| Sukses | `--v6-color-success`, `--v6-color-on-success`, `--v6-color-success-soft`, `--v6-color-success-border`, `--v6-color-success-text` | Pencapaian dan misi yang sudah tuntas; ungu lembut pada Dark Mode agar tidak bercampur dengan aksen lime brand |
+| Semangat | `--v6-color-encourage`, `--v6-color-on-encourage`, `--v6-color-encourage-soft`, `--v6-color-encourage-border`, `--v6-color-encourage-text` | Pengingat lembut dan umpan balik jawaban yang belum tepat; bukan error akses/sistem |
+| Peringatan | `--v6-color-warning`, `--v6-color-warning-soft`, `--v6-color-warning-border`, `--v6-color-warning-text` | Kondisi yang perlu perhatian, tetapi bukan kegagalan/penolakan |
+| Bahaya/Error | `--v6-color-danger`, `--v6-color-danger-soft`, `--v6-color-danger-border`, `--v6-color-danger-text` | Error sistem, aksi berisiko, dan penolakan akses |
 | Bintang | `--v6-color-star-filled`, `--v6-color-star-empty` | Warna ikon bintang penilaian |
 
 ### Tipografi, Jarak, Radius, dan Bayangan
@@ -50,15 +52,16 @@ Mode tema dikendalikan lewat atribut `data-theme` pada elemen `html` (`html[data
 ## 4. Aturan Pemakaian
 
 1. **Jangan tampilkan angka `0` untuk nilai bintang kosong**: komponen `StarRating` otomatis menampilkan `"Belum dinilai"` saat `value` bernilai `null`, `undefined`, atau `<= 0`.
-2. **Gunakan `tone="encourage"` untuk kesalahan belajar**: hindari warna merah menyala dan kalimat menghakimi di ruang belajar siswa.
-3. **Pastikan fokus keyboard selalu terlihat**: jangan hapus `:focus-visible` pada elemen interaktif.
-4. **Halaman pratinjau `/dev/v6-ui`**: hanya untuk lingkungan development dan otomatis memanggil `notFound()` (HTTP 404) saat `process.env.NODE_ENV === "production"`.
-5. **Karakter avatar**: hanya gunakan 6 karakter dasar yang tersedia di `AvatarSvg` (tanpa karakter peliharaan).
+2. **Gunakan `tone="encourage"` hanya untuk umpan balik belajar**: jawaban yang belum tepat tidak memakai warna error.
+3. **Gunakan token `warning` dan `danger` sesuai semantik**: jangan memakai warna Encourage untuk error sistem atau penolakan akses.
+4. **Pastikan fokus keyboard selalu terlihat**: jangan hapus `:focus-visible` pada elemen interaktif.
+5. **Halaman pratinjau `/dev/v6-ui`**: hanya untuk lingkungan development dan otomatis memanggil `notFound()` (HTTP 404) saat `process.env.NODE_ENV === "production"`.
+6. **Karakter avatar**: hanya gunakan 6 karakter dasar yang tersedia di `AvatarSvg` (tanpa karakter peliharaan).
 
 
 ## 5. Approved workspace appearance palette (updated 2026-12-17)
 
-The production workspace supports exactly two modes via `html[data-theme]` and `html[data-mode]`. The mode selector persists `bits2bytes-mode=light|dark`; gemstone themes are retired.
+The production workspace supports exactly two modes via `html[data-theme]` and `html[data-mode]`. The mode selector persists `bits2bytes-mode=light|dark`; gemstone themes are retired. In Dark Mode, success, completed-state, and rating colors use violet semantic tokens; lime is reserved for small brand accents and must not be reused as a general success/progress color.
 
 | Token | Light | Dark |
 |---|---|---|
@@ -80,16 +83,17 @@ The production workspace supports exactly two modes via `html[data-theme]` and `
 | Token | Light | Dark |
 |---|---|---|
 | Accent swatch | `#B7E432` | `#B7E432` |
-| Progress / icon accent | `#6B8E0B` | `#B7E432` |
-| Soft surface | `#F2F8D8` | `rgba(183,228,50,.14)` |
-| Accent text | `#49610B` | `#D9F99D` |
+| Progress / icon accent | `#6B8E0B` | `#C4B5FD` |
+| Soft surface | `#F2F8D8` | `rgba(167,139,250,.16)` |
+| Accent text | `#49610B` | `#D8C2FF` |
 
 Rules:
 - Light Mode is Blue-led; Dark Mode is Violet-led. Violet, not Lime, is the Dark Mode primary for buttons, active navigation, links, and focus accents.
-- Lime is a small supporting accent only: progress fills, filled stars, success markers/badges, and future XP/streak/reward indicators when those features exist. Do not invent XP/streak UI as part of a palette change.
-- Never use Lime for page backgrounds, large cards, hero backgrounds, large primary buttons, long text, or the overall Dark Mode primary palette.
-- On Light surfaces, use the darker accessible lime shade `#6B8E0B` for small icons/progress indicators; the brighter `#B7E432` is suitable as a small swatch or when placed on a dark surface. Keep text contrast at WCAG AA and non-text controls at least 3:1 where applicable.
-- Success keeps clear semantics but uses a subtle lime-tinted surface and high-contrast text/icon. Do not recolor warnings or errors as success.
+- Lime remains the Bits2Bytes wordmark numeral and the mandatory fill for every progress bar in both modes. Use `#B7E432` for progress fill with a `#6B8E0B` outline; this rule applies to the Student hero and all shared/specialized progress indicators.
+- Filled stars use yellow `#FACC15` with a gold outline (`#A16207` Light, `#D4A017` Dark); empty stars keep the gold outline.
+- Logout/Exit/Keluar actions always use danger red, including icon and text, in both modes.
+- Do not use Lime for page backgrounds, large cards, hero backgrounds, large primary buttons, long text, or the overall Dark Mode primary palette. Keep all progress labels at WCAG AA text contrast and progress boundaries visually distinguishable.
+- Success keeps clear semantics: Light Mode may use its accessible lime-tinted surface; Dark Mode uses a violet-tinted surface with high-contrast text/icon. Do not recolor warnings or errors as success.
 - Keep the two semantic CSS token layers synchronized: `src/app/globals.css` and `src/styles/v6-tokens.css`.
 - Preserve geometry, navigation, role permissions, learning logic, and data when adjusting palette tokens.
 
@@ -103,7 +107,7 @@ The Student dashboard hero has an explicit component-level palette. This overrid
 | Hero copy | White (`#FFFFFF`) | White (`#FFFFFF`) |
 | Progress panel | Translucent blue/white treatment with readable copy | Translucent dark-violet treatment with readable white copy |
 | Progress track | Subtle translucent track | Subtle translucent violet/white track |
-| Progress fill | Light lime (`#D9F99D`) | Light lime (`#D9F99D`) |
+| Progress fill | Lime (`#B7E432`) with darker lime outline (`#6B8E0B`) | Lime (`#B7E432`) with darker lime outline (`#6B8E0B`) |
 | Primary CTA | White surface with blue text | White surface with violet text |
 
 Rules:
@@ -125,9 +129,31 @@ Rules:
 
 
 ## 5. Brand and responsive workspace navigation
-- Light mode: use the green logo asset with a blue wordmark (`#1677E8`) and lime numeral `2`.
-- Dark mode: use the white logo asset with a light wordmark and lime numeral `2`.
+- Light mode: use the green logo asset; the `bits` and `bytes` wordmark letters are navy (`#142B4F`) and numeral `2` is lime (`#84CC16`).
+- Dark mode: use the green logo asset variant as requested for the current Preview brand treatment; keep the wordmark light and numeral `2` lime.
+- Placeholders use a softer muted tone (`#667085` Light / `#9B8FB3` Dark) while entered values retain normal text contrast.
 - The inactive logo asset must always be hidden; never render both logo variants visibly.
 - Manual sidebar collapse is laptop/desktop-only (viewport width >= 1024px).
 - Tablet widths (761–1023px) automatically use a compact icon-only sidebar. Mobile widths use the existing compact mobile navigation.
 - Do not apply or restore a persisted collapsed state below 1024px.
+
+
+## 2026-12-18 — Owner-approved shared accent override
+
+- All progress fills are lime `#B7E432` in Light and Dark Mode, with a `#6B8E0B` outline. This includes hero, shared ProgressBar, Quest Map, Lesson Workspace, Tutor preview, module enrollment, and Parent Hub bars.
+- Rating stars are yellow `#FACC15` with a gold outline (`#A16207` Light / `#D4A017` Dark). Empty stars retain the gold outline.
+- Exit/Logout/Keluar controls are red in all workspaces and modes.
+- A manually collapsed desktop sidebar is icon-only, including its logout control; accessible names and hover tooltips remain intact. Expanded sidebar labels remain visible. Existing tablet/mobile compact navigation is unchanged.
+- This is the current owner-approved rule and supersedes the previous Dark Mode violet progress/star notes.
+
+
+## Dark Mode login action — 2026-12-18
+- Primary login buttons for Student and Tutor/Admin use the same Dark Mode Student hero gradient: `#7C3AED → #6D28D9 → #5B21B6`.
+- Keep the label white; hover/active states remain within the same violet family. Light Mode and secondary actions are unchanged.
+
+
+## 2026-12-18 — Centered login brand header
+- Student and Tutor/Admin login share one centered identity block above the login card: theme-aware logo mark, lowercase `bits2bytes` wordmark with lime numeral `2`, and the tagline “Belajar · Praktik · Berkarya”.
+- Keep the appearance switcher at the upper-right. Desktop retains the existing decorative learning illustration beside the centered login column; mobile presents the brand and card in one readable vertical flow.
+- Light Mode and Dark Mode both use the green logo asset variant; Dark Mode wordmark text remains light. The Light Mode wordmark letters `bits` and `bytes` are navy (`#142B4F`) and the numeral `2` is lime (`#84CC16`). The login card remains the primary focus with a 24–28px brand-to-card gap.
+- Presentation and regression tests only. Student and Tutor/Admin login forms, role tabs, validation, MPIN/password handling, and authentication behavior are unchanged.

@@ -193,3 +193,124 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - The UI encourages trying, observing the result, and asking the Tutor for help. Challenge remains optional and existing skip/progress behavior is preserved.
 - No XP award backend or curriculum content was changed; XP shown is the value already present in the topic challenge record.
 - Regression coverage added in `src/app/student/lessons/fase3-student-experience.test.ts`.
+
+
+## 2026-12-18 — Student Topic Reflection (Preview, schema pending)
+
+- Added a separate optional Reflection step after Cek Pemahaman with three child-friendly open-ended prompts and autosave UI. Reflection is not a persisted workflow stage and never gates the next lesson activity.
+- Added a dedicated student API route and table contract; the API derives `student_id` from the verified Student session and checks topic release. Tutor detail reads are scoped to a Tutor-owned meeting, the meeting attendee, the meeting topic, and active module enrollment; the Tutor UI is read-only.
+- Migration `20261218100000_lesson_engine_student_topic_reflections.sql` and disposable PostgreSQL smoke assertions are committed in source only. RLS is enabled; anon/authenticated have no table privileges or policies; service_role has SELECT/INSERT/UPDATE only.
+- **BLOCKED for live persistence/acceptance:** the connected Supabase project is the shared Production project; no isolated Preview database branch is available. Do not apply the migration or change environment flags. Student editor stays disabled and reports storage unavailable until the schema is deployed to an approved isolated database.
+- Required follow-up: provision/identify isolated staging, apply migration there, run SQL smoke + authenticated student A/B and authorized/unauthorized Tutor E2E, then verify autosave/reopen and responsive screenshots. No main, Production, Supabase project, Auth/MPIN, secret, or deployment changes were made.
+
+
+## 2026-12-18 — Student lesson flow simplification
+- Preview UI now combines each lesson node with its related practice/code nodes in one guided slide. Long secondary lesson paragraphs are collapsed under “Baca penjelasan tambahan”; hands-on instructions stay visible.
+- Reflection-like learningPath nodes are excluded, leaving one optional Reflection step after Cek Pemahaman.
+- The persisted six-stage progress contract remains unchanged; the combined Materi + Praktik UI completes the existing materials and practice stages using their existing progress endpoint.
+- UI/test/docs only. No Supabase, schema, API, Auth/MPIN, student data, main, or Production changes.
+
+
+## 2026-12-18 — Reference-led Student Lesson Workspace composition
+- Adopted the user's `bits2bytes-lesson-engine` reference composition: Brief outcome/instructions, sequential authored Materi and Praktik steps, visible code with Copy, Tips/Variasi labels, and topic-specific Challenge code/instructions.
+- Removed heuristic bucketing and code deduplication from the presentation layer so stored learning-node order is respected.
+- Cek Pemahaman and one optional Refleksi remain separate; the formal five-question Quiz remains on its separate Quiz route.
+- Preserved the six workflow stages, progress endpoints, challenge skip behavior, project submission, and Tutor/Quiz gates. No curriculum content/data/schema/API/Auth/MPIN/Supabase changes.
+- Verify the exact Preview commit with typecheck, unit tests, build, and configured Playwright E2E. No deployment was requested or performed.
+
+
+## 2026-12-18 — Parent Hub mobile readability
+
+- On viewports up to 640px, each topic's quick summary now uses two readable columns for learning stage and best score; project status spans the full second row.
+- Increased the small metadata label/value sizes slightly. Desktop layout and the underlying Parent Hub data/query contract are unchanged.
+- Authenticated E2E asserts the mobile grid structure and retains desktop/mobile full-page screenshots plus horizontal-overflow checks.
+- CSS and E2E only. No database, API, Auth/MPIN, secrets, infrastructure, main, or Production changes.
+
+
+## 2026-12-18 — Student and Operational Experience visual audit
+- Rechecked the exact Preview baseline `103dd1fb7c086aced060d3eb7c5eda53a41f729b` using its Playwright artifact (1280px and 390px captures for Student, Lesson, Quest Map, Tutor, Admin, and Parent Hub).
+- Student Dashboard, 16-topic Quest Map, and reference-led Lesson Workspace are present in the authenticated flow. Reflection was visible with autosave feedback in the captured Student lesson; the Tutor report flow includes the separate read-only Reflection region.
+- Supabase read-only inspection confirmed `public.lesson_engine_student_topic_reflections` exists with RLS enabled and migration `20261218081528` recorded. Preview-only `LESSON_ENGINE_OPERATIONAL_TABLES_ENABLED` is configured as true. No schema or data change was made during this audit.
+- The 390px Tutor/Admin captures showed their topbars did not present the same compact brand + learning tagline + appearance-control composition as Student. The follow-up correction moves the ThemeSwitcher into each role's topbar tools and adds authenticated E2E assertions for both mobile and desktop.
+- Keep all changes on `preview`. Do not change Auth/MPIN, secrets, student data, Supabase schema, deployment configuration, or Production.
+
+
+## 2026-12-18 — Reduced motion across both appearance modes
+- Final global CSS now honors `prefers-reduced-motion: reduce` in both Light and Dark modes, including pseudo-elements, transitions, animations, and smooth scrolling.
+- Added a regression assertion in `src/styles/theme-palette.test.ts`.
+- CSS and test only. No database, API, Auth/MPIN, secrets, environment, or production changes.
+
+
+## 2026-12-18 — Color consistency audit continuation
+- Added distinct v6 semantic warning and danger tokens for Light/Dark; encourage remains reserved for supportive learning feedback.
+- Access Denied presentation now uses danger semantics and switches between the approved green Light logo and white Dark logo. Logout/auth behavior is unchanged.
+- Legacy workspace palette blocks remain in place because multiple workspace components still consume their variables. Do not remove them until the consumers are migrated and regression-tested.
+- Next audit: trace remaining legacy token consumers across Admin, Tutor, Student, Parent Hub, Lesson Engine, and shared status components; capture both modes at desktop/mobile sizes.
+
+
+## 2026-12-18 — Dark Mode green/teal cleanup
+- Root cause: active legacy workspace layer still assigned Dark Mode a near-green canvas, lime primary, teal secondary, and green success colors. Later dark palette refinements changed some surfaces but did not fully replace those legacy variables.
+- Preview UI-only fix: append an authoritative Dark Mode variable layer using violet canvas/surfaces/primary/secondary/success; gold remains warning/challenge-only and red remains danger-only.
+- Dark Lesson Engine Practice labels/icons now use violet, and practice icon surfaces use a violet tint. Dark progress accent token is violet while the separate brand lime token remains unchanged for the wordmark numeral.
+- No route, role, navigation, business logic, API, database, Supabase, Auth/MPIN, secrets, or deployment changes.
+- Regression test updated to assert the active Dark Mode legacy layer is violet-led and not the retired green/teal palette.
+
+
+## 2026-12-18 — Owner-approved lime progress, gold stars, and red logout
+
+- Every progress bar uses lime fill `#B7E432` in both Light and Dark Mode, including Student hero, shared ProgressBar, Quest Map, module enrollment, Lesson Workspace, Tutor preview, and Parent Hub. A darker lime outline `#6B8E0B` keeps the fill visually distinct on both surfaces.
+- Filled stars use yellow `#FACC15` with golden outline (`#A16207` Light / `#D4A017` Dark); empty stars retain the gold outline. Tutor rating controls and Parent Hub star glyphs follow the same visual treatment.
+- All Exit/Logout/Keluar controls use danger red for icon and text in both modes.
+- Manually collapsed desktop sidebars show navigation icons only; text labels and the logout label are hidden while accessible names/tooltips remain. Logout becomes an icon-only control. Expanded and tablet/mobile navigation behavior remains unchanged.
+- UI-only. No navigation destinations, role permissions, logout/session logic, data, API, Supabase, Auth/MPIN, secrets, CI configuration, or deployment settings changed.
+
+
+## 2026-12-18 — Dark Mode login button follows Student hero
+- Student and Tutor/Admin primary login actions now use the Dark Mode Student hero gradient (`#7C3AED`, `#6D28D9`, `#5B21B6`) with white text.
+- Hover and active states remain violet. Light Mode, secondary actions, form submission, authentication, and session behavior are unchanged.
+- CSS and source-level palette regression only; no backend/API, Auth/MPIN, Supabase, secrets, CI configuration, or deployment settings changed.
+
+
+## 2026-12-18 — Centered login brand header
+- Student and Tutor/Admin login share one centered identity block above the login card: theme-aware logo mark, lowercase `bits2bytes` wordmark with lime numeral `2`, and the tagline “Belajar · Praktik · Berkarya”.
+- Keep the appearance switcher at the upper-right. Desktop retains the existing decorative learning illustration beside the centered login column; mobile presents the brand and card in one readable vertical flow.
+- Light Mode uses the green logo asset; Dark Mode uses the white logo asset. The login card remains the primary focus with a 24–28px brand-to-card gap.
+- Presentation and regression tests only. Student and Tutor/Admin login forms, role tabs, validation, MPIN/password handling, and authentication behavior are unchanged.
+
+
+## 2026-12-18 — Brand and placeholder refinement
+- Light Mode wordmark: `bits` and `bytes` use navy `#142B4F`; numeral `2` remains lime `#84CC16`.
+- Dark Mode logo mark switches to the alternate green asset `/logo/b2b-green-128.webp`; wordmark lettering remains light and the numeral remains lime.
+- Placeholder text is softened consistently: `#667085` in Light Mode and `#9B8FB3` in Dark Mode. Entered input values and focus behavior are unchanged.
+- UI/CSS, regression tests, and documentation only. No form submission, navigation, Auth/MPIN, API, database, Supabase, secrets, or deployment configuration changes.
+
+
+## 2026-12-18 — Interactive login mascot
+- Owner added the four WebP poses to the repository root `mascot/`; the exact same Git blobs are referenced under `public/mascot/` for Next.js static serving. Original uploaded files are preserved.
+- LoginTabs swaps the decorative image between idle, typing, cover-eyes, and peek based on existing form focus/change events and pointer hold on the visibility control.
+- Tutor/Admin password reveal now matches Student: visible only while the eye control is held, and hidden on release/cancel/leave/blur. No auth/session/role/MPIN processing changes.
+- Dark login wordmark now pairs with `/logo/b2b-white-128.webp`.
+- E2E coverage is added to the public login accessibility test; check exact Preview CI before declaring PASS.
+
+
+## 2026-12-18 — Login mascot idle behavior
+
+- Mascot remains in `idle.webp` on initial page load, field focus, and browser autofill.
+- `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively. Leaving the active field returns the mascot to `idle.webp`; moving focus to the eye-hold control preserves Cover Eyes until Peek is released.
+- This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
+- No new dependencies, images, network requests, timers, or background work are introduced.
+
+
+## 2026-12-18 — Admin dashboard quick navigation removed
+- Dashboard `/admin` no longer renders the "NAVIGASI CEPAT / Aksi cepat" aside. Main content remains the operational summary and today's classes.
+- Existing destinations remain reachable from Admin primary navigation and summary-card links. No route, permission, or business behavior changed.
+- Unit and authenticated E2E assertions now verify the quick-navigation section is absent; inspect CI for the exact Preview commit before declaring test PASS.
+
+
+## Login mascot polish — 2026-12-19
+
+- Preview source now pre-decodes the four existing WebP mascot poses on desktop, then crossfades a decoded incoming layer over the currently displayed pose in a fixed 837:566 frame.
+- Reduced-motion users receive a direct decoded pose swap. Mobile mascot visibility is unchanged.
+- Pose triggers and all login/credential/MPIN/Auth/session/role behavior remain unchanged.
+- Relevant files: `src/app/login-tabs.tsx`, `src/app/globals.css`, `src/app/login-tabs.test.ts` and `docs/qa/LOGIN_MASCOT_VERIFICATION.md`.
+- Exact-commit CI and browser visual verification must be checked before considering this polish complete. No deployment or merge is authorized by this handoff.

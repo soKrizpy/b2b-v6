@@ -6,7 +6,9 @@ import { Button } from "@/components/ui";
 
 type LoginResponse = { success?: boolean; error?: string };
 
-export default function StudentLoginForm() {
+type StudentLoginFormProps = { onLoginSuccess?: () => void; onLoginFailure?: () => void };
+
+export default function StudentLoginForm({ onLoginSuccess, onLoginFailure }: StudentLoginFormProps) {
   const router = useRouter();
   const [phone, setPhone] = useState("");
   const [mpin, setMpin] = useState("");
@@ -31,13 +33,18 @@ export default function StudentLoginForm() {
       });
       const result = (await response.json()) as LoginResponse;
       if (!response.ok || !result.success) {
+        onLoginFailure?.();
         setError(result.error || "Nomor WhatsApp atau MPIN belum cocok. Coba periksa lagi ya. Lupa MPIN? Minta bantuan pengajarmu.");
         return;
       }
       setMpin("");
-      router.replace("/student");
-      router.refresh();
+      onLoginSuccess?.();
+      window.setTimeout(() => {
+        router.replace("/student");
+        router.refresh();
+      }, 500);
     } catch {
+      onLoginFailure?.();
       setError("Layanan masuk siswa sedang tidak tersedia. Coba lagi sebentar ya.");
     } finally {
       setBusy(false);

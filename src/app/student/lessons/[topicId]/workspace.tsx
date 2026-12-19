@@ -9,7 +9,9 @@ import { MissionCelebration } from "@/components/ui/studio-illustrations";
 import { getTopicCheckQuestion } from "@/lib/lesson-engine/check-questions";
 
 type StageKey = "brief" | "materials" | "practice" | "check" | "challenge" | "submission";
+type DisplayStageKey = StageKey | "reflection";
 type StageRow = { stage_key: StageKey; status: "in_progress" | "completed" | "skipped"; check_answers?: string[] };
+type ReflectionAnswers = { learnedToday: string; favoritePart: string; difficultPart: string; updatedAt?: string | null };
 type Node = {
   id?: string;
   type?: string;
@@ -43,23 +45,28 @@ type Props = {
   stages: StageRow[];
   submission: Submission;
   projectHistory: ProjectHistoryRow[];
+  reflection?: ReflectionAnswers | null;
+  reflectionStorageReady?: boolean;
   quizUnlocked?: boolean;
 };
 type LessonStep = {
   id: string;
-  stage: StageKey;
-  kind: "intro" | "node" | "check" | "challenge" | "submission";
+  stage: DisplayStageKey;
+  kind: "intro" | "node" | "check" | "reflection" | "challenge" | "submission";
   title: string;
   node?: Node;
+  nodes?: Node[];
   challenge?: Challenge;
 };
 
 const stageOrder: StageKey[] = ["brief", "materials", "practice", "check", "challenge", "submission"];
-const stageLabels: Record<StageKey, string> = {
+const displayOrder: DisplayStageKey[] = ["brief", "materials", "check", "reflection", "challenge", "submission"];
+const stageLabels: Record<DisplayStageKey, string> = {
   brief: "Brief",
-  materials: "Materi",
+  materials: "Materi + Praktik",
   practice: "Latihan",
-  check: "Cek",
+  check: "Cek Pemahaman",
+  reflection: "Refleksi",
   challenge: "Tantangan",
   submission: "Kirim tugas",
 };
@@ -78,72 +85,49 @@ export default function LessonWorkspace({
   stages: initialStages,
   submission: initialSubmission,
   projectHistory: initialProjectHistory,
+  reflection: initialReflection,
+  reflectionStorageReady = false,
   quizUnlocked = false,
 }: Props) {
   const router = useRouter();
   const checkQuestion = getTopicCheckQuestion(topic.order_index);
   const lessonSteps = useMemo<LessonStep[]>(() => {
     const path = Array.isArray(content.learningPath) ? content.learningPath : [];
-    const lessons = path.filter((node) => node.type === "lesson");
-    const seenCode = new Set<string>();
-    const practices = path.filter((node) => {
-      if (node.type === "practice" && /^(cek pemahaman|pemeriksaan pemahaman)$/i.test(node.title?.trim() ?? ""))
-        return false;
-      if (node.type !== "code" && node.type !== "practice") return false;
-      if (node.type !== "code") return true;
-      const code = typeof node.code === "string" ? node.code : node.code?.content;
-      if (!code?.trim()) return true;
-      const normalized = code.trim().replace(/\s+/g, " ");
-      if (seenCode.has(normalized)) return false;
-      seenCode.add(normalized);
-      return true;
-    });
-    const challenges = path.filter((node) => node.type === "challenge");
+    // Reflection-like learning nodes caused a duplicate Reflection before Check.
+    // Reflection is a single optional workflow activity, rendered only after Check.
+    const learningNodes = path.filter((node) =>
+      node.type !== "reflection" && !/refleksi|reflection/i.test(node.title?.trim() ?? ""),
+    );
+    const challenges = learningNodes.filter((node) => node.type === "challenge");
+
+    // Preserve the authored curriculum sequence: do not heuristically bucket practices or deduplicate code.
+    const guidedNodes = learningNodes.filter((node) =>
+      node.type !== "challenge" &&
+      !(node.type === "practice" && /^(cek pemahaman|pemeriksaan pemahaman)$/i.test(node.title?.trim() ?? "")),
+    );
+    const guidedSteps: LessonStep[] = guidedNodes.map((node, index) => ({
+      id: node.id || `guided-${index}`,
+      stage: "materials" as const,
+      kind: "node" as const,
+      title: nodeTitle(node, node.type === "practice" ? `Praktik ${index + 1}` : `Materi ${index + 1}`),
+      nodes: [node],
+    }));
     const steps: LessonStep[] = [
       { id: "brief", stage: "brief", kind: "intro", title: "Ini yang Akan Kamu Buat!" },
-      ...(lessons.length
-        ? lessons.map((node, index) => ({
-            id: node.id || `material-${index}`,
+      ...(guidedSteps.length
+        ? guidedSteps
+        : [{
+            id: "guided-overview",
             stage: "materials" as const,
             kind: "node" as const,
-            title: nodeTitle(node, `Materi ${index + 1}`),
-            node,
-          }))
-        : [
-            {
-              id: "materials-overview",
-              stage: "materials" as const,
-              kind: "node" as const,
-              title: "Kenali Konsep Utama",
-              node: {
-                title: "Kenali Konsep Utama",
-                content:
-                  "Baca kembali tujuan topik dan kenali konsep Scratch yang akan digunakan. Perhatikan nama blok, fungsi, dan kapan blok tersebut diperlukan.",
-              },
-            },
-          ]),
-      ...(practices.length
-        ? practices.map((node, index) => ({
-            id: node.id || `practice-${index}`,
-            stage: "practice" as const,
-            kind: "node" as const,
-            title: nodeTitle(node, `Langkah Latihan ${index + 1}`),
-            node,
-          }))
-        : [
-            {
-              id: "practice-overview",
-              stage: "practice" as const,
-              kind: "node" as const,
-              title: "Coba Latihan",
-              node: {
-                title: "Coba Latihan",
-                content:
-                  "Buka Scratch, pilih sprite dan Stage yang sesuai, lalu coba susun blok berdasarkan konsep yang baru kamu pelajari. Jalankan dengan bendera hijau dan amati hasilnya.",
-              },
-            },
-          ]),
+            title: "Kenali lalu Coba",
+            nodes: [{
+              title: "Kenali lalu Coba",
+              content: "Buka Scratch, lalu coba gunakan blok yang berkaitan dengan topik ini. Amati hasilnya dan ubah satu hal untuk bereksperimen.",
+            }],
+          }]),
       { id: "check", stage: "check", kind: "check", title: "Cek Pemahaman" },
+      { id: "reflection", stage: "reflection", kind: "reflection", title: "Refleksi" },
       ...(challenges.length
         ? challenges.map((node, index) => ({
             id: node.id || `challenge-${index}`,
@@ -180,13 +164,28 @@ export default function LessonWorkspace({
   const [completed, setCompleted] = useState<StageRow[]>(initialStages);
   const firstIncompleteStage =
     stageOrder.find((key) => !isDone(initialStages.find((row) => row.stage_key === key))) ?? "submission";
+  const shouldOfferReflection = isDone(initialStages.find((row) => row.stage_key === "check"))
+    && !initialStages.some((row) => row.stage_key === "challenge");
+  const firstDisplayStage = firstIncompleteStage === "practice" ? "materials" : firstIncompleteStage;
   const firstIndex = Math.max(
     0,
-    lessonSteps.findIndex((step) => step.stage === firstIncompleteStage),
+    lessonSteps.findIndex((step) => step.stage === (shouldOfferReflection ? "reflection" : firstDisplayStage)),
   );
   const [stepIndex, setStepIndex] = useState(firstIndex);
   const [submission, setSubmission] = useState<Submission>(initialSubmission);
   const [projectHistory, setProjectHistory] = useState<ProjectHistoryRow[]>(initialProjectHistory ?? []);
+  const [reflectionAnswers, setReflectionAnswers] = useState<ReflectionAnswers>({
+    learnedToday: initialReflection?.learnedToday ?? "",
+    favoritePart: initialReflection?.favoritePart ?? "",
+    difficultPart: initialReflection?.difficultPart ?? "",
+    updatedAt: initialReflection?.updatedAt ?? null,
+  });
+  const [reflectionDirty, setReflectionDirty] = useState(false);
+  const [reflectionSaveStatus, setReflectionSaveStatus] = useState<"idle" | "saving" | "saved" | "error" | "unavailable">(
+    reflectionStorageReady ? (initialReflection?.updatedAt ? "saved" : "idle") : "unavailable",
+  );
+  const reflectionRevision = useRef(0);
+  const reflectionSaveQueue = useRef<Promise<void>>(Promise.resolve());
   useEffect(() => {
     setProjectHistory(initialProjectHistory ?? []);
     setSubmission(initialSubmission);
@@ -236,15 +235,17 @@ export default function LessonWorkspace({
   const currentStage = currentStep.stage;
   const stageSteps = lessonSteps.filter((step) => step.stage === currentStage);
   const stageStepIndex = stageSteps.findIndex((step) => step.id === currentStep.id);
-  const currentRow = completed.find((row) => row.stage_key === currentStage);
-  const storageKey = `b2b:lesson-step:${topic.id}`;
+  const currentRow = currentStage === "reflection" ? undefined : completed.find((row) => row.stage_key === currentStage);
+  const storageKey = `b2b:lesson-step:${topic.id}:reflection-v1`;
 
   useEffect(() => {
     try {
       const saved = Number(window.localStorage.getItem(storageKey));
       if (Number.isInteger(saved) && saved >= 0 && saved < lessonSteps.length) {
         const candidate = lessonSteps[saved];
-        const candidateStageIndex = stageOrder.indexOf(candidate.stage);
+        const candidateStageIndex = candidate.stage === "reflection"
+          ? stageOrder.indexOf("check") + 1
+          : stageOrder.indexOf(candidate.stage);
         const allowed = stageOrder
           .slice(0, candidateStageIndex)
           .every((key) => isDone(initialStages.find((row) => row.stage_key === key)));
@@ -264,6 +265,32 @@ export default function LessonWorkspace({
       /* Ignore unavailable storage. */
     }
   }, [restored, stepIndex, storageKey]);
+
+  function updateReflectionAnswer(field: "learnedToday" | "favoritePart" | "difficultPart", value: string) {
+    if (value.length > 2000) return;
+    reflectionRevision.current += 1;
+    setReflectionAnswers((current) => ({ ...current, [field]: value }));
+    setReflectionDirty(true);
+  }
+
+  useEffect(() => {
+    if (!reflectionDirty) return;
+    if (!reflectionStorageReady) { setReflectionSaveStatus("unavailable"); return; }
+    const snapshot = { learnedToday: reflectionAnswers.learnedToday, favoritePart: reflectionAnswers.favoritePart, difficultPart: reflectionAnswers.difficultPart };
+    const revision = reflectionRevision.current;
+    setReflectionSaveStatus("saving");
+    const timeout = window.setTimeout(() => {
+      reflectionSaveQueue.current = reflectionSaveQueue.current.then(async () => {
+        const response = await fetch(`/api/student/lessons/${topic.id}/reflection`, {
+          method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(snapshot),
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Refleksi belum tersimpan.");
+        if (reflectionRevision.current === revision) { setReflectionDirty(false); setReflectionSaveStatus("saved"); }
+      }).catch(() => { if (reflectionRevision.current === revision) setReflectionSaveStatus("error"); });
+    }, 700);
+    return () => window.clearTimeout(timeout);
+  }, [reflectionAnswers, reflectionDirty, reflectionStorageReady, topic.id]);
 
   async function saveStage(stageKey: StageKey, status: "completed" | "skipped", answers?: string[]) {
     const existing = completed.find((row) => row.stage_key === stageKey);
@@ -301,7 +328,7 @@ export default function LessonWorkspace({
     setMessage("");
     try {
       const lastInStage = stageStepIndex === stageSteps.length - 1;
-      if (lastInStage) {
+      if (lastInStage && currentStage !== "reflection") {
         if (currentStage === "check") {
           const selected = checkAnswers[0];
           if (!checkQuestion || (selected !== "A" && selected !== "B")) {
@@ -310,6 +337,9 @@ export default function LessonWorkspace({
             return;
           }
           await saveStage(currentStage, "completed", [selected]);
+        } else if (currentStage === "materials") {
+          await saveStage("materials", "completed");
+          await saveStage("practice", "completed");
         } else {
           await saveStage(currentStage, "completed");
         }
@@ -423,45 +453,96 @@ export default function LessonWorkspace({
               "\n\nJika semua poin terpenuhi, proyek utama siap dikirim untuk ditinjau tutor.",
             )
           : node.content;
+    const compactCopy = (value?: string | null) => {
+      const text = value?.trim() ?? "";
+      if (node.type !== "lesson" || !text) return { preview: text, extra: "" };
+      const paragraphs = text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+      const firstParagraph = paragraphs.shift() ?? "";
+      const sentences = firstParagraph.match(/[^.!?]+(?:[.!?]+|$)/g) ?? [firstParagraph];
+      return {
+        preview: sentences.slice(0, 2).join("").trim(),
+        extra: [sentences.slice(2).join("").trim(), ...paragraphs].filter(Boolean).join("\n\n"),
+      };
+    };
+    const contentCopy = compactCopy(cleanContent);
+    const explanationCopy = compactCopy(explanation);
+    const nodeKind = node.type === "practice" ? "practice" : node.type === "code" ? "code" : node.type === "challenge" ? "challenge" : "lesson";
+    const nodeVisual = {
+      lesson: { icon: "📘", label: "PAHAMI SINGKAT" },
+      practice: { icon: "🛠️", label: "LANGSUNG COBA" },
+      code: { icon: "🧩", label: "CONTOH BLOK" },
+      challenge: { icon: "🚀", label: "MISI TANTANGAN" },
+    }[nodeKind];
     return (
-      <article className="lesson-node" key={node.id ?? node.title}>
-        {cleanContent && <p className="lesson-node-copy">{cleanContent}</p>}
-        {explanation && <p className="lesson-node-copy lesson-node-explanation">{explanation}</p>}
-        {node.instructions && <p className="lesson-node-copy">{node.instructions}</p>}
-        {codeText && (
-          <div className="lesson-code-wrap">
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, padding: "8px 12px", background: "var(--muted, #f1f5f9)" }}>
-              {codeLanguage ? <small style={{ padding: 0, background: "transparent" }}>{codeLanguage}</small> : <span />}
-              <button
-                type="button"
-                onClick={async () => {
-                  try {
-                    await navigator.clipboard.writeText(codeText);
-                    setFeedbackTone("success");
-                    setMessage("Kode berhasil disalin. Sekarang kamu bisa mencobanya di Scratch!");
-                  } catch {
-                    setFeedbackTone("encourage");
-                    setMessage("Kode belum bisa disalin. Kamu tetap bisa membacanya dan menyusun blok di Scratch.");
-                  }
-                }}
-                style={{ minHeight: 36, padding: "6px 11px", border: "1px solid var(--v6-color-border, var(--border, #d1d5db))", borderRadius: 9, background: "var(--v6-color-surface, #fff)", color: "var(--v6-color-text, inherit)", font: "inherit", fontSize: 12, fontWeight: 700, cursor: "pointer" }}
-                aria-label={`Salin kode untuk ${node.title || "langkah ini"}`}
-              >
-                Salin kode
-              </button>
-            </div>
-            <pre>
-              <code>{codeText}</code>
-            </pre>
+      <article className={`lesson-node lesson-node--${nodeKind}`} key={node.id ?? node.title}>
+        <header className="lesson-node-header">
+          <span className="lesson-node-icon" aria-hidden="true">{nodeVisual.icon}</span>
+          <div className="lesson-node-heading">
+            <p className="lesson-node-kicker">
+              {/tips|variasi|eksplorasi/i.test(node.title ?? "") ? "TIPS & VARIASI" : /kode lengkap|program lengkap/i.test(node.title ?? "") ? "KODE LENGKAP" : nodeVisual.label}
+            </p>
+            <h3>{node.title || "Langkah Pembelajaran"}</h3>
           </div>
-        )}
-        {node.options && (
-          <ul className="lesson-node-options">
-            {node.options.map((option, index) => (
-              <li key={index}>{option}</li>
-            ))}
-          </ul>
-        )}
+        </header>
+        <div className="lesson-node-body">
+          {contentCopy.preview && <p className="lesson-node-copy">{contentCopy.preview}</p>}
+          {contentCopy.extra && (
+            <details className="lesson-node-more">
+              <summary style={{ cursor: "pointer", fontWeight: 700 }}>Baca penjelasan tambahan</summary>
+              <p className="lesson-node-copy" style={{ marginTop: 10 }}>{contentCopy.extra}</p>
+            </details>
+          )}
+          {explanation && (
+            <aside className="lesson-node-explanation">
+              <span className="lesson-node-callout-label">💡 INGAT!</span>
+              <p className="lesson-node-copy">{explanationCopy.preview || explanation}</p>
+              {explanationCopy.extra && (
+                <details className="lesson-node-more">
+                  <summary style={{ cursor: "pointer", fontWeight: 700 }}>Baca penjelasan tambahan</summary>
+                  <p className="lesson-node-copy" style={{ marginTop: 10 }}>{explanationCopy.extra}</p>
+                </details>
+              )}
+            </aside>
+          )}
+          {node.instructions && (
+            <div className="lesson-node-instructions">
+              <span aria-hidden="true">👉</span>
+              <p className="lesson-node-copy">{node.instructions}</p>
+            </div>
+          )}
+          {codeText && (
+            <div className="lesson-code-wrap">
+              <div className="lesson-code-header">
+                <span className="lesson-code-language"><span aria-hidden="true">🧩</span> {codeLanguage || "CONTOH BLOK"}</span>
+                <button
+                  type="button"
+                  onClick={async () => {
+                    try {
+                      await navigator.clipboard.writeText(codeText);
+                      setFeedbackTone("success");
+                      setMessage("Kode berhasil disalin. Sekarang kamu bisa mencobanya di Scratch!");
+                    } catch {
+                      setFeedbackTone("encourage");
+                      setMessage("Kode belum bisa disalin. Kamu tetap bisa membacanya dan menyusun blok di Scratch.");
+                    }
+                  }}
+                  className="lesson-code-copy"
+                  aria-label={`Salin kode untuk ${node.title || "langkah ini"}`}
+                >
+                  <span aria-hidden="true">📋</span> Salin kode
+                </button>
+              </div>
+              <pre><code>{codeText}</code></pre>
+            </div>
+          )}
+          {node.options && (
+            <ul className="lesson-node-options">
+              {node.options.map((option, index) => (
+                <li key={index}><span aria-hidden="true">✓</span>{option}</li>
+              ))}
+            </ul>
+          )}
+        </div>
       </article>
     );
   };
@@ -471,7 +552,7 @@ export default function LessonWorkspace({
       <Link className="lesson-workspace-back" href="/student/lessons">
         ← Kembali ke Peta Petualangan
       </Link>
-      <header className="lesson-slide-topic-header" style={{ margin: "20px 0 16px" }}>
+      <header className="lesson-slide-topic-header lesson-topic-hero" style={{ margin: "20px 0 16px" }}>
         <p className="mpin-eyebrow">{topic.module_title.toUpperCase()} · TOPIK {topic.order_index + 1}</p>
         <h1 style={{ fontSize: 30, margin: "6px 0" }}>{topic.title}</h1>
         {topic.description && <p style={{ lineHeight: 1.6, opacity: 0.8 }}>{topic.description}</p>}
@@ -481,7 +562,7 @@ export default function LessonWorkspace({
       <section className="lesson-workspace-progress lesson-slide-progress" aria-label="Progres langkah belajar" style={panelStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
           <strong>
-            Tahap {stageOrder.indexOf(currentStage) + 1} dari {stageOrder.length} · Posisi langkah {stepNumber} dari{" "}
+            {currentStage === "reflection" ? "Refleksi opsional" : `Tahap ${stageOrder.indexOf(currentStage) + 1} dari ${stageOrder.length}`} · Posisi langkah {stepNumber} dari{" "}
             {lessonSteps.length}
           </strong>
           <span style={{ fontSize: 13, opacity: 0.8 }}>
@@ -514,7 +595,7 @@ export default function LessonWorkspace({
         </div>
 
         <small style={{ display: "block", marginTop: 10, lineHeight: 1.5, opacity: 0.75 }}>
-          12 node pembelajaran ditampilkan bersama 4 langkah workflow tambahan. Jumlah langkah navigasi bukan jumlah node di database; progres tahap workflow juga berbeda dari status penyelesaian topik di Peta Petualangan.
+          Materi dan praktik digabung agar kamu bisa langsung mencoba. Refleksi hanya muncul sekali setelah Cek Pemahaman.
         </small>
 
         <nav
@@ -530,22 +611,24 @@ export default function LessonWorkspace({
             scrollbarWidth: "thin",
           }}
         >
-          {stageOrder.map((key, idx) => {
-            const row = completed.find((item) => item.stage_key === key);
-            const done = isDone(row);
+          {displayOrder.map((key, idx) => {
+            const row = key === "reflection" ? undefined : completed.find((item) => item.stage_key === key);
+            const reflectionDone = [reflectionAnswers.learnedToday, reflectionAnswers.favoritePart, reflectionAnswers.difficultPart].some((answer) => answer.trim().length > 0);
+            const done = key === "reflection" ? reflectionDone : isDone(row);
             const isCurrent = key === currentStage;
-            const prevStagesDone = stageOrder
-              .slice(0, idx)
-              .every((prevKey) => isDone(completed.find((item) => item.stage_key === prevKey)));
-            const canJump = done || isCurrent || prevStagesDone;
+            const persistedStagesBefore = stageOrder.filter((stage) => displayOrder.indexOf(stage) < idx);
+            const prevStagesDone = persistedStagesBefore.every((prevKey) => isDone(completed.find((item) => item.stage_key === prevKey)));
+            const canJump = key === "reflection" ? prevStagesDone : done || isCurrent || prevStagesDone;
             const targetStep = lessonSteps.findIndex((step) => step.stage === key);
-            const statusText =
-              row?.status === "completed" ? "Selesai" : row?.status === "skipped" ? "Dilewati" : isCurrent ? "Misi aktif" : "Terkunci";
-            const nodeIcon: Record<StageKey, string> = {
+            const statusText = key === "reflection"
+              ? (reflectionDone ? "Ada cerita" : "Opsional")
+              : row?.status === "completed" ? "Selesai" : row?.status === "skipped" ? "Dilewati" : isCurrent ? "Misi aktif" : "Terkunci";
+            const nodeIcon: Record<DisplayStageKey, string> = {
               brief: "🧭",
               materials: "📖",
               practice: "🛠️",
               check: "💡",
+              reflection: "💬",
               challenge: "🎁",
               submission: "🏁",
             };
@@ -555,7 +638,7 @@ export default function LessonWorkspace({
                   type="button"
                   disabled={!canJump || targetStep < 0 || busy}
                   aria-current={isCurrent ? "step" : undefined}
-                  aria-label={`${stageLabels[key]}: ${statusText}`}
+                  aria-label={`${key === "check" ? "Cek" : stageLabels[key]}: ${statusText}`}
                   onClick={() => {
                     if (targetStep >= 0) {
                       setStepIndex(targetStep);
@@ -605,10 +688,12 @@ export default function LessonWorkspace({
                     {key === "challenge" ? "Bonus" : stageLabels[key]}
                   </strong>
                   <small style={{ fontSize: 10, lineHeight: 1.2, textAlign: "center", color: isCurrent ? "var(--v6-color-primary-text, var(--v6-color-primary, #125FC0))" : "var(--v6-color-text-muted, #5E6B64)" }}>
-                    {done ? "✓ Selesai" : isCurrent ? "● Misi aktif" : "🔒 Terkunci"}
+                    {key === "reflection"
+                      ? (reflectionDone ? "✓ Ada cerita" : canJump ? "Opsional" : "🔒 Terkunci")
+                      : done ? "✓ Selesai" : isCurrent ? "● Misi aktif" : "🔒 Terkunci"}
                   </small>
                 </button>
-                {idx < stageOrder.length - 1 && (
+                {idx < displayOrder.length - 1 && (
                   <span
                     aria-hidden="true"
                     style={{
@@ -629,10 +714,10 @@ export default function LessonWorkspace({
         <p className="mpin-eyebrow" style={{ margin: "14px 0 4px" }}>
           {stageLabels[currentStage].toUpperCase()} · LANGKAH {stageStepIndex + 1} DARI {stageSteps.length}
         </p>
-        <h2 style={{ margin: 0, fontSize: 24 }}>{currentStep.title}</h2>
+        <h2 className="lesson-current-step-title">{currentStep.kind === "node" ? (currentStage === "challenge" ? "Misi Tantangan" : (currentStep.nodes?.[0]?.type === "practice" || currentStep.nodes?.[0]?.type === "code") ? "Saatnya Mencoba" : "Kenali Konsepnya") : currentStep.title}</h2>
       </section>
 
-      <section key={currentStep.id} className="lesson-stage-panel lesson-slide-card" aria-label="Slide pembelajaran saat ini" style={panelStyle}>
+      <section key={currentStep.id} className={`lesson-stage-panel lesson-slide-card lesson-stage-card lesson-stage-card--${currentStep.kind}`} aria-label="Slide pembelajaran saat ini" style={panelStyle}>
         {currentStep.kind === "intro" && (
           <>
             <h3>Ini yang Akan Kamu Buat!</h3>
@@ -641,8 +726,8 @@ export default function LessonWorkspace({
                 "Di akhir topik ini, kamu akan menyelesaikan proyek Scratch sesuai tujuan belajar."}
             </p>
             <p>
-              Di topik ini kamu akan melewati 6 tahap: Brief, Materi, Latihan, Cek, Tantangan (opsional), lalu Kirim
-              tugas. Ikuti satu langkah demi satu langkah.
+              Kenali misi lewat Brief, pahami konsepnya di Materi, lalu ikuti setiap langkah Praktik secara berurutan.
+              Setelah itu, cek pemahamanmu, coba tantangan bonus, dan kirim hasil karyamu.
             </p>
             {content.project?.title && (
               <section
@@ -654,6 +739,15 @@ export default function LessonWorkspace({
                 {content.project.description && <p style={{ margin: 0, lineHeight: 1.65 }}>{content.project.description}</p>}
               </section>
             )}
+            {content.project?.instructions && (
+              <section
+                aria-label="Petunjuk awal proyek"
+                style={{ marginTop: 14, padding: 18, borderRadius: 14, border: "1px solid var(--v6-color-border, var(--border, #d1d5db))" }}
+              >
+                <p className="mpin-eyebrow" style={{ marginBottom: 6 }}>PETUNJUK BRIEF</p>
+                <p style={{ margin: 0, lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{content.project.instructions}</p>
+              </section>
+            )}
             <aside style={{ padding: 14, borderRadius: 12, background: "var(--v6-color-surface-muted, var(--muted, #f3f4f6))", marginTop: 16 }}>
               <strong>Tips Belajar</strong>
               <p style={{ marginBottom: 0 }}>
@@ -663,7 +757,13 @@ export default function LessonWorkspace({
             </aside>
           </>
         )}
-        {currentStep.kind === "node" && currentStep.node && renderNode(currentStep.node)}
+        {currentStep.kind === "node" && (
+          <div className="lesson-node-stack" style={{ display: "grid", gap: 18 }}>
+            {(currentStep.nodes ?? (currentStep.node ? [currentStep.node] : [])).map((node, index) => (
+              <div key={node.id ?? `${currentStep.id}-node-${index}`}>{renderNode(node)}</div>
+            ))}
+          </div>
+        )}
         {currentStep.kind === "check" && (
           <>
             <p>
@@ -743,6 +843,31 @@ export default function LessonWorkspace({
               Cek Pemahaman tidak diberi skor dan tidak mengurangi kesempatan Kuis. Kamu boleh mengganti pilihan sebelum lanjut.
             </p>
           </>
+        )}
+        {currentStep.kind === "reflection" && (
+          <section aria-label="Refleksi siswa" style={{ display: "grid", gap: 16 }}>
+            <div>
+              <p style={{ margin: "0 0 6px", color: "var(--v6-color-text-muted, #5E6B64)" }}>Ceritakan pengalaman belajarmu. Tidak ada jawaban benar atau salah.</p>
+              <p style={{ margin: 0, fontSize: 14 }}>Jawab dengan singkat atau panjang. Kamu boleh melewati bagian ini.</p>
+            </div>
+            {!reflectionStorageReady && <p role="status" style={{ margin: 0, padding: 12, borderRadius: 12, background: "var(--v6-color-surface-muted, #f3f4f6)" }}>Penyimpanan refleksi belum tersedia di lingkungan ini. Jawaban belum dapat disimpan.</p>}
+            {([
+              ["learnedToday", "Apa hal baru yang kamu pelajari hari ini?", "Aku belajar..."],
+              ["favoritePart", "Bagian mana yang paling kamu sukai?", "Aku paling suka..."],
+              ["difficultPart", "Bagian mana yang masih terasa sulit?", "Bagian yang masih sulit..."],
+            ] as const).map(([field, question, placeholder], index) => (
+              <label key={field} style={{ display: "grid", gap: 8, padding: 16, border: "1px solid var(--v6-color-border, var(--border, #e5e7eb))", borderRadius: 16, background: "var(--v6-color-surface, var(--card, #fff))" }}>
+                <strong style={{ fontSize: 16 }}>{index + 1}. {question}</strong>
+                <textarea rows={4} maxLength={2000} disabled={!reflectionStorageReady} value={reflectionAnswers[field]}
+                  onChange={(event) => updateReflectionAnswer(field, event.target.value)} placeholder={placeholder}
+                  style={{ width: "100%", minHeight: 112, resize: "vertical", padding: 14, borderRadius: 12, border: "1px solid var(--v6-color-border, var(--border, #d1d5db))", background: "var(--v6-color-surface-muted, var(--muted, #f8fafc))", color: "inherit", font: "inherit", lineHeight: 1.6 }} />
+                <small style={{ textAlign: "right", color: "var(--v6-color-text-muted, #5E6B64)" }}>{reflectionAnswers[field].length}/2000</small>
+              </label>
+            ))}
+            <p role="status" aria-live="polite" style={{ margin: 0, fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)" }}>
+              {reflectionSaveStatus === "saving" ? "Menyimpan jawaban..." : reflectionSaveStatus === "saved" ? "✓ Jawaban tersimpan otomatis." : reflectionSaveStatus === "error" ? "Belum tersimpan. Periksa koneksi lalu coba ubah jawaban lagi." : reflectionSaveStatus === "unavailable" ? "Penyimpanan belum aktif." : "Jawaban akan tersimpan otomatis."}
+            </p>
+          </section>
         )}
         {currentStep.kind === "challenge" && currentStep.challenge && (
           <section
@@ -1002,9 +1127,11 @@ export default function LessonWorkspace({
               >
                 {busy
                   ? "Menyimpan..."
-                  : stepIndex === lessonSteps.length - 2
+                  : currentStage === "challenge" && stageStepIndex === stageSteps.length - 1
                     ? "Lanjut ke Kirim tugas →"
-                    : "Selanjutnya →"}
+                    : currentStage === "reflection"
+                      ? "Lanjut ke Tantangan →"
+                      : "Selanjutnya →"}
               </button>
             </div>
           )}

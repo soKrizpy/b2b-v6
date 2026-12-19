@@ -261,6 +261,7 @@ export async function getReleasedTopicWorkspace(studentId: string, topicId: numb
     { data: projectSubmissions, error: projectSubmissionsError },
     { data: projectReviews, error: projectReviewsError },
     { data: reports, error: reportsError },
+    { data: reflection, error: reflectionError },
   ] = await Promise.all([
     admin.from("topics")
       .select("id,module_id,title,description,order_index,engine_topic_id,lesson_content")
@@ -283,6 +284,11 @@ export async function getReleasedTopicWorkspace(studentId: string, topicId: numb
       .select("status,evaluation,tutor_note,submitted_at")
       .eq("student_id", studentId).eq("topic_id", topicId)
       .eq("status", "submitted").not("submitted_at", "is", null).limit(5),
+    operational
+      ? admin.from("lesson_engine_student_topic_reflections")
+          .select("learned_today,favorite_part,difficult_part,updated_at")
+          .eq("student_id", studentId).eq("topic_id", topicId).maybeSingle()
+      : Promise.resolve({ data: null, error: null }),
   ]);
   if (topicError || stagesError || submissionError || projectSubmissionsError || projectReviewsError || reportsError) {
     fail("Unable to load Lesson Workspace.");
@@ -321,6 +327,13 @@ export async function getReleasedTopicWorkspace(studentId: string, topicId: numb
     stages: stages ?? [],
     submission: submission ?? null,
     projectHistory,
+    reflection: reflection ? {
+      learnedToday: String(reflection.learned_today ?? ""),
+      favoritePart: String(reflection.favorite_part ?? ""),
+      difficultPart: String(reflection.difficult_part ?? ""),
+      updatedAt: typeof reflection.updated_at === "string" ? reflection.updated_at : null,
+    } : null,
+    reflectionStorageReady: operational && !reflectionError,
     quizUnlocked: hasSubmittedEvidence && hasCompleteReport,
   };
 }

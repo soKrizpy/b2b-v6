@@ -30,15 +30,17 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
           <div className="admin-topbar-identity">
             <Link className="admin-brand" href="/admin" aria-label="bits2bytes Ruang Admin">
               <img className="workspace-brand-logo workspace-brand-logo--light" src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
-              <img className="workspace-brand-logo workspace-brand-logo--dark" src="/logo/b2b-white-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
+              <img className="workspace-brand-logo workspace-brand-logo--dark" src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
               
               <span><strong>bits<span className="site-brand-accent">2</span>bytes</strong><small>RUANG ADMIN</small></span>
             </Link>
-            <ThemeSwitcher />
             <span className="admin-topbar-divider" aria-hidden="true" />
             <strong className="admin-topbar-title">Ruang Admin</strong>
           </div>
-          <div className="workspace-topbar-tools"><span className="admin-topbar-status"><i aria-hidden="true" /> Sistem operasional</span></div>
+          <div className="workspace-topbar-tools">
+            <span>Belajar · Praktik · Berkarya</span>
+            <ThemeSwitcher />
+          </div>
         </header>
         <div id="main-content" className="admin-content" tabIndex={-1}>{children}</div>
       </div>

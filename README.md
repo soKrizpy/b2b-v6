@@ -54,16 +54,17 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 
 ## 2026-12-17 — Student hero CTA and dark-mode color
 - Removed the hero's fallback adventure CTA ("Lanjutkan Petualangan" / "Mulai Petualangan") when there is no currently joinable class. The "Masuk Kelas" and "Lihat Misi" actions remain available only when a joinable class exists.
-- **Approved Student hero palette:** Light Mode uses a blue hero; Dark Mode uses a violet/purple gradient (`#7C3AED` → `#6D28D9` → `#5B21B6`), never a lime hero. Hero copy stays white; the progress panel is translucent violet and the progress fill may use light lime as a small accent for contrast. This component-specific rule overrides older Student-hero color notes in historical docs. Dark Mode's general semantic Primary is also violet; lime is reserved for small supporting accents such as progress, stars, and success markers.
+- **Approved Student hero palette:** Light Mode uses a blue hero; Dark Mode uses a violet/purple gradient (`#7C3AED` → `#6D28D9` → `#5B21B6`), never a lime hero. Hero copy stays white; the progress panel is translucent violet and the progress fill may use light lime as a small accent for contrast. This component-specific rule overrides older Student-hero color notes in historical docs. Dark Mode's general semantic Primary, progress, completed states, stars, and practice accents use violet. Lime is reserved for the brand numeral; the Student hero's approved progress fill is a component-specific exception.
 - Added a server-rendered page test to ensure the hero does not show an adventure CTA when no class is joinable.
 - Preview only; no database, authentication, MPIN, secrets, or Production changes.
 
 ## 2026-12-17 — Approved Blue/Violet palette with limited Lime accents
 
 - Light Mode primary is Blue (`#1677E8`); Dark Mode primary is Violet (`#A78BFA`). Buttons, active navigation, links, and focus accents follow those primary colors.
-- Lime (`#B7E432`) is a supporting accent only: progress fills, filled stars, small success markers/badges, and future XP/streak/reward indicators when those features are implemented.
-- On light surfaces, use the accessible darker lime shade (`#6B8E0B`) for small icons/progress; use bright lime on dark surfaces or in tiny decorative details. Soft lime surfaces use `#F2F8D8` (Light) and translucent lime (Dark).
-- Never use lime as a page/large-card/hero background, a large primary button, or long-form text color. Do not create gamification features as part of a palette-only task.
+- Lime (`#B7E432`) remains the Bits2Bytes brand numeral color and is now the mandatory fill for every progress bar in both Light and Dark Mode, including Student hero, shared ProgressBar, Quest Map, Lesson Workspace, Tutor preview, and Parent Hub.
+- Progress tracks use a subtle mode-appropriate surface with a darker lime outline (`#6B8E0B`) so the lime fill remains distinguishable on light and dark surfaces. Progress labels retain their normal text contrast.
+- Stars use yellow fill (`#FACC15`) with a golden outline (`#A16207` in Light, `#D4A017` in Dark). Logout/Exit actions remain danger red in every workspace and appearance mode.
+- Lime is not a general success, navigation, card, or primary-button color. Do not create gamification features as part of a palette-only task.
 - Keep `src/app/globals.css`, `src/styles/v6-tokens.css`, and `docs/v6/DESIGN-SYSTEM.md` aligned. This decision supersedes earlier Dark-Lime-primary notes.
 
 
@@ -93,3 +94,74 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Student Lesson Workspace now presents each existing topic challenge as a named bonus mission, retaining the database-authored instructions and XP value.
 - Challenge framing encourages experimentation and asking the Tutor for help; the existing optional-skip behavior and stage progress contract are unchanged.
 - No curriculum records, XP award logic, Supabase schema, Auth/MPIN, or production settings were changed.
+
+
+## Refleksi Lesson Engine — Preview
+
+- Refleksi siswa adalah aktivitas opsional setelah Cek Pemahaman, dengan tiga jawaban terbuka yang disimpan terpisah dari `check_answers`.
+- Refleksi tidak memiliki skor dan tidak memengaruhi XP, Lives, penyelesaian topik, Quiz, atau Final Boss.
+- Migration `20261218100000_lesson_engine_student_topic_reflections.sql` disiapkan bersama smoke test least-privilege. Jangan menerapkannya ke Supabase Production; database staging terpisah diperlukan untuk uji persistensi dan otorisasi lintas-role.
+
+
+## 2026-12-18 — Student lesson flow simplification
+- Student Workspace now pairs lesson explanations with the related practice/code nodes in the same guided slide. The six persisted workflow stages remain intact; Materials + Practice are completed together in the existing progress contract.
+- Long secondary paragraphs in lesson explanations are collapsed behind “Baca penjelasan tambahan”; practice instructions and code examples remain visible.
+- Reflection curriculum nodes are filtered from the pre-check learning path. The single optional Reflection activity remains after Cek Pemahaman.
+- No curriculum records, database schema, API, Auth/MPIN, or student progress data were changed.
+
+
+## 2026-12-18 — Lesson Workspace adopts the reference lesson sequence
+- Student Workspace now renders stored learning nodes in authored order as individual guided steps instead of heuristically grouping practice/code nodes under lesson nodes.
+- Brief surfaces the existing project outcome and project instructions when present. Nodes titled Tips/Variasi and Kode Lengkap receive matching labels; code retains its Copy action.
+- Challenge nodes keep topic-specific instructions/code; Cek Pemahaman and the single optional Refleksi remain separate from the formal five-question Quiz.
+- Existing six persisted workflow stages, project submission, Tutor report gate, Quiz gate, topic IDs/content, and student progress contract are unchanged. UI, regression test, and documentation only; no database/API/Auth/MPIN/Production changes.
+
+
+## UI/UX polish — 2026-12-18
+- Student Experience includes the Student Dashboard, 16-topic Quest Map, reference-led Lesson Workspace, separate optional Reflection, and topic-specific bonus challenges. Preserve the six-stage progress contract and all existing server-owned access/progress rules.
+- Operational Experience includes Parent Hub, Tutor Workspace, and Admin operations workspace. Keep the compact mobile header consistent across roles: Bits2Bytes wordmark at left, then the learning tagline and Light/Dark control at right.
+- Responsive role screenshots and authenticated workflow assertions are part of the Preview quality gate; see `docs/v6/TESTING_AND_E2E_POLICY.md`.
+
+
+## 2026-12-18 — Semantic status colors
+- Shared v6 UI tokens distinguish warning, danger, and encourage for both appearance modes. Encourage is reserved for supportive learning feedback; system errors and access denial use danger.
+- Access Denied uses the approved appearance-specific logo asset. Workspace legacy color consumers are being migrated incrementally; do not remove their palette layer until all consumers are covered by regression tests.
+
+
+## 2026-12-18 — Owner-approved shared accent rules
+
+- Every progress bar, including the Student hero and all shared/specialized progress indicators, uses lime fill `#B7E432` in both Light and Dark Mode. Keep the surrounding track subtle and use the darker lime outline `#6B8E0B` for edge definition.
+- Filled stars are yellow `#FACC15` with a golden outline; use `#A16207` in Light and `#D4A017` in Dark. Empty stars retain the gold outline.
+- Every Exit/Logout/Keluar action is danger red in both modes. Its icon and text share the danger color.
+- When an Admin, Tutor, or Student desktop sidebar is manually collapsed, navigation links, the collapse toggle, and logout display icons only; accessible labels and tooltips remain available. Expanded state restores the text labels. Tablet/mobile behavior remains unchanged.
+- This owner-approved decision supersedes earlier notes that assigned Dark Mode progress bars or stars to violet.
+
+
+## 2026-12-18 — Centered login brand header
+- Student and Tutor/Admin login share one centered identity block above the login card: theme-aware logo mark, lowercase `bits2bytes` wordmark with lime numeral `2`, and the tagline “Belajar · Praktik · Berkarya”.
+- Keep the appearance switcher at the upper-right. Desktop retains the existing decorative learning illustration beside the centered login column; mobile presents the brand and card in one readable vertical flow.
+- Light Mode uses the green logo asset; Dark Mode uses the white logo asset. The login card remains the primary focus with a 24–28px brand-to-card gap.
+- Presentation and regression tests only. Student and Tutor/Admin login forms, role tabs, validation, MPIN/password handling, and authentication behavior are unchanged.
+
+
+## 2026-12-18 — Brand and placeholder refinement
+- Light Mode wordmark: `bits` and `bytes` use navy `#142B4F`; numeral `2` remains lime `#84CC16`.
+- Dark Mode logo mark switches to the alternate green asset `/logo/b2b-green-128.webp`; wordmark lettering remains light and the numeral remains lime.
+- Placeholder text is softened consistently: `#667085` in Light Mode and `#9B8FB3` in Dark Mode. Entered input values and focus behavior are unchanged.
+- UI/CSS, regression tests, and documentation only. No form submission, navigation, Auth/MPIN, API, database, Supabase, secrets, or deployment configuration changes.
+
+
+## 2026-12-18 — Interactive login mascot and press-to-reveal staff password
+- The login companion uses four optimized WebP poses from `public/mascot/`: idle, typing, cover-eyes, and peek.
+- Focusing/typing in the identity field selects Typing; focusing the password/MPIN field selects Cover Eyes; holding the visibility control selects Peek; releasing restores Cover Eyes.
+- Tutor and Admin password visibility now uses the same press-and-hold interaction as Student MPIN. The password is hidden automatically on pointer release, cancellation, leaving the control, or blur.
+- Dark Mode login brand uses the white logo asset. Login/authentication requests, credentials, sessions, role checks, and MPIN logic are unchanged.
+- Playwright public login coverage verifies all four mascot states and hold/release behavior for Student and Staff without authenticating.
+
+
+## 2026-12-18 — Login mascot idle behavior
+
+- Mascot remains in `idle.webp` on initial page load, field focus, and browser autofill.
+- `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively; eye hold continues to use `peek.webp`.
+- This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
+- No new dependencies, images, network requests, timers, or background work are introduced.

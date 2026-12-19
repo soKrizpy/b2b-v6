@@ -1,12 +1,150 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent } from "react";
 import { Card } from "@/components/ui";
 import StudentLoginForm from "./student/login/form";
 import StaffLoginForm from "./staff-login-form";
 import ThemeSwitcher from "@/components/theme-switcher";
 
 type LoginTab = "student" | "staff";
+
+type MascotPose = "idle" | "typing" | "cover-eyes" | "peek" | "happy" | "confuse";
+
+const MASCOT_POSES: Record<MascotPose, string> = {
+  idle: "/mascot/idle.webp",
+  typing: "/mascot/typing.webp",
+  "cover-eyes": "/mascot/cover-eyes.webp",
+  peek: "/mascot/peek.webp",
+  happy: "/mascot/happy.webp",
+  confuse: "/mascot/confuse.webp",
+};
+
+const mascotPoseLoads = new Map<MascotPose, Promise<void>>();
+
+function preloadMascotPose(pose: MascotPose): Promise<void> {
+  const cached = mascotPoseLoads.get(pose);
+  if (cached) return cached;
+
+  const image = new Image();
+  const loading = new Promise<void>((resolve, reject) => {
+    image.onload = () => resolve();
+    image.onerror = () => reject(new Error(`Unable to load mascot pose: ${pose}`));
+    image.src = MASCOT_POSES[pose];
+    if (image.complete) {
+      if (image.naturalWidth > 0) resolve();
+      else reject(new Error(`Unable to load mascot pose: ${pose}`));
+    }
+  }).then(async () => {
+    // Decode this same preloaded image before it enters the visible layer.
+    if (typeof image.decode === "function") await image.decode();
+  }).catch((error: unknown) => {
+    mascotPoseLoads.delete(pose);
+    throw error;
+  });
+
+  mascotPoseLoads.set(pose, loading);
+  return loading;
+}
+
+function MascotArtwork({ pose }: { pose: MascotPose }) {
+  const [displayedPose, setDisplayedPose] = useState<MascotPose>("idle");
+  const [outgoingPose, setOutgoingPose] = useState<MascotPose | null>(null);
+  const displayedPoseRef = useRef<MascotPose>("idle");
+  const transitionToken = useRef(0);
+  const fadeFallbackTimer = useRef<number | null>(null);
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 900px)");
+    const warmDesktopPoses = () => {
+      if (!desktopQuery.matches) return;
+      void Promise.all((Object.keys(MASCOT_POSES) as MascotPose[]).map(preloadMascotPose)).catch(() => {
+        // A failed optional preload must not affect the login form.
+      });
+    };
+    warmDesktopPoses();
+    desktopQuery.addEventListener("change", warmDesktopPoses);
+    return () => desktopQuery.removeEventListener("change", warmDesktopPoses);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    const requestToken = ++transitionToken.current;
+
+    if (fadeFallbackTimer.current !== null) {
+      window.clearTimeout(fadeFallbackTimer.current);
+      fadeFallbackTimer.current = null;
+    }
+
+    if (pose === displayedPoseRef.current) return;
+
+    void preloadMascotPose(pose).then(() => {
+      if (cancelled || requestToken !== transitionToken.current) return;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        displayedPoseRef.current = pose;
+        setDisplayedPose(pose);
+        setOutgoingPose(null);
+        return;
+      }
+
+      // Crossfade both decoded poses together: incoming 10ms, outgoing 30ms.
+      // Keeping the incoming layer visible while the old one fades avoids a blank frame.
+      setOutgoingPose(displayedPoseRef.current);
+      displayedPoseRef.current = pose;
+      setDisplayedPose(pose);
+
+      // transitionend is not guaranteed when a tab is backgrounded or interrupted.
+      fadeFallbackTimer.current = window.setTimeout(() => {
+        if (requestToken !== transitionToken.current) return;
+        setOutgoingPose(null);
+        fadeFallbackTimer.current = null;
+      }, 40);
+    }).catch(() => {
+      // Keep the last decoded pose visible if an asset cannot be loaded.
+    });
+
+    return () => {
+      cancelled = true;
+      if (fadeFallbackTimer.current !== null) {
+        window.clearTimeout(fadeFallbackTimer.current);
+        fadeFallbackTimer.current = null;
+      }
+    };
+  }, [pose]);
+
+
+
+  return (
+    <div className="v6-mascot-frame">
+      {outgoingPose ? (
+        <img
+          key={outgoingPose}
+          className="v6-mascot-image is-outgoing"
+          src={MASCOT_POSES[outgoingPose]}
+          width="420"
+          height="284"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          draggable={false}
+        />
+      ) : null}
+      <img
+        key={displayedPose}
+        className="v6-mascot-image is-visible"
+        src={MASCOT_POSES[displayedPose]}
+        width="420"
+        height="284"
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        fetchPriority="high"
+        draggable={false}
+      />
+    </div>
+  );
+}
+
 
 export default function LoginTabs({
   initialTab = "student",
@@ -19,16 +157,22 @@ export default function LoginTabs({
   const [isTyping, setIsTyping] = useState(false);
   const [isPassword, setIsPassword] = useState(false);
   const [eyeOpen, setEyeOpen] = useState(false);
-  const [isLaughing, setIsLaughing] = useState(false);
+  const [feedbackPose, setFeedbackPose] = useState<"happy" | "confuse" | null>(null);
 
   function handleTabKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     const nextTab: LoginTab = activeTab === "student" ? "staff" : "student";
     setActiveTab(nextTab);
+    setIsTyping(false);
+    setIsPassword(false);
+    setEyeOpen(false);
     const nextId = nextTab === "student" ? "student-login-tab" : "staff-login-tab";
     document.getElementById(nextId)?.focus();
   }
+
+  const desiredMascotPose: MascotPose = eyeOpen ? "peek" : isPassword ? "cover-eyes" : isTyping ? "typing" : "idle";
+  const activeMascotPose: MascotPose = feedbackPose ?? desiredMascotPose;
 
   return (
     <div className="v6-scope">
@@ -36,52 +180,52 @@ export default function LoginTabs({
         Lewati ke konten utama
       </a>
       <main id="main-content" className="v6-auth-main" tabIndex={-1}
-        onFocusCapture={(event) => {
-          const target = event.target as HTMLInputElement;
-          if (target.type === "email" || target.type === "tel") { setIsTyping(true); setIsPassword(false); setIsLaughing(false); }
-          if (target.type === "password") { setIsPassword(true); setIsTyping(false); setIsLaughing(false); }
-        }}
         onChangeCapture={(event) => {
+          // Read actual value changes: mobile keyboards and assistive input
+          // methods may not emit conventional keyboard events.
           const target = event.target as HTMLInputElement;
-          if (target.type === "email" || target.type === "tel") { setIsTyping(true); setIsPassword(false); }
-          if (target.id === "staff-password" || target.id === "student-mpin") { setIsPassword(true); setIsTyping(false); }
+          if (target.id === "staff-email" || target.id === "student-phone") {
+            setFeedbackPose(null);
+            setIsTyping(Boolean(target.value));
+            setIsPassword(false);
+          }
+          if (target.id === "staff-password" || target.id === "student-mpin") {
+            setFeedbackPose(null);
+            setIsPassword(Boolean(target.value));
+            setIsTyping(false);
+          }
         }}
-        onClickCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen((open) => !open); }}
-        onSubmitCapture={() => { setIsLaughing(true); setEyeOpen(false); }}
+        onBlurCapture={(event) => {
+          const nextTarget = event.relatedTarget as HTMLElement | null;
+          if (nextTarget?.closest(".v6-eye-toggle")) return;
+          setIsTyping(false);
+          setIsPassword(false);
+        }}
+        onPointerDownCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(true); }}
+        onPointerUpCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(false); }}
+        onPointerCancelCapture={() => setEyeOpen(false)}
       >
         <div className="v6-auth-brandbar">
-          <a className="v6-auth-brand" href="/" aria-label="bits2bytes">
-            <img src="/logo/b2b-green-128.webp" width="36" height="36" alt="" decoding="async" />
-            <strong>bits<span className="site-brand-accent">2</span>bytes</strong>
-          </a>
           <ThemeSwitcher />
         </div>
         <div className="v6-auth-art" aria-hidden="true">
           <div className="v6-auth-stage">
             <div className="v6-auth-stage-aura" />
-            <div className={`b2b-tarsier ${isTyping ? "is-typing" : ""} ${isPassword ? "is-password" : ""} ${eyeOpen ? "eye-open" : ""} ${isLaughing ? "is-laughing" : ""}`}>
-            <svg className="v6-mascot" viewBox="0 0 320 300">
-            <ellipse cx="160" cy="270" rx="112" ry="13" fill="#102B55" opacity=".12"/>
-            <path className="tarsier-tail" d="M88 198C35 213 31 258 65 262c25 3 36-19 18-31 31 2 46-18 35-37" fill="none" stroke="#102B55" strokeWidth="13" strokeLinecap="round"/>
-            <path d="M116 188c-26 10-35 35-23 51 10 13 29 9 39-5M204 188c26 10 35 35 23 51-10 13-29 9-39-5" fill="#102B55" stroke="#102B55" strokeWidth="8"/>
-            <path d="M111 91c-25-48-2-69 29-39l13 28M209 91c25-48 2-69-29-39l-13 28" fill="#102B55" stroke="#102B55" strokeWidth="9"/>
-            <path d="M118 82c-12-25-1-34 17-17l8 19M202 82c12-25 1-34-17-17l-8 19" fill="#B7E432"/>
-            <path d="M91 136c0-51 30-83 69-83s69 32 69 83c0 48-29 76-69 76s-69-28-69-76Z" fill="#102B55" stroke="#0A1D3B" strokeWidth="8"/>
-            <ellipse cx="132" cy="128" rx="28" ry="32" fill="#B7E432"/><ellipse cx="188" cy="128" rx="28" ry="32" fill="#B7E432"/>
-            <ellipse cx="134" cy="130" rx="17" ry="23" fill="#071A36"/><ellipse cx="186" cy="130" rx="17" ry="23" fill="#071A36"/>
-            <circle cx="140" cy="119" r="6" fill="white"/><circle cx="192" cy="119" r="6" fill="white"/>
-            <path className="tarsier-smile" d="M143 166q17 15 34 0" fill="none" stroke="#B7E432" strokeWidth="6" strokeLinecap="round"/>
-            <path className="tarsier-laugh" d="M143 160q17 32 34 0" fill="#B7E432" stroke="#B7E432" strokeWidth="4"/>
-            <path className="tarsier-cover-tail" d="M111 104C132 76 185 76 207 105c-16 7-27 20-39 27-18-13-37-21-57-28Z" fill="#B7E432" stroke="#102B55" strokeWidth="7"/>
-            <path d="M110 214h100l25 39H85l25-39Z" fill="#102B55"/><path d="M79 252h162l-12 13H91l-12-13Z" fill="#B7E432" stroke="#102B55" strokeWidth="5"/>
-            <path d="M120 221h80l10 23h-100l10-23Z" fill="#173D70"/><path d="M151 230h18" stroke="#B7E432" strokeWidth="4" strokeLinecap="round"/>
-          </svg>
+            <MascotArtwork pose={activeMascotPose} />
             <p className="v6-auth-art-caption">Belajar coding itu seru!</p>
             <p className="v6-auth-art-subtitle">Bangun game, animasi, dan proyek kreatifmu bersama tutor.</p>
-            </div>
           </div>
         </div>
-        <Card className="v6-auth-card" padding="lg">
+        <section className="v6-auth-panel" aria-label="Masuk ke Bits2Bytes">
+          <header className="v6-auth-brand-header">
+            <a className="v6-auth-brand" href="/" aria-label="bits2bytes">
+              <img className="v6-auth-brand-logo v6-auth-brand-logo--light" src="/logo/b2b-green-128.webp" width="48" height="48" alt="" decoding="async" />
+              <img className="v6-auth-brand-logo v6-auth-brand-logo--dark" src="/logo/b2b-white-128.webp" width="48" height="48" alt="" decoding="async" />
+              <strong>bits<span className="site-brand-accent">2</span>bytes</strong>
+            </a>
+            <p className="v6-auth-brand-tagline">Belajar · Praktik · Berkarya</p>
+          </header>
+          <Card className="v6-auth-card" padding="lg">
           {configWarning ? (
             <p className="v6-alert v6-auth-alert" role="alert">
               {configWarning}
@@ -101,7 +245,7 @@ export default function LoginTabs({
               role="tab"
               aria-selected={activeTab === "student"}
               aria-controls="student-login-panel"
-              onClick={() => setActiveTab("student")}
+              onClick={() => { setActiveTab("student"); setIsTyping(false); setIsPassword(false); setEyeOpen(false); }}
             >
               Siswa
             </button>
@@ -112,7 +256,7 @@ export default function LoginTabs({
               role="tab"
               aria-selected={activeTab === "staff"}
               aria-controls="staff-login-panel"
-              onClick={() => setActiveTab("staff")}
+              onClick={() => { setActiveTab("staff"); setIsTyping(false); setIsPassword(false); setEyeOpen(false); }}
             >
               Tutor
             </button>
@@ -121,15 +265,16 @@ export default function LoginTabs({
           {activeTab === "student" ? (
             <div id="student-login-panel" role="tabpanel" aria-labelledby="student-login-tab">
               <h2 className="v6-auth-panel-title">Masuk sebagai Siswa</h2>
-              <StudentLoginForm />
+              <StudentLoginForm onLoginSuccess={() => setFeedbackPose("happy")} onLoginFailure={() => setFeedbackPose("confuse")} />
             </div>
           ) : (
             <div id="staff-login-panel" role="tabpanel" aria-labelledby="staff-login-tab">
               <h2 className="v6-auth-panel-title">Masuk sebagai Tutor</h2>
-              <StaffLoginForm />
+              <StaffLoginForm onLoginSuccess={() => setFeedbackPose("happy")} onLoginFailure={() => setFeedbackPose("confuse")} />
             </div>
           )}
-        </Card>
+          </Card>
+        </section>
       </main>
     </div>
   );

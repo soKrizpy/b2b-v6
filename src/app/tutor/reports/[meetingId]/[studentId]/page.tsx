@@ -30,5 +30,7 @@ export default async function TutorReportPage({ params }: { params: Promise<{ me
     } | null}
     submission={detail.submission}
     projectHistory={detail.projectHistory}
+    reflection={detail.reflection}
+    reflectionStorageReady={detail.reflectionStorageReady}
   />;
 }

@@ -42,13 +42,6 @@ export default async function AdminOverviewPage() {
     { label: "Tagihan belum lunas", value: summary.unpaidInvoices, href: "/admin/operations/billing", linkLabel: "Kelola tagihan" },
     { label: "Laporan belum selesai", value: summary.incompleteReports, href: "/admin/operations/reports", linkLabel: "Tinjau laporan" },
   ];
-  const shortcuts = [
-    { title: "Kelola siswa", description: "Profil dan status siswa", href: "/admin/students" },
-    { title: "Atur jadwal", description: "Buat dan perbarui kelas", href: "/admin/schedule" },
-    { title: "Tagihan", description: "Pantau pembayaran", href: "/admin/operations/billing" },
-    { title: "Laporan belajar", description: "Periksa laporan progres", href: "/admin/operations/reports" },
-  ];
-
   return <main className="page admin-operations admin-overview-page">
     <header className="admin-operations-header admin-overview-hero">
       <div>
@@ -99,15 +92,7 @@ export default async function AdminOverviewPage() {
         )}
       </section>
 
-      <aside className="admin-overview-shortcuts" aria-labelledby="admin-shortcuts-heading">
-        <div><p className="mpin-eyebrow">NAVIGASI CEPAT</p><h2 id="admin-shortcuts-heading">Aksi cepat</h2><p>Pilih area yang ingin kamu kelola.</p></div>
-        <nav aria-label="Aksi cepat Admin">
-          {shortcuts.map((item) => <Link href={item.href} key={item.title}>
-            <span><strong>{item.title}</strong><small>{item.description}</small></span>
-            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
-          </Link>)}
-        </nav>
-      </aside>
+
     </div>
   </main>;
 }

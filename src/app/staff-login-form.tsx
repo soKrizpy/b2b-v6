@@ -11,7 +11,9 @@ type StaffSessionResponse = {
   error?: string;
 };
 
-export default function StaffLoginForm() {
+type StaffLoginFormProps = { onLoginSuccess?: () => void; onLoginFailure?: () => void };
+
+export default function StaffLoginForm({ onLoginSuccess, onLoginFailure }: StaffLoginFormProps) {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -35,6 +37,7 @@ export default function StaffLoginForm() {
         password,
       });
       if (signInError) {
+        onLoginFailure?.();
         setError("Email atau kata sandi belum sesuai.");
         return;
       }
@@ -48,6 +51,7 @@ export default function StaffLoginForm() {
       if (!check.ok || !result.success ||
           (result.destination !== "/tutor" && result.destination !== "/admin")) {
         await supabase.auth.signOut();
+        onLoginFailure?.();
         setError(check.status === 401 || check.status === 403
           ? "Akun ini tidak memiliki akses Tutor atau Admin."
           : "Kami belum bisa memverifikasi akunmu. Coba lagi beberapa saat.");
@@ -61,9 +65,13 @@ export default function StaffLoginForm() {
         // Timing storage is optional; login must work when browser storage is blocked.
       }
       setPassword("");
-      router.replace(result.destination);
-      router.refresh();
+      onLoginSuccess?.();
+      window.setTimeout(() => {
+        router.replace(result.destination!);
+        router.refresh();
+      }, 500);
     } catch {
+      onLoginFailure?.();
       setError("Layanan masuk Tutor/Admin belum tersedia. Periksa koneksi dan coba lagi.");
     } finally {
       setBusy(false);
@@ -89,7 +97,7 @@ export default function StaffLoginForm() {
         <label htmlFor="staff-password">Kata sandi</label>
 <div className="v6-input-wrap">
 <input id="staff-password" className="v6-input" type={showPassword ? "text" : "password"} autoComplete="current-password" required maxLength={256} value={password} onChange={(event) => setPassword(event.target.value)}/>
-<button className="v6-eye-toggle" type="button" aria-label={showPassword ? "Sembunyikan kata sandi" : "Tampilkan kata sandi"} aria-pressed={showPassword} onClick={() => setShowPassword((visible) => !visible)}>
+<button className="v6-eye-toggle" type="button" aria-label="Tahan untuk melihat kata sandi" aria-pressed={showPassword} onPointerDown={() => setShowPassword(true)} onPointerUp={() => setShowPassword(false)} onPointerCancel={() => setShowPassword(false)} onPointerLeave={() => setShowPassword(false)} onBlur={() => setShowPassword(false)} onContextMenu={(event) => event.preventDefault()}>
 <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" fill="none" stroke="currentColor" strokeWidth="1.8"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" strokeWidth="1.8"/></svg></button></div>
       </div>
       <Button

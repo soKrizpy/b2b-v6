@@ -201,6 +201,12 @@ jobs:
       - name: Apply operational Quiz progress reset trigger
         run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261217132956_lesson_engine_quiz_progress_reset_trigger.sql
 
+      - name: Apply private student topic reflections migration
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261218100000_lesson_engine_student_topic_reflections.sql
+
+      - name: Verify student topic reflections RLS, constraints, and least-privilege grants
+        run: psql -v ON_ERROR_STOP=1 -f supabase/tests/lesson_engine_student_topic_reflections_smoke.sql
+
       - name: Verify operational Lesson Engine schema and archive isolation
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/lesson_engine_operational_smoke.sql
 

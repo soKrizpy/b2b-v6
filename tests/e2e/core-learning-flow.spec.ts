@@ -121,8 +121,36 @@ async function assertStudentHeroColors(page: Page, mode: "light" | "dark") {
     expect(styles.progressDetail).toBe("rgb(255, 255, 255)");
     expect(styles.track).toBe("rgba(255, 255, 255, 0.22)");
   }
-  expect(styles.fill, "Student hero progress fill must use the approved light-lime accent in both modes").toBe("rgb(217, 249, 157)");
+  expect(styles.fill, "Student hero progress fill must use the approved lime token in both modes").toBe("rgb(183, 228, 50)");
 }
+
+
+test("login mascot stays idle until the user types", async ({ page }) => {
+  await page.goto("/");
+  const mascot = page.locator(".v6-mascot-image.is-visible");
+  const identity = page.getByLabel("Nomor WhatsApp");
+  const password = page.getByLabel("MPIN (6 digit angka)");
+
+  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+  await identity.focus();
+  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+  await identity.fill("081234567890");
+  await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
+  await identity.fill("");
+  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+  await identity.focus();
+  await identity.pressSequentially("081234");
+  await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
+
+  await password.focus();
+  // Fokus saja tidak dihitung sebagai aktivitas mengetik; maskot tetap idle
+  // sampai input benar-benar menerima karakter.
+  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+  await password.pressSequentially("123456");
+  await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
+  await password.evaluate((element) => (element as HTMLInputElement).blur());
+  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+});
 
 async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, pageName: string) {
   const originalViewport = page.viewportSize();
@@ -134,6 +162,13 @@ async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, page
   for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
     await expect(page.locator("main").first()).toBeVisible();
+    // Capture from a deterministic top-of-page state. Sticky headers, fixed
+    // mobile navigation, and keyboard skip links otherwise appear mid-page
+    // in full-page screenshots and can falsely look like content overlap.
+    await page.evaluate(() => {
+      window.scrollTo(0, 0);
+      if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
+    });
     await page.waitForTimeout(150);
 
     const hasHorizontalOverflow = await page.evaluate(
@@ -176,6 +211,47 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
     await expect(studentTab).toHaveAttribute("aria-selected", "true");
     await expect(page.getByLabel("Nomor WhatsApp")).toBeVisible();
     await expect(page.getByLabel("MPIN (6 digit angka)")).toBeVisible();
+
+    const mascot = page.locator(".v6-mascot-image.is-visible");
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    const phone = page.getByLabel("Nomor WhatsApp");
+    const mpin = page.getByLabel("MPIN (6 digit angka)");
+    await phone.focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await phone.pressSequentially("081234");
+    await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
+    await phone.evaluate((element) => (element as HTMLInputElement).blur());
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await mpin.focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await mpin.pressSequentially("123456");
+    await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
+    const studentEye = page.getByRole("button", { name: "Tahan untuk melihat MPIN" });
+    await studentEye.hover();
+    await page.mouse.down();
+    await expect(mascot).toHaveAttribute("src", "/mascot/peek.webp");
+    await page.mouse.up();
+    await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
+
+    await staffTab.click();
+    const staffEmail = page.getByLabel("Email Tutor / Admin");
+    const staffPassword = page.locator("#staff-password");
+    await staffEmail.focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await staffEmail.pressSequentially("tutor@example.com");
+    await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
+    await staffEmail.evaluate((element) => (element as HTMLInputElement).blur());
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await staffPassword.focus();
+    await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+    await staffPassword.pressSequentially("sample-password");
+    await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
+    const staffEye = page.getByRole("button", { name: "Tahan untuk melihat kata sandi" });
+    await staffEye.hover();
+    await page.mouse.down();
+    await expect(mascot).toHaveAttribute("src", "/mascot/peek.webp");
+    await page.mouse.up();
+    await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
 
     await page.goto("/akses-ditolak");
     await expect(page.getByRole("heading", { name: "Akses Ditolak" })).toBeVisible();
@@ -310,6 +386,9 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // 2. Dokumentasikan Quest Map Joni, lalu pilih topik aktif untuk alur belajar.
     await page.goto("/student/lessons");
     await expect(page.getByRole("heading", { level: 1, name: "Petualangan Coding" })).toBeVisible();
+    const questProgressFill = page.locator(".quest-adventure-progress-track > span").first();
+    await expect(questProgressFill, "Quest Map progress fill must be lime").toBeVisible();
+    await expect(questProgressFill).toHaveCSS("background-color", "rgb(183, 228, 50)");
     await captureResponsiveScreenshots(page, testInfo, "student-quest-map");
 
     // Quest Map must expose the exact topic just released by Admin.
@@ -323,17 +402,55 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       page.locator("main.lesson-workspace h1"),
       `Workspace untuk topik Admin release ${topicId} harus terbuka; URL aktual: ${page.url()}`,
     ).toBeVisible();
+    await expect(page.locator("main.lesson-workspace .lesson-stage-card")).toBeVisible();
+    const lessonWorkflowFill = page.locator('main.lesson-workspace [role="progressbar"] > div').first();
+    await expect(lessonWorkflowFill, "Lesson workflow progress fill must be lime").toBeVisible();
+    await expect(lessonWorkflowFill).toHaveCSS("background-color", "rgb(183, 228, 50)");
+    await captureResponsiveScreenshots(page, testInfo, "student-lesson-brief");
 
-    // 3. Selesaikan tahap Brief -> Materi -> Latihan -> Cek -> Tantangan -> Kirim Tugas.
+    // 3. Selesaikan Brief -> Materi + Praktik -> Cek -> Refleksi opsional -> Tantangan -> Kirim Tugas.
+    const reflectionE2EAnswer = "Aku belajar membuat sprite bergerak. (Uji refleksi E2E)";
+    let lessonNodeResponsiveCaptured = false;
+    let reflectionWasSaved = false;
+    let reflectionResponsiveCaptured = false;
     for (let step = 0; step < 30; step += 1) {
       const submissionFormHeading = page.getByRole("heading", { name: "Kirim Tugas Utama" });
       if (await submissionFormHeading.isVisible()) break;
+
+      const activeLessonNodes = page.locator("main.lesson-workspace .lesson-node");
+      if (!lessonNodeResponsiveCaptured && await activeLessonNodes.count()) {
+        await expect(activeLessonNodes).toHaveCount(1);
+        await captureResponsiveScreenshots(page, testInfo, "student-lesson-material");
+        lessonNodeResponsiveCaptured = true;
+      }
 
       const checkOptions = page.getByRole("radio");
       if (await checkOptions.count()) {
         const selectedOption = page.getByRole("radio", { checked: true });
         if (!(await selectedOption.count())) await checkOptions.first().check();
         await expect(page.getByRole("status").filter({ hasText: /jawabanmu tepat|belum tepat/i })).toBeVisible();
+      }
+
+      const reflectionQuestion = page.getByText(/Apa hal baru yang kamu pelajari hari ini/);
+      if (await reflectionQuestion.isVisible()) {
+        await expect(page.getByText(/Bagian mana yang paling kamu sukai/)).toBeVisible();
+        await expect(page.getByText(/Bagian mana yang masih terasa sulit/)).toBeVisible();
+        const reflectionFields = page.locator('textarea[maxlength="2000"]');
+        await expect(reflectionFields).toHaveCount(3);
+        if (await reflectionFields.first().isEnabled()) {
+          await reflectionFields.first().fill(reflectionE2EAnswer);
+          await expect(page.getByRole("status").filter({ hasText: "Jawaban tersimpan otomatis" })).toBeVisible({ timeout: 10_000 });
+          await page.reload();
+          await expect(page.getByText(/Apa hal baru yang kamu pelajari hari ini/)).toBeVisible();
+          await expect(page.locator('textarea[maxlength="2000"]').first()).toHaveValue(reflectionE2EAnswer);
+          reflectionWasSaved = true;
+        } else {
+          await expect(page.getByText(/Penyimpanan refleksi belum tersedia/i)).toBeVisible();
+        }
+        if (!reflectionResponsiveCaptured) {
+          await captureResponsiveScreenshots(page, testInfo, "student-topic-reflection");
+          reflectionResponsiveCaptured = true;
+        }
       }
 
       const skipChallengeButton = page.getByRole("button", { name: "Lewati tantangan" });
@@ -345,7 +462,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
         continue;
       }
 
-      const nextButton = page.getByRole("button", { name: /Selanjutnya →|Lanjut ke Kirim tugas →/ });
+      const nextButton = page.getByRole("button", { name: /Selanjutnya →|Lanjut ke Tantangan →|Lanjut ke Kirim tugas →/ });
       if (await nextButton.isVisible()) {
         await nextButton.click();
         await page.waitForTimeout(300);
@@ -369,6 +486,13 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     // 5. Tutor login dan screenshot dashboard. Semua tindakan laporan wajib memilih kartu Joni.
     await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator(".tutor-topbar .tutor-brand")).toBeVisible();
+    await expect(page.locator(".tutor-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
+    await expect(page.locator(".tutor-topbar .workspace-topbar-tools .workspace-theme-control")).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(page.locator(".tutor-topbar .tutor-brand")).toBeVisible();
+    await expect(page.locator(".tutor-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
     await expect(page.getByRole("heading", { level: 2, name: "Jadwal kelas hari ini" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Siswa yang perlu dinilai" })).toBeVisible();
@@ -386,12 +510,28 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(joniReportLink).toHaveAttribute("href", /^\/tutor\/reports\/\d+\/[^/]+$/);
     await joniReportLink.click();
     await page.waitForURL(/\/tutor\/reports\/\d+\/[^/]+/);
+    const tutorReflection = page.getByRole("region", { name: "Refleksi Siswa" });
+    await expect(tutorReflection).toBeVisible();
+    if (reflectionWasSaved) {
+      await expect(tutorReflection).toContainText(reflectionE2EAnswer);
+    } else {
+      await expect(tutorReflection).toContainText(/Penyimpanan refleksi belum tersedia/i);
+    }
 
     const radiogroups = page.locator('[role="radiogroup"]');
     const groupCount = await radiogroups.count();
     for (let idx = 0; idx < groupCount; idx += 1) {
       await radiogroups.nth(idx).getByRole("radio", { name: "5 dari 5 bintang" }).click();
     }
+    const firstRatingStar = radiogroups.first().getByRole("radio", { name: "5 dari 5 bintang" });
+    const starStyle = await firstRatingStar.evaluate((element) => ({
+      fill: getComputedStyle(element).color,
+      outline: getComputedStyle(element).getPropertyValue("-webkit-text-stroke-color"),
+      outlineWidth: getComputedStyle(element).getPropertyValue("-webkit-text-stroke-width"),
+    }));
+    expect(starStyle.fill).toBe("rgb(250, 204, 21)");
+    expect(starStyle.outline).toBe("rgb(161, 98, 7)");
+    expect(starStyle.outlineWidth).toBe("1px");
 
     const tutorNoteField = page.getByLabel(/Catatan Tutor/i);
     // Selalu tulis marker unik/deterministik agar draft lama dari run sebelumnya
@@ -459,6 +599,21 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("heading", { name: "Laporan Sesi Tutor" })).toBeVisible();
     const tutorReportRegion = page.getByRole("region", { name: "Laporan Sesi Tutor" });
     await expect(tutorReportRegion.getByText(/Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi\./)).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Perkembangan Belajar" })).toBeVisible();
+    const parentProgressFill = page.locator(".parent-hub-progress-track > span").first();
+    await expect(parentProgressFill, "Parent Hub progress fill must be lime").toBeVisible();
+    await expect(parentProgressFill).toHaveCSS("background-color", "rgb(183, 228, 50)");
+    await expect(page.locator(".parent-hub-topic")).toHaveCount(16);
+    await captureResponsiveScreenshots(page, testInfo, "student-parent-hub");
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    const quickSummary = page.locator(".parent-hub-topic-quick").first();
+    const quickColumns = await quickSummary.evaluate((element) =>
+      getComputedStyle(element).gridTemplateColumns.split(" ").length,
+    );
+    expect(quickColumns, "Ringkasan topik mobile harus memakai dua kolom yang mudah dibaca").toBe(2);
+    await expect(quickSummary.locator("> div").nth(2)).toHaveCSS("grid-column-start", "1");
+    await expect(quickSummary.locator("> div").nth(2)).toHaveCSS("grid-column-end", "-1");
 
     await signOutViaBrowser(page);
 
@@ -469,18 +624,39 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
     await page.waitForURL(/\/admin(?:\/|$)/, { waitUntil: "commit", timeout: 30000 });
 
+    await page.setViewportSize({ width: 390, height: 844 });
+    await expect(page.locator(".admin-topbar .admin-brand")).toBeVisible();
+    await expect(page.locator(".admin-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
+    await expect(page.locator(".admin-topbar .workspace-topbar-tools .workspace-theme-control")).toBeVisible();
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await expect(page.locator(".admin-topbar .admin-brand")).toBeVisible();
+    await expect(page.locator(".admin-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
+
     await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Kelas hari ini" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Aksi cepat" })).toBeVisible();
-    await expect(page.getByRole("navigation", { name: "Aksi cepat Admin" }).getByRole("link", { name: /Kelola siswa/ })).toHaveAttribute("href", "/admin/students");
+    const collapseSidebar = page.getByRole("button", { name: "Ciutkan navigasi" });
+    await collapseSidebar.click();
+    const adminSidebar = page.locator(".admin-sidebar");
+    await expect(adminSidebar.locator(".workspace-nav-copy").first()).toBeHidden();
+    await expect(adminSidebar.locator(".workspace-nav-icon svg").first()).toBeVisible();
+    const compactLogout = adminSidebar.locator(".admin-sidebar-footer .workspace-logout-button");
+    await expect(compactLogout.locator("span")).toBeHidden();
+    await expect(compactLogout.locator("svg")).toBeVisible();
+    const logoutColor = await compactLogout.evaluate((element) => getComputedStyle(element).color);
+    expect(logoutColor).toMatch(/^rgb\((185, 28, 28|254, 202, 202)\)$/);
+    await page.getByRole("button", { name: "Perluas navigasi" }).click();
+    await expect(adminSidebar.locator(".workspace-nav-copy").first()).toBeVisible();
+    await expect(compactLogout.locator("span")).toBeVisible();
+    await expect(page.getByText("NAVIGASI CEPAT")).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Aksi cepat" })).toHaveCount(0);
     await expect(page.getByRole("link", { name: /Buat jadwal kelas/ })).toHaveAttribute("href", "/admin/schedule");
     await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
 
     await page.goto("/admin/students");
     await expect(page.getByRole("heading", { name: "Kelola Siswa" })).toBeVisible();
 
-    await page.goto("/admin/operations/reports");
+    await page.goto("/admin/operations/reports", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: "Laporan Progres Bulanan" })).toBeVisible();
   });
 });

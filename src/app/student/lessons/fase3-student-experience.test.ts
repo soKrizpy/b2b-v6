@@ -289,9 +289,10 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("Progres tahap workflow");
     expect(html).toContain('aria-label="Jalur misi belajar"');
     expect(html).toContain('aria-label="Brief: Selesai"');
-    expect(html).toContain('aria-label="Materi: Misi aktif"');
-    expect(html).toContain('aria-label="Latihan: Terkunci"');
+    expect(html).toContain('aria-label="Materi + Praktik: Misi aktif"');
+    expect(html).not.toContain('aria-label="Latihan: Terkunci"');
     expect(html).toContain('aria-label="Cek: Terkunci"');
+    expect(html).toContain('aria-label="Refleksi: Opsional"');
     expect(html).toContain('aria-label="Tantangan: Terkunci"');
     expect(html).toContain('aria-label="Kirim tugas: Terkunci"');
     expect(html).toContain("⭐");
@@ -303,6 +304,79 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("lesson-slide-mode");
     expect(html).toContain("lesson-slide-card");
     expect(html).toContain("lesson-slide-actions");
+  });
+
+  it("preserves authored learning-node order as individual steps and removes pre-check Reflection nodes", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 28, module_id: 29, module_title: "Scratch Beginner", title: "Kucing Berjalan", description: "Topik 1", order_index: 0, engine_topic_id: "beginner-scratch-01" },
+      content: {
+        learningPath: [
+          { id: "lesson-a", type: "lesson", title: "Kenali Blok Gerak", content: "Blok gerak membuat sprite berpindah. Pilih blok sesuai arah yang kamu mau.\n\nPenjelasan tambahan yang tidak harus langsung dibaca." },
+          { id: "practice-a", type: "practice", title: "Coba Gerakkan Sprite", content: "Tarik blok gerak ke area kode lalu jalankan." },
+          { id: "reflection-old", type: "practice", title: "Refleksi Sebelum Cek", content: "Konten refleksi lama tidak boleh muncul." },
+          { id: "code-a", type: "code", title: "Contoh Blok", code: "move 10 steps" },
+        ],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain("Blok gerak membuat sprite berpindah.");
+    expect(html).not.toContain("Coba Gerakkan Sprite");
+    expect(html).not.toContain("Tarik blok gerak ke area kode lalu jalankan.");
+    expect(html).not.toContain("Contoh Blok");
+    expect(html).toContain("Posisi langkah 2 dari 8");
+    expect(html).toContain("Baca penjelasan tambahan");
+    expect(html).toContain("Penjelasan tambahan yang tidak harus langsung dibaca.");
+    expect(html).toContain('<details class="lesson-node-more">');
+    expect(html).not.toContain("Refleksi Sebelum Cek");
+    expect(html).not.toContain("Konten refleksi lama tidak boleh muncul.");
+    expect(html.match(/aria-label="Refleksi: Opsional"/g) ?? []).toHaveLength(1);
+  });
+
+  it("shows optional Reflection after Cek Pemahaman without adding a workflow completion requirement", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 28, module_id: 29, module_title: "Scratch Beginner", title: "Kucing Berjalan", description: "Topik 1", order_index: 0, engine_topic_id: "beginner-scratch-01" },
+      content: { learningPath: [], challenge: [], project: null, estimatedDurationMinutes: 45 },
+      stages: [
+        { stage_key: "brief", status: "completed" },
+        { stage_key: "materials", status: "completed" },
+        { stage_key: "practice", status: "completed" },
+        { stage_key: "check", status: "completed" },
+      ],
+      submission: null, projectHistory: [],
+      reflection: { learnedToday: "Aku belajar sprite.", favoritePart: "", difficultPart: "", updatedAt: null },
+      reflectionStorageReady: true,
+      quizUnlocked: false,
+    }));
+    expect(html).toContain("Apa hal baru yang kamu pelajari hari ini?");
+    expect(html).toContain("Bagian mana yang paling kamu sukai?");
+    expect(html).toContain("Bagian mana yang masih terasa sulit?");
+    expect(html).toContain("Tidak ada jawaban benar atau salah.");
+    expect(html).toContain("Tahap workflow selesai: 4/6 (67%)");
+    expect(html).toContain("Aku belajar sprite.");
+    expect(html).not.toContain("Cek Pemahaman tidak diberi skor");
+  });
+
+  it("lets students continue when all reflection answers are empty", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 28, module_id: 29, module_title: "Scratch Beginner", title: "Kucing Berjalan", description: "Topik 1", order_index: 0, engine_topic_id: "beginner-scratch-01" },
+      content: { learningPath: [], challenge: [], project: null, estimatedDurationMinutes: 45 },
+      stages: [
+        { stage_key: "brief", status: "completed" },
+        { stage_key: "materials", status: "completed" },
+        { stage_key: "practice", status: "completed" },
+        { stage_key: "check", status: "completed" },
+      ],
+      submission: null, projectHistory: [],
+      reflection: { learnedToday: "", favoritePart: "", difficultPart: "", updatedAt: null },
+      reflectionStorageReady: true,
+      quizUnlocked: false,
+    }));
+    expect(html).toContain("Lanjut ke Tantangan →");
+    expect(html).toContain("Tahap workflow selesai: 4/6 (67%)");
+    expect(html).not.toContain("Pilih satu jawaban dulu sebelum melanjutkan.");
   });
 
   it("uses stored database lesson content for Scratch Beginner", () => {
@@ -338,6 +412,7 @@ describe("Fase 3 student learning flow", () => {
           { stage_key: "materials", status: "completed" },
           { stage_key: "practice", status: "completed" },
           { stage_key: "check", status: "completed" },
+          { stage_key: "challenge", status: "in_progress" },
         ],
         submission: null, projectHistory: [], quizUnlocked: false,
       }),
@@ -444,7 +519,7 @@ describe("Fase 3 student learning flow", () => {
 
     expect(html).toContain("Tahap workflow selesai: 6/6 (100%)");
     expect(html).toContain('aria-valuenow="100"');
-    expect(html).toContain("Posisi langkah 16 dari 16");
+    expect(html).toContain("Posisi langkah 17 dari 17");
   });
 
   it("derives Final Boss as the next step when all 16 topics are completed", () => {

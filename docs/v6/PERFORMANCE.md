@@ -97,3 +97,40 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
 - Keep the all-enrolled-modules helper for views that explicitly need every assigned module and each module's progress.
 - This is a query-work reduction, not a claim of a specific millisecond improvement. Record new timing numbers only from a measured trace with the route, commit, and deployment identified.
 - No authentication, authorization, progress calculation, schedule, or Supabase data contract was changed by this optimization.
+
+
+## Parent Hub responsive rendering — 2026-12-18
+
+- Mobile topic summaries use a two-column metadata grid with the project status on its own full-width row. This improves scanability without adding client-side state, dependencies, images, or network requests.
+- Desktop topic-card composition remains unchanged. Existing authenticated E2E screenshot capture and horizontal-overflow checks cover 1280px and 390px viewports; a focused assertion protects the mobile grid structure.
+- No measured performance gain is claimed; this is a CSS-only layout refinement.
+
+
+## 2026-12-18 — Tutor/Admin responsive topbar consistency
+- Tutor and Admin move the existing ThemeSwitcher into the existing topbar tools slot and reuse the same short learning tagline as Student.
+- This is a small DOM/CSS presentation change: no new client provider, state, dependency, image, request, or data query. No measured performance gain is claimed.
+- Authenticated E2E checks brand, tagline, and appearance-control visibility at 390px and 1280px, alongside the existing responsive screenshots and overflow assertions.
+
+
+## 2026-12-18 — Global reduced-motion coverage
+- A final global `prefers-reduced-motion: reduce` rule now applies to elements and pseudo-elements regardless of Light/Dark appearance mode.
+- The rule reduces animation and transition duration, clears their delays, and disables smooth scrolling when the operating system requests reduced motion.
+- CSS-only: no JavaScript, dependency, image, network request, or database change. No performance gain is claimed.
+- A unit regression test protects the global rule and its coverage.
+
+
+## 2026-12-18 — Login mascot idle behavior
+
+- Mascot remains in `idle.webp` on initial page load, field focus, and browser autofill.
+- `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively; eye hold continues to use `peek.webp`.
+- This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
+- No new dependencies, images, network requests, timers, or background work are introduced.
+
+
+## 2026-12-19 — Login mascot image decode and transition
+
+- The decorative login mascot pre-decodes its four existing WebP poses only when the desktop artwork breakpoint (900px and wider) is active; the idle image remains the initial high-priority asset.
+- Pose changes wait for the target image to load/decode before revealing a second image layer. A fixed 837:566 frame prevents image intrinsic dimensions from shifting layout; a short 180ms opacity crossfade replaces the abrupt source swap.
+- `prefers-reduced-motion: reduce` bypasses the crossfade. Mobile behavior remains unchanged; the desktop-only artwork is not newly exposed on small screens.
+- This is a decode/visual-continuity optimization, not a measured performance claim. No Lighthouse, FPS, or CLS result is asserted without a fresh trace.
+- No new dependency, image asset, endpoint, timer, backend request, Auth/MPIN behavior, or data contract is introduced.

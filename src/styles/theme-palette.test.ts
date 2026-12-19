@@ -34,13 +34,25 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(componentTokens).toContain("--v6-color-accent-lime-strong:#6B8E0B");
   });
 
-  it("preserves all four gemstone theme blocks and removes legacy dark violet overrides", () => {
-    expect(workspaceCss).toContain('html[data-theme="sapphire"]');
-    expect(workspaceCss).toContain('html[data-theme="ruby"]');
-    expect(workspaceCss).toContain('html[data-theme="amethyst"]');
-    expect(workspaceCss).toContain('html[data-theme="emerald"]');
-    expect(workspaceCss).toContain("--theme-accent:var(--palette-primary-end)");
-    expect(workspaceCss).toContain("--theme-tertiary:var(--palette-tertiary)");
+  it("keeps the active Dark Mode legacy workspace layer violet instead of green or teal", () => {
+    const darkPalette = workspaceCss.slice(workspaceCss.lastIndexOf("/* Authoritative two-mode Dark palette"));
+    expect(darkPalette).toContain('html[data-theme="dark"][data-mode="dark"] {');
+    expect(darkPalette).toContain("--palette-canvas: #120E1F;");
+    expect(darkPalette).toContain("--palette-primary: #A78BFA;");
+    expect(darkPalette).toContain("--palette-accent-lime-strong: #C4B5FD;");
+    expect(darkPalette).toContain("--theme-shell: #120E1F;");
+    expect(darkPalette).toContain("--theme-card: #1B1530;");
+    expect(darkPalette).toContain("--theme-accent: #A78BFA;");
+    expect(darkPalette).toContain("--theme-secondary: #C4A5FD;");
+    expect(darkPalette).toContain("--success: #C4A5FD;");
+    expect(darkPalette).toContain(".admin-student-module-status.is-active");
+    expect(darkPalette).toContain(".student-enrolled-module-status.is-active");
+    expect(darkPalette).toContain(".quest-enrollment-status.is-active");
+    expect(darkPalette).toContain(".lesson-stage-card--check");
+    expect(darkPalette).toContain("border-color: color-mix(in srgb, #A78BFA 32%");
+    expect(darkPalette).not.toContain("#070a09");
+    expect(darkPalette).not.toContain("#31d3c4");
+    expect(darkPalette).not.toContain("#86efac");
   });
 
   it("enforces WCAG AA contrast tokens for Light muted/button/warning and Dark logout/active-icon", () => {
@@ -75,7 +87,7 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(heroRules).toContain("background:#3B82F6 !important");
     expect(heroRules).toContain("linear-gradient(135deg,#7C3AED 0%,#6D28D9 52%,#5B21B6 100%) !important");
     expect(heroRules).toContain("background-color:#6D28D9 !important");
-    expect(heroRules).toContain("background:#D9F99D !important");
+    expect(heroRules).toContain("background:#B7E432 !important");
     expect(heroRules).toContain("color:#1E40AF !important");
     expect(heroRules).toContain("color:#5B21B6 !important");
     expect(heroRules).not.toMatch(/#84CC16|#8B70D8|#241638|#172554/);
@@ -158,9 +170,13 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(workspaceCss).toContain("color: #3F6212 !important;");
     expect(workspaceCss).toContain(".admin-billing-totals span { color:var(--palette-text-muted,var(--text-muted, #5E6B64));");
     expect(workspaceCss).toContain(".quest-workflow-map");
-    expect(componentTokens).toContain("--v6-color-star-filled:#6B8E0B");
-    expect(componentTokens).toContain("--v6-color-star-empty:#73827A");
-    expect(componentTokens).toContain("--v6-color-star-filled:#D9F99D");
+    expect(componentTokens).toContain("--v6-color-star-filled:#FACC15");
+    expect(componentTokens).toContain("--v6-color-star-outline:#A16207");
+    expect(componentTokens).toContain("--v6-color-star-outline:#D4A017");
+    expect(componentTokens).toContain("--v6-color-success:#C4A5FD");
+    expect(componentTokens).toContain("--v6-color-success-soft:rgba(167,139,250,.16)");
+    expect(workspaceCss).toContain("--palette-success:#C4A5FD; --palette-success-soft:rgba(167,139,250,.16);");
+    expect(workspaceCss).toContain("--success-tint:var(--palette-success-soft,var(--palette-accent-lime-soft));");
     expect(contrastRatio("#9AA7A2", "#10161A")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#9AA7A2", "#151C2C")).toBeGreaterThanOrEqual(4.5);
     expect(contrastRatio("#6B8E0B", "#EEF3EC")).toBeGreaterThanOrEqual(3.0);
@@ -171,5 +187,98 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(reportForm).toContain("className=\"tutor-class-back\"");
     expect(lessonWorkspace).toContain("var(--v6-color-success-text, #14532D)");
   });
-});
 
+  it("applies reduced-motion preferences globally in Light and Dark modes", () => {
+    const scrollBehaviorIndex = workspaceCss.lastIndexOf("scroll-behavior: auto !important");
+    const reducedMotionIndex = workspaceCss.lastIndexOf(
+      "@media (prefers-reduced-motion: reduce)",
+      scrollBehaviorIndex,
+    );
+    expect(reducedMotionIndex).toBeGreaterThan(-1);
+    const reducedMotionRules = workspaceCss.slice(
+      reducedMotionIndex,
+      workspaceCss.indexOf("\n}", scrollBehaviorIndex) + 2,
+    );
+    expect(reducedMotionRules).toContain("*,");
+    expect(reducedMotionRules).toContain("*::before");
+    expect(reducedMotionRules).toContain("*::after");
+    expect(reducedMotionRules).toContain("scroll-behavior: auto !important");
+    expect(reducedMotionRules).toContain("animation-duration: 0.01ms !important");
+    expect(reducedMotionRules).toContain("animation-iteration-count: 1 !important");
+    expect(reducedMotionRules).toContain("transition-duration: 0.01ms !important");
+    expect(reducedMotionRules).toContain("transition-delay: 0ms !important");
+  });
+
+  it("uses semantic warning and danger tokens independently from learning encouragement", () => {
+    const accessDenied = readFileSync(join(root, "src/app/akses-ditolak/page.tsx"), "utf8");
+    expect(componentTokens).toContain("--v6-color-warning:#92400E");
+    expect(componentTokens).toContain("--v6-color-danger:#B91C1C");
+    expect(componentTokens).toContain("--v6-color-warning:#FCD34D");
+    expect(componentTokens).toContain("--v6-color-danger:#FCA5A5");
+    expect(componentTokens).toContain(".v6-card--danger");
+    expect(accessDenied).toContain('v6-auth-card v6-denied-card v6-card--danger');
+    expect(accessDenied).not.toContain('tone="encourage"');
+    expect(accessDenied).toContain('src="/logo/b2b-white-128.webp"');
+    expect(accessDenied).toContain("v6-color-danger-border");
+  });
+
+  it("uses lime for every progress bar, gold-outlined yellow stars, red logout, and icon-only collapsed navigation", () => {
+    const starRating = readFileSync(join(root, "src/components/ui/StarRating.tsx"), "utf8");
+    const sessionLogout = readFileSync(join(root, "src/components/session-logout-button.tsx"), "utf8");
+    const accessDeniedActions = readFileSync(join(root, "src/app/akses-ditolak/actions.tsx"), "utf8");
+    const workspaceNav = readFileSync(join(root, "src/components/workspace-nav.tsx"), "utf8");
+    const reportForm = readFileSync(
+      join(root, "src/app/tutor/reports/[meetingId]/[studentId]/report-form.tsx"),
+      "utf8",
+    );
+
+    expect(componentTokens).toContain("--v6-color-progress-fill:#B7E432");
+    expect(componentTokens).toContain("--v6-color-star-filled:#FACC15");
+    expect(componentTokens).toContain("--v6-color-star-outline:#A16207");
+    expect(componentTokens).toContain("--v6-color-star-outline:#D4A017");
+    expect(workspaceCss).toContain('[role="progressbar"] > :is(span,div)');
+    expect(workspaceCss).toContain(".student-dashboard-progress-track > span");
+    expect(workspaceCss).toContain(".quest-adventure-progress-track > span");
+    expect(workspaceCss).toContain(".parent-hub-progress-track > span");
+    expect(workspaceCss).toContain(".staff-preview-deck-track > span");
+    expect(workspaceCss).toContain("background: #B7E432 !important;");
+    expect(workspaceCss).toContain(".v6-star-icon path");
+    expect(starRating).toContain("v6-star-icon--filled");
+    expect(reportForm).toContain("WebkitTextStroke");
+    expect(reportForm).toContain("var(--v6-color-star-filled, #FACC15)");
+    expect(workspaceCss).toContain("color: var(--danger-strong, var(--v6-color-danger-text, #B91C1C)) !important;");
+    expect(sessionLogout).toContain("workspace-logout-icon");
+    expect(accessDeniedActions).toContain('className="v6-btn--danger"');
+    expect(workspaceCss).toContain("html[data-theme][data-mode] .v6-btn--danger");
+    expect(sessionLogout).toContain('aria-label={busy ? "Sedang keluar" : "Keluar"}');
+    expect(workspaceNav).toContain("aria-label={item.label} title={item.label}");
+    expect(workspaceCss).toContain(".workspace-nav-copy");
+    expect(workspaceCss).toContain(".workspace-logout-button > span");
+    expect(workspaceCss).toContain(".workspace-sidebar-toggle span");
+  });
+
+  it("matches the Dark Mode login primary action to the Student hero violet gradient", () => {
+    expect(workspaceCss).toContain('html[data-theme="dark"][data-mode="dark"] body .v6-auth-card .v6-btn--primary');
+    expect(workspaceCss).toContain('linear-gradient(135deg, #7C3AED 0%, #6D28D9 52%, #5B21B6 100%)');
+    expect(workspaceCss).toContain('background-color: #6D28D9 !important;');
+    expect(workspaceCss).toContain('color: #FFFFFF !important;');
+    expect(workspaceCss).toContain('.v6-auth-card .v6-btn--primary:hover:not(:disabled)');
+  });
+
+  it("keeps the Light wordmark navy with a lime numeral, swaps Dark logo asset, and softens placeholders", () => {
+    const loginTabs = readFileSync(join(root, "src/app/login-tabs.tsx"), "utf8");
+    const adminShell = readFileSync(join(root, "src/components/admin-shell.tsx"), "utf8");
+    const tutorShell = readFileSync(join(root, "src/components/tutor-shell.tsx"), "utf8");
+    const studentShell = readFileSync(join(root, "src/components/student-shell.tsx"), "utf8");
+    expect(loginTabs).toContain('v6-auth-brand-logo--dark" src="/logo/b2b-white-128.webp"');
+    for (const shell of [adminShell, tutorShell, studentShell]) {
+      expect(shell).toContain('workspace-brand-logo--dark" src="/logo/b2b-green-128.webp"');
+    }
+    expect(workspaceCss).toContain("color:#142B4F !important;");
+    expect(workspaceCss).toContain("-webkit-text-fill-color:#84CC16 !important;");
+    expect(workspaceCss).toContain('html[data-theme][data-mode="light"] :is(input,textarea,select)::placeholder');
+    expect(workspaceCss).toContain("color:#667085 !important;");
+    expect(workspaceCss).toContain('html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder');
+    expect(workspaceCss).toContain("color:#9B8FB3 !important;");
+  });
+});

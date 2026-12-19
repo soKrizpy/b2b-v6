@@ -37,7 +37,7 @@ export default function AccessDeniedActions() {
   return (
     <>
       <div className="v6-actions-row">
-        <Button variant="primary" loading={busy} onClick={handleLogout}>
+        <Button variant="secondary" className="v6-btn--danger" loading={busy} onClick={handleLogout}>
           Keluar
         </Button>
         <Button variant="secondary" onClick={() => router.push("/")}>

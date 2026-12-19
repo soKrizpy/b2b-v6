@@ -1,3 +1,12 @@
+## 2026-12-18 — Dark Mode palette consistency
+- A legacy workspace color layer was still applying green-black surfaces, lime primary accents, teal secondary accents, and green success states in Dark Mode.
+- Dark Mode now has one authoritative violet-led override for workspace surfaces, primary/secondary accents, success states, and Lesson Engine Practice accents. Warning remains gold; danger remains red.
+- Lime is reserved for the brand numeral and tiny decorative brand details. Dark progress/completion/star accents use violet; the brand lime token remains separate.
+- Follow-up cascade correction: the legacy global CSS had reset `--v6-color-accent-lime-strong` to lime, which affected generic progress fills despite the token file being correct. Dark progress now resolves to violet; the bright lime hero progress fill remains only in its explicitly approved Student hero treatment. Recorded attendance and Lesson Engine Practice accents are also violet in Dark Mode.
+- UI-only change on Preview. No business logic, navigation, API, database, Supabase, Auth/MPIN, secrets, or Production changes.
+
+---
+
 ## 2026-12-18 — Topic-specific Bonus Challenges
 - Tampilan challenge dari konten topik yang sudah ada diperjelas menjadi kartu Misi Bonus bernama, dengan instruksi spesifik dan nilai XP yang bersumber dari data topik.
 - Tantangan tetap opsional; alur skip, penyimpanan progress, dan aturan quiz tidak diubah. Label XP hanya menampilkan nilai yang sudah tersimpan, bukan mengklaim penambahan XP baru.
@@ -596,3 +605,129 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - No new metrics, queries, APIs, business rules, data contracts, permissions, or routes were introduced. Existing student count, weekly session, unpaid invoice, incomplete report, and meeting data are unchanged.
 - E2E asserts the dashboard hierarchy and key navigation destinations; the existing authenticated desktop/mobile screenshot and horizontal-overflow checks remain in place.
 - Preview only. No Supabase/database, backend/API, Auth/MPIN, secrets, main, or Production changes. Exact-commit CI and browser visual acceptance remain required.
+
+
+## 2026-12-18 — Refleksi siswa terpisah dari Cek Pemahaman
+
+- Keputusan: tambahkan tiga pertanyaan refleksi terbuka setelah Cek Pemahaman; jawaban per siswa/topik disimpan pada tabel khusus, bukan `check_answers`.
+- Refleksi bersifat opsional, tanpa skor/XP/Lives dan tidak memengaruhi stage completion, Quiz, atau Final Boss. Tutor hanya membaca refleksi untuk siswa yang hadir pada meeting milik Tutor tersebut dan topik/enrollment yang tervalidasi.
+- Database audit menemukan Supabase Preview tidak terpisah dari Production. Karena itu hanya source migration + disposable smoke test yang disiapkan; tidak ada migration live, perubahan environment, atau data uji Production.
+- Persistensi dan acceptance lintas-role tetap BLOCKED sampai database staging terisolasi tersedia. Student UI harus menampilkan status storage unavailable dan tidak mengklaim autosave aktif.
+
+
+## 2026-12-18 — Student learning flow: practice-first and single Reflection
+- Keputusan pemilik: penjelasan materi tidak lagi dipisahkan jauh dari praktik. Setiap slide menggabungkan konsep singkat dengan langkah praktik/contoh blok terkait agar siswa segera mencoba.
+- Penjelasan tambahan pada node materi yang panjang disembunyikan secara progresif; instruksi praktik dan contoh kode tetap terlihat.
+- Hapus node bertipe/berjudul Refleksi dari jalur materi sebelum Cek Pemahaman. Pertahankan hanya satu Refleksi opsional setelah Cek Pemahaman.
+- Enam stage progress yang tersimpan tetap dipertahankan; penyelesaian tampilan “Materi + Praktik” menyelesaikan kedua stage lama secara berurutan melalui API yang sudah ada. Tidak ada perubahan backend, API, Supabase, schema, data kurikulum, Auth/MPIN, atau data siswa.
+- Regression test mencakup penghapusan Refleksi pra-cek dan penggabungan materi/praktik.
+
+
+## 2026-12-18 — Reference-led Student Lesson Workspace composition
+- Owner-approved direction: adopt the composition of `bits2bytes-lesson-engine.vercel.app/lesson/beginner-scratch-05` as the UI reference rather than inventing a new lesson layout.
+- Preserve authored learning-node order and present each Materi/Praktik/code node as its own guided step. Brief uses existing project outcome/instructions; Tips/Variasi and Kode Lengkap receive explicit visual labels; Challenge keeps its authored code/instructions.
+- Cek Pemahaman and one optional Refleksi remain separate from the five-question formal Quiz.
+- No curriculum records, database/schema, API, Auth/MPIN, student progress, main, or Production changes. Six workflow-stage contract remains unchanged.
+
+
+## 2026-12-18 — Parent Hub mobile readability
+
+- On viewports up to 640px, each topic's quick summary now uses two readable columns for learning stage and best score; project status spans the full second row.
+- Increased the small metadata label/value sizes slightly. Desktop layout and the underlying Parent Hub data/query contract are unchanged.
+- Authenticated E2E asserts the mobile grid structure and retains desktop/mobile full-page screenshots plus horizontal-overflow checks.
+- CSS and E2E only. No database, API, Auth/MPIN, secrets, infrastructure, main, or Production changes.
+
+
+## 2026-12-18 — Consistent compact topbar for Tutor and Admin
+- Tutor and Admin use the same responsive header contract as Student: Bits2Bytes wordmark at the left; `Belajar · Praktik · Berkarya` followed by the Light/Dark control at the right on compact screens.
+- The ThemeSwitcher belongs in `.workspace-topbar-tools`; desktop role title remains beside the brand. The mobile tagline must remain visible and must not be hidden by the generic workspace-tools rule.
+- Add authenticated Playwright assertions for brand, tagline, and theme control at 390px and 1280px. Presentation-only; no navigation, role, workflow, data, API, or permission changes.
+
+
+## 2026-12-18 — Honor reduced-motion preference globally
+- QA found the previous broad reduced-motion override was scoped to Light Mode, leaving Dark Mode dependent on scattered component-specific rules.
+- Apply one final global `prefers-reduced-motion: reduce` override to all elements and pseudo-elements, independent of appearance mode.
+- Keep this CSS-only: no client-side preference state, dependency, network request, or business-flow change. A source-level regression test protects the contract.
+
+
+## 2026-12-18 — Semantic status colors and Access Denied
+- Token v6 kini memisahkan warna warning dan danger dari encourage pada Light dan Dark Mode. Encourage tetap khusus untuk umpan balik belajar yang suportif.
+- Kartu Akses Ditolak dan alert error menggunakan token danger; logo halaman tersebut mengikuti aset Light/Dark yang disetujui.
+- Perubahan hanya pada presentasi, token, tes regresi, dan dokumentasi. Alur logout, autentikasi, otorisasi, navigasi, database, dan data tidak diubah.
+- Palet workspace legacy/gemstone belum dihapus karena masih ada halaman yang membaca variabel tersebut; migrasi menyeluruh harus dilakukan bertahap dengan audit komponen dan regresi tersendiri.
+
+
+## 2026-12-18 — Owner decision: lime progress, gold outlined stars, red logout
+
+- Every progress bar is lime green (`#B7E432`) in Light and Dark Mode, including the Student hero and all general/specialized progress bars. Add a darker lime edge (`#6B8E0B`) for clear definition against tracks.
+- Stars are yellow (`#FACC15`) with a golden outline (`#A16207` Light, `#D4A017` Dark). Empty stars remain gold-outlined.
+- Exit, logout, and Keluar controls are danger red in both appearance modes.
+- When a desktop sidebar is collapsed, show icons only (including logout); preserve accessible labels and tooltips. Expanding restores text. Tablet/mobile compact navigation is unchanged.
+- This decision supersedes earlier Dark Mode violet progress and star accent decisions. The overall Light Blue / Dark Violet primary palette remains unchanged.
+
+
+## 2026-12-18 — Owner decision: Dark Mode login button matches Student hero
+- Primary login buttons for Student and Tutor/Admin use the same Dark Mode Student hero gradient: `#7C3AED → #6D28D9 → #5B21B6`, with white text.
+- Hover and active states stay within the violet family. Light Mode and secondary actions remain unchanged.
+- Presentation-only; authentication and form behavior are not changed.
+
+
+## 2026-12-18 — Centered login brand header
+- Student and Tutor/Admin login share one centered identity block above the login card: theme-aware logo mark, lowercase `bits2bytes` wordmark with lime numeral `2`, and the tagline “Belajar · Praktik · Berkarya”.
+- Keep the appearance switcher at the upper-right. Desktop retains the existing decorative learning illustration beside the centered login column; mobile presents the brand and card in one readable vertical flow.
+- Light Mode uses the green logo asset; Dark Mode uses the white logo asset. The login card remains the primary focus with a 24–28px brand-to-card gap.
+- Presentation and regression tests only. Student and Tutor/Admin login forms, role tabs, validation, MPIN/password handling, and authentication behavior are unchanged.
+
+
+## 2026-12-18 — Brand and placeholder refinement
+- Light Mode wordmark: `bits` and `bytes` use navy `#142B4F`; numeral `2` remains lime `#84CC16`.
+- Dark Mode logo mark switches to the alternate green asset `/logo/b2b-green-128.webp`; wordmark lettering remains light and the numeral remains lime.
+- Placeholder text is softened consistently: `#667085` in Light Mode and `#9B8FB3` in Dark Mode. Entered input values and focus behavior are unchanged.
+- UI/CSS, regression tests, and documentation only. No form submission, navigation, Auth/MPIN, API, database, Supabase, secrets, or deployment configuration changes.
+
+
+## 2026-12-18 — Interactive Bits2Bytes login mascot
+- Approved four-pose interaction: Idle, Typing, Cover Eyes, and Peek. Pose changes are driven by existing form focus/change and press/release UI events.
+- Tutor and Admin use press-and-hold to reveal password, matching the Student MPIN interaction; release, cancel, pointer leave, or blur hides it again.
+- Use the owner-uploaded WebP blobs in `public/mascot/`; no GIF/video, animation library, or new dependency. Respect reduced-motion preferences.
+- Dark Mode login logo uses the white asset. Authentication logic, session, role authorization, password/MPIN validation and server calls remain untouched.
+
+
+## 2026-12-18 — Login mascot idle behavior
+
+- Mascot remains in `idle.webp` on initial page load, field focus, and browser autofill.
+- `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively. Leaving the active field returns the mascot to `idle.webp`; moving focus to the eye-hold control preserves Cover Eyes until Peek is released.
+- This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
+- No new dependencies, images, network requests, timers, or background work are introduced.
+
+
+## 2026-12-18 — Admin dashboard: remove quick navigation
+- Seksi "Navigasi Cepat / Aksi cepat" dihapus dari dashboard Admin agar area utama fokus pada ringkasan operasional dan kelas hari ini.
+- Tautan operasional tetap tersedia melalui navigasi utama Admin dan tautan pada kartu ringkasan; tidak ada route, hak akses, atau alur bisnis yang diubah.
+- Regression coverage diperbarui pada unit test dashboard dan authenticated Playwright E2E.
+- UI-only; tidak menyentuh backend, database, Supabase, Auth/MPIN, atau konfigurasi deployment.
+## 2026-12-18 — Scratch Beginner (modul 29) content integration status (Claude)
+
+- Content: 16 topics in module 29 now use the reference-led structure: 12 learning nodes each, one challenge, project brief (title/description/instructions/referenceUrl), 5 quiz questions with explanations, 20-question Final Boss.
+- Block names: Indonesian across topics 1-16, challenges, quiz, and Final Boss. Variables Time/Lives renamed Waktu/Nyawa in topic 13.
+- Node types kept identical to the previous published structure (lesson/practice/code) so stage progress is not reshaped. Progress tables are keyed by topic_id and stage_key, not by node.
+- Verification (read-only queries after writes): 16/16 published, distinct order 0-15, 16 distinct engine ids, 192 nodes, 80 quiz questions with 4 options and valid answer_index, Final Boss 20 items keys BCABBADDCCAABDCDBACD, 0 English block names left, module 29 active, 7 students unchanged.
+- Backups: schema backup_m29_20261218 (topics, challenges, Final Boss before Indonesian rename, Quiz RPC definitions).
+- Open: introduction, objectives, review, and completion fields are stored in lesson_content but the student lesson UI does not read them yet. Layout work owned by UI/UX.
+- Open: no lesson was tested in the Scratch editor and no child-testing has been done.
+
+## 2026-12-18 — Temuan status Scratch Beginner (catatan sederhana)
+
+- Isi topik 1–16 sudah sesuai dan tampil dengan baik.
+- Layout, warna, gambar, dan ikon belum sesuai untuk konten baru. Teks pembuka, tujuan, ringkasan, dan penutup tersimpan tetapi belum ditampilkan di halaman belajar.
+- Kode contoh belum diuji di aplikasi Scratch. Pemeriksaan yang sudah dilakukan hanya soal aturan dan struktur.
+- Langkah berikutnya: (1) tim UI menampilkan bagian baru dan merapikan tampilan, (2) satu topik dicek dari awal sampai akhir, (3) kode diuji di Scratch, (4) baru diuji dengan anak.
+
+
+## 2026-12-19 — Login mascot WebP transition polish
+
+- Keep the four existing WebP poses. Pre-decode them on desktop rather than replacing the visible image source before the browser has decoded the next pose.
+- Preserve the currently visible pose until the decoded incoming layer crossfades over it; keep both layers inside a stable 837:566 frame.
+- Respect `prefers-reduced-motion` with a direct swap. Keep the existing pose triggers and login/MPIN/Auth/session behavior unchanged.
+- This is a presentation-only improvement. No new assets, dependencies, endpoints, timers, backend changes, or deployment are included.
+- Verification is not complete until CI and a browser visual check on the resulting Preview commit are recorded.
