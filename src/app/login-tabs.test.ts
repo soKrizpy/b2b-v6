@@ -28,7 +28,15 @@ expect(s).toContain('id="staff-login-panel" role="tabpanel"');
 describe("interactive login mascot",()=>{
 it("changes mascot pose from input value changes and eye hold",()=>{
 const s=read("src/app/login-tabs.tsx");
-expect(s).toContain('src={eyeOpen ? "/mascot/peek.webp" : isPassword ? "/mascot/cover-eyes.webp" : isTyping ? "/mascot/typing.webp" : "/mascot/idle.webp"}');
+expect(s).toContain('const desiredMascotPose: MascotPose = eyeOpen ? "peek" : isPassword ? "cover-eyes" : isTyping ? "typing" : "idle";');
+expect(s).toContain('<MascotArtwork pose={desiredMascotPose} />');
+expect(s).toContain('function preloadMascotPose(pose: MascotPose): Promise<void>');
+expect(s).toContain('if (typeof image.decode === "function") await image.decode();');
+expect(s).toContain('window.matchMedia("(min-width: 900px)")');
+expect(s).toContain('window.requestAnimationFrame(() => setIncomingVisible(true))');
+expect(s).toContain('onTransitionEnd={finishTransition}');
+expect(s).toContain('className="v6-mascot-image v6-mascot-image--base"');
+expect(s).toContain('v6-mascot-image--incoming');
 expect(s).toContain("onChangeCapture={(event) => {");
 expect(s).toContain('target.id === "staff-email" || target.id === "student-phone"');
 expect(s).toContain('target.id === "staff-password" || target.id === "student-mpin"');
@@ -41,6 +49,10 @@ expect(s).toContain("setIsPassword(false);");
 expect(s).toContain('onPointerDownCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(true); }}');
 expect(s).toContain('onPointerUpCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(false); }}');
 const c=read("src/app/globals.css");
-expect(c).toContain(".v6-mascot-image");
+expect(c).toContain(".v6-mascot-frame");
+expect(c).toContain("aspect-ratio:837 / 566;");
+expect(c).toContain(".v6-mascot-image--incoming.is-visible { opacity:1; }");
+expect(c).toContain("transition:opacity 180ms ease-out;");
+expect(c).toContain("@media (prefers-reduced-motion: reduce)");
 });
 });
