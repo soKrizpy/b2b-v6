@@ -142,7 +142,9 @@ test("login mascot stays idle until the user types", async ({ page }) => {
   await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
 
   await password.focus();
-  await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
+  // Fokus saja tidak dihitung sebagai aktivitas mengetik; maskot tetap idle
+  // sampai input benar-benar menerima karakter.
+  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
   await password.pressSequentially("123456");
   await expect(mascot).toHaveAttribute("src", "/mascot/cover-eyes.webp");
   await password.evaluate((element) => (element as HTMLInputElement).blur());
