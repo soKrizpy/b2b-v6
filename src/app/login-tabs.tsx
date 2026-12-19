@@ -46,18 +46,10 @@ function preloadMascotPose(pose: MascotPose): Promise<void> {
 
 function MascotArtwork({ pose }: { pose: MascotPose }) {
   const [displayedPose, setDisplayedPose] = useState<MascotPose>("idle");
-  const [, setPendingPose] = useState<MascotPose | null>(null);
-  const [isVisible, setIsVisible] = useState(true);
+  const [outgoingPose, setOutgoingPose] = useState<MascotPose | null>(null);
   const displayedPoseRef = useRef<MascotPose>("idle");
-  const isVisibleRef = useRef(true);
   const transitionToken = useRef(0);
   const fadeFallbackTimer = useRef<number | null>(null);
-  const pendingPoseRef = useRef<MascotPose | null>(null);
-
-  function updateVisibility(visible: boolean) {
-    isVisibleRef.current = visible;
-    setIsVisible(visible);
-  }
 
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 900px)");
@@ -81,100 +73,74 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
       fadeFallbackTimer.current = null;
     }
 
-    if (pose === displayedPoseRef.current) {
-      pendingPoseRef.current = null;
-      setPendingPose(null);
-      updateVisibility(true);
-      return () => {
-        cancelled = true;
-        if (fadeFallbackTimer.current !== null) {
-          window.clearTimeout(fadeFallbackTimer.current);
-          fadeFallbackTimer.current = null;
-        }
-      };
-    }
+    if (pose === displayedPoseRef.current) return;
 
-    // Discard an older queued pose immediately when a newer request arrives.
-    pendingPoseRef.current = null;
-    setPendingPose(null);
     void preloadMascotPose(pose).then(() => {
       if (cancelled || requestToken !== transitionToken.current) return;
 
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
         displayedPoseRef.current = pose;
         setDisplayedPose(pose);
-        setPendingPose(null);
-        updateVisibility(true);
+        setOutgoingPose(null);
         return;
       }
 
-      // If a previous fade already reached zero, replace the source now.
-      if (!isVisibleRef.current) {
-        displayedPoseRef.current = pose;
-        setDisplayedPose(pose);
-        setPendingPose(null);
-        updateVisibility(true);
-        return;
-      }
+      // Crossfade both decoded poses together: outgoing 150ms, incoming 200ms.
+      // Keeping the incoming layer visible while the old one fades avoids a blank frame.
+      setOutgoingPose(displayedPoseRef.current);
+      displayedPoseRef.current = pose;
+      setDisplayedPose(pose);
 
-      // Fade the only visible image completely out before changing its source.
-      pendingPoseRef.current = pose;
-      setPendingPose(pose);
-      updateVisibility(false);
-
-      // Browsers can occasionally omit transitionend (e.g. when a tab is
-      // backgrounded or the transition is interrupted). Never leave the
-      // mascot permanently hidden: complete the same guarded swap as fallback.
+      // transitionend is not guaranteed when a tab is backgrounded or interrupted.
       fadeFallbackTimer.current = window.setTimeout(() => {
-        if (requestToken !== transitionToken.current || isVisibleRef.current) return;
-        const nextPose = pendingPoseRef.current;
-        if (!nextPose) return;
-        displayedPoseRef.current = nextPose;
-        setDisplayedPose(nextPose);
-        pendingPoseRef.current = null;
-        setPendingPose(null);
-        window.requestAnimationFrame(() => {
-          if (requestToken === transitionToken.current) updateVisibility(true);
-        });
+        if (requestToken !== transitionToken.current) return;
+        setOutgoingPose(null);
         fadeFallbackTimer.current = null;
-      }, 220);
+      }, 230);
     }).catch(() => {
       // Keep the last decoded pose visible if an asset cannot be loaded.
     });
 
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+      if (fadeFallbackTimer.current !== null) {
+        window.clearTimeout(fadeFallbackTimer.current);
+        fadeFallbackTimer.current = null;
+      }
+    };
   }, [pose]);
 
-  function finishFadeOut(event: TransitionEvent<HTMLImageElement>) {
-    if (
-      event.target !== event.currentTarget ||
-      event.propertyName !== "opacity" ||
-      isVisibleRef.current ||
-      !pendingPoseRef.current
-    ) return;
-
+  function finishFadeOut(event: TransitionEvent<HTMLImageElement>, token: number) {
+    if (event.target !== event.currentTarget || event.propertyName !== "opacity") return;
+    if (token !== transitionToken.current) return;
     if (fadeFallbackTimer.current !== null) {
       window.clearTimeout(fadeFallbackTimer.current);
       fadeFallbackTimer.current = null;
     }
-
-    const nextPose = pendingPoseRef.current;
-    displayedPoseRef.current = nextPose;
-    setDisplayedPose(nextPose);
-    pendingPoseRef.current = null;
-    setPendingPose(null);
-
-    // The source changes while opacity is zero; reveal only the new pose.
-    const completedToken = transitionToken.current;
-    window.requestAnimationFrame(() => {
-      if (completedToken === transitionToken.current) updateVisibility(true);
-    });
+    setOutgoingPose(null);
   }
+
+  const activeToken = transitionToken.current;
 
   return (
     <div className="v6-mascot-frame">
+      {outgoingPose ? (
+        <img
+          key={outgoingPose}
+          className="v6-mascot-image is-outgoing"
+          src={MASCOT_POSES[outgoingPose]}
+          width="420"
+          height="284"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          draggable={false}
+          onTransitionEnd={(event) => finishFadeOut(event, activeToken)}
+        />
+      ) : null}
       <img
-        className={`v6-mascot-image${isVisible ? " is-visible" : " is-hidden"}`}
+        key={displayedPose}
+        className="v6-mascot-image is-visible"
         src={MASCOT_POSES[displayedPose]}
         width="420"
         height="284"
@@ -183,7 +149,6 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
         decoding="async"
         fetchPriority="high"
         draggable={false}
-        onTransitionEnd={finishFadeOut}
       />
     </div>
   );
