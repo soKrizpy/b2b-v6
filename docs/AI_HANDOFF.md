@@ -345,3 +345,9 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - In Light Mode, inactive Admin navigation destinations have no visible outline at all supported viewport widths, matching the clean Dark Mode treatment. The active destination border and keyboard focus-visible indicator remain intact.
 - Added source regression coverage and authenticated Playwright assertions for mobile (390px) and desktop (1280px).
 - Presentation-only on Admin. Routes, role access, Tutor/Student navigation, logout/session behavior, APIs, database, Supabase, Auth/MPIN, secrets, and deployment settings are unchanged.
+
+## 2026-12-19 — Admin mobile logout grid-item correction
+- Root cause of the missing sixth item: the five route links were direct children of the six-column Admin nav grid, while Keluar remained nested inside three layout wrappers. Styling the nested button could not make it participate as a grid item.
+- At mobile widths only, the three Admin logout presentation wrappers use `display: contents`, allowing the existing single SessionLogoutButton to participate as grid item six. Desktop/tablet layout and Tutor/Student navigation are unchanged.
+- Logout still uses the existing `/api/session/logout` flow and existing login destination; no session/auth logic was modified.
+- Preview-only UI correction. Confirm visually at 390px after the exact Preview deployment is READY; do not mark mobile acceptance complete before screenshot confirmation.
