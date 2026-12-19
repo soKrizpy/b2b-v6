@@ -49,7 +49,7 @@ Before considering the login experience fully polished, review the login page in
 
 ## Stage 2 — WebP preload and pose crossfade (2026-12-19)
 
-**Implementation status:** Added to Preview source; automated CI and browser-level visual verification are pending for the new commit.
+**Implementation status:** Superseded by Stage 3 crossfade refinement below.
 
 - Pre-decode all four WebP poses when the desktop mascot artwork is eligible to be shown (viewport at least 900px). The idle pose remains the initial high-priority image.
 - A requested pose is decoded before it is placed in the incoming layer. The previous decoded pose remains visible until the incoming layer crossfades over it (180ms).
@@ -59,3 +59,18 @@ Before considering the login experience fully polished, review the login page in
 - The four WebP files remain the same; no new assets, dependencies, or network endpoints were added.
 
 **Pending verification:** run the exact-commit CI/unit tests and visually check first-load + rapid pose changes in desktop Light/Dark. Mobile remains unchanged and hides the mascot artwork as before. No browser performance trace or measured FPS/CLS claim is made.
+
+
+## Stage 3 — Two-way smooth crossfade (2026-12-19)
+
+**Implementation status:** Added to Preview source; exact-commit CI and browser visual confirmation pending.
+
+- Both decoded image layers now animate together: the outgoing pose fades out while the incoming pose fades in.
+- Crossfade duration is 340ms with a balanced cubic-bezier curve, replacing the previous 180ms incoming-only fade.
+- A stable frame and decoded-image preload remain in place.
+- Incoming layers are keyed by pose and carry a pose identity. Transition completion checks the active layer, event target, property, and visibility; stale pose requests are invalidated.
+- The final layer handoff is committed without a second opacity animation, preventing a flash or second fade after the crossfade.
+- prefers-reduced-motion disables CSS transitions, while the existing reduced-motion state path swaps directly.
+- No image assets, dependencies, authentication, login submission, MPIN, Auth, session, role, backend, database, or environment configuration were changed.
+
+**Pending verification:** exact-commit CI/build and manual browser review of normal and rapid pose changes in desktop Light/Dark modes. No measured FPS/CLS claim is made.
