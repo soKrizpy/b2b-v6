@@ -305,3 +305,12 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Dashboard `/admin` no longer renders the "NAVIGASI CEPAT / Aksi cepat" aside. Main content remains the operational summary and today's classes.
 - Existing destinations remain reachable from Admin primary navigation and summary-card links. No route, permission, or business behavior changed.
 - Unit and authenticated E2E assertions now verify the quick-navigation section is absent; inspect CI for the exact Preview commit before declaring test PASS.
+
+
+## Login mascot polish — 2026-12-19
+
+- Preview source now pre-decodes the four existing WebP mascot poses on desktop, then crossfades a decoded incoming layer over the currently displayed pose in a fixed 837:566 frame.
+- Reduced-motion users receive a direct decoded pose swap. Mobile mascot visibility is unchanged.
+- Pose triggers and all login/credential/MPIN/Auth/session/role behavior remain unchanged.
+- Relevant files: `src/app/login-tabs.tsx`, `src/app/globals.css`, `src/app/login-tabs.test.ts` and `docs/qa/LOGIN_MASCOT_VERIFICATION.md`.
+- Exact-commit CI and browser visual verification must be checked before considering this polish complete. No deployment or merge is authorized by this handoff.
