@@ -1,3 +1,11 @@
+## 2026-12-19 — Admin mobile logout participates in the six-column grid
+- Root cause: the logout button was nested three levels below the Admin navigation grid, so it was not a grid item even though its own CSS matched the intended bottom-navigation appearance.
+- At widths <=760px, flatten only the Admin mobile-action, Admin footer, and SessionLogoutButton layout wrappers with `display: contents`. The existing logout button becomes the sixth grid item without duplicating it or changing its action.
+- Desktop/tablet footer layout, five Admin routes, Tutor/Student navigation, and all session/Auth behavior remain unchanged.
+- Visual acceptance remains pending until the Preview deployment is READY and the 390px screenshot confirms all six items.
+
+---
+
 ## 2026-12-19 — Stabilize authenticated Playwright flow and protect trace privacy
 
 - The authenticated Joni–Tutor–Admin E2E scenario was running close to the 60-second suite timeout: its first attempt exceeded the limit, while retry completed in 51.5 seconds and reached the final Admin report route.
