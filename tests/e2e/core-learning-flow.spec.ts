@@ -127,7 +127,7 @@ async function assertStudentHeroColors(page: Page, mode: "light" | "dark") {
 
 test("login mascot stays idle until the user types", async ({ page }) => {
   await page.goto("/");
-  const mascot = page.locator(".v6-mascot-image");
+  const mascot = page.locator(".v6-mascot-image.is-visible");
   const identity = page.getByLabel("Nomor WhatsApp");
   const password = page.getByLabel("MPIN (6 digit angka)");
 
@@ -212,7 +212,7 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
     await expect(page.getByLabel("Nomor WhatsApp")).toBeVisible();
     await expect(page.getByLabel("MPIN (6 digit angka)")).toBeVisible();
 
-    const mascot = page.locator(".v6-mascot-image");
+    const mascot = page.locator(".v6-mascot-image.is-visible");
     await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
     const phone = page.getByLabel("Nomor WhatsApp");
     const mpin = page.getByLabel("MPIN (6 digit angka)");
@@ -656,7 +656,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.goto("/admin/students");
     await expect(page.getByRole("heading", { name: "Kelola Siswa" })).toBeVisible();
 
-    await page.goto("/admin/operations/reports");
+    await page.goto("/admin/operations/reports", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: "Laporan Progres Bulanan" })).toBeVisible();
   });
 });
