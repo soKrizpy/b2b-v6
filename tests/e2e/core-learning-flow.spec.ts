@@ -635,8 +635,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     const adminMobileSidebar = page.locator(".admin-sidebar");
     await expect(adminMobileSidebar).toHaveCSS("position", "fixed");
     await expect(adminMobileSidebar).toHaveCSS("bottom", "0px");
-    await expect(page.locator(".admin-sidebar-nav")).toHaveCSS("display", "contents");
-    const adminMobileColumns = await adminMobileSidebar.evaluate((element) =>
+    await expect(page.locator(".admin-sidebar-nav")).toHaveCSS("display", "grid");
+    const adminMobileColumns = await page.locator(".admin-sidebar-nav").evaluate((element) =>
       getComputedStyle(element).gridTemplateColumns.split(" ").length,
     );
     expect(adminMobileColumns, "Navigasi Admin mobile harus memiliki enam kolom seimbang").toBe(6);
