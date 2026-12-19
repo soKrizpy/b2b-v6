@@ -19,7 +19,7 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
       <aside id="admin-sidebar" className="admin-sidebar" aria-label="Navigasi Admin">
         <SidebarCollapseToggle workspace="admin" />
         <p className="admin-nav-label">AREA KERJA</p>
-        <WorkspaceNav items={navigation} className="admin-sidebar-nav" mobileAction={<SessionLogoutButton loginPath="/admin/login" />} />
+        <WorkspaceNav items={navigation} className="admin-sidebar-nav"  />
         <div className="admin-sidebar-footer">
           <span>ADMINISTRATOR</span>
           <SessionLogoutButton loginPath="/admin/login" />
@@ -30,7 +30,7 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
           <div className="admin-topbar-identity">
             <Link className="admin-brand" href="/admin" aria-label="bits2bytes Ruang Admin">
               <img className="workspace-brand-logo workspace-brand-logo--light" src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
-              <img className="workspace-brand-logo workspace-brand-logo--dark" src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
+              <img className="workspace-brand-logo workspace-brand-logo--dark" src="/logo/b2b-white-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
               
               <span><strong>bits<span className="site-brand-accent">2</span>bytes</strong><small>RUANG ADMIN</small></span>
             </Link>
