@@ -48,6 +48,7 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
   const [displayedPose, setDisplayedPose] = useState<MascotPose>("idle");
   const [incomingPose, setIncomingPose] = useState<MascotPose | null>(null);
   const [incomingVisible, setIncomingVisible] = useState(false);
+  const [isCommittingPose, setIsCommittingPose] = useState(false);
   const transitionToken = useRef(0);
 
   useEffect(() => {
@@ -107,12 +108,14 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
     setDisplayedPose(incomingPose);
     setIncomingPose(null);
     setIncomingVisible(false);
+    setIsCommittingPose(true);
+    window.requestAnimationFrame(() => setIsCommittingPose(false));
   }
 
   return (
     <div className="v6-mascot-frame">
       <img
-        className={`v6-mascot-image v6-mascot-image--base${incomingVisible ? " is-fading" : ""}`}
+        className={`v6-mascot-image v6-mascot-image--base${incomingVisible ? " is-fading" : ""}${isCommittingPose ? " is-committing" : ""}`}
         src={MASCOT_POSES[displayedPose]}
         width="420"
         height="284"
