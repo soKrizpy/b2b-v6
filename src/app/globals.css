@@ -6407,7 +6407,7 @@ html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder {
 }
 .v6-mascot-image.is-visible {
   opacity:1;
-  animation:mascot-fade-in 30ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation:mascot-fade-in 10ms cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 .v6-mascot-image.is-outgoing {
   opacity:0;
