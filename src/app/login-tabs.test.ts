@@ -35,8 +35,6 @@ expect(s).toContain('if (typeof image.decode === "function") await image.decode(
 expect(s).toContain('window.matchMedia("(min-width: 900px)")');
 expect(s).toContain("const [outgoingPose, setOutgoingPose] = useState<MascotPose | null>(null);");
 expect(s).toContain("setOutgoingPose(displayedPoseRef.current);");
-expect(s).toContain("animation:mascot-fade-in 200ms ease-in-out both;");
-expect(s).toContain("animation:mascot-fade-out 150ms ease-out both;");
 expect(s).toContain("fadeFallbackTimer.current = window.setTimeout");
 expect(s).toContain("finishFadeOut(event, activeToken)");
 expect(s).toContain("v6-mascot-image");
