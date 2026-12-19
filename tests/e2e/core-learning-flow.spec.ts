@@ -261,10 +261,6 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
 });
 
 test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
-  // Playwright traces record locator.fill() values, including authenticated test credentials.
-  // Keep this secret-bearing flow out of traces; screenshots and failure context remain available.
-  test.use({ trace: "off" });
-
   test.skip(
     !hasFullE2ECredentials,
     "Membutuhkan secret akun uji E2E_STUDENT_PHONE, E2E_STUDENT_MPIN, E2E_TUTOR_EMAIL, E2E_TUTOR_PASSWORD, E2E_ADMIN_EMAIL, dan E2E_ADMIN_PASSWORD.",

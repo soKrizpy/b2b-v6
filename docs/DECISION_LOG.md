@@ -2,7 +2,7 @@
 
 - The authenticated Joni–Tutor–Admin E2E scenario was running close to the 60-second suite timeout: its first attempt exceeded the limit, while retry completed in 51.5 seconds and reached the final Admin report route.
 - Apply a 120-second timeout only to this long scenario. Keep the suite-wide timeout and all existing assertions unchanged.
-- Disable Playwright traces only for this scenario because trace action parameters can store values entered with `locator.fill()`. Keep screenshot attachments and failure context for responsive and functional diagnosis.
+- Isolate this scenario in a dedicated `chromium-authenticated` Playwright project with tracing disabled because trace action parameters can store values entered with `locator.fill()`. Keep credential-free tests in the normal Chromium project with retry tracing; screenshot attachments and failure context remain available.
 - Test/documentation-only change. No application runtime, backend, API, Supabase/database, Auth/MPIN, credentials/secrets, main, or Production changes.
 
 ## 2026-12-18 — Dark Mode palette consistency

@@ -140,5 +140,5 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
 
 - The Joni → Admin → Tutor → Joni → Admin scenario reached its final Admin report page but was marked flaky because the suite-wide 60-second timeout was too close to the scenario's observed 51.5-second retry duration.
 - Set a 120-second timeout only on this authenticated scenario. Other tests retain the 60-second suite default; assertions and workflow coverage are unchanged.
-- Disable Playwright tracing only for this credential-bearing scenario because trace action parameters can retain values passed to `locator.fill()`. Continue attaching desktop/mobile screenshots and normal failure context for diagnosis.
+- Isolate this scenario in the `chromium-authenticated` Playwright project with tracing disabled because trace action parameters can retain values passed to `locator.fill()`. Credential-free tests remain in `chromium` with retry tracing. Continue attaching desktop/mobile screenshots and normal failure context for diagnosis.
 - This is test configuration only; no application runtime, business logic, credentials, secrets, database, Supabase, or user data were changed.

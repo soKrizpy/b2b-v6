@@ -170,4 +170,4 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 ### Authenticated Playwright safeguards
 
 - Keep long cross-role scenarios on a test-specific timeout; do not raise the timeout for the entire suite to accommodate one flow.
-- Do not retain Playwright traces for scenarios that fill real E2E credentials: trace action parameters can contain the entered values. Keep responsive screenshots and failure context as the diagnostic artifacts for those flows.
+- Run credential-bearing scenarios in a dedicated Playwright project with tracing disabled; trace action parameters can contain values entered with `locator.fill()`. Keep responsive screenshots and failure context as the diagnostic artifacts for those flows. Public/credential-free tests retain the retry trace.
