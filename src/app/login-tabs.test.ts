@@ -51,8 +51,11 @@ expect(s).toContain('onPointerUpCapture={(event) => { if ((event.target as HTMLE
 const c=read("src/app/globals.css");
 expect(c).toContain(".v6-mascot-frame");
 expect(c).toContain("aspect-ratio:837 / 566;");
+expect(c).toContain(".v6-mascot-image--base.is-fading { opacity:0; }");
+expect(c).toContain(".v6-mascot-image--base.is-committing { opacity:1; transition:none !important; }");
 expect(c).toContain(".v6-mascot-image--incoming.is-visible { opacity:1; }");
-expect(c).toContain("transition:opacity 180ms ease-out;");
+expect(c).toContain("transition:opacity 340ms cubic-bezier(.4, 0, .2, 1);");
+expect(c).toContain("@media (prefers-reduced-motion: reduce)");
 expect(c).toContain("@media (prefers-reduced-motion: reduce)");
 });
 });
