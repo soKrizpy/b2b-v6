@@ -6831,3 +6831,12 @@ html[data-mode="light"] .admin-sidebar-nav .workspace-nav-link:not(.is-active) {
     display:contents !important;
   }
 }
+
+
+/* Admin overview Agenda count: use the restrained Dark Mode text treatment in Light Mode.
+   Keep the existing spacing and surface fill unchanged. */
+html[data-theme][data-mode="light"] .admin-overview-agenda .admin-operations-live {
+  border-color:transparent;
+  color:var(--text-primary);
+  box-shadow:none;
+}
