@@ -6850,3 +6850,15 @@ html[data-theme][data-mode="light"] .admin-overview-agenda .admin-today-class-ca
   color:var(--text-primary);
   box-shadow:none;
 }
+
+/* Agenda count is plain text in Light Mode: remove the status-pill treatment entirely. */
+html[data-theme][data-mode="light"] .admin-overview-agenda .admin-operations-section-heading > .admin-operations-live {
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  outline:0 !important;
+  background:transparent !important;
+  background-color:transparent !important;
+  box-shadow:none !important;
+  color:var(--text-primary) !important;
+}
