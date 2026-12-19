@@ -46,7 +46,7 @@ function preloadMascotPose(pose: MascotPose): Promise<void> {
 
 function MascotArtwork({ pose }: { pose: MascotPose }) {
   const [displayedPose, setDisplayedPose] = useState<MascotPose>("idle");
-  const [pendingPose, setPendingPose] = useState<MascotPose | null>(null);
+  const [, setPendingPose] = useState<MascotPose | null>(null);
   const [isVisible, setIsVisible] = useState(true);
   const displayedPoseRef = useRef<MascotPose>("idle");
   const isVisibleRef = useRef(true);
@@ -85,7 +85,13 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
       pendingPoseRef.current = null;
       setPendingPose(null);
       updateVisibility(true);
-      return () => { cancelled = true; };
+      return () => {
+        cancelled = true;
+        if (fadeFallbackTimer.current !== null) {
+          window.clearTimeout(fadeFallbackTimer.current);
+          fadeFallbackTimer.current = null;
+        }
+      };
     }
 
     // Discard an older queued pose immediately when a newer request arrives.
