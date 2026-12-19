@@ -26,7 +26,7 @@ expect(s).toContain('id="staff-login-panel" role="tabpanel"');
 });
 
 describe("interactive login mascot",()=>{
-it("keeps idle on focus/autofill and changes pose only on deliberate keyboard input or eye hold",()=>{
+it("changes mascot pose from input value changes and eye hold",()=>{
 const s=read("src/app/login-tabs.tsx");
 expect(s).toContain('src={eyeOpen ? "/mascot/peek.webp" : isPassword ? "/mascot/cover-eyes.webp" : isTyping ? "/mascot/typing.webp" : "/mascot/idle.webp"}');
 expect(s).toContain("onChangeCapture={(event) => {");
@@ -38,7 +38,6 @@ expect(s).toContain("onBlurCapture={(event) => {");
 expect(s).toContain("if (nextTarget?.closest(\".v6-eye-toggle\")) return;");
 expect(s).toContain("setIsTyping(false);");
 expect(s).toContain("setIsPassword(false);");
-expect(s).toContain("Focus/autofill alone");
 expect(s).toContain('onPointerDownCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(true); }}');
 expect(s).toContain('onPointerUpCapture={(event) => { if ((event.target as HTMLElement).closest(".v6-eye-toggle")) setEyeOpen(false); }}');
 const c=read("src/app/globals.css");
