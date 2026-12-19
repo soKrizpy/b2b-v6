@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type KeyboardEvent, type TransitionEvent } from "react";
+import { useEffect, useRef, useState, type KeyboardEvent, type TransitionEvent } from "react";
 import { Card } from "@/components/ui";
 import StudentLoginForm from "./student/login/form";
 import StaffLoginForm from "./staff-login-form";
@@ -48,6 +48,7 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
   const [displayedPose, setDisplayedPose] = useState<MascotPose>("idle");
   const [incomingPose, setIncomingPose] = useState<MascotPose | null>(null);
   const [incomingVisible, setIncomingVisible] = useState(false);
+  const transitionToken = useRef(0);
 
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 900px)");
@@ -64,6 +65,7 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
 
   useEffect(() => {
     let cancelled = false;
+    const requestToken = ++transitionToken.current;
     if (pose === displayedPose) {
       setIncomingPose(null);
       setIncomingVisible(false);
@@ -71,7 +73,7 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
     }
 
     void preloadMascotPose(pose).then(() => {
-      if (!cancelled) {
+      if (!cancelled && requestToken === transitionToken.current) {
         setIncomingPose(pose);
         setIncomingVisible(false);
       }
@@ -95,7 +97,13 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
   }, [incomingPose]);
 
   function finishTransition(event: TransitionEvent<HTMLImageElement>) {
-    if (event.propertyName !== "opacity" || !incomingPose) return;
+    if (
+      event.target !== event.currentTarget ||
+      event.propertyName !== "opacity" ||
+      !incomingPose ||
+      !incomingVisible ||
+      event.currentTarget.dataset.pose !== incomingPose
+    ) return;
     setDisplayedPose(incomingPose);
     setIncomingPose(null);
     setIncomingVisible(false);
@@ -104,7 +112,7 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
   return (
     <div className="v6-mascot-frame">
       <img
-        className="v6-mascot-image v6-mascot-image--base"
+        className={`v6-mascot-image v6-mascot-image--base${incomingVisible ? " is-fading" : ""}`}
         src={MASCOT_POSES[displayedPose]}
         width="420"
         height="284"
@@ -116,6 +124,8 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
       />
       {incomingPose ? (
         <img
+          key={incomingPose}
+          data-pose={incomingPose}
           className={`v6-mascot-image v6-mascot-image--incoming${incomingVisible ? " is-visible" : ""}`}
           src={MASCOT_POSES[incomingPose]}
           width="420"
