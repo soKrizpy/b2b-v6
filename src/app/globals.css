@@ -6777,3 +6777,18 @@ html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder {
     padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px)) !important;
   }
 }
+
+
+/* Admin header hierarchy: one brand name and one page title, without repetition. */
+.admin-topbar-identity { display:flex; min-width:0; align-items:center; gap:12px; }
+.admin-topbar-identity > .admin-brand { flex:0 0 auto; align-items:center; gap:10px; padding:0; }
+.admin-topbar-identity .admin-brand > span { display:block; min-width:0; }
+.admin-topbar-identity .admin-brand strong { display:block; margin:0; font-size:16px; font-weight:850; letter-spacing:-.035em; line-height:1.1; white-space:nowrap; }
+.admin-topbar-divider { display:block; width:1px; height:32px; flex:0 0 1px; background:var(--palette-border); }
+.admin-topbar-title { color:var(--palette-text); font-size:14px; font-weight:800; line-height:1.2; white-space:nowrap; }
+
+/* Light Mode: inactive Admin destinations are clean like Dark Mode. Keep active and keyboard focus indicators. */
+html[data-mode="light"] .admin-sidebar-nav .workspace-nav-link:not(.is-active) {
+  border-color:transparent !important;
+  box-shadow:none !important;
+}

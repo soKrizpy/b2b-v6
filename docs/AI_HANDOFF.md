@@ -338,3 +338,10 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Admin Dark Mode logo now uses /logo/b2b-white-128.webp; Light Mode remains /logo/b2b-green-128.webp. Tutor and Student shells are untouched.
 - Added unit/source regression assertions and authenticated Playwright assertions for six-column layout, target dimensions, single logout, active route, and Light/Dark toggle.
 - Preview only. No route/access, logout/session, business logic, backend/API, database/Supabase, Auth/MPIN, secrets, dependencies, main, or Production changes. Exact-commit CI and browser visual review remain pending.
+
+
+## 2026-12-19 — Admin header and Light Mode navigation cleanup
+- Removed the repeated “RUANG ADMIN” subtitle from the Admin brand lockup; the page title “Ruang Admin” remains the single workspace/page descriptor beside the divider.
+- In Light Mode, inactive Admin navigation destinations have no visible outline at all supported viewport widths, matching the clean Dark Mode treatment. The active destination border and keyboard focus-visible indicator remain intact.
+- Added source regression coverage and authenticated Playwright assertions for mobile (390px) and desktop (1280px).
+- Presentation-only on Admin. Routes, role access, Tutor/Student navigation, logout/session behavior, APIs, database, Supabase, Auth/MPIN, secrets, and deployment settings are unchanged.

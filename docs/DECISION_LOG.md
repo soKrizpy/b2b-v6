@@ -752,3 +752,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Keep desktop sidebar/collapse and tablet compact rail behavior unchanged. Do not change Tutor or Student navigation.
 - Admin Dark Mode brand mark uses the approved white logo asset; Light Mode uses the green asset.
 - UI-only presentation change. All destinations, access rules, session/logout behavior, and data contracts remain unchanged.
+
+
+## 2026-12-19 — Admin header and Light Mode navigation cleanup
+- Removed the repeated “RUANG ADMIN” subtitle from the Admin brand lockup; the page title “Ruang Admin” remains the single workspace/page descriptor beside the divider.
+- In Light Mode, inactive Admin navigation destinations have no visible outline at all supported viewport widths, matching the clean Dark Mode treatment. The active destination border and keyboard focus-visible indicator remain intact.
+- Added source regression coverage and authenticated Playwright assertions for mobile (390px) and desktop (1280px).
+- Presentation-only on Admin. Routes, role access, Tutor/Student navigation, logout/session behavior, APIs, database, Supabase, Auth/MPIN, secrets, and deployment settings are unchanged.

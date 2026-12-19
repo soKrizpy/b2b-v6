@@ -283,6 +283,15 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(workspaceCss).toContain("color:#9B8FB3 !important;");
   });
 
+  it("keeps the Admin header concise and removes inactive Light Mode nav outlines", () => {
+    const adminShell = readFileSync(join(root, "src/components/admin-shell.tsx"), "utf8");
+    expect(adminShell).not.toContain("<small>RUANG ADMIN</small>");
+    expect(adminShell).toContain('<strong className="admin-topbar-title">Ruang Admin</strong>');
+    expect(workspaceCss).toContain('html[data-mode="light"] .admin-sidebar-nav .workspace-nav-link:not(.is-active)');
+    expect(workspaceCss).toContain("border-color:transparent !important;");
+    expect(workspaceCss).toContain(".admin-sidebar-nav .workspace-nav-link.is-active");
+    expect(workspaceCss).toContain(".admin-sidebar-nav .workspace-nav-link:focus-visible");
+  });
   it("keeps Admin mobile navigation fixed at the bottom with six unique touch targets", () => {
     const adminShell = readFileSync(join(root, "src/components/admin-shell.tsx"), "utf8");
     expect(adminShell.match(/<SessionLogoutButton\b/g)).toHaveLength(1);

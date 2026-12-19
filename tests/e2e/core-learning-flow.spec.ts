@@ -653,6 +653,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     expect(adminMobileTargets).toHaveLength(6);
     expect(adminMobileTargets.every((target) => target.width >= 48 && target.height >= 48)).toBe(true);
     await expect(page.locator('.admin-sidebar-nav a[href="/admin"]')).toHaveAttribute("aria-current", "page");
+    const mobileInactiveNavBorder = await page.locator('.admin-sidebar-nav .workspace-nav-link:not(.is-active)').first().evaluate((element) => getComputedStyle(element).borderTopColor);
+    expect(mobileInactiveNavBorder, "Link Admin nonaktif di Light Mode tidak memiliki outline").toBe("rgba(0, 0, 0, 0)");
 
     await page.getByRole("button", { name: /Light mode aktif/ }).click();
     await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
@@ -664,6 +666,10 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(page.locator(".admin-topbar .admin-brand")).toBeVisible();
+    await expect(page.locator(".admin-topbar .admin-brand small")).toHaveCount(0);
+    await expect(page.locator(".admin-topbar .admin-topbar-title")).toHaveText("Ruang Admin");
+    const desktopInactiveNavBorder = await page.locator('.admin-sidebar-nav .workspace-nav-link:not(.is-active)').first().evaluate((element) => getComputedStyle(element).borderTopColor);
+    expect(desktopInactiveNavBorder, "Link Admin nonaktif desktop di Light Mode tidak memiliki outline").toBe("rgba(0, 0, 0, 0)");
     await expect(page.locator(".admin-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
 
     await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();

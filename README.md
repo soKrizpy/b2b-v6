@@ -179,3 +179,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Admin mobile labels remain visible with compact readable type and icon-above-label layout. Touch targets are at least 48px in both dimensions.
 - Admin Dark Mode uses the approved white logo asset; Light Mode keeps the green asset. Tutor and Student navigation/branding are unchanged.
 - UI-only. Routes, role permissions, logout/session behavior, data, APIs, Auth/MPIN, Supabase, dependencies, and deployment settings are unchanged.
+
+
+## 2026-12-19 — Admin header and Light Mode navigation cleanup
+- Removed the repeated “RUANG ADMIN” subtitle from the Admin brand lockup; the page title “Ruang Admin” remains the single workspace/page descriptor beside the divider.
+- In Light Mode, inactive Admin navigation destinations have no visible outline at all supported viewport widths, matching the clean Dark Mode treatment. The active destination border and keyboard focus-visible indicator remain intact.
+- Added source regression coverage and authenticated Playwright assertions for mobile (390px) and desktop (1280px).
+- Presentation-only on Admin. Routes, role access, Tutor/Student navigation, logout/session behavior, APIs, database, Supabase, Auth/MPIN, secrets, and deployment settings are unchanged.
