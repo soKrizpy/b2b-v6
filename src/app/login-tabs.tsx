@@ -85,7 +85,7 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
         return;
       }
 
-      // Crossfade both decoded poses together: outgoing 200ms, incoming 300ms.
+      // Crossfade both decoded poses together: incoming 30ms, outgoing 100ms.
       // Keeping the incoming layer visible while the old one fades avoids a blank frame.
       setOutgoingPose(displayedPoseRef.current);
       displayedPoseRef.current = pose;
@@ -96,7 +96,7 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
         if (requestToken !== transitionToken.current) return;
         setOutgoingPose(null);
         fadeFallbackTimer.current = null;
-      }, 330);
+      }, 130);
     }).catch(() => {
       // Keep the last decoded pose visible if an asset cannot be loaded.
     });
