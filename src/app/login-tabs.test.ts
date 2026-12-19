@@ -33,7 +33,7 @@ expect(s).toContain('<MascotArtwork pose={desiredMascotPose} />');
 expect(s).toContain('function preloadMascotPose(pose: MascotPose): Promise<void>');
 expect(s).toContain('if (typeof image.decode === "function") await image.decode();');
 expect(s).toContain('window.matchMedia("(min-width: 900px)")');
-expect(s).toContain('window.requestAnimationFrame(() => setIsVisible(true))');
+expect(s).toContain('window.requestAnimationFrame(() => updateVisibility(true))');
 expect(s).toContain('onTransitionEnd={finishFadeOut}');
 expect(s).toContain("v6-mascot-image");
 expect(s).toContain('setPendingPose(pose);');
