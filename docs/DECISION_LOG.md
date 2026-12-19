@@ -744,3 +744,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Refined the Admin sidebar's icon/label hierarchy, spacing, active/hover/focus states, and compact mobile presentation using existing palette tokens.
 - Kept desktop collapse behavior and responsive logout placement intact. No routes, permissions, business logic, data, APIs, Auth/MPIN, dependencies, or deployment settings changed.
 - Visual acceptance and exact-commit CI/E2E verification remain pending.
+
+
+## 2026-12-19 — Admin mobile navigation: fixed six-item bottom bar
+- At viewport widths <=760px, Admin uses a fixed bottom navigation with six equal columns: Beranda, Pengguna, Jadwal, Materi & Proyek, Operasional, and icon-only Keluar.
+- Use one logout component across responsive layouts; do not duplicate logout controls in the DOM. Reserve content space for the bar and device safe area.
+- Keep desktop sidebar/collapse and tablet compact rail behavior unchanged. Do not change Tutor or Student navigation.
+- Admin Dark Mode brand mark uses the approved white logo asset; Light Mode uses the green asset.
+- UI-only presentation change. All destinations, access rules, session/logout behavior, and data contracts remain unchanged.
