@@ -37,7 +37,7 @@ expect(s).toContain('window.requestAnimationFrame(() => updateVisibility(true))'
 expect(s).toContain('onTransitionEnd={finishFadeOut}');
 expect(s).toContain("v6-mascot-image");
 expect(s).toContain('setPendingPose(pose);');
-expect(s).toContain('setIsVisible(false);');
+expect(s).toContain('updateVisibility(false);');
 expect(s).toContain('displayedPoseRef.current = nextPose;');
 expect(s).not.toContain('incomingPose');
 expect(s).toContain("onChangeCapture={(event) => {");
