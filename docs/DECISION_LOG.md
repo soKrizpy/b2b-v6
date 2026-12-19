@@ -731,3 +731,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Respect `prefers-reduced-motion` with a direct swap. Keep the existing pose triggers and login/MPIN/Auth/session behavior unchanged.
 - This is a presentation-only improvement. No new assets, dependencies, endpoints, timers, backend changes, or deployment are included.
 - Verification is not complete until CI and a browser visual check on the resulting Preview commit are recorded.
+
+## 2026-12-19 — Admin sidebar navigation polish
+- Kept the five existing Admin destinations and their route/access behavior unchanged: Beranda, Pengguna, Jadwal, Materi & Proyek, and Operasional.
+- Refined the Admin sidebar's icon/label hierarchy, spacing, active/hover/focus states, and compact mobile presentation using existing palette tokens.
+- Kept desktop collapse behavior and responsive logout placement intact. No routes, permissions, business logic, data, APIs, Auth/MPIN, dependencies, or deployment settings changed.
+- Visual acceptance and exact-commit CI/E2E verification remain pending.
