@@ -49,7 +49,13 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
   const [pendingPose, setPendingPose] = useState<MascotPose | null>(null);
   const [isVisible, setIsVisible] = useState(true);
   const displayedPoseRef = useRef<MascotPose>("idle");
+  const isVisibleRef = useRef(true);
   const transitionToken = useRef(0);
+
+  function updateVisibility(visible: boolean) {
+    isVisibleRef.current = visible;
+    setIsVisible(visible);
+  }
 
   useEffect(() => {
     const desktopQuery = window.matchMedia("(min-width: 900px)");
@@ -70,10 +76,12 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
 
     if (pose === displayedPoseRef.current) {
       setPendingPose(null);
-      setIsVisible(true);
+      updateVisibility(true);
       return () => { cancelled = true; };
     }
 
+    // Discard an older queued pose immediately when a newer request arrives.
+    setPendingPose(null);
     void preloadMascotPose(pose).then(() => {
       if (cancelled || requestToken !== transitionToken.current) return;
 
@@ -81,13 +89,22 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
         displayedPoseRef.current = pose;
         setDisplayedPose(pose);
         setPendingPose(null);
-        setIsVisible(true);
+        updateVisibility(true);
+        return;
+      }
+
+      // If a previous fade already reached zero, replace the source now.
+      if (!isVisibleRef.current) {
+        displayedPoseRef.current = pose;
+        setDisplayedPose(pose);
+        setPendingPose(null);
+        updateVisibility(true);
         return;
       }
 
       // Fade the only visible image completely out before changing its source.
       setPendingPose(pose);
-      setIsVisible(false);
+      updateVisibility(false);
     }).catch(() => {
       // Keep the last decoded pose visible if an asset cannot be loaded.
     });
@@ -109,7 +126,7 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
     setPendingPose(null);
 
     // The source changes while opacity is zero; reveal only the new pose.
-    window.requestAnimationFrame(() => setIsVisible(true));
+    window.requestAnimationFrame(() => updateVisibility(true));
   }
 
   return (
