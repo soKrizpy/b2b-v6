@@ -125,3 +125,12 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
 - `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively; eye hold continues to use `peek.webp`.
 - This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
 - No new dependencies, images, network requests, timers, or background work are introduced.
+
+
+## 2026-12-19 — Login mascot image decode and transition
+
+- The decorative login mascot pre-decodes its four existing WebP poses only when the desktop artwork breakpoint (900px and wider) is active; the idle image remains the initial high-priority asset.
+- Pose changes wait for the target image to load/decode before revealing a second image layer. A fixed 837:566 frame prevents image intrinsic dimensions from shifting layout; a short 180ms opacity crossfade replaces the abrupt source swap.
+- `prefers-reduced-motion: reduce` bypasses the crossfade. Mobile behavior remains unchanged; the desktop-only artwork is not newly exposed on small screens.
+- This is a decode/visual-continuity optimization, not a measured performance claim. No Lighthouse, FPS, or CLS result is asserted without a fresh trace.
+- No new dependency, image asset, endpoint, timer, backend request, Auth/MPIN behavior, or data contract is introduced.
