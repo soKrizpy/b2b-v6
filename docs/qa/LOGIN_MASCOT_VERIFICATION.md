@@ -45,3 +45,17 @@ Keep a separate, easy-to-find record of the interactive login mascot behavior an
 ## Follow-up QA
 
 Before considering the login experience fully polished, review the login page in both Light and Dark modes at desktop and mobile widths, and check keyboard/touch accessibility of the eye-hold control. Keep this separate from any future authentication or credential-handling changes.
+
+
+## Stage 2 — WebP preload and pose crossfade (2026-12-19)
+
+**Implementation status:** Added to Preview source; automated CI and browser-level visual verification are pending for the new commit.
+
+- Pre-decode all four WebP poses when the desktop mascot artwork is eligible to be shown (viewport at least 900px). The idle pose remains the initial high-priority image.
+- A requested pose is decoded before it is placed in the incoming layer. The previous decoded pose remains visible until the incoming layer crossfades over it (180ms).
+- The image layers share a fixed 837:566 frame so intrinsic image loading cannot change the mascot's layout dimensions.
+- Reduced-motion preference bypasses the crossfade and swaps the already-decoded pose directly.
+- Existing input-change and press-and-hold pose selection logic is unchanged. No login, credential, MPIN, Auth, session, or role behavior was changed.
+- The four WebP files remain the same; no new assets, dependencies, or network endpoints were added.
+
+**Pending verification:** run the exact-commit CI/unit tests and visually check first-load + rapid pose changes in desktop Light/Dark. Mobile remains unchanged and hides the mascot artwork as before. No browser performance trace or measured FPS/CLS claim is made.
