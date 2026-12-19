@@ -41,6 +41,10 @@ type Props = {
     challenge: Challenge[];
     project?: { title?: string; description?: string; instructions?: string; referenceUrl?: string } | null;
     estimatedDurationMinutes: number | null;
+    introduction?: { title?: string; description?: string; analogy?: string } | null;
+    objectives?: string[] | null;
+    review?: { learned?: string[]; keyConcepts?: string[] } | null;
+    completion?: { title?: string; achievement?: string } | null;
   };
   stages: StageRow[];
   submission: Submission;
@@ -720,15 +724,30 @@ export default function LessonWorkspace({
       <section key={currentStep.id} className={`lesson-stage-panel lesson-slide-card lesson-stage-card lesson-stage-card--${currentStep.kind}`} aria-label="Slide pembelajaran saat ini" style={panelStyle}>
         {currentStep.kind === "intro" && (
           <>
-            <h3>Ini yang Akan Kamu Buat!</h3>
+            <h3>{content.introduction?.title || "Ini yang Akan Kamu Buat!"}</h3>
+            {content.introduction?.analogy && (
+              <p style={{ margin: "8px 0", padding: "10px 14px", borderRadius: 12, background: "var(--v6-color-primary-soft, #fff7ed)", lineHeight: 1.6 }}>
+                <strong>Analogi:</strong> {content.introduction.analogy}
+              </p>
+            )}
             <p style={{ lineHeight: 1.8, whiteSpace: "pre-wrap" }}>
-              {topic.description ||
+              {content.introduction?.description || topic.description ||
                 "Di akhir topik ini, kamu akan menyelesaikan proyek Scratch sesuai tujuan belajar."}
             </p>
             <p>
               Kenali misi lewat Brief, pahami konsepnya di Materi, lalu ikuti setiap langkah Praktik secara berurutan.
               Setelah itu, cek pemahamanmu, coba tantangan bonus, dan kirim hasil karyamu.
             </p>
+            {Array.isArray(content.objectives) && content.objectives.length > 0 && (
+              <section aria-label="Tujuan belajar" style={{ marginTop: 16 }}>
+                <h4 style={{ margin: "0 0 8px", fontSize: 18 }}>Tujuan belajar</h4>
+                <ol style={{ paddingLeft: 22, lineHeight: 1.7 }}>
+                  {content.objectives.map((objective, index) => (
+                    <li key={index}>{objective}</li>
+                  ))}
+                </ol>
+              </section>
+            )}
             {content.project?.title && (
               <section
                 aria-label="Hasil misi"

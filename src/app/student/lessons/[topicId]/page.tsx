@@ -28,6 +28,10 @@ export default async function StudentLessonPage({ params }: { params: Promise<{ 
       challenge: Array<{title?:string;instructions?:string;submission_type?:string;xp?:number}>;
       project?: { title?: string; description?: string; instructions?: string; referenceUrl?: string } | null;
       estimatedDurationMinutes: number | null;
+      introduction?: { title?: string; description?: string; analogy?: string } | null;
+      objectives?: string[] | null;
+      review?: { learned?: string[]; keyConcepts?: string[] } | null;
+      completion?: { title?: string; achievement?: string } | null;
     }}
     stages={workspace.stages as Array<{stage_key:"brief"|"materials"|"practice"|"check"|"challenge"|"submission";status:"in_progress"|"completed"|"skipped";check_answers?:string[]}>}
     submission={workspace.submission}

@@ -27,6 +27,7 @@ describe("student lesson answer-key sanitization", () => {
       challenge: [{ title: "Tantangan" }],
       project: { title: "Game", description: "Buat game", instructions: "Langkah" },
       estimatedDurationMinutes: 30,
+      introduction: null, objectives: [], review: null, completion: null,
     });
   });
 });
