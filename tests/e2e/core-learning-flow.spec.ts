@@ -632,6 +632,36 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.locator(".admin-topbar .admin-brand")).toBeVisible();
     await expect(page.locator(".admin-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
     await expect(page.locator(".admin-topbar .workspace-topbar-tools .workspace-theme-control")).toBeVisible();
+    const adminMobileSidebar = page.locator(".admin-sidebar");
+    await expect(adminMobileSidebar).toHaveCSS("position", "fixed");
+    await expect(adminMobileSidebar).toHaveCSS("bottom", "0px");
+    await expect(page.locator(".admin-sidebar-nav")).toHaveCSS("display", "contents");
+    const adminMobileColumns = await adminMobileSidebar.evaluate((element) =>
+      getComputedStyle(element).gridTemplateColumns.split(" ").length,
+    );
+    expect(adminMobileColumns, "Navigasi Admin mobile harus memiliki enam kolom seimbang").toBe(6);
+    await expect(page.locator(".admin-sidebar-nav .workspace-nav-link")).toHaveCount(5);
+    await expect(page.locator(".admin-sidebar-footer .workspace-logout-button")).toHaveCount(1);
+    const adminMobileTargets = await page
+      .locator(".admin-sidebar-nav .workspace-nav-link, .admin-sidebar-footer .workspace-logout-button")
+      .evaluateAll((elements) =>
+        elements.map((element) => {
+          const rect = element.getBoundingClientRect();
+          return { width: rect.width, height: rect.height };
+        }),
+      );
+    expect(adminMobileTargets).toHaveLength(6);
+    expect(adminMobileTargets.every((target) => target.width >= 48 && target.height >= 48)).toBe(true);
+    await expect(page.locator('.admin-sidebar-nav a[href="/admin"]')).toHaveAttribute("aria-current", "page");
+
+    await page.getByRole("button", { name: /Light mode aktif/ }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
+    await expect(page.locator(".admin-brand .workspace-brand-logo--dark")).toBeVisible();
+    await expect(page.locator(".admin-brand .workspace-brand-logo--dark")).toHaveAttribute("src", "/logo/b2b-white-128.webp");
+    await page.getByRole("button", { name: /Dark mode aktif/ }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
+    await expect(page.locator(".admin-brand .workspace-brand-logo--light")).toBeVisible();
+
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(page.locator(".admin-topbar .admin-brand")).toBeVisible();
     await expect(page.locator(".admin-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
