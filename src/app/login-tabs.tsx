@@ -156,6 +156,8 @@ export default function LoginTabs({
     document.getElementById(nextId)?.focus();
   }
 
+  const desiredMascotPose: MascotPose = eyeOpen ? "peek" : isPassword ? "cover-eyes" : isTyping ? "typing" : "idle";
+
   return (
     <div className="v6-scope">
       <a className="v6-skip-link" href="#main-content">
