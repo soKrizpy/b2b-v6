@@ -1,12 +1,140 @@
 "use client";
 
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent, type TransitionEvent } from "react";
 import { Card } from "@/components/ui";
 import StudentLoginForm from "./student/login/form";
 import StaffLoginForm from "./staff-login-form";
 import ThemeSwitcher from "@/components/theme-switcher";
 
 type LoginTab = "student" | "staff";
+
+type MascotPose = "idle" | "typing" | "cover-eyes" | "peek";
+
+const MASCOT_POSES: Record<MascotPose, string> = {
+  idle: "/mascot/idle.webp",
+  typing: "/mascot/typing.webp",
+  "cover-eyes": "/mascot/cover-eyes.webp",
+  peek: "/mascot/peek.webp",
+};
+
+const mascotPoseLoads = new Map<MascotPose, Promise<void>>();
+
+function preloadMascotPose(pose: MascotPose): Promise<void> {
+  const cached = mascotPoseLoads.get(pose);
+  if (cached) return cached;
+
+  const loading = new Promise<void>((resolve, reject) => {
+    const image = new Image();
+    const onLoad = () => resolve();
+    const onError = () => reject(new Error(`Unable to load mascot pose: ${pose}`));
+    image.onload = onLoad;
+    image.onerror = onError;
+    image.src = MASCOT_POSES[pose];
+    if (image.complete) {
+      if (image.naturalWidth > 0) resolve();
+      else reject(new Error(`Unable to load mascot pose: ${pose}`));
+    }
+  }).then(async () => {
+    // Decode before the pose is allowed into the visible transition layer.
+    const image = new Image();
+    image.src = MASCOT_POSES[pose];
+    if (typeof image.decode === "function") await image.decode();
+  }).catch((error: unknown) => {
+    mascotPoseLoads.delete(pose);
+    throw error;
+  });
+
+  mascotPoseLoads.set(pose, loading);
+  return loading;
+}
+
+function MascotArtwork({ pose }: { pose: MascotPose }) {
+  const [displayedPose, setDisplayedPose] = useState<MascotPose>("idle");
+  const [incomingPose, setIncomingPose] = useState<MascotPose | null>(null);
+  const [incomingVisible, setIncomingVisible] = useState(false);
+
+  useEffect(() => {
+    const desktopQuery = window.matchMedia("(min-width: 900px)");
+    const warmDesktopPoses = () => {
+      if (!desktopQuery.matches) return;
+      void Promise.all((Object.keys(MASCOT_POSES) as MascotPose[]).map(preloadMascotPose)).catch(() => {
+        // A failed optional preload must not affect the login form.
+      });
+    };
+    warmDesktopPoses();
+    desktopQuery.addEventListener("change", warmDesktopPoses);
+    return () => desktopQuery.removeEventListener("change", warmDesktopPoses);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (pose === displayedPose) {
+      setIncomingPose(null);
+      setIncomingVisible(false);
+      return;
+    }
+
+    void preloadMascotPose(pose).then(() => {
+      if (!cancelled) {
+        setIncomingPose(pose);
+        setIncomingVisible(false);
+      }
+    }).catch(() => {
+      // Keep the last decoded pose visible if an asset cannot be loaded.
+    });
+
+    return () => { cancelled = true; };
+  }, [pose, displayedPose]);
+
+  useEffect(() => {
+    if (!incomingPose) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setDisplayedPose(incomingPose);
+      setIncomingPose(null);
+      setIncomingVisible(false);
+      return;
+    }
+    const frame = window.requestAnimationFrame(() => setIncomingVisible(true));
+    return () => window.cancelAnimationFrame(frame);
+  }, [incomingPose]);
+
+  function finishTransition(event: TransitionEvent<HTMLImageElement>) {
+    if (event.propertyName !== "opacity" || !incomingPose) return;
+    setDisplayedPose(incomingPose);
+    setIncomingPose(null);
+    setIncomingVisible(false);
+  }
+
+  return (
+    <div className="v6-mascot-frame">
+      <img
+        className="v6-mascot-image v6-mascot-image--base"
+        src={MASCOT_POSES[displayedPose]}
+        width="420"
+        height="284"
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        fetchPriority="high"
+        draggable={false}
+      />
+      {incomingPose ? (
+        <img
+          className={`v6-mascot-image v6-mascot-image--incoming${incomingVisible ? " is-visible" : ""}`}
+          src={MASCOT_POSES[incomingPose]}
+          width="420"
+          height="284"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          draggable={false}
+          onTransitionEnd={finishTransition}
+        />
+      ) : null}
+    </div>
+  );
+}
+
 
 export default function LoginTabs({
   initialTab = "student",
@@ -67,17 +195,7 @@ export default function LoginTabs({
         <div className="v6-auth-art" aria-hidden="true">
           <div className="v6-auth-stage">
             <div className="v6-auth-stage-aura" />
-            <img
-              className="v6-mascot-image"
-              src={eyeOpen ? "/mascot/peek.webp" : isPassword ? "/mascot/cover-eyes.webp" : isTyping ? "/mascot/typing.webp" : "/mascot/idle.webp"}
-              width="420"
-              height="284"
-              alt=""
-              aria-hidden="true"
-              decoding="async"
-              fetchPriority="high"
-              draggable={false}
-            />
+            <MascotArtwork pose={desiredMascotPose} />
             <p className="v6-auth-art-caption">Belajar coding itu seru!</p>
             <p className="v6-auth-art-subtitle">Bangun game, animasi, dan proyek kreatifmu bersama tutor.</p>
           </div>
