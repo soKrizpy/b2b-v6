@@ -6840,3 +6840,13 @@ html[data-theme][data-mode="light"] .admin-overview-agenda .admin-operations-liv
   color:var(--text-primary);
   box-shadow:none;
 }
+
+/* Keep Agenda class-card accents neutral like Dark Mode without changing card geometry or fills. */
+html[data-theme][data-mode="light"] .admin-overview-agenda .admin-today-class-card {
+  border-left-color:transparent;
+}
+html[data-theme][data-mode="light"] .admin-overview-agenda .admin-today-class-card .admin-operations-live {
+  border-color:transparent;
+  color:var(--text-primary);
+  box-shadow:none;
+}
