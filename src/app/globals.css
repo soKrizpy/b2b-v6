@@ -6821,3 +6821,13 @@ html[data-mode="light"] .admin-sidebar-nav .workspace-nav-link:not(.is-active) {
     stroke:currentColor !important;
   }
 }
+
+
+/* Admin mobile logout: flatten presentation-only wrappers so Keluar is the sixth grid item. */
+@media (max-width:760px) {
+  .admin-sidebar-nav > .workspace-nav-mobile-action,
+  .admin-sidebar-nav .workspace-nav-mobile-action > .admin-sidebar-footer,
+  .admin-sidebar-nav .admin-sidebar-footer > div {
+    display:contents !important;
+  }
+}
