@@ -74,3 +74,18 @@ Before considering the login experience fully polished, review the login page in
 - No image assets, dependencies, authentication, login submission, MPIN, Auth, session, role, backend, database, or environment configuration were changed.
 
 **Pending verification:** exact-commit CI/build and manual browser review of normal and rapid pose changes in desktop Light/Dark modes. No measured FPS/CLS claim is made.
+
+
+## Stage 4 — Sequential single-image fade (2026-12-19)
+
+**Implementation status:** Applied to Preview source; exact-commit CI and browser visual confirmation pending.
+
+- Replaced the two-layer crossfade with one visible image element.
+- The current pose fades fully to opacity zero before its image source is changed; only then does the next decoded pose fade in.
+- This prevents old and new silhouettes from overlapping, which was the likely source of the visible shadow/ghosting during transitions.
+- Pose requests remain token-guarded; rapid changes replace the pending pose rather than allowing an older request to win.
+- Reduced-motion preference still switches directly to the decoded pose without animation.
+- Pose selection, input handling, password/MPIN hold behavior, and all authentication flows remain unchanged.
+- No mascot assets, dependencies, backend, database, secrets, environment, or Production/main configuration were changed.
+
+**Pending verification:** exact-commit CI/build and manual browser review of idle → typing → cover-eyes → peek, including rapid changes, in desktop Light/Dark modes.

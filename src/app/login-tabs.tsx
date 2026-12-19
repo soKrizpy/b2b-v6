@@ -46,9 +46,9 @@ function preloadMascotPose(pose: MascotPose): Promise<void> {
 
 function MascotArtwork({ pose }: { pose: MascotPose }) {
   const [displayedPose, setDisplayedPose] = useState<MascotPose>("idle");
-  const [incomingPose, setIncomingPose] = useState<MascotPose | null>(null);
-  const [incomingVisible, setIncomingVisible] = useState(false);
-  const [isCommittingPose, setIsCommittingPose] = useState(false);
+  const [pendingPose, setPendingPose] = useState<MascotPose | null>(null);
+  const [isVisible, setIsVisible] = useState(true);
+  const displayedPoseRef = useRef<MascotPose>("idle");
   const transitionToken = useRef(0);
 
   useEffect(() => {
@@ -67,55 +67,55 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
   useEffect(() => {
     let cancelled = false;
     const requestToken = ++transitionToken.current;
-    if (pose === displayedPose) {
-      setIncomingPose(null);
-      setIncomingVisible(false);
-      return;
+
+    if (pose === displayedPoseRef.current) {
+      setPendingPose(null);
+      setIsVisible(true);
+      return () => { cancelled = true; };
     }
 
     void preloadMascotPose(pose).then(() => {
-      if (!cancelled && requestToken === transitionToken.current) {
-        setIncomingPose(pose);
-        setIncomingVisible(false);
+      if (cancelled || requestToken !== transitionToken.current) return;
+
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        displayedPoseRef.current = pose;
+        setDisplayedPose(pose);
+        setPendingPose(null);
+        setIsVisible(true);
+        return;
       }
+
+      // Fade the only visible image completely out before changing its source.
+      setPendingPose(pose);
+      setIsVisible(false);
     }).catch(() => {
       // Keep the last decoded pose visible if an asset cannot be loaded.
     });
 
     return () => { cancelled = true; };
-  }, [pose, displayedPose]);
+  }, [pose]);
 
-  useEffect(() => {
-    if (!incomingPose) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setDisplayedPose(incomingPose);
-      setIncomingPose(null);
-      setIncomingVisible(false);
-      return;
-    }
-    const frame = window.requestAnimationFrame(() => setIncomingVisible(true));
-    return () => window.cancelAnimationFrame(frame);
-  }, [incomingPose]);
-
-  function finishTransition(event: TransitionEvent<HTMLImageElement>) {
+  function finishFadeOut(event: TransitionEvent<HTMLImageElement>) {
     if (
       event.target !== event.currentTarget ||
       event.propertyName !== "opacity" ||
-      !incomingPose ||
-      !incomingVisible ||
-      event.currentTarget.dataset.pose !== incomingPose
+      isVisible ||
+      !pendingPose
     ) return;
-    setDisplayedPose(incomingPose);
-    setIncomingPose(null);
-    setIncomingVisible(false);
-    setIsCommittingPose(true);
-    window.requestAnimationFrame(() => setIsCommittingPose(false));
+
+    const nextPose = pendingPose;
+    displayedPoseRef.current = nextPose;
+    setDisplayedPose(nextPose);
+    setPendingPose(null);
+
+    // The source changes while opacity is zero; reveal only the new pose.
+    window.requestAnimationFrame(() => setIsVisible(true));
   }
 
   return (
     <div className="v6-mascot-frame">
       <img
-        className={`v6-mascot-image v6-mascot-image--base${incomingVisible ? " is-fading" : ""}${isCommittingPose ? " is-committing" : ""}`}
+        className={`v6-mascot-image${isVisible ? " is-visible" : " is-hidden"}`}
         src={MASCOT_POSES[displayedPose]}
         width="420"
         height="284"
@@ -124,22 +124,8 @@ function MascotArtwork({ pose }: { pose: MascotPose }) {
         decoding="async"
         fetchPriority="high"
         draggable={false}
+        onTransitionEnd={finishFadeOut}
       />
-      {incomingPose ? (
-        <img
-          key={incomingPose}
-          data-pose={incomingPose}
-          className={`v6-mascot-image v6-mascot-image--incoming${incomingVisible ? " is-visible" : ""}`}
-          src={MASCOT_POSES[incomingPose]}
-          width="420"
-          height="284"
-          alt=""
-          aria-hidden="true"
-          decoding="async"
-          draggable={false}
-          onTransitionEnd={finishTransition}
-        />
-      ) : null}
     </div>
   );
 }

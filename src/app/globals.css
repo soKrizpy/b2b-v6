@@ -6386,13 +6386,12 @@ html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder {
 }
 
 
-/* Interactive login mascot — decoded WebP layers with a balanced two-way crossfade. */
+/* Interactive login mascot — one image at a time; sequential fade avoids pose ghosting. */
 .v6-mascot-frame {
   position:relative;
   width:min(100%, 420px);
   aspect-ratio:837 / 566;
   overflow:hidden;
-  isolation:isolate;
 }
 .v6-mascot-image {
   position:absolute;
@@ -6405,18 +6404,10 @@ html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder {
   user-select:none;
   -webkit-user-drag:none;
   will-change:opacity;
+  transition:opacity 160ms ease-in-out;
 }
-.v6-mascot-image--base {
-  opacity:1;
-  transition:opacity 340ms cubic-bezier(.4, 0, .2, 1);
-}
-.v6-mascot-image--base.is-fading { opacity:0; }
-.v6-mascot-image--base.is-committing { opacity:1; transition:none !important; }
-.v6-mascot-image--incoming {
-  opacity:0;
-  transition:opacity 340ms cubic-bezier(.4, 0, .2, 1);
-}
-.v6-mascot-image--incoming.is-visible { opacity:1; }
+.v6-mascot-image.is-visible { opacity:1; }
+.v6-mascot-image.is-hidden { opacity:0; }
 @media (prefers-reduced-motion: reduce) {
   .v6-mascot-image { transition:none !important; }
 }
