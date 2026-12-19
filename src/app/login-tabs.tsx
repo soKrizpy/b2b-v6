@@ -23,21 +23,17 @@ function preloadMascotPose(pose: MascotPose): Promise<void> {
   const cached = mascotPoseLoads.get(pose);
   if (cached) return cached;
 
+  const image = new Image();
   const loading = new Promise<void>((resolve, reject) => {
-    const image = new Image();
-    const onLoad = () => resolve();
-    const onError = () => reject(new Error(`Unable to load mascot pose: ${pose}`));
-    image.onload = onLoad;
-    image.onerror = onError;
+    image.onload = () => resolve();
+    image.onerror = () => reject(new Error(`Unable to load mascot pose: ${pose}`));
     image.src = MASCOT_POSES[pose];
     if (image.complete) {
       if (image.naturalWidth > 0) resolve();
       else reject(new Error(`Unable to load mascot pose: ${pose}`));
     }
   }).then(async () => {
-    // Decode before the pose is allowed into the visible transition layer.
-    const image = new Image();
-    image.src = MASCOT_POSES[pose];
+    // Decode this same preloaded image before it enters the visible layer.
     if (typeof image.decode === "function") await image.decode();
   }).catch((error: unknown) => {
     mascotPoseLoads.delete(pose);
