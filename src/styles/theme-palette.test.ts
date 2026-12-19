@@ -189,9 +189,16 @@ describe("Bits2Bytes two-mode palette", () => {
   });
 
   it("applies reduced-motion preferences globally in Light and Dark modes", () => {
-    const reducedMotionIndex = workspaceCss.lastIndexOf("@media (prefers-reduced-motion: reduce)");
+    const scrollBehaviorIndex = workspaceCss.lastIndexOf("scroll-behavior: auto !important");
+    const reducedMotionIndex = workspaceCss.lastIndexOf(
+      "@media (prefers-reduced-motion: reduce)",
+      scrollBehaviorIndex,
+    );
     expect(reducedMotionIndex).toBeGreaterThan(-1);
-    const reducedMotionRules = workspaceCss.slice(reducedMotionIndex);
+    const reducedMotionRules = workspaceCss.slice(
+      reducedMotionIndex,
+      workspaceCss.indexOf("\n}", scrollBehaviorIndex) + 2,
+    );
     expect(reducedMotionRules).toContain("*,");
     expect(reducedMotionRules).toContain("*::before");
     expect(reducedMotionRules).toContain("*::after");
