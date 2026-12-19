@@ -6410,6 +6410,3 @@ html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder {
   transition:opacity 180ms ease-out;
 }
 .v6-mascot-image--incoming.is-visible { opacity:1; }
-@media (prefers-reduced-motion: reduce) {
-  .v6-mascot-image--incoming { transition:none; }
-}
