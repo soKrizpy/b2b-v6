@@ -45,21 +45,26 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
   }));
   return <main className="page admin-lessons-page">
     <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · ADMIN</p><h1>Materi &amp; Proyek</h1><p>Kelola materi, proyek, dan informasi kurikulum tanpa mengubah progres siswa.</p></div></header>
-    {sections.map(({ module, topics }) => (
-      <section key={module.id} className="admin-lesson-module-card" aria-labelledby={`module-title-${module.id}`}>
-        <div className="admin-lesson-module-heading">
-          <div>
-            <p className="mpin-eyebrow">MODUL · {module.isActive ? "AKTIF" : "BELUM AKTIF"}</p>
-            <h2 id={`module-title-${module.id}`}>{module.title}</h2>
-            {module.description && <p>{module.description}</p>}
-          </div>
-          <div style={{ display: "grid", justifyItems: "end", gap: 8 }}>
+    {sections.map(({ module, topics }) => {
+      const hasRequestedTopic = topics.some((topic) => topic.id === requestedTopicId);
+      return (
+        <details key={module.id} className="admin-lesson-module-card admin-lesson-module-collapsible" open={hasRequestedTopic}>
+          <summary className="admin-lesson-module-summary">
+            <span>
+              <span className="mpin-eyebrow">MODUL · {module.isActive ? "AKTIF" : "BELUM AKTIF"}</span>
+              <strong className="admin-lesson-module-summary-title">{module.title}</strong>
+            </span>
             <span className="admin-lesson-topic-count">{topics.length} topik</span>
-            <ModuleDeleteButton moduleId={module.id} moduleTitle={module.title} />
+          </summary>
+          <div className="admin-lesson-module-body">
+            {module.description && <p>{module.description}</p>}
+            <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
+              <ModuleDeleteButton moduleId={module.id} moduleTitle={module.title} />
+            </div>
+            <TopicEditor topics={topics} initialSelectedId={Number.isSafeInteger(requestedTopicId) ? requestedTopicId : undefined} />
           </div>
-        </div>
-        <TopicEditor topics={topics} initialSelectedId={Number.isSafeInteger(requestedTopicId) ? requestedTopicId : undefined} />
-      </section>
-    ))}
+        </details>
+      );
+    })}
   </main>;
 }

@@ -6424,3 +6424,13 @@ html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder {
 @media (prefers-reduced-motion: reduce) {
   .v6-mascot-image { animation:none !important; }
 }
+
+/* Admin Materi: collapsible module sections keep long topic lists readable */
+.admin-lesson-module-collapsible { margin-bottom: 16px; padding: 0; overflow: hidden; }
+.admin-lesson-module-summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 22px; cursor: pointer; list-style: none; }
+.admin-lesson-module-summary::-webkit-details-marker { display: none; }
+.admin-lesson-module-summary::after { content: "▸"; margin-left: 12px; transition: transform 0.2s ease; }
+.admin-lesson-module-collapsible[open] > .admin-lesson-module-summary::after { transform: rotate(90deg); }
+.admin-lesson-module-summary-title { display: block; font-size: 20px; margin-top: 4px; }
+.admin-lesson-module-body { padding: 0 22px 22px; }
+
