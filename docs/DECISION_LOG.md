@@ -706,3 +706,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Tautan operasional tetap tersedia melalui navigasi utama Admin dan tautan pada kartu ringkasan; tidak ada route, hak akses, atau alur bisnis yang diubah.
 - Regression coverage diperbarui pada unit test dashboard dan authenticated Playwright E2E.
 - UI-only; tidak menyentuh backend, database, Supabase, Auth/MPIN, atau konfigurasi deployment.
+## 2026-12-18 — Scratch Beginner (modul 29) content integration status (Claude)
+
+- Content: 16 topics in module 29 now use the reference-led structure: 12 learning nodes each, one challenge, project brief (title/description/instructions/referenceUrl), 5 quiz questions with explanations, 20-question Final Boss.
+- Block names: Indonesian across topics 1-16, challenges, quiz, and Final Boss. Variables Time/Lives renamed Waktu/Nyawa in topic 13.
+- Node types kept identical to the previous published structure (lesson/practice/code) so stage progress is not reshaped. Progress tables are keyed by topic_id and stage_key, not by node.
+- Verification (read-only queries after writes): 16/16 published, distinct order 0-15, 16 distinct engine ids, 192 nodes, 80 quiz questions with 4 options and valid answer_index, Final Boss 20 items keys BCABBADDCCAABDCDBACD, 0 English block names left, module 29 active, 7 students unchanged.
+- Backups: schema backup_m29_20261218 (topics, challenges, Final Boss before Indonesian rename, Quiz RPC definitions).
+- Open: introduction, objectives, review, and completion fields are stored in lesson_content but the student lesson UI does not read them yet. Layout work owned by UI/UX.
+- Open: no lesson was tested in the Scratch editor and no child-testing has been done.
