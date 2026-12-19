@@ -135,8 +135,9 @@ test("login mascot stays idle until the user types", async ({ page }) => {
   await identity.focus();
   await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
   await identity.fill("081234567890");
-  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
+  await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
   await identity.fill("");
+  await expect(mascot).toHaveAttribute("src", "/mascot/idle.webp");
   await identity.focus();
   await identity.pressSequentially("081234");
   await expect(mascot).toHaveAttribute("src", "/mascot/typing.webp");
