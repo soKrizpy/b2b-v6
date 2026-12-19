@@ -722,3 +722,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Layout, warna, gambar, dan ikon belum sesuai untuk konten baru. Teks pembuka, tujuan, ringkasan, dan penutup tersimpan tetapi belum ditampilkan di halaman belajar.
 - Kode contoh belum diuji di aplikasi Scratch. Pemeriksaan yang sudah dilakukan hanya soal aturan dan struktur.
 - Langkah berikutnya: (1) tim UI menampilkan bagian baru dan merapikan tampilan, (2) satu topik dicek dari awal sampai akhir, (3) kode diuji di Scratch, (4) baru diuji dengan anak.
+
+
+## 2026-12-19 — Login mascot WebP transition polish
+
+- Keep the four existing WebP poses. Pre-decode them on desktop rather than replacing the visible image source before the browser has decoded the next pose.
+- Preserve the currently visible pose until the decoded incoming layer crossfades over it; keep both layers inside a stable 837:566 frame.
+- Respect `prefers-reduced-motion` with a direct swap. Keep the existing pose triggers and login/MPIN/Auth/session behavior unchanged.
+- This is a presentation-only improvement. No new assets, dependencies, endpoints, timers, backend changes, or deployment are included.
+- Verification is not complete until CI and a browser visual check on the resulting Preview commit are recorded.
