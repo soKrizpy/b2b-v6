@@ -285,7 +285,7 @@ describe("Bits2Bytes two-mode palette", () => {
 
   it("keeps Admin mobile navigation fixed at the bottom with six unique touch targets", () => {
     const adminShell = readFileSync(join(root, "src/components/admin-shell.tsx"), "utf8");
-    expect(adminShell.match(/<SessionLogoutButton\\b/g)).toHaveLength(1);
+    expect(adminShell.match(/<SessionLogoutButton\b/g)).toHaveLength(1);
     expect(adminShell).not.toContain("mobileAction=");
     expect(workspaceCss).toContain("@media (max-width:760px) {\n  .admin-shell { display:block; min-height:100vh; }");
     expect(workspaceCss).toContain("position:fixed;\n    inset:auto 0 0;");
