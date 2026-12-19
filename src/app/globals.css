@@ -6386,20 +6386,30 @@ html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder {
 }
 
 
-/* Interactive login mascot — lightweight, preloaded WebP pose swaps. */
-.v6-mascot-image {
-  display:block;
+/* Interactive login mascot — decoded WebP layers with a stable crossfade frame. */
+.v6-mascot-frame {
+  position:relative;
   width:min(100%, 420px);
-  height:auto;
   aspect-ratio:837 / 566;
+  overflow:hidden;
+}
+.v6-mascot-image {
+  position:absolute;
+  inset:0;
+  display:block;
+  width:100%;
+  height:100%;
   object-fit:contain;
+  opacity:0;
   user-select:none;
   -webkit-user-drag:none;
 }
-@media (prefers-reduced-motion: no-preference) {
-  .v6-mascot-image { animation:v6-mascot-arrive 220ms ease-out both; }
-  @keyframes v6-mascot-arrive {
-    from { opacity:.88; transform:translateY(3px) scale(.99); }
-    to { opacity:1; transform:translateY(0) scale(1); }
-  }
+.v6-mascot-image--base { opacity:1; }
+.v6-mascot-image--incoming {
+  opacity:0;
+  transition:opacity 180ms ease-out;
+}
+.v6-mascot-image--incoming.is-visible { opacity:1; }
+@media (prefers-reduced-motion: reduce) {
+  .v6-mascot-image--incoming { transition:none; }
 }
