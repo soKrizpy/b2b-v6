@@ -329,3 +329,12 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - The scenario is isolated in the `chromium-authenticated` Playwright project with tracing disabled because trace action parameters may capture values supplied to `locator.fill()`. Public/credential-free tests remain in `chromium` with retry tracing. Screenshot attachments and standard failure context remain enabled.
 - An older artifact from run 50490778566 may still contain the pre-fix trace. Remove that artifact from GitHub Actions; rotate the dedicated E2E test credentials if they are reused outside this isolated test environment. No credentials were changed by this commit.
 - Preview only. No application runtime, backend, API, Supabase, database, Auth/MPIN implementation, secrets, main, or Production changes.
+
+
+## 2026-12-19 — Admin mobile bottom navigation correction
+- Replaced the ineffective flex/grid combination with a true six-column fixed bottom bar at widths <=760px. Five existing Admin routes remain unchanged; the sixth item is Keluar.
+- Removed the duplicate mobile logout instance. One SessionLogoutButton is used in the desktop footer and positioned as the sixth mobile grid item through CSS.
+- Mobile content reserves bottom padding including env(safe-area-inset-bottom); all six touch targets are at least 48px high and wide.
+- Admin Dark Mode logo now uses /logo/b2b-white-128.webp; Light Mode remains /logo/b2b-green-128.webp. Tutor and Student shells are untouched.
+- Added unit/source regression assertions and authenticated Playwright assertions for six-column layout, target dimensions, single logout, active route, and Light/Dark toggle.
+- Preview only. No route/access, logout/session, business logic, backend/API, database/Supabase, Auth/MPIN, secrets, dependencies, main, or Production changes. Exact-commit CI and browser visual review remain pending.
