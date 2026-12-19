@@ -6411,6 +6411,7 @@ html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder {
   transition:opacity 340ms cubic-bezier(.4, 0, .2, 1);
 }
 .v6-mascot-image--base.is-fading { opacity:0; }
+.v6-mascot-image--base.is-committing { opacity:1; transition:none !important; }
 .v6-mascot-image--incoming {
   opacity:0;
   transition:opacity 340ms cubic-bezier(.4, 0, .2, 1);
