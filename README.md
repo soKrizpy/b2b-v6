@@ -165,3 +165,9 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively; eye hold continues to use `peek.webp`.
 - This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
 - No new dependencies, images, network requests, timers, or background work are introduced.
+
+
+### Authenticated Playwright safeguards
+
+- Keep long cross-role scenarios on a test-specific timeout; do not raise the timeout for the entire suite to accommodate one flow.
+- Do not retain Playwright traces for scenarios that fill real E2E credentials: trace action parameters can contain the entered values. Keep responsive screenshots and failure context as the diagnostic artifacts for those flows.

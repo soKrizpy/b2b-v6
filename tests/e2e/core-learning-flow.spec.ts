@@ -261,12 +261,20 @@ test.describe("Aksesibilitas keyboard & halaman publik", () => {
 });
 
 test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
+  // Playwright traces record locator.fill() values, including authenticated test credentials.
+  // Keep this secret-bearing flow out of traces; screenshots and failure context remain available.
+  test.use({ trace: "off" });
+
   test.skip(
     !hasFullE2ECredentials,
     "Membutuhkan secret akun uji E2E_STUDENT_PHONE, E2E_STUDENT_MPIN, E2E_TUTOR_EMAIL, E2E_TUTOR_PASSWORD, E2E_ADMIN_EMAIL, dan E2E_ADMIN_PASSWORD.",
   );
 
   test("alur belajar Joni, Tutor, dan Admin berjalan end-to-end serta menyimpan screenshot responsif", async ({ page }, testInfo) => {
+    // This authenticated cross-role scenario includes many page transitions and responsive captures.
+    // Give this scenario headroom without increasing the timeout for unrelated tests.
+    test.setTimeout(120_000);
+
     // Lindungi akun/data Production: E2E_BASE_URL tidak boleh menunjuk domain Production.
     if (E2E_BASE_URL) {
       expect(new URL(E2E_BASE_URL).hostname.toLowerCase()).not.toBe("bits2bytes.vercel.app");

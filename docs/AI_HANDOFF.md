@@ -320,3 +320,12 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Refined the Admin sidebar's icon/label hierarchy, spacing, active/hover/focus states, and compact mobile presentation using existing palette tokens.
 - Kept desktop collapse behavior and responsive logout placement intact. No routes, permissions, business logic, data, APIs, Auth/MPIN, dependencies, or deployment settings changed.
 - Visual acceptance and exact-commit CI/E2E verification remain pending.
+
+
+## 2026-12-19 — Authenticated E2E stability and trace privacy
+
+- Audit of CI run 50490778566 found the long Joni–Tutor–Admin authenticated scenario reached the final Admin monthly report page; the first attempt exceeded the suite-wide 60-second timeout, while retry completed in 51.5 seconds. No failing application assertion or broken selector was identified.
+- The scenario now has a local 120-second timeout; all assertions, role transitions, responsive screenshots, and data-safety checks remain intact.
+- Playwright tracing is disabled only for this credential-bearing scenario because trace action parameters may capture values supplied to `locator.fill()`. Screenshot attachments and standard failure context remain enabled. Public/credential-free E2E tests retain the configured trace behavior.
+- An older artifact from run 50490778566 may still contain the pre-fix trace. Remove that artifact from GitHub Actions; rotate the dedicated E2E test credentials if they are reused outside this isolated test environment. No credentials were changed by this commit.
+- Preview only. No application runtime, backend, API, Supabase, database, Auth/MPIN implementation, secrets, main, or Production changes.

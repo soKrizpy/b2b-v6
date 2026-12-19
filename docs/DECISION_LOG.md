@@ -1,3 +1,10 @@
+## 2026-12-19 — Stabilize authenticated Playwright flow and protect trace privacy
+
+- The authenticated Joni–Tutor–Admin E2E scenario was running close to the 60-second suite timeout: its first attempt exceeded the limit, while retry completed in 51.5 seconds and reached the final Admin report route.
+- Apply a 120-second timeout only to this long scenario. Keep the suite-wide timeout and all existing assertions unchanged.
+- Disable Playwright traces only for this scenario because trace action parameters can store values entered with `locator.fill()`. Keep screenshot attachments and failure context for responsive and functional diagnosis.
+- Test/documentation-only change. No application runtime, backend, API, Supabase/database, Auth/MPIN, credentials/secrets, main, or Production changes.
+
 ## 2026-12-18 — Dark Mode palette consistency
 - A legacy workspace color layer was still applying green-black surfaces, lime primary accents, teal secondary accents, and green success states in Dark Mode.
 - Dark Mode now has one authoritative violet-led override for workspace surfaces, primary/secondary accents, success states, and Lesson Engine Practice accents. Warning remains gold; danger remains red.
