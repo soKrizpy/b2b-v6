@@ -19,11 +19,7 @@ export default function AdminShell({ children }: Readonly<{ children: React.Reac
       <aside id="admin-sidebar" className="admin-sidebar" aria-label="Navigasi Admin">
         <SidebarCollapseToggle workspace="admin" />
         <p className="admin-nav-label">AREA KERJA</p>
-        <WorkspaceNav items={navigation} className="admin-sidebar-nav"  />
-        <div className="admin-sidebar-footer">
-          <span>ADMINISTRATOR</span>
-          <SessionLogoutButton loginPath="/admin/login" />
-        </div>
+        <WorkspaceNav items={navigation} className="admin-sidebar-nav" mobileAction={<div className="admin-sidebar-footer"><span>ADMINISTRATOR</span><SessionLogoutButton loginPath="/admin/login" /></div>} />
       </aside>
       <div className="admin-main-column">
         <header className="admin-topbar">
