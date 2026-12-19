@@ -57,7 +57,7 @@ expect(c).toContain("aspect-ratio:837 / 566;");
 expect(c).toContain(".v6-mascot-image.is-visible {");
 expect(c).toContain(".v6-mascot-image.is-outgoing {");
 expect(c).toContain("animation:mascot-fade-in 30ms cubic-bezier(0.16, 1, 0.3, 1) both;");
-expect(c).toContain("animation:mascot-fade-out 100ms cubic-bezier(0.4, 0, 1, 1) both;");
+expect(c).toContain("animation:mascot-fade-out 50ms cubic-bezier(0.4, 0, 1, 1) both;");
 expect(c).not.toContain("v6-mascot-image--incoming");
 expect(c).toContain("@media (prefers-reduced-motion: reduce)");
 });
