@@ -314,3 +314,9 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Pose triggers and all login/credential/MPIN/Auth/session/role behavior remain unchanged.
 - Relevant files: `src/app/login-tabs.tsx`, `src/app/globals.css`, `src/app/login-tabs.test.ts` and `docs/qa/LOGIN_MASCOT_VERIFICATION.md`.
 - Exact-commit CI and browser visual verification must be checked before considering this polish complete. No deployment or merge is authorized by this handoff.
+
+## 2026-12-19 — Admin sidebar navigation polish
+- Kept the five existing Admin destinations and their route/access behavior unchanged: Beranda, Pengguna, Jadwal, Materi & Proyek, and Operasional.
+- Refined the Admin sidebar's icon/label hierarchy, spacing, active/hover/focus states, and compact mobile presentation using existing palette tokens.
+- Kept desktop collapse behavior and responsive logout placement intact. No routes, permissions, business logic, data, APIs, Auth/MPIN, dependencies, or deployment settings changed.
+- Visual acceptance and exact-commit CI/E2E verification remain pending.
