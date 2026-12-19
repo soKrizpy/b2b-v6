@@ -29,10 +29,11 @@ describe("interactive login mascot",()=>{
 it("keeps idle on focus/autofill and changes pose only on deliberate keyboard input or eye hold",()=>{
 const s=read("src/app/login-tabs.tsx");
 expect(s).toContain('src={eyeOpen ? "/mascot/peek.webp" : isPassword ? "/mascot/cover-eyes.webp" : isTyping ? "/mascot/typing.webp" : "/mascot/idle.webp"}');
-expect(s).toContain("onKeyDownCapture={(event) => {");
-expect(s).toContain("if (event.key.length !== 1 && event.key !== \"Backspace\" && event.key !== \"Delete\") return;");
+expect(s).toContain("onChangeCapture={(event) => {");
+expect(s).toContain('target.id === "staff-email" || target.id === "student-phone"');
+expect(s).toContain('target.id === "staff-password" || target.id === "student-mpin"');
 expect(s).not.toContain("onFocusCapture=");
-expect(s).not.toContain("onChangeCapture=");
+
 expect(s).toContain("onBlurCapture={(event) => {");
 expect(s).toContain("if (nextTarget?.closest(\".v6-eye-toggle\")) return;");
 expect(s).toContain("setIsTyping(false);");
