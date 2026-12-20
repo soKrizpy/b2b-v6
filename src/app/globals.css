@@ -7073,3 +7073,80 @@ html[data-mode="dark"] .admin-content .admin-schedule-day-panel .admin-schedule-
 html[data-mode="dark"] .admin-content .admin-schedule-day-panel .admin-operations-empty {
   background:rgba(47,39,73,.72);
 }
+
+
+/* Admin schedule desktop split: calendar is primary, daily agenda is a compact right rail. */
+@media (min-width: 901px) {
+  .admin-content .admin-schedule-workspace {
+    grid-template-columns: minmax(0, 1.7fr) minmax(290px, .82fr);
+    align-items: start;
+    column-gap: 18px;
+    row-gap: 18px;
+  }
+  .admin-content .admin-schedule-workspace > .admin-schedule-calendar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .admin-content .admin-schedule-workspace > .admin-schedule-day-panel {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 17px;
+  }
+  .admin-content .admin-schedule-workspace > .admin-schedule-form-card {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .admin-content .admin-schedule-workspace > .mpin-error,
+  .admin-content .admin-schedule-workspace > .mpin-message {
+    grid-column: 1 / -1;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-section-heading h2 {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-section-heading .mpin-button {
+    width: 100%;
+    justify-content: center;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 12px;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-time {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-time strong {
+    font-size: 16px;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-actions {
+    flex-wrap: wrap;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-actions .mpin-button {
+    flex: 1 1 72px;
+    min-height: 42px;
+  }
+  .admin-content .admin-schedule-day-panel .admin-operations-note {
+    grid-column: auto;
+  }
+}
+@media (max-width: 900px) {
+  .admin-content .admin-schedule-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-content .admin-schedule-workspace > .admin-schedule-calendar,
+  .admin-content .admin-schedule-workspace > .admin-schedule-day-panel,
+  .admin-content .admin-schedule-workspace > .admin-schedule-form-card,
+  .admin-content .admin-schedule-workspace > .mpin-error,
+  .admin-content .admin-schedule-workspace > .mpin-message {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
