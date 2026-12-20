@@ -204,6 +204,7 @@ Verifikasi: seluruh tujuh topik tetap memiliki 12 learning nodes dan 5 soal Quiz
 
 
 ## 2026-12-20 — Scratch Beginner P3 content corrections (module 29)
+- Implementasi memakai blok Scratch `Nyawa < 1` untuk kondisi nol atau negatif karena Scratch tidak menyediakan operator `<=`; secara matematis ini setara dengan `Nyawa <= 0` untuk nilai bilangan bulat.
 - Pemilik memilih aturan: Timer berhenti ketika Nyawa mencapai 0 atau kurang; Game Over dipicu jika Waktu = 0 ATAU Nyawa <= 0.
 - Nilai Nyawa negatif tetap diperbolehkan sebagai bagian latihan debugging. Tidak ada batas bawah nol yang dipaksakan.
 - Timer memakai pemeriksaan Waktu > 0 DAN Nyawa > 0. Setelah jeda satu detik, kondisi diperiksa ulang sebelum Waktu dikurangi, sehingga jika Nyawa habis selama jeda, hitungan Waktu tidak berkurang lagi.
