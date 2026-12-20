@@ -7514,3 +7514,40 @@ html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-ac
     white-space:normal;
   }
 }
+
+
+/* Use the calendar's available width, not the browser viewport, for compact header layout.
+   The desktop split layout can leave the calendar narrow even on a laptop-sized viewport. */
+.admin-content .admin-schedule-calendar {
+  container-name: admin-schedule-calendar;
+  container-type: inline-size;
+}
+@container admin-schedule-calendar (max-width: 560px) {
+  .admin-schedule-calendar-header {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px;
+  }
+  .admin-schedule-calendar-header > :first-child {
+    width:100%;
+  }
+  .admin-schedule-month-actions {
+    width:100%;
+    max-width:100%;
+    flex-wrap:wrap;
+    justify-content:flex-start;
+  }
+  .admin-schedule-calendar-header h2 {
+    white-space:normal;
+  }
+  .admin-schedule-month-actions > button:last-child {
+    margin-left:auto;
+  }
+}
+@container admin-schedule-calendar (max-width: 390px) {
+  .admin-schedule-month-actions > button:last-child {
+    flex:1 1 100%;
+    width:100%;
+    margin-left:0;
+  }
+}
