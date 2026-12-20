@@ -184,3 +184,20 @@ Backup sebelum perubahan: `backup_m29_20261218.topic_p1_20261220_before` (4 bari
 | 14 | Menambahkan skrip reset Level ke 1 saat bendera hijau, menjelaskan ambang Skor 5, dan menambahkan jeda sampai pemain terpisah agar sentuhan tidak diproses berulang tanpa henti. Pengujian mencakup reset, skor 4/5, dan pesan Level2 satu kali. |
 
 Verifikasi setelah perubahan: keempat topik tetap memiliki 12 learning nodes dan 5 soal Quiz. Node IDs/order dan Quiz `answer_index` tetap sama. Backup sebelum perubahan tersedia. Tidak ada perubahan Final Boss, progres siswa, Quiz attempts, gate, aturan evaluasi, Auth/MPIN, backend, atau Production.
+
+
+## 9. Status revisi P2 — diterapkan 2026-12-20
+
+Backup sebelum perubahan: `backup_m29_20261218.topic_p2_20261220_before` (7 baris: topic IDs 146, 147, 154, 156, 190, 193, 157).
+
+| Topik | Perubahan runtime |
+|---|---|
+| 1 | Dialog kedua sprite memakai durasi dua detik; instruksi tidak lagi mengandaikan urutan antar-sprite. Bonus memakai sprite ketiga dengan skrip mandiri. |
+| 2 | Latihan koordinat diberi contoh empat titik aman dan contoh jalur sprite kedua. |
+| 9 | Peran pengirim/penerima, kesamaan nama pesan, dan urutan tunggu diperjelas pada instruksi proyek. |
+| 11 | Siswa mendapat cara membuat bug latihan aman pada salinan proyek jika guru belum menyediakan proyek rusak; catatan debugging mencakup langkah, hasil, perubahan, dan uji ulang. |
+| 12 | Perancangan difokuskan pada satu tujuan yang terukur; isi dokumen satu halaman dan kriteria dapat diuji diperjelas. |
+| 15 | Ketidaksesuaian jumlah perbaikan diselesaikan: satu perbaikan utama wajib, temuan kedua menjadi bonus. |
+| 16 | Kriteria proyek akhir dibuat lebih terukur dan mengakomodasi game maupun cerita interaktif, termasuk pengujian dua respons/akhir berbeda. |
+
+Verifikasi: seluruh tujuh topik tetap memiliki 12 learning nodes dan 5 soal Quiz; node IDs/order dan Quiz `answer_index` tidak berubah. Backup tujuh baris tersedia. Tidak ada perubahan Final Boss, progres siswa, Quiz attempts, gate, aturan evaluasi, Auth/MPIN, backend, atau Production.
