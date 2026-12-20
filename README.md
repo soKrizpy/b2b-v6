@@ -223,3 +223,11 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - No module/topic records, IDs, assignments, enrollments, student progress, runtime quizzes, Final Boss data, or database changes are included.
 - The future module is intended to reuse the shared Lesson Engine structure and approved Student Lesson styling while retaining distinct Intermediate content.
 - Content authoring, Scratch-editor verification, and learner validation remain draft work. Runtime integration/activation and Production release require separate approval.
+
+
+## 2026-12-20 — Student Lesson explanations always visible
+- Removed the “Baca penjelasan tambahan” disclosure from the shared Student Lesson Workspace.
+- Every paragraph in a lesson node's main content and its explanation is now rendered directly in the same guided slide sequence. No lesson explanation is hidden behind an expand/collapse control.
+- The existing “💡 INGAT!” callout remains visually distinct but is part of the same reading sequence; slide order, navigation, progress persistence, curriculum content, and workflow stages are unchanged.
+- Shared UI change applies to Scratch Beginner module 29 and any future module using the same Workspace.
+- Existing runtime lesson records do not currently provide a structured illustration/image field. Do not insert unrelated or decorative stock images as substitutes; topic-specific visuals need to be authored and mapped to the corresponding concept before they are displayed.
