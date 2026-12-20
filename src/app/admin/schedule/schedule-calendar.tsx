@@ -113,7 +113,6 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
           </button>;
         })}
       </div>
-      <p className="admin-operations-note">Pilih tanggal untuk melihat kelas. Sesi yang sudah memiliki presensi atau sudah selesai tidak dapat diubah atau dihapus.</p>
     </section>
     {formOpen ? <section className="admin-schedule-form-card">
       <div className="admin-schedule-section-heading"><div><p className="mpin-eyebrow">{editing ? "EDIT JADWAL" : "JADWAL BARU"}</p><h2>{editing ? "Perbarui jadwal" : "Tambah jadwal kelas"}</h2></div><button type="button" className="mpin-button mpin-button-secondary" onClick={() => setFormOpen(false)}>Tutup</button></div>
