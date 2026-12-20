@@ -958,4 +958,4 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Node pengantar, refleksi tertulis, perencanaan di kertas, dan rangkuman tetap tanpa kode jika memang tidak meminta penyusunan blok.
 - Contoh kode adalah starter/reference, bukan klaim bahwa proyek sudah diuji di Scratch Editor. Validasi eksekusi dan child-testing masih merupakan pekerjaan terpisah.
 
-- Verifikasi akhir: 123/192 node memiliki panel kode/contoh; 14/16 Misi Bonus coding memiliki starter code. Pengecualian hanya Topik 12 (rancangan game di kertas) dan Topik 15 (playtesting). Dua puluh tiga node praktik tanpa kode adalah refleksi, perencanaan, atau kegiatan pengujian—bukan latihan menyusun blok.
+- Verifikasi akhir: 123/192 node memiliki panel kode/contoh; 14/16 Misi Bonus coding memiliki starter code. Pengecualian hanya Topik 12 (rancangan game di kertas) dan Topik 15 (playtesting). Dua puluh tiga node praktik tanpa kode adalah ingatan tertulis/refleksi, perencanaan, atau kegiatan pengujian—bukan latihan menyusun blok.
