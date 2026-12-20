@@ -842,5 +842,5 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Record the read-only audit of all 16 active Scratch Beginner topics (module 29) in `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`.
 - Use the external Lesson Engine reference only for instructional structure and teaching technique. Existing b2b-v6 topic titles, order, projects, IDs, and curriculum scope remain authoritative.
 - The audit identifies content/code accuracy gaps and defines acceptance criteria; it does not authorize runtime data edits. Preserve all learning nodes, quiz keys, Quiz attempts, Final Boss, student progress, and evaluation rules.
-- Topic 13 requires an explicit owner decision about stopping the timer on Nyawa-based Game Over and whether Nyawa is constrained to zero before changing its code or instructions.
+- Topic 13 requires an explicit owner decision about stopping the timer on Nyawa-based Game Over. The owner has previously accepted negative Nyawa values as a debugging exercise; do not treat that behavior as a defect by default or silently impose a zero floor.
 - No database, backend, Auth/MPIN, or Production changes are included in this decision.
