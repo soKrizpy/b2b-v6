@@ -6862,3 +6862,55 @@ html[data-theme][data-mode="light"] .admin-overview-agenda .admin-operations-sec
   box-shadow:none !important;
   color:var(--text-primary) !important;
 }
+
+
+/* Admin schedule calendar — calm semantic accents for Light and Dark Mode. */
+.admin-content .admin-schedule-workspace {
+  --schedule-accent:#1677E8; --schedule-accent-soft:#E8F1FF; --schedule-accent-border:#93C5FD;
+  --schedule-teal:#0F766E; --schedule-teal-soft:#CCFBF1;
+  --schedule-amber:#92400E; --schedule-amber-soft:#FEF3C7;
+  --schedule-coral:#B91C1C; --schedule-coral-soft:#FEE2E2;
+  --schedule-neutral:#64748B; --schedule-neutral-soft:#F1F5F9;
+}
+html[data-mode="dark"] .admin-content .admin-schedule-workspace {
+  --schedule-accent:#A78BFA; --schedule-accent-soft:rgba(167,139,250,.16); --schedule-accent-border:#8B70D8;
+  --schedule-teal:#2DD4BF; --schedule-teal-soft:rgba(45,212,191,.13);
+  --schedule-amber:#FBBF24; --schedule-amber-soft:rgba(251,191,36,.13);
+  --schedule-coral:#FB7185; --schedule-coral-soft:rgba(251,113,133,.13);
+  --schedule-neutral:#C2B8D6; --schedule-neutral-soft:rgba(194,184,214,.10);
+}
+.admin-content .admin-schedule-calendar { background:var(--theme-card); border-color:var(--theme-border); }
+.admin-content .admin-schedule-weekday { color:var(--theme-muted); }
+.admin-content .admin-schedule-day {
+  border-color:var(--theme-border); background:var(--theme-surface); color:var(--theme-ink);
+  transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease;
+}
+.admin-content .admin-schedule-day:hover { border-color:var(--schedule-accent-border); background:var(--schedule-accent-soft); }
+.admin-content .admin-schedule-day.is-today { border-color:var(--schedule-accent); box-shadow:inset 0 0 0 1px var(--schedule-accent); }
+.admin-content .admin-schedule-day.is-selected,
+.admin-content .admin-schedule-day.is-selected.is-today {
+  border:2px solid var(--schedule-accent); padding:9px; background:var(--schedule-accent-soft);
+  color:var(--schedule-accent); box-shadow:inset 0 0 0 1px var(--schedule-accent);
+}
+.admin-content .admin-schedule-day.is-outside { background:var(--theme-surface); color:var(--theme-muted); opacity:.58; }
+.admin-content .admin-schedule-day small {
+  display:inline-flex; align-items:center; min-height:22px; padding:2px 7px; border-radius:999px;
+  background:var(--schedule-teal-soft); color:var(--schedule-teal); font-size:11px; font-weight:800;
+}
+.admin-content .admin-schedule-event { border-color:var(--theme-border); border-left:3px solid var(--schedule-neutral); background:var(--theme-card); }
+.admin-content .admin-schedule-event:has(.admin-schedule-status.is-scheduled) { border-left-color:var(--schedule-teal); }
+.admin-content .admin-schedule-event:has(.admin-schedule-status.is-overdue) { border-left-color:var(--schedule-amber); }
+.admin-content .admin-schedule-event:has(.admin-schedule-status.is-cancelled) { border-left-color:var(--schedule-coral); }
+.admin-content .admin-schedule-event-time { color:var(--schedule-accent); }
+.admin-content .admin-schedule-status {
+  display:inline-flex; align-items:center; width:max-content; min-height:26px; padding:3px 9px;
+  border:1px solid transparent; border-radius:999px; font-size:12px; font-weight:800;
+}
+.admin-content .admin-schedule-status.is-scheduled { color:var(--schedule-teal); background:var(--schedule-teal-soft); }
+.admin-content .admin-schedule-status.is-overdue { color:var(--schedule-amber); background:var(--schedule-amber-soft); }
+.admin-content .admin-schedule-status.is-cancelled { color:var(--schedule-coral); background:var(--schedule-coral-soft); }
+.admin-content .admin-schedule-status.is-completed,
+.admin-content .admin-schedule-status.is-neutral { color:var(--schedule-neutral); background:var(--schedule-neutral-soft); }
+.admin-content .admin-schedule-workspace button:focus-visible,
+.admin-content .admin-schedule-workspace input:focus-visible,
+.admin-content .admin-schedule-workspace select:focus-visible { outline:3px solid var(--schedule-accent); outline-offset:2px; }
