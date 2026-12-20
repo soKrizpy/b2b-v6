@@ -323,6 +323,8 @@ describe("Fase 3 student learning flow", () => {
     }));
 
     expect(html).toContain("Blok gerak membuat sprite berpindah.");
+    expect(html).not.toContain("Contoh kode praktik");
+
     expect(html).not.toContain("Coba Gerakkan Sprite");
     expect(html).not.toContain("Tarik blok gerak ke area kode lalu jalankan.");
     expect(html).not.toContain("Contoh Blok");
@@ -333,6 +335,25 @@ describe("Fase 3 student learning flow", () => {
     expect(html).not.toContain("Refleksi Sebelum Cek");
     expect(html).not.toContain("Konten refleksi lama tidak boleh muncul.");
     expect(html.match(/aria-label="Refleksi: Opsional"/g) ?? []).toHaveLength(1);
+  });
+
+  it("renders code examples for lesson and practice nodes, not only code-type nodes", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 153, module_id: 29, module_title: "Scratch Beginner", title: "Operator, Perbandingan, dan Angka Acak", description: null, order_index: 7, engine_topic_id: "scratch-foundation-08" },
+      content: {
+        learningPath: [
+          { id: "comparison", type: "lesson", title: "Operator Perbandingan", content: "Bandingkan nilai Skor.", code: "<(Skor) > (5)>" },
+          { id: "test-values", type: "practice", title: "Uji Acak", content: "Coba Skor 4, 5, dan 6.", code: "Skor 4 → Terus kumpulkan!\\nSkor 5 → Terus kumpulkan!\\nSkor 6 → Hebat!" },
+        ],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+    expect(html).toContain("Salin kode");
+    expect(html).toContain("&lt;(Skor) &gt; (5)&gt;");
+    expect(html).toContain("Skor 4");
+    expect(html).toContain("Skor 6");
   });
 
   it("shows optional Reflection after Cek Pemahaman without adding a workflow completion requirement", () => {
