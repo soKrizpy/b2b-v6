@@ -9,6 +9,7 @@ const emptyDraft = (date: string): Draft => ({ title: "", date, time: "09:00", d
 const dateKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
 const timeLabel = (iso: string) => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 const monthLabel = (month: string) => new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(month + "-01T00:00:00Z"));
+const statusTone = (status: string | null) => status === "scheduled" ? "is-scheduled" : status === "selesai" ? "is-completed" : status === "terlewat" ? "is-overdue" : status === "cancelled" ? "is-cancelled" : "is-neutral";
 const statusLabel = (status: string | null) => status === "scheduled" ? "Terjadwal" : status === "selesai" ? "Selesai" : status === "terlewat" ? "Terlewat" : status === "cancelled" ? "Dibatalkan" : status ?? "—";
 const makeLocalDateTime = (date: string, time: string) => new Date(date + "T" + time + ":00+07:00").toISOString();
 
@@ -142,7 +143,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
       ) : null}
       {selectedEvents.length ? <div className="admin-schedule-event-list">{selectedEvents.map(item => <article className="admin-schedule-event" key={item.id}>
         <div className="admin-schedule-event-time"><strong>{timeLabel(item.meetingDate)}</strong><small>{item.durationMinutes} menit</small></div>
-        <div className="admin-schedule-event-details"><h3>{item.title}</h3><p>Tutor: {item.tutorName}</p><p>Siswa: {item.studentNames.join(", ") || "Belum ada siswa"}</p><span className="admin-operations-live">{statusLabel(item.status)}</span></div>
+        <div className="admin-schedule-event-details"><h3>{item.title}</h3><p>Tutor: {item.tutorName}</p><p>Siswa: {item.studentNames.join(", ") || "Belum ada siswa"}</p><span className={"admin-schedule-status " + statusTone(item.status)}>{statusLabel(item.status)}</span></div>
         {item.status === "scheduled" && !item.hasAttendance ? <div className="admin-schedule-event-actions"><button type="button" className="mpin-button mpin-button-secondary" onClick={() => startEdit(item)} disabled={busy}>Edit</button><button type="button" className="mpin-button mpin-button-secondary" onClick={() => { setError(""); setNotice(""); setPendingRemove(item); }} disabled={busy}>Hapus</button></div> : <small className="admin-operations-note">Terkunci · data sesi dipertahankan</small>}
       </article>)}</div> : <div className="admin-operations-empty">Tidak ada kelas pada tanggal ini.</div>}
     </section>
