@@ -7150,3 +7150,118 @@ html[data-mode="dark"] .admin-content .admin-schedule-day-panel .admin-operation
     grid-row: auto;
   }
 }
+
+
+/* Admin schedule cards: clear title/status, time, people, then direct actions. */
+.admin-content .admin-schedule-day-panel .admin-schedule-event {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+  padding:14px;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-heading {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-title { min-width:0; }
+.admin-content .admin-schedule-day-panel .admin-schedule-event-title h3 {
+  margin:0;
+  color:var(--theme-ink);
+  font-size:15px;
+  font-weight:800;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-heading .admin-schedule-status {
+  flex:0 0 auto;
+  margin:0;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-time {
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  padding:9px 11px;
+  border-radius:10px;
+  background:var(--schedule-accent-soft);
+  color:var(--schedule-accent);
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-time strong { font-size:19px; line-height:1.1; }
+.admin-content .admin-schedule-day-panel .admin-schedule-event-time small {
+  color:var(--schedule-accent);
+  font-size:12px;
+  font-weight:650;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-people {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:9px;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-person {
+  min-width:0;
+  padding:9px 10px;
+  border:1px solid var(--theme-border);
+  border-radius:10px;
+  background:color-mix(in srgb,var(--theme-card) 88%,var(--schedule-accent-soft));
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-person-label {
+  display:block;
+  margin-bottom:4px;
+  color:var(--schedule-accent);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.09em;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-person p {
+  margin:0;
+  color:var(--theme-ink);
+  font-size:12px;
+  font-weight:650;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-tutor .admin-schedule-person-label { color:var(--schedule-teal); }
+.admin-content .admin-schedule-day-panel .admin-schedule-event-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  padding-top:2px;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-actions .mpin-button {
+  min-height:42px;
+  justify-content:center;
+  border-radius:10px;
+  font-weight:750;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-edit {
+  border-color:color-mix(in srgb,var(--schedule-accent) 42%,var(--theme-border));
+  background:var(--schedule-accent-soft);
+  color:var(--schedule-accent);
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-edit:hover:not(:disabled) {
+  border-color:var(--schedule-accent);
+  background:color-mix(in srgb,var(--schedule-accent) 16%,var(--theme-card));
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-delete {
+  border-color:color-mix(in srgb,var(--schedule-coral) 38%,var(--theme-border));
+  background:var(--schedule-coral-soft);
+  color:var(--schedule-coral);
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-delete:hover:not(:disabled) {
+  border-color:var(--schedule-coral);
+  background:color-mix(in srgb,var(--schedule-coral) 16%,var(--theme-card));
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event > .admin-operations-note {
+  margin:0;
+  padding:8px 10px;
+  border-radius:9px;
+  background:var(--schedule-neutral-soft);
+  color:var(--schedule-neutral);
+  font-size:11px;
+}
+@media(max-width:420px) {
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-people { grid-template-columns:minmax(0,1fr); }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-actions .mpin-button { min-height:44px; }
+}
