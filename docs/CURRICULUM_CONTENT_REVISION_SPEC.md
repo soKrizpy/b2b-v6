@@ -1,7 +1,7 @@
 # Scratch Beginner — Spesifikasi Audit dan Revisi Konten
 
 Tanggal: 2026-12-20  
-Status: **Audit selesai; revisi prioritas P0 Topik 4–7 diterapkan ke runtime module 29 pada 2026-12-20**  
+Status: **Audit selesai; revisi prioritas P0 Topik 4–7 dan P1 Topik 3, 8, 10, 14 diterapkan ke runtime module 29 pada 2026-12-20**  
 Target: branch `preview`  
 Sumber kebenaran: Supabase module `29`, 16 topik Scratch Beginner yang sedang aktif.
 
@@ -171,3 +171,16 @@ Tidak semua topik harus dipaksa memiliki kode Scratch lengkap. Topik desain, deb
 | 7 | Skrip penghitungan ditempatkan pada sprite Bintang. Setelah menambah satu poin, Bintang menunggu sampai tidak menyentuh Pemain sebelum berpindah ke posisi acak. Reset Skor dilakukan sekali pada sprite Pemain; skrip Bintang menghitung satu poin per kontak dan menunggu sampai Pemain terpisah sebelum berpindah. Project brief, challenge, praktik, pengujian, troubleshooting, review, dan penjelasan Quiz diselaraskan. |
 
 Topik 13 tetap ditahan. Perubahan pada topik lain yang berstatus P1/P2 belum diterapkan.
+
+## 8. Status revisi P1 — diterapkan 2026-12-20
+
+Backup sebelum perubahan: `backup_m29_20261218.topic_p1_20261220_before` (4 baris: topic IDs 148, 153, 155, 192).
+
+| Topik | Perubahan runtime |
+|---|---|
+| 3 | Memperjelas bahwa dua pemicu utama harus menjadi dua skrip terpisah. Tombol panah kanan dijelaskan sebagai latihan pemicu tambahan, bukan pengganti struktur proyek utama. Langkah praktik, pengujian, dan troubleshooting diselaraskan. |
+| 8 | Menjelaskan secara eksplisit bahwa `Skor > 5` berarti 0–5 masuk cabang kalau tidak dan 6+ masuk cabang Hebat. Praktik menguji nilai 4, 5, dan 6. |
+| 10 | Sprite sumber disembunyikan; setiap klon menjalankan tampilkan, bergerak, lalu menghapus dirinya. Praktik uji membedakan sprite asli dari klon dan memeriksa klon yang tertinggal. |
+| 14 | Menambahkan skrip reset Level ke 1 saat bendera hijau, menjelaskan ambang Skor 5, dan menambahkan jeda sampai pemain terpisah agar sentuhan tidak diproses berulang tanpa henti. Pengujian mencakup reset, skor 4/5, dan pesan Level2 satu kali. |
+
+Verifikasi setelah perubahan: keempat topik tetap memiliki 12 learning nodes dan 5 soal Quiz. Node IDs/order dan Quiz `answer_index` tetap sama. Backup sebelum perubahan tersedia. Tidak ada perubahan Final Boss, progres siswa, Quiz attempts, gate, aturan evaluasi, Auth/MPIN, backend, atau Production.
