@@ -538,3 +538,8 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Final DB coverage after the concept-node pass: 16 topics × 12 nodes = 192; 123 nodes have an instructional code/example panel. Per-topic node counts in curriculum order: 8,9,9,9,9,9,9,9,9,9,9,1,9,9,1,5. Bonus challenge code exists on 14 topics; the only two without challenge code are Topic 12 (paper-based Game Design) and Topic 15 (Playtesting/Showcase). The remaining 23 practice nodes without code are written recall/reflection, planning, or playtesting tasks rather than block-building tasks.
 - Regression test covers rendering code on both `lesson` and `practice` nodes; shared renderer already supports optional node `code` across node types and challenge `code`.
 - This is a content pass, not proof that every Scratch project has been executed in the Scratch editor or child-tested.
+
+## 2026-12-20 — Workspace navigation visual alignment
+- Admin, Tutor, and Student now share the Admin navigation visual language on desktop and mobile: matching item geometry, icon tiles, label hierarchy, active/hover/focus states, and bottom-bar treatment.
+- Role-specific labels, destinations, route matching, permissions, and logout actions are unchanged.
+- CSS-only in `src/app/globals.css`; verify the three authenticated workspaces at 1280px and 390px in both Light and Dark Mode before visual acceptance.
