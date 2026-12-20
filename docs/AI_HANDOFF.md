@@ -386,3 +386,10 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Implemented in `src/app/globals.css` for the Admin monthly calendar controls, including consistent spacing, border, subtle shadow, hover, active, and focus-visible states.
 - Colors follow the active theme tokens: blue in Light Mode and violet in Dark Mode. Existing button order, navigation behavior, and schedule actions are unchanged.
 - Preview-only CSS change; no backend, API, database, Auth/MPIN, or Production changes.
+
+
+## Admin Schedule post-hydration button style correction — 2026-12-20
+
+- Root cause: global theme selectors gated by `html[data-mode]` have greater specificity than the initial schedule button styling. They apply after client hydration and overwrite the approved controls, explaining the brief flash.
+- Added a narrowly scoped, higher-specificity override under the Admin schedule calendar for the four month/action controls. It uses active palette tokens and explicit declarations to preserve the reference styling after hydration in both Light and Dark modes.
+- No interaction, schedule data, route, or other page styles changed.
