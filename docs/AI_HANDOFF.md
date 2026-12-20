@@ -351,3 +351,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - At mobile widths only, the three Admin logout presentation wrappers use `display: contents`, allowing the existing single SessionLogoutButton to participate as grid item six. Desktop/tablet layout and Tutor/Student navigation are unchanged.
 - Logout still uses the existing `/api/session/logout` flow and existing login destination; no session/auth logic was modified.
 - Preview-only UI correction. Confirm visually at 390px after the exact Preview deployment is READY; do not mark mobile acceptance complete before screenshot confirmation.
+
+
+## 2026-12-20 — Admin Schedule palette polish
+
+- On preview, the Admin monthly calendar and daily agenda receive component-scoped Light/Dark semantic accents for today/selection, scheduled, overdue, completed/neutral, and cancelled states.
+- The UI uses labeled status chips and slim semantic event-card edges; calendar date counts use a soft Teal marker.
+- Change is presentation-only. No schedule business logic, API, database, Auth/MPIN, global palette, Production, or deployment configuration is changed.
+- Verification must be recorded against the exact resulting Preview commit; do not infer authenticated visual acceptance from source inspection alone.
