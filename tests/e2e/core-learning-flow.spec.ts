@@ -156,7 +156,10 @@ async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, page
   const originalViewport = page.viewportSize();
   const viewports = [
     { width: 1280, height: 900, label: "desktop-1280" },
+    { width: 1024, height: 900, label: "desktop-1024" },
+    { width: 768, height: 900, label: "tablet-768" },
     { width: 390, height: 844, label: "mobile-390" },
+    { width: 360, height: 800, label: "mobile-360" },
   ];
 
   for (const viewport of viewports) {
@@ -267,6 +270,10 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
   );
 
   test("alur belajar Joni, Tutor, dan Admin berjalan end-to-end serta menyimpan screenshot responsif", async ({ page }, testInfo) => {
+    // This authenticated cross-role scenario includes many page transitions and responsive captures.
+    // Give this scenario headroom without increasing the timeout for unrelated tests.
+    test.setTimeout(120_000);
+
     // Lindungi akun/data Production: E2E_BASE_URL tidak boleh menunjuk domain Production.
     if (E2E_BASE_URL) {
       expect(new URL(E2E_BASE_URL).hostname.toLowerCase()).not.toBe("bits2bytes.vercel.app");
@@ -536,7 +543,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     const tutorNoteField = page.getByLabel(/Catatan Tutor/i);
     // Selalu tulis marker unik/deterministik agar draft lama dari run sebelumnya
     // tidak membuat assertion Parent Hub membandingkan catatan yang salah.
-    const e2eTutorNote = "Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi. (Uji E2E Joni)";
+    const e2eTutorNote = `Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi. (Uji E2E Joni ${Date.now()})`;
     await tutorNoteField.fill(e2eTutorNote);
 
     await page.getByRole("button", { name: "Simpan Draf" }).click();
@@ -598,7 +605,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.goto("/student/parent-hub");
     await expect(page.getByRole("heading", { name: "Laporan Sesi Tutor" })).toBeVisible();
     const tutorReportRegion = page.getByRole("region", { name: "Laporan Sesi Tutor" });
-    await expect(tutorReportRegion.getByText(/Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi\./)).toBeVisible();
+    const latestTutorReport = tutorReportRegion.locator(".parent-hub-report").first();
+    await expect(latestTutorReport.getByText(e2eTutorNote, { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Perkembangan Belajar" })).toBeVisible();
     const parentProgressFill = page.locator(".parent-hub-progress-track > span").first();
     await expect(parentProgressFill, "Parent Hub progress fill must be lime").toBeVisible();
@@ -628,8 +636,44 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.locator(".admin-topbar .admin-brand")).toBeVisible();
     await expect(page.locator(".admin-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
     await expect(page.locator(".admin-topbar .workspace-topbar-tools .workspace-theme-control")).toBeVisible();
+    const adminMobileSidebar = page.locator(".admin-sidebar");
+    await expect(adminMobileSidebar).toHaveCSS("position", "fixed");
+    await expect(adminMobileSidebar).toHaveCSS("bottom", "0px");
+    await expect(page.locator(".admin-sidebar-nav")).toHaveCSS("display", "grid");
+    const adminMobileColumns = await page.locator(".admin-sidebar-nav").evaluate((element) =>
+      getComputedStyle(element).gridTemplateColumns.split(" ").length,
+    );
+    expect(adminMobileColumns, "Navigasi Admin mobile harus memiliki enam kolom seimbang").toBe(6);
+    await expect(page.locator(".admin-sidebar-nav .workspace-nav-link")).toHaveCount(5);
+    await expect(page.locator(".admin-sidebar-footer .workspace-logout-button")).toHaveCount(1);
+    const adminMobileTargets = await page
+      .locator(".admin-sidebar-nav .workspace-nav-link, .admin-sidebar-footer .workspace-logout-button")
+      .evaluateAll((elements) =>
+        elements.map((element) => {
+          const rect = element.getBoundingClientRect();
+          return { width: rect.width, height: rect.height };
+        }),
+      );
+    expect(adminMobileTargets).toHaveLength(6);
+    expect(adminMobileTargets.every((target) => target.width >= 48 && target.height >= 48)).toBe(true);
+    await expect(page.locator('.admin-sidebar-nav a[href="/admin"]')).toHaveAttribute("aria-current", "page");
+    const mobileInactiveNavBorder = await page.locator('.admin-sidebar-nav .workspace-nav-link:not(.is-active)').first().evaluate((element) => getComputedStyle(element).borderTopColor);
+    expect(mobileInactiveNavBorder, "Link Admin nonaktif di Light Mode tidak memiliki outline").toBe("rgba(0, 0, 0, 0)");
+
+    await page.getByRole("button", { name: /Light mode aktif/ }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "dark");
+    await expect(page.locator(".admin-brand .workspace-brand-logo--dark")).toBeVisible();
+    await expect(page.locator(".admin-brand .workspace-brand-logo--dark")).toHaveAttribute("src", "/logo/b2b-white-128.webp");
+    await page.getByRole("button", { name: /Dark mode aktif/ }).click();
+    await expect(page.locator("html")).toHaveAttribute("data-mode", "light");
+    await expect(page.locator(".admin-brand .workspace-brand-logo--light")).toBeVisible();
+
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(page.locator(".admin-topbar .admin-brand")).toBeVisible();
+    await expect(page.locator(".admin-topbar .admin-brand small")).toHaveCount(0);
+    await expect(page.locator(".admin-topbar .admin-topbar-title")).toHaveText("Ruang Admin");
+    const desktopInactiveNavBorder = await page.locator('.admin-sidebar-nav .workspace-nav-link:not(.is-active)').first().evaluate((element) => getComputedStyle(element).borderTopColor);
+    expect(desktopInactiveNavBorder, "Link Admin nonaktif desktop di Light Mode tidak memiliki outline").toBe("rgba(0, 0, 0, 0)");
     await expect(page.locator(".admin-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
 
     await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();

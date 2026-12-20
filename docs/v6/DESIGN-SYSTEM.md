@@ -157,3 +157,12 @@ Rules:
 - Keep the appearance switcher at the upper-right. Desktop retains the existing decorative learning illustration beside the centered login column; mobile presents the brand and card in one readable vertical flow.
 - Light Mode and Dark Mode both use the green logo asset variant; Dark Mode wordmark text remains light. The Light Mode wordmark letters `bits` and `bytes` are navy (`#142B4F`) and the numeral `2` is lime (`#84CC16`). The login card remains the primary focus with a 24–28px brand-to-card gap.
 - Presentation and regression tests only. Student and Tutor/Admin login forms, role tabs, validation, MPIN/password handling, and authentication behavior are unchanged.
+
+
+## 2026-12-19 — Admin responsive navigation contract
+- Desktop (>1023px): retain the full Admin sidebar with five labeled destinations and a desktop logout control. The manual collapse toggle remains desktop-only.
+- Tablet (761–1023px): retain the compact icon-only sidebar rail.
+- Mobile (<=760px): render a fixed bottom bar with six equal touch targets: five existing Admin destinations plus icon-only Keluar. Each target must be at least 48x48px; labels remain readable, and icons sit above labels.
+- The bottom bar must account for env(safe-area-inset-bottom), and Admin page content must reserve enough bottom padding to remain unobscured.
+- Render exactly one logout control in the DOM across all breakpoints. Keep Tutor and Student responsive navigation unchanged.
+- Admin brand asset: green logo in Light Mode and white logo in Dark Mode.

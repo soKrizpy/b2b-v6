@@ -134,3 +134,17 @@ Pengukuran dijalankan terhadap build produksi lokal (`next build` + `next start`
 - `prefers-reduced-motion: reduce` bypasses the crossfade. Mobile behavior remains unchanged; the desktop-only artwork is not newly exposed on small screens.
 - This is a decode/visual-continuity optimization, not a measured performance claim. No Lighthouse, FPS, or CLS result is asserted without a fresh trace.
 - No new dependency, image asset, endpoint, timer, backend request, Auth/MPIN behavior, or data contract is introduced.
+
+
+### 2026-12-19 — Authenticated cross-role E2E timeout and trace privacy
+
+- The Joni → Admin → Tutor → Joni → Admin scenario reached its final Admin report page but was marked flaky because the suite-wide 60-second timeout was too close to the scenario's observed 51.5-second retry duration.
+- Set a 120-second timeout only on this authenticated scenario. Other tests retain the 60-second suite default; assertions and workflow coverage are unchanged.
+- Isolate this scenario in the `chromium-authenticated` Playwright project with tracing disabled because trace action parameters can retain values passed to `locator.fill()`. Credential-free tests remain in `chromium` with retry tracing. Continue attaching desktop/mobile screenshots and normal failure context for diagnosis.
+- This is test configuration only; no application runtime, business logic, credentials, secrets, database, Supabase, or user data were changed.
+
+
+### 2026-12-19 — Admin fixed mobile navigation
+- Admin mobile navigation uses a CSS-only fixed six-column bottom bar at <=760px; the nav's links participate directly in the sidebar grid, with one shared logout control as item six.
+- The content bottom inset includes the device safe area. No JavaScript, dependency, image request, additional network request, or measured performance claim was added.
+- Unit/source assertions and authenticated E2E cover the six-column geometry, six touch targets, one logout control, active route, and Light/Dark toggle at 390px. The existing responsive screenshot/overflow checks remain in place.

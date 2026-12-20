@@ -1,3 +1,18 @@
+## 2026-12-19 — Admin mobile logout participates in the six-column grid
+- Root cause: the logout button was nested three levels below the Admin navigation grid, so it was not a grid item even though its own CSS matched the intended bottom-navigation appearance.
+- At widths <=760px, flatten only the Admin mobile-action, Admin footer, and SessionLogoutButton layout wrappers with `display: contents`. The existing logout button becomes the sixth grid item without duplicating it or changing its action.
+- Desktop/tablet footer layout, five Admin routes, Tutor/Student navigation, and all session/Auth behavior remain unchanged.
+- Visual acceptance remains pending until the Preview deployment is READY and the 390px screenshot confirms all six items.
+
+---
+
+## 2026-12-19 — Stabilize authenticated Playwright flow and protect trace privacy
+
+- The authenticated Joni–Tutor–Admin E2E scenario was running close to the 60-second suite timeout: its first attempt exceeded the limit, while retry completed in 51.5 seconds and reached the final Admin report route.
+- Apply a 120-second timeout only to this long scenario. Keep the suite-wide timeout and all existing assertions unchanged.
+- Isolate this scenario in a dedicated `chromium-authenticated` Playwright project with tracing disabled because trace action parameters can store values entered with `locator.fill()`. Keep credential-free tests in the normal Chromium project with retry tracing; screenshot attachments and failure context remain available.
+- Test/documentation-only change. No application runtime, backend, API, Supabase/database, Auth/MPIN, credentials/secrets, main, or Production changes.
+
 ## 2026-12-18 — Dark Mode palette consistency
 - A legacy workspace color layer was still applying green-black surfaces, lime primary accents, teal secondary accents, and green success states in Dark Mode.
 - Dark Mode now has one authoritative violet-led override for workspace surfaces, primary/secondary accents, success states, and Lesson Engine Practice accents. Warning remains gold; danger remains red.
@@ -731,3 +746,24 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Respect `prefers-reduced-motion` with a direct swap. Keep the existing pose triggers and login/MPIN/Auth/session behavior unchanged.
 - This is a presentation-only improvement. No new assets, dependencies, endpoints, timers, backend changes, or deployment are included.
 - Verification is not complete until CI and a browser visual check on the resulting Preview commit are recorded.
+
+## 2026-12-19 — Admin sidebar navigation polish
+- Kept the five existing Admin destinations and their route/access behavior unchanged: Beranda, Pengguna, Jadwal, Materi & Proyek, and Operasional.
+- Refined the Admin sidebar's icon/label hierarchy, spacing, active/hover/focus states, and compact mobile presentation using existing palette tokens.
+- Kept desktop collapse behavior and responsive logout placement intact. No routes, permissions, business logic, data, APIs, Auth/MPIN, dependencies, or deployment settings changed.
+- Visual acceptance and exact-commit CI/E2E verification remain pending.
+
+
+## 2026-12-19 — Admin mobile navigation: fixed six-item bottom bar
+- At viewport widths <=760px, Admin uses a fixed bottom navigation with six equal columns: Beranda, Pengguna, Jadwal, Materi & Proyek, Operasional, and icon-only Keluar.
+- Use one logout component across responsive layouts; do not duplicate logout controls in the DOM. Reserve content space for the bar and device safe area.
+- Keep desktop sidebar/collapse and tablet compact rail behavior unchanged. Do not change Tutor or Student navigation.
+- Admin Dark Mode brand mark uses the approved white logo asset; Light Mode uses the green asset.
+- UI-only presentation change. All destinations, access rules, session/logout behavior, and data contracts remain unchanged.
+
+
+## 2026-12-19 — Admin header and Light Mode navigation cleanup
+- Removed the repeated “RUANG ADMIN” subtitle from the Admin brand lockup; the page title “Ruang Admin” remains the single workspace/page descriptor beside the divider.
+- In Light Mode, inactive Admin navigation destinations have no visible outline at all supported viewport widths, matching the clean Dark Mode treatment. The active destination border and keyboard focus-visible indicator remain intact.
+- Added source regression coverage and authenticated Playwright assertions for mobile (390px) and desktop (1280px).
+- Presentation-only on Admin. Routes, role access, Tutor/Student navigation, logout/session behavior, APIs, database, Supabase, Auth/MPIN, secrets, and deployment settings are unchanged.

@@ -271,7 +271,8 @@ describe("Bits2Bytes two-mode palette", () => {
     const tutorShell = readFileSync(join(root, "src/components/tutor-shell.tsx"), "utf8");
     const studentShell = readFileSync(join(root, "src/components/student-shell.tsx"), "utf8");
     expect(loginTabs).toContain('v6-auth-brand-logo--dark" src="/logo/b2b-white-128.webp"');
-    for (const shell of [adminShell, tutorShell, studentShell]) {
+    expect(adminShell).toContain('workspace-brand-logo--dark" src="/logo/b2b-white-128.webp"');
+    for (const shell of [tutorShell, studentShell]) {
       expect(shell).toContain('workspace-brand-logo--dark" src="/logo/b2b-green-128.webp"');
     }
     expect(workspaceCss).toContain("color:#142B4F !important;");
@@ -280,5 +281,27 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(workspaceCss).toContain("color:#667085 !important;");
     expect(workspaceCss).toContain('html[data-theme][data-mode="dark"] :is(input,textarea,select)::placeholder');
     expect(workspaceCss).toContain("color:#9B8FB3 !important;");
+  });
+
+  it("keeps the Admin header concise and removes inactive Light Mode nav outlines", () => {
+    const adminShell = readFileSync(join(root, "src/components/admin-shell.tsx"), "utf8");
+    expect(adminShell).not.toContain("<small>RUANG ADMIN</small>");
+    expect(adminShell).toContain('<strong className="admin-topbar-title">Ruang Admin</strong>');
+    expect(workspaceCss).toContain('html[data-mode="light"] .admin-sidebar-nav .workspace-nav-link:not(.is-active)');
+    expect(workspaceCss).toContain("border-color:transparent !important;");
+    expect(workspaceCss).toContain(".admin-sidebar-nav .workspace-nav-link.is-active");
+    expect(workspaceCss).toContain(".admin-sidebar-nav .workspace-nav-link:focus-visible");
+  });
+  it("keeps Admin mobile navigation fixed at the bottom with six unique touch targets", () => {
+    const adminShell = readFileSync(join(root, "src/components/admin-shell.tsx"), "utf8");
+    expect(adminShell.match(/<SessionLogoutButton\b/g)).toHaveLength(1);
+    expect(adminShell).toContain("mobileAction=");
+    expect(workspaceCss).toContain("@media (max-width:760px) {\n  .admin-shell { display:block; min-height:100vh; }");
+    expect(workspaceCss).toContain("position:fixed;\n    inset:auto 0 0;");
+    expect(workspaceCss).toContain("grid-template-columns:repeat(6,minmax(0,1fr));");
+    expect(workspaceCss).toContain("display:grid !important;\n    grid-template-columns:repeat(6,minmax(0,1fr));");
+    expect(workspaceCss).toContain("min-height:64px;");
+    expect(workspaceCss).toContain("env(safe-area-inset-bottom, 0px)");
+    expect(workspaceCss).toContain("padding-bottom:calc(112px + env(safe-area-inset-bottom, 0px)) !important;");
   });
 });

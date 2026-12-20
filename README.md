@@ -165,3 +165,24 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - `typing.webp` and `cover-eyes.webp` are triggered by deliberate keyboard input in the identity and password/MPIN fields, respectively; eye hold continues to use `peek.webp`.
 - This is presentation-only. Login values, form submission, password visibility, authentication, and session behavior are unchanged.
 - No new dependencies, images, network requests, timers, or background work are introduced.
+
+
+### Authenticated Playwright safeguards
+
+- Keep long cross-role scenarios on a test-specific timeout; do not raise the timeout for the entire suite to accommodate one flow.
+- Run credential-bearing scenarios in a dedicated Playwright project with tracing disabled; trace action parameters can contain values entered with `locator.fill()`. Keep responsive screenshots and failure context as the diagnostic artifacts for those flows. Public/credential-free tests retain the retry trace.
+
+
+## 2026-12-19 — Admin mobile navigation correction
+- Admin navigation at viewport widths up to 760px is a fixed six-column bottom bar: five existing destinations plus one Keluar control. The desktop sidebar and its collapse behavior remain unchanged.
+- The single SessionLogoutButton is shared across desktop and mobile layouts; it is no longer duplicated in the DOM. Mobile content reserves bottom space including the device safe area.
+- Admin mobile labels remain visible with compact readable type and icon-above-label layout. Touch targets are at least 48px in both dimensions.
+- Admin Dark Mode uses the approved white logo asset; Light Mode keeps the green asset. Tutor and Student navigation/branding are unchanged.
+- UI-only. Routes, role permissions, logout/session behavior, data, APIs, Auth/MPIN, Supabase, dependencies, and deployment settings are unchanged.
+
+
+## 2026-12-19 — Admin header and Light Mode navigation cleanup
+- Removed the repeated “RUANG ADMIN” subtitle from the Admin brand lockup; the page title “Ruang Admin” remains the single workspace/page descriptor beside the divider.
+- In Light Mode, inactive Admin navigation destinations have no visible outline at all supported viewport widths, matching the clean Dark Mode treatment. The active destination border and keyboard focus-visible indicator remain intact.
+- Added source regression coverage and authenticated Playwright assertions for mobile (390px) and desktop (1280px).
+- Presentation-only on Admin. Routes, role access, Tutor/Student navigation, logout/session behavior, APIs, database, Supabase, Auth/MPIN, secrets, and deployment settings are unchanged.

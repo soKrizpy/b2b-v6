@@ -22,8 +22,16 @@ export default defineConfig({
   },
   projects: [
     {
+      // Public/credential-free tests keep the default retry trace for diagnosis.
       name: "chromium",
+      grepInvert: /alur belajar Joni, Tutor, dan Admin/,
       use: { ...devices["Desktop Chrome"] },
+    },
+    {
+      // The authenticated flow enters real E2E credentials; never persist its trace.
+      name: "chromium-authenticated",
+      grep: /alur belajar Joni, Tutor, dan Admin/,
+      use: { ...devices["Desktop Chrome"], trace: "off" },
     },
   ],
   webServer: useExternalServer

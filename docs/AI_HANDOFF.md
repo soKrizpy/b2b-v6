@@ -314,3 +314,40 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Pose triggers and all login/credential/MPIN/Auth/session/role behavior remain unchanged.
 - Relevant files: `src/app/login-tabs.tsx`, `src/app/globals.css`, `src/app/login-tabs.test.ts` and `docs/qa/LOGIN_MASCOT_VERIFICATION.md`.
 - Exact-commit CI and browser visual verification must be checked before considering this polish complete. No deployment or merge is authorized by this handoff.
+
+## 2026-12-19 — Admin sidebar navigation polish
+- Kept the five existing Admin destinations and their route/access behavior unchanged: Beranda, Pengguna, Jadwal, Materi & Proyek, and Operasional.
+- Refined the Admin sidebar's icon/label hierarchy, spacing, active/hover/focus states, and compact mobile presentation using existing palette tokens.
+- Kept desktop collapse behavior and responsive logout placement intact. No routes, permissions, business logic, data, APIs, Auth/MPIN, dependencies, or deployment settings changed.
+- Visual acceptance and exact-commit CI/E2E verification remain pending.
+
+
+## 2026-12-19 — Authenticated E2E stability and trace privacy
+
+- Audit of CI run 50490778566 found the long Joni–Tutor–Admin authenticated scenario reached the final Admin monthly report page; the first attempt exceeded the suite-wide 60-second timeout, while retry completed in 51.5 seconds. No failing application assertion or broken selector was identified.
+- The scenario now has a local 120-second timeout; all assertions, role transitions, responsive screenshots, and data-safety checks remain intact.
+- The scenario is isolated in the `chromium-authenticated` Playwright project with tracing disabled because trace action parameters may capture values supplied to `locator.fill()`. Public/credential-free tests remain in `chromium` with retry tracing. Screenshot attachments and standard failure context remain enabled.
+- An older artifact from run 50490778566 may still contain the pre-fix trace. Remove that artifact from GitHub Actions; rotate the dedicated E2E test credentials if they are reused outside this isolated test environment. No credentials were changed by this commit.
+- Preview only. No application runtime, backend, API, Supabase, database, Auth/MPIN implementation, secrets, main, or Production changes.
+
+
+## 2026-12-19 — Admin mobile bottom navigation correction
+- Replaced the ineffective flex/grid combination with a true six-column fixed bottom bar at widths <=760px. Five existing Admin routes remain unchanged; the sixth item is Keluar.
+- Removed the duplicate mobile logout instance. One SessionLogoutButton is used in the desktop footer and positioned as the sixth mobile grid item through CSS.
+- Mobile content reserves bottom padding including env(safe-area-inset-bottom); all six touch targets are at least 48px high and wide.
+- Admin Dark Mode logo now uses /logo/b2b-white-128.webp; Light Mode remains /logo/b2b-green-128.webp. Tutor and Student shells are untouched.
+- Added unit/source regression assertions and authenticated Playwright assertions for six-column layout, target dimensions, single logout, active route, and Light/Dark toggle.
+- Preview only. No route/access, logout/session, business logic, backend/API, database/Supabase, Auth/MPIN, secrets, dependencies, main, or Production changes. Exact-commit CI and browser visual review remain pending.
+
+
+## 2026-12-19 — Admin header and Light Mode navigation cleanup
+- Removed the repeated “RUANG ADMIN” subtitle from the Admin brand lockup; the page title “Ruang Admin” remains the single workspace/page descriptor beside the divider.
+- In Light Mode, inactive Admin navigation destinations have no visible outline at all supported viewport widths, matching the clean Dark Mode treatment. The active destination border and keyboard focus-visible indicator remain intact.
+- Added source regression coverage and authenticated Playwright assertions for mobile (390px) and desktop (1280px).
+- Presentation-only on Admin. Routes, role access, Tutor/Student navigation, logout/session behavior, APIs, database, Supabase, Auth/MPIN, secrets, and deployment settings are unchanged.
+
+## 2026-12-19 — Admin mobile logout grid-item correction
+- Root cause of the missing sixth item: the five route links were direct children of the six-column Admin nav grid, while Keluar remained nested inside three layout wrappers. Styling the nested button could not make it participate as a grid item.
+- At mobile widths only, the three Admin logout presentation wrappers use `display: contents`, allowing the existing single SessionLogoutButton to participate as grid item six. Desktop/tablet layout and Tutor/Student navigation are unchanged.
+- Logout still uses the existing `/api/session/logout` flow and existing login destination; no session/auth logic was modified.
+- Preview-only UI correction. Confirm visually at 390px after the exact Preview deployment is READY; do not mark mobile acceptance complete before screenshot confirmation.
