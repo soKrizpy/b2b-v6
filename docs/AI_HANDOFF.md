@@ -521,3 +521,10 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Scratch Beginner Topic 8 (topic row ID 153; module 29) “Bintang di Tempat Acak” has been updated in `topics.lesson_content.challenge[0]` with a full Scratch starter script.
 - The example checks `Skor > 5`, gives different responses, then moves Bintang to safe random coordinates. The instructions explicitly ask students to test 4, 5, and 6.
 - Scope: UI rendering support + the single requested Topic 8 bonus content. No auth, MPIN, schema, migration, lesson progress, quiz, or submission logic changed.
+
+
+## 2026-12-20 — Topic 8 complete learning-node code pass
+- Read the full `topics.lesson_content.learningPath` for database topic ID 153 (Module 29) and audited the sequence from node 1 through node 12.
+- Added optional `code` examples to nodes 2–4 and 6–10. Node 5 already contained a complete script. Nodes 1 (overview), 11 (written reflection), and 12 (summary) intentionally remain without code because they do not ask students to assemble or test blocks.
+- “Uji Acak” now shows the score comparison and expected outputs: 4 and 5 lead to “Terus kumpulkan!”, 6 leads to “Hebat!”.
+- UI code panel supports all node types, not only `type: code`; regression test covers lesson and practice nodes.
