@@ -444,6 +444,7 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 
 
 ## 2026-12-20 — Scratch Beginner P3 content corrections (module 29)
+- Implementasi memakai blok Scratch `Nyawa < 1` untuk kondisi nol atau negatif karena Scratch tidak menyediakan operator `<=`; secara matematis ini setara dengan `Nyawa <= 0` untuk nilai bilangan bulat.
 - Owner decision: stop the countdown when Nyawa reaches 0 or below. Game Over triggers when Waktu = 0 OR Nyawa <= 0.
 - Negative Nyawa values remain allowed for debugging practice; do not clamp them to zero.
 - Timer checks Waktu > 0 AND Nyawa > 0, waits one second, then checks both conditions again before decrementing Waktu. Game Over is guarded by Berakhir so its message appears once.
