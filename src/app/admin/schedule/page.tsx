@@ -15,5 +15,5 @@ export default async function AdminSchedulePage({searchParams}:{searchParams:Pro
  const selectedDay=requestedDay===null?(today.startsWith(month)?Number(today.slice(-2)):1):Math.min(Math.max(requestedDay,1),lastDay);
  const initialSelectedDate=month+"-"+String(selectedDay).padStart(2,"0");
  const data=await getAdminScheduleCalendar(month);
- return <main className="page admin-operations"><header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · RUANG ADMIN</p><h1>Jadwal</h1></div></header><ScheduleCalendar month={month} initialSelectedDate={initialSelectedDate} initialEditId={params.edit} {...data}/></main>;
+ return <main className="page admin-operations"><header className="admin-operations-header"><div><h1>Jadwal</h1></div></header><ScheduleCalendar month={month} initialSelectedDate={initialSelectedDate} initialEditId={params.edit} {...data}/></main>;
 }
