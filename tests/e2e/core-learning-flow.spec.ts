@@ -156,7 +156,10 @@ async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, page
   const originalViewport = page.viewportSize();
   const viewports = [
     { width: 1280, height: 900, label: "desktop-1280" },
+    { width: 1024, height: 900, label: "desktop-1024" },
+    { width: 768, height: 900, label: "tablet-768" },
     { width: 390, height: 844, label: "mobile-390" },
+    { width: 360, height: 800, label: "mobile-360" },
   ];
 
   for (const viewport of viewports) {
