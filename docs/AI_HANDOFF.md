@@ -433,3 +433,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Topic 3 clarifies separate event scripts; Topic 8 explicitly explains the `> 5` boundary using 4/5/6; Topic 10 hides the source sprite and shows each clone before its behavior; Topic 14 resets Level to 1 and clarifies the minimum score threshold and one-time Level2 transition.
 - Before-state copy: `backup_m29_20261218.topic_p1_20261220_before` (topic IDs 148, 153, 155, 192). Verification confirms 12 nodes and 5 Quiz questions per topic, unchanged node IDs/order and unchanged Quiz answer indices.
 - No Final Boss, student progress, Quiz attempts, gate/evaluation rules, schema/migrations, application source, Auth/MPIN, backend, or Production changes. Topic 13 remains untouched pending the timer/Game Over decision.
+
+
+## Scratch Beginner P2 runtime revisions — 2026-12-20
+
+- Applied content-only revisions to module 29 topics 1, 2, 9, 11, 12, 15, and 16; details are in `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`.
+- Changes clarify beginner project instructions, coordinate examples, event/message roles, safe bug reproduction on a copy, one measurable game-design goal, a consistent playtesting repair requirement, and final-project criteria for games or interactive stories.
+- Before-state backup: `backup_m29_20261218.topic_p2_20261220_before` (topic IDs 146, 147, 154, 156, 190, 193, 157). Verification confirms 12 nodes and 5 Quiz questions per topic, unchanged node IDs/order and Quiz answer indices.
+- No Final Boss, student progress, Quiz attempts, gate/evaluation rules, schema/migrations, application source, Auth/MPIN, backend, or Production changes. Topic 13 remains untouched pending the timer/Game Over decision.
