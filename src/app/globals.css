@@ -6999,3 +6999,13 @@ html[data-mode="dark"] .admin-content .admin-schedule-day.is-selected {
   .admin-content .admin-schedule-day { transition:none; }
   .admin-content .admin-schedule-day.has-events:hover { transform:none; }
 }
+
+
+/* Fix: keep dates without classes readable in both theme modes. */
+.admin-content .admin-schedule-day:not(.has-events):not(.is-selected):not(.is-today):not(.is-outside) > span {
+  color:var(--theme-ink,#172033) !important;
+  font-weight:600;
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day:not(.has-events):not(.is-selected):not(.is-today):not(.is-outside) > span {
+  color:var(--theme-ink,#F3EEFF) !important;
+}
