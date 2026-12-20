@@ -168,6 +168,6 @@ Tidak semua topik harus dipaksa memiliki kode Scratch lengkap. Topik desain, deb
 | 4 | Contoh kode Stage sekarang memulai dari latar rumah, menunggu dua detik, lalu berpindah ke hutan. Project brief menyatakan urutan dua adegan secara eksplisit. |
 | 5 | Suara pendek dipilih melalui tab Suara dan dimainkan sampai selesai di setiap putaran animasi. Objective, review, project brief, challenge, contoh kode, praktik, pengujian, dan troubleshooting diselaraskan. |
 | 6 | Contoh kode dan project brief menggunakan blok `katakan` tanpa durasi agar respons berubah sesuai kondisi tanpa hitungan satu detik yang terus dimulai ulang. Praktik dan pengujian diselaraskan. |
-| 7 | Skrip penghitungan ditempatkan pada sprite Bintang. Setelah menambah satu poin, Bintang menunggu sampai tidak menyentuh Pemain sebelum berpindah ke posisi acak. Project brief, challenge, praktik, pengujian, troubleshooting, review, dan penjelasan Quiz diselaraskan. |
+| 7 | Skrip penghitungan ditempatkan pada sprite Bintang. Setelah menambah satu poin, Bintang menunggu sampai tidak menyentuh Pemain sebelum berpindah ke posisi acak. Reset Skor dilakukan sekali pada sprite Pemain; skrip Bintang menghitung satu poin per kontak dan menunggu sampai Pemain terpisah sebelum berpindah. Project brief, challenge, praktik, pengujian, troubleshooting, review, dan penjelasan Quiz diselaraskan. |
 
 Topik 13 tetap ditahan. Perubahan pada topik lain yang berstatus P1/P2 belum diterapkan.
