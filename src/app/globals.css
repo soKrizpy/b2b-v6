@@ -7026,3 +7026,11 @@ html[data-mode="dark"] .admin-content .admin-schedule-day.is-outside > span {
   color:#958BAA !important;
   -webkit-text-fill-color:#958BAA !important;
 }
+
+
+/* Light Mode: selected dates without classes must keep a dark, readable numeral. */
+html[data-mode="light"] .admin-content .admin-schedule-day.is-selected:not(.has-events) > span {
+  color:#174A8B !important;
+  -webkit-text-fill-color:#174A8B !important;
+  font-weight:700;
+}
