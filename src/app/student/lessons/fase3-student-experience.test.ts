@@ -403,7 +403,7 @@ describe("Fase 3 student learning flow", () => {
         topic: { id: 309, module_id: 29, module_title: "Scratch Beginner", title: "Robot Pengantar Pesan", description: "Buat dua robot saling mengirim pesan.", order_index: 8, engine_topic_id: "scratch-beginner-09" },
         content: {
           learningPath: [],
-          challenge: [{ title: "Pesan Rahasia", instructions: "Tambahkan pesan kedua yang hanya muncul setelah menerima broadcast.", xp: 15 }],
+          challenge: [{ title: "Pesan Rahasia", instructions: "Tambahkan pesan kedua yang hanya muncul setelah menerima broadcast.", code: "when this sprite clicked\\nbroadcast [pesan kedua]", xp: 15 }],
           project: null,
           estimatedDurationMinutes: 45,
         },
@@ -422,6 +422,9 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("Pesan Rahasia");
     expect(html).toContain("Tambahkan pesan kedua yang hanya muncul setelah menerima broadcast.");
     expect(html).toContain("+15 XP");
+    expect(html).toContain("CONTOH BLOK SCRATCH");
+    expect(html).toContain("broadcast [pesan kedua]");
+    expect(html).toContain("aria-label=\"Salin contoh kode tantangan\"");
     expect(html).toContain("Kamu boleh meminta bantuan Tutor.");
   });
 
