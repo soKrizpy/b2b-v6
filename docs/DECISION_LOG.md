@@ -866,3 +866,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Topic 1: keep two independent green-flag greetings; third sprite is optional bonus, no unlearned sequencing assumption. Topic 2: concrete safe coordinate examples. Topic 9: explicit sender/receiver roles. Topic 11: safe reproducible practice bug on a copy. Topic 12: one measurable design goal. Topic 15: one mandatory fix, second fix optional. Topic 16: measurable final-project criteria for games or interactive stories.
 - Before-state backup: `backup_m29_20261218.topic_p2_20261220_before` (topic IDs 146, 147, 154, 156, 190, 193, 157). Verification confirms unchanged node IDs/order, node counts, Quiz counts, and answer indices.
 - Content-only Supabase update. Topic 13 remains untouched; no schema/migration, app source, Auth/MPIN, backend, student-progress, Final Boss, or Production changes.
+
+
+## 2026-12-20 — Scratch Beginner P3 content corrections (module 29)
+- Keputusan pemilik: ketika Nyawa mencapai 0 atau kurang, Timer berhenti dan Game Over aktif. Waktu juga tetap menjadi pemicu Game Over saat mencapai 0.
+- Kondisi terminal: Waktu = 0 ATAU Nyawa <= 0. Timer hanya mengurangi Waktu ketika Waktu > 0 DAN Nyawa > 0, dengan pemeriksaan ulang setelah jeda sebelum pengurangan.
+- Nyawa negatif tetap diizinkan untuk latihan debugging; tidak dipaksa berhenti di nol.
+- Perubahan konten runtime Topik 13 (ID 191) disimpan setelah backup `backup_m29_20261218.topic_p3_20261220_before`.
+- Struktur dipertahankan: 12 learning nodes, 5 Quiz, node IDs/order dan Quiz answer_index. Tidak ada perubahan schema, progress siswa, Quiz attempts, Final Boss, gate, evaluasi, Auth/MPIN, atau Production.
+- Kode Scratch belum diverifikasi di Scratch Editor; child-testing belum dilakukan.
