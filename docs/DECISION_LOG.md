@@ -789,3 +789,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Added restrained gradients, colored borders, and inset accent edges to create depth without using flat saturated fills.
 - Selected date and today remain visually dominant and independent of density colors. Dark Mode receives deeper luminous variants.
 - Presentation-only; the class count is derived from existing calendar events. No schedule data, business rules, permissions, or APIs changed.
+
+
+## 2026-12-20 — Admin Schedule card hierarchy
+- Keputusan pemilik: kartu sesi pada Agenda Harian disusun ulang menjadi empat lapis: judul kelas + status, waktu + durasi, identitas siswa dan tutor yang dibedakan labelnya, lalu tombol Edit dan Hapus.
+- Warna kartu mengikuti semantic palette kalender: aksen biru pada Light Mode dan ungu pada Dark Mode, teal untuk identitas Tutor, serta coral/rose untuk aksi Hapus. Status tetap memakai mapping status yang sudah ada.
+- Tombol Edit dan Hapus tetap terlihat langsung. Keduanya hanya dirender sesuai aturan existing: sesi terjadwal tanpa presensi dapat diubah/diarsipkan; sesi terkunci tetap menampilkan catatan penguncian.
+- Perubahan presentasional saja. Handler, API, aturan status, attendance lock, data, Auth/MPIN, Supabase, dan Production tidak diubah.
