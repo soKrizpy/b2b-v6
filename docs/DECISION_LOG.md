@@ -848,7 +848,7 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 
 ## 2026-12-20 — Scratch Beginner P0 content corrections (module 29)
 - Owner approved applying the P0 content corrections to topics 4–7 while keeping Topic 13 unchanged pending the timer/Game Over decision.
-- Topic 4: add the Stage transition from rumah to hutan after the opening scene. Topic 5: add a short sound played to completion within each animation repeat. Topic 6: use persistent say blocks so the status message changes with the sensing condition without restarting a one-second timer. Topic 7: award one point per distinct contact and move Bintang only after Pemain is no longer touching it.
+- Topic 4: add the Stage transition from rumah to hutan after the opening scene. Topic 5: add a short sound played to completion within each animation repeat. Topic 6: use persistent say blocks so the status message changes with the sensing condition without restarting a one-second timer. Topic 7: reset Score once on the Player sprite, award one point per distinct contact in the Star script, and move Bintang only after Pemain is no longer touching it.
 - Preserve all 16 topic titles/order, IDs, 12 learning nodes per topic, five formal Quiz questions per topic, Quiz answer indices, Final Boss, student progress, and evaluation rules.
 - Before-state content backup: `backup_m29_20261218.topic_p0_20261220_before` (topic IDs 149–152). Verification confirmed four backup rows and unchanged node IDs/order, node counts, Quiz counts, and answer indices.
 - Content-only Supabase update. No schema/migration, application source, Auth/MPIN, backend, student-progress, Final Boss, or Production changes. Topic 13's timer behavior remains unresolved and untouched.
