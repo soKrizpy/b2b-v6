@@ -456,19 +456,12 @@ export default function LessonWorkspace({
               "\n\nJika semua poin terpenuhi, proyek utama siap dikirim untuk ditinjau tutor.",
             )
           : node.content;
-    const compactCopy = (value?: string | null) => {
-      const text = value?.trim() ?? "";
-      if (node.type !== "lesson" || !text) return { preview: text, extra: "" };
-      const paragraphs = text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
-      const firstParagraph = paragraphs.shift() ?? "";
-      const sentences = firstParagraph.match(/[^.!?]+(?:[.!?]+|$)/g) ?? [firstParagraph];
-      return {
-        preview: sentences.slice(0, 2).join("").trim(),
-        extra: [sentences.slice(2).join("").trim(), ...paragraphs].filter(Boolean).join("\n\n"),
-      };
+    const renderCopyParagraphs = (value?: string | null, className = "lesson-node-copy") => {
+      const paragraphs = (value ?? "").split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+      return paragraphs.map((paragraph, index) => (
+        <p className={className} key={index}>{paragraph}</p>
+      ));
     };
-    const contentCopy = compactCopy(cleanContent);
-    const explanationCopy = compactCopy(explanation);
     const nodeKind = node.type === "practice" ? "practice" : node.type === "code" ? "code" : node.type === "challenge" ? "challenge" : "lesson";
     const nodeVisual = {
       lesson: { icon: "📘", label: "PAHAMI SINGKAT" },
@@ -488,23 +481,11 @@ export default function LessonWorkspace({
           </div>
         </header>
         <div className="lesson-node-body">
-          {contentCopy.preview && <p className="lesson-node-copy">{contentCopy.preview}</p>}
-          {contentCopy.extra && (
-            <details className="lesson-node-more">
-              <summary style={{ cursor: "pointer", fontWeight: 700 }}>Baca penjelasan tambahan</summary>
-              <p className="lesson-node-copy" style={{ marginTop: 10 }}>{contentCopy.extra}</p>
-            </details>
-          )}
+          {renderCopyParagraphs(cleanContent)}
           {explanation && (
             <aside className="lesson-node-explanation">
               <span className="lesson-node-callout-label">💡 INGAT!</span>
-              <p className="lesson-node-copy">{explanationCopy.preview || explanation}</p>
-              {explanationCopy.extra && (
-                <details className="lesson-node-more">
-                  <summary style={{ cursor: "pointer", fontWeight: 700 }}>Baca penjelasan tambahan</summary>
-                  <p className="lesson-node-copy" style={{ marginTop: 10 }}>{explanationCopy.extra}</p>
-                </details>
-              )}
+              {renderCopyParagraphs(explanation)}
             </aside>
           )}
           {node.instructions && (
