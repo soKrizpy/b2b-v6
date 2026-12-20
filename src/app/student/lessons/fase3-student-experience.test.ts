@@ -327,9 +327,9 @@ describe("Fase 3 student learning flow", () => {
     expect(html).not.toContain("Tarik blok gerak ke area kode lalu jalankan.");
     expect(html).not.toContain("Contoh Blok");
     expect(html).toContain("Posisi langkah 2 dari 8");
-    expect(html).toContain("Baca penjelasan tambahan");
     expect(html).toContain("Penjelasan tambahan yang tidak harus langsung dibaca.");
-    expect(html).toContain('<details class="lesson-node-more">');
+    expect(html).not.toContain("Baca penjelasan tambahan");
+    expect(html).not.toContain("<details");
     expect(html).not.toContain("Refleksi Sebelum Cek");
     expect(html).not.toContain("Konten refleksi lama tidak boleh muncul.");
     expect(html.match(/aria-label="Refleksi: Opsional"/g) ?? []).toHaveLength(1);
