@@ -796,3 +796,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Warna kartu mengikuti semantic palette kalender: aksen biru pada Light Mode dan ungu pada Dark Mode, teal untuk identitas Tutor, serta coral/rose untuk aksi Hapus. Status tetap memakai mapping status yang sudah ada.
 - Tombol Edit dan Hapus tetap terlihat langsung. Keduanya hanya dirender sesuai aturan existing: sesi terjadwal tanpa presensi dapat diubah/diarsipkan; sesi terkunci tetap menampilkan catatan penguncian.
 - Perubahan presentasional saja. Handler, API, aturan status, attendance lock, data, Auth/MPIN, Supabase, dan Production tidak diubah.
+
+
+## 2026-12-20 — Schedule card visual correction
+- Revisi setelah evaluasi visual pemilik: aksen warna pada iterasi pertama terlalu samar. Warna kalender harus tampak jelas pada baris waktu, blok identitas Siswa/Tutor, sisi kartu, serta tombol Edit/Hapus.
+- Tipografi, padding, jarak, badge status, dan tombol diperkecil secara proporsional agar kartu ringkas di right bar. Target sentuh tombol tetap minimal 36–38px.
+- Light: biru untuk waktu/Siswa/Edit, teal untuk Tutor, coral untuk Hapus. Dark: ungu untuk waktu/Siswa/Edit, teal untuk Tutor, rose untuk Hapus.
+- Perubahan hanya CSS/presentasi. Struktur JSX, handlers, API, data, aturan jadwal, attendance lock, Auth/MPIN, Supabase, dan Production tidak disentuh.
