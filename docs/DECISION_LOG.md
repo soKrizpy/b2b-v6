@@ -1,3 +1,10 @@
+
+
+## 2026-12-20 — Student Lesson color enrichment
+- Preserved the existing student Lesson Workspace layout, authored slide order, one-slide-at-a-time navigation, workflow stages, and all learning/progress behavior.
+- Enriched the visual language only: stronger but restrained blue-led Light Mode and violet-led Dark Mode slide surfaces, plus distinct semantic accents for concept, practice, code, check, reflection, challenge, and submission content. Teal and warm yellow are supporting accents; text contrast and existing responsive geometry remain priorities.
+- CSS-only presentation change in `src/app/globals.css`; no JSX/markup, navigation, curriculum data, database, API, Auth/MPIN, student progress, or backend changes.
+
 ## 2026-12-19 — Admin mobile logout participates in the six-column grid
 - Root cause: the logout button was nested three levels below the Admin navigation grid, so it was not a grid item even though its own CSS matched the intended bottom-navigation appearance.
 - At widths <=760px, flatten only the Admin mobile-action, Admin footer, and SessionLogoutButton layout wrappers with `display: contents`. The existing logout button becomes the sixth grid item without duplicating it or changing its action.
