@@ -926,3 +926,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Created `docs/SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md` with the proposed 16-topic sequence, concepts, project outcomes, test/diagnosis expectations, bonus extensions, quality criteria, and next authoring/validation stages.
 - Reuse the shared Lesson Engine structure and approved Student Lesson visual standard; do not copy Beginner topic content.
 - Scratch Beginner module 29 remains the only active runtime curriculum. This decision authorizes draft preparation only, not Supabase/database writes, module/topic IDs, runtime content import, assignment/enrollment, student-progress changes, activation, merge, or Production deployment.
+
+
+## 2026-12-20 — Student Lesson: show complete explanations inline
+- Keputusan pemilik: hapus fitur “Baca penjelasan tambahan”. Seluruh paragraf penjelasan harus langsung terlihat sebagai satu rangkaian dengan materi pada slide yang sama.
+- Penjelasan yang sebelumnya dipisah menjadi callout “💡 INGAT!” tetap boleh memakai penekanan visual, tetapi seluruh isinya harus langsung terbuka dan tidak memakai accordion/collapse.
+- Berlaku untuk seluruh topik Scratch Beginner module 29 dan modul berikutnya yang memakai shared Workspace.
+- Tidak mengubah urutan slide, navigasi, workflow stages, penyimpanan progres, data kurikulum, kuis, tantangan, submission, API, Supabase, Auth/MPIN, atau data siswa.
+- Ilustrasi: jangan memakai gambar dekoratif/tidak relevan. Runtime learning node saat ini belum memiliki field gambar terstruktur; ilustrasi per topik perlu dibuat dan dipetakan ke konsep yang tepat sebelum ditampilkan.
