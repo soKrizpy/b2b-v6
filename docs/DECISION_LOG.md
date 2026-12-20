@@ -829,3 +829,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - On compact screens (max-width 900px), stack the month/year label above the calendar control row.
 - Preserve the existing desktop layout above the breakpoint, button styles, ordering, and navigation behavior.
 - CSS-only, Preview branch; no backend or data changes.
+
+
+## 2026-12-20 — Container-aware Admin Schedule header
+- The calendar's responsive header must react to the calendar card's available inline size, not only the overall viewport width. The desktop sidebar + right-rail layout can make the calendar narrow on a laptop viewport wider than 900px.
+- Set the calendar card as an inline-size query container. At 560px or less, move the month/year heading above the controls and allow the controls to wrap; at 390px or less, put + Tambah jadwal on its own full-width row.
+- Retain the existing <=900px viewport fallback, theme palette, control order, and all interaction behavior.
+- CSS-only change on preview; no backend, API, data, Auth/MPIN, or Production changes.
