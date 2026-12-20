@@ -166,3 +166,18 @@ Rules:
 - The bottom bar must account for env(safe-area-inset-bottom), and Admin page content must reserve enough bottom padding to remain unobscured.
 - Render exactly one logout control in the DOM across all breakpoints. Keep Tutor and Student responsive navigation unchanged.
 - Admin brand asset: green logo in Light Mode and white logo in Dark Mode.
+
+
+## Admin Schedule calendar accents — 2026-12-20
+
+The Admin monthly calendar uses a restrained semantic accent layer on top of the approved workspace palette. It does not change global Light/Dark tokens or other workspaces.
+
+| Calendar element | Light Mode | Dark Mode |
+|---|---|---|
+| Today / selected date / focus | Blue #1677E8 with soft blue surface | Violet #A78BFA with translucent violet surface |
+| Scheduled | Teal #0F766E on soft teal | Teal #2DD4BF on translucent teal |
+| Overdue attention | Amber #92400E on soft amber | Amber #FBBF24 on translucent amber |
+| Completed / neutral | Slate #64748B on soft slate | Muted lavender-slate #C2B8D6 on translucent neutral |
+| Cancelled / attention | Coral-red #B91C1C on soft coral | Coral #FB7185 on translucent coral |
+
+Use a slim event-card edge and a labeled status chip together; do not communicate status through color alone. Keep calendar geometry, schedule behavior, global theme tokens, and non-calendar pages unchanged.
