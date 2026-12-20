@@ -245,3 +245,11 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Added copyable Scratch code examples to the concept, demonstration, practice, and troubleshooting nodes that ask learners to assemble or test blocks: nodes 2–10 except the existing intro to the final reflection; the reflection and introductory/summary nodes remain text-led intentionally.
 - The “Uji Acak” node now includes explicit expected outcomes for Skor 4, 5, and 6 alongside the condition code.
 - Shared Workspace already renders `code` on lesson/practice nodes; regression coverage now checks both node types.
+
+
+## 2026-12-20 — Scratch Beginner: audit contoh kode seluruh 16 topik
+- Audit dilakukan pada 192 learning nodes di seluruh 16 topik Module 29.
+- Contoh kode Scratch ditambahkan pada langkah konsep/praktik yang meminta siswa menyusun, mencoba, mengubah, atau memperbaiki blok. Contoh juga ditambahkan pada 14 dari 16 Misi Bonus yang berupa proyek Scratch.
+- Topik 12 (Game Design) dan Topik 15 (Playtesting/Showcase) tetap berorientasi pada rancangan, skenario uji, observasi, dan catatan; tidak diberi kode Scratch yang tidak relevan. Keduanya tetap memiliki contoh non-kode yang sesuai.
+- Node pengantar, refleksi tertulis, perencanaan, dan rangkuman tidak dipaksa memiliki kode.
+- Shared Lesson Workspace menampilkan panel kode pada node Materi/Praktik dan Misi Bonus. Regression test mencakup kode pada node lesson dan practice.
