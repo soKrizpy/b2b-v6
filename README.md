@@ -254,4 +254,4 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Node pengantar, refleksi tertulis, perencanaan, dan rangkuman tidak dipaksa memiliki kode.
 - Shared Lesson Workspace menampilkan panel kode pada node Materi/Praktik dan Misi Bonus. Regression test mencakup kode pada node lesson dan practice.
 
-- Final coverage check: 123 of 192 learning nodes have a code/example panel; 14 of 16 bonus challenges have Scratch starter code. The only challenge exceptions are the paper-based Game Design topic and Playtesting/Showcase topic. Remaining practice nodes without code are written reflection/planning/testing tasks.
+- Final coverage check: 123 of 192 learning nodes have a code/example panel; 14 of 16 bonus challenges have Scratch starter code. The only challenge exceptions are the paper-based Game Design topic and Playtesting/Showcase topic. Remaining practice nodes without code are written recall/reflection, planning, or testing tasks.
