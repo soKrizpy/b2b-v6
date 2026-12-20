@@ -105,7 +105,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 
 ## 2026-12-18 — Student lesson flow simplification
 - Student Workspace now pairs lesson explanations with the related practice/code nodes in the same guided slide. The six persisted workflow stages remain intact; Materials + Practice are completed together in the existing progress contract.
-- Long secondary paragraphs in lesson explanations are collapsed behind “Baca penjelasan tambahan”; practice instructions and code examples remain visible.
+- Historical note (superseded 2026-12-20): long secondary paragraphs were initially collapsed behind a “Baca penjelasan tambahan” disclosure. The disclosure and collapse behavior have since been removed; all lesson explanation paragraphs now render inline with the material.
 - Reflection curriculum nodes are filtered from the pre-check learning path. The single optional Reflection activity remains after Cek Pemahaman.
 - No curriculum records, database schema, API, Auth/MPIN, or student progress data were changed.
 
