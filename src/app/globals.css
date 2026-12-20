@@ -6862,3 +6862,692 @@ html[data-theme][data-mode="light"] .admin-overview-agenda .admin-operations-sec
   box-shadow:none !important;
   color:var(--text-primary) !important;
 }
+
+
+/* Admin schedule calendar — calm semantic accents for Light and Dark Mode. */
+.admin-content .admin-schedule-workspace {
+  --schedule-accent:#1677E8; --schedule-accent-soft:#E8F1FF; --schedule-accent-border:#93C5FD;
+  --schedule-teal:#0F766E; --schedule-teal-soft:#CCFBF1;
+  --schedule-amber:#92400E; --schedule-amber-soft:#FEF3C7;
+  --schedule-coral:#B91C1C; --schedule-coral-soft:#FEE2E2;
+  --schedule-neutral:#64748B; --schedule-neutral-soft:#F1F5F9;
+}
+html[data-mode="dark"] .admin-content .admin-schedule-workspace {
+  --schedule-accent:#A78BFA; --schedule-accent-soft:rgba(167,139,250,.16); --schedule-accent-border:#8B70D8;
+  --schedule-teal:#2DD4BF; --schedule-teal-soft:rgba(45,212,191,.13);
+  --schedule-amber:#FBBF24; --schedule-amber-soft:rgba(251,191,36,.13);
+  --schedule-coral:#FB7185; --schedule-coral-soft:rgba(251,113,133,.13);
+  --schedule-neutral:#C2B8D6; --schedule-neutral-soft:rgba(194,184,214,.10);
+}
+.admin-content .admin-schedule-calendar { background:var(--theme-card); border-color:var(--theme-border); }
+.admin-content .admin-schedule-weekday { color:var(--theme-muted); }
+.admin-content .admin-schedule-day {
+  border-color:var(--theme-border); background:var(--theme-surface); color:var(--theme-ink);
+  transition:border-color .15s ease,background-color .15s ease,box-shadow .15s ease;
+}
+.admin-content .admin-schedule-day:hover { border-color:var(--schedule-accent-border); background:var(--schedule-accent-soft); }
+.admin-content .admin-schedule-day.is-today { border-color:var(--schedule-accent); box-shadow:inset 0 0 0 1px var(--schedule-accent); }
+.admin-content .admin-schedule-day.is-selected,
+.admin-content .admin-schedule-day.is-selected.is-today {
+  border:2px solid var(--schedule-accent); padding:9px; background:var(--schedule-accent-soft);
+  color:var(--schedule-accent); box-shadow:inset 0 0 0 1px var(--schedule-accent);
+}
+.admin-content .admin-schedule-day.is-outside { background:var(--theme-surface); color:var(--theme-muted); opacity:.58; }
+.admin-content .admin-schedule-day small {
+  display:inline-flex; align-items:center; min-height:22px; padding:2px 7px; border-radius:999px;
+  background:var(--schedule-teal-soft); color:var(--schedule-teal); font-size:11px; font-weight:800;
+}
+.admin-content .admin-schedule-event { border-color:var(--theme-border); border-left:3px solid var(--schedule-neutral); background:var(--theme-card); }
+.admin-content .admin-schedule-event:has(.admin-schedule-status.is-scheduled) { border-left-color:var(--schedule-teal); }
+.admin-content .admin-schedule-event:has(.admin-schedule-status.is-overdue) { border-left-color:var(--schedule-amber); }
+.admin-content .admin-schedule-event:has(.admin-schedule-status.is-cancelled) { border-left-color:var(--schedule-coral); }
+.admin-content .admin-schedule-event-time { color:var(--schedule-accent); }
+.admin-content .admin-schedule-status {
+  display:inline-flex; align-items:center; width:max-content; min-height:26px; padding:3px 9px;
+  border:1px solid transparent; border-radius:999px; font-size:12px; font-weight:800;
+}
+.admin-content .admin-schedule-status.is-scheduled { color:var(--schedule-teal); background:var(--schedule-teal-soft); }
+.admin-content .admin-schedule-status.is-overdue { color:var(--schedule-amber); background:var(--schedule-amber-soft); }
+.admin-content .admin-schedule-status.is-cancelled { color:var(--schedule-coral); background:var(--schedule-coral-soft); }
+.admin-content .admin-schedule-status.is-completed,
+.admin-content .admin-schedule-status.is-neutral { color:var(--schedule-neutral); background:var(--schedule-neutral-soft); }
+.admin-content .admin-schedule-workspace button:focus-visible,
+.admin-content .admin-schedule-workspace input:focus-visible,
+.admin-content .admin-schedule-workspace select:focus-visible { outline:3px solid var(--schedule-accent); outline-offset:2px; }
+
+/* Admin Schedule refinement — scheduled dates stay neutral; teal is an indicator only. */
+.admin-content .admin-schedule-day.has-events:not(.is-selected):not(.is-today) {
+  background:var(--theme-surface);
+}
+.admin-content .admin-schedule-day small {
+  display:inline-flex; align-items:center; gap:6px; min-height:0; padding:0;
+  border:0; border-radius:0; background:transparent; color:var(--schedule-teal);
+  font-size:11px; font-weight:800;
+}
+.admin-content .admin-schedule-day small::before {
+  width:7px; height:7px; flex:0 0 7px; border-radius:50%;
+  background:var(--schedule-teal); content:"";
+}
+.admin-content .admin-schedule-day.is-selected small,
+.admin-content .admin-schedule-day.is-today small {
+  color:var(--schedule-teal);
+}
+
+/* Admin Schedule — richer date hierarchy by class density. */
+.admin-content .admin-schedule-day.has-low-density:not(.is-selected):not(.is-today) {
+  border-color:#B8D2F5;
+  background:linear-gradient(145deg,#FFFFFF 0%,#EDF4FF 100%);
+  box-shadow:inset 0 -3px 0 rgba(22,119,232,.48),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.admin-content .admin-schedule-day.has-medium-density:not(.is-selected):not(.is-today) {
+  border-color:#9ADBD1;
+  background:linear-gradient(145deg,#FFFFFF 0%,#E3F7F3 100%);
+  box-shadow:inset 0 -3px 0 rgba(15,118,110,.52),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.admin-content .admin-schedule-day.has-high-density:not(.is-selected):not(.is-today) {
+  border-color:#C7B8F2;
+  background:linear-gradient(145deg,#FFFFFF 0%,#F0EBFF 100%);
+  box-shadow:inset 0 -3px 0 rgba(124,91,196,.56),inset 0 1px 0 rgba(255,255,255,.95);
+}
+.admin-content .admin-schedule-day.has-low-density:not(.is-selected):not(.is-today) > span { color:#1557A6; }
+.admin-content .admin-schedule-day.has-medium-density:not(.is-selected):not(.is-today) > span { color:#0F766E; }
+.admin-content .admin-schedule-day.has-high-density:not(.is-selected):not(.is-today) > span { color:#6845B5; }
+.admin-content .admin-schedule-day.has-low-density small { color:#1557A6; }
+.admin-content .admin-schedule-day.has-medium-density small { color:#0F766E; }
+.admin-content .admin-schedule-day.has-high-density small { color:#6845B5; }
+
+html[data-mode="dark"] .admin-content .admin-schedule-day.has-low-density:not(.is-selected):not(.is-today) {
+  border-color:rgba(96,165,250,.48);
+  background:linear-gradient(145deg,rgba(51,89,145,.34) 0%,rgba(30,49,79,.76) 100%);
+  box-shadow:inset 0 -3px 0 rgba(96,165,250,.68),inset 0 1px 0 rgba(255,255,255,.08);
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day.has-medium-density:not(.is-selected):not(.is-today) {
+  border-color:rgba(45,212,191,.42);
+  background:linear-gradient(145deg,rgba(24,105,97,.34) 0%,rgba(20,57,57,.76) 100%);
+  box-shadow:inset 0 -3px 0 rgba(45,212,191,.66),inset 0 1px 0 rgba(255,255,255,.08);
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day.has-high-density:not(.is-selected):not(.is-today) {
+  border-color:rgba(167,139,250,.48);
+  background:linear-gradient(145deg,rgba(102,76,160,.38) 0%,rgba(51,39,82,.80) 100%);
+  box-shadow:inset 0 -3px 0 rgba(167,139,250,.72),inset 0 1px 0 rgba(255,255,255,.09);
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day.has-low-density:not(.is-selected):not(.is-today) > span,
+html[data-mode="dark"] .admin-content .admin-schedule-day.has-low-density small { color:#BFDBFE; }
+html[data-mode="dark"] .admin-content .admin-schedule-day.has-medium-density:not(.is-selected):not(.is-today) > span,
+html[data-mode="dark"] .admin-content .admin-schedule-day.has-medium-density small { color:#99F6E4; }
+html[data-mode="dark"] .admin-content .admin-schedule-day.has-high-density:not(.is-selected):not(.is-today) > span,
+html[data-mode="dark"] .admin-content .admin-schedule-day.has-high-density small { color:#DDD6FE; }
+
+/* Selected date and today remain the strongest, independent calendar states. */
+.admin-content .admin-schedule-day.is-today:not(.is-selected) {
+  border:2px solid var(--schedule-accent);
+  box-shadow:inset 0 0 0 1px var(--schedule-accent),0 3px 10px rgba(22,119,232,.10);
+}
+.admin-content .admin-schedule-day.is-selected {
+  background:linear-gradient(145deg,var(--schedule-accent-soft),var(--theme-card));
+  box-shadow:inset 0 0 0 1px var(--schedule-accent),0 5px 14px rgba(22,119,232,.12);
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day.is-selected {
+  background:linear-gradient(145deg,rgba(167,139,250,.24),rgba(47,39,73,.92));
+  box-shadow:inset 0 0 0 1px var(--schedule-accent),0 5px 16px rgba(0,0,0,.22);
+}
+.admin-content .admin-schedule-day.has-events:hover {
+  transform:translateY(-1px);
+  filter:saturate(1.08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-content .admin-schedule-day { transition:none; }
+  .admin-content .admin-schedule-day.has-events:hover { transform:none; }
+}
+
+
+/* Fix: keep dates without classes readable in both theme modes. */
+.admin-content .admin-schedule-day:not(.has-events):not(.is-selected):not(.is-today):not(.is-outside) > span {
+  color:var(--theme-ink,#172033) !important;
+  font-weight:600;
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day:not(.has-events):not(.is-selected):not(.is-today):not(.is-outside) > span {
+  color:var(--theme-ink,#F3EEFF) !important;
+}
+
+
+/* Admin Schedule Dark Mode contrast guard.
+   Explicitly override inherited/density colors so date numerals never turn black on dark surfaces. */
+html[data-mode="dark"] .admin-content .admin-schedule-day > span {
+  color:#F3EEFF !important;
+  -webkit-text-fill-color:#F3EEFF !important;
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day.is-selected > span,
+html[data-mode="dark"] .admin-content .admin-schedule-day.is-today > span {
+  color:#E2D5FF !important;
+  -webkit-text-fill-color:#E2D5FF !important;
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day.is-outside > span {
+  color:#958BAA !important;
+  -webkit-text-fill-color:#958BAA !important;
+}
+
+
+/* Light Mode: selected dates without classes must keep a dark, readable numeral. */
+html[data-mode="light"] .admin-content .admin-schedule-day.is-selected:not(.has-events) > span {
+  color:#174A8B !important;
+  -webkit-text-fill-color:#174A8B !important;
+  font-weight:700;
+}
+
+
+/* Daily agenda: carry the calendar's selected-date palette into the agenda card. */
+.admin-content .admin-schedule-day-panel {
+  border-color:color-mix(in srgb,var(--schedule-accent) 42%,var(--theme-border));
+  background:linear-gradient(145deg,var(--schedule-accent-soft),var(--theme-card) 58%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 5px 18px rgba(22,119,232,.07);
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-section-heading {
+  padding:0 0 14px;
+  border-bottom:1px solid color-mix(in srgb,var(--schedule-accent) 28%,var(--theme-border));
+}
+.admin-content .admin-schedule-day-panel .mpin-eyebrow {
+  color:var(--schedule-accent);
+  letter-spacing:.12em;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event {
+  border-color:color-mix(in srgb,var(--schedule-accent) 28%,var(--theme-border));
+  border-left:3px solid var(--schedule-accent);
+  background:color-mix(in srgb,var(--theme-card) 88%,var(--schedule-accent-soft));
+  box-shadow:0 2px 9px rgba(22,119,232,.06);
+}
+.admin-content .admin-schedule-day-panel .admin-operations-empty {
+  padding:18px;
+  border:1px dashed color-mix(in srgb,var(--schedule-accent) 40%,var(--theme-border));
+  border-radius:12px;
+  background:color-mix(in srgb,var(--theme-card) 84%,var(--schedule-accent-soft));
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day-panel {
+  background:linear-gradient(145deg,rgba(167,139,250,.18),rgba(47,39,73,.94) 68%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 6px 18px rgba(0,0,0,.18);
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day-panel .admin-schedule-event {
+  background:linear-gradient(145deg,rgba(102,76,160,.22),rgba(37,31,59,.92));
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05);
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day-panel .admin-operations-empty {
+  background:rgba(47,39,73,.72);
+}
+
+
+/* Admin schedule desktop split: calendar is primary, daily agenda is a compact right rail. */
+@media (min-width: 901px) {
+  .admin-content .admin-schedule-workspace {
+    grid-template-columns: minmax(0, 1.7fr) minmax(290px, .82fr);
+    align-items: start;
+    column-gap: 18px;
+    row-gap: 18px;
+  }
+  .admin-content .admin-schedule-workspace > .admin-schedule-calendar {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .admin-content .admin-schedule-workspace > .admin-schedule-day-panel {
+    grid-column: 2;
+    grid-row: 1;
+    padding: 17px;
+  }
+  .admin-content .admin-schedule-workspace > .admin-schedule-form-card {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .admin-content .admin-schedule-workspace > .mpin-error,
+  .admin-content .admin-schedule-workspace > .mpin-message {
+    grid-column: 1 / -1;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-section-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-section-heading h2 {
+    font-size: 17px;
+    line-height: 1.4;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-section-heading .mpin-button {
+    width: 100%;
+    justify-content: center;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+    padding: 12px;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-time {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-time strong {
+    font-size: 16px;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-actions {
+    flex-wrap: wrap;
+  }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-actions .mpin-button {
+    flex: 1 1 72px;
+    min-height: 42px;
+  }
+  .admin-content .admin-schedule-day-panel .admin-operations-note {
+    grid-column: auto;
+  }
+}
+@media (max-width: 900px) {
+  .admin-content .admin-schedule-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .admin-content .admin-schedule-workspace > .admin-schedule-calendar,
+  .admin-content .admin-schedule-workspace > .admin-schedule-day-panel,
+  .admin-content .admin-schedule-workspace > .admin-schedule-form-card,
+  .admin-content .admin-schedule-workspace > .mpin-error,
+  .admin-content .admin-schedule-workspace > .mpin-message {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+
+/* Admin schedule cards: clear title/status, time, people, then direct actions. */
+.admin-content .admin-schedule-day-panel .admin-schedule-event {
+  display:flex;
+  flex-direction:column;
+  align-items:stretch;
+  gap:12px;
+  padding:14px;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-heading {
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-title { min-width:0; }
+.admin-content .admin-schedule-day-panel .admin-schedule-event-title h3 {
+  margin:0;
+  color:var(--theme-ink);
+  font-size:15px;
+  font-weight:800;
+  line-height:1.35;
+  overflow-wrap:anywhere;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-heading .admin-schedule-status {
+  flex:0 0 auto;
+  margin:0;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-time {
+  display:flex;
+  align-items:baseline;
+  gap:8px;
+  padding:9px 11px;
+  border-radius:10px;
+  background:var(--schedule-accent-soft);
+  color:var(--schedule-accent);
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-time strong { font-size:19px; line-height:1.1; }
+.admin-content .admin-schedule-day-panel .admin-schedule-event-time small {
+  color:var(--schedule-accent);
+  font-size:12px;
+  font-weight:650;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-people {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:9px;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-person {
+  min-width:0;
+  padding:9px 10px;
+  border:1px solid var(--theme-border);
+  border-radius:10px;
+  background:color-mix(in srgb,var(--theme-card) 88%,var(--schedule-accent-soft));
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-person-label {
+  display:block;
+  margin-bottom:4px;
+  color:var(--schedule-accent);
+  font-size:10px;
+  font-weight:850;
+  letter-spacing:.09em;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-person p {
+  margin:0;
+  color:var(--theme-ink);
+  font-size:12px;
+  font-weight:650;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-tutor .admin-schedule-person-label { color:var(--schedule-teal); }
+.admin-content .admin-schedule-day-panel .admin-schedule-event-actions {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  padding-top:2px;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-actions .mpin-button {
+  min-height:42px;
+  justify-content:center;
+  border-radius:10px;
+  font-weight:750;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-edit {
+  border-color:color-mix(in srgb,var(--schedule-accent) 42%,var(--theme-border));
+  background:var(--schedule-accent-soft);
+  color:var(--schedule-accent);
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-edit:hover:not(:disabled) {
+  border-color:var(--schedule-accent);
+  background:color-mix(in srgb,var(--schedule-accent) 16%,var(--theme-card));
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-delete {
+  border-color:color-mix(in srgb,var(--schedule-coral) 38%,var(--theme-border));
+  background:var(--schedule-coral-soft);
+  color:var(--schedule-coral);
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-delete:hover:not(:disabled) {
+  border-color:var(--schedule-coral);
+  background:color-mix(in srgb,var(--schedule-coral) 16%,var(--theme-card));
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event > .admin-operations-note {
+  margin:0;
+  padding:8px 10px;
+  border-radius:9px;
+  background:var(--schedule-neutral-soft);
+  color:var(--schedule-neutral);
+  font-size:11px;
+}
+@media(max-width:420px) {
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-people { grid-template-columns:minmax(0,1fr); }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-actions .mpin-button { min-height:44px; }
+}
+
+
+/* Admin schedule cards — stronger calendar accents with a compact right-rail footprint. */
+.admin-content .admin-schedule-day-panel .admin-schedule-event {
+  gap:8px !important;
+  padding:11px !important;
+  border:1px solid var(--schedule-accent-border) !important;
+  border-left:4px solid var(--schedule-teal) !important;
+  border-radius:13px !important;
+  background:linear-gradient(115deg,var(--schedule-accent-soft) 0%,var(--theme-card) 48%) !important;
+  box-shadow:0 3px 10px rgba(30,64,175,.06);
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-heading { align-items:center; gap:8px; }
+.admin-content .admin-schedule-day-panel .admin-schedule-event-title h3 {
+  font-size:13px !important;
+  line-height:1.3 !important;
+  font-weight:800;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-heading .admin-schedule-status {
+  min-height:22px !important;
+  padding:2px 7px !important;
+  font-size:10px !important;
+  line-height:1.2;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-time {
+  gap:7px !important;
+  padding:7px 9px !important;
+  border:1px solid var(--schedule-accent-border);
+  border-radius:9px !important;
+  background:var(--schedule-accent-soft) !important;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-time strong { font-size:16px !important; }
+.admin-content .admin-schedule-day-panel .admin-schedule-event-time small { font-size:10px !important; }
+.admin-content .admin-schedule-day-panel .admin-schedule-event-people { gap:7px !important; }
+.admin-content .admin-schedule-day-panel .admin-schedule-event-person {
+  padding:7px 8px !important;
+  border-radius:9px !important;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-students {
+  border-color:color-mix(in srgb,var(--schedule-accent) 38%,var(--theme-border)) !important;
+  background:var(--schedule-accent-soft) !important;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-tutor {
+  border-color:color-mix(in srgb,var(--schedule-teal) 38%,var(--theme-border)) !important;
+  background:var(--schedule-teal-soft) !important;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-person-label {
+  margin-bottom:3px !important;
+  font-size:9px !important;
+  letter-spacing:.08em;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-person p {
+  font-size:11px !important;
+  line-height:1.35 !important;
+  font-weight:700;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-actions {
+  gap:7px !important;
+  padding-top:0 !important;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event-actions .mpin-button {
+  min-height:36px !important;
+  padding:0 9px !important;
+  border-radius:9px !important;
+  font-size:11px !important;
+  font-weight:800;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-edit {
+  border:1px solid var(--schedule-accent-border) !important;
+  background:var(--schedule-accent) !important;
+  color:#fff !important;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-edit:hover:not(:disabled) {
+  filter:brightness(1.08);
+  background:var(--schedule-accent) !important;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-delete {
+  border:1px solid var(--schedule-coral) !important;
+  background:var(--schedule-coral-soft) !important;
+  color:var(--schedule-coral) !important;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-action-delete:hover:not(:disabled) {
+  border-color:var(--schedule-coral) !important;
+  background:color-mix(in srgb,var(--schedule-coral) 20%,var(--theme-card)) !important;
+}
+.admin-content .admin-schedule-day-panel .admin-schedule-event > .admin-operations-note {
+  padding:6px 8px !important;
+  font-size:10px !important;
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day-panel .admin-schedule-event {
+  box-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+@media(max-width:420px) {
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-people { grid-template-columns:repeat(2,minmax(0,1fr)) !important; }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event { padding:10px !important; }
+  .admin-content .admin-schedule-day-panel .admin-schedule-event-actions .mpin-button { min-height:38px !important; }
+}
+
+
+/* Admin Schedule calendar controls — match the approved compact blue button reference */
+.admin-schedule-month-actions {
+  gap: 8px;
+}
+.admin-schedule-month-actions > button {
+  min-height: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in srgb, var(--theme-border, #dbeafe) 72%, var(--theme-ink, #172033) 28%);
+  border-radius: 11px;
+  padding: 0 14px;
+  box-shadow: 0 1px 2px rgba(20, 42, 90, .06);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.admin-schedule-month-actions > button[aria-label="Bulan sebelumnya"],
+.admin-schedule-month-actions > button[aria-label="Bulan berikutnya"] {
+  width: 48px;
+  min-width: 48px;
+  padding: 0;
+  border-color: color-mix(in srgb, var(--theme-border, #dbeafe) 72%, var(--theme-ink, #172033) 28%);
+  background: color-mix(in srgb, var(--theme-tint, #eff6ff) 82%, var(--theme-ink, #172033) 18%);
+  color: var(--theme-accent-strong, #1d4ed8);
+  font-size: 22px;
+  font-weight: 800;
+}
+.admin-schedule-month-actions > .admin-schedule-today-button {
+  min-width: 72px;
+  padding: 0 15px;
+  border-color: color-mix(in srgb, var(--theme-border, #dbeafe) 72%, var(--theme-ink, #172033) 28%);
+  background: color-mix(in srgb, var(--theme-tint, #eff6ff) 82%, var(--theme-ink, #172033) 18%);
+  color: var(--theme-accent-strong, #1d4ed8);
+}
+.admin-schedule-month-actions > button:last-child {
+  min-width: 146px;
+  padding: 0 17px;
+  border: 1px solid var(--theme-accent-strong, #1d4ed8);
+  border-radius: 11px;
+  background: var(--theme-accent-strong, #1d4ed8);
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(29, 78, 216, .18);
+  white-space: nowrap;
+}
+.admin-schedule-month-actions > button[aria-label="Bulan sebelumnya"]:hover,
+.admin-schedule-month-actions > button[aria-label="Bulan berikutnya"]:hover,
+.admin-schedule-month-actions > .admin-schedule-today-button:hover {
+  border-color: var(--theme-accent, #2563eb);
+  background: var(--theme-accent, #2563eb);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(29, 78, 216, .14);
+}
+.admin-schedule-month-actions > button:last-child:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 3px 8px rgba(29, 78, 216, .22);
+}
+.admin-schedule-month-actions > button:active {
+  transform: translateY(1px);
+}
+.admin-schedule-month-actions > button:focus-visible {
+  outline: 3px solid var(--focus-ring, #93c5fd);
+  outline-offset: 2px;
+}
+@media(max-width:680px) {
+  .admin-schedule-month-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .admin-schedule-month-actions > button:last-child {
+    min-width: 146px;
+    margin-left: auto;
+  }
+}
+
+
+/* Keep the approved Admin Schedule controls above the post-hydration global theme button rules. */
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button {
+  min-height:48px !important;
+  height:48px !important;
+  border-radius:11px !important;
+  padding:0 14px !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+  line-height:1 !important;
+  box-shadow:0 1px 2px rgba(20,42,90,.06) !important;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan sebelumnya"],
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan berikutnya"],
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > .admin-schedule-today-button {
+  border:1px solid color-mix(in srgb,var(--palette-primary) 22%,var(--palette-border)) !important;
+  background:color-mix(in srgb,var(--palette-primary) 10%,var(--palette-surface)) !important;
+  color:var(--palette-primary-end,var(--palette-primary)) !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan sebelumnya"],
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan berikutnya"] {
+  width:48px !important;
+  min-width:48px !important;
+  padding:0 !important;
+  font-size:22px !important;
+  font-weight:800 !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > .admin-schedule-today-button {
+  min-width:72px !important;
+  padding:0 15px !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button:last-child {
+  min-width:146px !important;
+  padding:0 17px !important;
+  border:1px solid var(--palette-primary-btn,var(--palette-primary)) !important;
+  background:var(--palette-primary-btn,var(--palette-primary)) !important;
+  color:var(--palette-on-primary,#fff) !important;
+  box-shadow:0 2px 5px color-mix(in srgb,var(--palette-primary) 18%,transparent) !important;
+  white-space:nowrap !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan sebelumnya"]:hover:not(:disabled),
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan berikutnya"]:hover:not(:disabled),
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > .admin-schedule-today-button:hover:not(:disabled) {
+  border-color:var(--palette-primary) !important;
+  background:var(--palette-primary) !important;
+  color:var(--palette-on-primary,#fff) !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button:last-child:hover:not(:disabled) {
+  border-color:var(--palette-primary-hover) !important;
+  background:var(--palette-primary-hover) !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button:focus-visible {
+  outline:3px solid var(--palette-primary) !important;
+  outline-offset:2px !important;
+}
+
+
+/* Stack the month/year heading above its controls on compact calendar viewports. */
+@media (max-width: 900px) {
+  .admin-schedule-calendar .admin-schedule-calendar-header {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px;
+  }
+  .admin-schedule-calendar .admin-schedule-calendar-header > :first-child {
+    width:100%;
+  }
+  .admin-schedule-calendar .admin-schedule-month-actions {
+    width:100%;
+    justify-content:flex-start;
+  }
+  .admin-schedule-calendar .admin-schedule-calendar-header h2 {
+    white-space:normal;
+  }
+}
+
+
+/* Use the calendar's available width, not the browser viewport, for compact header layout.
+   The desktop split layout can leave the calendar narrow even on a laptop-sized viewport. */
+.admin-content .admin-schedule-calendar {
+  container-name: admin-schedule-calendar;
+  container-type: inline-size;
+}
+@container admin-schedule-calendar (max-width: 560px) {
+  .admin-schedule-calendar-header {
+    align-items:flex-start;
+    flex-direction:column;
+    gap:12px;
+  }
+  .admin-schedule-calendar-header > :first-child {
+    width:100%;
+  }
+  .admin-schedule-month-actions {
+    width:100%;
+    max-width:100%;
+    flex-wrap:wrap;
+    justify-content:flex-start;
+  }
+  .admin-schedule-calendar-header h2 {
+    white-space:normal;
+  }
+  .admin-schedule-month-actions > button:last-child {
+    margin-left:auto;
+  }
+}
+@container admin-schedule-calendar (max-width: 390px) {
+  .admin-schedule-month-actions > button:last-child {
+    flex:1 1 100%;
+    width:100%;
+    margin-left:0;
+  }
+}

@@ -767,3 +767,72 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - In Light Mode, inactive Admin navigation destinations have no visible outline at all supported viewport widths, matching the clean Dark Mode treatment. The active destination border and keyboard focus-visible indicator remain intact.
 - Added source regression coverage and authenticated Playwright assertions for mobile (390px) and desktop (1280px).
 - Presentation-only on Admin. Routes, role access, Tutor/Student navigation, logout/session behavior, APIs, database, Supabase, Auth/MPIN, secrets, and deployment settings are unchanged.
+
+## 2026-12-20 — Admin Schedule calendar accent palette
+
+- Admin → Jadwal uses component-scoped semantic accents: Blue/Violet for today, selected date, and focus; Teal for scheduled sessions; Amber for overdue attention; Slate for completed/neutral; Coral for cancelled sessions.
+- Light and Dark retain their approved global palettes; accents are scoped to the Admin schedule calendar and daily agenda only.
+- Date counts use a soft Teal marker. Agenda cards use a slim semantic edge and a text-labeled status chip; color is never the only status cue.
+- Presentation-only: calendar geometry, schedule CRUD, authorization, APIs, database, Auth/MPIN, and Production remain unchanged.
+
+
+## 2026-12-20 — Admin Schedule calendar visual refinement
+
+- Scheduled dates retain the neutral calendar surface; a small Teal dot and class count communicate availability without filling the entire date cell.
+- Blue (Light) and Violet (Dark) remain reserved for selected/today emphasis; status colors remain on agenda status chips and card edges.
+- Presentation-only. Calendar geometry, schedule behavior, data, permissions, Auth/MPIN, APIs, and Production are unchanged.
+
+
+## 2026-12-20 — Admin Schedule density and depth refinement
+
+- Scheduled date tiles now vary by class density: one class uses a Blue tint, two use Teal, and three or more use Violet.
+- Added restrained gradients, colored borders, and inset accent edges to create depth without using flat saturated fills.
+- Selected date and today remain visually dominant and independent of density colors. Dark Mode receives deeper luminous variants.
+- Presentation-only; the class count is derived from existing calendar events. No schedule data, business rules, permissions, or APIs changed.
+
+
+## 2026-12-20 — Admin Schedule card hierarchy
+- Keputusan pemilik: kartu sesi pada Agenda Harian disusun ulang menjadi empat lapis: judul kelas + status, waktu + durasi, identitas siswa dan tutor yang dibedakan labelnya, lalu tombol Edit dan Hapus.
+- Warna kartu mengikuti semantic palette kalender: aksen biru pada Light Mode dan ungu pada Dark Mode, teal untuk identitas Tutor, serta coral/rose untuk aksi Hapus. Status tetap memakai mapping status yang sudah ada.
+- Tombol Edit dan Hapus tetap terlihat langsung. Keduanya hanya dirender sesuai aturan existing: sesi terjadwal tanpa presensi dapat diubah/diarsipkan; sesi terkunci tetap menampilkan catatan penguncian.
+- Perubahan presentasional saja. Handler, API, aturan status, attendance lock, data, Auth/MPIN, Supabase, dan Production tidak diubah.
+
+
+## 2026-12-20 — Schedule card visual correction
+- Revisi setelah evaluasi visual pemilik: aksen warna pada iterasi pertama terlalu samar. Warna kalender harus tampak jelas pada baris waktu, blok identitas Siswa/Tutor, sisi kartu, serta tombol Edit/Hapus.
+- Tipografi, padding, jarak, badge status, dan tombol diperkecil secara proporsional agar kartu ringkas di right bar. Target sentuh tombol tetap minimal 36–38px.
+- Light: biru untuk waktu/Siswa/Edit, teal untuk Tutor, coral untuk Hapus. Dark: ungu untuk waktu/Siswa/Edit, teal untuk Tutor, rose untuk Hapus.
+- Perubahan hanya CSS/presentasi. Struktur JSX, handlers, API, data, aturan jadwal, attendance lock, Auth/MPIN, Supabase, dan Production tidak disentuh.
+
+
+## 2026-12-20 — Admin Schedule Today shortcut
+- Add a compact `Today` button exactly between the previous (`‹`) and next (`›`) month controls in the Admin calendar header.
+- Activating it returns the calendar to the current Asia/Jakarta date and selects that date so the Agenda Harian panel follows immediately.
+- Clear any open create/edit form and pending removal confirmation when returning to today; preserve all existing schedule actions and data behavior.
+- Preview-only UI change; no backend, API, database, Auth/MPIN, or Production changes.
+
+
+## 2026-12-20 — Admin Schedule calendar button visual reference
+- Apply the owner's supplied visual reference to the calendar month controls: soft tinted rounded buttons for previous / Today / next and a solid accent primary action for `+ Tambah jadwal`.
+- Match the reference's compact 48px height, approximate widths, spacing, rounded corners, and restrained shadows.
+- Preserve theme semantics: blue-led treatment in Light Mode and violet-led treatment in Dark Mode using existing theme tokens.
+- No behavior, route, backend, API, database, Auth/MPIN, or Production changes.
+
+
+## 2026-12-20 — Fix schedule button style flash after hydration
+- Root cause confirmed: post-hydration global theme button selectors under `html[data-mode]` override the less-specific Admin Schedule control rules.
+- Scope a stronger override only to `.admin-content .admin-schedule-calendar .admin-schedule-month-actions` and use the active palette tokens, preserving soft secondary controls and the solid primary add-schedule button after hydration.
+- Preserve Light blue / Dark violet theme behavior; no functional, backend, data, Auth/MPIN, or Production changes.
+
+
+## 2026-12-20 — Compact calendar header stacking
+- On compact screens (max-width 900px), stack the month/year label above the calendar control row.
+- Preserve the existing desktop layout above the breakpoint, button styles, ordering, and navigation behavior.
+- CSS-only, Preview branch; no backend or data changes.
+
+
+## 2026-12-20 — Container-aware Admin Schedule header
+- The calendar's responsive header must react to the calendar card's available inline size, not only the overall viewport width. The desktop sidebar + right-rail layout can make the calendar narrow on a laptop viewport wider than 900px.
+- Set the calendar card as an inline-size query container. At 560px or less, move the month/year heading above the controls and allow the controls to wrap; at 390px or less, put + Tambah jadwal on its own full-width row.
+- Retain the existing <=900px viewport fallback, theme palette, control order, and all interaction behavior.
+- CSS-only change on preview; no backend, API, data, Auth/MPIN, or Production changes.

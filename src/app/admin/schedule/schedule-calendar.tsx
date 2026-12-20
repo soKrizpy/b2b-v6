@@ -9,6 +9,7 @@ const emptyDraft = (date: string): Draft => ({ title: "", date, time: "09:00", d
 const dateKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
 const timeLabel = (iso: string) => new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" }).format(new Date(iso));
 const monthLabel = (month: string) => new Intl.DateTimeFormat("id-ID", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(month + "-01T00:00:00Z"));
+const statusTone = (status: string | null) => status === "scheduled" ? "is-scheduled" : status === "selesai" ? "is-completed" : status === "terlewat" ? "is-overdue" : status === "cancelled" ? "is-cancelled" : "is-neutral";
 const statusLabel = (status: string | null) => status === "scheduled" ? "Terjadwal" : status === "selesai" ? "Selesai" : status === "terlewat" ? "Terlewat" : status === "cancelled" ? "Dibatalkan" : status ?? "—";
 const makeLocalDateTime = (date: string, time: string) => new Date(date + "T" + time + ":00+07:00").toISOString();
 
@@ -45,6 +46,16 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
     const [y, m] = month.split("-").map(Number);
     const next = new Date(Date.UTC(y, m - 1 + delta, 1));
     router.push("/admin/schedule?month=" + next.toISOString().slice(0, 7) + "&day=" + selectedDate.slice(-2));
+  };
+  const goToToday = () => {
+    setSelectedDate(todayDate);
+    setEditing(null);
+    setPendingRemove(null);
+    setDraft(emptyDraft(todayDate));
+    setFormOpen(false);
+    setError("");
+    setNotice("");
+    router.push("/admin/schedule?month=" + todayDate.slice(0, 7) + "&day=" + Number(todayDate.slice(-2)));
   };
   const startCreate = (date = selectedDate) => {
     setEditing(null); setPendingRemove(null); setDraft(emptyDraft(date)); setError(""); setNotice(""); setFormOpen(true);
@@ -101,18 +112,17 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
     <section className="admin-schedule-calendar" aria-label="Kalender jadwal">
       <div className="admin-schedule-calendar-header">
         <div><p className="mpin-eyebrow">KALENDER KELAS</p><h2>{monthLabel(month)}</h2></div>
-        <div className="admin-schedule-month-actions"><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(-1)} aria-label="Bulan sebelumnya">‹</button><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(1)} aria-label="Bulan berikutnya">›</button><button type="button" className="mpin-button" onClick={() => startCreate()}>+ Tambah jadwal</button></div>
+        <div className="admin-schedule-month-actions"><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(-1)} aria-label="Bulan sebelumnya">‹</button><button type="button" className="mpin-button mpin-button-secondary admin-schedule-today-button" onClick={goToToday}>Today</button><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(1)} aria-label="Bulan berikutnya">›</button><button type="button" className="mpin-button" onClick={() => startCreate()}>+ Tambah jadwal</button></div>
       </div>
       <div className="admin-schedule-grid">
         {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(day => <div className="admin-schedule-weekday" key={day}>{day}</div>)}
         {days.map(cell => {
           const count = events.filter(e => dateKey(e.meetingDate) === cell.date).length;
-          return <button key={cell.date} type="button" disabled={!cell.inMonth} aria-label={new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeZone: "UTC" }).format(new Date(cell.date + "T12:00:00Z")) + (count ? `, ${count} kelas` : "")} aria-pressed={selectedDate === cell.date} className={"admin-schedule-day" + (cell.inMonth ? "" : " is-outside") + (cell.date === todayDate ? " is-today" : "") + (count ? " has-events" : "") + (selectedDate === cell.date ? " is-selected" : "")} onClick={() => { setSelectedDate(cell.date); setFormOpen(false); setPendingRemove(null); }}>
+          return <button key={cell.date} type="button" disabled={!cell.inMonth} aria-label={new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeZone: "UTC" }).format(new Date(cell.date + "T12:00:00Z")) + (count ? `, ${count} kelas` : "")} aria-pressed={selectedDate === cell.date} className={"admin-schedule-day" + (cell.inMonth ? "" : " is-outside") + (cell.date === todayDate ? " is-today" : "") + (count ? " has-events" : "") + (count >= 3 ? " has-high-density" : count === 2 ? " has-medium-density" : count === 1 ? " has-low-density" : "") + (selectedDate === cell.date ? " is-selected" : "")} onClick={() => { setSelectedDate(cell.date); setFormOpen(false); setPendingRemove(null); }}>
             <span>{Number(cell.date.slice(-2))}</span>{count ? <small>{count} kelas</small> : null}
           </button>;
         })}
       </div>
-      <p className="admin-operations-note">Pilih tanggal untuk melihat kelas. Sesi yang sudah memiliki presensi atau sudah selesai tidak dapat diubah atau dihapus.</p>
     </section>
     {formOpen ? <section className="admin-schedule-form-card">
       <div className="admin-schedule-section-heading"><div><p className="mpin-eyebrow">{editing ? "EDIT JADWAL" : "JADWAL BARU"}</p><h2>{editing ? "Perbarui jadwal" : "Tambah jadwal kelas"}</h2></div><button type="button" className="mpin-button mpin-button-secondary" onClick={() => setFormOpen(false)}>Tutup</button></div>
@@ -141,9 +151,22 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
         </div>
       ) : null}
       {selectedEvents.length ? <div className="admin-schedule-event-list">{selectedEvents.map(item => <article className="admin-schedule-event" key={item.id}>
+        <div className="admin-schedule-event-heading">
+          <div className="admin-schedule-event-title"><h3>{item.title}</h3></div>
+          <span className={"admin-schedule-status " + statusTone(item.status)}>{statusLabel(item.status)}</span>
+        </div>
         <div className="admin-schedule-event-time"><strong>{timeLabel(item.meetingDate)}</strong><small>{item.durationMinutes} menit</small></div>
-        <div className="admin-schedule-event-details"><h3>{item.title}</h3><p>Tutor: {item.tutorName}</p><p>Siswa: {item.studentNames.join(", ") || "Belum ada siswa"}</p><span className="admin-operations-live">{statusLabel(item.status)}</span></div>
-        {item.status === "scheduled" && !item.hasAttendance ? <div className="admin-schedule-event-actions"><button type="button" className="mpin-button mpin-button-secondary" onClick={() => startEdit(item)} disabled={busy}>Edit</button><button type="button" className="mpin-button mpin-button-secondary" onClick={() => { setError(""); setNotice(""); setPendingRemove(item); }} disabled={busy}>Hapus</button></div> : <small className="admin-operations-note">Terkunci · data sesi dipertahankan</small>}
+        <div className="admin-schedule-event-people">
+          <div className="admin-schedule-event-person admin-schedule-event-students">
+            <span className="admin-schedule-person-label">SISWA</span>
+            <p>{item.studentNames.join(", ") || "Belum ada siswa"}</p>
+          </div>
+          <div className="admin-schedule-event-person admin-schedule-event-tutor">
+            <span className="admin-schedule-person-label">TUTOR</span>
+            <p>{item.tutorName}</p>
+          </div>
+        </div>
+        {item.status === "scheduled" && !item.hasAttendance ? <div className="admin-schedule-event-actions"><button type="button" className="mpin-button mpin-button-secondary admin-schedule-action-edit" onClick={() => startEdit(item)} disabled={busy}>Edit</button><button type="button" className="mpin-button mpin-button-secondary admin-schedule-action-delete" onClick={() => { setError(""); setNotice(""); setPendingRemove(item); }} disabled={busy}>Hapus</button></div> : <small className="admin-operations-note">Terkunci · data sesi dipertahankan</small>}
       </article>)}</div> : <div className="admin-operations-empty">Tidak ada kelas pada tanggal ini.</div>}
     </section>
     {error && !formOpen ? <p className="mpin-error" role="alert">{error}</p> : null}

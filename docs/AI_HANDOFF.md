@@ -351,3 +351,61 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - At mobile widths only, the three Admin logout presentation wrappers use `display: contents`, allowing the existing single SessionLogoutButton to participate as grid item six. Desktop/tablet layout and Tutor/Student navigation are unchanged.
 - Logout still uses the existing `/api/session/logout` flow and existing login destination; no session/auth logic was modified.
 - Preview-only UI correction. Confirm visually at 390px after the exact Preview deployment is READY; do not mark mobile acceptance complete before screenshot confirmation.
+
+
+## 2026-12-20 — Admin Schedule palette polish
+
+- On preview, the Admin monthly calendar and daily agenda receive component-scoped Light/Dark semantic accents for today/selection, scheduled, overdue, completed/neutral, and cancelled states.
+- The UI uses labeled status chips and slim semantic event-card edges; calendar date counts use a soft Teal marker.
+- Change is presentation-only. No schedule business logic, API, database, Auth/MPIN, global palette, Production, or deployment configuration is changed.
+- Verification must be recorded against the exact resulting Preview commit; do not infer authenticated visual acceptance from source inspection alone.
+
+
+## 2026-12-20 — Admin scheduled-student card hierarchy
+- Admin Schedule daily agenda cards now use a consistent order: class title and status at the top, time/duration in a highlighted row, separate Student and Tutor identity blocks, then visible Edit and Archive actions.
+- Light Mode uses the existing calendar blue/teal/coral semantic accents; Dark Mode uses the same schedule tokens resolved to violet/teal/rose. Cards remain compact in the agenda right rail and stack cleanly on narrow screens.
+- Existing edit/archive handlers, status rules, attendance lock, API requests, and schedule data remain unchanged. UI-only Preview change.
+
+
+## 2026-12-20 — Schedule card visual correction
+- Follow-up visual correction after owner feedback: the first hierarchy pass was too subdued. Strengthen visible calendar-derived color on the time row, student/tutor identity blocks, card accent edge, and Edit/Delete actions.
+- Compact the card typography, spacing, identity blocks, and action controls to fit the Agenda Harian right rail without sacrificing readable touch targets.
+- Light Mode: blue student/time/edit accents, teal tutor identity, rose delete. Dark Mode: violet student/time/edit accents, teal tutor identity, rose delete. Existing schedule tokens provide the mode-specific colors.
+
+
+## Admin Schedule calendar Today shortcut — 2026-12-20
+
+- Added a `Today` control between previous-month and next-month navigation on the Admin schedule calendar.
+- The action navigates to the current date in the Asia/Jakarta timezone, selects that date for Agenda Harian, and closes/clears any open schedule form or pending removal state.
+- Preview-only UI interaction. Existing month navigation, schedule CRUD, and data/API behavior remain unchanged.
+
+
+## Admin Schedule calendar button visual reference — 2026-12-20
+
+- Owner-approved reference: compact 48px-high rounded controls; pale blue-tinted previous/Today/next buttons with blue labels/icons; solid blue primary `+ Tambah jadwal` button.
+- Implemented in `src/app/globals.css` for the Admin monthly calendar controls, including consistent spacing, border, subtle shadow, hover, active, and focus-visible states.
+- Colors follow the active theme tokens: blue in Light Mode and violet in Dark Mode. Existing button order, navigation behavior, and schedule actions are unchanged.
+- Preview-only CSS change; no backend, API, database, Auth/MPIN, or Production changes.
+
+
+## Admin Schedule post-hydration button style correction — 2026-12-20
+
+- Root cause: global theme selectors gated by `html[data-mode]` have greater specificity than the initial schedule button styling. They apply after client hydration and overwrite the approved controls, explaining the brief flash.
+- Added a narrowly scoped, higher-specificity override under the Admin schedule calendar for the four month/action controls. It uses active palette tokens and explicit declarations to preserve the reference styling after hydration in both Light and Dark modes.
+- No interaction, schedule data, route, or other page styles changed.
+
+
+## Admin Schedule compact calendar header — 2026-12-20
+
+- At viewport widths up to 900px, place the month/year heading above the month navigation and Today / Add Schedule controls.
+- Keep the existing desktop horizontal header at wider widths and preserve control order and behavior.
+- CSS-only, Preview branch.
+
+
+## Admin Schedule container-aware calendar header — 2026-12-20
+
+- The previous 900px viewport breakpoint did not cover laptop layouts where the Admin sidebar and Agenda Harian right rail reduce the calendar's own width while the browser viewport remains wider than 900px.
+- Added an inline-size container to the calendar card and stack the month/year heading above its controls when the calendar card is 560px wide or narrower.
+- Allow the controls to wrap within the card; at 390px or narrower, the + Tambah jadwal action occupies its own full-width row so it cannot overflow the card.
+- Existing viewport breakpoint remains as a fallback for narrow screens. Button order, theme styling, and calendar interactions are unchanged.
+- CSS-only Preview change; no backend, API, schedule data, Auth/MPIN, or Production changes.
