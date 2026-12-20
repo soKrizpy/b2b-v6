@@ -175,9 +175,10 @@ The Admin monthly calendar uses a restrained semantic accent layer on top of the
 | Calendar element | Light Mode | Dark Mode |
 |---|---|---|
 | Today / selected date / focus | Blue #1677E8 with soft blue surface | Violet #A78BFA with translucent violet surface |
-| Scheduled | Teal #0F766E on soft teal | Teal #2DD4BF on translucent teal |
+| Scheduled date | Neutral surface with a small Teal dot + count | Neutral surface with a small Teal dot + count |
+| Selected / today | Blue border and soft Blue selected surface | Violet border and soft Violet selected surface |
 | Overdue attention | Amber #92400E on soft amber | Amber #FBBF24 on translucent amber |
 | Completed / neutral | Slate #64748B on soft slate | Muted lavender-slate #C2B8D6 on translucent neutral |
 | Cancelled / attention | Coral-red #B91C1C on soft coral | Coral #FB7185 on translucent coral |
 
-Use a slim event-card edge and a labeled status chip together; do not communicate status through color alone. Keep calendar geometry, schedule behavior, global theme tokens, and non-calendar pages unchanged.
+Use a small Teal dot beside the class count; never fill every scheduled date cell with Teal. Keep ordinary dates neutral, and reserve the Blue/Violet soft surface for the selected date. Use a slim event-card edge and a labeled status chip together; do not communicate status through color alone. Keep calendar geometry, schedule behavior, global theme tokens, and non-calendar pages unchanged.
