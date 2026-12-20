@@ -807,6 +807,13 @@ export default function LessonWorkspace({
                 {checkQuestion.options.map((option) => (
                   <label
                     key={option.id}
+                    className={
+                      checkAnswers[0] !== option.id
+                        ? "lesson-check-option"
+                        : checkAnswers[0] === checkQuestion.correctOption
+                          ? "lesson-check-option lesson-check-option--correct"
+                          : "lesson-check-option lesson-check-option--wrong"
+                    }
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -815,9 +822,7 @@ export default function LessonWorkspace({
                       minHeight: 52,
                       border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
                       borderRadius: 12,
-                      background: checkAnswers[0] === option.id
-                        ? "var(--v6-color-primary-soft, #e8f1ff)"
-                        : "var(--v6-color-surface, #fff)",
+                      background: "var(--v6-color-surface, #fff)",
                       cursor: "pointer",
                     }}
                   >
@@ -836,13 +841,14 @@ export default function LessonWorkspace({
                   <aside
                     role="status"
                     aria-live="polite"
+                    className={
+                      checkAnswers[0] === checkQuestion.correctOption
+                        ? "lesson-check-feedback lesson-check-feedback--correct"
+                        : "lesson-check-feedback lesson-check-feedback--wrong"
+                    }
                     style={{
                       padding: 14,
                       borderRadius: 12,
-                      background: checkAnswers[0] === checkQuestion.correctOption
-                        ? "var(--v6-color-success-soft, #dcfce7)"
-                        : "var(--v6-color-encourage-soft, #fef3c7)",
-                      border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
                       color: "var(--v6-color-text, inherit)",
                     }}
                   >
