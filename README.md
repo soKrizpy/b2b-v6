@@ -203,3 +203,8 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - The selected answer option and its immediate feedback panel use a clear semantic state: soft green background with green outline for a correct answer, soft red background with red outline for an incorrect answer.
 - Unselected options remain neutral. Light Mode uses deeper green/red outlines; Dark Mode uses brighter accessible variants.
 - Presentation-only. Question content, correct-answer logic, progress persistence, scoring, quiz attempts, navigation, APIs, Auth/MPIN, database, and Production are unchanged.
+
+## 2026-12-20 — Student Lesson save confirmation
+- Removed the transient “Tersimpan” success popup after ordinary slide transitions. Progress continues to save normally in the background.
+- Error feedback remains visible when saving fails; other task-specific confirmations are unchanged.
+- UI feedback only. No change to persistence, progress rules, curriculum, APIs, Auth/MPIN, database, or Production.
