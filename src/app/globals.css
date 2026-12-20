@@ -7437,3 +7437,60 @@ html[data-mode="dark"] .admin-content .admin-schedule-day-panel .admin-schedule-
     margin-left: auto;
   }
 }
+
+
+/* Keep the approved Admin Schedule controls above the post-hydration global theme button rules. */
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button {
+  min-height:48px !important;
+  height:48px !important;
+  border-radius:11px !important;
+  padding:0 14px !important;
+  font-size:14px !important;
+  font-weight:700 !important;
+  line-height:1 !important;
+  box-shadow:0 1px 2px rgba(20,42,90,.06) !important;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease,transform .16s ease !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan sebelumnya"],
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan berikutnya"],
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > .admin-schedule-today-button {
+  border:1px solid color-mix(in srgb,var(--palette-primary) 22%,var(--palette-border)) !important;
+  background:color-mix(in srgb,var(--palette-primary) 10%,var(--palette-surface)) !important;
+  color:var(--palette-primary-end,var(--palette-primary)) !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan sebelumnya"],
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan berikutnya"] {
+  width:48px !important;
+  min-width:48px !important;
+  padding:0 !important;
+  font-size:22px !important;
+  font-weight:800 !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > .admin-schedule-today-button {
+  min-width:72px !important;
+  padding:0 15px !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button:last-child {
+  min-width:146px !important;
+  padding:0 17px !important;
+  border:1px solid var(--palette-primary-btn,var(--palette-primary)) !important;
+  background:var(--palette-primary-btn,var(--palette-primary)) !important;
+  color:var(--palette-on-primary,#fff) !important;
+  box-shadow:0 2px 5px color-mix(in srgb,var(--palette-primary) 18%,transparent) !important;
+  white-space:nowrap !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan sebelumnya"]:hover:not(:disabled),
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button[aria-label="Bulan berikutnya"]:hover:not(:disabled),
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > .admin-schedule-today-button:hover:not(:disabled) {
+  border-color:var(--palette-primary) !important;
+  background:var(--palette-primary) !important;
+  color:var(--palette-on-primary,#fff) !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button:last-child:hover:not(:disabled) {
+  border-color:var(--palette-primary-hover) !important;
+  background:var(--palette-primary-hover) !important;
+}
+html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-actions > button:focus-visible {
+  outline:3px solid var(--palette-primary) !important;
+  outline-offset:2px !important;
+}
