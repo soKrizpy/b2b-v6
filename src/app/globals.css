@@ -6914,3 +6914,21 @@ html[data-mode="dark"] .admin-content .admin-schedule-workspace {
 .admin-content .admin-schedule-workspace button:focus-visible,
 .admin-content .admin-schedule-workspace input:focus-visible,
 .admin-content .admin-schedule-workspace select:focus-visible { outline:3px solid var(--schedule-accent); outline-offset:2px; }
+
+/* Admin Schedule refinement — scheduled dates stay neutral; teal is an indicator only. */
+.admin-content .admin-schedule-day.has-events:not(.is-selected):not(.is-today) {
+  background:var(--theme-surface);
+}
+.admin-content .admin-schedule-day small {
+  display:inline-flex; align-items:center; gap:6px; min-height:0; padding:0;
+  border:0; border-radius:0; background:transparent; color:var(--schedule-teal);
+  font-size:11px; font-weight:800;
+}
+.admin-content .admin-schedule-day small::before {
+  width:7px; height:7px; flex:0 0 7px; border-radius:50%;
+  background:var(--schedule-teal); content:"";
+}
+.admin-content .admin-schedule-day.is-selected small,
+.admin-content .admin-schedule-day.is-today small {
+  color:var(--schedule-teal);
+}
