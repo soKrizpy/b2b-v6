@@ -409,3 +409,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Allow the controls to wrap within the card; at 390px or narrower, the + Tambah jadwal action occupies its own full-width row so it cannot overflow the card.
 - Existing viewport breakpoint remains as a fallback for narrow screens. Button order, theme styling, and calendar interactions are unchanged.
 - CSS-only Preview change; no backend, API, schedule data, Auth/MPIN, or Production changes.
+
+
+## Scratch Beginner content audit and revision specification — 2026-12-20
+
+- Completed a read-only content/code audit of all 16 published topics in Supabase module 29. Findings and topic-by-topic acceptance criteria are documented in `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`.
+- Highest-priority accuracy gaps: Topic 5 title includes sound but its current project/code does not teach sound; Topic 7's one-second wait does not guarantee one point per touch; Topic 4's Stage example does not demonstrate the second backdrop; Topic 6's repeated negative-branch speech may flicker; Topic 13's timer/game-over behavior needs an owner decision.
+- The revision document is a specification only. No runtime curriculum, database, learning node, Quiz, Final Boss, student progress, Lesson Engine, backend, Auth/MPIN, or Production changes were made.
+- Preserve the existing 16 titles/order and all runtime IDs/mappings. Topic 13 behavior must not be changed until the owner resolves the open design questions in the specification.
