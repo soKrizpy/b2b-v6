@@ -543,7 +543,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     const tutorNoteField = page.getByLabel(/Catatan Tutor/i);
     // Selalu tulis marker unik/deterministik agar draft lama dari run sebelumnya
     // tidak membuat assertion Parent Hub membandingkan catatan yang salah.
-    const e2eTutorNote = "Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi. (Uji E2E Joni)";
+    const e2eTutorNote = `Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi. (Uji E2E Joni ${Date.now()})`;
     await tutorNoteField.fill(e2eTutorNote);
 
     await page.getByRole("button", { name: "Simpan Draf" }).click();
@@ -605,7 +605,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.goto("/student/parent-hub");
     await expect(page.getByRole("heading", { name: "Laporan Sesi Tutor" })).toBeVisible();
     const tutorReportRegion = page.getByRole("region", { name: "Laporan Sesi Tutor" });
-    await expect(tutorReportRegion.getByText(/Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi\./)).toBeVisible();
+    const latestTutorReport = tutorReportRegion.locator(".parent-hub-report").first();
+    await expect(latestTutorReport.getByText(e2eTutorNote, { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Perkembangan Belajar" })).toBeVisible();
     const parentProgressFill = page.locator(".parent-hub-progress-track > span").first();
     await expect(parentProgressFill, "Parent Hub progress fill must be lime").toBeVisible();
