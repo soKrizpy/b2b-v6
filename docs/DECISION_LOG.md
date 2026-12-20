@@ -912,3 +912,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Removed the transient “Tersimpan” success popup after ordinary slide transitions. Progress continues to save normally in the background.
 - Error feedback remains visible when saving fails; other task-specific confirmations are unchanged.
 - UI feedback only. No change to persistence, progress rules, curriculum, APIs, Auth/MPIN, database, or Production.
+
+## 2026-12-20 — Student Lesson styling is a shared Lesson Engine standard
+- Decision: the enriched student Lesson visual language applies to every topic and every future curriculum module through the shared dynamic Student Lesson Workspace; it is not a one-topic or Scratch Beginner-only treatment.
+- Reuse the common slide/node/stage components and centralized theme CSS. Preserve Light blue-led / Dark violet-led palettes, lime accents, code panel treatment, concise `Tersalin` copy feedback, and green/red correctness states.
+- Keep module-specific curriculum content, topic identities/order, node sequences, quizzes, and learning goals distinct and data-driven. Do not create per-module visual forks or change the approved slide flow for consistency.
+- Validate shared-style changes across representative topics/modules, both themes, and responsive sizes.
