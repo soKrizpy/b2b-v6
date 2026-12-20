@@ -934,3 +934,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Berlaku untuk seluruh topik Scratch Beginner module 29 dan modul berikutnya yang memakai shared Workspace.
 - Tidak mengubah urutan slide, navigasi, workflow stages, penyimpanan progres, data kurikulum, kuis, tantangan, submission, API, Supabase, Auth/MPIN, atau data siswa.
 - Ilustrasi: jangan memakai gambar dekoratif/tidak relevan. Runtime learning node saat ini belum memiliki field gambar terstruktur; ilustrasi per topik perlu dibuat dan dipetakan ke konsep yang tepat sebelum ditampilkan.
+
+
+## 2026-12-20 — Bonus challenge must show a concrete Scratch example
+- Keputusan: tantangan bonus yang meminta siswa menyusun blok harus menyertakan contoh kode/blok yang bisa ditiru, bukan instruksi paragraf saja.
+- Shared Workspace sekarang mendukung field opsional `code` pada challenge dan menampilkannya dalam panel kode Scratch dengan tombol salin.
+- Penerapan pertama: Scratch Beginner Topik 8, “Bintang di Tempat Acak”. Kode memperlihatkan posisi acak aman, kondisi `Skor > 5`, dua respons, dan uji nilai 4/5/6.
+- Pertahankan pola ini untuk tantangan lain yang membutuhkan susunan blok; contoh harus sesuai materi dan tidak memperkenalkan konsep baru yang belum diajarkan.
