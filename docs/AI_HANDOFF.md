@@ -451,3 +451,15 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Backup: `backup_m29_20261218.topic_p3_20261220_before` (topic ID 191).
 - Runtime verification: topic remains published with 12 learning nodes and 5 Quiz questions; node IDs/order and Quiz answer indices preserved. No Final Boss, student progress, Quiz attempts, gates, evaluation, schema/migration, Auth/MPIN, or Production changes.
 - Scratch Editor validation and child-testing are still outstanding; do not claim the example code is editor-tested.
+
+
+## 2026-12-20 — Static technical audit of Scratch Beginner projects
+- Static review covered all 16 published module 29 topics, their project instructions, learning-node examples, and project deliverables.
+- Two initialization-order risks were corrected in runtime content:
+  - Topic 13 (ID 191): a single green-flag initialization script sets Waktu=30, Nyawa=3, Berakhir=0, then broadcasts Mulai. Timer, Game Over monitor, and Nyawa collision scripts start only on receiving Mulai. The timer rechecks Waktu > 0 AND Nyawa > 0 after its one-second wait before decrementing; Game Over is Waktu = 0 OR Nyawa < 1. This keeps Nyawa values below zero valid for debugging.
+  - Topic 14 (ID 192): one green-flag initialization script sets Skor=0 and Level=1, then broadcasts MulaiLevel. Level checking and Bintang behavior start only after that broadcast, avoiding stale values from a previous run.
+- Backup before these validation corrections: `backup_m29_20261218.topic_validation_20261220_before` (3 rows: topic IDs 153, 191, 192). Earlier P3 backup for Topic 13 is also retained.
+- Database verification after corrections: 16/16 topics published; 12 nodes and 5 Quiz questions per topic; 192 nodes and 80 Quiz questions total. Node IDs/order and Quiz answer_index were preserved for Topics 13 and 14.
+- Static syntax scan found no `<=` or `>=` comparison operators in code examples; Topic 13 uses Scratch's `Nyawa < 1` to represent zero or negative integer values.
+- Topics 12 and 15 intentionally use design/test artifacts rather than executable Scratch projects; Topic 16 provides a project architecture example. These are appropriate deliverables for their learning goals.
+- This is a content/static review only. No claim of execution in Scratch Editor or child-testing; those remain outstanding. No app source, schema/migration, student progress, Quiz attempts, Final Boss, gates, evaluation rules, Auth/MPIN, or Production changes.
