@@ -514,3 +514,10 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Slide sequence, navigation, stage/progress persistence, curriculum records, quiz, challenge, submission, API, Supabase, Auth/MPIN, and student data are unchanged.
 - Applies to Scratch Beginner module 29 and future modules using the shared Workspace.
 - Image note: current runtime learning-node shape does not define a topic illustration field. Do not fabricate image URLs or add unrelated images. Topic-specific illustrations require approved assets and a content-to-image mapping.
+
+
+## 2026-12-20 — Code examples inside bonus challenges
+- Challenge content supports an optional `code` string. When present, the shared Student Lesson Workspace renders it in the established Scratch code panel with a copy action.
+- Scratch Beginner Topic 8 (topic row ID 153; module 29) “Bintang di Tempat Acak” has been updated in `topics.lesson_content.challenge[0]` with a full Scratch starter script.
+- The example checks `Skor > 5`, gives different responses, then moves Bintang to safe random coordinates. The instructions explicitly ask students to test 4, 5, and 6.
+- Scope: UI rendering support + the single requested Topic 8 bonus content. No auth, MPIN, schema, migration, lesson progress, quiz, or submission logic changed.
