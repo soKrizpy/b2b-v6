@@ -836,3 +836,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Set the calendar card as an inline-size query container. At 560px or less, move the month/year heading above the controls and allow the controls to wrap; at 390px or less, put + Tambah jadwal on its own full-width row.
 - Retain the existing <=900px viewport fallback, theme palette, control order, and all interaction behavior.
 - CSS-only change on preview; no backend, API, data, Auth/MPIN, or Production changes.
+
+
+## 2026-12-20 — Scratch Beginner content audit specification
+- Record the read-only audit of all 16 active Scratch Beginner topics (module 29) in `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`.
+- Use the external Lesson Engine reference only for instructional structure and teaching technique. Existing b2b-v6 topic titles, order, projects, IDs, and curriculum scope remain authoritative.
+- The audit identifies content/code accuracy gaps and defines acceptance criteria; it does not authorize runtime data edits. Preserve all learning nodes, quiz keys, Quiz attempts, Final Boss, student progress, and evaluation rules.
+- Topic 13 requires an explicit owner decision about stopping the timer on Nyawa-based Game Over and whether Nyawa is constrained to zero before changing its code or instructions.
+- No database, backend, Auth/MPIN, or Production changes are included in this decision.
