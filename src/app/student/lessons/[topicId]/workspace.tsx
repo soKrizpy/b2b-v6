@@ -523,7 +523,7 @@ export default function LessonWorkspace({
                     try {
                       await navigator.clipboard.writeText(codeText);
                       setFeedbackTone("success");
-                      setMessage("Kode berhasil disalin. Sekarang kamu bisa mencobanya di Scratch!");
+                      setMessage("Tersalin");
                     } catch {
                       setFeedbackTone("encourage");
                       setMessage("Kode belum bisa disalin. Kamu tetap bisa membacanya dan menyusun blok di Scratch.");
