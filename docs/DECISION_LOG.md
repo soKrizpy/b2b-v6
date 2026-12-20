@@ -869,6 +869,7 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 
 
 ## 2026-12-20 — Scratch Beginner P3 content corrections (module 29)
+- Implementasi memakai blok Scratch `Nyawa < 1` untuk kondisi nol atau negatif karena Scratch tidak menyediakan operator `<=`; secara matematis ini setara dengan `Nyawa <= 0` untuk nilai bilangan bulat.
 - Keputusan pemilik: ketika Nyawa mencapai 0 atau kurang, Timer berhenti dan Game Over aktif. Waktu juga tetap menjadi pemicu Game Over saat mencapai 0.
 - Kondisi terminal: Waktu = 0 ATAU Nyawa <= 0. Timer hanya mengurangi Waktu ketika Waktu > 0 DAN Nyawa > 0, dengan pemeriksaan ulang setelah jeda sebelum pengurangan.
 - Nyawa negatif tetap diizinkan untuk latihan debugging; tidak dipaksa berhenti di nol.
