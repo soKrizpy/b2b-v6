@@ -422,6 +422,6 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 ## Scratch Beginner P0 runtime revisions — 2026-12-20
 
 - Applied content-only corrections to module 29 topics 4–7 as detailed in `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`.
-- Topic 4 Stage sample now changes backdrop from rumah to hutan after the first scene. Topic 5 now teaches a short sound within the four-repeat animation. Topic 6 uses persistent say blocks instead of restarting one-second speech timers. Topic 7 awards one point per distinct contact and moves the Star only after Player separates.
+- Topic 4 Stage sample now changes backdrop from rumah to hutan after the first scene. Topic 5 now teaches a short sound within the four-repeat animation. Topic 6 uses persistent say blocks instead of restarting one-second speech timers. Topic 7 resets Score once on the Player sprite, awards one point per distinct contact in the Star script, and moves the Star only after Player separates.
 - Topic 13 was deliberately not changed; timer behavior on Nyawa-triggered Game Over remains pending owner decision. Negative Nyawa remains acceptable as a debugging exercise per owner direction.
 - Pre-update copy is retained in `backup_m29_20261218.topic_p0_20261220_before`. No application source, schema, migrations, student progress, assessment attempts, Final Boss, Auth/MPIN, or Production changes.
