@@ -859,3 +859,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Topic 3: make separate event scripts explicit. Topic 8: clarify that Skor > 5 means scores 0–5 take the else branch and 6+ take the true branch. Topic 10: hide the source sprite and explicitly show each clone before its falling behavior. Topic 14: initialize Level=1 on green flag, clarify the score threshold, and prevent repeat touch handling while the player remains in contact.
 - Before-state backup: `backup_m29_20261218.topic_p1_20261220_before` (topic IDs 148, 153, 155, 192). Verification confirmed four backup rows and unchanged node IDs/order, node counts, Quiz counts, and answer indices.
 - Content-only Supabase update. Topic 13 remains untouched; no schema/migration, app source, Auth/MPIN, backend, student-progress, Final Boss, or Production changes.
+
+
+## 2026-12-20 — Scratch Beginner P2 content corrections (module 29)
+- Continued P2 revisions on topics 1, 2, 9, 11, 12, 15, and 16 while preserving titles/order, IDs, 12 learning nodes/topic, five Quiz questions/topic, Quiz answer indices, Final Boss, student progress, and evaluation rules.
+- Topic 1: keep two independent green-flag greetings; third sprite is optional bonus, no unlearned sequencing assumption. Topic 2: concrete safe coordinate examples. Topic 9: explicit sender/receiver roles. Topic 11: safe reproducible practice bug on a copy. Topic 12: one measurable design goal. Topic 15: one mandatory fix, second fix optional. Topic 16: measurable final-project criteria for games or interactive stories.
+- Before-state backup: `backup_m29_20261218.topic_p2_20261220_before` (topic IDs 146, 147, 154, 156, 190, 193, 157). Verification confirms unchanged node IDs/order, node counts, Quiz counts, and answer indices.
+- Content-only Supabase update. Topic 13 remains untouched; no schema/migration, app source, Auth/MPIN, backend, student-progress, Final Boss, or Production changes.
