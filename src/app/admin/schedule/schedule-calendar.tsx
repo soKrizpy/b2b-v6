@@ -47,6 +47,16 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
     const next = new Date(Date.UTC(y, m - 1 + delta, 1));
     router.push("/admin/schedule?month=" + next.toISOString().slice(0, 7) + "&day=" + selectedDate.slice(-2));
   };
+  const goToToday = () => {
+    setSelectedDate(todayDate);
+    setEditing(null);
+    setPendingRemove(null);
+    setDraft(emptyDraft(todayDate));
+    setFormOpen(false);
+    setError("");
+    setNotice("");
+    router.push("/admin/schedule?month=" + todayDate.slice(0, 7) + "&day=" + Number(todayDate.slice(-2)));
+  };
   const startCreate = (date = selectedDate) => {
     setEditing(null); setPendingRemove(null); setDraft(emptyDraft(date)); setError(""); setNotice(""); setFormOpen(true);
   };
@@ -102,7 +112,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
     <section className="admin-schedule-calendar" aria-label="Kalender jadwal">
       <div className="admin-schedule-calendar-header">
         <div><p className="mpin-eyebrow">KALENDER KELAS</p><h2>{monthLabel(month)}</h2></div>
-        <div className="admin-schedule-month-actions"><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(-1)} aria-label="Bulan sebelumnya">‹</button><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(1)} aria-label="Bulan berikutnya">›</button><button type="button" className="mpin-button" onClick={() => startCreate()}>+ Tambah jadwal</button></div>
+        <div className="admin-schedule-month-actions"><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(-1)} aria-label="Bulan sebelumnya">‹</button><button type="button" className="mpin-button mpin-button-secondary admin-schedule-today-button" onClick={goToToday}>Today</button><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(1)} aria-label="Bulan berikutnya">›</button><button type="button" className="mpin-button" onClick={() => startCreate()}>+ Tambah jadwal</button></div>
       </div>
       <div className="admin-schedule-grid">
         {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(day => <div className="admin-schedule-weekday" key={day}>{day}</div>)}
