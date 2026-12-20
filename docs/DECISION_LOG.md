@@ -774,3 +774,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Light and Dark retain their approved global palettes; accents are scoped to the Admin schedule calendar and daily agenda only.
 - Date counts use a soft Teal marker. Agenda cards use a slim semantic edge and a text-labeled status chip; color is never the only status cue.
 - Presentation-only: calendar geometry, schedule CRUD, authorization, APIs, database, Auth/MPIN, and Production remain unchanged.
+
+
+## 2026-12-20 — Admin Schedule calendar visual refinement
+
+- Scheduled dates retain the neutral calendar surface; a small Teal dot and class count communicate availability without filling the entire date cell.
+- Blue (Light) and Violet (Dark) remain reserved for selected/today emphasis; status colors remain on agenda status chips and card edges.
+- Presentation-only. Calendar geometry, schedule behavior, data, permissions, Auth/MPIN, APIs, and Production are unchanged.
