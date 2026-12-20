@@ -378,3 +378,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Added a `Today` control between previous-month and next-month navigation on the Admin schedule calendar.
 - The action navigates to the current date in the Asia/Jakarta timezone, selects that date for Agenda Harian, and closes/clears any open schedule form or pending removal state.
 - Preview-only UI interaction. Existing month navigation, schedule CRUD, and data/API behavior remain unchanged.
+
+
+## Admin Schedule calendar button visual reference — 2026-12-20
+
+- Owner-approved reference: compact 48px-high rounded controls; pale blue-tinted previous/Today/next buttons with blue labels/icons; solid blue primary `+ Tambah jadwal` button.
+- Implemented in `src/app/globals.css` for the Admin monthly calendar controls, including consistent spacing, border, subtle shadow, hover, active, and focus-visible states.
+- Colors follow the active theme tokens: blue in Light Mode and violet in Dark Mode. Existing button order, navigation behavior, and schedule actions are unchanged.
+- Preview-only CSS change; no backend, API, database, Auth/MPIN, or Production changes.
