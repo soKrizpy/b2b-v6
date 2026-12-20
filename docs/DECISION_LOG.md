@@ -803,3 +803,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Tipografi, padding, jarak, badge status, dan tombol diperkecil secara proporsional agar kartu ringkas di right bar. Target sentuh tombol tetap minimal 36–38px.
 - Light: biru untuk waktu/Siswa/Edit, teal untuk Tutor, coral untuk Hapus. Dark: ungu untuk waktu/Siswa/Edit, teal untuk Tutor, rose untuk Hapus.
 - Perubahan hanya CSS/presentasi. Struktur JSX, handlers, API, data, aturan jadwal, attendance lock, Auth/MPIN, Supabase, dan Production tidak disentuh.
+
+
+## 2026-12-20 — Admin Schedule Today shortcut
+- Add a compact `Today` button exactly between the previous (`‹`) and next (`›`) month controls in the Admin calendar header.
+- Activating it returns the calendar to the current Asia/Jakarta date and selects that date so the Agenda Harian panel follows immediately.
+- Clear any open create/edit form and pending removal confirmation when returning to today; preserve all existing schedule actions and data behavior.
+- Preview-only UI change; no backend, API, database, Auth/MPIN, or Production changes.
