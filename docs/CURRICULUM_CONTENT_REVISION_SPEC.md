@@ -1,7 +1,7 @@
 # Scratch Beginner — Spesifikasi Audit dan Revisi Konten
 
 Tanggal: 2026-12-20  
-Status: **Audit selesai; revisi prioritas P0 Topik 4–7 dan P1 Topik 3, 8, 10, 14 diterapkan ke runtime module 29 pada 2026-12-20**  
+Status: **Audit selesai; revisi P0, P1, P2, dan P3 Topik 13 diterapkan ke runtime module 29 pada 2026-12-20**  
 Target: branch `preview`  
 Sumber kebenaran: Supabase module `29`, 16 topik Scratch Beginner yang sedang aktif.
 
@@ -111,7 +111,7 @@ Tidak semua topik harus dipaksa memiliki kode Scratch lengkap. Topik desain, deb
 **Proyek saat ini:** Game Waktu dan Nyawa.  
 **Temuan:** Timer, pemeriksaan Game Over, dan pengurangan Nyawa menggunakan tiga skrip paralel. Timer hanya berhenti pada nol; saat Nyawa habis, timer masih dapat berjalan. Kode saat ini membatasi Nyawa agar tidak turun di bawah nol.  
 **Spesifikasi:** Audit ulang hubungan status permainan dengan timer. Tentukan satu kondisi status selesai yang menghentikan semua perilaku yang seharusnya berhenti. Pertahankan perilaku Nyawa minimum nol sampai pemilik kurikulum memutuskan lain; jangan mengubah keputusan itu diam-diam. Buat urutan pemasangan tiga skrip dan nama variabel sangat jelas.  
-**Keputusan pemilik yang diperlukan sebelum implementasi:** Apakah timer harus berhenti ketika Game Over dipicu oleh Nyawa habis? Catatan desain: pemilik sebelumnya telah menyatakan nilai Nyawa di bawah nol dapat diterima sebagai bagian latihan debugging. Karena itu, jangan menganggap nilai negatif sebagai bug dengan sendirinya dan jangan mengubah perilaku batas Nyawa tanpa memeriksa tujuan latihan pada topik ini.  
+**Keputusan pemilik (2026-12-20):** Timer berhenti ketika Nyawa mencapai 0 atau kurang. Nilai Nyawa negatif tetap diperbolehkan untuk latihan debugging; kondisi Game Over harus menggunakan `Nyawa <= 0`, bukan hanya `Nyawa = 0`.  
 **Uji terima:** Game Over hanya tampil sekali; timer dan pengurangan Nyawa mengikuti aturan akhir permainan yang disepakati; reset bendera hijau menginisialisasi semua variabel. Nilai Nyawa negatif, bila dipakai sebagai latihan debugging, harus disengaja dan dijelaskan.
 
 ### Topik 14 — Level dan Progres Pemain
@@ -201,3 +201,13 @@ Backup sebelum perubahan: `backup_m29_20261218.topic_p2_20261220_before` (7 bari
 | 16 | Kriteria proyek akhir dibuat lebih terukur dan mengakomodasi game maupun cerita interaktif, termasuk pengujian dua respons/akhir berbeda. |
 
 Verifikasi: seluruh tujuh topik tetap memiliki 12 learning nodes dan 5 soal Quiz; node IDs/order dan Quiz `answer_index` tidak berubah. Backup tujuh baris tersedia. Tidak ada perubahan Final Boss, progres siswa, Quiz attempts, gate, aturan evaluasi, Auth/MPIN, backend, atau Production.
+
+
+## 2026-12-20 — Scratch Beginner P3 content corrections (module 29)
+- Pemilik memilih aturan: Timer berhenti ketika Nyawa mencapai 0 atau kurang; Game Over dipicu jika Waktu = 0 ATAU Nyawa <= 0.
+- Nilai Nyawa negatif tetap diperbolehkan sebagai bagian latihan debugging. Tidak ada batas bawah nol yang dipaksakan.
+- Timer memakai pemeriksaan Waktu > 0 DAN Nyawa > 0. Setelah jeda satu detik, kondisi diperiksa ulang sebelum Waktu dikurangi, sehingga jika Nyawa habis selama jeda, hitungan Waktu tidak berkurang lagi.
+- Variabel Berakhir memastikan pesan Game Over hanya muncul satu kali. Skrip pengurangan Nyawa menunggu pemain tidak lagi menyentuh rintangan agar satu kontak dihitung satu kali.
+- Backup sebelum perubahan: `backup_m29_20261218.topic_p3_20261220_before` (1 row, topic ID 191).
+- Verifikasi runtime: Topik 13 tetap published; 12 learning nodes dan 5 soal Quiz; node IDs/order serta Quiz answer_index dipertahankan. Tidak ada perubahan pada Final Boss, progres siswa, Quiz attempts, gate, aturan evaluasi, schema/migration, Auth/MPIN, atau Production.
+- Contoh kode belum diuji di Scratch Editor dan belum dilakukan child-testing.
