@@ -7708,3 +7708,30 @@ html[data-theme="dark"] .lesson-node--practice {
   --lesson-node-accent: #38BDF8;
   --lesson-node-tint: rgba(56, 189, 248, .09);
 }
+
+
+/* Student Lesson — explicit correctness colors for Cek Pemahaman answers. */
+.lesson-workspace .lesson-check-option--correct,
+.lesson-workspace .lesson-check-feedback--correct {
+  background: color-mix(in srgb, #16a34a 13%, var(--v6-color-surface, #fff));
+  border: 2px solid #15803d !important;
+}
+.lesson-workspace .lesson-check-option--wrong,
+.lesson-workspace .lesson-check-feedback--wrong {
+  background: color-mix(in srgb, #dc2626 11%, var(--v6-color-surface, #fff));
+  border: 2px solid #b91c1c !important;
+}
+.lesson-workspace .lesson-check-option--correct { outline: 1px solid color-mix(in srgb, #15803d 22%, transparent); }
+.lesson-workspace .lesson-check-option--wrong { outline: 1px solid color-mix(in srgb, #b91c1c 22%, transparent); }
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option--correct,
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-feedback--correct {
+  background: color-mix(in srgb, #22c55e 18%, var(--v6-color-surface, #171426));
+  border-color: #4ade80 !important;
+}
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option--wrong,
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-feedback--wrong {
+  background: color-mix(in srgb, #ef4444 17%, var(--v6-color-surface, #171426));
+  border-color: #f87171 !important;
+}
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option--correct { outline-color: color-mix(in srgb, #4ade80 28%, transparent); }
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option--wrong { outline-color: color-mix(in srgb, #f87171 28%, transparent); }
