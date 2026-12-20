@@ -1,7 +1,7 @@
 # Scratch Beginner — Spesifikasi Audit dan Revisi Konten
 
 Tanggal: 2026-12-20  
-Status: **Spesifikasi hasil audit; belum diterapkan ke data runtime**  
+Status: **Audit selesai; revisi prioritas P0 Topik 4–7 diterapkan ke runtime module 29 pada 2026-12-20**  
 Target: branch `preview`  
 Sumber kebenaran: Supabase module `29`, 16 topik Scratch Beginner yang sedang aktif.
 
@@ -155,4 +155,19 @@ Tidak semua topik harus dipaksa memiliki kode Scratch lengkap. Topik desain, deb
 
 ## 6. Status implementasi
 
-Belum ada perubahan pada Supabase module 29, learning nodes, Quiz, Final Boss, atau Lesson Engine runtime sebagai bagian dari audit ini. Dokumen ini adalah spesifikasi kerja untuk tahap revisi berikutnya. Keputusan pada Topik 13 harus dikonfirmasi sebelum perubahan perilaku dilakukan.
+- Revisi P0 untuk Topik 4, 5, 6, dan 7 telah diterapkan pada `public.topics.lesson_content` di Supabase module 29.
+- Salinan sebelum perubahan disimpan pada `backup_m29_20261218.topic_p0_20261220_before` (4 baris: topic IDs 149–152).
+- Verifikasi setelah perubahan: setiap topik tetap memiliki 12 learning nodes dan 5 soal Quiz; seluruh node IDs/order dan `answer_index` Quiz tetap sama.
+- Tidak ada perubahan pada Final Boss, progres siswa, Quiz attempts, gate, aturan evaluasi, Auth/MPIN, backend, atau Production.
+- Topik 13 tidak disentuh. Keputusan timer saat Game Over karena Nyawa habis tetap menunggu keputusan pemilik.
+
+## 7. Rincian revisi P0 yang diterapkan
+
+| Topik | Perubahan runtime |
+|---|---|
+| 4 | Contoh kode Stage sekarang memulai dari latar rumah, menunggu dua detik, lalu berpindah ke hutan. Project brief menyatakan urutan dua adegan secara eksplisit. |
+| 5 | Suara pendek dipilih melalui tab Suara dan dimainkan sampai selesai di setiap putaran animasi. Objective, review, project brief, challenge, contoh kode, praktik, pengujian, dan troubleshooting diselaraskan. |
+| 6 | Contoh kode dan project brief menggunakan blok `katakan` tanpa durasi agar respons berubah sesuai kondisi tanpa hitungan satu detik yang terus dimulai ulang. Praktik dan pengujian diselaraskan. |
+| 7 | Skrip penghitungan ditempatkan pada sprite Bintang. Setelah menambah satu poin, Bintang menunggu sampai tidak menyentuh Pemain sebelum berpindah ke posisi acak. Project brief, challenge, praktik, pengujian, troubleshooting, review, dan penjelasan Quiz diselaraskan. |
+
+Topik 13 tetap ditahan. Perubahan pada topik lain yang berstatus P1/P2 belum diterapkan.
