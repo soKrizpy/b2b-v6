@@ -23,7 +23,7 @@ type Node = {
   options?: string[];
   xp?: number;
 };
-type Challenge = { title?: string; instructions?: string; submission_type?: string; xp?: number };
+type Challenge = { title?: string; instructions?: string; code?: string; submission_type?: string; xp?: number };
 type ProjectReview = { decision: "approved" | "revision_requested"; feedback: string; reviewed_at: string } | null;
 type ProjectHistoryRow = {
   id: string;
@@ -911,6 +911,31 @@ export default function LessonWorkspace({
                   "Coba kembangkan proyek dengan ide kreatifmu sendiri."}
               </p>
             </div>
+            {currentStep.challenge.code && (
+              <div className="lesson-code-wrap">
+                <div className="lesson-code-header">
+                  <span className="lesson-code-language"><span aria-hidden="true">🧩</span> CONTOH BLOK SCRATCH</span>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(currentStep.challenge?.code ?? "");
+                        setFeedbackTone("success");
+                        setMessage("Tersalin");
+                      } catch {
+                        setFeedbackTone("encourage");
+                        setMessage("Kode belum bisa disalin. Kamu tetap bisa menyusunnya di Scratch.");
+                      }
+                    }}
+                    className="lesson-code-copy"
+                    aria-label="Salin contoh kode tantangan"
+                  >
+                    <span aria-hidden="true">📋</span> Salin kode
+                  </button>
+                </div>
+                <pre><code>{currentStep.challenge.code}</code></pre>
+              </div>
+            )}
             <p style={{ margin: 0, fontSize: 13, color: "var(--v6-color-text-muted, #64748b)" }}>
               Tidak harus langsung berhasil. Coba, jalankan proyek, lalu perhatikan apa yang terjadi. Kamu boleh meminta bantuan Tutor.
             </p>
