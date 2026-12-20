@@ -400,3 +400,12 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - At viewport widths up to 900px, place the month/year heading above the month navigation and Today / Add Schedule controls.
 - Keep the existing desktop horizontal header at wider widths and preserve control order and behavior.
 - CSS-only, Preview branch.
+
+
+## Admin Schedule container-aware calendar header — 2026-12-20
+
+- The previous 900px viewport breakpoint did not cover laptop layouts where the Admin sidebar and Agenda Harian right rail reduce the calendar's own width while the browser viewport remains wider than 900px.
+- Added an inline-size container to the calendar card and stack the month/year heading above its controls when the calendar card is 560px wide or narrower.
+- Allow the controls to wrap within the card; at 390px or narrower, the + Tambah jadwal action occupies its own full-width row so it cannot overflow the card.
+- Existing viewport breakpoint remains as a fallback for narrow screens. Button order, theme styling, and calendar interactions are unchanged.
+- CSS-only Preview change; no backend, API, schedule data, Auth/MPIN, or Production changes.
