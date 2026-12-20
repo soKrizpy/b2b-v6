@@ -141,9 +141,22 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
         </div>
       ) : null}
       {selectedEvents.length ? <div className="admin-schedule-event-list">{selectedEvents.map(item => <article className="admin-schedule-event" key={item.id}>
+        <div className="admin-schedule-event-heading">
+          <div className="admin-schedule-event-title"><h3>{item.title}</h3></div>
+          <span className={"admin-schedule-status " + statusTone(item.status)}>{statusLabel(item.status)}</span>
+        </div>
         <div className="admin-schedule-event-time"><strong>{timeLabel(item.meetingDate)}</strong><small>{item.durationMinutes} menit</small></div>
-        <div className="admin-schedule-event-details"><h3>{item.title}</h3><p>Tutor: {item.tutorName}</p><p>Siswa: {item.studentNames.join(", ") || "Belum ada siswa"}</p><span className={"admin-schedule-status " + statusTone(item.status)}>{statusLabel(item.status)}</span></div>
-        {item.status === "scheduled" && !item.hasAttendance ? <div className="admin-schedule-event-actions"><button type="button" className="mpin-button mpin-button-secondary" onClick={() => startEdit(item)} disabled={busy}>Edit</button><button type="button" className="mpin-button mpin-button-secondary" onClick={() => { setError(""); setNotice(""); setPendingRemove(item); }} disabled={busy}>Hapus</button></div> : <small className="admin-operations-note">Terkunci · data sesi dipertahankan</small>}
+        <div className="admin-schedule-event-people">
+          <div className="admin-schedule-event-person admin-schedule-event-students">
+            <span className="admin-schedule-person-label">SISWA</span>
+            <p>{item.studentNames.join(", ") || "Belum ada siswa"}</p>
+          </div>
+          <div className="admin-schedule-event-person admin-schedule-event-tutor">
+            <span className="admin-schedule-person-label">TUTOR</span>
+            <p>{item.tutorName}</p>
+          </div>
+        </div>
+        {item.status === "scheduled" && !item.hasAttendance ? <div className="admin-schedule-event-actions"><button type="button" className="mpin-button mpin-button-secondary admin-schedule-action-edit" onClick={() => startEdit(item)} disabled={busy}>Edit</button><button type="button" className="mpin-button mpin-button-secondary admin-schedule-action-delete" onClick={() => { setError(""); setNotice(""); setPendingRemove(item); }} disabled={busy}>Hapus</button></div> : <small className="admin-operations-note">Terkunci · data sesi dipertahankan</small>}
       </article>)}</div> : <div className="admin-operations-empty">Tidak ada kelas pada tanggal ini.</div>}
     </section>
     {error && !formOpen ? <p className="mpin-error" role="alert">{error}</p> : null}
