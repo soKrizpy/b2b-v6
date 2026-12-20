@@ -7009,3 +7009,20 @@ html[data-mode="dark"] .admin-content .admin-schedule-day.is-selected {
 html[data-mode="dark"] .admin-content .admin-schedule-day:not(.has-events):not(.is-selected):not(.is-today):not(.is-outside) > span {
   color:var(--theme-ink,#F3EEFF) !important;
 }
+
+
+/* Admin Schedule Dark Mode contrast guard.
+   Explicitly override inherited/density colors so date numerals never turn black on dark surfaces. */
+html[data-mode="dark"] .admin-content .admin-schedule-day > span {
+  color:#F3EEFF !important;
+  -webkit-text-fill-color:#F3EEFF !important;
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day.is-selected > span,
+html[data-mode="dark"] .admin-content .admin-schedule-day.is-today > span {
+  color:#E2D5FF !important;
+  -webkit-text-fill-color:#E2D5FF !important;
+}
+html[data-mode="dark"] .admin-content .admin-schedule-day.is-outside > span {
+  color:#958BAA !important;
+  -webkit-text-fill-color:#958BAA !important;
+}
