@@ -7671,3 +7671,40 @@ html[data-theme="dark"] .lesson-node-options li {
 @media (prefers-reduced-motion: reduce) {
   .lesson-stage-card, .lesson-node { transition: none !important; }
 }
+
+
+/* Student Lesson refinement — neutral dark code surface and calmer practice accent. */
+.lesson-node--practice {
+  --lesson-node-accent: #0284C7;
+  --lesson-node-tint: rgba(2, 132, 199, .055);
+}
+.lesson-code-wrap {
+  border: 1px solid #4B5563 !important;
+  background: #343A40 !important;
+}
+.lesson-code-header,
+html[data-theme="dark"] .lesson-code-header {
+  background: #292F35 !important;
+  color: #F3F4F6 !important;
+  border-bottom: 1px solid #4B5563;
+}
+.lesson-code-language,
+.lesson-code-copy {
+  color: #E5E7EB !important;
+}
+.lesson-code-copy {
+  border-color: #66717D !important;
+  background: #3F4852 !important;
+}
+.lesson-code-wrap pre,
+html[data-theme="dark"] .lesson-code-wrap pre {
+  background: #343A40 !important;
+  color: #F3F4F6 !important;
+}
+.lesson-code-wrap pre code {
+  color: inherit !important;
+}
+html[data-theme="dark"] .lesson-node--practice {
+  --lesson-node-accent: #38BDF8;
+  --lesson-node-tint: rgba(56, 189, 248, .09);
+}
