@@ -948,3 +948,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Setiap node konsep/praktik yang meminta siswa menyusun, mencoba, atau memeriksa blok kini memiliki contoh kode yang dapat disalin. Node pengantar, refleksi tertulis, dan rangkuman tetap tanpa kode karena tidak memerlukan susunan blok.
 - Node “Uji Acak” secara khusus menampilkan kode kondisi dan hasil uji Skor 4, 5, dan 6.
 - Pola ke depan: jangan hanya menambahkan kode pada Misi Bonus; audit seluruh rangkaian node dan sertakan contoh pada setiap instruksi praktik yang memerlukan blok Scratch.
+
+
+## 2026-12-20 — Standar contoh kode untuk seluruh Scratch Beginner
+- Audit penuh dilakukan pada 16 topik aktif (192 learning nodes).
+- Setiap langkah yang meminta siswa menyusun, mencoba, mengubah, atau memperbaiki blok Scratch perlu menyediakan contoh susunan kode yang bisa ditiru/disalin, bukan paragraf instruksi saja.
+- Contoh kode ditambahkan pada langkah praktik yang sebelumnya belum memilikinya dan pada 14 Misi Bonus yang berupa proyek Scratch.
+- Pengecualian yang disengaja: Topik 12 berfokus pada dokumen rancangan game; Topik 15 berfokus pada playtesting, observasi, dan catatan hasil. Keduanya tidak perlu contoh kode Scratch pada tugas utamanya.
+- Node pengantar, refleksi tertulis, perencanaan di kertas, dan rangkuman tetap tanpa kode jika memang tidak meminta penyusunan blok.
+- Contoh kode adalah starter/reference, bukan klaim bahwa proyek sudah diuji di Scratch Editor. Validasi eksekusi dan child-testing masih merupakan pekerjaan terpisah.
