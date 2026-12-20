@@ -393,3 +393,10 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Root cause: global theme selectors gated by `html[data-mode]` have greater specificity than the initial schedule button styling. They apply after client hydration and overwrite the approved controls, explaining the brief flash.
 - Added a narrowly scoped, higher-specificity override under the Admin schedule calendar for the four month/action controls. It uses active palette tokens and explicit declarations to preserve the reference styling after hydration in both Light and Dark modes.
 - No interaction, schedule data, route, or other page styles changed.
+
+
+## Admin Schedule compact calendar header — 2026-12-20
+
+- At viewport widths up to 900px, place the month/year heading above the month navigation and Today / Add Schedule controls.
+- Keep the existing desktop horizontal header at wider widths and preserve control order and behavior.
+- CSS-only, Preview branch.
