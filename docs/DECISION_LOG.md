@@ -817,3 +817,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Match the reference's compact 48px height, approximate widths, spacing, rounded corners, and restrained shadows.
 - Preserve theme semantics: blue-led treatment in Light Mode and violet-led treatment in Dark Mode using existing theme tokens.
 - No behavior, route, backend, API, database, Auth/MPIN, or Production changes.
+
+
+## 2026-12-20 — Fix schedule button style flash after hydration
+- Root cause confirmed: post-hydration global theme button selectors under `html[data-mode]` override the less-specific Admin Schedule control rules.
+- Scope a stronger override only to `.admin-content .admin-schedule-calendar .admin-schedule-month-actions` and use the active palette tokens, preserving soft secondary controls and the solid primary add-schedule button after hydration.
+- Preserve Light blue / Dark violet theme behavior; no functional, backend, data, Auth/MPIN, or Production changes.
