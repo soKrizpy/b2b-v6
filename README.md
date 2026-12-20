@@ -213,3 +213,13 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - The enriched Student Lesson visual system is the shared Lesson Engine standard, not a Scratch Beginner/topic-specific skin. All topics rendered by `src/app/student/lessons/[topicId]/workspace.tsx` inherit the same slide surfaces, semantic color accents, code panel, copy confirmation, and correct/incorrect Cek Pemahaman states.
 - Future curriculum modules must reuse this shared Workspace and its semantic stage/node styling. Module-specific content, titles, node order, quizzes, and learning goals remain data-driven and distinct; do not fork or duplicate the visual system per topic/module.
 - Preserve Light Mode blue-led and Dark Mode violet-led identities with lime accents, readable contrast, and the approved slide flow. Any future visual adjustment should be made centrally in shared Workspace/CSS and reviewed across representative topics/modules in both themes and responsive sizes.
+
+
+## Approved future curriculum preparation — 2026-12-20
+
+- Owner-approved draft: **Scratch Intermediate — 16 Topik**, planned for larger students (working target: kelas 4–6 SD).
+- Blueprint: [docs/SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](docs/SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md).
+- This is preparation only. **Scratch Beginner module 29 remains the only active runtime curriculum.**
+- No module/topic records, IDs, assignments, enrollments, student progress, runtime quizzes, Final Boss data, or database changes are included.
+- The future module is intended to reuse the shared Lesson Engine structure and approved Student Lesson styling while retaining distinct Intermediate content.
+- Content authoring, Scratch-editor verification, and learner validation remain draft work. Runtime integration/activation and Production release require separate approval.
