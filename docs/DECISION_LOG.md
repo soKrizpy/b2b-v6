@@ -918,3 +918,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Reuse the common slide/node/stage components and centralized theme CSS. Preserve Light blue-led / Dark violet-led palettes, lime accents, code panel treatment, concise `Tersalin` copy feedback, and green/red correctness states.
 - Keep module-specific curriculum content, topic identities/order, node sequences, quizzes, and learning goals distinct and data-driven. Do not create per-module visual forks or change the approved slide flow for consistency.
 - Validate shared-style changes across representative topics/modules, both themes, and responsive sizes.
+
+
+## 2026-12-20 — Scratch Intermediate 16-topic preparation approved
+
+- Owner reopened preparation of Scratch Intermediate as a 16-topic future curriculum for larger students; working target is kelas 4–6 SD.
+- Created `docs/SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md` with the proposed 16-topic sequence, concepts, project outcomes, test/diagnosis expectations, bonus extensions, quality criteria, and next authoring/validation stages.
+- Reuse the shared Lesson Engine structure and approved Student Lesson visual standard; do not copy Beginner topic content.
+- Scratch Beginner module 29 remains the only active runtime curriculum. This decision authorizes draft preparation only, not Supabase/database writes, module/topic IDs, runtime content import, assignment/enrollment, student-progress changes, activation, merge, or Production deployment.
