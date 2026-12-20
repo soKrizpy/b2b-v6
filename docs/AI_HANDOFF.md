@@ -495,3 +495,14 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - All student topics are rendered through the dynamic shared route `src/app/student/lessons/[topicId]/workspace.tsx`; its semantic slide/node classes and global theme CSS apply across topic IDs. Keep copy success feedback concise as `Tersalin`, retain informative copy-error feedback, and preserve green correct/red incorrect Cek Pemahaman states.
 - Future modules must reuse the same Workspace, semantic node/stage classes, and central CSS tokens/rules. Keep curriculum-specific titles, learning content, node sequences, quizzes, and goals data-driven; do not fork a separate lesson skin or alter lesson flow to achieve visual consistency.
 - Visual acceptance for changes to this shared system should sample multiple topics/modules in Light and Dark Mode, including responsive layouts. Preserve the approved slide layout and navigation.
+
+
+## 2026-12-20 — Scratch Intermediate preparation reopened (draft only)
+
+- Owner explicitly approved preparing Scratch Intermediate as a 16-topic future curriculum for larger students (working target: kelas 4–6 SD).
+- Draft blueprint: `docs/SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md`.
+- The blueprint defines 16 topics, 12 learning nodes/topic, one main project and one optional bonus challenge/topic, one formative A/B check/topic, five formal four-option Quiz questions/topic, and a 20-question Final Boss.
+- Shared Student Lesson Workspace and its approved visual/interaction standard are reused; topic content remains module-specific.
+- **Scratch Beginner module 29 remains the only active runtime curriculum.** The Intermediate draft has no module ID and is not visible/assignable to students.
+- This preparation made documentation-only changes. No database/Supabase, API/backend, Auth/MPIN, student data/progress, runtime Quiz/Final Boss, schedules, assignments/enrollments, secrets, infrastructure, deployment, main, or Production changes.
+- Next: author detailed per-topic learning nodes, Scratch block examples/full scripts, formal Quiz and formative checks; then validate Scratch 3.0 execution and test with the target age group. Any runtime integration/activation is a separate owner-approved task for the primary development agent.
