@@ -781,3 +781,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Scheduled dates retain the neutral calendar surface; a small Teal dot and class count communicate availability without filling the entire date cell.
 - Blue (Light) and Violet (Dark) remain reserved for selected/today emphasis; status colors remain on agenda status chips and card edges.
 - Presentation-only. Calendar geometry, schedule behavior, data, permissions, Auth/MPIN, APIs, and Production are unchanged.
+
+
+## 2026-12-20 — Admin Schedule density and depth refinement
+
+- Scheduled date tiles now vary by class density: one class uses a Blue tint, two use Teal, and three or more use Violet.
+- Added restrained gradients, colored borders, and inset accent edges to create depth without using flat saturated fills.
+- Selected date and today remain visually dominant and independent of density colors. Dark Mode receives deeper luminous variants.
+- Presentation-only; the class count is derived from existing calendar events. No schedule data, business rules, permissions, or APIs changed.
