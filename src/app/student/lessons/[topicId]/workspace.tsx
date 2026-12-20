@@ -349,8 +349,7 @@ export default function LessonWorkspace({
         }
       }
       setStepIndex((index) => Math.min(index + 1, lessonSteps.length - 1));
-      setFeedbackTone("success");
-      setMessage("Tersimpan");
+      // Progress is saved silently; avoid a distracting success toast on every slide transition.
     } catch (error) {
       setFeedbackTone("encourage");
       setMessage(error instanceof Error ? error.message : "Sebentar ya, progres belum tersimpan. Yuk coba lagi.");
