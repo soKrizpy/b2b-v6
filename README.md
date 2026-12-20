@@ -208,3 +208,8 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Removed the transient “Tersimpan” success popup after ordinary slide transitions. Progress continues to save normally in the background.
 - Error feedback remains visible when saving fails; other task-specific confirmations are unchanged.
 - UI feedback only. No change to persistence, progress rules, curriculum, APIs, Auth/MPIN, database, or Production.
+
+## Shared Student Lesson visual standard — 2026-12-20
+- The enriched Student Lesson visual system is the shared Lesson Engine standard, not a Scratch Beginner/topic-specific skin. All topics rendered by `src/app/student/lessons/[topicId]/workspace.tsx` inherit the same slide surfaces, semantic color accents, code panel, copy confirmation, and correct/incorrect Cek Pemahaman states.
+- Future curriculum modules must reuse this shared Workspace and its semantic stage/node styling. Module-specific content, titles, node order, quizzes, and learning goals remain data-driven and distinct; do not fork or duplicate the visual system per topic/module.
+- Preserve Light Mode blue-led and Dark Mode violet-led identities with lime accents, readable contrast, and the approved slide flow. Any future visual adjustment should be made centrally in shared Workspace/CSS and reviewed across representative topics/modules in both themes and responsive sizes.
