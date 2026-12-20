@@ -186,3 +186,30 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - In Light Mode, inactive Admin navigation destinations have no visible outline at all supported viewport widths, matching the clean Dark Mode treatment. The active destination border and keyboard focus-visible indicator remain intact.
 - Added source regression coverage and authenticated Playwright assertions for mobile (390px) and desktop (1280px).
 - Presentation-only on Admin. Routes, role access, Tutor/Student navigation, logout/session behavior, APIs, database, Supabase, Auth/MPIN, secrets, and deployment settings are unchanged.
+
+## 2026-12-20 — Student Lesson color enrichment
+- Preserved the existing student Lesson Workspace layout, authored slide order, one-slide-at-a-time navigation, workflow stages, and all learning/progress behavior.
+- Enriched the visual language only: stronger but restrained blue-led Light Mode and violet-led Dark Mode slide surfaces, plus distinct semantic accents for concept, practice, code, check, reflection, challenge, and submission content. Teal and warm yellow are supporting accents; text contrast and existing responsive geometry remain priorities.
+- CSS-only presentation change in `src/app/globals.css`; no JSX/markup, navigation, curriculum data, database, API, Auth/MPIN, student progress, or backend changes.
+
+
+## 2026-12-20 — Student Lesson code surface refinement
+- Reduced the green/teal emphasis on practice cards in favor of a calmer blue accent.
+- Scratch code examples now use a consistent dark-gray reading surface in both Light and Dark modes, with light neutral text and a distinct charcoal header.
+- Presentation-only CSS; lesson content, slide flow, navigation, curriculum, progress, data, APIs, Auth/MPIN, and backend behavior are unchanged.
+
+
+## 2026-12-20 — Student Lesson Cek Pemahaman answer states
+- The selected answer option and its immediate feedback panel use a clear semantic state: soft green background with green outline for a correct answer, soft red background with red outline for an incorrect answer.
+- Unselected options remain neutral. Light Mode uses deeper green/red outlines; Dark Mode uses brighter accessible variants.
+- Presentation-only. Question content, correct-answer logic, progress persistence, scoring, quiz attempts, navigation, APIs, Auth/MPIN, database, and Production are unchanged.
+
+## 2026-12-20 — Student Lesson save confirmation
+- Removed the transient “Tersimpan” success popup after ordinary slide transitions. Progress continues to save normally in the background.
+- Error feedback remains visible when saving fails; other task-specific confirmations are unchanged.
+- UI feedback only. No change to persistence, progress rules, curriculum, APIs, Auth/MPIN, database, or Production.
+
+## Shared Student Lesson visual standard — 2026-12-20
+- The enriched Student Lesson visual system is the shared Lesson Engine standard, not a Scratch Beginner/topic-specific skin. All topics rendered by `src/app/student/lessons/[topicId]/workspace.tsx` inherit the same slide surfaces, semantic color accents, code panel, copy confirmation, and correct/incorrect Cek Pemahaman states.
+- Future curriculum modules must reuse this shared Workspace and its semantic stage/node styling. Module-specific content, titles, node order, quizzes, and learning goals remain data-driven and distinct; do not fork or duplicate the visual system per topic/module.
+- Preserve Light Mode blue-led and Dark Mode violet-led identities with lime accents, readable contrast, and the approved slide flow. Any future visual adjustment should be made centrally in shared Workspace/CSS and reviewed across representative topics/modules in both themes and responsive sizes.

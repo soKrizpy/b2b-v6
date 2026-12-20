@@ -409,3 +409,89 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Allow the controls to wrap within the card; at 390px or narrower, the + Tambah jadwal action occupies its own full-width row so it cannot overflow the card.
 - Existing viewport breakpoint remains as a fallback for narrow screens. Button order, theme styling, and calendar interactions are unchanged.
 - CSS-only Preview change; no backend, API, schedule data, Auth/MPIN, or Production changes.
+
+
+## Scratch Beginner content audit and revision specification — 2026-12-20
+
+- Completed a read-only content/code audit of all 16 published topics in Supabase module 29. Findings and topic-by-topic acceptance criteria are documented in `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`.
+- Highest-priority accuracy gaps: Topic 5 title includes sound but its current project/code does not teach sound; Topic 7's one-second wait does not guarantee one point per touch; Topic 4's Stage example does not demonstrate the second backdrop; Topic 6's repeated negative-branch speech may flicker; Topic 13's timer/game-over behavior needs an owner decision.
+- P0 runtime revisions for Scratch Beginner topics 4–7 have now been applied to `public.topics.lesson_content` in Supabase module 29. Before-state backup: `backup_m29_20261218.topic_p0_20261220_before` (4 rows, topic IDs 149–152). Each affected topic still has 12 learning nodes and 5 Quiz questions; node IDs/order and Quiz answer indices were verified unchanged. No Final Boss, student progress, Quiz attempts, gates, evaluation rules, Auth/MPIN, backend, or Production changes.
+- Preserve the existing 16 titles/order and all runtime IDs/mappings. Topic 13 behavior must not be changed until the owner resolves the open design questions in the specification.
+
+
+## Scratch Beginner P0 runtime revisions — 2026-12-20
+
+- Applied content-only corrections to module 29 topics 4–7 as detailed in `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`.
+- Topic 4 Stage sample now changes backdrop from rumah to hutan after the first scene. Topic 5 now teaches a short sound within the four-repeat animation. Topic 6 uses persistent say blocks instead of restarting one-second speech timers. Topic 7 resets Score once on the Player sprite, awards one point per distinct contact in the Star script, and moves the Star only after Player separates.
+- Topic 13 was deliberately not changed; timer behavior on Nyawa-triggered Game Over remains pending owner decision. Negative Nyawa remains acceptable as a debugging exercise per owner direction.
+- Pre-update copy is retained in `backup_m29_20261218.topic_p0_20261220_before`. No application source, schema, migrations, student progress, assessment attempts, Final Boss, Auth/MPIN, or Production changes.
+
+
+## Scratch Beginner P1 runtime revisions — 2026-12-20
+
+- Applied content-only corrections to module 29 topics 3, 8, 10, and 14 as detailed in `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`.
+- Topic 3 clarifies separate event scripts; Topic 8 explicitly explains the `> 5` boundary using 4/5/6; Topic 10 hides the source sprite and shows each clone before its behavior; Topic 14 resets Level to 1 and clarifies the minimum score threshold and one-time Level2 transition.
+- Before-state copy: `backup_m29_20261218.topic_p1_20261220_before` (topic IDs 148, 153, 155, 192). Verification confirms 12 nodes and 5 Quiz questions per topic, unchanged node IDs/order and unchanged Quiz answer indices.
+- No Final Boss, student progress, Quiz attempts, gate/evaluation rules, schema/migrations, application source, Auth/MPIN, backend, or Production changes. Topic 13 remains untouched pending the timer/Game Over decision.
+
+
+## Scratch Beginner P2 runtime revisions — 2026-12-20
+
+- Applied content-only revisions to module 29 topics 1, 2, 9, 11, 12, 15, and 16; details are in `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`.
+- Changes clarify beginner project instructions, coordinate examples, event/message roles, safe bug reproduction on a copy, one measurable game-design goal, a consistent playtesting repair requirement, and final-project criteria for games or interactive stories.
+- Before-state backup: `backup_m29_20261218.topic_p2_20261220_before` (topic IDs 146, 147, 154, 156, 190, 193, 157). Verification confirms 12 nodes and 5 Quiz questions per topic, unchanged node IDs/order and Quiz answer indices.
+- No Final Boss, student progress, Quiz attempts, gate/evaluation rules, schema/migrations, application source, Auth/MPIN, backend, or Production changes. Topic 13 remains untouched pending the timer/Game Over decision.
+
+
+## 2026-12-20 — Scratch Beginner P3 content corrections (module 29)
+- Implementasi memakai blok Scratch `Nyawa < 1` untuk kondisi nol atau negatif karena Scratch tidak menyediakan operator `<=`; secara matematis ini setara dengan `Nyawa <= 0` untuk nilai bilangan bulat.
+- Owner decision: stop the countdown when Nyawa reaches 0 or below. Game Over triggers when Waktu = 0 OR Nyawa <= 0.
+- Negative Nyawa values remain allowed for debugging practice; do not clamp them to zero.
+- Timer checks Waktu > 0 AND Nyawa > 0, waits one second, then checks both conditions again before decrementing Waktu. Game Over is guarded by Berakhir so its message appears once.
+- Backup: `backup_m29_20261218.topic_p3_20261220_before` (topic ID 191).
+- Runtime verification: topic remains published with 12 learning nodes and 5 Quiz questions; node IDs/order and Quiz answer indices preserved. No Final Boss, student progress, Quiz attempts, gates, evaluation, schema/migration, Auth/MPIN, or Production changes.
+- Scratch Editor validation and child-testing are still outstanding; do not claim the example code is editor-tested.
+
+
+## 2026-12-20 — Static technical audit of Scratch Beginner projects
+- Static review covered all 16 published module 29 topics, their project instructions, learning-node examples, and project deliverables.
+- Two initialization-order risks were corrected in runtime content:
+  - Topic 13 (ID 191): a single green-flag initialization script sets Waktu=30, Nyawa=3, Berakhir=0, then broadcasts Mulai. Timer, Game Over monitor, and Nyawa collision scripts start only on receiving Mulai. The timer rechecks Waktu > 0 AND Nyawa > 0 after its one-second wait before decrementing; Game Over is Waktu = 0 OR Nyawa < 1. This keeps Nyawa values below zero valid for debugging.
+  - Topic 14 (ID 192): one green-flag initialization script sets Skor=0 and Level=1, then broadcasts MulaiLevel. Level checking and Bintang behavior start only after that broadcast, avoiding stale values from a previous run.
+- Backup before these validation corrections: `backup_m29_20261218.topic_validation_20261220_before` (3 rows: topic IDs 153, 191, 192). Earlier P3 backup for Topic 13 is also retained.
+- Database verification after corrections: 16/16 topics published; 12 nodes and 5 Quiz questions per topic; 192 nodes and 80 Quiz questions total. Node IDs/order and Quiz answer_index were preserved for Topics 13 and 14.
+- Static syntax scan found no `<=` or `>=` comparison operators in code examples; Topic 13 uses Scratch's `Nyawa < 1` to represent zero or negative integer values.
+- Topics 12 and 15 intentionally use design/test artifacts rather than executable Scratch projects; Topic 16 provides a project architecture example. These are appropriate deliverables for their learning goals.
+- This is a content/static review only. No claim of execution in Scratch Editor or child-testing; those remain outstanding. No app source, schema/migration, student progress, Quiz attempts, Final Boss, gates, evaluation rules, Auth/MPIN, or Production changes.
+
+
+**Editor test matrix:** [docs/SCRATCH_BEGINNER_EDITOR_TEST_MATRIX.md](./SCRATCH_BEGINNER_EDITOR_TEST_MATRIX.md) — 16-topic checklist for Scratch Editor execution and separate child-testing; all runtime execution checks remain pending.
+
+
+## 2026-12-20 — Student Lesson color enrichment
+- Preserved the existing student Lesson Workspace layout, authored slide order, one-slide-at-a-time navigation, workflow stages, and all learning/progress behavior.
+- Enriched the visual language only: stronger but restrained blue-led Light Mode and violet-led Dark Mode slide surfaces, plus distinct semantic accents for concept, practice, code, check, reflection, challenge, and submission content. Teal and warm yellow are supporting accents; text contrast and existing responsive geometry remain priorities.
+- CSS-only presentation change in `src/app/globals.css`; no JSX/markup, navigation, curriculum data, database, API, Auth/MPIN, student progress, or backend changes.
+
+
+## 2026-12-20 — Student Lesson code surface refinement
+- Reduced the green/teal emphasis on practice cards in favor of a calmer blue accent.
+- Scratch code examples now use a consistent dark-gray reading surface in both Light and Dark modes, with light neutral text and a distinct charcoal header.
+- Presentation-only CSS; lesson content, slide flow, navigation, curriculum, progress, data, APIs, Auth/MPIN, and backend behavior are unchanged.
+
+
+## 2026-12-20 — Student Lesson Cek Pemahaman answer states
+- The selected answer option and its immediate feedback panel use a clear semantic state: soft green background with green outline for a correct answer, soft red background with red outline for an incorrect answer.
+- Unselected options remain neutral. Light Mode uses deeper green/red outlines; Dark Mode uses brighter accessible variants.
+- Presentation-only. Question content, correct-answer logic, progress persistence, scoring, quiz attempts, navigation, APIs, Auth/MPIN, database, and Production are unchanged.
+
+## 2026-12-20 — Student Lesson save confirmation
+- Removed the transient “Tersimpan” success popup after ordinary slide transitions. Progress continues to save normally in the background.
+- Error feedback remains visible when saving fails; other task-specific confirmations are unchanged.
+- UI feedback only. No change to persistence, progress rules, curriculum, APIs, Auth/MPIN, database, or Production.
+
+## Shared Student Lesson visual standard — 2026-12-20
+- Treat the enriched Student Lesson appearance as the shared Lesson Engine design standard for every topic and every current/future curriculum module. It is not scoped to Scratch Beginner or a single topic.
+- All student topics are rendered through the dynamic shared route `src/app/student/lessons/[topicId]/workspace.tsx`; its semantic slide/node classes and global theme CSS apply across topic IDs. Keep copy success feedback concise as `Tersalin`, retain informative copy-error feedback, and preserve green correct/red incorrect Cek Pemahaman states.
+- Future modules must reuse the same Workspace, semantic node/stage classes, and central CSS tokens/rules. Keep curriculum-specific titles, learning content, node sequences, quizzes, and goals data-driven; do not fork a separate lesson skin or alter lesson flow to achieve visual consistency.
+- Visual acceptance for changes to this shared system should sample multiple topics/modules in Light and Dark Mode, including responsive layouts. Preserve the approved slide layout and navigation.

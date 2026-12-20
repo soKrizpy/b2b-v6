@@ -349,8 +349,7 @@ export default function LessonWorkspace({
         }
       }
       setStepIndex((index) => Math.min(index + 1, lessonSteps.length - 1));
-      setFeedbackTone("success");
-      setMessage("Tersimpan");
+      // Progress is saved silently; avoid a distracting success toast on every slide transition.
     } catch (error) {
       setFeedbackTone("encourage");
       setMessage(error instanceof Error ? error.message : "Sebentar ya, progres belum tersimpan. Yuk coba lagi.");
@@ -524,7 +523,7 @@ export default function LessonWorkspace({
                     try {
                       await navigator.clipboard.writeText(codeText);
                       setFeedbackTone("success");
-                      setMessage("Kode berhasil disalin. Sekarang kamu bisa mencobanya di Scratch!");
+                      setMessage("Tersalin");
                     } catch {
                       setFeedbackTone("encourage");
                       setMessage("Kode belum bisa disalin. Kamu tetap bisa membacanya dan menyusun blok di Scratch.");
@@ -807,6 +806,13 @@ export default function LessonWorkspace({
                 {checkQuestion.options.map((option) => (
                   <label
                     key={option.id}
+                    className={
+                      checkAnswers[0] !== option.id
+                        ? "lesson-check-option"
+                        : checkAnswers[0] === checkQuestion.correctOption
+                          ? "lesson-check-option lesson-check-option--correct"
+                          : "lesson-check-option lesson-check-option--wrong"
+                    }
                     style={{
                       display: "flex",
                       alignItems: "center",
@@ -815,9 +821,7 @@ export default function LessonWorkspace({
                       minHeight: 52,
                       border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
                       borderRadius: 12,
-                      background: checkAnswers[0] === option.id
-                        ? "var(--v6-color-primary-soft, #e8f1ff)"
-                        : "var(--v6-color-surface, #fff)",
+                      background: "var(--v6-color-surface, #fff)",
                       cursor: "pointer",
                     }}
                   >
@@ -836,13 +840,14 @@ export default function LessonWorkspace({
                   <aside
                     role="status"
                     aria-live="polite"
+                    className={
+                      checkAnswers[0] === checkQuestion.correctOption
+                        ? "lesson-check-feedback lesson-check-feedback--correct"
+                        : "lesson-check-feedback lesson-check-feedback--wrong"
+                    }
                     style={{
                       padding: 14,
                       borderRadius: 12,
-                      background: checkAnswers[0] === checkQuestion.correctOption
-                        ? "var(--v6-color-success-soft, #dcfce7)"
-                        : "var(--v6-color-encourage-soft, #fef3c7)",
-                      border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
                       color: "var(--v6-color-text, inherit)",
                     }}
                   >

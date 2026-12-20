@@ -7551,3 +7551,187 @@ html[data-mode] .admin-content .admin-schedule-calendar .admin-schedule-month-ac
     margin-left:0;
   }
 }
+
+
+/* Student Lesson color enrichment — preserve slide layout and learning flow. */
+.lesson-topic-hero {
+  background:
+    radial-gradient(circle at 92% 12%, color-mix(in srgb, #FACC15 13%, transparent), transparent 25%),
+    radial-gradient(circle at 5% 100%, color-mix(in srgb, var(--v6-color-primary, #1677E8) 12%, transparent), transparent 36%),
+    var(--v6-color-surface, #fff) !important;
+}
+.lesson-stage-card {
+  --lesson-slide-accent: var(--v6-color-primary, #2563EB);
+  border-color: color-mix(in srgb, var(--lesson-slide-accent) 30%, var(--v6-color-border, #dbe4ef)) !important;
+  background:
+    radial-gradient(circle at 96% 4%, color-mix(in srgb, var(--lesson-slide-accent) 13%, transparent), transparent 34%),
+    linear-gradient(135deg, color-mix(in srgb, var(--lesson-slide-accent) 7%, var(--v6-color-surface, #fff)), var(--v6-color-surface, #fff) 68%) !important;
+}
+.lesson-stage-card::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 24px;
+  width: 76px;
+  height: 5px;
+  border-radius: 0 0 8px 8px;
+  background: var(--lesson-slide-accent);
+}
+.lesson-stage-card--intro { --lesson-slide-accent: #2563EB; }
+.lesson-stage-card--check { --lesson-slide-accent: #0F766E; }
+.lesson-stage-card--reflection { --lesson-slide-accent: #7C3AED; }
+.lesson-stage-card--challenge { --lesson-slide-accent: #A16207; }
+.lesson-stage-card--submission { --lesson-slide-accent: #2563EB; }
+
+.lesson-node {
+  --lesson-node-accent: #2563EB;
+  --lesson-node-tint: rgba(37, 99, 235, .045);
+  border-color: color-mix(in srgb, var(--lesson-node-accent) 28%, var(--v6-color-border, #dbe4ef)) !important;
+  border-top: 4px solid var(--lesson-node-accent) !important;
+  background: linear-gradient(145deg, var(--lesson-node-tint), var(--v6-color-surface, #fff) 58%) !important;
+}
+.lesson-node--lesson { --lesson-node-accent: #2563EB; --lesson-node-tint: rgba(37, 99, 235, .055); }
+.lesson-node--practice { --lesson-node-accent: #0F766E; --lesson-node-tint: rgba(13, 148, 136, .07); }
+.lesson-node--code { --lesson-node-accent: #7C3AED; --lesson-node-tint: rgba(124, 58, 237, .065); }
+.lesson-node--challenge { --lesson-node-accent: #A16207; --lesson-node-tint: rgba(245, 158, 11, .08); }
+.lesson-node-heading .lesson-node-kicker { color: var(--lesson-node-accent) !important; }
+.lesson-node-icon {
+  color: var(--lesson-node-accent);
+  background: color-mix(in srgb, var(--lesson-node-accent) 15%, var(--v6-color-surface, #fff)) !important;
+}
+.lesson-node--practice .lesson-node-icon { background: rgba(13, 148, 136, .15) !important; }
+.lesson-node--code .lesson-node-icon { background: rgba(124, 58, 237, .15) !important; }
+.lesson-node--challenge .lesson-node-icon { background: rgba(245, 158, 11, .18) !important; }
+.lesson-node-instructions {
+  border: 1px solid color-mix(in srgb, var(--v6-color-primary, #2563EB) 22%, var(--v6-color-border, #dbe4ef));
+  background: color-mix(in srgb, var(--v6-color-primary, #2563EB) 9%, var(--v6-color-surface, #fff)) !important;
+}
+.lesson-node-explanation {
+  border-color: color-mix(in srgb, #D69E18 32%, var(--v6-color-border, #dbe4ef));
+  background: color-mix(in srgb, #FACC15 12%, var(--v6-color-surface, #fff)) !important;
+}
+.lesson-code-wrap {
+  border-color: color-mix(in srgb, #7C3AED 35%, var(--v6-color-border, #dbe4ef)) !important;
+}
+.lesson-code-header {
+  background: color-mix(in srgb, #7C3AED 12%, var(--v6-color-surface, #fff)) !important;
+}
+.lesson-node-options li {
+  border-color: color-mix(in srgb, var(--v6-color-primary, #2563EB) 18%, var(--v6-color-border, #dbe4ef));
+  background: color-mix(in srgb, var(--v6-color-primary, #2563EB) 5%, var(--v6-color-surface, #fff));
+}
+
+html[data-theme="dark"] .lesson-topic-hero {
+  background:
+    radial-gradient(circle at 92% 12%, rgba(250, 204, 21, .10), transparent 25%),
+    radial-gradient(circle at 5% 100%, rgba(167, 139, 250, .16), transparent 38%),
+    var(--v6-color-surface, #1B1530) !important;
+}
+html[data-theme="dark"] .lesson-stage-card {
+  background:
+    radial-gradient(circle at 96% 4%, color-mix(in srgb, var(--lesson-slide-accent) 17%, transparent), transparent 34%),
+    linear-gradient(135deg, color-mix(in srgb, var(--lesson-slide-accent) 11%, var(--v6-color-surface, #1B1530)), var(--v6-color-surface, #1B1530) 68%) !important;
+  border-color: color-mix(in srgb, var(--lesson-slide-accent) 38%, var(--v6-color-border, rgba(196,165,253,.2))) !important;
+}
+html[data-theme="dark"] .lesson-stage-card--intro { --lesson-slide-accent: #93C5FD; }
+html[data-theme="dark"] .lesson-stage-card--check { --lesson-slide-accent: #5EEAD4; }
+html[data-theme="dark"] .lesson-stage-card--reflection { --lesson-slide-accent: #C4B5FD; }
+html[data-theme="dark"] .lesson-stage-card--challenge { --lesson-slide-accent: #FCD34D; }
+html[data-theme="dark"] .lesson-stage-card--submission { --lesson-slide-accent: #93C5FD; }
+
+html[data-theme="dark"] .lesson-node {
+  --lesson-node-accent: #93C5FD;
+  --lesson-node-tint: rgba(96, 165, 250, .09);
+  border-color: color-mix(in srgb, var(--lesson-node-accent) 34%, var(--v6-color-border, rgba(196,165,253,.2))) !important;
+  background: linear-gradient(145deg, var(--lesson-node-tint), var(--v6-color-surface, #1B1530) 62%) !important;
+}
+html[data-theme="dark"] .lesson-node--lesson { --lesson-node-accent: #93C5FD; --lesson-node-tint: rgba(96, 165, 250, .10); }
+html[data-theme="dark"] .lesson-node--practice { --lesson-node-accent: #5EEAD4; --lesson-node-tint: rgba(45, 212, 191, .10); }
+html[data-theme="dark"] .lesson-node--code { --lesson-node-accent: #C4B5FD; --lesson-node-tint: rgba(167, 139, 250, .12); }
+html[data-theme="dark"] .lesson-node--challenge { --lesson-node-accent: #FCD34D; --lesson-node-tint: rgba(245, 158, 11, .11); }
+html[data-theme="dark"] .lesson-node-heading .lesson-node-kicker { color: var(--lesson-node-accent) !important; }
+html[data-theme="dark"] .lesson-node-icon {
+  color: var(--lesson-node-accent) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent) 17%, var(--v6-color-surface, #1B1530)) !important;
+}
+html[data-theme="dark"] .lesson-node-explanation {
+  border-color: rgba(250, 204, 21, .30);
+  background: rgba(250, 204, 21, .09) !important;
+}
+html[data-theme="dark"] .lesson-code-header {
+  background: rgba(167, 139, 250, .14) !important;
+}
+html[data-theme="dark"] .lesson-node-instructions {
+  border-color: rgba(147, 197, 253, .26);
+  background: rgba(96, 165, 250, .11) !important;
+}
+html[data-theme="dark"] .lesson-node-options li {
+  border-color: rgba(167, 139, 250, .24);
+  background: rgba(167, 139, 250, .08);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lesson-stage-card, .lesson-node { transition: none !important; }
+}
+
+
+/* Student Lesson refinement — neutral dark code surface and calmer practice accent. */
+.lesson-node--practice {
+  --lesson-node-accent: #0284C7;
+  --lesson-node-tint: rgba(2, 132, 199, .055);
+}
+.lesson-code-wrap {
+  border: 1px solid #4B5563 !important;
+  background: #343A40 !important;
+}
+.lesson-code-header,
+html[data-theme="dark"] .lesson-code-header {
+  background: #292F35 !important;
+  color: #F3F4F6 !important;
+  border-bottom: 1px solid #4B5563;
+}
+.lesson-code-language,
+.lesson-code-copy {
+  color: #E5E7EB !important;
+}
+.lesson-code-copy {
+  border-color: #66717D !important;
+  background: #3F4852 !important;
+}
+.lesson-code-wrap pre,
+html[data-theme="dark"] .lesson-code-wrap pre {
+  background: #343A40 !important;
+  color: #F3F4F6 !important;
+}
+.lesson-code-wrap pre code {
+  color: inherit !important;
+}
+html[data-theme="dark"] .lesson-node--practice {
+  --lesson-node-accent: #38BDF8;
+  --lesson-node-tint: rgba(56, 189, 248, .09);
+}
+
+
+/* Student Lesson — explicit correctness colors for Cek Pemahaman answers. */
+.lesson-workspace .lesson-check-option--correct,
+.lesson-workspace .lesson-check-feedback--correct {
+  background: color-mix(in srgb, #16a34a 13%, var(--v6-color-surface, #fff));
+  border: 2px solid #15803d !important;
+}
+.lesson-workspace .lesson-check-option--wrong,
+.lesson-workspace .lesson-check-feedback--wrong {
+  background: color-mix(in srgb, #dc2626 11%, var(--v6-color-surface, #fff));
+  border: 2px solid #b91c1c !important;
+}
+.lesson-workspace .lesson-check-option--correct { outline: 1px solid color-mix(in srgb, #15803d 22%, transparent); }
+.lesson-workspace .lesson-check-option--wrong { outline: 1px solid color-mix(in srgb, #b91c1c 22%, transparent); }
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option--correct,
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-feedback--correct {
+  background: color-mix(in srgb, #22c55e 18%, var(--v6-color-surface, #171426));
+  border-color: #4ade80 !important;
+}
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option--wrong,
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-feedback--wrong {
+  background: color-mix(in srgb, #ef4444 17%, var(--v6-color-surface, #171426));
+  border-color: #f87171 !important;
+}
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option--correct { outline-color: color-mix(in srgb, #4ade80 28%, transparent); }
+html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option--wrong { outline-color: color-mix(in srgb, #f87171 28%, transparent); }
