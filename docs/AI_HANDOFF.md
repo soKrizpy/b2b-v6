@@ -506,3 +506,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - **Scratch Beginner module 29 remains the only active runtime curriculum.** The Intermediate draft has no module ID and is not visible/assignable to students.
 - This preparation made documentation-only changes. No database/Supabase, API/backend, Auth/MPIN, student data/progress, runtime Quiz/Final Boss, schedules, assignments/enrollments, secrets, infrastructure, deployment, main, or Production changes.
 - Next: author detailed per-topic learning nodes, Scratch block examples/full scripts, formal Quiz and formative checks; then validate Scratch 3.0 execution and test with the target age group. Any runtime integration/activation is a separate owner-approved task for the primary development agent.
+
+
+## 2026-12-20 — Student Lesson explanation disclosure removed
+- The shared Student Lesson Workspace no longer collapses long lesson text behind “Baca penjelasan tambahan”.
+- Main lesson content and its full explanation are rendered paragraph-by-paragraph in the same slide sequence. The “💡 INGAT!” treatment remains a visual callout, but its full text is immediately visible.
+- Slide sequence, navigation, stage/progress persistence, curriculum records, quiz, challenge, submission, API, Supabase, Auth/MPIN, and student data are unchanged.
+- Applies to Scratch Beginner module 29 and future modules using the shared Workspace.
+- Image note: current runtime learning-node shape does not define a topic illustration field. Do not fabricate image URLs or add unrelated images. Topic-specific illustrations require approved assets and a content-to-image mapping.
