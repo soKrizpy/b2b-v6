@@ -767,3 +767,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - In Light Mode, inactive Admin navigation destinations have no visible outline at all supported viewport widths, matching the clean Dark Mode treatment. The active destination border and keyboard focus-visible indicator remain intact.
 - Added source regression coverage and authenticated Playwright assertions for mobile (390px) and desktop (1280px).
 - Presentation-only on Admin. Routes, role access, Tutor/Student navigation, logout/session behavior, APIs, database, Supabase, Auth/MPIN, secrets, and deployment settings are unchanged.
+
+## 2026-12-20 — Admin Schedule calendar accent palette
+
+- Admin → Jadwal uses component-scoped semantic accents: Blue/Violet for today, selected date, and focus; Teal for scheduled sessions; Amber for overdue attention; Slate for completed/neutral; Coral for cancelled sessions.
+- Light and Dark retain their approved global palettes; accents are scoped to the Admin schedule calendar and daily agenda only.
+- Date counts use a soft Teal marker. Agenda cards use a slim semantic edge and a text-labeled status chip; color is never the only status cue.
+- Presentation-only: calendar geometry, schedule CRUD, authorization, APIs, database, Auth/MPIN, and Production remain unchanged.
