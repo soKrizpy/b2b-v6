@@ -371,3 +371,10 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Follow-up visual correction after owner feedback: the first hierarchy pass was too subdued. Strengthen visible calendar-derived color on the time row, student/tutor identity blocks, card accent edge, and Edit/Delete actions.
 - Compact the card typography, spacing, identity blocks, and action controls to fit the Agenda Harian right rail without sacrificing readable touch targets.
 - Light Mode: blue student/time/edit accents, teal tutor identity, rose delete. Dark Mode: violet student/time/edit accents, teal tutor identity, rose delete. Existing schedule tokens provide the mode-specific colors.
+
+
+## Admin Schedule calendar Today shortcut — 2026-12-20
+
+- Added a `Today` control between previous-month and next-month navigation on the Admin schedule calendar.
+- The action navigates to the current date in the Asia/Jakarta timezone, selects that date for Agenda Harian, and closes/clears any open schedule form or pending removal state.
+- Preview-only UI interaction. Existing month navigation, schedule CRUD, and data/API behavior remain unchanged.
