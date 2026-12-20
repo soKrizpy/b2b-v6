@@ -231,3 +231,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - The existing “💡 INGAT!” callout remains visually distinct but is part of the same reading sequence; slide order, navigation, progress persistence, curriculum content, and workflow stages are unchanged.
 - Shared UI change applies to Scratch Beginner module 29 and any future module using the same Workspace.
 - Existing runtime lesson records do not currently provide a structured illustration/image field. Do not insert unrelated or decorative stock images as substitutes; topic-specific visuals need to be authored and mapped to the corresponding concept before they are displayed.
+
+
+## 2026-12-20 — Scratch bonus challenges support code examples
+- Student Lesson bonus challenges can now display an optional Scratch block-code example in the same readable code panel used by lesson nodes, including the short “Tersalin” copy feedback.
+- Scratch Beginner Topic 8 (database topic ID 153), “Bintang di Tempat Acak”, now includes a complete starter script showing random safe positioning and score-based responses (Skor > 5).
+- The challenge asks students to test scores 4, 5, and 6, making the comparison boundary explicit, then optionally customize the random range.
+- This adds no new workflow stage and does not change student progress, quiz rules, or the project’s main submission.
