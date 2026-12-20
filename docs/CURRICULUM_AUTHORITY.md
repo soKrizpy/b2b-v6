@@ -21,7 +21,7 @@
 3. Do not use the obsolete `scratch-beginner-12-pertemuan.json` as a source. It is an outdated 12-topic/12-meeting artifact and must not be restored or imported.
 4. Do not reconstruct, renumber, or overwrite the verified 16 topics from old drafts. Preserve existing topic IDs, order, `engine_topic_id` mappings, lesson content, quiz keys, Final Boss, and student progress unless the owner explicitly approves a specific change.
 5. Treat the database as runtime source of truth. Old source names/constants retained for application compatibility are not separate curricula and must not be used to create a second module.
-6. Scratch Intermediate and Scratch Advance are not active modules and are not part of the current curriculum scope. Do not generate their blueprints/content until the owner reopens that work.
+6. Scratch Intermediate preparation was explicitly reopened by the owner on 2026-12-20 for a 16-topic source-controlled blueprint and subsequent content authoring. It remains a draft only; Scratch Advance remains deferred. This approval does not authorize database writes, module activation, assignments, enrollment changes, or Production release.
 7. Any future curriculum change must update this document and README in the same Preview change. Never update Production or merge to `main` without separate owner approval.
 
 ## Cleanup record — 2026-12-16
@@ -35,3 +35,14 @@
 ## Required reading
 
 For curriculum work, read this file first. README and AI_HANDOFF link here. Historical audit notes, old drafts, prior module names/IDs, and old deployment checkpoints are not current instructions.
+
+
+## Approved future curriculum draft — 2026-12-20
+
+- Owner approved preparation of **Scratch Intermediate — 16 Topik** for larger students, with the planning assumption of kelas 4–6 SD.
+- The source-controlled blueprint is [SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md).
+- This is a future-curriculum draft, not a second active curriculum. Scratch Beginner module 29 remains the only active module.
+- Proposed structure: 16 topics/meetings; 12 learning nodes per topic; one main project and one optional bonus challenge per topic; one formative A/B check; five formal Quiz questions with four options per question; 20-question module Final Boss.
+- Reuse the shared Lesson Engine framework and approved Student Lesson visual standard. Keep Intermediate topic content distinct from Beginner.
+- No Supabase/database row, module/topic ID, enrollment, assignment, student progress, runtime quiz, Final Boss, schedule, or certificate was created or changed during blueprint preparation.
+- Content authoring and technical/editor/learner validation are the next draft stages. Runtime integration and activation require separate owner approval and the designated development-agent handoff.
