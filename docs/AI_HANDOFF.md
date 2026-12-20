@@ -489,3 +489,9 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Removed the transient “Tersimpan” success popup after ordinary slide transitions. Progress continues to save normally in the background.
 - Error feedback remains visible when saving fails; other task-specific confirmations are unchanged.
 - UI feedback only. No change to persistence, progress rules, curriculum, APIs, Auth/MPIN, database, or Production.
+
+## Shared Student Lesson visual standard — 2026-12-20
+- Treat the enriched Student Lesson appearance as the shared Lesson Engine design standard for every topic and every current/future curriculum module. It is not scoped to Scratch Beginner or a single topic.
+- All student topics are rendered through the dynamic shared route `src/app/student/lessons/[topicId]/workspace.tsx`; its semantic slide/node classes and global theme CSS apply across topic IDs. Keep copy success feedback concise as `Tersalin`, retain informative copy-error feedback, and preserve green correct/red incorrect Cek Pemahaman states.
+- Future modules must reuse the same Workspace, semantic node/stage classes, and central CSS tokens/rules. Keep curriculum-specific titles, learning content, node sequences, quizzes, and goals data-driven; do not fork a separate lesson skin or alter lesson flow to achieve visual consistency.
+- Visual acceptance for changes to this shared system should sample multiple topics/modules in Light and Dark Mode, including responsive layouts. Preserve the approved slide layout and navigation.
