@@ -466,3 +466,9 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 
 
 **Editor test matrix:** [docs/SCRATCH_BEGINNER_EDITOR_TEST_MATRIX.md](./SCRATCH_BEGINNER_EDITOR_TEST_MATRIX.md) — 16-topic checklist for Scratch Editor execution and separate child-testing; all runtime execution checks remain pending.
+
+
+## 2026-12-20 — Student Lesson color enrichment
+- Preserved the existing student Lesson Workspace layout, authored slide order, one-slide-at-a-time navigation, workflow stages, and all learning/progress behavior.
+- Enriched the visual language only: stronger but restrained blue-led Light Mode and violet-led Dark Mode slide surfaces, plus distinct semantic accents for concept, practice, code, check, reflection, challenge, and submission content. Teal and warm yellow are supporting accents; text contrast and existing responsive geometry remain priorities.
+- CSS-only presentation change in `src/app/globals.css`; no JSX/markup, navigation, curriculum data, database, API, Auth/MPIN, student progress, or backend changes.
