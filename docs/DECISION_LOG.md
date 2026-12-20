@@ -941,3 +941,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Shared Workspace sekarang mendukung field opsional `code` pada challenge dan menampilkannya dalam panel kode Scratch dengan tombol salin.
 - Penerapan pertama: Scratch Beginner Topik 8, “Bintang di Tempat Acak”. Kode memperlihatkan posisi acak aman, kondisi `Skor > 5`, dua respons, dan uji nilai 4/5/6.
 - Pertahankan pola ini untuk tantangan lain yang membutuhkan susunan blok; contoh harus sesuai materi dan tidak memperkenalkan konsep baru yang belum diajarkan.
+
+
+## 2026-12-20 — Topic 8 code examples across the full learning path
+- Audit penuh 12 node Scratch Beginner Topik 8 dilakukan dari node pembuka sampai rangkuman.
+- Setiap node konsep/praktik yang meminta siswa menyusun, mencoba, atau memeriksa blok kini memiliki contoh kode yang dapat disalin. Node pengantar, refleksi tertulis, dan rangkuman tetap tanpa kode karena tidak memerlukan susunan blok.
+- Node “Uji Acak” secara khusus menampilkan kode kondisi dan hasil uji Skor 4, 5, dan 6.
+- Pola ke depan: jangan hanya menambahkan kode pada Misi Bonus; audit seluruh rangkaian node dan sertakan contoh pada setiap instruksi praktik yang memerlukan blok Scratch.
