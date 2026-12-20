@@ -338,22 +338,32 @@ describe("Fase 3 student learning flow", () => {
   });
 
   it("renders code examples for lesson and practice nodes, not only code-type nodes", () => {
-    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
-      topic: { id: 153, module_id: 29, module_title: "Scratch Beginner", title: "Operator, Perbandingan, dan Angka Acak", description: null, order_index: 7, engine_topic_id: "scratch-foundation-08" },
-      content: {
-        learningPath: [
-          { id: "comparison", type: "lesson", title: "Operator Perbandingan", content: "Bandingkan nilai Skor.", code: "<(Skor) > (5)>" },
-          { id: "test-values", type: "practice", title: "Uji Acak", content: "Coba Skor 4, 5, dan 6.", code: "Skor 4 → Terus kumpulkan!\\nSkor 5 → Terus kumpulkan!\\nSkor 6 → Hebat!" },
-        ],
-        challenge: [], project: null, estimatedDurationMinutes: 45,
-      },
-      stages: [{ stage_key: "brief", status: "completed" }],
-      submission: null, projectHistory: [], quizUnlocked: false,
-    }));
-    expect(html).toContain("Salin kode");
-    expect(html).toContain("&lt;(Skor) &gt; (5)&gt;");
-    expect(html).toContain("Skor 4");
-    expect(html).toContain("Skor 6");
+    const renderNode = (node: { id: string; type: string; title: string; content: string; code: string }) =>
+      renderToStaticMarkup(createElement(LessonWorkspace, {
+        topic: { id: 153, module_id: 29, module_title: "Scratch Beginner", title: "Operator, Perbandingan, dan Angka Acak", description: null, order_index: 7, engine_topic_id: "scratch-foundation-08" },
+        content: {
+          learningPath: [node],
+          challenge: [], project: null, estimatedDurationMinutes: 45,
+        },
+        stages: [{ stage_key: "brief", status: "completed" }],
+        submission: null, projectHistory: [], quizUnlocked: false,
+      }));
+
+    const lessonHtml = renderNode({
+      id: "comparison", type: "lesson", title: "Operator Perbandingan",
+      content: "Bandingkan nilai Skor.", code: "<(Skor) > (5)>",
+    });
+    const practiceHtml = renderNode({
+      id: "test-values", type: "practice", title: "Uji Acak",
+      content: "Coba Skor 4, 5, dan 6.",
+      code: "Skor 4 → Terus kumpulkan!\\nSkor 5 → Terus kumpulkan!\\nSkor 6 → Hebat!",
+    });
+
+    expect(lessonHtml).toContain("Salin kode");
+    expect(lessonHtml).toContain("&lt;(Skor) &gt; (5)&gt;");
+    expect(practiceHtml).toContain("Salin kode");
+    expect(practiceHtml).toContain("Skor 4");
+    expect(practiceHtml).toContain("Skor 6");
   });
 
   it("shows optional Reflection after Cek Pemahaman without adding a workflow completion requirement", () => {
