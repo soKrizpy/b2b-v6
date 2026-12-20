@@ -1,3 +1,9 @@
+## 2026-12-20 — Shared navigation styling across workspaces
+- Admin sidebar navigation is the visual reference for Admin, Tutor, and Student.
+- Standardized desktop navigation item height, icon tile, label/description hierarchy, radius, hover, active state, and keyboard focus treatment across all three workspaces.
+- Standardized mobile navigation as a full-width bottom bar with icon-over-label touch targets and a consistent logout affordance. Role-specific destinations, route matching, permissions, and logout behavior remain unchanged.
+- CSS-only presentation change in `src/app/globals.css`; no shell markup, routes, authorization, API, database, Auth/MPIN, or student progress changes.
+
 
 
 ## 2026-12-20 — Student Lesson color enrichment
