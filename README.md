@@ -238,3 +238,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Scratch Beginner Topic 8 (database topic ID 153), “Bintang di Tempat Acak”, now includes a complete starter script showing random safe positioning and score-based responses (Skor > 5).
 - The challenge asks students to test scores 4, 5, and 6, making the comparison boundary explicit, then optionally customize the random range.
 - This adds no new workflow stage and does not change student progress, quiz rules, or the project’s main submission.
+
+
+## 2026-12-20 — Scratch Beginner Topic 8 node-by-node code audit
+- Audited all 12 learning nodes in Module 29 Topic 8, “Operator, Perbandingan, dan Angka Acak”.
+- Added copyable Scratch code examples to the concept, demonstration, practice, and troubleshooting nodes that ask learners to assemble or test blocks: nodes 2–10 except the existing intro to the final reflection; the reflection and introductory/summary nodes remain text-led intentionally.
+- The “Uji Acak” node now includes explicit expected outcomes for Skor 4, 5, and 6 alongside the condition code.
+- Shared Workspace already renders `code` on lesson/practice nodes; regression coverage now checks both node types.
