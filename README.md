@@ -197,3 +197,9 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Reduced the green/teal emphasis on practice cards in favor of a calmer blue accent.
 - Scratch code examples now use a consistent dark-gray reading surface in both Light and Dark modes, with light neutral text and a distinct charcoal header.
 - Presentation-only CSS; lesson content, slide flow, navigation, curriculum, progress, data, APIs, Auth/MPIN, and backend behavior are unchanged.
+
+
+## 2026-12-20 — Student Lesson Cek Pemahaman answer states
+- The selected answer option and its immediate feedback panel use a clear semantic state: soft green background with green outline for a correct answer, soft red background with red outline for an incorrect answer.
+- Unselected options remain neutral. Light Mode uses deeper green/red outlines; Dark Mode uses brighter accessible variants.
+- Presentation-only. Question content, correct-answer logic, progress persistence, scoring, quiz attempts, navigation, APIs, Auth/MPIN, database, and Production are unchanged.
