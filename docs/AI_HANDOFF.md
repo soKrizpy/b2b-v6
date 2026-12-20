@@ -365,3 +365,9 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Admin Schedule daily agenda cards now use a consistent order: class title and status at the top, time/duration in a highlighted row, separate Student and Tutor identity blocks, then visible Edit and Archive actions.
 - Light Mode uses the existing calendar blue/teal/coral semantic accents; Dark Mode uses the same schedule tokens resolved to violet/teal/rose. Cards remain compact in the agenda right rail and stack cleanly on narrow screens.
 - Existing edit/archive handlers, status rules, attendance lock, API requests, and schedule data remain unchanged. UI-only Preview change.
+
+
+## 2026-12-20 — Schedule card visual correction
+- Follow-up visual correction after owner feedback: the first hierarchy pass was too subdued. Strengthen visible calendar-derived color on the time row, student/tutor identity blocks, card accent edge, and Edit/Delete actions.
+- Compact the card typography, spacing, identity blocks, and action controls to fit the Agenda Harian right rail without sacrificing readable touch targets.
+- Light Mode: blue student/time/edit accents, teal tutor identity, rose delete. Dark Mode: violet student/time/edit accents, teal tutor identity, rose delete. Existing schedule tokens provide the mode-specific colors.
