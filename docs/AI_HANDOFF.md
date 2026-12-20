@@ -359,3 +359,9 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - The UI uses labeled status chips and slim semantic event-card edges; calendar date counts use a soft Teal marker.
 - Change is presentation-only. No schedule business logic, API, database, Auth/MPIN, global palette, Production, or deployment configuration is changed.
 - Verification must be recorded against the exact resulting Preview commit; do not infer authenticated visual acceptance from source inspection alone.
+
+
+## 2026-12-20 — Admin scheduled-student card hierarchy
+- Admin Schedule daily agenda cards now use a consistent order: class title and status at the top, time/duration in a highlighted row, separate Student and Tutor identity blocks, then visible Edit and Archive actions.
+- Light Mode uses the existing calendar blue/teal/coral semantic accents; Dark Mode uses the same schedule tokens resolved to violet/teal/rose. Cards remain compact in the agenda right rail and stack cleanly on narrow screens.
+- Existing edit/archive handlers, status rules, attendance lock, API requests, and schedule data remain unchanged. UI-only Preview change.
