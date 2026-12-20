@@ -441,3 +441,12 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Changes clarify beginner project instructions, coordinate examples, event/message roles, safe bug reproduction on a copy, one measurable game-design goal, a consistent playtesting repair requirement, and final-project criteria for games or interactive stories.
 - Before-state backup: `backup_m29_20261218.topic_p2_20261220_before` (topic IDs 146, 147, 154, 156, 190, 193, 157). Verification confirms 12 nodes and 5 Quiz questions per topic, unchanged node IDs/order and Quiz answer indices.
 - No Final Boss, student progress, Quiz attempts, gate/evaluation rules, schema/migrations, application source, Auth/MPIN, backend, or Production changes. Topic 13 remains untouched pending the timer/Game Over decision.
+
+
+## 2026-12-20 — Scratch Beginner P3 content corrections (module 29)
+- Owner decision: stop the countdown when Nyawa reaches 0 or below. Game Over triggers when Waktu = 0 OR Nyawa <= 0.
+- Negative Nyawa values remain allowed for debugging practice; do not clamp them to zero.
+- Timer checks Waktu > 0 AND Nyawa > 0, waits one second, then checks both conditions again before decrementing Waktu. Game Over is guarded by Berakhir so its message appears once.
+- Backup: `backup_m29_20261218.topic_p3_20261220_before` (topic ID 191).
+- Runtime verification: topic remains published with 12 learning nodes and 5 Quiz questions; node IDs/order and Quiz answer indices preserved. No Final Boss, student progress, Quiz attempts, gates, evaluation, schema/migration, Auth/MPIN, or Production changes.
+- Scratch Editor validation and child-testing are still outstanding; do not claim the example code is editor-tested.
