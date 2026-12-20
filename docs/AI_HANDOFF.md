@@ -415,5 +415,13 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 
 - Completed a read-only content/code audit of all 16 published topics in Supabase module 29. Findings and topic-by-topic acceptance criteria are documented in `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`.
 - Highest-priority accuracy gaps: Topic 5 title includes sound but its current project/code does not teach sound; Topic 7's one-second wait does not guarantee one point per touch; Topic 4's Stage example does not demonstrate the second backdrop; Topic 6's repeated negative-branch speech may flicker; Topic 13's timer/game-over behavior needs an owner decision.
-- The revision document is a specification only. No runtime curriculum, database, learning node, Quiz, Final Boss, student progress, Lesson Engine, backend, Auth/MPIN, or Production changes were made.
+- P0 runtime revisions for Scratch Beginner topics 4–7 have now been applied to `public.topics.lesson_content` in Supabase module 29. Before-state backup: `backup_m29_20261218.topic_p0_20261220_before` (4 rows, topic IDs 149–152). Each affected topic still has 12 learning nodes and 5 Quiz questions; node IDs/order and Quiz answer indices were verified unchanged. No Final Boss, student progress, Quiz attempts, gates, evaluation rules, Auth/MPIN, backend, or Production changes.
 - Preserve the existing 16 titles/order and all runtime IDs/mappings. Topic 13 behavior must not be changed until the owner resolves the open design questions in the specification.
+
+
+## Scratch Beginner P0 runtime revisions — 2026-12-20
+
+- Applied content-only corrections to module 29 topics 4–7 as detailed in `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`.
+- Topic 4 Stage sample now changes backdrop from rumah to hutan after the first scene. Topic 5 now teaches a short sound within the four-repeat animation. Topic 6 uses persistent say blocks instead of restarting one-second speech timers. Topic 7 awards one point per distinct contact and moves the Star only after Player separates.
+- Topic 13 was deliberately not changed; timer behavior on Nyawa-triggered Game Over remains pending owner decision. Negative Nyawa remains acceptable as a debugging exercise per owner direction.
+- Pre-update copy is retained in `backup_m29_20261218.topic_p0_20261220_before`. No application source, schema, migrations, student progress, assessment attempts, Final Boss, Auth/MPIN, or Production changes.
