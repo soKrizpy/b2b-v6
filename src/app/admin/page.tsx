@@ -45,7 +45,7 @@ export default async function AdminOverviewPage() {
   return <main className="page admin-operations admin-overview-page">
     <header className="admin-operations-header admin-overview-hero">
       <div>
-        <p className="mpin-eyebrow">BITS2BYTES · RUANG ADMIN</p>
+        
         <h1>Beranda</h1>
         <p className="admin-overview-date">{todayLabel}</p>
         <p className="admin-overview-intro">Semua hal penting untuk mengelola kegiatan belajar, dalam satu tempat.</p>
