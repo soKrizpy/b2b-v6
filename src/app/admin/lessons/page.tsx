@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { SCRATCH_BEGINNER_MODULE_ID } from "@/lib/constants/curriculum";
 import TopicEditor from "./topic-editor";
 import ModuleDeleteButton from "./module-delete-button";
 
@@ -16,7 +17,7 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
   const requestedTopicId = Number(params.topicId);
   const admin = createSupabaseAdminClient();
   const { data: moduleRows, error: moduleError } = await admin.from("modules")
-    .select("id,title,description,is_active").order("id", { ascending: true });
+    .select("id,title,description,is_active").eq("id", SCRATCH_BEGINNER_MODULE_ID).order("id", { ascending: true });
   if (moduleError) throw new Error("Modul belum dapat dimuat.");
   const moduleList = (moduleRows ?? []).map((row) => ({
     id: Number(row.id), title: String(row.title ?? ""), description: String(row.description ?? ""),
