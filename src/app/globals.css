@@ -7362,3 +7362,78 @@ html[data-mode="dark"] .admin-content .admin-schedule-day-panel .admin-schedule-
   .admin-content .admin-schedule-day-panel .admin-schedule-event { padding:10px !important; }
   .admin-content .admin-schedule-day-panel .admin-schedule-event-actions .mpin-button { min-height:38px !important; }
 }
+
+
+/* Admin Schedule calendar controls — match the approved compact blue button reference */
+.admin-schedule-month-actions {
+  gap: 8px;
+}
+.admin-schedule-month-actions > button {
+  min-height: 48px;
+  height: 48px;
+  border: 1px solid color-mix(in srgb, var(--theme-border, #dbeafe) 72%, var(--theme-ink, #172033) 28%);
+  border-radius: 11px;
+  padding: 0 14px;
+  box-shadow: 0 1px 2px rgba(20, 42, 90, .06);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+  transition: background-color .16s ease, border-color .16s ease, color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+.admin-schedule-month-actions > button[aria-label="Bulan sebelumnya"],
+.admin-schedule-month-actions > button[aria-label="Bulan berikutnya"] {
+  width: 48px;
+  min-width: 48px;
+  padding: 0;
+  border-color: color-mix(in srgb, var(--theme-border, #dbeafe) 72%, var(--theme-ink, #172033) 28%);
+  background: color-mix(in srgb, var(--theme-tint, #eff6ff) 82%, var(--theme-ink, #172033) 18%);
+  color: var(--theme-accent-strong, #1d4ed8);
+  font-size: 22px;
+  font-weight: 800;
+}
+.admin-schedule-month-actions > .admin-schedule-today-button {
+  min-width: 72px;
+  padding: 0 15px;
+  border-color: color-mix(in srgb, var(--theme-border, #dbeafe) 72%, var(--theme-ink, #172033) 28%);
+  background: color-mix(in srgb, var(--theme-tint, #eff6ff) 82%, var(--theme-ink, #172033) 18%);
+  color: var(--theme-accent-strong, #1d4ed8);
+}
+.admin-schedule-month-actions > button:last-child {
+  min-width: 146px;
+  padding: 0 17px;
+  border: 1px solid var(--theme-accent-strong, #1d4ed8);
+  border-radius: 11px;
+  background: var(--theme-accent-strong, #1d4ed8);
+  color: #fff;
+  box-shadow: 0 2px 5px rgba(29, 78, 216, .18);
+  white-space: nowrap;
+}
+.admin-schedule-month-actions > button[aria-label="Bulan sebelumnya"]:hover,
+.admin-schedule-month-actions > button[aria-label="Bulan berikutnya"]:hover,
+.admin-schedule-month-actions > .admin-schedule-today-button:hover {
+  border-color: var(--theme-accent, #2563eb);
+  background: var(--theme-accent, #2563eb);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(29, 78, 216, .14);
+}
+.admin-schedule-month-actions > button:last-child:hover {
+  filter: brightness(1.08);
+  box-shadow: 0 3px 8px rgba(29, 78, 216, .22);
+}
+.admin-schedule-month-actions > button:active {
+  transform: translateY(1px);
+}
+.admin-schedule-month-actions > button:focus-visible {
+  outline: 3px solid var(--focus-ring, #93c5fd);
+  outline-offset: 2px;
+}
+@media(max-width:680px) {
+  .admin-schedule-month-actions {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .admin-schedule-month-actions > button:last-child {
+    min-width: 146px;
+    margin-left: auto;
+  }
+}
