@@ -810,3 +810,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Activating it returns the calendar to the current Asia/Jakarta date and selects that date so the Agenda Harian panel follows immediately.
 - Clear any open create/edit form and pending removal confirmation when returning to today; preserve all existing schedule actions and data behavior.
 - Preview-only UI change; no backend, API, database, Auth/MPIN, or Production changes.
+
+
+## 2026-12-20 — Admin Schedule calendar button visual reference
+- Apply the owner's supplied visual reference to the calendar month controls: soft tinted rounded buttons for previous / Today / next and a solid accent primary action for `+ Tambah jadwal`.
+- Match the reference's compact 48px height, approximate widths, spacing, rounded corners, and restrained shadows.
+- Preserve theme semantics: blue-led treatment in Light Mode and violet-led treatment in Dark Mode using existing theme tokens.
+- No behavior, route, backend, API, database, Auth/MPIN, or Production changes.
