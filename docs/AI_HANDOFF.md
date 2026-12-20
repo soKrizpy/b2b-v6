@@ -528,3 +528,13 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Added optional `code` examples to nodes 2–4 and 6–10. Node 5 already contained a complete script. Nodes 1 (overview), 11 (written reflection), and 12 (summary) intentionally remain without code because they do not ask students to assemble or test blocks.
 - “Uji Acak” now shows the score comparison and expected outputs: 4 and 5 lead to “Terus kumpulkan!”, 6 leads to “Hebat!”.
 - UI code panel supports all node types, not only `type: code`; regression test covers lesson and practice nodes.
+
+
+## 2026-12-20 — Audit code-example coverage Scratch Beginner (all 16 topics)
+- Audited all 16 active Module 29 topics and all 192 `learningPath` nodes.
+- Added copyable `code` examples to block-building / block-testing / debugging steps that previously relied on prose only. Existing examples were retained. Added Scratch starter examples to 14/16 bonus challenges.
+- Topics intentionally not given Scratch code in their challenges: Topic 12, “Game Design: Menulis Aturan Sebelum Coding” (paper-based design artifact), and Topic 15, “Playtesting dan Showcase” (test scenarios, observation, findings, retest). Their activities are not block-construction tasks.
+- Introductory, reflection, written planning, and summary nodes remain text-led where code would add no instructional value.
+- Verified DB coverage: 16 topics × 12 nodes = 192; node code counts by topic order: 6,6,7,7,6,6,6,9,6,6,6,1,6,6,1,4. The two single-code topics (12 and 15) retain their non-Scratch diagram/findings examples. Bonus challenge code exists on 14 topics.
+- Regression test covers rendering code on both `lesson` and `practice` nodes; shared renderer already supports optional node `code` across node types and challenge `code`.
+- This is a content pass, not proof that every Scratch project has been executed in the Scratch editor or child-tested.
