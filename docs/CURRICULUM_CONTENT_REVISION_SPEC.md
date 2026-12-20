@@ -111,8 +111,8 @@ Tidak semua topik harus dipaksa memiliki kode Scratch lengkap. Topik desain, deb
 **Proyek saat ini:** Game Waktu dan Nyawa.  
 **Temuan:** Timer, pemeriksaan Game Over, dan pengurangan Nyawa menggunakan tiga skrip paralel. Timer hanya berhenti pada nol; saat Nyawa habis, timer masih dapat berjalan. Kode saat ini membatasi Nyawa agar tidak turun di bawah nol.  
 **Spesifikasi:** Audit ulang hubungan status permainan dengan timer. Tentukan satu kondisi status selesai yang menghentikan semua perilaku yang seharusnya berhenti. Pertahankan perilaku Nyawa minimum nol sampai pemilik kurikulum memutuskan lain; jangan mengubah keputusan itu diam-diam. Buat urutan pemasangan tiga skrip dan nama variabel sangat jelas.  
-**Keputusan pemilik yang diperlukan sebelum implementasi:** Apakah timer harus berhenti ketika Game Over dipicu oleh Nyawa habis? Apakah batas Nyawa nol tetap menjadi aturan proyek, atau latihan debugging boleh memperlihatkan nilai negatif?  
-**Uji terima:** Game Over hanya tampil sekali; timer dan pengurangan Nyawa mengikuti aturan akhir permainan yang disepakati; reset bendera hijau menginisialisasi semua variabel.
+**Keputusan pemilik yang diperlukan sebelum implementasi:** Apakah timer harus berhenti ketika Game Over dipicu oleh Nyawa habis? Catatan desain: pemilik sebelumnya telah menyatakan nilai Nyawa di bawah nol dapat diterima sebagai bagian latihan debugging. Karena itu, jangan menganggap nilai negatif sebagai bug dengan sendirinya dan jangan mengubah perilaku batas Nyawa tanpa memeriksa tujuan latihan pada topik ini.  
+**Uji terima:** Game Over hanya tampil sekali; timer dan pengurangan Nyawa mengikuti aturan akhir permainan yang disepakati; reset bendera hijau menginisialisasi semua variabel. Nilai Nyawa negatif, bila dipakai sebagai latihan debugging, harus disengaja dan dijelaskan.
 
 ### Topik 14 — Level dan Progres Pemain
 **Proyek saat ini:** Dua Level.  
