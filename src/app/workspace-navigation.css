@@ -400,3 +400,42 @@
     display: none !important;
   }
 }
+
+
+/* Smartphone bottom navigation standard — all three workspaces.
+   Icons only; one opaque, full-width bar flush with the bottom edge.
+   Preserve each role's existing item count, route order, and logout action. */
+@media (max-width: 760px) {
+  .admin-shell .admin-sidebar-nav,
+  .tutor-shell .tutor-sidebar-nav,
+  .student-shell .student-sidebar-nav {
+    position: fixed !important;
+    inset: auto 0 0 !important;
+    z-index: 1000 !important;
+    width: 100% !important;
+    max-width: 100vw !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--palette-border) !important;
+    border-radius: 0 !important;
+    background: var(--palette-sidebar) !important;
+    background-image: none !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-sizing: border-box !important;
+  }
+
+  .admin-shell .admin-sidebar-nav .workspace-nav-copy,
+  .tutor-shell .tutor-sidebar-nav .workspace-nav-copy,
+  .student-shell .student-sidebar-nav .workspace-nav-copy {
+    display: none !important;
+  }
+
+  .admin-shell .admin-sidebar-nav .workspace-nav-mobile-action .workspace-logout-button span,
+  .tutor-shell .tutor-sidebar-nav .workspace-nav-mobile-action .workspace-logout-button span,
+  .student-shell .student-sidebar-nav .workspace-nav-mobile-action .workspace-logout-button span {
+    display: none !important;
+  }
+}
