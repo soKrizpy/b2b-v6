@@ -176,7 +176,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 ## 2026-12-19 — Admin mobile navigation correction
 - Admin navigation at viewport widths up to 760px is a fixed six-column bottom bar: five existing destinations plus one Keluar control. The desktop sidebar and its collapse behavior remain unchanged.
 - The single SessionLogoutButton is shared across desktop and mobile layouts; it is no longer duplicated in the DOM. Mobile content reserves bottom space including the device safe area.
-- Admin mobile labels remain visible with compact readable type and icon-above-label layout. Touch targets are at least 48px in both dimensions.
+- Smartphone bottom navigation for Admin, Tutor, and Student is icon-only with no visible text labels. The bottom bar is opaque/solid (no transparency or backdrop blur); preserve accessible names/tooltips and touch targets.
 - Admin Dark Mode uses the approved white logo asset; Light Mode keeps the green asset. Tutor and Student navigation/branding are unchanged.
 - UI-only. Routes, role permissions, logout/session behavior, data, APIs, Auth/MPIN, Supabase, dependencies, and deployment settings are unchanged.
 
