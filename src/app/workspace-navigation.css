@@ -40,6 +40,8 @@
     border-top: 1px solid var(--palette-border) !important;
     border-radius: 0 !important;
     background: var(--palette-sidebar) !important;
+    background-image: none !important;
+    opacity: 1 !important;
     box-shadow: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
@@ -85,15 +87,9 @@
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-icon svg,
   .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-icon svg { display: block !important; width: 20px !important; height: 20px !important; }
 
+  /* Smartphone navigation is icon-only; accessible names remain on the links. */
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy,
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy { display: block !important; width: 100% !important; min-width: 0 !important; text-align: center !important; }
-  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy strong,
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy strong {
-    display: block !important; width: 100% !important; overflow: hidden !important;
-    overflow-wrap: normal !important; color: inherit !important; font-size: clamp(9px, 2.45vw, 10px) !important;
-    font-weight: 700 !important; line-height: 1.15 !important; text-align: center !important;
-    text-overflow: ellipsis !important; white-space: nowrap !important;
-  }
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy { display: none !important; }
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy small,
   .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy small { display: none !important; }
 
