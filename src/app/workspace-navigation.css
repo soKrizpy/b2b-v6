@@ -343,3 +343,60 @@
     transition: none !important;
   }
 }
+
+
+/* Automatic compact sidebar for tablet-width workspaces.
+   Desktop (>=1024px) keeps the full sidebar/manual collapse.
+   Mobile (<=760px) keeps the existing bottom navigation unchanged. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  .admin-shell[data-workspace-shell] {
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+  }
+
+  .admin-shell[data-workspace-shell] > :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) {
+    width: 76px !important;
+    min-width: 76px !important;
+    padding-inline: 8px !important;
+  }
+
+  .admin-shell[data-workspace-shell] .workspace-sidebar-toggle,
+  .admin-shell[data-workspace-shell] :is(.admin-nav-label,.tutor-nav-label,.student-nav-label),
+  .admin-shell[data-workspace-shell] :is(.admin-sidebar-footer,.tutor-sidebar-footer,.student-sidebar-footer) > span {
+    display: none !important;
+  }
+
+  .admin-shell[data-workspace-shell]
+    :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link {
+    justify-content: center !important;
+    padding-inline: 8px !important;
+  }
+
+  .admin-shell[data-workspace-shell]
+    :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy {
+    display: none !important;
+  }
+
+  .admin-shell[data-workspace-shell] .workspace-nav-mobile-action {
+    display: flex !important;
+    width: 100% !important;
+    justify-content: center !important;
+    padding-inline: 0 !important;
+  }
+
+  .admin-shell[data-workspace-shell]
+    .workspace-nav-mobile-action :is(.workspace-logout-button,.student-logout-button) {
+    display: inline-flex !important;
+    width: 48px !important;
+    min-width: 48px !important;
+    min-height: 48px !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+    padding-inline: 0 !important;
+  }
+
+  .admin-shell[data-workspace-shell]
+    .workspace-nav-mobile-action :is(.workspace-logout-button,.student-logout-button) span {
+    display: none !important;
+  }
+}
