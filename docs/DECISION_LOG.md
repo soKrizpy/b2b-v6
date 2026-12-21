@@ -973,3 +973,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Contoh kode adalah starter/reference, bukan klaim bahwa proyek sudah diuji di Scratch Editor. Validasi eksekusi dan child-testing masih merupakan pekerjaan terpisah.
 
 - Verifikasi akhir: 123/192 node memiliki panel kode/contoh; 14/16 Misi Bonus coding memiliki starter code. Pengecualian hanya Topik 12 (rancangan game di kertas) dan Topik 15 (playtesting). Dua puluh tiga node praktik tanpa kode adalah ingatan tertulis/refleksi, perencanaan, atau kegiatan pengujian—bukan latihan menyusun blok.
+
+
+## 2026-12-21 — Sidebar otomatis ringkas pada layar tablet
+- Pada lebar 761–1023px, sidebar Admin, Tutor, dan Siswa otomatis berubah menjadi rail ikon selebar 76px; label menu dan teks footer disembunyikan, dengan nama menu tetap tersedia melalui accessible label dan tooltip.
+- Pada lebar >=1024px, sidebar kembali ke lebar normal dan kontrol ciut/perluas manual tetap tersedia sesuai preferensi workspace masing-masing.
+- Pada lebar <=760px, navbar bawah yang sudah ada tetap digunakan tanpa perubahan.
+- CSS responsif saja; tidak mengubah posisi ikon-label pada mode sidebar normal, rute, izin, aksi logout, data, backend, Auth/MPIN, atau Supabase.
