@@ -8009,3 +8009,42 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
     display: block !important;
   }
 }
+
+
+/* Sidebar desktop/tablet: icon on the left, label on the right.
+   Keep mobile bottom navigation unchanged and remove secondary descriptions. */
+@media (min-width: 761px) {
+  :is(.admin-shell,.tutor-shell,.student-shell)
+    :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    gap: 12px !important;
+    text-align: left !important;
+  }
+  :is(.admin-shell,.tutor-shell,.student-shell)
+    :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-icon {
+    display: grid !important;
+    flex: 0 0 22px !important;
+    width: 22px !important;
+    height: 22px !important;
+    place-items: center !important;
+  }
+  :is(.admin-shell,.tutor-shell,.student-shell)
+    :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy {
+    display: block !important;
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    text-align: left !important;
+  }
+  :is(.admin-shell,.tutor-shell,.student-shell)
+    :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy strong {
+    display: block !important;
+    text-align: left !important;
+  }
+  :is(.admin-shell,.tutor-shell,.student-shell)
+    :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy small {
+    display: none !important;
+  }
+}
