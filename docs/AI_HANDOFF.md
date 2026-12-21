@@ -543,3 +543,13 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - Admin, Tutor, and Student now share the Admin navigation visual language on desktop and mobile: matching item geometry, icon tiles, label hierarchy, active/hover/focus states, and bottom-bar treatment.
 - Role-specific labels, destinations, route matching, permissions, and logout actions are unchanged.
 - CSS-only in `src/app/globals.css`; verify the three authenticated workspaces at 1280px and 390px in both Light and Dark Mode before visual acceptance.
+
+
+## 2026-12-21 — Sidebar desktop/tablet diseragamkan
+- Admin, Tutor, dan Student memakai satu aturan desktop/tablet bersama: ikon 22px di kiri, label 13px di kanan, tinggi item 58px, jarak ikon-label 12px, dan tanpa deskripsi.
+- Ikon normal tidak memakai kotak permukaan; status aktif memakai permukaan soft sesuai primary mode. Hover memakai campuran warna primary yang lembut agar tetap terlihat pada sidebar putih maupun ungu gelap.
+- Label aktif menggunakan token `--palette-primary-text` untuk menjaga kontras. Focus keyboard tetap memakai outline primary; logout tetap danger red.
+- Aturan tablet yang sebelumnya menghidupkan kembali deskripsi dihapus. Aturan navbar bawah pada lebar <=760px dan perilaku collapse desktop tidak diubah.
+- CSS-only pada `src/app/globals.css`; tidak mengubah route, role, permission, logout action, data, backend, Auth/MPIN, atau Supabase.
+
+Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Hasil CI dan tampilan aktual setelah deployment harus diperiksa pada commit baru; jangan menganggapnya lulus sebelum hasilnya tersedia.
