@@ -8056,9 +8056,9 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
 }
 
 
-/* Workspace shell audit fixes — single logout per viewport and shared collapse control. */
+/* Workspace shell audit fixes — keep the Admin footer action, avoid duplicate Student/Tutor logout. */
 @media (min-width:761px) {
-  .workspace-nav-mobile-action { display:none !important; }
+  :is(.student-shell,.tutor-shell) .workspace-nav-mobile-action { display:none !important; }
 }
 .workspace-sidebar-toggle {
   display:flex;
