@@ -980,3 +980,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Pada lebar >=1024px, sidebar kembali ke lebar normal dan kontrol ciut/perluas manual tetap tersedia sesuai preferensi workspace masing-masing.
 - Pada lebar <=760px, navbar bawah yang sudah ada tetap digunakan tanpa perubahan.
 - CSS responsif saja; tidak mengubah posisi ikon-label pada mode sidebar normal, rute, izin, aksi logout, data, backend, Auth/MPIN, atau Supabase.
+
+
+## 2026-12-21 — Standar bottom bar smartphone: ikon saja dan solid
+- Pada smartphone (<=760px), bottom bar ketiga dashboard Admin, Tutor, dan Student menampilkan ikon saja tanpa label teks.
+- Container bottom bar harus full-width, flush ke bawah layar, dan memakai latar opaque/solid sesuai token `--palette-sidebar`; tidak boleh transparan, blur, atau glassmorphism.
+- Accessible name/tooltip, urutan dan jumlah navigasi, active state, serta aksi logout tetap dipertahankan.
+- Tablet (761–1023px) dan sidebar laptop/desktop tidak terdampak.
+- CSS responsif dan E2E saja; tidak mengubah route, role, permission, aksi logout, data, backend, Auth/MPIN, atau Supabase.
