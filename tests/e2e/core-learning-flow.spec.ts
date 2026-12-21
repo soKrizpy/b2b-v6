@@ -166,17 +166,23 @@ async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, page
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
 
     if (viewport.width >= 761 && viewport.width < 1024) {
-      const compactSidebar = await page.evaluate(() => {
-        const shell = document.querySelector<HTMLElement>(".admin-shell[data-workspace-shell]");
-        const sidebar = shell?.querySelector<HTMLElement>(":scope > .admin-sidebar, :scope > .tutor-sidebar, :scope > .student-sidebar");
-        const navCopy = shell?.querySelector<HTMLElement>(".workspace-nav-copy");
-        return {
-          sidebarWidth: sidebar?.getBoundingClientRect().width ?? 0,
-          navCopyDisplay: navCopy ? getComputedStyle(navCopy).display : "missing",
-        };
-      });
-      expect(compactSidebar.sidebarWidth, `Sidebar harus otomatis menjadi rail 76px pada viewport ${viewport.width}px`).toBe(76);
-      expect(compactSidebar.navCopyDisplay, "Label sidebar harus disembunyikan pada mode ringkas tablet").toBe("none");
+      await expect.poll(
+        () => page.evaluate(() => {
+          const shell = document.querySelector<HTMLElement>("[data-workspace-shell]");
+          const sidebar = shell?.querySelector<HTMLElement>(":scope > aside");
+          const navCopy = shell?.querySelector<HTMLElement>(".workspace-nav-copy");
+          return {
+            // The approved sidebar/grid transition lasts 200ms. Poll until
+            // the responsive layout settles instead of sampling its start frame.
+            sidebarWidth: Math.round(sidebar?.getBoundingClientRect().width ?? 0),
+            navCopyDisplay: navCopy ? getComputedStyle(navCopy).display : "missing",
+          };
+        }),
+        {
+          timeout: 1500,
+          message: `Sidebar harus selesai menjadi rail 76px pada viewport ${viewport.width}px`,
+        },
+      ).toEqual({ sidebarWidth: 76, navCopyDisplay: "none" });
     }
 
     if (viewport.width <= 760) {
