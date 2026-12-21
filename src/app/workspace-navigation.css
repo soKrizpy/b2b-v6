@@ -1,0 +1,17 @@
+/* Student and Tutor reuse the exact Admin navigation presentation.
+   Their role classes remain for the four-item mobile layout and role-specific destinations. */
+@media (min-width: 761px) {
+  .student-shell .admin-sidebar-nav,
+  .tutor-shell .admin-sidebar-nav {
+    display: flex !important;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+  }
+}
+@media (max-width: 760px) {
+  .student-shell .admin-sidebar-nav,
+  .tutor-shell .admin-sidebar-nav {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
