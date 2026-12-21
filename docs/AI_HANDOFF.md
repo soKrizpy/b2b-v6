@@ -561,3 +561,10 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Jumlah/urutan item, route, active state, dan aksi logout per role tetap dipertahankan.
 - E2E responsive shared helper memeriksa label tersembunyi, background opaque, backdrop-filter none, dan geometri full-width pada 390px serta 360px untuk setiap dashboard.
 - CSS, E2E, dan dokumentasi saja; tidak mengubah role/permission, route, logout behavior, data, backend, Auth/MPIN, atau Supabase.
+
+
+## 2026-12-21 — Koreksi E2E dan konflik label bottom navigation
+- Root cause CI #1152: E2E memeriksa `.admin-sidebar` sebagai elemen fixed, padahal shell `<aside>` memang tetap static; elemen yang dipasang fixed adalah `.admin-sidebar-nav`. Assertion kini memeriksa nav grid yang benar, bukan mengubah struktur shell.
+- Stylesheet `workspace-navigation.css` dimuat setelah `globals.css` dan sebelumnya memaksa label Tutor/Siswa tampil kembali dengan `display: block !important`. Aturan mobile tersebut dihapus; label link kini tersembunyi pada smartphone, sementara accessible name link tetap ada.
+- Surface mobile Tutor/Siswa ditegaskan solid/opaque tanpa background image atau blur. E2E memeriksa fixed bottom, jumlah kolom, label tersembunyi, alpha background, dan ketiadaan backdrop blur pada ketiga role.
+- Perubahan UI/CSS dan E2E saja. Tidak mengubah desktop/tablet sidebar, route, role/permission, logout action, data, backend, Auth/MPIN, Supabase, atau Production.
