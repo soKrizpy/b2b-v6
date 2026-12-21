@@ -45,6 +45,31 @@
     backdrop-filter: none !important;
   }
 
+  /* Pin each destination to a fixed grid cell; never rely on auto-placement. */
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link:nth-child(1),
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link:nth-child(1) {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
+
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link:nth-child(2),
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link:nth-child(2) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link:nth-child(3),
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link:nth-child(3) {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+  }
+
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav),
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) {
+    box-sizing: border-box !important;
+    grid-auto-flow: row !important;
+  }
+
   /* Match Admin's icon-over-label button geometry and selected state. */
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link,
   .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link {
