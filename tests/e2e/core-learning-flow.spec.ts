@@ -164,6 +164,21 @@ async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, page
 
   for (const viewport of viewports) {
     await page.setViewportSize({ width: viewport.width, height: viewport.height });
+
+    if (viewport.width >= 761 && viewport.width < 1024) {
+      const compactSidebar = await page.evaluate(() => {
+        const shell = document.querySelector<HTMLElement>(".admin-shell[data-workspace-shell]");
+        const sidebar = shell?.querySelector<HTMLElement>(":scope > .admin-sidebar, :scope > .tutor-sidebar, :scope > .student-sidebar");
+        const navCopy = shell?.querySelector<HTMLElement>(".workspace-nav-copy");
+        return {
+          sidebarWidth: sidebar?.getBoundingClientRect().width ?? 0,
+          navCopyDisplay: navCopy ? getComputedStyle(navCopy).display : "missing",
+        };
+      });
+      expect(compactSidebar.sidebarWidth, `Sidebar harus otomatis menjadi rail 76px pada viewport ${viewport.width}px`).toBe(76);
+      expect(compactSidebar.navCopyDisplay, "Label sidebar harus disembunyikan pada mode ringkas tablet").toBe("none");
+    }
+
     await expect(page.locator("main").first()).toBeVisible();
     // Capture from a deterministic top-of-page state. Sticky headers, fixed
     // mobile navigation, and keyboard skip links otherwise appear mid-page
