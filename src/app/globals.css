@@ -5315,25 +5315,7 @@ html[data-mode="dark"] .site-brand-accent { color:#B7E432 !important; }
 .workspace-sidebar-toggle:focus-visible { outline:3px solid var(--focus-ring,#93C5FD); outline-offset:2px; }
 .student-sidebar-brand + .workspace-sidebar-toggle { margin-top:-8px; }
 .admin-sidebar .workspace-sidebar-toggle,.tutor-sidebar .workspace-sidebar-toggle { margin-bottom:14px; }
-@media (min-width:681px) {
-  .admin-shell,.tutor-shell,.student-shell { transition:grid-template-columns .2s ease; }
-  .admin-sidebar,.tutor-sidebar,.student-sidebar { transition:width .2s ease,padding .2s ease; }
-  .admin-shell.is-sidebar-collapsed,.tutor-shell.is-sidebar-collapsed,.student-shell.is-sidebar-collapsed { grid-template-columns:76px minmax(0,1fr); }
-  .admin-shell.is-sidebar-collapsed .admin-sidebar,.tutor-shell.is-sidebar-collapsed .tutor-sidebar,.student-shell.is-sidebar-collapsed .student-sidebar { width:76px; padding-inline:10px; }
-  .admin-shell.is-sidebar-collapsed .admin-sidebar-nav .workspace-nav-link,.tutor-shell.is-sidebar-collapsed .tutor-sidebar-nav .workspace-nav-link,.student-shell.is-sidebar-collapsed .student-sidebar-nav .workspace-nav-link { display:flex; align-items:center; justify-content:center; min-height:48px; padding:8px 4px; }
-  .admin-shell.is-sidebar-collapsed .workspace-nav-copy,.tutor-shell.is-sidebar-collapsed .workspace-nav-copy,.student-shell.is-sidebar-collapsed .workspace-nav-copy,
-  .admin-shell.is-sidebar-collapsed .admin-nav-label,.tutor-shell.is-sidebar-collapsed .tutor-nav-label,.student-shell.is-sidebar-collapsed .student-brand-copy,
-  .admin-shell.is-sidebar-collapsed .admin-sidebar-footer > span,.tutor-shell.is-sidebar-collapsed .tutor-sidebar-footer > span,.student-shell.is-sidebar-collapsed .student-sidebar-footer > span { display:none !important; }
-  .admin-shell.is-sidebar-collapsed .workspace-nav-icon,.tutor-shell.is-sidebar-collapsed .workspace-nav-icon,.student-shell.is-sidebar-collapsed .workspace-nav-icon { display:grid; place-items:center; width:24px; height:24px; margin:0; }
-  .admin-shell.is-sidebar-collapsed .workspace-nav-icon svg,.tutor-shell.is-sidebar-collapsed .workspace-nav-icon svg,.student-shell.is-sidebar-collapsed .workspace-nav-icon svg { width:22px; height:22px; }
-  .admin-shell.is-sidebar-collapsed .workspace-sidebar-toggle,.tutor-shell.is-sidebar-collapsed .workspace-sidebar-toggle,.student-shell.is-sidebar-collapsed .workspace-sidebar-toggle { width:48px; min-width:48px; align-self:center; justify-content:center; padding-inline:0; }
-  .admin-shell.is-sidebar-collapsed .workspace-sidebar-toggle span,.tutor-shell.is-sidebar-collapsed .workspace-sidebar-toggle span,.student-shell.is-sidebar-collapsed .workspace-sidebar-toggle span { display:none; }
-  .student-shell.is-sidebar-collapsed .student-sidebar-brand { justify-content:center; gap:0; padding-inline:0; }
-  .student-shell.is-sidebar-collapsed .student-sidebar-brand-divider { margin-inline:4px; }
-  .admin-shell.is-sidebar-collapsed .admin-sidebar-footer,.tutor-shell.is-sidebar-collapsed .tutor-sidebar-footer,.student-shell.is-sidebar-collapsed .student-sidebar-footer { justify-items:center; padding-inline:0; }
-  .admin-shell.is-sidebar-collapsed .admin-sidebar-footer .mpin-button,.tutor-shell.is-sidebar-collapsed .tutor-sidebar-footer .mpin-button,.student-shell.is-sidebar-collapsed .student-sidebar-footer .mpin-button { width:48px; min-width:48px; justify-content:center; padding-inline:0; }
-  .admin-shell.is-sidebar-collapsed .admin-sidebar-footer .mpin-button span,.tutor-shell.is-sidebar-collapsed .tutor-sidebar-footer .mpin-button span,.student-shell.is-sidebar-collapsed .student-sidebar-footer .mpin-button span { display:none; }
-}
+
 @media (max-width:680px) { .workspace-sidebar-toggle { display:none; } }
 @media (prefers-reduced-motion:reduce) { .admin-shell,.tutor-shell,.student-shell,.admin-sidebar,.tutor-sidebar,.student-sidebar,.workspace-sidebar-toggle { transition:none !important; } }
 
@@ -7937,22 +7919,6 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
   }
 }
 
-/* Canonical shared workspace sidebar geometry.
-   Admin, Tutor, and Student use the same desktop dimensions and label rules.
-   The mobile bottom navigation is defined only in workspace-navigation.css. */
-.admin-shell[data-workspace-shell],
-.student-shell[data-workspace-shell],
-.tutor-shell[data-workspace-shell] {
-  grid-template-columns: 248px minmax(0, 1fr);
-}
-.admin-shell[data-workspace-shell] .admin-sidebar,
-.student-shell[data-workspace-shell] .student-sidebar,
-.tutor-shell[data-workspace-shell] .tutor-sidebar {
-  box-sizing: border-box;
-  width: 248px;
-  min-width: 248px;
-  padding: 24px 16px 18px;
-}
 .admin-topbar-identity,
 .student-topbar-identity,
 .tutor-topbar-identity { display:flex; align-items:center; gap:12px; }
@@ -7963,53 +7929,6 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
 .student-topbar-title,
 .tutor-topbar-title { display:block; color:var(--text-primary,var(--palette-text)); font-size:14px; }
 
-@media (min-width: 761px) {
-  :is(.admin-shell,.student-shell,.tutor-shell):not(.is-sidebar-collapsed)
-    :is(.admin-sidebar-nav,.student-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy {
-    display: grid !important;
-  }
-  :is(.admin-shell,.student-shell,.tutor-shell):not(.is-sidebar-collapsed)
-    :is(.admin-sidebar-nav,.student-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy small {
-    display: block !important;
-  }
-  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed {
-    grid-template-columns: 76px minmax(0, 1fr) !important;
-  }
-  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed
-    :is(.admin-sidebar,.student-sidebar,.tutor-sidebar) {
-    width: 76px !important;
-    min-width: 76px !important;
-    padding-inline: 8px !important;
-  }
-  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed
-    :is(.admin-sidebar-nav,.student-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy {
-    display: none !important;
-  }
-  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed
-    :is(.admin-sidebar-nav,.student-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-link {
-    justify-content: center;
-    padding-inline: 8px !important;
-  }
-  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed
-    :is(.admin-nav-label,.tutor-nav-label,.student-brand-copy,.admin-sidebar-footer > span,.tutor-sidebar-footer > span,.student-sidebar-footer > span) {
-    display: none !important;
-  }
-}
-@media (min-width: 761px) and (max-width: 900px) {
-  :is(.admin-shell,.student-shell,.tutor-shell)[data-workspace-shell] {
-    grid-template-columns: 208px minmax(0, 1fr);
-  }
-  .admin-shell[data-workspace-shell] .admin-sidebar,
-  .student-shell[data-workspace-shell] .student-sidebar,
-  .tutor-shell[data-workspace-shell] .tutor-sidebar {
-    width: 208px;
-    min-width: 208px;
-    padding-inline: 12px;
-  }
-  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed {
-    grid-template-columns: 76px minmax(0, 1fr) !important;
-  }
-}
 @media (max-width: 760px) {
   :is(.admin-shell,.student-shell,.tutor-shell)[data-workspace-shell] { display:block; }
   :is(.admin-shell,.student-shell,.tutor-shell)[data-workspace-shell]
