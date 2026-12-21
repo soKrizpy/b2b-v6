@@ -1,5 +1,7 @@
-/* Student and Tutor reuse the Admin navigation language.
-   Role destinations and permissions remain role-specific. */
+/* Role-specific navigation geometry only.
+   Button visuals are inherited from the shared Admin navigation rules in globals.css.
+   Keep the mobile bar solid; do not add blur, translucency, or decorative effects. */
+
 @media (min-width: 761px) {
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav),
   .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) {
@@ -17,8 +19,6 @@
   }
 }
 
-/* Four simple, equal mobile destinations. Keep the background solid and the
-   button border/radius consistent with the Admin sidebar links. */
 @media (max-width: 760px) {
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav),
   .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) {
@@ -30,20 +30,22 @@
     grid-template-rows: 1fr !important;
     align-items: stretch !important;
     justify-items: stretch !important;
-    gap: 2px !important;
+    gap: 0 !important;
     width: 100% !important;
     max-width: 100vw !important;
     margin: 0 !important;
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)) !important;
+    padding: 0 8px calc(env(safe-area-inset-bottom, 0px)) !important;
     overflow: visible !important;
     border: 0 !important;
     border-top: 1px solid var(--border, #e2e8f0) !important;
     border-radius: 0 !important;
     background: var(--surface, #fff) !important;
     box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 
-  /* Flatten wrappers so Logout participates as the fourth grid item. */
+  /* The logout wrapper must not consume a separate grid track. */
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-mobile-action,
   .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-mobile-action,
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-mobile-action > .admin-sidebar-footer,
@@ -58,116 +60,28 @@
     display: none !important;
   }
 
-  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link,
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link {
-    display: flex !important;
-    grid-row: 1 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    min-height: 66px !important;
-    flex: 0 0 auto !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 4px !important;
-    margin: 0 !important;
-    padding: 5px 1px !important;
-    border: 1px solid var(--border, #e2e8f0) !important;
-    border-radius: 9px !important;
-    text-align: center !important;
-    box-sizing: border-box !important;
-    position: relative !important;
-    z-index: 1 !important;
-  }
-
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link:nth-child(1),
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link:nth-child(1) { grid-column: 1 !important; }
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link:nth-child(1) {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+  }
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link:nth-child(2),
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link:nth-child(2) { grid-column: 2 !important; }
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link:nth-child(2) {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link:nth-child(3),
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link:nth-child(3) { grid-column: 3 !important; }
-
-  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-icon,
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-icon {
-    display: grid !important;
-    width: 22px !important;
-    height: 22px !important;
-    flex: 0 0 22px !important;
-    place-items: center !important;
-  }
-
-  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-icon svg,
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-icon svg {
-    display: block !important;
-    width: 20px !important;
-    height: 20px !important;
-  }
-
-  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy,
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy {
-    display: block !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    overflow: hidden !important;
-    text-align: center !important;
-  }
-
-  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy strong,
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy strong {
-    display: block !important;
-    width: 100% !important;
-    overflow: hidden !important;
-    font-size: clamp(9px, 2.7vw, 11px) !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-    text-overflow: ellipsis !important;
-    overflow-wrap: normal !important;
-    text-align: center !important;
-  }
-
-  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy small,
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy small {
-    display: none !important;
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link:nth-child(3) {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
   }
 
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-mobile-action :is(.workspace-logout-button,.student-logout-button),
   .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-mobile-action :is(.workspace-logout-button,.student-logout-button) {
-    display: flex !important;
     grid-column: 4 !important;
     grid-row: 1 !important;
     position: relative !important;
     z-index: 2 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: 100% !important;
-    min-height: 66px !important;
-    flex: 0 0 auto !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 4px !important;
-    margin: 0 !important;
-    padding: 5px 1px !important;
-    border: 1px solid var(--border, #e2e8f0) !important;
-    border-radius: 9px !important;
-    background: transparent !important;
-    box-shadow: none !important;
-    font-size: 0 !important;
-    box-sizing: border-box !important;
-  }
-
-  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-mobile-action :is(.workspace-logout-button,.student-logout-button) svg,
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-mobile-action :is(.workspace-logout-button,.student-logout-button) svg {
-    display: block !important;
-    width: 20px !important;
-    height: 20px !important;
-    flex: 0 0 20px !important;
-  }
-
-  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-mobile-action :is(.workspace-logout-button,.student-logout-button) span,
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-mobile-action :is(.workspace-logout-button,.student-logout-button) span {
-    display: none !important;
   }
 
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-mobile-action .mpin-error,
@@ -177,21 +91,5 @@
     bottom: calc(82px + env(safe-area-inset-bottom, 0px)) !important;
     left: 12px !important;
     z-index: 1001 !important;
-  }
-
-  .student-shell .student-content,
-  .tutor-shell .tutor-content {
-    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px)) !important;
-  }
-}
-
-@media (max-width: 360px) {
-  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav),
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) {
-    padding-inline: 4px !important;
-  }
-  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy strong,
-  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy strong {
-    font-size: 9px !important;
   }
 }
