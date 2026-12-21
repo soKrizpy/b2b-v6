@@ -255,3 +255,11 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Shared Lesson Workspace menampilkan panel kode pada node Materi/Praktik dan Misi Bonus. Regression test mencakup kode pada node lesson dan practice.
 
 - Final coverage check: 123 of 192 learning nodes have a code/example panel; 14 of 16 bonus challenges have Scratch starter code. The only challenge exceptions are the paper-based Game Design topic and Playtesting/Showcase topic. Remaining practice nodes without code are written recall/reflection, planning, or testing tasks.
+
+
+## 2026-12-21 — Sidebar desktop/tablet diseragamkan
+- Admin, Tutor, dan Student memakai satu aturan desktop/tablet bersama: ikon 22px di kiri, label 13px di kanan, tinggi item 58px, jarak ikon-label 12px, dan tanpa deskripsi.
+- Ikon normal tidak memakai kotak permukaan; status aktif memakai permukaan soft sesuai primary mode. Hover memakai campuran warna primary yang lembut agar tetap terlihat pada sidebar putih maupun ungu gelap.
+- Label aktif menggunakan token `--palette-primary-text` untuk menjaga kontras. Focus keyboard tetap memakai outline primary; logout tetap danger red.
+- Aturan tablet yang sebelumnya menghidupkan kembali deskripsi dihapus. Aturan navbar bawah pada lebar <=760px dan perilaku collapse desktop tidak diubah.
+- CSS-only pada `src/app/globals.css`; tidak mengubah route, role, permission, logout action, data, backend, Auth/MPIN, atau Supabase.
