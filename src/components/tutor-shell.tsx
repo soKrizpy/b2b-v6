@@ -12,27 +12,27 @@ const navigation = [
 
 export default function TutorShell({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <div className="tutor-shell" data-workspace-shell="tutor">
+    <div className="tutor-shell admin-shell" data-workspace-shell="tutor">
       <a className="v6-skip-link" href="#main-content">Lewati ke konten utama</a>
-      <aside id="tutor-sidebar" className="tutor-sidebar" aria-label="Navigasi Tutor">
+      <aside id="tutor-sidebar" className="tutor-sidebar admin-sidebar" aria-label="Navigasi Tutor">
         <SidebarCollapseToggle workspace="tutor" />
-        <p className="tutor-nav-label">AREA KERJA</p>
-        <WorkspaceNav items={navigation} className="tutor-sidebar-nav" />
-        <div className="tutor-sidebar-footer">
+        <p className="admin-nav-label">AREA KERJA</p>
+        <WorkspaceNav items={navigation} className="admin-sidebar-nav" />
+        <div className="tutor-sidebar-footer admin-sidebar-footer">
           <span>AKUN TUTOR</span>
           <SessionLogoutButton loginPath="/tutor/login" />
         </div>
       </aside>
       <div className="tutor-main-column">
-        <header className="tutor-topbar">
-          <div className="tutor-topbar-identity">
-            <Link className="tutor-brand" href="/tutor" aria-label="bits2bytes">
+        <header className="tutor-topbar admin-topbar">
+          <div className="tutor-topbar-identity admin-topbar-identity">
+            <Link className="tutor-brand admin-brand" href="/tutor" aria-label="bits2bytes">
               <img className="workspace-brand-logo workspace-brand-logo--light" src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
               <img className="workspace-brand-logo workspace-brand-logo--dark" src="/logo/b2b-white-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
               <span><strong>bits<span className="site-brand-accent">2</span>bytes</strong></span>
             </Link>
-            <span className="tutor-topbar-divider" aria-hidden="true" />
-            <strong className="tutor-topbar-title">Ruang Tutor</strong>
+            <span className="tutor-topbar-divider admin-topbar-divider" aria-hidden="true" />
+            <strong className="tutor-topbar-title admin-topbar-title">Ruang Tutor</strong>
           </div>
           <div className="workspace-topbar-tools">
             <span>Belajar · Praktik · Berkarya</span>
