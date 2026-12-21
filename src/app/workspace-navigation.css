@@ -1,8 +1,8 @@
 /* Student and Tutor reuse the exact Admin navigation presentation.
    Their role classes remain for the four-item mobile layout and role-specific destinations. */
 @media (min-width: 761px) {
-  .student-shell .admin-sidebar-nav,
-  .tutor-shell .admin-sidebar-nav {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav),
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) {
     display: flex !important;
     flex: 1;
     flex-direction: column;
@@ -10,8 +10,8 @@
   }
 }
 @media (max-width: 760px) {
-  .student-shell .admin-sidebar-nav,
-  .tutor-shell .admin-sidebar-nav {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav),
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) {
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
@@ -20,13 +20,13 @@
    Prevent flex growth from stretching the active tab into a tall rail. */
 @media (min-width: 761px) {
   .admin-sidebar-nav > .workspace-nav-link,
-  .student-shell .admin-sidebar-nav > .workspace-nav-link,
-  .tutor-shell .admin-sidebar-nav > .workspace-nav-link {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link {
     flex: 0 0 auto !important;
   }
   .admin-sidebar-nav,
-  .student-shell .admin-sidebar-nav,
-  .tutor-shell .admin-sidebar-nav {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav),
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) {
     justify-content: flex-start;
     align-content: flex-start;
   }
@@ -36,8 +36,8 @@
 /* Mobile bottom navigation: keep the four role actions in one balanced row.
    This explicit role-scoped override wins over older shared sidebar rules. */
 @media (max-width: 760px) {
-  .student-shell .admin-sidebar-nav,
-  .tutor-shell .admin-sidebar-nav {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav),
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) {
     position: fixed !important;
     inset: auto 0 0 !important;
     z-index: 1000 !important;
@@ -58,10 +58,10 @@
     box-shadow: 0 -8px 24px rgba(15, 23, 42, .10) !important;
   }
 
-  .student-shell .admin-sidebar-nav > .workspace-nav-link,
-  .tutor-shell .admin-sidebar-nav > .workspace-nav-link,
-  .student-shell .admin-sidebar-nav > .workspace-nav-mobile-action,
-  .tutor-shell .admin-sidebar-nav > .workspace-nav-mobile-action {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link,
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-mobile-action,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-mobile-action {
     width: 100% !important;
     min-width: 0 !important;
     max-width: 100% !important;
@@ -71,8 +71,8 @@
     box-sizing: border-box !important;
   }
 
-  .student-shell .admin-sidebar-nav > .workspace-nav-link,
-  .tutor-shell .admin-sidebar-nav > .workspace-nav-link {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-link {
     display: flex !important;
     flex-direction: column !important;
     align-items: center !important;
@@ -82,8 +82,8 @@
     text-align: center !important;
   }
 
-  .student-shell .admin-sidebar-nav .workspace-nav-copy,
-  .tutor-shell .admin-sidebar-nav .workspace-nav-copy {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy {
     display: block !important;
     width: 100% !important;
     min-width: 0 !important;
@@ -91,8 +91,8 @@
     text-align: center !important;
   }
 
-  .student-shell .admin-sidebar-nav .workspace-nav-copy strong,
-  .tutor-shell .admin-sidebar-nav .workspace-nav-copy strong {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy strong,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy strong {
     display: block !important;
     width: 100% !important;
     overflow: hidden !important;
@@ -103,20 +103,20 @@
     overflow-wrap: normal !important;
   }
 
-  .student-shell .admin-sidebar-nav .workspace-nav-copy small,
-  .tutor-shell .admin-sidebar-nav .workspace-nav-copy small {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy small,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy small {
     display: none !important;
   }
 
-  .student-shell .admin-sidebar-nav > .workspace-nav-mobile-action,
-  .tutor-shell .admin-sidebar-nav > .workspace-nav-mobile-action {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) > .workspace-nav-mobile-action,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) > .workspace-nav-mobile-action {
     display: flex !important;
     align-items: stretch !important;
     justify-content: center !important;
   }
 
-  .student-shell .admin-sidebar-nav .workspace-nav-mobile-action button,
-  .tutor-shell .admin-sidebar-nav .workspace-nav-mobile-action button {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-mobile-action button,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-mobile-action button {
     display: flex !important;
     width: 100% !important;
     min-width: 0 !important;
@@ -134,16 +134,16 @@
     font-size: 0 !important;
   }
 
-  .student-shell .admin-sidebar-nav .workspace-nav-mobile-action button svg,
-  .tutor-shell .admin-sidebar-nav .workspace-nav-mobile-action button svg {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-mobile-action button svg,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-mobile-action button svg {
     display: block !important;
     width: 20px !important;
     height: 20px !important;
     flex: 0 0 20px !important;
   }
 
-  .student-shell .admin-sidebar-nav .workspace-nav-mobile-action button span,
-  .tutor-shell .admin-sidebar-nav .workspace-nav-mobile-action button span {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-mobile-action button span,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-mobile-action button span {
     display: none !important;
   }
 
@@ -154,12 +154,12 @@
 }
 
 @media (max-width: 360px) {
-  .student-shell .admin-sidebar-nav,
-  .tutor-shell .admin-sidebar-nav {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav),
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) {
     padding-inline: 4px !important;
   }
-  .student-shell .admin-sidebar-nav .workspace-nav-copy strong,
-  .tutor-shell .admin-sidebar-nav .workspace-nav-copy strong {
+  .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy strong,
+  .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy strong {
     font-size: 9px !important;
   }
 }
