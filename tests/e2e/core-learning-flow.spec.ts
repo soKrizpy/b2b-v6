@@ -179,6 +179,32 @@ async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, page
       expect(compactSidebar.navCopyDisplay, "Label sidebar harus disembunyikan pada mode ringkas tablet").toBe("none");
     }
 
+    if (viewport.width <= 760) {
+      const mobileNavigation = await page.evaluate(() => {
+        const nav = document.querySelector<HTMLElement>(
+          ".admin-sidebar-nav, .tutor-sidebar-nav, .student-sidebar-nav",
+        );
+        const copy = nav?.querySelector<HTMLElement>(".workspace-nav-copy");
+        if (!nav) throw new Error("Bottom navigation is missing.");
+        const style = getComputedStyle(nav);
+        const rect = nav.getBoundingClientRect();
+        return {
+          labelDisplay: copy ? getComputedStyle(copy).display : "missing",
+          background: style.backgroundColor,
+          backdropFilter: style.backdropFilter,
+          left: rect.left,
+          right: rect.right,
+          bottom: rect.bottom,
+        };
+      });
+      expect(mobileNavigation.labelDisplay, "Bottom bar smartphone hanya boleh menampilkan ikon").toBe("none");
+      expect(mobileNavigation.background, "Bottom bar harus memakai warna solid/opaque").toMatch(/^rgb\\(/);
+      expect(mobileNavigation.backdropFilter, "Bottom bar tidak boleh memakai blur/glassmorphism").toBe("none");
+      expect(mobileNavigation.left).toBe(0);
+      expect(mobileNavigation.right).toBe(viewport.width);
+      expect(mobileNavigation.bottom).toBe(viewport.height);
+    }
+
     await expect(page.locator("main").first()).toBeVisible();
     // Capture from a deterministic top-of-page state. Sticky headers, fixed
     // mobile navigation, and keyboard skip links otherwise appear mid-page
