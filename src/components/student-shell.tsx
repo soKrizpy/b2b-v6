@@ -17,7 +17,7 @@ export default function StudentShell({ children }: Readonly<{ children: React.Re
       <aside id="student-sidebar" className="student-sidebar admin-sidebar" aria-label="Navigasi belajar">
         <SidebarCollapseToggle workspace="student" />
         <p className="admin-nav-label">AREA BELAJAR</p>
-        <WorkspaceNav items={navigation} className="admin-sidebar-nav" />
+        <WorkspaceNav items={navigation} className="admin-sidebar-nav" mobileAction={<StudentLogoutButton />} />
         <div className="student-sidebar-footer admin-sidebar-footer">
           <span>AKUN SISWA</span>
           <StudentLogoutButton />
