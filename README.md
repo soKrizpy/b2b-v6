@@ -81,6 +81,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - The Light workspace wordmark uses Bits2Bytes blue; the numeral `2` remains lime. Dark mode uses a white wordmark and white logo asset.
 - Only one logo image variant may be visible at a time: green on Light, white on Dark.
 - Manual sidebar collapse is available only on laptop/desktop viewports (1024px and wider). Tablet widths use an automatic compact icon rail; mobile uses the compact mobile navigation.
+- On smartphone (<=760px), Admin, Tutor, and Student bottom navigation is icon-only with no visible labels and a solid opaque background; no transparency or backdrop blur.
 - Sidebar collapse preferences are read and saved only on laptop/desktop viewports.
 
 
@@ -105,7 +106,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 
 ## 2026-12-18 — Student lesson flow simplification
 - Student Workspace now pairs lesson explanations with the related practice/code nodes in the same guided slide. The six persisted workflow stages remain intact; Materials + Practice are completed together in the existing progress contract.
-- Long secondary paragraphs in lesson explanations are collapsed behind “Baca penjelasan tambahan”; practice instructions and code examples remain visible.
+- Historical note (superseded 2026-12-20): long secondary paragraphs were initially collapsed behind a “Baca penjelasan tambahan” disclosure. The disclosure and collapse behavior have since been removed; all lesson explanation paragraphs now render inline with the material.
 - Reflection curriculum nodes are filtered from the pre-check learning path. The single optional Reflection activity remains after Cek Pemahaman.
 - No curriculum records, database schema, API, Auth/MPIN, or student progress data were changed.
 
@@ -176,7 +177,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 ## 2026-12-19 — Admin mobile navigation correction
 - Admin navigation at viewport widths up to 760px is a fixed six-column bottom bar: five existing destinations plus one Keluar control. The desktop sidebar and its collapse behavior remain unchanged.
 - The single SessionLogoutButton is shared across desktop and mobile layouts; it is no longer duplicated in the DOM. Mobile content reserves bottom space including the device safe area.
-- Admin mobile labels remain visible with compact readable type and icon-above-label layout. Touch targets are at least 48px in both dimensions.
+- Smartphone bottom navigation for Admin, Tutor, and Student is icon-only with no visible text labels. The bottom bar is opaque/solid (no transparency or backdrop blur); preserve accessible names/tooltips and touch targets.
 - Admin Dark Mode uses the approved white logo asset; Light Mode keeps the green asset. Tutor and Student navigation/branding are unchanged.
 - UI-only. Routes, role permissions, logout/session behavior, data, APIs, Auth/MPIN, Supabase, dependencies, and deployment settings are unchanged.
 
@@ -213,3 +214,53 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - The enriched Student Lesson visual system is the shared Lesson Engine standard, not a Scratch Beginner/topic-specific skin. All topics rendered by `src/app/student/lessons/[topicId]/workspace.tsx` inherit the same slide surfaces, semantic color accents, code panel, copy confirmation, and correct/incorrect Cek Pemahaman states.
 - Future curriculum modules must reuse this shared Workspace and its semantic stage/node styling. Module-specific content, titles, node order, quizzes, and learning goals remain data-driven and distinct; do not fork or duplicate the visual system per topic/module.
 - Preserve Light Mode blue-led and Dark Mode violet-led identities with lime accents, readable contrast, and the approved slide flow. Any future visual adjustment should be made centrally in shared Workspace/CSS and reviewed across representative topics/modules in both themes and responsive sizes.
+
+
+## Approved future curriculum preparation — 2026-12-20
+
+- Owner-approved draft: **Scratch Intermediate — 16 Topik**, planned for larger students (working target: kelas 4–6 SD).
+- Blueprint: [docs/SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](docs/SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md).
+- This is preparation only. **Scratch Beginner module 29 remains the only active runtime curriculum.**
+- No module/topic records, IDs, assignments, enrollments, student progress, runtime quizzes, Final Boss data, or database changes are included.
+- The future module is intended to reuse the shared Lesson Engine structure and approved Student Lesson styling while retaining distinct Intermediate content.
+- Content authoring, Scratch-editor verification, and learner validation remain draft work. Runtime integration/activation and Production release require separate approval.
+
+
+## 2026-12-20 — Student Lesson explanations always visible
+- Removed the “Baca penjelasan tambahan” disclosure from the shared Student Lesson Workspace.
+- Every paragraph in a lesson node's main content and its explanation is now rendered directly in the same guided slide sequence. No lesson explanation is hidden behind an expand/collapse control.
+- The existing “💡 INGAT!” callout remains visually distinct but is part of the same reading sequence; slide order, navigation, progress persistence, curriculum content, and workflow stages are unchanged.
+- Shared UI change applies to Scratch Beginner module 29 and any future module using the same Workspace.
+- Existing runtime lesson records do not currently provide a structured illustration/image field. Do not insert unrelated or decorative stock images as substitutes; topic-specific visuals need to be authored and mapped to the corresponding concept before they are displayed.
+
+
+## 2026-12-20 — Scratch bonus challenges support code examples
+- Student Lesson bonus challenges can now display an optional Scratch block-code example in the same readable code panel used by lesson nodes, including the short “Tersalin” copy feedback.
+- Scratch Beginner Topic 8 (database topic ID 153), “Bintang di Tempat Acak”, now includes a complete starter script showing random safe positioning and score-based responses (Skor > 5).
+- The challenge asks students to test scores 4, 5, and 6, making the comparison boundary explicit, then optionally customize the random range.
+- This adds no new workflow stage and does not change student progress, quiz rules, or the project’s main submission.
+
+
+## 2026-12-20 — Scratch Beginner Topic 8 node-by-node code audit
+- Audited all 12 learning nodes in Module 29 Topic 8, “Operator, Perbandingan, dan Angka Acak”.
+- Added copyable Scratch code examples to the concept, demonstration, practice, and troubleshooting nodes that ask learners to assemble or test blocks: nodes 2–10 except the existing intro to the final reflection; the reflection and introductory/summary nodes remain text-led intentionally.
+- The “Uji Acak” node now includes explicit expected outcomes for Skor 4, 5, and 6 alongside the condition code.
+- Shared Workspace already renders `code` on lesson/practice nodes; regression coverage now checks both node types.
+
+
+## 2026-12-20 — Scratch Beginner: audit contoh kode seluruh 16 topik
+- Audit dilakukan pada 192 learning nodes di seluruh 16 topik Module 29.
+- Contoh kode Scratch ditambahkan pada langkah konsep/praktik yang meminta siswa menyusun, mencoba, mengubah, atau memperbaiki blok. Contoh juga ditambahkan pada 14 dari 16 Misi Bonus yang berupa proyek Scratch.
+- Topik 12 (Game Design) dan Topik 15 (Playtesting/Showcase) tetap berorientasi pada rancangan, skenario uji, observasi, dan catatan; tidak diberi kode Scratch yang tidak relevan. Keduanya tetap memiliki contoh non-kode yang sesuai.
+- Node pengantar, refleksi tertulis, perencanaan, dan rangkuman tidak dipaksa memiliki kode.
+- Shared Lesson Workspace menampilkan panel kode pada node Materi/Praktik dan Misi Bonus. Regression test mencakup kode pada node lesson dan practice.
+
+- Final coverage check: 123 of 192 learning nodes have a code/example panel; 14 of 16 bonus challenges have Scratch starter code. The only challenge exceptions are the paper-based Game Design topic and Playtesting/Showcase topic. Remaining practice nodes without code are written recall/reflection, planning, or testing tasks.
+
+
+## 2026-12-21 — Sidebar desktop/tablet diseragamkan
+- Admin, Tutor, dan Student memakai satu aturan desktop/tablet bersama: ikon 22px di kiri, label 13px di kanan, tinggi item 58px, jarak ikon-label 12px, dan tanpa deskripsi.
+- Ikon normal tidak memakai kotak permukaan; status aktif memakai permukaan soft sesuai primary mode. Hover memakai campuran warna primary yang lembut agar tetap terlihat pada sidebar putih maupun ungu gelap.
+- Label aktif menggunakan token `--palette-primary-text` untuk menjaga kontras. Focus keyboard tetap memakai outline primary; logout tetap danger red.
+- Aturan tablet yang sebelumnya menghidupkan kembali deskripsi dihapus. Aturan navbar bawah pada lebar <=760px dan perilaku collapse desktop tidak diubah.
+- CSS-only pada `src/app/globals.css`; tidak mengubah route, role, permission, logout action, data, backend, Auth/MPIN, atau Supabase.

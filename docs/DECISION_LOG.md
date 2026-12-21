@@ -1,5 +1,19 @@
 
 
+## 2026-12-21 — Sidebar desktop/tablet diseragamkan
+- Admin, Tutor, dan Student memakai satu aturan desktop/tablet bersama: ikon 22px di kiri, label 13px di kanan, tinggi item 58px, jarak ikon-label 12px, dan tanpa deskripsi.
+- Ikon normal tidak memakai kotak permukaan; status aktif memakai permukaan soft sesuai primary mode. Hover memakai campuran warna primary yang lembut agar tetap terlihat pada sidebar putih maupun ungu gelap.
+- Label aktif menggunakan token `--palette-primary-text` untuk menjaga kontras. Focus keyboard tetap memakai outline primary; logout tetap danger red.
+- Aturan tablet yang sebelumnya menghidupkan kembali deskripsi dihapus. Aturan navbar bawah pada lebar <=760px dan perilaku collapse desktop tidak diubah.
+- CSS-only pada `src/app/globals.css`; tidak mengubah route, role, permission, logout action, data, backend, Auth/MPIN, atau Supabase.
+## 2026-12-20 — Shared navigation styling across workspaces
+- Admin sidebar navigation is the visual reference for Admin, Tutor, and Student.
+- Standardized desktop navigation item height, icon tile, label/description hierarchy, radius, hover, active state, and keyboard focus treatment across all three workspaces.
+- Standardized mobile navigation as a full-width bottom bar with icon-over-label touch targets and a consistent logout affordance. Role-specific destinations, route matching, permissions, and logout behavior remain unchanged.
+- CSS-only presentation change in `src/app/globals.css`; no shell markup, routes, authorization, API, database, Auth/MPIN, or student progress changes.
+
+
+
 ## 2026-12-20 — Student Lesson color enrichment
 - Preserved the existing student Lesson Workspace layout, authored slide order, one-slide-at-a-time navigation, workflow stages, and all learning/progress behavior.
 - Enriched the visual language only: stronger but restrained blue-led Light Mode and violet-led Dark Mode slide surfaces, plus distinct semantic accents for concept, practice, code, check, reflection, challenge, and submission content. Teal and warm yellow are supporting accents; text contrast and existing responsive geometry remain priorities.
@@ -639,7 +653,7 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 
 ## 2026-12-18 — Student learning flow: practice-first and single Reflection
 - Keputusan pemilik: penjelasan materi tidak lagi dipisahkan jauh dari praktik. Setiap slide menggabungkan konsep singkat dengan langkah praktik/contoh blok terkait agar siswa segera mencoba.
-- Penjelasan tambahan pada node materi yang panjang disembunyikan secara progresif; instruksi praktik dan contoh kode tetap terlihat.
+- Keputusan awal menyembunyikan penjelasan panjang secara progresif telah dibatalkan pada 2026-12-20; seluruh paragraf penjelasan sekarang tampil langsung bersama materi, tanpa disclosure/collapse.
 - Hapus node bertipe/berjudul Refleksi dari jalur materi sebelum Cek Pemahaman. Pertahankan hanya satu Refleksi opsional setelah Cek Pemahaman.
 - Enam stage progress yang tersimpan tetap dipertahankan; penyelesaian tampilan “Materi + Praktik” menyelesaikan kedua stage lama secara berurutan melalui API yang sudah ada. Tidak ada perubahan backend, API, Supabase, schema, data kurikulum, Auth/MPIN, atau data siswa.
 - Regression test mencakup penghapusan Refleksi pra-cek dan penggabungan materi/praktik.
@@ -918,3 +932,66 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Reuse the common slide/node/stage components and centralized theme CSS. Preserve Light blue-led / Dark violet-led palettes, lime accents, code panel treatment, concise `Tersalin` copy feedback, and green/red correctness states.
 - Keep module-specific curriculum content, topic identities/order, node sequences, quizzes, and learning goals distinct and data-driven. Do not create per-module visual forks or change the approved slide flow for consistency.
 - Validate shared-style changes across representative topics/modules, both themes, and responsive sizes.
+
+
+## 2026-12-20 — Scratch Intermediate 16-topic preparation approved
+
+- Owner reopened preparation of Scratch Intermediate as a 16-topic future curriculum for larger students; working target is kelas 4–6 SD.
+- Created `docs/SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md` with the proposed 16-topic sequence, concepts, project outcomes, test/diagnosis expectations, bonus extensions, quality criteria, and next authoring/validation stages.
+- Reuse the shared Lesson Engine structure and approved Student Lesson visual standard; do not copy Beginner topic content.
+- Scratch Beginner module 29 remains the only active runtime curriculum. This decision authorizes draft preparation only, not Supabase/database writes, module/topic IDs, runtime content import, assignment/enrollment, student-progress changes, activation, merge, or Production deployment.
+
+
+## 2026-12-20 — Student Lesson: show complete explanations inline
+- Keputusan pemilik: hapus fitur “Baca penjelasan tambahan”. Seluruh paragraf penjelasan harus langsung terlihat sebagai satu rangkaian dengan materi pada slide yang sama.
+- Penjelasan yang sebelumnya dipisah menjadi callout “💡 INGAT!” tetap boleh memakai penekanan visual, tetapi seluruh isinya harus langsung terbuka dan tidak memakai accordion/collapse.
+- Berlaku untuk seluruh topik Scratch Beginner module 29 dan modul berikutnya yang memakai shared Workspace.
+- Tidak mengubah urutan slide, navigasi, workflow stages, penyimpanan progres, data kurikulum, kuis, tantangan, submission, API, Supabase, Auth/MPIN, atau data siswa.
+- Ilustrasi: jangan memakai gambar dekoratif/tidak relevan. Runtime learning node saat ini belum memiliki field gambar terstruktur; ilustrasi per topik perlu dibuat dan dipetakan ke konsep yang tepat sebelum ditampilkan.
+
+
+## 2026-12-20 — Bonus challenge must show a concrete Scratch example
+- Keputusan: tantangan bonus yang meminta siswa menyusun blok harus menyertakan contoh kode/blok yang bisa ditiru, bukan instruksi paragraf saja.
+- Shared Workspace sekarang mendukung field opsional `code` pada challenge dan menampilkannya dalam panel kode Scratch dengan tombol salin.
+- Penerapan pertama: Scratch Beginner Topik 8, “Bintang di Tempat Acak”. Kode memperlihatkan posisi acak aman, kondisi `Skor > 5`, dua respons, dan uji nilai 4/5/6.
+- Pertahankan pola ini untuk tantangan lain yang membutuhkan susunan blok; contoh harus sesuai materi dan tidak memperkenalkan konsep baru yang belum diajarkan.
+
+
+## 2026-12-20 — Topic 8 code examples across the full learning path
+- Audit penuh 12 node Scratch Beginner Topik 8 dilakukan dari node pembuka sampai rangkuman.
+- Setiap node konsep/praktik yang meminta siswa menyusun, mencoba, atau memeriksa blok kini memiliki contoh kode yang dapat disalin. Node pengantar, refleksi tertulis, dan rangkuman tetap tanpa kode karena tidak memerlukan susunan blok.
+- Node “Uji Acak” secara khusus menampilkan kode kondisi dan hasil uji Skor 4, 5, dan 6.
+- Pola ke depan: jangan hanya menambahkan kode pada Misi Bonus; audit seluruh rangkaian node dan sertakan contoh pada setiap instruksi praktik yang memerlukan blok Scratch.
+
+
+## 2026-12-20 — Standar contoh kode untuk seluruh Scratch Beginner
+- Audit penuh dilakukan pada 16 topik aktif (192 learning nodes).
+- Setiap langkah yang meminta siswa menyusun, mencoba, mengubah, atau memperbaiki blok Scratch perlu menyediakan contoh susunan kode yang bisa ditiru/disalin, bukan paragraf instruksi saja.
+- Contoh kode ditambahkan pada langkah praktik yang sebelumnya belum memilikinya dan pada 14 Misi Bonus yang berupa proyek Scratch.
+- Pengecualian yang disengaja: Topik 12 berfokus pada dokumen rancangan game; Topik 15 berfokus pada playtesting, observasi, dan catatan hasil. Keduanya tidak perlu contoh kode Scratch pada tugas utamanya.
+- Node pengantar, refleksi tertulis, perencanaan di kertas, dan rangkuman tetap tanpa kode jika memang tidak meminta penyusunan blok.
+- Contoh kode adalah starter/reference, bukan klaim bahwa proyek sudah diuji di Scratch Editor. Validasi eksekusi dan child-testing masih merupakan pekerjaan terpisah.
+
+- Verifikasi akhir: 123/192 node memiliki panel kode/contoh; 14/16 Misi Bonus coding memiliki starter code. Pengecualian hanya Topik 12 (rancangan game di kertas) dan Topik 15 (playtesting). Dua puluh tiga node praktik tanpa kode adalah ingatan tertulis/refleksi, perencanaan, atau kegiatan pengujian—bukan latihan menyusun blok.
+
+
+## 2026-12-21 — Sidebar otomatis ringkas pada layar tablet
+- Pada lebar 761–1023px, sidebar Admin, Tutor, dan Siswa otomatis berubah menjadi rail ikon selebar 76px; label menu dan teks footer disembunyikan, dengan nama menu tetap tersedia melalui accessible label dan tooltip.
+- Pada lebar >=1024px, sidebar kembali ke lebar normal dan kontrol ciut/perluas manual tetap tersedia sesuai preferensi workspace masing-masing.
+- Pada lebar <=760px, navbar bawah yang sudah ada tetap digunakan tanpa perubahan.
+- CSS responsif saja; tidak mengubah posisi ikon-label pada mode sidebar normal, rute, izin, aksi logout, data, backend, Auth/MPIN, atau Supabase.
+
+
+## 2026-12-21 — Standar bottom bar smartphone: ikon saja dan solid
+- Pada smartphone (<=760px), bottom bar ketiga dashboard Admin, Tutor, dan Student menampilkan ikon saja tanpa label teks.
+- Container bottom bar harus full-width, flush ke bawah layar, dan memakai latar opaque/solid sesuai token `--palette-sidebar`; tidak boleh transparan, blur, atau glassmorphism.
+- Accessible name/tooltip, urutan dan jumlah navigasi, active state, serta aksi logout tetap dipertahankan.
+- Tablet (761–1023px) dan sidebar laptop/desktop tidak terdampak.
+- CSS responsif dan E2E saja; tidak mengubah route, role, permission, aksi logout, data, backend, Auth/MPIN, atau Supabase.
+
+
+## 2026-12-21 — Perbaikan bottom navigation smartphone dan assertion E2E
+- Elemen yang fixed pada smartphone adalah nav grid (`.admin-sidebar-nav`, `.tutor-sidebar-nav`, `.student-sidebar-nav`), bukan outer `<aside>`; assertion Admin diperbaiki agar menguji elemen yang benar.
+- `workspace-navigation.css` sebelumnya memuat override label Tutor/Siswa yang tampil setelah `globals.css` karena urutan import. Override tersebut diubah menjadi icon-only untuk <=760px.
+- Semua bottom bar tetap solid/opaque, full-width, menempel bawah, tanpa blur/glassmorphism. E2E kini memeriksa ketiga role.
+- Tidak mengubah struktur desktop/tablet, jumlah/urutan route, logout, role, data, backend, Auth/MPIN, Supabase, atau Production.

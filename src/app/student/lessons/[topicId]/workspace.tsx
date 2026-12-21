@@ -23,7 +23,7 @@ type Node = {
   options?: string[];
   xp?: number;
 };
-type Challenge = { title?: string; instructions?: string; submission_type?: string; xp?: number };
+type Challenge = { title?: string; instructions?: string; code?: string; submission_type?: string; xp?: number };
 type ProjectReview = { decision: "approved" | "revision_requested"; feedback: string; reviewed_at: string } | null;
 type ProjectHistoryRow = {
   id: string;
@@ -456,19 +456,12 @@ export default function LessonWorkspace({
               "\n\nJika semua poin terpenuhi, proyek utama siap dikirim untuk ditinjau tutor.",
             )
           : node.content;
-    const compactCopy = (value?: string | null) => {
-      const text = value?.trim() ?? "";
-      if (node.type !== "lesson" || !text) return { preview: text, extra: "" };
-      const paragraphs = text.split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
-      const firstParagraph = paragraphs.shift() ?? "";
-      const sentences = firstParagraph.match(/[^.!?]+(?:[.!?]+|$)/g) ?? [firstParagraph];
-      return {
-        preview: sentences.slice(0, 2).join("").trim(),
-        extra: [sentences.slice(2).join("").trim(), ...paragraphs].filter(Boolean).join("\n\n"),
-      };
+    const renderCopyParagraphs = (value?: string | null, className = "lesson-node-copy") => {
+      const paragraphs = (value ?? "").split(/\n\s*\n/).map((part) => part.trim()).filter(Boolean);
+      return paragraphs.map((paragraph, index) => (
+        <p className={className} key={index}>{paragraph}</p>
+      ));
     };
-    const contentCopy = compactCopy(cleanContent);
-    const explanationCopy = compactCopy(explanation);
     const nodeKind = node.type === "practice" ? "practice" : node.type === "code" ? "code" : node.type === "challenge" ? "challenge" : "lesson";
     const nodeVisual = {
       lesson: { icon: "📘", label: "PAHAMI SINGKAT" },
@@ -488,23 +481,11 @@ export default function LessonWorkspace({
           </div>
         </header>
         <div className="lesson-node-body">
-          {contentCopy.preview && <p className="lesson-node-copy">{contentCopy.preview}</p>}
-          {contentCopy.extra && (
-            <details className="lesson-node-more">
-              <summary style={{ cursor: "pointer", fontWeight: 700 }}>Baca penjelasan tambahan</summary>
-              <p className="lesson-node-copy" style={{ marginTop: 10 }}>{contentCopy.extra}</p>
-            </details>
-          )}
+          {renderCopyParagraphs(cleanContent)}
           {explanation && (
             <aside className="lesson-node-explanation">
               <span className="lesson-node-callout-label">💡 INGAT!</span>
-              <p className="lesson-node-copy">{explanationCopy.preview || explanation}</p>
-              {explanationCopy.extra && (
-                <details className="lesson-node-more">
-                  <summary style={{ cursor: "pointer", fontWeight: 700 }}>Baca penjelasan tambahan</summary>
-                  <p className="lesson-node-copy" style={{ marginTop: 10 }}>{explanationCopy.extra}</p>
-                </details>
-              )}
+              {renderCopyParagraphs(explanation)}
             </aside>
           )}
           {node.instructions && (
@@ -930,6 +911,31 @@ export default function LessonWorkspace({
                   "Coba kembangkan proyek dengan ide kreatifmu sendiri."}
               </p>
             </div>
+            {currentStep.challenge.code && (
+              <div className="lesson-code-wrap">
+                <div className="lesson-code-header">
+                  <span className="lesson-code-language"><span aria-hidden="true">🧩</span> CONTOH BLOK SCRATCH</span>
+                  <button
+                    type="button"
+                    onClick={async () => {
+                      try {
+                        await navigator.clipboard.writeText(currentStep.challenge?.code ?? "");
+                        setFeedbackTone("success");
+                        setMessage("Tersalin");
+                      } catch {
+                        setFeedbackTone("encourage");
+                        setMessage("Kode belum bisa disalin. Kamu tetap bisa menyusunnya di Scratch.");
+                      }
+                    }}
+                    className="lesson-code-copy"
+                    aria-label="Salin contoh kode tantangan"
+                  >
+                    <span aria-hidden="true">📋</span> Salin kode
+                  </button>
+                </div>
+                <pre><code>{currentStep.challenge.code}</code></pre>
+              </div>
+            )}
             <p style={{ margin: 0, fontSize: 13, color: "var(--v6-color-text-muted, #64748b)" }}>
               Tidak harus langsung berhasil. Coba, jalankan proyek, lalu perhatikan apa yang terjadi. Kamu boleh meminta bantuan Tutor.
             </p>

@@ -182,3 +182,15 @@ The Admin monthly calendar uses a restrained semantic accent layer on top of the
 | Cancelled / attention | Coral-red #B91C1C on soft coral | Coral #FB7185 on translucent coral |
 
 Use a small Teal dot beside the class count. Differentiate scheduled dates by density: 1 class = Blue tint, 2 classes = Teal tint, 3+ classes = Violet tint, each with a subtle gradient and inset accent edge. Ordinary dates stay neutral; selected/today states retain priority over density colors. Dark Mode uses deeper luminous variants. Use a slim event-card edge and a labeled status chip together; do not communicate status through color alone. Keep calendar geometry, schedule behavior, global theme tokens, and non-calendar pages unchanged.
+
+
+## Sidebar Workspace — standar desktop/tablet (2026-12-21)
+
+Berlaku sama untuk Admin, Tutor, dan Student pada lebar layar mulai 761px:
+- Sidebar memakai permukaan solid sesuai token `--palette-sidebar`; tanpa blur/glassmorphism.
+- Item navigasi setinggi 58px, ikon 22px di kiri, label 13px bold di kanan, jarak 12px, radius 12px. Deskripsi tidak ditampilkan.
+- Ikon default transparan tanpa tile terpisah. Item aktif memakai `--palette-primary-soft`; teks dan ikon aktif memakai `--palette-primary-text` agar kontras tetap terjaga.
+- Hover memakai campuran primary 7% pada warna sidebar dan border primary 24%; fokus keyboard memakai outline primary 2px.
+- Logout selalu memakai token danger. Sidebar collapse desktop tetap icon-only; ikon dan tooltip/accessible label tetap tersedia.
+- Light tetap biru-led dan Dark tetap violet-led. Lime bukan warna navigasi.
+- Navbar bawah mobile (<=760px) merupakan komponen terpisah dan tidak mengikuti susunan horizontal desktop.

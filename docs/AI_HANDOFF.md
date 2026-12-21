@@ -205,7 +205,7 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 
 
 ## 2026-12-18 — Student lesson flow simplification
-- Preview UI now combines each lesson node with its related practice/code nodes in one guided slide. Long secondary lesson paragraphs are collapsed under “Baca penjelasan tambahan”; hands-on instructions stay visible.
+- Preview UI combines each lesson node with its related practice/code nodes in one guided slide. The earlier progressive disclosure for long explanations was removed on 2026-12-20; all lesson explanation paragraphs render inline, with no “Baca penjelasan tambahan” control.
 - Reflection-like learningPath nodes are excluded, leaving one optional Reflection step after Cek Pemahaman.
 - The persisted six-stage progress contract remains unchanged; the combined Materi + Praktik UI completes the existing materials and practice stages using their existing progress endpoint.
 - UI/test/docs only. No Supabase, schema, API, Auth/MPIN, student data, main, or Production changes.
@@ -495,3 +495,76 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - All student topics are rendered through the dynamic shared route `src/app/student/lessons/[topicId]/workspace.tsx`; its semantic slide/node classes and global theme CSS apply across topic IDs. Keep copy success feedback concise as `Tersalin`, retain informative copy-error feedback, and preserve green correct/red incorrect Cek Pemahaman states.
 - Future modules must reuse the same Workspace, semantic node/stage classes, and central CSS tokens/rules. Keep curriculum-specific titles, learning content, node sequences, quizzes, and goals data-driven; do not fork a separate lesson skin or alter lesson flow to achieve visual consistency.
 - Visual acceptance for changes to this shared system should sample multiple topics/modules in Light and Dark Mode, including responsive layouts. Preserve the approved slide layout and navigation.
+
+
+## 2026-12-20 — Scratch Intermediate preparation reopened (draft only)
+
+- Owner explicitly approved preparing Scratch Intermediate as a 16-topic future curriculum for larger students (working target: kelas 4–6 SD).
+- Draft blueprint: `docs/SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md`.
+- The blueprint defines 16 topics, 12 learning nodes/topic, one main project and one optional bonus challenge/topic, one formative A/B check/topic, five formal four-option Quiz questions/topic, and a 20-question Final Boss.
+- Shared Student Lesson Workspace and its approved visual/interaction standard are reused; topic content remains module-specific.
+- **Scratch Beginner module 29 remains the only active runtime curriculum.** The Intermediate draft has no module ID and is not visible/assignable to students.
+- This preparation made documentation-only changes. No database/Supabase, API/backend, Auth/MPIN, student data/progress, runtime Quiz/Final Boss, schedules, assignments/enrollments, secrets, infrastructure, deployment, main, or Production changes.
+- Next: author detailed per-topic learning nodes, Scratch block examples/full scripts, formal Quiz and formative checks; then validate Scratch 3.0 execution and test with the target age group. Any runtime integration/activation is a separate owner-approved task for the primary development agent.
+
+
+## 2026-12-20 — Student Lesson explanation disclosure removed
+- The shared Student Lesson Workspace no longer collapses long lesson text behind “Baca penjelasan tambahan”.
+- Main lesson content and its full explanation are rendered paragraph-by-paragraph in the same slide sequence. The “💡 INGAT!” treatment remains a visual callout, but its full text is immediately visible.
+- Slide sequence, navigation, stage/progress persistence, curriculum records, quiz, challenge, submission, API, Supabase, Auth/MPIN, and student data are unchanged.
+- Applies to Scratch Beginner module 29 and future modules using the shared Workspace.
+- Image note: current runtime learning-node shape does not define a topic illustration field. Do not fabricate image URLs or add unrelated images. Topic-specific illustrations require approved assets and a content-to-image mapping.
+
+
+## 2026-12-20 — Code examples inside bonus challenges
+- Challenge content supports an optional `code` string. When present, the shared Student Lesson Workspace renders it in the established Scratch code panel with a copy action.
+- Scratch Beginner Topic 8 (topic row ID 153; module 29) “Bintang di Tempat Acak” has been updated in `topics.lesson_content.challenge[0]` with a full Scratch starter script.
+- The example checks `Skor > 5`, gives different responses, then moves Bintang to safe random coordinates. The instructions explicitly ask students to test 4, 5, and 6.
+- Scope: UI rendering support + the single requested Topic 8 bonus content. No auth, MPIN, schema, migration, lesson progress, quiz, or submission logic changed.
+
+
+## 2026-12-20 — Topic 8 complete learning-node code pass
+- Read the full `topics.lesson_content.learningPath` for database topic ID 153 (Module 29) and audited the sequence from node 1 through node 12.
+- Added optional `code` examples to nodes 2–4 and 6–10. Node 5 already contained a complete script. Nodes 1 (overview), 11 (written reflection), and 12 (summary) intentionally remain without code because they do not ask students to assemble or test blocks.
+- “Uji Acak” now shows the score comparison and expected outputs: 4 and 5 lead to “Terus kumpulkan!”, 6 leads to “Hebat!”.
+- UI code panel supports all node types, not only `type: code`; regression test covers lesson and practice nodes.
+
+
+## 2026-12-20 — Audit code-example coverage Scratch Beginner (all 16 topics)
+- Audited all 16 active Module 29 topics and all 192 `learningPath` nodes.
+- Added copyable `code` examples to block-building / block-testing / debugging steps that previously relied on prose only. Existing examples were retained. Added Scratch starter examples to 14/16 bonus challenges.
+- Topics intentionally not given Scratch code in their challenges: Topic 12, “Game Design: Menulis Aturan Sebelum Coding” (paper-based design artifact), and Topic 15, “Playtesting dan Showcase” (test scenarios, observation, findings, retest). Their activities are not block-construction tasks.
+- Introductory, reflection, written planning, and summary nodes remain text-led where code would add no instructional value.
+- Final DB coverage after the concept-node pass: 16 topics × 12 nodes = 192; 123 nodes have an instructional code/example panel. Per-topic node counts in curriculum order: 8,9,9,9,9,9,9,9,9,9,9,1,9,9,1,5. Bonus challenge code exists on 14 topics; the only two without challenge code are Topic 12 (paper-based Game Design) and Topic 15 (Playtesting/Showcase). The remaining 23 practice nodes without code are written recall/reflection, planning, or playtesting tasks rather than block-building tasks.
+- Regression test covers rendering code on both `lesson` and `practice` nodes; shared renderer already supports optional node `code` across node types and challenge `code`.
+- This is a content pass, not proof that every Scratch project has been executed in the Scratch editor or child-tested.
+
+## 2026-12-20 — Workspace navigation visual alignment
+- Admin, Tutor, and Student now share the Admin navigation visual language on desktop and mobile: matching item geometry, icon tiles, label hierarchy, active/hover/focus states, and bottom-bar treatment.
+- Role-specific labels, destinations, route matching, permissions, and logout actions are unchanged.
+- CSS-only in `src/app/globals.css`; verify the three authenticated workspaces at 1280px and 390px in both Light and Dark Mode before visual acceptance.
+
+
+## 2026-12-21 — Sidebar desktop/tablet diseragamkan
+- Admin, Tutor, dan Student memakai satu aturan desktop/tablet bersama: ikon 22px di kiri, label 13px di kanan, tinggi item 58px, jarak ikon-label 12px, dan tanpa deskripsi.
+- Ikon normal tidak memakai kotak permukaan; status aktif memakai permukaan soft sesuai primary mode. Hover memakai campuran warna primary yang lembut agar tetap terlihat pada sidebar putih maupun ungu gelap.
+- Label aktif menggunakan token `--palette-primary-text` untuk menjaga kontras. Focus keyboard tetap memakai outline primary; logout tetap danger red.
+- Aturan tablet yang sebelumnya menghidupkan kembali deskripsi dihapus. Aturan navbar bawah pada lebar <=760px dan perilaku collapse desktop tidak diubah.
+- CSS-only pada `src/app/globals.css`; tidak mengubah route, role, permission, logout action, data, backend, Auth/MPIN, atau Supabase.
+
+Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Hasil CI dan tampilan aktual setelah deployment harus diperiksa pada commit baru; jangan menganggapnya lulus sebelum hasilnya tersedia.
+
+
+## 2026-12-21 — Bottom bar smartphone icon-only dan solid untuk semua role
+- Bottom navigation Admin, Tutor, dan Student pada viewport <=760px hanya menampilkan ikon; seluruh label visual disembunyikan. Accessible name dan tooltip pada link tetap tersedia.
+- Bar memenuhi lebar layar dan menempel pada sisi bawah, memakai surface sidebar yang opaque/solid tanpa transparansi, backdrop blur, atau glassmorphism.
+- Jumlah/urutan item, route, active state, dan aksi logout per role tetap dipertahankan.
+- E2E responsive shared helper memeriksa label tersembunyi, background opaque, backdrop-filter none, dan geometri full-width pada 390px serta 360px untuk setiap dashboard.
+- CSS, E2E, dan dokumentasi saja; tidak mengubah role/permission, route, logout behavior, data, backend, Auth/MPIN, atau Supabase.
+
+
+## 2026-12-21 — Koreksi E2E dan konflik label bottom navigation
+- Root cause CI #1152: E2E memeriksa `.admin-sidebar` sebagai elemen fixed, padahal shell `<aside>` memang tetap static; elemen yang dipasang fixed adalah `.admin-sidebar-nav`. Assertion kini memeriksa nav grid yang benar, bukan mengubah struktur shell.
+- Stylesheet `workspace-navigation.css` dimuat setelah `globals.css` dan sebelumnya memaksa label Tutor/Siswa tampil kembali dengan `display: block !important`. Aturan mobile tersebut dihapus; label link kini tersembunyi pada smartphone, sementara accessible name link tetap ada.
+- Surface mobile Tutor/Siswa ditegaskan solid/opaque tanpa background image atau blur. E2E memeriksa fixed bottom, jumlah kolom, label tersembunyi, alpha background, dan ketiadaan backdrop blur pada ketiga role.
+- Perubahan UI/CSS dan E2E saja. Tidak mengubah desktop/tablet sidebar, route, role/permission, logout action, data, backend, Auth/MPIN, Supabase, atau Production.

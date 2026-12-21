@@ -323,16 +323,47 @@ describe("Fase 3 student learning flow", () => {
     }));
 
     expect(html).toContain("Blok gerak membuat sprite berpindah.");
+    expect(html).not.toContain("Contoh kode praktik");
+
     expect(html).not.toContain("Coba Gerakkan Sprite");
     expect(html).not.toContain("Tarik blok gerak ke area kode lalu jalankan.");
     expect(html).not.toContain("Contoh Blok");
     expect(html).toContain("Posisi langkah 2 dari 8");
-    expect(html).toContain("Baca penjelasan tambahan");
     expect(html).toContain("Penjelasan tambahan yang tidak harus langsung dibaca.");
-    expect(html).toContain('<details class="lesson-node-more">');
+    expect(html).not.toContain("Baca penjelasan tambahan");
+    expect(html).not.toContain("<details");
     expect(html).not.toContain("Refleksi Sebelum Cek");
     expect(html).not.toContain("Konten refleksi lama tidak boleh muncul.");
     expect(html.match(/aria-label="Refleksi: Opsional"/g) ?? []).toHaveLength(1);
+  });
+
+  it("renders code examples for lesson and practice nodes, not only code-type nodes", () => {
+    const renderNode = (node: { id: string; type: string; title: string; content: string; code: string }) =>
+      renderToStaticMarkup(createElement(LessonWorkspace, {
+        topic: { id: 153, module_id: 29, module_title: "Scratch Beginner", title: "Operator, Perbandingan, dan Angka Acak", description: null, order_index: 7, engine_topic_id: "scratch-foundation-08" },
+        content: {
+          learningPath: [node],
+          challenge: [], project: null, estimatedDurationMinutes: 45,
+        },
+        stages: [{ stage_key: "brief", status: "completed" }],
+        submission: null, projectHistory: [], quizUnlocked: false,
+      }));
+
+    const lessonHtml = renderNode({
+      id: "comparison", type: "lesson", title: "Operator Perbandingan",
+      content: "Bandingkan nilai Skor.", code: "<(Skor) > (5)>",
+    });
+    const practiceHtml = renderNode({
+      id: "test-values", type: "practice", title: "Uji Acak",
+      content: "Coba Skor 4, 5, dan 6.",
+      code: "Skor 4 → Terus kumpulkan!\\nSkor 5 → Terus kumpulkan!\\nSkor 6 → Hebat!",
+    });
+
+    expect(lessonHtml).toContain("Salin kode");
+    expect(lessonHtml).toContain("&lt;(Skor) &gt; (5)&gt;");
+    expect(practiceHtml).toContain("Salin kode");
+    expect(practiceHtml).toContain("Skor 4");
+    expect(practiceHtml).toContain("Skor 6");
   });
 
   it("shows optional Reflection after Cek Pemahaman without adding a workflow completion requirement", () => {
@@ -403,7 +434,7 @@ describe("Fase 3 student learning flow", () => {
         topic: { id: 309, module_id: 29, module_title: "Scratch Beginner", title: "Robot Pengantar Pesan", description: "Buat dua robot saling mengirim pesan.", order_index: 8, engine_topic_id: "scratch-beginner-09" },
         content: {
           learningPath: [],
-          challenge: [{ title: "Pesan Rahasia", instructions: "Tambahkan pesan kedua yang hanya muncul setelah menerima broadcast.", xp: 15 }],
+          challenge: [{ title: "Pesan Rahasia", instructions: "Tambahkan pesan kedua yang hanya muncul setelah menerima broadcast.", code: "when this sprite clicked\\nbroadcast [pesan kedua]", xp: 15 }],
           project: null,
           estimatedDurationMinutes: 45,
         },
@@ -422,6 +453,9 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("Pesan Rahasia");
     expect(html).toContain("Tambahkan pesan kedua yang hanya muncul setelah menerima broadcast.");
     expect(html).toContain("+15 XP");
+    expect(html).toContain("CONTOH BLOK SCRATCH");
+    expect(html).toContain("broadcast [pesan kedua]");
+    expect(html).toContain("aria-label=\"Salin contoh kode tantangan\"");
     expect(html).toContain("Kamu boleh meminta bantuan Tutor.");
   });
 
