@@ -81,6 +81,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - The Light workspace wordmark uses Bits2Bytes blue; the numeral `2` remains lime. Dark mode uses a white wordmark and white logo asset.
 - Only one logo image variant may be visible at a time: green on Light, white on Dark.
 - Manual sidebar collapse is available only on laptop/desktop viewports (1024px and wider). Tablet widths use an automatic compact icon rail; mobile uses the compact mobile navigation.
+- On smartphone (<=760px), Admin, Tutor, and Student bottom navigation is icon-only with no visible labels and a solid opaque background; no transparency or backdrop blur.
 - Sidebar collapse preferences are read and saved only on laptop/desktop viewports.
 
 
