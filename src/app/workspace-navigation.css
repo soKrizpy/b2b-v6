@@ -236,3 +236,9 @@
     transition: none !important;
   }
 }
+
+/* Sidebar navigation uses icon + label only; descriptions are not displayed. */
+.admin-shell[data-workspace-shell]
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy > small {
+  display: none !important;
+}
