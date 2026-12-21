@@ -553,3 +553,11 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 - CSS-only pada `src/app/globals.css`; tidak mengubah route, role, permission, logout action, data, backend, Auth/MPIN, atau Supabase.
 
 Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Hasil CI dan tampilan aktual setelah deployment harus diperiksa pada commit baru; jangan menganggapnya lulus sebelum hasilnya tersedia.
+
+
+## 2026-12-21 — Bottom bar smartphone icon-only dan solid untuk semua role
+- Bottom navigation Admin, Tutor, dan Student pada viewport <=760px hanya menampilkan ikon; seluruh label visual disembunyikan. Accessible name dan tooltip pada link tetap tersedia.
+- Bar memenuhi lebar layar dan menempel pada sisi bawah, memakai surface sidebar yang opaque/solid tanpa transparansi, backdrop blur, atau glassmorphism.
+- Jumlah/urutan item, route, active state, dan aksi logout per role tetap dipertahankan.
+- E2E responsive shared helper memeriksa label tersembunyi, background opaque, backdrop-filter none, dan geometri full-width pada 390px serta 360px untuk setiap dashboard.
+- CSS, E2E, dan dokumentasi saja; tidak mengubah role/permission, route, logout behavior, data, backend, Auth/MPIN, atau Supabase.
