@@ -148,3 +148,18 @@
   .student-shell :is(.admin-sidebar-nav,.student-sidebar-nav) .workspace-nav-link,
   .tutor-shell :is(.admin-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-link { transition: none !important; }
 }
+
+/* Preserve the established desktop sidebar widths; mobile bottom-nav rules must not widen the desktop shell. */
+@media (min-width: 901px) {
+  .student-shell[data-workspace-shell] { grid-template-columns:224px minmax(0,1fr) !important; }
+  .student-shell[data-workspace-shell] .student-sidebar { width:224px !important; }
+  .tutor-shell[data-workspace-shell] { grid-template-columns:232px minmax(0,1fr) !important; }
+  .tutor-shell[data-workspace-shell] .tutor-sidebar { width:232px !important; }
+}
+
+@media (min-width: 761px) and (max-width: 900px) {
+  .student-shell[data-workspace-shell] { grid-template-columns:196px minmax(0,1fr) !important; }
+  .student-shell[data-workspace-shell] .student-sidebar { width:196px !important; }
+  .tutor-shell[data-workspace-shell] { grid-template-columns:208px minmax(0,1fr) !important; }
+  .tutor-shell[data-workspace-shell] .tutor-sidebar { width:208px !important; }
+}
