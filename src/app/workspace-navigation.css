@@ -243,30 +243,51 @@
   display: none !important;
 }
 
-/* Desktop/tablet sidebar contract: icon on the left, label immediately to its right.
-   This rule is intentionally loaded after globals.css so older role-specific rules
-   cannot stack the icon above the label. Mobile bottom navigation remains unchanged. */
+/* Desktop/tablet sidebar: preserve Admin's approved visual treatment across all roles.
+   Layout stays horizontal (icon left, label right); mobile bottom nav is untouched. */
 @media (min-width: 761px) {
   :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link {
     display: flex !important;
+    min-height: 58px !important;
     flex-direction: row !important;
     align-items: center !important;
     justify-content: flex-start !important;
     gap: 12px !important;
+    padding: 9px 12px !important;
+    border: 1px solid transparent !important;
+    border-radius: 12px !important;
+    background: transparent !important;
+    color: var(--palette-text-secondary) !important;
+    box-shadow: none !important;
     text-align: left !important;
+    text-decoration: none !important;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease !important;
   }
 
   :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link > .workspace-nav-icon {
+    display: grid !important;
     order: 0 !important;
-    flex: 0 0 22px !important;
-    width: 22px !important;
-    height: 22px !important;
+    width: 36px !important;
+    height: 36px !important;
+    flex: 0 0 36px !important;
+    align-items: center !important;
+    justify-content: center !important;
     margin: 0 !important;
+    border: 0 !important;
+    border-radius: 10px !important;
+    background: var(--palette-surface) !important;
+    color: var(--palette-text-secondary) !important;
+  }
+
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-icon svg {
+    display: block !important;
+    width: 20px !important;
+    height: 20px !important;
   }
 
   :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link > .workspace-nav-copy {
-    order: 1 !important;
     display: block !important;
+    order: 1 !important;
     flex: 1 1 auto !important;
     width: auto !important;
     min-width: 0 !important;
@@ -274,13 +295,51 @@
     text-align: left !important;
   }
 
-  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link > .workspace-nav-copy > strong {
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy strong {
     display: block !important;
     width: auto !important;
+    color: inherit !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    line-height: 1.3 !important;
     text-align: left !important;
+    white-space: normal !important;
   }
 
-  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link > .workspace-nav-copy > small {
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy small {
     display: none !important;
+  }
+
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link:hover:not(.is-active) {
+    border-color: transparent !important;
+    background: var(--palette-surface) !important;
+    color: var(--palette-text) !important;
+  }
+
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link.is-active {
+    border-color: var(--palette-border) !important;
+    background: var(--theme-tint) !important;
+    color: var(--palette-primary) !important;
+    box-shadow: none !important;
+  }
+
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link.is-active > .workspace-nav-icon {
+    background: var(--palette-primary-soft) !important;
+    color: var(--palette-primary) !important;
+  }
+
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) > .workspace-nav-link:focus-visible {
+    outline: 2px solid var(--palette-primary) !important;
+    outline-offset: 2px !important;
+  }
+
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-mobile-action :is(.workspace-logout-button,.student-logout-button) {
+    color: var(--danger-strong,var(--danger,#DC2626)) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-link {
+    transition: none !important;
   }
 }
