@@ -79,7 +79,8 @@ async function signOutViaBrowser(page: Page) {
 }
 
 async function assertIconOnlySolidBottomNavigation(page: Page, selector: string, expectedColumns: number) {
-  const navigation = page.locator(selector);
+  // Student nav classes are also present on their links; constrain this to the nav element.
+  const navigation = page.locator(`nav${selector}`);
   await expect(navigation).toHaveCSS("position", "fixed");
   await expect(navigation).toHaveCSS("bottom", "0px");
   await expect(navigation).toHaveCSS("display", "grid");
