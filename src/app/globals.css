@@ -8030,3 +8030,27 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
   .student-topbar[data-workspace-shell],
   .tutor-topbar[data-workspace-shell] { min-height:58px; padding-inline:16px; }
 }
+
+/* Scope shared shell geometry through the role root; data attribute lives on the root. */
+.admin-shell[data-workspace-shell] .admin-sidebar,
+.student-shell[data-workspace-shell] .student-sidebar,
+.tutor-shell[data-workspace-shell] .tutor-sidebar { width:248px; padding:24px 16px 18px; }
+.admin-shell[data-workspace-shell] .admin-topbar,
+.student-shell[data-workspace-shell] .student-topbar,
+.tutor-shell[data-workspace-shell] .tutor-topbar { min-height:64px; padding:0 32px; }
+@media (max-width:900px) and (min-width:761px) {
+  .admin-shell[data-workspace-shell] .admin-sidebar,
+  .student-shell[data-workspace-shell] .student-sidebar,
+  .tutor-shell[data-workspace-shell] .tutor-sidebar { width:208px; padding-inline:12px; }
+  .admin-shell[data-workspace-shell] .admin-topbar,
+  .student-shell[data-workspace-shell] .student-topbar,
+  .tutor-shell[data-workspace-shell] .tutor-topbar { padding-inline:22px; }
+}
+@media (max-width:760px) {
+  .admin-shell[data-workspace-shell] .admin-sidebar,
+  .student-shell[data-workspace-shell] .student-sidebar,
+  .tutor-shell[data-workspace-shell] .tutor-sidebar { width:auto; height:auto; }
+  .admin-shell[data-workspace-shell] .admin-topbar,
+  .student-shell[data-workspace-shell] .student-topbar,
+  .tutor-shell[data-workspace-shell] .tutor-topbar { min-height:58px; padding-inline:16px; }
+}
