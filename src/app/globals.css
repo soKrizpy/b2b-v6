@@ -7979,3 +7979,54 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
     display:none !important;
   }
 }
+
+
+/* Shared workspace shell geometry: Admin, Student, and Tutor use one structure. */
+.admin-shell[data-workspace-shell],
+.student-shell[data-workspace-shell],
+.tutor-shell[data-workspace-shell] {
+  grid-template-columns:248px minmax(0,1fr);
+}
+.admin-sidebar[data-workspace-shell],
+.student-sidebar[data-workspace-shell],
+.tutor-sidebar[data-workspace-shell] {
+  width:248px;
+  padding:24px 16px 18px;
+}
+.admin-topbar[data-workspace-shell],
+.student-topbar[data-workspace-shell],
+.tutor-topbar[data-workspace-shell] {
+  min-height:64px;
+  padding:0 32px;
+}
+.admin-topbar-identity,
+.student-topbar-identity,
+.tutor-topbar-identity { display:flex; align-items:center; gap:12px; }
+.student-brand.admin-brand,
+.tutor-brand.admin-brand { padding:4px 8px 0; }
+.student-topbar-divider,
+.tutor-topbar-divider { display:block; width:1px; height:24px; background:var(--border,var(--palette-border)); }
+.student-topbar-title,
+.tutor-topbar-title { display:block; color:var(--text-primary,var(--palette-text)); font-size:14px; }
+@media (max-width:900px) and (min-width:761px) {
+  .admin-shell[data-workspace-shell],
+  .student-shell[data-workspace-shell],
+  .tutor-shell[data-workspace-shell] { grid-template-columns:208px minmax(0,1fr); }
+  .admin-sidebar[data-workspace-shell],
+  .student-sidebar[data-workspace-shell],
+  .tutor-sidebar[data-workspace-shell] { width:208px; padding-inline:12px; }
+  .admin-topbar[data-workspace-shell],
+  .student-topbar[data-workspace-shell],
+  .tutor-topbar[data-workspace-shell] { padding-inline:22px; }
+}
+@media (max-width:760px) {
+  .admin-shell[data-workspace-shell],
+  .student-shell[data-workspace-shell],
+  .tutor-shell[data-workspace-shell] { display:block; }
+  .admin-sidebar[data-workspace-shell],
+  .student-sidebar[data-workspace-shell],
+  .tutor-sidebar[data-workspace-shell] { position:static; width:auto; height:auto; }
+  .admin-topbar[data-workspace-shell],
+  .student-topbar[data-workspace-shell],
+  .tutor-topbar[data-workspace-shell] { min-height:58px; padding-inline:16px; }
+}
