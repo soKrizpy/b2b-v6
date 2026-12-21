@@ -78,6 +78,44 @@ async function signOutViaBrowser(page: Page) {
   await page.context().clearCookies();
 }
 
+async function assertIconOnlySolidBottomNavigation(page: Page, selector: string, expectedColumns: number) {
+  const navigation = page.locator(selector);
+  await expect(navigation).toHaveCSS("position", "fixed");
+  await expect(navigation).toHaveCSS("bottom", "0px");
+  await expect(navigation).toHaveCSS("display", "grid");
+
+  const columns = await navigation.evaluate((element) =>
+    getComputedStyle(element).gridTemplateColumns.split(" ").length,
+  );
+  expect(columns, `${selector} harus memiliki ${expectedColumns} kolom seimbang`).toBe(expectedColumns);
+
+  const surface = await navigation.evaluate((element) => {
+    const style = getComputedStyle(element);
+    const rgba = style.backgroundColor.match(/^rgba\([^,]+,[^,]+,[^,]+,\s*([^)]+)\)$/);
+    return {
+      backgroundColor: style.backgroundColor,
+      backgroundAlpha: rgba ? Number(rgba[1]) : 1,
+      backgroundImage: style.backgroundImage,
+      opacity: style.opacity,
+      backdropFilter: style.backdropFilter,
+    };
+  });
+  expect(surface.backgroundAlpha, `${selector} harus memakai background solid/opaque`).toBe(1);
+  expect(surface.backgroundImage, `${selector} tidak boleh memakai background transparan/gradient`).toBe("none");
+  expect(surface.opacity).toBe("1");
+  expect(surface.backdropFilter, `${selector} tidak boleh memakai glassmorphism/blur`).toBe("none");
+
+  const labels = navigation.locator(".workspace-nav-copy");
+  expect(await labels.count(), `${selector} harus memiliki item navigasi`).toBeGreaterThan(0);
+  for (let index = 0; index < await labels.count(); index += 1) {
+    await expect(labels.nth(index), "Label navigasi smartphone harus tersembunyi").toBeHidden();
+  }
+  const logoutLabels = navigation.locator(".workspace-nav-mobile-action :is(.workspace-logout-button,.student-logout-button) span");
+  for (let index = 0; index < await logoutLabels.count(); index += 1) {
+    await expect(logoutLabels.nth(index), "Label Keluar smartphone harus tersembunyi").toBeHidden();
+  }
+}
+
 async function assertStudentHeroColors(page: Page, mode: "light" | "dark") {
   const styles = await page.evaluate(() => {
     const hero = document.querySelector<HTMLElement>(".student-dashboard-hero");
@@ -418,6 +456,9 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
     await page.waitForURL(/\/student/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,\s*Joni\b/i);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await assertIconOnlySolidBottomNavigation(page, ".student-sidebar-nav", 4);
+    await page.setViewportSize({ width: 1280, height: 900 });
     // Assert actual browser-computed colors in both modes; element visibility alone
     // cannot catch CSS specificity regressions. Restore Light before screenshots.
     const modeButton = page.locator(".student-topbar .workspace-theme-mode-button");
@@ -544,6 +585,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.locator(".tutor-topbar .tutor-brand")).toBeVisible();
     await expect(page.locator(".tutor-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
     await expect(page.locator(".tutor-topbar .workspace-topbar-tools .workspace-theme-control")).toBeVisible();
+    await assertIconOnlySolidBottomNavigation(page, ".tutor-sidebar-nav", 4);
     await page.setViewportSize({ width: 1280, height: 900 });
     await expect(page.locator(".tutor-topbar .tutor-brand")).toBeVisible();
     await expect(page.locator(".tutor-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
@@ -683,10 +725,9 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.locator(".admin-topbar .admin-brand")).toBeVisible();
     await expect(page.locator(".admin-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
     await expect(page.locator(".admin-topbar .workspace-topbar-tools .workspace-theme-control")).toBeVisible();
-    const adminMobileSidebar = page.locator(".admin-sidebar");
-    await expect(adminMobileSidebar).toHaveCSS("position", "fixed");
-    await expect(adminMobileSidebar).toHaveCSS("bottom", "0px");
-    await expect(page.locator(".admin-sidebar-nav")).toHaveCSS("display", "grid");
+    // The <aside> remains the sidebar shell; the navigation grid itself is the fixed bottom bar.
+    const adminMobileNav = page.locator(".admin-sidebar-nav");
+    await assertIconOnlySolidBottomNavigation(page, ".admin-sidebar-nav", 6);
     const adminMobileColumns = await page.locator(".admin-sidebar-nav").evaluate((element) =>
       getComputedStyle(element).gridTemplateColumns.split(" ").length,
     );
