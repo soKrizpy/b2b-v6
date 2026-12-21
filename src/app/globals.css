@@ -8056,10 +8056,7 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
 }
 
 
-/* Workspace shell audit fixes — keep the Admin footer action, avoid duplicate Student/Tutor logout. */
-@media (min-width:761px) {
-  :is(.student-shell,.tutor-shell) .workspace-nav-mobile-action { display:none !important; }
-}
+/* Shared workspace footer: Admin, Student, and Tutor use one footer location. */
 .workspace-sidebar-toggle {
   display:flex;
   width:100%;
