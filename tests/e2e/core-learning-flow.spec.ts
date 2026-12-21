@@ -204,7 +204,7 @@ async function captureResponsiveScreenshots(page: Page, testInfo: TestInfo, page
         };
       });
       expect(mobileNavigation.labelDisplay, "Bottom bar smartphone hanya boleh menampilkan ikon").toBe("none");
-      expect(mobileNavigation.background, "Bottom bar harus memakai warna solid/opaque").toMatch(/^rgb\\(/);
+      expect(mobileNavigation.background, "Bottom bar harus memakai warna solid/opaque").toMatch(/^rgb\(/);
       expect(mobileNavigation.backdropFilter, "Bottom bar tidak boleh memakai blur/glassmorphism").toBe("none");
       expect(mobileNavigation.left).toBe(0);
       expect(mobileNavigation.right).toBe(viewport.width);
