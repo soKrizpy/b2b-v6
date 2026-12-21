@@ -83,6 +83,11 @@ async function assertIconOnlySolidBottomNavigation(page: Page, selector: string,
   await expect(navigation).toHaveCSS("position", "fixed");
   await expect(navigation).toHaveCSS("bottom", "0px");
   await expect(navigation).toHaveCSS("display", "grid");
+  const geometry = await navigation.evaluate((element) => ({
+    width: Math.round(element.getBoundingClientRect().width),
+    viewportWidth: window.innerWidth,
+  }));
+  expect(geometry.width, `${selector} harus memenuhi lebar viewport`).toBe(geometry.viewportWidth);
 
   const columns = await navigation.evaluate((element) =>
     getComputedStyle(element).gridTemplateColumns.split(" ").length,
@@ -726,7 +731,6 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.locator(".admin-topbar .workspace-topbar-tools > span")).toHaveText("Belajar · Praktik · Berkarya");
     await expect(page.locator(".admin-topbar .workspace-topbar-tools .workspace-theme-control")).toBeVisible();
     // The <aside> remains the sidebar shell; the navigation grid itself is the fixed bottom bar.
-    const adminMobileNav = page.locator(".admin-sidebar-nav");
     await assertIconOnlySolidBottomNavigation(page, ".admin-sidebar-nav", 6);
     const adminMobileColumns = await page.locator(".admin-sidebar-nav").evaluate((element) =>
       getComputedStyle(element).gridTemplateColumns.split(" ").length,
