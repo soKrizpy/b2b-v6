@@ -988,3 +988,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Accessible name/tooltip, urutan dan jumlah navigasi, active state, serta aksi logout tetap dipertahankan.
 - Tablet (761–1023px) dan sidebar laptop/desktop tidak terdampak.
 - CSS responsif dan E2E saja; tidak mengubah route, role, permission, aksi logout, data, backend, Auth/MPIN, atau Supabase.
+
+
+## 2026-12-21 — Perbaikan bottom navigation smartphone dan assertion E2E
+- Elemen yang fixed pada smartphone adalah nav grid (`.admin-sidebar-nav`, `.tutor-sidebar-nav`, `.student-sidebar-nav`), bukan outer `<aside>`; assertion Admin diperbaiki agar menguji elemen yang benar.
+- `workspace-navigation.css` sebelumnya memuat override label Tutor/Siswa yang tampil setelah `globals.css` karena urutan import. Override tersebut diubah menjadi icon-only untuk <=760px.
+- Semua bottom bar tetap solid/opaque, full-width, menempel bawah, tanpa blur/glassmorphism. E2E kini memeriksa ketiga role.
+- Tidak mengubah struktur desktop/tablet, jumlah/urutan route, logout, role, data, backend, Auth/MPIN, Supabase, atau Production.
