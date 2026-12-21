@@ -7967,37 +7967,21 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
   }
 }
 
-/* Preserve compact/collapsed sidebar behavior after the shared navigation rules. */
-@media (min-width:761px) {
-  :is(.admin-shell.is-sidebar-collapsed,.tutor-shell.is-sidebar-collapsed,.student-shell.is-sidebar-collapsed)
-    :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy {
-    display:none !important;
-  }
-}
-@media (min-width:761px) and (max-width:1023px) {
-  :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy {
-    display:none !important;
-  }
-}
-
-
-/* Shared workspace shell geometry: Admin, Student, and Tutor use one structure. */
+/* Canonical shared workspace sidebar geometry.
+   Admin, Tutor, and Student use the same desktop dimensions and label rules.
+   The mobile bottom navigation is defined only in workspace-navigation.css. */
 .admin-shell[data-workspace-shell],
 .student-shell[data-workspace-shell],
 .tutor-shell[data-workspace-shell] {
-  grid-template-columns:248px minmax(0,1fr);
+  grid-template-columns: 248px minmax(0, 1fr);
 }
-.admin-sidebar[data-workspace-shell],
-.student-sidebar[data-workspace-shell],
-.tutor-sidebar[data-workspace-shell] {
-  width:248px;
-  padding:24px 16px 18px;
-}
-.admin-topbar[data-workspace-shell],
-.student-topbar[data-workspace-shell],
-.tutor-topbar[data-workspace-shell] {
-  min-height:64px;
-  padding:0 32px;
+.admin-shell[data-workspace-shell] .admin-sidebar,
+.student-shell[data-workspace-shell] .student-sidebar,
+.tutor-shell[data-workspace-shell] .tutor-sidebar {
+  box-sizing: border-box;
+  width: 248px;
+  min-width: 248px;
+  padding: 24px 16px 18px;
 }
 .admin-topbar-identity,
 .student-topbar-identity,
@@ -8008,53 +7992,69 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
 .tutor-topbar-divider { display:block; width:1px; height:24px; background:var(--border,var(--palette-border)); }
 .student-topbar-title,
 .tutor-topbar-title { display:block; color:var(--text-primary,var(--palette-text)); font-size:14px; }
-@media (max-width:900px) and (min-width:761px) {
-  .admin-shell[data-workspace-shell],
-  .student-shell[data-workspace-shell],
-  .tutor-shell[data-workspace-shell] { grid-template-columns:208px minmax(0,1fr); }
-  .admin-sidebar[data-workspace-shell],
-  .student-sidebar[data-workspace-shell],
-  .tutor-sidebar[data-workspace-shell] { width:208px; padding-inline:12px; }
-  .admin-topbar[data-workspace-shell],
-  .student-topbar[data-workspace-shell],
-  .tutor-topbar[data-workspace-shell] { padding-inline:22px; }
-}
-@media (max-width:760px) {
-  .admin-shell[data-workspace-shell],
-  .student-shell[data-workspace-shell],
-  .tutor-shell[data-workspace-shell] { display:block; }
-  .admin-sidebar[data-workspace-shell],
-  .student-sidebar[data-workspace-shell],
-  .tutor-sidebar[data-workspace-shell] { position:static; width:auto; height:auto; }
-  .admin-topbar[data-workspace-shell],
-  .student-topbar[data-workspace-shell],
-  .tutor-topbar[data-workspace-shell] { min-height:58px; padding-inline:16px; }
-}
 
-/* Scope shared shell geometry through the role root; data attribute lives on the root. */
-.admin-shell[data-workspace-shell] .admin-sidebar,
-.student-shell[data-workspace-shell] .student-sidebar,
-.tutor-shell[data-workspace-shell] .tutor-sidebar { width:248px; padding:24px 16px 18px; }
-.admin-shell[data-workspace-shell] .admin-topbar,
-.student-shell[data-workspace-shell] .student-topbar,
-.tutor-shell[data-workspace-shell] .tutor-topbar { min-height:64px; padding:0 32px; }
-@media (max-width:900px) and (min-width:761px) {
+@media (min-width: 761px) {
+  :is(.admin-shell,.student-shell,.tutor-shell):not(.is-sidebar-collapsed)
+    :is(.admin-sidebar-nav,.student-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy {
+    display: grid !important;
+  }
+  :is(.admin-shell,.student-shell,.tutor-shell):not(.is-sidebar-collapsed)
+    :is(.admin-sidebar-nav,.student-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy small {
+    display: block !important;
+  }
+  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed {
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+  }
+  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed
+    :is(.admin-sidebar,.student-sidebar,.tutor-sidebar) {
+    width: 76px !important;
+    min-width: 76px !important;
+    padding-inline: 8px !important;
+  }
+  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed
+    :is(.admin-sidebar-nav,.student-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-copy {
+    display: none !important;
+  }
+  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed
+    :is(.admin-sidebar-nav,.student-sidebar-nav,.tutor-sidebar-nav) .workspace-nav-link {
+    justify-content: center;
+    padding-inline: 8px !important;
+  }
+  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed
+    :is(.admin-nav-label,.tutor-nav-label,.student-brand-copy,.admin-sidebar-footer > span,.tutor-sidebar-footer > span,.student-sidebar-footer > span) {
+    display: none !important;
+  }
+}
+@media (min-width: 761px) and (max-width: 900px) {
+  :is(.admin-shell,.student-shell,.tutor-shell)[data-workspace-shell] {
+    grid-template-columns: 208px minmax(0, 1fr);
+  }
   .admin-shell[data-workspace-shell] .admin-sidebar,
   .student-shell[data-workspace-shell] .student-sidebar,
-  .tutor-shell[data-workspace-shell] .tutor-sidebar { width:208px; padding-inline:12px; }
-  .admin-shell[data-workspace-shell] .admin-topbar,
-  .student-shell[data-workspace-shell] .student-topbar,
-  .tutor-shell[data-workspace-shell] .tutor-topbar { padding-inline:22px; }
+  .tutor-shell[data-workspace-shell] .tutor-sidebar {
+    width: 208px;
+    min-width: 208px;
+    padding-inline: 12px;
+  }
+  :is(.admin-shell,.student-shell,.tutor-shell).is-sidebar-collapsed {
+    grid-template-columns: 76px minmax(0, 1fr) !important;
+  }
 }
-@media (max-width:760px) {
-  .admin-shell[data-workspace-shell] .admin-sidebar,
-  .student-shell[data-workspace-shell] .student-sidebar,
-  .tutor-shell[data-workspace-shell] .tutor-sidebar { width:auto; height:auto; }
-  .admin-shell[data-workspace-shell] .admin-topbar,
-  .student-shell[data-workspace-shell] .student-topbar,
-  .tutor-shell[data-workspace-shell] .tutor-topbar { min-height:58px; padding-inline:16px; }
+@media (max-width: 760px) {
+  :is(.admin-shell,.student-shell,.tutor-shell)[data-workspace-shell] { display:block; }
+  :is(.admin-shell,.student-shell,.tutor-shell)[data-workspace-shell]
+    :is(.admin-sidebar,.student-sidebar,.tutor-sidebar) {
+    position:static;
+    width:auto;
+    min-width:0;
+    height:auto;
+  }
+  :is(.admin-shell,.student-shell,.tutor-shell)[data-workspace-shell]
+    :is(.admin-topbar,.student-topbar,.tutor-topbar) {
+    min-height:58px;
+    padding-inline:16px;
+  }
 }
-
 
 /* Shared workspace footer: Admin, Student, and Tutor use one footer location. */
 .workspace-sidebar-toggle {
