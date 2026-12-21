@@ -8054,3 +8054,57 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
   .student-shell[data-workspace-shell] .student-topbar,
   .tutor-shell[data-workspace-shell] .tutor-topbar { min-height:58px; padding-inline:16px; }
 }
+
+
+/* Workspace shell audit fixes — single logout per viewport and shared collapse control. */
+@media (min-width:761px) {
+  .workspace-nav-mobile-action { display:none !important; }
+}
+.workspace-sidebar-toggle {
+  display:flex;
+  width:100%;
+  min-height:42px;
+  align-items:center;
+  justify-content:flex-start;
+  gap:10px;
+  margin:0 0 18px;
+  padding:9px 11px;
+  border:1px solid var(--palette-border,var(--border,#dbe4ef));
+  border-radius:11px;
+  background:var(--palette-surface,var(--surface,#fff));
+  color:var(--palette-text-secondary,var(--text-secondary,#475569));
+  font:inherit;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.2;
+  cursor:pointer;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,box-shadow .16s ease;
+}
+.workspace-sidebar-toggle svg {
+  display:block;
+  width:18px;
+  height:18px;
+  flex:0 0 18px;
+}
+.workspace-sidebar-toggle:hover {
+  border-color:var(--palette-primary,var(--accent,#2563eb));
+  background:var(--theme-tint,var(--palette-surface));
+  color:var(--palette-primary,var(--accent-strong,#1d4ed8));
+}
+.workspace-sidebar-toggle:focus-visible {
+  outline:2px solid var(--palette-primary,var(--accent,#2563eb));
+  outline-offset:2px;
+}
+@media (min-width:1024px) {
+  .is-sidebar-collapsed .workspace-sidebar-toggle { justify-content:center; padding-inline:8px; }
+  .is-sidebar-collapsed .workspace-sidebar-toggle span { display:none; }
+}
+@media (max-width:760px) {
+  .workspace-sidebar-toggle { display:none; }
+  .student-content,.tutor-content {
+    padding-bottom:calc(148px + env(safe-area-inset-bottom,0px)) !important;
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  .workspace-sidebar-toggle { transition:none; }
+}
