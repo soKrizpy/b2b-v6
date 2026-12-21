@@ -273,7 +273,7 @@ describe("Bits2Bytes two-mode palette", () => {
     expect(loginTabs).toContain('v6-auth-brand-logo--dark" src="/logo/b2b-white-128.webp"');
     expect(adminShell).toContain('workspace-brand-logo--dark" src="/logo/b2b-white-128.webp"');
     for (const shell of [tutorShell, studentShell]) {
-      expect(shell).toContain('workspace-brand-logo--dark" src="/logo/b2b-green-128.webp"');
+      expect(shell).toContain('workspace-brand-logo--dark" src="/logo/b2b-white-128.webp"');
     }
     expect(workspaceCss).toContain("color:#142B4F !important;");
     expect(workspaceCss).toContain("-webkit-text-fill-color:#84CC16 !important;");
