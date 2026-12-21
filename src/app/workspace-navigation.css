@@ -15,3 +15,19 @@
     grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
   }
 }
+
+/* Keep each navigation item at its intrinsic height.
+   Prevent flex growth from stretching the active tab into a tall rail. */
+@media (min-width: 761px) {
+  .admin-sidebar-nav > .workspace-nav-link,
+  .student-shell .admin-sidebar-nav > .workspace-nav-link,
+  .tutor-shell .admin-sidebar-nav > .workspace-nav-link {
+    flex: 0 0 auto !important;
+  }
+  .admin-sidebar-nav,
+  .student-shell .admin-sidebar-nav,
+  .tutor-shell .admin-sidebar-nav {
+    justify-content: flex-start;
+    align-content: flex-start;
+  }
+}
