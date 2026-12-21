@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
+import "./workspace-navigation.css";
 
 const nunito = localFont({
   src: "./fonts/nunito-latin.woff2",
