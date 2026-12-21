@@ -17,18 +17,14 @@ export default function TutorShell({ children }: Readonly<{ children: React.Reac
       <aside id="tutor-sidebar" className="tutor-sidebar admin-sidebar" aria-label="Navigasi Tutor">
         <SidebarCollapseToggle workspace="tutor" />
         <p className="admin-nav-label">AREA KERJA</p>
-        <WorkspaceNav items={navigation} className="admin-sidebar-nav tutor-sidebar-nav" mobileAction={<SessionLogoutButton loginPath="/tutor/login" />} />
-        <div className="tutor-sidebar-footer admin-sidebar-footer">
-          <span>AKUN TUTOR</span>
-          <SessionLogoutButton loginPath="/tutor/login" />
-        </div>
+        <WorkspaceNav items={navigation} className="admin-sidebar-nav tutor-sidebar-nav" mobileAction={<div className="admin-sidebar-footer"><span>AKUN TUTOR</span><SessionLogoutButton loginPath="/tutor/login" /></div>} />
       </aside>
       <div className="tutor-main-column">
         <header className="tutor-topbar admin-topbar">
           <div className="tutor-topbar-identity admin-topbar-identity">
             <Link className="tutor-brand admin-brand" href="/tutor" aria-label="bits2bytes">
               <img className="workspace-brand-logo workspace-brand-logo--light" src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
-              <img className="workspace-brand-logo workspace-brand-logo--dark" src="/logo/b2b-green-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
+              <img className="workspace-brand-logo workspace-brand-logo--dark" src="/logo/b2b-white-128.webp" width="32" height="32" alt="" decoding="async" aria-hidden="true" />
               <span><strong>bits<span className="site-brand-accent">2</span>bytes</strong></span>
             </Link>
             <span className="tutor-topbar-divider admin-topbar-divider" aria-hidden="true" />
