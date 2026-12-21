@@ -8105,3 +8105,18 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
 @media (prefers-reduced-motion:reduce) {
   .workspace-sidebar-toggle { transition:none; }
 }
+
+
+/* Restore readable desktop navigation at normal laptop widths.
+   Only the explicit collapsed state may hide labels; the 761-1023px
+   breakpoint must not hide labels while retaining a full-width sidebar. */
+@media (min-width: 761px) and (max-width: 1023px) {
+  :is(.admin-shell,.tutor-shell,.student-shell):not(.is-sidebar-collapsed)
+    :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy {
+    display: grid !important;
+  }
+  :is(.admin-shell,.tutor-shell,.student-shell):not(.is-sidebar-collapsed)
+    :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-copy small {
+    display: block !important;
+  }
+}
