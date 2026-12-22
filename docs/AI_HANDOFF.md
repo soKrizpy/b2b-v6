@@ -577,3 +577,11 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Stable engine IDs are intentionally not display-order IDs: Topic 16 remains `scratch-foundation-12`; Topics 12–15 use `scratch-foundation-13` through `-16`. Keep the 1–16 UI order based on `order_index + 1` and do not renumber the stable mapping.
 - Module status was already correct; no Supabase row/data write was performed. Existing content audit records code examples on 123/192 nodes and challenge code on 14/16 topics; Topics 12 and 15 intentionally use non-code design/playtesting challenges. Scratch Editor execution and child-testing remain outstanding.
 - Detailed read-only counts: 13/16 `Coba Dulu!` nodes are stored as `type: lesson` but are hands-on practice; 192 total nodes; 123 nodes have non-empty code examples; 16/16 project briefs and challenge instructions are present; 14/16 challenges have code. Topics 12 and 15 are intentional non-code challenge formats. There are 18 nodes with `type: code`; code panels are also supported on lesson/practice nodes.
+
+
+## 2026-12-22 — Student Lesson semantic color system
+- The Workspace now uses consistent semantic accents across all topics: blue Brief/Materi and code, green Praktik, orange Coba Dulu!, purple Cek Pemahaman, rose Challenge, and teal Refleksi.
+- Dark Mode uses brighter matching accents on the existing violet-led surfaces. The code panel remains neutral/dark.
+- Coba Dulu! is styled as an experiment node without changing its existing Praktik workflow or progress contract.
+- CSS/JSX presentation, focused regression assertion, and documentation only; no curriculum data, API, database, Auth/MPIN, or student progress changes.
+- Verify exact Preview commit with CI and inspect desktop/mobile Lesson Workspace in both Light and Dark modes before acceptance.

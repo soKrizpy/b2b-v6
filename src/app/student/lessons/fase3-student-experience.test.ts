@@ -391,6 +391,8 @@ describe("Fase 3 student learning flow", () => {
     }));
 
     expect(html).toContain('aria-label="Praktik: Misi aktif"');
+    expect(html).toContain("lesson-node--experiment");
+    expect(html).toContain("COBA DULU");
     expect(html).toContain("Coba Dulu!");
     expect(html).toContain("Jalankan satu blok untuk melihat hasilnya.");
   });

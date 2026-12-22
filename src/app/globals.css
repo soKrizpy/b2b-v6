@@ -7988,3 +7988,65 @@ html[data-theme="dark"] .lesson-node--challenge .lesson-node-xp {
   background: rgba(167, 139, 250, .16);
   color: #D8C2FF;
 }
+
+
+/* Student Lesson — canonical semantic colors for every topic, in both modes.
+   Keep surfaces light and restrained; semantic accents identify the learning task. */
+.lesson-stage-card--intro { --lesson-slide-accent: #2563EB; }
+.lesson-stage-card--check { --lesson-slide-accent: #7545C5; }
+.lesson-stage-card--reflection { --lesson-slide-accent: #238477; }
+.lesson-stage-card--challenge { --lesson-slide-accent: #C34268; }
+.lesson-stage-card--submission { --lesson-slide-accent: #2563EB; }
+
+.lesson-node--lesson {
+  --lesson-node-accent: #2866B5;
+  --lesson-node-tint: rgba(40, 102, 181, .055);
+}
+.lesson-node--practice {
+  --lesson-node-accent: #24834C;
+  --lesson-node-tint: rgba(36, 131, 76, .065);
+}
+.lesson-node--experiment {
+  --lesson-node-accent: #A96812;
+  --lesson-node-tint: rgba(169, 104, 18, .075);
+}
+.lesson-node--code {
+  --lesson-node-accent: #2866B5;
+  --lesson-node-tint: rgba(40, 102, 181, .055);
+}
+.lesson-node--challenge {
+  --lesson-node-accent: #C34268;
+  --lesson-node-tint: rgba(195, 66, 104, .07);
+}
+.lesson-node-instructions {
+  border-color: color-mix(in srgb, var(--lesson-node-accent, #2866B5) 24%, var(--v6-color-border, #dbe4ef)) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent, #2866B5) 8%, var(--v6-color-surface, #fff)) !important;
+}
+
+html[data-theme="dark"] .lesson-stage-card--intro { --lesson-slide-accent: #93C5FD; }
+html[data-theme="dark"] .lesson-stage-card--check { --lesson-slide-accent: #C4B5FD; }
+html[data-theme="dark"] .lesson-stage-card--reflection { --lesson-slide-accent: #5EEAD4; }
+html[data-theme="dark"] .lesson-stage-card--challenge { --lesson-slide-accent: #FDA4AF; }
+html[data-theme="dark"] .lesson-stage-card--submission { --lesson-slide-accent: #93C5FD; }
+
+html[data-theme="dark"] .lesson-node--lesson,
+html[data-theme="dark"] .lesson-node--code {
+  --lesson-node-accent: #93C5FD;
+  --lesson-node-tint: rgba(147, 197, 253, .10);
+}
+html[data-theme="dark"] .lesson-node--practice {
+  --lesson-node-accent: #86EFAC;
+  --lesson-node-tint: rgba(134, 239, 172, .10);
+}
+html[data-theme="dark"] .lesson-node--experiment {
+  --lesson-node-accent: #FCD34D;
+  --lesson-node-tint: rgba(252, 211, 77, .10);
+}
+html[data-theme="dark"] .lesson-node--challenge {
+  --lesson-node-accent: #FDA4AF;
+  --lesson-node-tint: rgba(253, 164, 175, .10);
+}
+html[data-theme="dark"] .lesson-node-instructions {
+  border-color: color-mix(in srgb, var(--lesson-node-accent, #93C5FD) 30%, var(--v6-color-border, rgba(196,165,253,.2))) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent, #93C5FD) 12%, var(--v6-color-surface, #1B1530)) !important;
+}

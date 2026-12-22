@@ -507,10 +507,14 @@ export default function LessonWorkspace({
         <p className={className} key={index}>{paragraph}</p>
       ));
     };
-    const nodeKind = node.type === "practice" ? "practice" : node.type === "code" ? "code" : node.type === "challenge" ? "challenge" : "lesson";
+    // Keep "Coba Dulu!" visually distinct as an experiment while its existing
+    // stage classification and learning/progress behavior remain unchanged.
+    const isExperimentNode = /^(coba dulu!?)$/i.test(node.title?.trim() ?? "");
+    const nodeKind = isExperimentNode ? "experiment" : node.type === "practice" ? "practice" : node.type === "code" ? "code" : node.type === "challenge" ? "challenge" : "lesson";
     const nodeVisual = {
       lesson: { icon: "📘", label: "PAHAMI SINGKAT" },
       practice: { icon: "🛠️", label: "LANGSUNG COBA" },
+      experiment: { icon: "💡", label: "COBA DULU" },
       code: { icon: "🧩", label: "CONTOH BLOK" },
       challenge: { icon: "🚀", label: "MISI BONUS" },
     }[nodeKind];

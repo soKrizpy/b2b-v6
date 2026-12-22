@@ -273,3 +273,9 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Stable `engine_topic_id` values are not required to be numerically sequential: Topic 16 retains `scratch-foundation-12`, while Topics 12–15 use IDs 13–16. Display order remains `order_index + 1`; do not renumber stable IDs to match display order.
 - Read-only status check confirms module 29 is active and all 16 topics are published. No Supabase rows, quiz keys, student progress, or module status were changed.
 - Read-only node audit found 13 `Coba Dulu!` nodes stored as `type: lesson`; the shared Workspace classifies these by learning purpose as Praktik without changing database records. There are 123 non-empty instructional code examples across 192 nodes; all 16 topics have a named project brief and challenge instructions, with starter code on 14 challenges. The design-only Topic 12 and playtesting Topic 15 intentionally do not use Scratch challenge code.
+
+
+## 2026-12-22 — Student Lesson semantic colors
+- Standardized semantic accents across all 16 Student Lesson topics: blue for Brief/Materi and code examples, green for Praktik, warm orange for Coba Dulu!, purple for Cek Pemahaman, rose for Challenge, and teal for Refleksi.
+- Light Mode uses soft tinted surfaces with readable accents; Dark Mode uses coordinated brighter accents on the existing violet-led surfaces.
+- This is presentation-only. Topic content, stage ordering, navigation, progress, Quiz gates, and all backend/data contracts remain unchanged.

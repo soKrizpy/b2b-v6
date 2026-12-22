@@ -194,3 +194,26 @@ Berlaku sama untuk Admin, Tutor, dan Student pada lebar layar mulai 761px:
 - Logout selalu memakai token danger. Sidebar collapse desktop tetap icon-only; ikon dan tooltip/accessible label tetap tersedia.
 - Light tetap biru-led dan Dark tetap violet-led. Lime bukan warna navigasi.
 - Navbar bawah mobile (<=760px) merupakan komponen terpisah dan tidak mengikuti susunan horizontal desktop.
+
+
+## 2026-12-22 — Student Lesson semantic color map
+
+The Student Lesson Workspace uses a consistent semantic accent for each learning purpose. Accents appear on the top edge, icon, kicker, and subtle tinted surface; the main card surface remains calm and readable.
+
+| Learning area | Light accent / tint | Dark accent / tint |
+|---|---|---|
+| Brief and Materi | Blue #2866B5 | Light blue #93C5FD |
+| Praktik | Green #24834C | Mint #86EFAC |
+| Coba Dulu! experiment | Warm orange #A96812 | Warm yellow #FCD34D |
+| Cek Pemahaman | Purple #7545C5 | Lavender #C4B5FD |
+| Challenge | Rose #C34268 | Soft rose #FDA4AF |
+| Refleksi | Teal #238477 | Aqua #5EEAD4 |
+| Code examples | Blue #2866B5 | Light blue #93C5FD |
+
+Rules:
+- Use the same semantic meaning across all 16 Scratch Beginner topics.
+- Coba Dulu! keeps its existing Praktik workflow and progress contract; its orange treatment is presentation-only.
+- Keep the code editor surface neutral/dark for legibility.
+- Preserve correctness feedback, primary actions, progress-bar lime, layout, authored content, and all learning/progress behavior.
+- Dark Mode remains violet-led overall; these are small, local semantic accents only.
+- Keep text contrast at WCAG AA and retain the existing responsive layout.

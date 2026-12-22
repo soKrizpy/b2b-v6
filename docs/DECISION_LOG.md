@@ -1010,3 +1010,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Preserve the existing 12 database learning nodes per topic, all node IDs/order, formal Quiz keys, Final Boss, and student progress.
 - Stable engine mapping is intentionally distinct from display order: Topics 1–11 use `scratch-foundation-01`…`-11`; Topics 12–15 use `-13`…`-16`; Topic 16 retains `scratch-foundation-12`. UI numbering remains `order_index + 1`; no ID remap is authorized or needed.
 - Read-only verification found module 29 already active and all 16 topics published. No Supabase mutation, schema change, quiz/progress change, Auth/MPIN change, merge, or Production deployment was performed.
+
+
+## 2026-12-22 — Student Lesson semantic color map
+- Standardized the color identity for every learning area across all 16 topics: Brief/Materi and code = blue; Praktik = green; Coba Dulu! = warm orange; Cek Pemahaman = purple; Challenge = rose; Refleksi = teal.
+- Light Mode uses restrained pastel tints; Dark Mode uses brighter coordinated accents while preserving the violet-led global palette.
+- Coba Dulu! receives a presentation-only lesson-node--experiment class and keeps its existing Praktik stage, authored content, and progress behavior.
+- Code panels remain neutral/dark for readability. Correct/wrong feedback, primary actions, progress indicators, responsive geometry, and all learning contracts remain unchanged.
