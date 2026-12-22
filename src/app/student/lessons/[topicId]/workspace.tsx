@@ -1117,14 +1117,16 @@ export default function LessonWorkspace({
           </p>
         )}
         <div className="lesson-workspace-actions lesson-slide-actions">
-          <button
-            type="button"
-            style={buttonStyle}
-            disabled={stepIndex === 0 || busy}
-            onClick={() => setStepIndex((index) => Math.max(0, index - 1))}
-          >
-            ← Sebelumnya
-          </button>
+          {stepIndex > 0 && (
+            <button
+              type="button"
+              style={buttonStyle}
+              disabled={busy}
+              onClick={() => setStepIndex((index) => Math.max(0, index - 1))}
+            >
+              ← Sebelumnya
+            </button>
+          )}
           {currentStep.kind === "submission" ? (
             submission ? (
               quizUnlocked ? (
