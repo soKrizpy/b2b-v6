@@ -1023,3 +1023,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Owner meminta panel **Petunjuk Brief** di Student Lesson Workspace dihilangkan karena instruksinya terlalu panjang, berlaku untuk semua topik/modul.
 - Hapus hanya render panel instruksi proyek dari tahap Brief pada renderer bersama. Judul/deskripsi hasil misi tetap ditampilkan; instruksi proyek yang masih diperlukan pada tahap Kirim Tugas serta konten materi/praktik/tantangan tidak diubah.
 - Tidak mengubah data kurikulum, database, API, progres siswa, urutan slide, atau enam workflow stages.
+
+
+## 2026-12-22 — Scratch syntax highlighting
+- Student Lesson Workspace dan pratinjau topik Admin/Tutor memakai satu renderer ringan untuk memberi warna pada nama perintah Scratch berdasarkan kategori aslinya.
+- Warna kategori tetap sama pada Light/Dark Mode; parameter, angka, dan teks lain tetap netral. Bentuk kode, font, latar, salin kode, dan susunan baris tidak diubah.
+- Implementasi memakai pencocokan regex per baris dan CSS statis; tidak menambah dependency, JavaScript highlighter, request, atau proses database.
