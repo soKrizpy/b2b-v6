@@ -585,6 +585,12 @@ export default function LessonWorkspace({
       <Link className="lesson-workspace-back" href="/student/lessons">
         ← Kembali ke Peta Petualangan
       </Link>
+      <h1
+        className="lesson-topic-heading"
+        style={{ margin: "12px 0 16px", fontSize: "clamp(1.5rem, 3vw, 2rem)", lineHeight: 1.2, fontWeight: 800 }}
+      >
+        {topic.title}
+      </h1>
       <section className="lesson-workspace-progress lesson-slide-progress" aria-label="Progres langkah belajar" style={panelStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
           <strong>
