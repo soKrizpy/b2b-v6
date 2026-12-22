@@ -7,6 +7,7 @@ import { removeRepeatedLeadingParagraphs } from "@/lib/lesson-engine/presentatio
 import { formatJakartaDateTime } from "@/lib/date-format";
 import { MissionCelebration } from "@/components/ui/studio-illustrations";
 import { getTopicCheckQuestion } from "@/lib/lesson-engine/check-questions";
+import ScratchCodeHighlight from "@/components/lesson-engine/scratch-code-highlight";
 
 type StageKey = "brief" | "materials" | "practice" | "check" | "challenge" | "submission";
 type DisplayStageKey = StageKey | "reflection";
@@ -577,7 +578,7 @@ export default function LessonWorkspace({
                   <span aria-hidden="true">📋</span> Salin kode
                 </button>
               </div>
-              <pre><code>{codeText}</code></pre>
+              <pre><code><ScratchCodeHighlight code={codeText} /></code></pre>
             </div>
           )}
           {nodeKind === "challenge" && (
