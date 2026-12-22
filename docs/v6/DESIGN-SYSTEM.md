@@ -196,24 +196,27 @@ Berlaku sama untuk Admin, Tutor, dan Student pada lebar layar mulai 761px:
 - Navbar bawah mobile (<=760px) merupakan komponen terpisah dan tidak mengikuti susunan horizontal desktop.
 
 
+
 ## 2026-12-22 — Student Lesson semantic color map
 
-The Student Lesson Workspace uses a consistent semantic accent for each learning purpose. Accents appear on the top edge, icon, kicker, and subtle tinted surface; the main card surface remains calm and readable.
+Student Lesson Workspace cards use **clearly visible semantic color surfaces**, not barely tinted gradients. The top edge, icon, kicker, border, and card surface share the activity's color family. The editor itself stays neutral for code readability.
 
-| Learning area | Light accent / tint | Dark accent / tint |
+| Activity | Light accent | Dark accent |
 |---|---|---|
-| Brief and Materi | Blue #2866B5 | Light blue #93C5FD |
-| Praktik | Green #24834C | Mint #86EFAC |
-| Coba Dulu! experiment | Warm orange #A96812 | Warm yellow #FCD34D |
-| Cek Pemahaman | Purple #7545C5 | Lavender #C4B5FD |
-| Challenge | Rose #C34268 | Soft rose #FDA4AF |
-| Refleksi | Teal #238477 | Aqua #5EEAD4 |
-| Code examples | Blue #2866B5 | Light blue #93C5FD |
+| Brief / Materi | Blue #2563EB | Blue #60A5FA |
+| Code example | Indigo #4F46E5 | Periwinkle #A5B4FC |
+| Praktik | Green #16A34A | Green #4ADE80 |
+| Coba Dulu! | Orange #F97316 | Orange #FB923C |
+| Cek Pemahaman | Purple #9333EA | Lavender #C084FC |
+| Refleksi | Teal #0D9488 | Teal #2DD4BF |
+| Challenge | Rose #E11D48 | Rose #FB7185 |
+| Kirim tugas | Blue #2563EB | Blue #60A5FA |
 
-Rules:
-- Use the same semantic meaning across all 16 Scratch Beginner topics.
-- Coba Dulu! keeps its existing Praktik workflow and progress contract; its orange treatment is presentation-only.
-- Keep the code editor surface neutral/dark for legibility.
-- Preserve correctness feedback, primary actions, progress-bar lime, layout, authored content, and all learning/progress behavior.
-- Dark Mode remains violet-led overall; these are small, local semantic accents only.
-- Keep text contrast at WCAG AA and retain the existing responsive layout.
+Implementation rules:
+- Stage cards use a 9px semantic top edge and a visibly tinted surface (26% Light / 24% Dark color mix).
+- Learning nodes use a 7px semantic top edge and a visibly tinted surface (22% Light / 22% Dark color mix).
+- Coba Dulu! uses vivid orange, never mustard/brown. Its learning stage and progress behavior remain unchanged.
+- Color is supplementary: preserve readable text contrast, labels/icons, focus states, and status semantics.
+- Keep the Scratch/code editor neutral/dark; do not tint source-code panels.
+- This is presentation-only. Do not change authored lesson content, progression, permissions, Auth/MPIN, database, or Supabase.
+- Global Light remains blue-led and Dark remains purple-led; this local palette does not change the global theme.
