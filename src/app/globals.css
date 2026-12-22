@@ -8307,11 +8307,12 @@ html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callou
 }
 .lesson-tips-callout strong { display: block; color: #765313 !important; }
 .lesson-tips-callout p { color: #493713 !important; }
+/* Keep Tips Belajar identical in both themes, as requested. */
 html[data-theme="dark"] .lesson-tips-callout {
-  border-color: #756443 !important;
-  border-left-color: #C6A96A !important;
-  background: #393226 !important;
-  color: #F3EBDD !important;
+  border-color: #E2B94F !important;
+  border-left-color: #C99522 !important;
+  background: #FFF1C2 !important;
+  color: #493713 !important;
 }
-html[data-theme="dark"] .lesson-tips-callout strong { color: #E7CE91 !important; }
-html[data-theme="dark"] .lesson-tips-callout p { color: #F3EBDD !important; }
+html[data-theme="dark"] .lesson-tips-callout strong { color: #765313 !important; }
+html[data-theme="dark"] .lesson-tips-callout p { color: #493713 !important; }
