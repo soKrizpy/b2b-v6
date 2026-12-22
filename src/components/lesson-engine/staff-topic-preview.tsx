@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import StaffTopicPreviewSlides from "@/components/lesson-engine/staff-topic-preview-slides";
+import ScratchCodeHighlight from "@/components/lesson-engine/scratch-code-highlight";
 
 type PreviewNode = {
   id?: string; type?: string; title?: string; content?: string; explanation?: string;
@@ -40,7 +41,7 @@ export default function StaffTopicPreview({ backHref, backLabel, roleLabel, topi
       {node.content && <p>{node.content}</p>}
       {node.explanation && <p>{node.explanation}</p>}
       {node.instructions && <p>{node.instructions}</p>}
-      {code && <div className="lesson-code-wrap">{language && <small>{language}</small>}<pre><code>{code}</code></pre></div>}
+      {code && <div className="lesson-code-wrap">{language && <small>{language}</small>}<pre><code><ScratchCodeHighlight code={code} /></code></pre></div>}
       {node.options?.length ? <ul>{node.options.map((item, optionIndex) => <li key={optionIndex}>{item}</li>)}</ul> : null}
     </article>;
   }
