@@ -36,7 +36,7 @@ describe("Scratch code syntax highlighting", () => {
 
   it("renders Sprite labels as context metadata, not code", () => {
     const html = renderToStaticMarkup(createElement(ScratchCodeHighlight, {
-      code: "Sprite Kucing:\\nketika bendera hijau diklik",
+      code: "Sprite Kucing:\nketika bendera hijau diklik",
     }));
     expect(html).toContain('data-scratch-context="sprite"');
     expect(html).toContain('class="scratch-code-context-type">Sprite</span>');
@@ -45,11 +45,11 @@ describe("Scratch code syntax highlighting", () => {
 
   it("keeps unknown lines and line breaks unchanged", () => {
     const html = renderToStaticMarkup(createElement(ScratchCodeHighlight, {
-      code: "Mulai proyek\\ncatatan bebas\\ngerak 5 langkah",
+      code: "Mulai proyek\ncatatan bebas\ngerak 5 langkah",
     }));
     expect(html).toContain("Mulai proyek");
     expect(html).toContain("catatan bebas");
     expect(html).toContain("gerak 5 langkah");
-    expect(html).toContain("\\n");
+    expect(html).toContain("\n");
   });
 });
