@@ -8258,3 +8258,33 @@ html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-explan
 html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-explanation .lesson-node-callout-label {
   color: #F2C96D !important;
 }
+
+
+/* Tips Belajar — gold inner card, scoped only to the Brief callout. */
+.lesson-workspace .lesson-stage-card .lesson-tips-callout {
+  margin-top: 16px !important;
+  padding: 14px !important;
+  border: 1px solid #E2B94F !important;
+  border-left: 4px solid #C99522 !important;
+  border-radius: 12px !important;
+  background: #FFF1C2 !important;
+  color: #493713 !important;
+}
+.lesson-workspace .lesson-stage-card .lesson-tips-callout strong {
+  color: #765313 !important;
+}
+.lesson-workspace .lesson-stage-card .lesson-tips-callout p {
+  color: #493713 !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout {
+  border-color: #806126 !important;
+  border-left-color: #D6A437 !important;
+  background: #3A2D18 !important;
+  color: #F8E8BE !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout strong {
+  color: #F2C96D !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout p {
+  color: #F8E8BE !important;
+}
