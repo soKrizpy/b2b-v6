@@ -8155,3 +8155,29 @@ html[data-theme="dark"] .lesson-workspace .lesson-stage-card {
 html[data-theme="dark"] .lesson-workspace .lesson-stage-card {
   border-color: var(--v6-color-border, #4b3b68) !important;
 }
+
+
+/* Student Lesson — Dark mode follows the same no-accent card treatment as Light mode.
+   Keep the purple theme surface; neutralize semantic activity colors inside the slide. */
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card {
+  border-color: var(--v6-color-border, #4b3b68) !important;
+  border-top-color: var(--v6-color-border, #4b3b68) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-kicker,
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-icon,
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-heading .lesson-node-kicker {
+  color: var(--v6-color-text-muted, #b7aacd) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-icon {
+  background: var(--v6-color-surface, #1B1530) !important;
+  border-color: var(--v6-color-border, #4b3b68) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-instructions,
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-challenge-hint {
+  border-color: var(--v6-color-border, #4b3b68) !important;
+  background: color-mix(in srgb, var(--v6-color-surface, #1B1530) 88%, #8B5CF6 12%) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node--challenge .lesson-node-xp {
+  background: color-mix(in srgb, var(--v6-color-surface, #1B1530) 88%, #8B5CF6 12%) !important;
+  color: var(--v6-color-text-muted, #b7aacd) !important;
+}
