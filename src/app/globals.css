@@ -8231,3 +8231,30 @@ html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-code-wrap p
   background: #211B30 !important;
   color: #F1ECFA !important;
 }
+
+
+/* Tips Belajar callout only — warm gold surface inside the lesson slide. */
+.lesson-workspace .lesson-stage-card .lesson-node-explanation {
+  background: #FFF4D6 !important;
+  border: 1px solid #E7BE62 !important;
+  border-left: 4px solid #D6A437 !important;
+  color: #493713 !important;
+}
+.lesson-workspace .lesson-stage-card .lesson-node-explanation .lesson-node-copy {
+  color: #493713 !important;
+}
+.lesson-workspace .lesson-stage-card .lesson-node-explanation .lesson-node-callout-label {
+  color: #8A641B !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-explanation {
+  background: #3A2D18 !important;
+  border-color: #8B6A2B !important;
+  border-left-color: #D6A437 !important;
+  color: #F8E8BE !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-explanation .lesson-node-copy {
+  color: #F8E8BE !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-explanation .lesson-node-callout-label {
+  color: #F2C96D !important;
+}
