@@ -289,8 +289,9 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("Progres tahap workflow");
     expect(html).toContain('aria-label="Jalur misi belajar"');
     expect(html).toContain('aria-label="Brief: Selesai"');
-    expect(html).toContain('aria-label="Materi + Praktik: Misi aktif"');
-    expect(html).not.toContain('aria-label="Latihan: Terkunci"');
+    expect(html).toContain('aria-label="Materi: Misi aktif"');
+    expect(html).not.toContain('aria-label="Praktik: Terkunci"');
+    expect(html).not.toContain("Materi + Praktik");
     expect(html).toContain('aria-label="Cek: Terkunci"');
     expect(html).toContain('aria-label="Refleksi: Opsional"');
     expect(html).toContain('aria-label="Tantangan: Terkunci"');
@@ -330,6 +331,8 @@ describe("Fase 3 student learning flow", () => {
     expect(html).not.toContain("Contoh Blok");
     expect(html).toContain("Posisi langkah 2 dari 8");
     expect(html).toContain("Penjelasan tambahan yang tidak harus langsung dibaca.");
+    expect(html).toContain('aria-label="Materi: Misi aktif"');
+    expect(html).toContain('aria-label="Praktik: Terkunci"');
     expect(html).not.toContain("Baca penjelasan tambahan");
     expect(html).not.toContain("<details");
     expect(html).not.toContain("Refleksi Sebelum Cek");
@@ -450,6 +453,8 @@ describe("Fase 3 student learning flow", () => {
     );
     expect(html).toContain('aria-label="Tantangan topik"');
     expect(html).toContain("MISI BONUS");
+    expect(html).toContain("lesson-node--challenge");
+    expect(html).toContain("Kamu boleh meminta bantuan Tutor.");
     expect(html).toContain("Pesan Rahasia");
     expect(html).toContain("Tambahkan pesan kedua yang hanya muncul setelah menerima broadcast.");
     expect(html).toContain("+15 XP");
