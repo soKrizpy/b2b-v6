@@ -568,3 +568,11 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Stylesheet `workspace-navigation.css` dimuat setelah `globals.css` dan sebelumnya memaksa label Tutor/Siswa tampil kembali dengan `display: block !important`. Aturan mobile tersebut dihapus; label link kini tersembunyi pada smartphone, sementara accessible name link tetap ada.
 - Surface mobile Tutor/Siswa ditegaskan solid/opaque tanpa background image atau blur. E2E memeriksa fixed bottom, jumlah kolom, label tersembunyi, alpha background, dan ketiadaan backdrop blur pada ketiga role.
 - Perubahan UI/CSS dan E2E saja. Tidak mengubah desktop/tablet sidebar, route, role/permission, logout action, data, backend, Auth/MPIN, Supabase, atau Production.
+
+
+## 2026-12-22 — Scratch Beginner Brief and node-classification audit
+- Read-only Supabase verification: module 29 is `is_active = true`; all 16 topics are published, ordered by `order_index` 0–15, each with 12 learning nodes.
+- Every topic's first learning node is the overview `Ini yang Akan Kamu Buat!`. The shared Workspace now folds its body into Brief and avoids rendering a duplicate overview slide/heading; no database node is deleted.
+- `Coba Dulu!` is a hands-on experiment despite its stored `type: lesson` and is routed to Praktik. Code demonstrations remain in Materi. Topic-specific Refleksi nodes are rendered within the optional Reflection stage instead of being filtered out and lost.
+- Stable engine IDs are intentionally not display-order IDs: Topic 16 remains `scratch-foundation-12`; Topics 12–15 use `scratch-foundation-13` through `-16`. Keep the 1–16 UI order based on `order_index + 1` and do not renumber the stable mapping.
+- Module status was already correct; no Supabase row/data write was performed. Existing content audit records code examples on 123/192 nodes and challenge code on 14/16 topics; Topics 12 and 15 intentionally use non-code design/playtesting challenges. Scratch Editor execution and child-testing remain outstanding.
