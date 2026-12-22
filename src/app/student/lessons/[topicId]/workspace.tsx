@@ -744,6 +744,9 @@ export default function LessonWorkspace({
       <section key={currentStep.id} className={`lesson-stage-panel lesson-slide-card lesson-stage-card lesson-stage-card--${currentStep.kind}`} aria-label="Slide pembelajaran saat ini" style={panelStyle}>
         {currentStep.kind === "intro" && (
           <>
+            {content.introduction?.title && content.introduction.title !== currentStep.title && (
+              <h3>{content.introduction.title}</h3>
+            )}
             {content.introduction?.analogy && (
               <p style={{ margin: "8px 0", padding: "10px 14px", borderRadius: 12, background: "var(--v6-color-primary-soft, #fff7ed)", lineHeight: 1.6 }}>
                 <strong>Analogi:</strong> {content.introduction.analogy}
