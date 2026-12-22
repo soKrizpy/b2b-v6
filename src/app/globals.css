@@ -8374,7 +8374,3 @@ html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .le
   text-transform: uppercase;
 }
 .lesson-code-wrap .scratch-code-context-name { font-weight: 700; }
-.lesson-code-wrap .scratch-code-structure {
-  color: var(--text-muted, #94a3b8) !important;
-  font-style: italic;
-}
