@@ -174,11 +174,12 @@ export default function LessonWorkspace({
   }, [content]);
 
   const [completed, setCompleted] = useState<StageRow[]>(initialStages);
+  const hasPracticeSteps = lessonSteps.some((step) => step.stage === "practice");
   const firstIncompleteStage =
     stageOrder.find((key) => !isDone(initialStages.find((row) => row.stage_key === key))) ?? "submission";
   const shouldOfferReflection = isDone(initialStages.find((row) => row.stage_key === "check"))
     && !initialStages.some((row) => row.stage_key === "challenge");
-  const firstDisplayStage = firstIncompleteStage;
+  const firstDisplayStage = firstIncompleteStage === "practice" && !hasPracticeSteps ? "check" : firstIncompleteStage;
   const firstIndex = Math.max(
     0,
     lessonSteps.findIndex((step) => step.stage === (shouldOfferReflection ? "reflection" : firstDisplayStage)),
@@ -245,7 +246,6 @@ export default function LessonWorkspace({
   );
   const currentStep = lessonSteps[Math.min(stepIndex, lessonSteps.length - 1)];
   const currentStage = currentStep.stage;
-  const hasPracticeSteps = lessonSteps.some((step) => step.stage === "practice");
   const visibleDisplayOrder = displayOrder.filter((key) => key !== "practice" || hasPracticeSteps);
   const stageSteps = lessonSteps.filter((step) => step.stage === currentStage);
   const stageStepIndex = stageSteps.findIndex((step) => step.id === currentStep.id);
@@ -477,7 +477,7 @@ export default function LessonWorkspace({
       lesson: { icon: "📘", label: "PAHAMI SINGKAT" },
       practice: { icon: "🛠️", label: "LANGSUNG COBA" },
       code: { icon: "🧩", label: "CONTOH BLOK" },
-      challenge: { icon: "🚀", label: "MISI TANTANGAN" },
+      challenge: { icon: "🚀", label: "MISI BONUS" },
     }[nodeKind];
     return (
       <article className={`lesson-node lesson-node--${nodeKind}`} key={node.id ?? node.title} aria-label={nodeKind === "challenge" ? "Tantangan topik" : undefined}>
@@ -508,7 +508,7 @@ export default function LessonWorkspace({
           {codeText && (
             <div className="lesson-code-wrap">
               <div className="lesson-code-header">
-                <span className="lesson-code-language"><span aria-hidden="true">🧩</span> {codeLanguage || "CONTOH BLOK"}</span>
+                <span className="lesson-code-language"><span aria-hidden="true">🧩</span> {nodeKind === "challenge" ? "CONTOH BLOK SCRATCH" : codeLanguage || "CONTOH BLOK"}</span>
                 <button
                   type="button"
                   onClick={async () => {
@@ -529,6 +529,9 @@ export default function LessonWorkspace({
               </div>
               <pre><code>{codeText}</code></pre>
             </div>
+          )}
+          {nodeKind === "challenge" && (
+            <p className="lesson-node-challenge-hint">Tidak harus langsung berhasil. Coba, jalankan proyek, lalu perhatikan apa yang terjadi. Kamu boleh meminta bantuan Tutor.</p>
           )}
           {node.options && (
             <ul className="lesson-node-options">
