@@ -31,21 +31,33 @@ function renderLine(line: string, key: number): ReactNode {
   const indent = line.match(/^\s*/)?.[0] ?? "";
   const body = line.slice(indent.length);
   if (!body) return line;
-  if (/^(?:akhir|end)$/i.test(body)) {
-    return <>{indent}<span className="scratch-code-structure" data-scratch-structure="end">{body}</span></>;
-  }
+  // Closing markers are editor notation, not Scratch instructions. Hide them from students.
+  if (/^(?:akhir|end)$/i.test(body)) return null;
 
   const command = COMMANDS.find(({ pattern }) => pattern.test(body));
   if (!command) return line;
   const match = body.match(command.pattern);
   if (!match?.[0]) return line;
+
+  // Color command syntax across the full line, including modifiers after inputs.
+  // Bracketed text, parenthesized values, and standalone numbers remain neutral.
+  const parts = body.split(/(\[[^\]]*\]|\([^)]*\]|\b\d+(?:\.\d+)?\b)/g);
   return (
     <>
       {indent}
-      <span className={`scratch-code-command scratch-code-command--${command.category}`} data-scratch-category={command.category} key={key}>
-        {match[0]}
-      </span>
-      {body.slice(match[0].length)}
+      {parts.map((part, index) => {
+        if (!part) return null;
+        if (/^(?:\[[^\]]*\]|\([^)]*\]|\d+(?:\.\d+)?)$/.test(part)) return part;
+        return (
+          <span
+            className={"scratch-code-command scratch-code-command--" + command.category}
+            data-scratch-category={command.category}
+            key={key + "-" + index}
+          >
+            {part}
+          </span>
+        );
+      })}
     </>
   );
 }
