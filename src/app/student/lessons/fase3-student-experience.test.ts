@@ -373,7 +373,7 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("Dua tokoh akan menyapa saat bendera hijau diklik.");
     expect(html.match(/Ini yang Akan Kamu Buat!/g) ?? []).toHaveLength(1);
     expect(html).not.toContain('aria-label="Materi: Terkunci"');
-    expect(html).toContain("Mengenal Area Kerja");
+    expect(html).not.toContain("Mengenal Area Kerja");
   });
 
   it("classifies hands-on Coba Dulu lesson nodes as Praktik", () => {
