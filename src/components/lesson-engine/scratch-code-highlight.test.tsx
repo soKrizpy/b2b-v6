@@ -4,17 +4,20 @@ import { describe, expect, it } from "vitest";
 import ScratchCodeHighlight from "./scratch-code-highlight";
 
 describe("Scratch code syntax highlighting", () => {
-  it("highlights Scratch command names by category and leaves parameters neutral", () => {
+  it("highlights command names by Scratch category and keeps values neutral", () => {
     const html = renderToStaticMarkup(createElement(ScratchCodeHighlight, {
       code: [
-        "gerak 10 langkah",
-        "katakan Halo selama 2 detik",
         "ketika bendera hijau diklik",
-        "ulangi 10 kali",
+        "ulangi (4) kali",
+        "  kostum berikutnya",
+        "  mainkan suara [Meow] sampai selesai",
+        "  tunggu (0.5) detik",
+        "akhir",
+        "katakan [Selesai!] selama (2) detik",
+        "gerak 10 langkah",
         "menyentuh mouse-pointer?",
         "gabungkan Halo dan Dunia",
         "atur [Skor] ke 0",
-        "mainkan suara Meow",
         "define gerak-cepat",
         "turunkan pena",
       ].join("\n"),
@@ -23,19 +26,30 @@ describe("Scratch code syntax highlighting", () => {
     for (const category of ["motion", "looks", "events", "control", "sensing", "operators", "variables", "sound", "my-blocks", "pen"]) {
       expect(html).toContain(`data-scratch-category="${category}"`);
     }
-    expect(html).toContain(">gerak</span> 10 langkah");
-    expect(html).toContain(">atur [Skor] ke</span> 0");
+    expect(html).toContain(">ketika bendera hijau diklik</span>");
+    expect(html).toContain(">ulangi</span> (4) kali");
+    expect(html).toContain('data-scratch-structure="end"');
+    expect(html).toContain(">katakan</span> [Selesai!] selama (2) detik");
     expect(html).not.toContain("<svg");
     expect(html).not.toContain("scratch-block-shape");
   });
 
+  it("renders Sprite labels as context metadata, not code", () => {
+    const html = renderToStaticMarkup(createElement(ScratchCodeHighlight, {
+      code: "Sprite Kucing:\\nketika bendera hijau diklik",
+    }));
+    expect(html).toContain('data-scratch-context="sprite"');
+    expect(html).toContain('class="scratch-code-context-type">Sprite</span>');
+    expect(html).toContain('class="scratch-code-context-name">Kucing</span>');
+  });
+
   it("keeps unknown lines and line breaks unchanged", () => {
     const html = renderToStaticMarkup(createElement(ScratchCodeHighlight, {
-      code: "Mulai proyek\ncatatan bebas\ngerak 5 langkah",
+      code: "Mulai proyek\\ncatatan bebas\\ngerak 5 langkah",
     }));
     expect(html).toContain("Mulai proyek");
     expect(html).toContain("catatan bebas");
     expect(html).toContain("gerak 5 langkah");
-    expect(html).toContain("\n");
+    expect(html).toContain("\\n");
   });
 });
