@@ -227,3 +227,16 @@ Verifikasi: seluruh tujuh topik tetap memiliki 12 learning nodes dan 5 soal Quiz
 
 
 **Editor test matrix:** [docs/SCRATCH_BEGINNER_EDITOR_TEST_MATRIX.md](./SCRATCH_BEGINNER_EDITOR_TEST_MATRIX.md) — 16-topic checklist for Scratch Editor execution and separate child-testing; all runtime execution checks remain pending.
+
+
+## 2026-12-22 — Runtime content audit and Workspace classification
+
+Read-only verification of Supabase module 29:
+- 16/16 topics published, `order_index` 0–15, 12 learning nodes/topic (192 total), and no missing or duplicate `engine_topic_id` values.
+- Module 29 is already active (`is_active = true`). No status write was required.
+- Every topic has a project title/instructions and a challenge with a title/instructions. Fourteen challenges contain Scratch starter code; Topic 12's paper-based game design and Topic 15's playtesting are intentional non-code challenges.
+- 123/192 learning nodes have a non-empty code example. The `code` field is also present on lesson/practice nodes, so code rendering must remain independent from the node's type.
+- Thirteen `Coba Dulu!` nodes are stored as `type: lesson` although their objective is hands-on experimentation. The shared Workspace now routes them to Praktik without changing database types or node order.
+- The first overview node on each topic is folded into Brief. Topic-specific Refleksi nodes are rendered in the single optional Reflection stage. No authored content is deleted.
+- Stable engine IDs are not display sequence numbers: Topic 16 retains `scratch-foundation-12` and Topics 12–15 retain `-13` through `-16`. Preserve this mapping; display numbering is `order_index + 1`.
+- This audit is static/read-only. Scratch Editor execution and child-testing remain outstanding; do not claim the 16 projects have been run in Scratch or tested with children.
