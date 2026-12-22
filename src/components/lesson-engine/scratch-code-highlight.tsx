@@ -5,22 +5,36 @@ type ScratchCategory =
   | "sensing" | "operators" | "variables" | "my-blocks" | "pen";
 
 const COMMANDS: Array<{ category: ScratchCategory; pattern: RegExp }> = [
-  { category: "events", pattern: /^(?:when\b|ketika\b|saat menerima\b|broadcast\b|siarkan\b|kirim pesan\b)/i },
-  { category: "motion", pattern: /^(?:move\b|turn\b|go to\b|glide\b|point in direction\b|change [xy]\b|set [xy]\b|if on edge\b|gerak\b|putar\b|pergi ke\b|meluncur\b|arah(?:kan)? ke\b|ubah [xy]\b|atur [xy]\b|pantulkan\b)/i },
-  { category: "control", pattern: /^(?:wait\b|repeat\b|forever\b|if\b|else\b|stop\b|create clone\b|delete this clone\b|tunggu\b|ulangi\b|selamanya\b|jika\b|berhenti\b|buat clone\b|hapus clone\b)/i },
-  { category: "looks", pattern: /^(?:say\b|think\b|show\b|hide\b|switch costume\b|next costume\b|switch backdrop\b|change size\b|set size\b|change .* effect\b|clear graphic effects\b|katakan\b|pikirkan\b|tampilkan\b|sembunyikan\b|ganti kostum\b|kostum berikutnya\b|ganti latar\b|ubah ukuran\b|atur ukuran\b|hapus efek grafis\b)/i },
-  { category: "sound", pattern: /^(?:play sound\b|start sound\b|stop all sounds\b|change volume\b|set volume\b|mainkan suara\b|mulai suara\b|hentikan semua suara\b|ubah volume\b|atur volume\b)/i },
-  { category: "sensing", pattern: /^(?:touching\b|ask\b|answer\b|key .* pressed\b|mouse [xy]\b|timer\b|reset timer\b|distance to\b|menyentuh\b|tanya\b|jawaban\b|tombol .* ditekan\b|posisi mouse\b|atur ulang timer\b|jarak ke\b)/i },
-  { category: "operators", pattern: /^(?:pick random\b|join\b|letter .* of\b|length of\b|contains\b|round\b|\+\s|−\s|-\s|\*\s|\/\s|lebih besar dari\b|lebih kecil dari\b|sama dengan\b|pilih acak\b|gabungkan\b|huruf .* dari\b|panjang dari\b|memuat\b|bulatkan\b)/i },
-  { category: "variables", pattern: /^(?:set \[.*?\] to\b|change \[.*?\] by\b|show variable\b|hide variable\b|atur \[.*?\] ke\b|ubah \[.*?\] sebesar\b|tampilkan variabel\b|sembunyikan variabel\b)/i },
-  { category: "my-blocks", pattern: /^(?:define\b|definisikan\b|blok saya\b)/i },
-  { category: "pen", pattern: /^(?:pen down\b|pen up\b|erase all\b|stamp\b|turunkan pena\b|angkat pena\b|hapus semua gambar\b|cap\b)/i },
+  { category: "events", pattern: /^(?:ketika bendera hijau diklik|when green flag clicked|when .* key pressed|ketika tombol .* ditekan|ketika menerima|when i receive|broadcast|siarkan|kirim pesan)/i },
+  { category: "control", pattern: /^(?:wait until|repeat until|repeat|forever|if .* then|if|else|stop|create clone|delete this clone|tunggu sampai|ulangi sampai|ulangi|selamanya|jika .* maka|jika|berhenti|buat clone|hapus clone)/i },
+  { category: "motion", pattern: /^(?:move|turn|go to|glide|point in direction|change [xy]|set [xy]|if on edge|gerak|putar|pergi ke|meluncur|arah(?:kan)? ke|ubah [xy]|atur [xy]|pantulkan)/i },
+  { category: "looks", pattern: /^(?:say|think|show|hide|switch costume|next costume|switch backdrop|change size|set size|change .* effect|clear graphic effects|katakan|pikirkan|tampilkan|sembunyikan|ganti kostum|kostum berikutnya|ganti latar|ubah ukuran|atur ukuran|hapus efek grafis)/i },
+  { category: "sound", pattern: /^(?:play sound|start sound|stop all sounds|change volume|set volume|mainkan suara|mulai suara|hentikan semua suara|ubah volume|atur volume)/i },
+  { category: "sensing", pattern: /^(?:touching|ask|answer|key .* pressed|mouse [xy]|timer|reset timer|distance to|menyentuh|tanya|jawaban|tombol .* ditekan|posisi mouse|atur ulang timer|jarak ke)/i },
+  { category: "operators", pattern: /^(?:pick random|join|letter .* of|length of|contains|round|lebih besar dari|lebih kecil dari|sama dengan|pilih acak|gabungkan|huruf .* dari|panjang dari|memuat|bulatkan|[+−*/])/i },
+  { category: "variables", pattern: /^(?:set \[.*?\] to|change \[.*?\] by|show variable|hide variable|atur \[.*?\] ke|ubah \[.*?\] sebesar|tampilkan variabel|sembunyikan variabel)/i },
+  { category: "my-blocks", pattern: /^(?:define|definisikan|blok saya)/i },
+  { category: "pen", pattern: /^(?:pen down|pen up|erase all|stamp|turunkan pena|angkat pena|hapus semua gambar|cap)/i },
 ];
 
-function highlightLine(line: string, key: number): ReactNode {
+function renderLine(line: string, key: number): ReactNode {
+  const context = line.match(/^\s*(Sprite|Objek|Karakter)\s+(.+?):\s*$/i);
+  if (context) {
+    return (
+      <span className="scratch-code-context" data-scratch-context={context[1].toLowerCase()}>
+        <span className="scratch-code-context-type">{context[1]}</span>
+        <span className="scratch-code-context-name">{context[2]}</span>
+      </span>
+    );
+  }
+
   const indent = line.match(/^\s*/)?.[0] ?? "";
   const body = line.slice(indent.length);
   if (!body) return line;
+  if (/^(?:akhir|end)$/i.test(body)) {
+    return <>{indent}<span className="scratch-code-structure" data-scratch-structure="end">{body}</span></>;
+  }
+
   const command = COMMANDS.find(({ pattern }) => pattern.test(body));
   if (!command) return line;
   const match = body.match(command.pattern);
@@ -42,7 +56,7 @@ export default function ScratchCodeHighlight({ code }: { code: string }) {
     <>
       {lines.map((line, index) => (
         <span className="scratch-code-line" key={index}>
-          {highlightLine(line, index)}
+          {renderLine(line, index)}
           {index < lines.length - 1 ? "\n" : ""}
         </span>
       ))}
