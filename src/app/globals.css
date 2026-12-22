@@ -8332,3 +8332,19 @@ html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .le
 html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout p {
   color: #493713 !important;
 }
+
+
+/* Scratch 3 category colors — command names only; values and surrounding code stay neutral. */
+.lesson-code-wrap .scratch-code-command {
+  font-weight: 700;
+}
+.lesson-code-wrap .scratch-code-command--motion { color: #4C97FF !important; }
+.lesson-code-wrap .scratch-code-command--looks { color: #9966FF !important; }
+.lesson-code-wrap .scratch-code-command--sound { color: #CF63CF !important; }
+.lesson-code-wrap .scratch-code-command--events { color: #FFBF00 !important; }
+.lesson-code-wrap .scratch-code-command--control { color: #FFAB19 !important; }
+.lesson-code-wrap .scratch-code-command--sensing { color: #5CB1D6 !important; }
+.lesson-code-wrap .scratch-code-command--operators { color: #59C059 !important; }
+.lesson-code-wrap .scratch-code-command--variables { color: #FF8C1A !important; }
+.lesson-code-wrap .scratch-code-command--my-blocks { color: #FF6680 !important; }
+.lesson-code-wrap .scratch-code-command--pen { color: #0FBD8C !important; }
