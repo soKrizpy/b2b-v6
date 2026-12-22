@@ -592,3 +592,9 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Judul dan deskripsi hasil misi tetap tampil. Data proyek dan instruksi yang dipakai pada tahap Kirim Tugas maupun instruksi node/tantangan tetap dipertahankan.
 - Berlaku otomatis untuk semua topik/modul yang memakai Student Lesson Workspace; tidak ada perubahan Supabase, kurikulum, API, progres siswa, atau alur workflow.
 - Regression test memastikan instruksi panjang tidak muncul di Brief sementara hasil misi tetap terlihat.
+
+
+## 2026-12-22 — Scratch syntax highlighting
+- Student Lesson Workspace dan pratinjau topik Admin/Tutor memakai satu renderer ringan untuk memberi warna pada nama perintah Scratch berdasarkan kategori aslinya.
+- Warna kategori tetap sama pada Light/Dark Mode; parameter, angka, dan teks lain tetap netral. Bentuk kode, font, latar, salin kode, dan susunan baris tidak diubah.
+- Implementasi memakai pencocokan regex per baris dan CSS statis; tidak menambah dependency, JavaScript highlighter, request, atau proses database.
