@@ -995,3 +995,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - `workspace-navigation.css` sebelumnya memuat override label Tutor/Siswa yang tampil setelah `globals.css` karena urutan import. Override tersebut diubah menjadi icon-only untuk <=760px.
 - Semua bottom bar tetap solid/opaque, full-width, menempel bawah, tanpa blur/glassmorphism. E2E kini memeriksa ketiga role.
 - Tidak mengubah struktur desktop/tablet, jumlah/urutan route, logout, role, data, backend, Auth/MPIN, Supabase, atau Production.
+
+
+## 2026-12-22 — Separate Materi and Praktik; unify Challenge rendering
+
+- Materi and Praktik are distinct Student Lesson Workspace navigation stages. Authored learning-node order is preserved; `practice` nodes belong to Praktik and other guided nodes remain in Materi.
+- The existing six persisted workflow stages remain unchanged. Materi and Praktik completion are saved independently through the existing progress API. If a topic has no authored practice node, the empty Praktik navigation item is omitted and the legacy practice completion is preserved when Materi finishes.
+- Both challenge sources (`learningPath` challenge nodes and legacy `content.challenge` objects) are normalized into the same Challenge node renderer, including code copy, XP, and skip behavior. The duplicate legacy Challenge renderer is removed.
+- No database, curriculum content, API contract, authentication, or student data was changed.
