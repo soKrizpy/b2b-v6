@@ -691,6 +691,25 @@ describe("Fase 3 student learning flow", () => {
     });
   });
 
+  it("keeps Praktik locked until the Materi stage is completed", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 151, module_id: 29, module_title: "Scratch Beginner", title: "Sensing dan Kondisi if/else", description: null, order_index: 5, engine_topic_id: "scratch-foundation-06" },
+      content: {
+        learningPath: [
+          { id: "materi-1", type: "lesson", title: "Kenali Sensing", content: "Materi pengenalan." },
+          { id: "praktik-1", type: "practice", title: "Coba Deteksi Sentuhan", content: "Uji sentuhan." },
+        ],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain('aria-label="Materi: Misi aktif"');
+    expect(html).toContain('aria-label="Praktik: Terkunci"');
+    expect(html).toContain("Tahap 2 dari 6");
+  });
+
   it("renders accessible loading skeletons", () => {
     const dashSkeleton = renderToStaticMarkup(createElement(StudentDashboardLoading));
     const mapSkeleton = renderToStaticMarkup(createElement(StudentLessonsLoading));
