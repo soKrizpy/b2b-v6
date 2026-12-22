@@ -6,8 +6,8 @@ type ScratchCategory =
 
 const COMMANDS: Array<{ category: ScratchCategory; pattern: RegExp }> = [
   { category: "events", pattern: /^(?:when\b|ketika\b|saat menerima\b|broadcast\b|siarkan\b|kirim pesan\b)/i },
-  { category: "control", pattern: /^(?:wait\b|repeat\b|forever\b|if\b|else\b|stop\b|create clone\b|delete this clone\b|tunggu\b|ulangi\b|selamanya\b|jika\b|berhenti\b|buat clone\b|hapus clone\b)/i },
   { category: "motion", pattern: /^(?:move\b|turn\b|go to\b|glide\b|point in direction\b|change [xy]\b|set [xy]\b|if on edge\b|gerak\b|putar\b|pergi ke\b|meluncur\b|arah(?:kan)? ke\b|ubah [xy]\b|atur [xy]\b|pantulkan\b)/i },
+  { category: "control", pattern: /^(?:wait\b|repeat\b|forever\b|if\b|else\b|stop\b|create clone\b|delete this clone\b|tunggu\b|ulangi\b|selamanya\b|jika\b|berhenti\b|buat clone\b|hapus clone\b)/i },
   { category: "looks", pattern: /^(?:say\b|think\b|show\b|hide\b|switch costume\b|next costume\b|switch backdrop\b|change size\b|set size\b|change .* effect\b|clear graphic effects\b|katakan\b|pikirkan\b|tampilkan\b|sembunyikan\b|ganti kostum\b|kostum berikutnya\b|ganti latar\b|ubah ukuran\b|atur ukuran\b|hapus efek grafis\b)/i },
   { category: "sound", pattern: /^(?:play sound\b|start sound\b|stop all sounds\b|change volume\b|set volume\b|mainkan suara\b|mulai suara\b|hentikan semua suara\b|ubah volume\b|atur volume\b)/i },
   { category: "sensing", pattern: /^(?:touching\b|ask\b|answer\b|key .* pressed\b|mouse [xy]\b|timer\b|reset timer\b|distance to\b|menyentuh\b|tanya\b|jawaban\b|tombol .* ditekan\b|posisi mouse\b|atur ulang timer\b|jarak ke\b)/i },
