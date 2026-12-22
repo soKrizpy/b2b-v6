@@ -598,3 +598,9 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Student Lesson Workspace dan pratinjau topik Admin/Tutor memakai satu renderer ringan untuk memberi warna pada nama perintah Scratch berdasarkan kategori aslinya.
 - Warna kategori tetap sama pada Light/Dark Mode; parameter, angka, dan teks lain tetap netral. Bentuk kode, font, latar, salin kode, dan susunan baris tidak diubah.
 - Implementasi memakai pencocokan regex per baris dan CSS statis; tidak menambah dependency, JavaScript highlighter, request, atau proses database.
+
+
+## 2026-12-22 — Scratch code context labels and command coverage
+- Scratch command highlighting recognizes the full green-flag event phrase and additional command forms while keeping parameters and values neutral.
+- Structural closing markers such as "akhir" are shown as muted syntax, not mistaken for a Scratch category.
+- Sprite/Objek/Karakter labels are rendered as separate context chips, visually distinct from executable code. Existing code layout and copy behavior remain unchanged.
