@@ -86,7 +86,7 @@ function isPracticeNode(node: Node) {
   if (node.type === "practice") return true;
   // "Coba Dulu!" is authored as a lesson node in the database, but its
   // learning objective is a hands-on experiment, so it belongs in Praktik.
-  return node.type === "lesson" && /^(coba dulu!?|praktik(?:\\s|$)|uji coba(?:\\s|$))/i.test(node.title?.trim() ?? "");
+  return node.type === "lesson" && /^(coba dulu!?|praktik(?:\s|$)|uji coba(?:\s|$))/i.test(node.title?.trim() ?? "");
 }
 
 export default function LessonWorkspace({
@@ -744,7 +744,6 @@ export default function LessonWorkspace({
       <section key={currentStep.id} className={`lesson-stage-panel lesson-slide-card lesson-stage-card lesson-stage-card--${currentStep.kind}`} aria-label="Slide pembelajaran saat ini" style={panelStyle}>
         {currentStep.kind === "intro" && (
           <>
-            <h3>{content.introduction?.title || "Ini yang Akan Kamu Buat!"}</h3>
             {content.introduction?.analogy && (
               <p style={{ margin: "8px 0", padding: "10px 14px", borderRadius: 12, background: "var(--v6-color-primary-soft, #fff7ed)", lineHeight: 1.6 }}>
                 <strong>Analogi:</strong> {content.introduction.analogy}
