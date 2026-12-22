@@ -340,6 +340,23 @@ describe("Fase 3 student learning flow", () => {
     expect(html.match(/aria-label="Refleksi: Opsional"/g) ?? []).toHaveLength(1);
   });
 
+  it("keeps practice accessible when a topic has no authored materials node", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 319, module_id: 29, module_title: "Scratch Beginner", title: "Gerak Sprite", description: null, order_index: 2, engine_topic_id: "scratch-beginner-03" },
+      content: {
+        learningPath: [{ id: "practice-only", type: "practice", title: "Coba Gerakkan Sprite", content: "Tarik blok gerak lalu jalankan." }],
+        challenge: [], project: null, estimatedDurationMinutes: 30,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }, { stage_key: "materials", status: "in_progress" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain('aria-label="Praktik: Misi aktif"');
+    expect(html).not.toContain('aria-label="Materi: Terkunci"');
+    expect(html).toContain("Coba Gerakkan Sprite");
+    expect(html).toContain("Posisi langkah 2 dari 6");
+  });
+
   it("renders code examples for lesson and practice nodes, not only code-type nodes", () => {
     const renderNode = (node: { id: string; type: string; title: string; content: string; code: string }) =>
       renderToStaticMarkup(createElement(LessonWorkspace, {
