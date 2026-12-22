@@ -41,13 +41,13 @@ function renderLine(line: string, key: number): ReactNode {
 
   // Color command syntax across the full line, including modifiers after inputs.
   // Bracketed text, parenthesized values, and standalone numbers remain neutral.
-  const parts = body.split(/(\[[^\]]*\]|\([^)]*\]|\b\d+(?:\.\d+)?\b)/g);
+  const parts = body.split(/(\[[^\]]*\]|\([^)]*\)|\b\d+(?:\.\d+)?\b)/g);
   return (
     <>
       {indent}
       {parts.map((part, index) => {
         if (!part) return null;
-        if (/^(?:\[[^\]]*\]|\([^)]*\]|\d+(?:\.\d+)?)$/.test(part)) return part;
+        if (/^(?:\[[^\]]*\]|\([^)]*\)|\d+(?:\.\d+)?)$/.test(part)) return part;
         return (
           <span
             className={"scratch-code-command scratch-code-command--" + command.category}
