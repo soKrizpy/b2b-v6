@@ -609,3 +609,9 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 ## 2026-12-22 — Scratch suffix highlighting and hidden editor markers
 - Syntax highlighting colors command words across the full line, including modifiers after bracketed or parenthesized inputs. Input values remain neutral.
 - The editor-only closing marker "akhir" is omitted from the student-facing code preview to avoid confusion; line breaks and copied source remain unchanged.
+
+
+## 2026-12-22 — Scratch neutral-value chips
+- Add the Indonesian Scratch Control command `tunggu` to syntax recognition so it receives the same orange category color as other Control blocks.
+- Box non-executable inputs and units (for example `(0.5)`, `[Meow]`, `detik`, `kali`, and `langkah`) as neutral chips, visually aligned with Sprite/Objek/Karakter context chips.
+- Keep executable command fragments in their Scratch category colors; no change to code order, copy source, lesson content, or workflow.

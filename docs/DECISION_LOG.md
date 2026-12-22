@@ -1040,3 +1040,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 ## 2026-12-22 — Scratch suffix highlighting and hidden editor markers
 - Syntax highlighting colors command words across the full line, including modifiers after bracketed or parenthesized inputs. Input values remain neutral.
 - The editor-only closing marker "akhir" is omitted from the student-facing code preview to avoid confusion; line breaks and copied source remain unchanged.
+
+
+## 2026-12-22 — Scratch wait command and neutral values
+- Add `tunggu` to the Scratch Control command matcher; the command is rendered in Control orange rather than inheriting the default white text.
+- Render literal inputs and unit labels as neutral outlined chips, using the same border/surface/text treatment as Sprite/Objek/Karakter context labels. This makes non-executable pieces visually consistent without coloring them as commands.
+- Scope is the shared Scratch code renderer and its global CSS, so Student lessons and Admin/Tutor topic previews share the behavior. Copy content and authored curriculum remain unchanged.

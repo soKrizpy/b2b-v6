@@ -6,7 +6,7 @@ type ScratchCategory =
 
 const COMMANDS: Array<{ category: ScratchCategory; pattern: RegExp }> = [
   { category: "events", pattern: /^(?:ketika bendera hijau diklik|when green flag clicked|when .* key pressed|ketika tombol .* ditekan|ketika menerima|when i receive|broadcast|siarkan|kirim pesan)/i },
-  { category: "control", pattern: /^(?:wait until|repeat until|repeat|forever|if .* then|if|else|stop|create clone|delete this clone|tunggu sampai|ulangi sampai|ulangi|selamanya|jika .* maka|jika|berhenti|buat clone|hapus clone)/i },
+  { category: "control", pattern: /^(?:wait until|wait|repeat until|repeat|forever|if .* then|if|else|stop|create clone|delete this clone|tunggu sampai|tunggu|ulangi sampai|ulangi|selamanya|jika .* maka|jika|berhenti|buat clone|hapus clone)/i },
   { category: "motion", pattern: /^(?:move|turn|go to|glide|point in direction|change [xy]|set [xy]|if on edge|gerak|putar|pergi ke|meluncur|arah(?:kan)? ke|ubah [xy]|atur [xy]|pantulkan)/i },
   { category: "looks", pattern: /^(?:say|think|show|hide|switch costume|next costume|switch backdrop|change size|set size|change .* effect|clear graphic effects|katakan|pikirkan|tampilkan|sembunyikan|ganti kostum|kostum berikutnya|ganti latar|ubah ukuran|atur ukuran|hapus efek grafis)/i },
   { category: "sound", pattern: /^(?:play sound|start sound|stop all sounds|change volume|set volume|mainkan suara|mulai suara|hentikan semua suara|ubah volume|atur volume)/i },
@@ -41,13 +41,15 @@ function renderLine(line: string, key: number): ReactNode {
 
   // Color command syntax across the full line, including modifiers after inputs.
   // Bracketed text, parenthesized values, and standalone numbers remain neutral.
-  const parts = body.split(/(\[[^\]]*\]|\([^)]*\)|\b\d+(?:\.\d+)?\b)/g);
+  const parts = body.split(/(\[[^\]]*\]|\([^)]*\)|\b\d+(?:\.\d+)?\b|\b(?:kali|detik|langkah|derajat)\b)/gi);
   return (
     <>
       {indent}
       {parts.map((part, index) => {
         if (!part) return null;
-        if (/^(?:\[[^\]]*\]|\([^)]*\)|\d+(?:\.\d+)?)$/.test(part)) return part;
+        if (/^(?:\[[^\]]*\]|\([^)]*\)|\d+(?:\.\d+)?|kali|detik|langkah|derajat)$/i.test(part)) {
+          return <span className="scratch-code-value" key={key + "-value-" + index}>{part}</span>;
+        }
         return (
           <span
             className={"scratch-code-command scratch-code-command--" + command.category}
