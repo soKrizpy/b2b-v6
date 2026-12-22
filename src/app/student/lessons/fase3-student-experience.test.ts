@@ -284,7 +284,7 @@ describe("Fase 3 student learning flow", () => {
         quizUnlocked: false,
       }),
     );
-    expect(html).toContain("TOPIK 1");
+    expect(html).not.toContain("TOPIK 1");
     expect(html).toContain("Tahap workflow selesai: 1/6 (17%)");
     expect(html).toContain("Progres tahap workflow");
     expect(html).toContain('aria-label="Jalur misi belajar"');
@@ -613,7 +613,7 @@ describe("Fase 3 student learning flow", () => {
     expect(codeHtml).toContain("broadcast");
   });
 
-  it("renders one-based topic numbers for the first and last Scratch Beginner topics", () => {
+  it("keeps the redundant topic-number hero out of the student workspace", () => {
     const renderTopicNumber = (orderIndex: number) =>
       renderToStaticMarkup(
         createElement(LessonWorkspace, {
@@ -634,8 +634,8 @@ describe("Fase 3 student learning flow", () => {
         }),
       );
 
-    expect(renderTopicNumber(0)).toContain("TOPIK 1");
-    expect(renderTopicNumber(15)).toContain("TOPIK 16");
+    expect(renderTopicNumber(0)).not.toContain("TOPIK 1");
+    expect(renderTopicNumber(15)).not.toContain("TOPIK 16");
   });
 
   it("reports completed workflow stages independently from the current slide position", () => {
