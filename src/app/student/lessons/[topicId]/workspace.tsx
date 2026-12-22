@@ -815,15 +815,6 @@ export default function LessonWorkspace({
                 {content.project.description && <p style={{ margin: 0, lineHeight: 1.65 }}>{content.project.description}</p>}
               </section>
             )}
-            {content.project?.instructions && (
-              <section
-                aria-label="Petunjuk awal proyek"
-                style={{ marginTop: 14, padding: 18, borderRadius: 14, border: "1px solid var(--v6-color-border, var(--border, #d1d5db))" }}
-              >
-                <p className="mpin-eyebrow" style={{ marginBottom: 6 }}>PETUNJUK BRIEF</p>
-                <p style={{ margin: 0, lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{content.project.instructions}</p>
-              </section>
-            )}
             <aside className="lesson-tips-callout">
               <strong>Tips Belajar</strong>
               <p style={{ marginBottom: 0 }}>

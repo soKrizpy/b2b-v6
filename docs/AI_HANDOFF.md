@@ -585,3 +585,10 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Code panels stay neutral/dark. Coba Dulu! remains a presentation-only experiment node inside the existing Praktik workflow.
 - UI/CSS and documentation only; no curriculum data, API, database, Auth/MPIN, or student progress changes.
 - Validate the exact Preview commit and inspect representative slides in desktop/mobile, Light/Dark modes before visual acceptance.
+
+
+## 2026-12-22 — Brief lesson disederhanakan
+- Panel Student **Petunjuk Brief** yang menampilkan `content.project.instructions` dihapus dari tampilan Brief pada komponen bersama `src/app/student/lessons/[topicId]/workspace.tsx`.
+- Judul dan deskripsi hasil misi tetap tampil. Data proyek dan instruksi yang dipakai pada tahap Kirim Tugas maupun instruksi node/tantangan tetap dipertahankan.
+- Berlaku otomatis untuk semua topik/modul yang memakai Student Lesson Workspace; tidak ada perubahan Supabase, kurikulum, API, progres siswa, atau alur workflow.
+- Regression test memastikan instruksi panjang tidak muncul di Brief sementara hasil misi tetap terlihat.

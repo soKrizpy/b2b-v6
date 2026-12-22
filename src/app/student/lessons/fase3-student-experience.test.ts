@@ -270,6 +270,29 @@ describe("Fase 3 student learning flow", () => {
     expect(bossExhausted).toContain("Luar biasa!");
   });
 
+  it("hides long project instructions from the Brief for every topic while keeping the mission outcome", () => {
+    const longInstructions = "Fitur wajib: sprite mengganti kostum empat kali memakai ulangi (4) dan kostum berikutnya; ada tunggu di setiap langkah.";
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 28, module_id: 29, module_title: "Scratch Beginner", title: "Kucing Berjalan", description: "Topik 1", order_index: 0, engine_topic_id: "beginner-scratch-01" },
+      content: {
+        learningPath: [],
+        challenge: [],
+        project: { title: "Animasi Kostum", description: "Buat animasi sederhana.", instructions: longInstructions },
+        estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "in_progress" }],
+      submission: null,
+      projectHistory: [],
+      quizUnlocked: false,
+    }));
+
+    expect(html).not.toContain("PETUNJUK BRIEF");
+    expect(html).not.toContain(longInstructions);
+    expect(html).toContain("HASIL MISI TOPIK INI");
+    expect(html).toContain("Animasi Kostum");
+    expect(html).toContain("Buat animasi sederhana.");
+  });
+
   it("renders all 6 workspace stages with completion status and next-step guidance", () => {
     const html = renderToStaticMarkup(
       createElement(LessonWorkspace, {

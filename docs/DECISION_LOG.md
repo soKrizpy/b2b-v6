@@ -1017,3 +1017,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Card surfaces now carry a visible 22–26% semantic tint with a strong 7–9px top edge; this replaces the prior barely visible gradient treatment.
 - Dark Mode uses bright corresponding hues on the violet-led base. The code editor remains neutral/dark.
 - Coba Dulu! remains in its existing Praktik workflow; all changes are presentation-only. No authored content, progression, API, database, Auth/MPIN, or student data changes.
+
+
+## 2026-12-22 — Hilangkan panel Petunjuk Brief
+- Owner meminta panel **Petunjuk Brief** di Student Lesson Workspace dihilangkan karena instruksinya terlalu panjang, berlaku untuk semua topik/modul.
+- Hapus hanya render panel instruksi proyek dari tahap Brief pada renderer bersama. Judul/deskripsi hasil misi tetap ditampilkan; instruksi proyek yang masih diperlukan pada tahap Kirim Tugas serta konten materi/praktik/tantangan tidak diubah.
+- Tidak mengubah data kurikulum, database, API, progres siswa, urutan slide, atau enam workflow stages.

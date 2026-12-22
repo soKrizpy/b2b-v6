@@ -280,3 +280,9 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Palette: Brief/Materi blue, code indigo, Praktik green, Coba Dulu! vivid orange, Cek Pemahaman purple, Refleksi teal, Challenge rose, and submission blue.
 - Dark Mode uses brighter matching hues on its purple-led base. Code editor surfaces remain neutral/dark.
 - Presentation-only: no lesson content, slide order, navigation, progress, Quiz gates, API, database, Auth/MPIN, or backend behavior changed.
+
+
+## 2026-12-22 — Brief lesson dibuat lebih ringkas
+- Student Lesson Workspace tidak lagi menampilkan panel **Petunjuk Brief** yang memuat instruksi proyek panjang.
+- Hasil misi (judul dan deskripsi) tetap tampil. Data instruksi proyek, referensi, materi, node praktik, dan instruksi tantangan tidak diubah.
+- Perubahan berada pada renderer bersama, sehingga berlaku konsisten untuk semua topik yang menggunakan Lesson Workspace, tanpa perubahan database atau isi kurikulum.
