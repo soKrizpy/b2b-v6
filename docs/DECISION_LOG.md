@@ -1003,3 +1003,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - The existing six persisted workflow stages remain unchanged. Materi and Praktik completion are saved independently through the existing progress API. If a topic has no authored practice node, the empty Praktik navigation item is omitted and the legacy practice completion is preserved when Materi finishes.
 - Both challenge sources (`learningPath` challenge nodes and legacy `content.challenge` objects) are normalized into the same Challenge node renderer, including code copy, XP, and skip behavior. The duplicate legacy Challenge renderer is removed.
 - No database, curriculum content, API contract, authentication, or student data was changed.
+
+## 2026-12-22 — Scratch Beginner Brief deduplication and node classification
+- Fold the first authored `Ini yang Akan Kamu Buat!` node into the existing Brief stage; retain its body content and project title/description/instructions. Do not show a duplicate overview slide or repeated heading.
+- Classify hands-on `Coba Dulu!` nodes as Praktik even when their stored node type is `lesson`. Keep explanations and code demonstrations in Materi. Render topic-specific Refleksi nodes inside the single optional Reflection stage after Cek Pemahaman; do not discard their authored prompts.
+- Preserve the existing 12 database learning nodes per topic, all node IDs/order, formal Quiz keys, Final Boss, and student progress.
+- Stable engine mapping is intentionally distinct from display order: Topics 1–11 use `scratch-foundation-01`…`-11`; Topics 12–15 use `-13`…`-16`; Topic 16 retains `scratch-foundation-12`. UI numbering remains `order_index + 1`; no ID remap is authorized or needed.
+- Read-only verification found module 29 already active and all 16 topics published. No Supabase mutation, schema change, quiz/progress change, Auth/MPIN change, merge, or Production deployment was performed.
