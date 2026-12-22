@@ -54,3 +54,4 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - The first overview node titled `Ini yang Akan Kamu Buat!` is part of Brief content, not a second Materi slide. Its body must remain visible in Brief.
 - Hands-on `Coba Dulu!` nodes belong to Praktik even if their stored type is `lesson`. Explanation and code-demonstration nodes belong to Materi. Topic-authored Refleksi prompts must appear in the one optional Reflection activity after Cek Pemahaman.
 - This audit did not mutate Supabase. Module active status was already correct.
+- Read-only content audit: 13 hands-on `Coba Dulu!` nodes are stored as `type: lesson` and must render in Praktik by instructional intent. There are 123 non-empty node code examples across 192 nodes; all 16 topics have project briefs and challenge instructions; 14 challenges include Scratch starter code. Topic 12 (paper game design) and Topic 15 (playtesting) are intentional non-code exceptions.
