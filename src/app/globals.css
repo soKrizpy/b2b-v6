@@ -8203,3 +8203,31 @@ html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-instru
 html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-icon {
   border-color: transparent !important;
 }
+
+
+/* Student Lesson Dark Mode — remove nested lesson cards and keep code samples in a clean purple-neutral surface. */
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-icon {
+  background: transparent !important;
+  border: 0 !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-code-wrap {
+  border: 1px solid #514568 !important;
+  border-radius: 12px !important;
+  background: #211B30 !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-code-header {
+  background: #2B243B !important;
+  border-bottom: 1px solid #514568 !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-code-wrap pre {
+  background: #211B30 !important;
+  color: #F1ECFA !important;
+}
