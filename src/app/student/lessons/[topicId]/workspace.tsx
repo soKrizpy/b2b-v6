@@ -173,12 +173,17 @@ export default function LessonWorkspace({
   }, [content]);
 
   const [completed, setCompleted] = useState<StageRow[]>(initialStages);
+  const hasMaterialsSteps = lessonSteps.some((step) => step.stage === "materials");
   const hasPracticeSteps = lessonSteps.some((step) => step.stage === "practice");
   const firstIncompleteStage =
     stageOrder.find((key) => !isDone(initialStages.find((row) => row.stage_key === key))) ?? "submission";
   const shouldOfferReflection = isDone(initialStages.find((row) => row.stage_key === "check"))
     && !initialStages.some((row) => row.stage_key === "challenge");
-  const firstDisplayStage = firstIncompleteStage === "practice" && !hasPracticeSteps ? "check" : firstIncompleteStage;
+  const firstDisplayStage = firstIncompleteStage === "materials" && !hasMaterialsSteps
+    ? "practice"
+    : firstIncompleteStage === "practice" && !hasPracticeSteps
+      ? "check"
+      : firstIncompleteStage;
   const firstIndex = Math.max(
     0,
     lessonSteps.findIndex((step) => step.stage === (shouldOfferReflection ? "reflection" : firstDisplayStage)),
@@ -245,7 +250,9 @@ export default function LessonWorkspace({
   );
   const currentStep = lessonSteps[Math.min(stepIndex, lessonSteps.length - 1)];
   const currentStage = currentStep.stage;
-  const visibleDisplayOrder = displayOrder.filter((key) => key !== "practice" || hasPracticeSteps);
+  const visibleDisplayOrder = displayOrder.filter((key) =>
+    (key !== "materials" || hasMaterialsSteps) && (key !== "practice" || hasPracticeSteps),
+  );
   const stageSteps = lessonSteps.filter((step) => step.stage === currentStage);
   const stageStepIndex = stageSteps.findIndex((step) => step.id === currentStep.id);
   const currentRow = currentStage === "reflection" ? undefined : completed.find((row) => row.stage_key === currentStage);
@@ -342,7 +349,11 @@ export default function LessonWorkspace({
     try {
       const lastInStage = stageStepIndex === stageSteps.length - 1;
       if (lastInStage && currentStage !== "reflection") {
-        if (currentStage === "check") {
+        if (currentStage === "brief") {
+          await saveStage("brief", "completed");
+          if (!hasMaterialsSteps) await saveStage("materials", "completed");
+          if (!hasMaterialsSteps && !hasPracticeSteps) await saveStage("practice", "completed");
+        } else if (currentStage === "check") {
           const selected = checkAnswers[0];
           if (!checkQuestion || (selected !== "A" && selected !== "B")) {
             setFeedbackTone("encourage");
