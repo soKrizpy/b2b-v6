@@ -352,7 +352,7 @@ describe("Fase 3 student learning flow", () => {
     }));
 
     expect(html).toContain('aria-label="Praktik: Misi aktif"');
-    expect(html).toContain('aria-label="Materi: Terkunci"');
+    expect(html).not.toContain('aria-label="Materi: Terkunci"');
     expect(html).toContain("Coba Gerakkan Sprite");
     expect(html).toContain("Posisi langkah 2 dari 6");
   });
@@ -372,7 +372,7 @@ describe("Fase 3 student learning flow", () => {
 
     expect(html).toContain("Dua tokoh akan menyapa saat bendera hijau diklik.");
     expect(html.match(/Ini yang Akan Kamu Buat!/g) ?? []).toHaveLength(1);
-    expect(html).not.toContain('aria-label="Materi: Terkunci"');
+    expect(html).toContain('aria-label="Materi: Terkunci"');
     expect(html).not.toContain("Mengenal Area Kerja");
   });
 
