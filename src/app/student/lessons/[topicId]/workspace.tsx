@@ -56,11 +56,10 @@ type Props = {
 type LessonStep = {
   id: string;
   stage: DisplayStageKey;
-  kind: "intro" | "node" | "check" | "reflection" | "challenge" | "submission";
+  kind: "intro" | "node" | "check" | "reflection" | "submission";
   title: string;
   node?: Node;
   nodes?: Node[];
-  challenge?: Challenge;
 };
 
 const stageOrder: StageKey[] = ["brief", "materials", "practice", "check", "challenge", "submission"];
@@ -885,73 +884,6 @@ export default function LessonWorkspace({
             ))}
             <p role="status" aria-live="polite" style={{ margin: 0, fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)" }}>
               {reflectionSaveStatus === "saving" ? "Menyimpan jawaban..." : reflectionSaveStatus === "saved" ? "✓ Jawaban tersimpan otomatis." : reflectionSaveStatus === "error" ? "Belum tersimpan. Periksa koneksi lalu coba ubah jawaban lagi." : reflectionSaveStatus === "unavailable" ? "Penyimpanan belum aktif." : "Jawaban akan tersimpan otomatis."}
-            </p>
-          </section>
-        )}
-        {currentStep.kind === "challenge" && currentStep.challenge && (
-          <section
-            aria-label="Tantangan topik"
-            style={{
-              display: "grid",
-              gap: 14,
-              padding: 18,
-              borderRadius: 16,
-              border: "1px solid var(--v6-color-border, var(--border, #d1d5db))",
-              background: "var(--v6-color-surface-muted, var(--muted, #f8fafc))",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-              <span className="mpin-eyebrow" style={{ margin: 0 }}>MISI BONUS · COBA DENGAN CARA KREATIFMU</span>
-              {currentStep.challenge.xp ? (
-                <strong
-                  style={{
-                    padding: "6px 10px",
-                    borderRadius: 999,
-                    background: "var(--v6-color-success-soft, #dcfce7)",
-                    color: "var(--v6-color-success-text, #166534)",
-                    fontSize: 12,
-                  }}
-                >
-                  +{currentStep.challenge.xp} XP
-                </strong>
-              ) : null}
-            </div>
-            <div>
-              <h3 style={{ margin: "0 0 8px", fontSize: 20 }}>
-                {currentStep.challenge.title || "Tantangan tambahan"}
-              </h3>
-              <p style={{ margin: 0, whiteSpace: "pre-wrap", lineHeight: 1.75 }}>
-                {currentStep.challenge.instructions ||
-                  "Coba kembangkan proyek dengan ide kreatifmu sendiri."}
-              </p>
-            </div>
-            {currentStep.challenge.code && (
-              <div className="lesson-code-wrap">
-                <div className="lesson-code-header">
-                  <span className="lesson-code-language"><span aria-hidden="true">🧩</span> CONTOH BLOK SCRATCH</span>
-                  <button
-                    type="button"
-                    onClick={async () => {
-                      try {
-                        await navigator.clipboard.writeText(currentStep.challenge?.code ?? "");
-                        setFeedbackTone("success");
-                        setMessage("Tersalin");
-                      } catch {
-                        setFeedbackTone("encourage");
-                        setMessage("Kode belum bisa disalin. Kamu tetap bisa menyusunnya di Scratch.");
-                      }
-                    }}
-                    className="lesson-code-copy"
-                    aria-label="Salin contoh kode tantangan"
-                  >
-                    <span aria-hidden="true">📋</span> Salin kode
-                  </button>
-                </div>
-                <pre><code>{currentStep.challenge.code}</code></pre>
-              </div>
-            )}
-            <p style={{ margin: 0, fontSize: 13, color: "var(--v6-color-text-muted, #64748b)" }}>
-              Tidak harus langsung berhasil. Coba, jalankan proyek, lalu perhatikan apa yang terjadi. Kamu boleh meminta bantuan Tutor.
             </p>
           </section>
         )}
