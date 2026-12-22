@@ -285,13 +285,22 @@ export default function LessonWorkspace({
         const allowed = stageOrder
           .slice(0, candidateStageIndex)
           .every((key) => isDone(initialStages.find((row) => row.stage_key === key)));
-        if (allowed) setStepIndex(saved);
+        if (allowed) {
+          setStepIndex(saved);
+        } else {
+          // A stale browser position must never reopen a stage whose server
+          // prerequisite is incomplete (for example Praktik while Materi is locked).
+          setStepIndex(firstIndex);
+        }
+      } else {
+        setStepIndex(firstIndex);
       }
     } catch {
       /* Storage can be unavailable; server progress remains authoritative. */
+      setStepIndex(firstIndex);
     }
     setRestored(true);
-  }, [initialStages, lessonSteps, storageKey]);
+  }, [firstIndex, initialStages, lessonSteps, storageKey]);
 
   useEffect(() => {
     if (!restored) return;
@@ -642,7 +651,9 @@ export default function LessonWorkspace({
             const isCurrent = key === currentStage;
             const persistedStagesBefore = stageOrder.filter((stage) => visibleDisplayOrder.indexOf(stage) < idx);
             const prevStagesDone = persistedStagesBefore.every((prevKey) => isDone(completed.find((item) => item.stage_key === prevKey)));
-            const canJump = key === "reflection" ? prevStagesDone : done || isCurrent || prevStagesDone;
+            // Current visual position is not an unlock grant: only completed
+            // stages or satisfied prerequisites may be opened.
+            const canJump = key === "reflection" ? prevStagesDone : done || prevStagesDone;
             const targetStep = lessonSteps.findIndex((step) => step.stage === key);
             const statusText = key === "reflection"
               ? (reflectionDone ? "Ada cerita" : "Opsional")
