@@ -352,7 +352,7 @@ describe("Fase 3 student learning flow", () => {
     }));
 
     expect(html).toContain('aria-label="Praktik: Misi aktif"');
-    expect(html).not.toContain('aria-label="Materi: Terkunci"');
+    expect(html).toContain('aria-label="Materi: Terkunci"');
     expect(html).toContain("Coba Gerakkan Sprite");
     expect(html).toContain("Posisi langkah 2 dari 6");
   });
