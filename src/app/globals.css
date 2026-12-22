@@ -8145,3 +8145,13 @@ html[data-theme="dark"] .lesson-node-instructions {
 html[data-theme="dark"] .lesson-workspace .lesson-stage-card {
   background: color-mix(in srgb, #8B5CF6 25%, var(--v6-color-surface, #1B1530)) !important;
 }
+
+
+/* Lesson slide cards use theme surfaces only; remove semantic accent strips and borders. */
+.lesson-workspace .lesson-stage-card {
+  border: 1px solid var(--v6-color-border, #dbe4ef) !important;
+  border-top: 1px solid var(--v6-color-border, #dbe4ef) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card {
+  border-color: var(--v6-color-border, #4b3b68) !important;
+}
