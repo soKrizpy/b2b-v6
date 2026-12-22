@@ -766,6 +766,19 @@ export default function LessonWorkspace({
         <h2
           className="lesson-current-step-title"
           style={{ textAlign: "center" }}
+        >
+          {currentStep.kind === "node" ? (currentStage === "challenge" ? "Misi Tantangan" : (currentStep.nodes?.[0] && isPracticeNode(currentStep.nodes[0])) ? "Saatnya Mencoba" : "Kenali Konsepnya") : currentStep.title}
+        </h2>
+      </section>
+
+      <section key={currentStep.id} className={`lesson-stage-panel lesson-slide-card lesson-stage-card lesson-stage-card--${currentStep.kind === "node" ? (currentStep.nodes?.[0]?.title?.trim().toLowerCase() === "coba dulu!" || currentStep.nodes?.[0]?.title?.trim().toLowerCase() === "coba dulu" ? "experiment" : currentStage === "challenge" ? "challenge" : currentStep.nodes?.[0]?.type === "practice" ? "practice" : currentStep.nodes?.[0]?.type === "code" ? "code" : "lesson") : currentStep.kind}`} aria-label="Slide pembelajaran saat ini" style={panelStyle}>
+        {currentStep.kind === "intro" && (
+          <>
+            {content.introduction?.title && content.introduction.title !== currentStep.title && (
+              <h3>{content.introduction.title}</h3>
+            )}
+            {content.introduction?.analogy && (
+              <p style={{ margin: "8px 0", padding: "10px 14px", borderRadius: 12, background: "var(--v6-color-primary-soft, #fff7ed)", lineHeight: 1.6 }}>
                 <strong>Analogi:</strong> {content.introduction.analogy}
               </p>
             )}
