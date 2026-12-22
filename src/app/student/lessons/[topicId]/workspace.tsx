@@ -819,7 +819,7 @@ export default function LessonWorkspace({
                 <p style={{ margin: 0, lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{content.project.instructions}</p>
               </section>
             )}
-            <aside style={{ padding: 14, borderRadius: 12, background: "var(--v6-color-surface-muted, var(--muted, #f3f4f6))", marginTop: 16 }}>
+            <aside className="lesson-tips-callout">
               <strong>Tips Belajar</strong>
               <p style={{ marginBottom: 0 }}>
                 Kamu boleh membuka kembali tahap yang sudah selesai. Membaca ulang materi tidak mengubah progres atau
