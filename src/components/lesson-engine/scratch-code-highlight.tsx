@@ -37,12 +37,13 @@ function highlightLine(line: string, key: number): ReactNode {
 }
 
 export default function ScratchCodeHighlight({ code }: { code: string }) {
+  const lines = code.split("\n");
   return (
     <>
-      {code.split("\n").map((line, index) => (
+      {lines.map((line, index) => (
         <span className="scratch-code-line" key={index}>
           {highlightLine(line, index)}
-          {index < code.split("\n").length - 1 ? "\n" : ""}
+          {index < lines.length - 1 ? "\n" : ""}
         </span>
       ))}
     </>
