@@ -28,8 +28,10 @@ describe("Scratch code syntax highlighting", () => {
     }
     expect(html).toContain(">ketika bendera hijau diklik</span>");
     expect(html).toContain(">ulangi</span> (4) kali");
-    expect(html).toContain('data-scratch-structure="end"');
-    expect(html).toContain(">katakan</span> [Selesai!] selama (2) detik");
+    expect(html).not.toContain("akhir");
+    expect(html).toContain(">katakan </span>[Selesai!] <span");
+    expect(html).toContain(">selama </span>(2) <span");
+    expect(html).not.toContain("data-scratch-structure");
     expect(html).not.toContain("<svg");
     expect(html).not.toContain("scratch-block-shape");
   });
