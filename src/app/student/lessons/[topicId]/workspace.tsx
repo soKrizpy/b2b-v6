@@ -124,13 +124,24 @@ export default function LessonWorkspace({
       node.type !== "challenge" &&
       !(node.type === "practice" && /^(cek pemahaman|pemeriksaan pemahaman)$/i.test(node.title?.trim() ?? "")),
     );
-    const guidedSteps: LessonStep[] = guidedNodes.map((node, index) => ({
-      id: node.id || `guided-${index}`,
-      stage: isPracticeNode(node) ? "practice" as const : "materials" as const,
-      kind: "node" as const,
-      title: nodeTitle(node, isPracticeNode(node) ? `Praktik ${index + 1}` : `Materi ${index + 1}`),
-      nodes: [node],
-    }));
+    // Keep authored order within each learning stage, but render all Materi
+    // before Praktik so a practice slide can never be reached before Materi is done.
+    const guidedSteps: LessonStep[] = [
+      ...guidedNodes.filter((node) => !isPracticeNode(node)).map((node, index) => ({
+        id: node.id || `materials-${index}`,
+        stage: "materials" as const,
+        kind: "node" as const,
+        title: nodeTitle(node, `Materi ${index + 1}`),
+        nodes: [node],
+      })),
+      ...guidedNodes.filter((node) => isPracticeNode(node)).map((node, index) => ({
+        id: node.id || `practice-${index}`,
+        stage: "practice" as const,
+        kind: "node" as const,
+        title: nodeTitle(node, `Praktik ${index + 1}`),
+        nodes: [node],
+      })),
+    ];
     const steps: LessonStep[] = [
       { id: "brief", stage: "brief", kind: "intro", title: "Ini yang Akan Kamu Buat!", node: briefNode },
       ...(guidedSteps.length
@@ -398,6 +409,24 @@ export default function LessonWorkspace({
     } catch (error) {
       setFeedbackTone("encourage");
       setMessage(error instanceof Error ? error.message : "Sebentar ya, progres belum tersimpan. Yuk coba lagi.");
+    }
+  }
+
+  async function completeCurrentStageAndContinue() {
+    if (busy || (currentStage !== "materials" && currentStage !== "practice")) return;
+    setMessage("");
+    try {
+      await saveStage(currentStage, "completed");
+      const nextIndex = lessonSteps.findIndex(
+        (step, index) => index > stepIndex && step.stage !== currentStage,
+      );
+      if (nextIndex >= 0) setStepIndex(nextIndex);
+      else setStepIndex((index) => Math.min(index + 1, lessonSteps.length - 1));
+      setFeedbackTone("success");
+      setMessage(`${stageLabels[currentStage]} selesai. Yuk lanjut!`);
+    } catch (error) {
+      setFeedbackTone("encourage");
+      setMessage(error instanceof Error ? error.message : "Progres belum tersimpan. Yuk coba lagi.");
     }
   }
 
@@ -1136,6 +1165,11 @@ export default function LessonWorkspace({
             ) : null
           ) : (
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              {(currentStage === "materials" || currentStage === "practice") && !isDone(currentRow) && (
+                <button type="button" style={buttonStyle} disabled={busy} onClick={completeCurrentStageAndContinue}>
+                  Sudah, lanjut →
+                </button>
+              )}
               {currentStage === "challenge" && !isDone(currentRow) && (
                 <button type="button" style={buttonStyle} disabled={busy} onClick={skipChallenge}>
                   Lewati tantangan
