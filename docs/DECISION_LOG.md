@@ -1013,7 +1013,7 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 
 
 ## 2026-12-22 — Student Lesson semantic color map
-- Standardized the color identity for every learning area across all 16 topics: Brief/Materi and code = blue; Praktik = green; Coba Dulu! = warm orange; Cek Pemahaman = purple; Challenge = rose; Refleksi = teal.
-- Light Mode uses restrained pastel tints; Dark Mode uses brighter coordinated accents while preserving the violet-led global palette.
-- Coba Dulu! receives a presentation-only lesson-node--experiment class and keeps its existing Praktik stage, authored content, and progress behavior.
-- Code panels remain neutral/dark for readability. Correct/wrong feedback, primary actions, progress indicators, responsive geometry, and all learning contracts remain unchanged.
+- Final palette: Brief/Materi blue (#2563EB), code indigo (#4F46E5), Praktik green (#16A34A), Coba Dulu! vivid orange (#F97316), Cek Pemahaman purple (#9333EA), Refleksi teal (#0D9488), Challenge rose (#E11D48), and submission blue (#2563EB).
+- Card surfaces now carry a visible 22–26% semantic tint with a strong 7–9px top edge; this replaces the prior barely visible gradient treatment.
+- Dark Mode uses bright corresponding hues on the violet-led base. The code editor remains neutral/dark.
+- Coba Dulu! remains in its existing Praktik workflow; all changes are presentation-only. No authored content, progression, API, database, Auth/MPIN, or student data changes.
