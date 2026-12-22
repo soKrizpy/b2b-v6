@@ -580,8 +580,8 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 
 
 ## 2026-12-22 — Student Lesson semantic color system
-- The Workspace now uses consistent semantic accents across all topics: blue Brief/Materi and code, green Praktik, orange Coba Dulu!, purple Cek Pemahaman, rose Challenge, and teal Refleksi.
-- Dark Mode uses brighter matching accents on the existing violet-led surfaces. The code panel remains neutral/dark.
-- Coba Dulu! is styled as an experiment node without changing its existing Praktik workflow or progress contract.
-- CSS/JSX presentation, focused regression assertion, and documentation only; no curriculum data, API, database, Auth/MPIN, or student progress changes.
-- Verify exact Preview commit with CI and inspect desktop/mobile Lesson Workspace in both Light and Dark modes before acceptance.
+- The earlier subtle color treatment was not visually strong enough. The latest CSS replaces it with distinct tinted card surfaces, high-visibility top edges, and matching icon/kicker colors.
+- Palette: blue Brief/Materi, indigo code, green Praktik, vivid orange Coba Dulu!, purple Cek Pemahaman, teal Refleksi, rose Challenge, blue submission. Dark Mode uses brighter matching variants.
+- Code panels stay neutral/dark. Coba Dulu! remains a presentation-only experiment node inside the existing Praktik workflow.
+- UI/CSS and documentation only; no curriculum data, API, database, Auth/MPIN, or student progress changes.
+- Validate the exact Preview commit and inspect representative slides in desktop/mobile, Light/Dark modes before visual acceptance.
