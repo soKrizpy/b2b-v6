@@ -46,3 +46,11 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - Reuse the shared Lesson Engine framework and approved Student Lesson visual standard. Keep Intermediate topic content distinct from Beginner.
 - No Supabase/database row, module/topic ID, enrollment, assignment, student progress, runtime quiz, Final Boss, schedule, or certificate was created or changed during blueprint preparation.
 - Content authoring and technical/editor/learner validation are the next draft stages. Runtime integration and activation require separate owner approval and the designated development-agent handoff.
+
+
+## 2026-12-22 — Runtime topic mapping and Brief audit
+- Read-only verification confirms module 29 (`Scratch Beginner — 16 Topik`) is active; all 16 topic records are published and have 12 `learningPath` nodes.
+- Student-facing numbering follows `order_index + 1`. The `engine_topic_id` values are stable identifiers, not display sequence numbers: Topics 1–11 map to `scratch-foundation-01`…`-11`; Topics 12–15 map to `-13`…`-16`; Topic 16 retains `scratch-foundation-12`. Preserve this intentional legacy mapping unless a separate data migration is explicitly approved.
+- The first overview node titled `Ini yang Akan Kamu Buat!` is part of Brief content, not a second Materi slide. Its body must remain visible in Brief.
+- Hands-on `Coba Dulu!` nodes belong to Praktik even if their stored type is `lesson`. Explanation and code-demonstration nodes belong to Materi. Topic-authored Refleksi prompts must appear in the one optional Reflection activity after Cek Pemahaman.
+- This audit did not mutate Supabase. Module active status was already correct.
