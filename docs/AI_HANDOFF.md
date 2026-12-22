@@ -207,7 +207,7 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 ## 2026-12-18 — Student lesson flow simplification
 - Preview UI combines each lesson node with its related practice/code nodes in one guided slide. The earlier progressive disclosure for long explanations was removed on 2026-12-20; all lesson explanation paragraphs render inline, with no “Baca penjelasan tambahan” control.
 - Reflection-like learningPath nodes are excluded, leaving one optional Reflection step after Cek Pemahaman.
-- The persisted six-stage progress contract remains unchanged; the combined Materi + Praktik UI completes the existing materials and practice stages using their existing progress endpoint.
+- The persisted six-stage progress contract remains unchanged. The Student Lesson Workspace now presents Materi and Praktik as distinct UI stages and saves each stage independently through the existing progress endpoint. Topics without authored practice nodes retain the existing fallback behavior and do not show an empty Praktik navigation item.
 - UI/test/docs only. No Supabase, schema, API, Auth/MPIN, student data, main, or Production changes.
 
 
