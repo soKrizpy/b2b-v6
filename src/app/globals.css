@@ -8124,14 +8124,7 @@ html[data-theme="dark"] .lesson-node-instructions {
   background: color-mix(in srgb, var(--lesson-node-accent) 20%, var(--v6-color-surface, #1B1530)) !important;
 }
 
-/* Student Lesson — remove nested cards so learning content gets the full slide width. */
-.lesson-slide-mode .lesson-slide-card {
-  padding: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  box-shadow: none !important;
-}
+/* Student Lesson — retain the outer slide card; remove only nested content cards. */
 .lesson-slide-mode .lesson-node {
   min-width: 0;
   padding: 0 !important;
