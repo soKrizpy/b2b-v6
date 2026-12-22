@@ -82,6 +82,13 @@ function nodeTitle(node: Node, fallback: string) {
   return node.title?.trim() || fallback;
 }
 
+function isPracticeNode(node: Node) {
+  if (node.type === "practice") return true;
+  // "Coba Dulu!" is authored as a lesson node in the database, but its
+  // learning objective is a hands-on experiment, so it belongs in Praktik.
+  return node.type === "lesson" && /^(coba dulu!?|praktik(?:\\s|$)|uji coba(?:\\s|$))/i.test(node.title?.trim() ?? "");
+}
+
 export default function LessonWorkspace({
   topic,
   content,
@@ -96,27 +103,36 @@ export default function LessonWorkspace({
   const checkQuestion = getTopicCheckQuestion(topic.order_index);
   const lessonSteps = useMemo<LessonStep[]>(() => {
     const path = Array.isArray(content.learningPath) ? content.learningPath : [];
-    // Reflection-like learning nodes caused a duplicate Reflection before Check.
-    // Reflection is a single optional workflow activity, rendered only after Check.
-    const learningNodes = path.filter((node) =>
-      node.type !== "reflection" && !/refleksi|reflection/i.test(node.title?.trim() ?? ""),
+    const learningNodes = path;
+    // The first authored overview node belongs inside Brief, not on a second
+    // slide with the same "Ini yang Akan Kamu Buat!" heading.
+    const briefNode = learningNodes[0]?.title?.trim().toLowerCase() === "ini yang akan kamu buat!"
+      ? learningNodes[0]
+      : undefined;
+    // Keep authored reflection prompts, but render them in the single optional
+    // Reflection activity after Cek Pemahaman instead of dropping them.
+    const reflectionNodes = learningNodes.filter((node) =>
+      node.type === "reflection" || /refleksi|reflection/i.test(node.title?.trim() ?? ""),
     );
     const challenges = learningNodes.filter((node) => node.type === "challenge");
 
-    // Preserve the authored curriculum sequence: do not heuristically bucket practices or deduplicate code.
+    // Keep the authored order. Classify by learning purpose: explanation and
+    // code demonstrations stay in Materi; hands-on experiments go to Praktik.
     const guidedNodes = learningNodes.filter((node) =>
+      node !== briefNode &&
+      !reflectionNodes.includes(node) &&
       node.type !== "challenge" &&
       !(node.type === "practice" && /^(cek pemahaman|pemeriksaan pemahaman)$/i.test(node.title?.trim() ?? "")),
     );
     const guidedSteps: LessonStep[] = guidedNodes.map((node, index) => ({
       id: node.id || `guided-${index}`,
-      stage: node.type === "practice" ? "practice" as const : "materials" as const,
+      stage: isPracticeNode(node) ? "practice" as const : "materials" as const,
       kind: "node" as const,
-      title: nodeTitle(node, node.type === "practice" ? `Praktik ${index + 1}` : `Materi ${index + 1}`),
+      title: nodeTitle(node, isPracticeNode(node) ? `Praktik ${index + 1}` : `Materi ${index + 1}`),
       nodes: [node],
     }));
     const steps: LessonStep[] = [
-      { id: "brief", stage: "brief", kind: "intro", title: "Ini yang Akan Kamu Buat!" },
+      { id: "brief", stage: "brief", kind: "intro", title: "Ini yang Akan Kamu Buat!", node: briefNode },
       ...(guidedSteps.length
         ? guidedSteps
         : [{
@@ -130,7 +146,7 @@ export default function LessonWorkspace({
             }],
           }]),
       { id: "check", stage: "check", kind: "check", title: "Cek Pemahaman" },
-      { id: "reflection", stage: "reflection", kind: "reflection", title: "Refleksi" },
+      { id: "reflection", stage: "reflection", kind: "reflection", title: "Refleksi", nodes: reflectionNodes },
       ...(challenges.length
         ? challenges.map((node, index) => ({
             id: node.id || `challenge-${index}`,
@@ -722,7 +738,7 @@ export default function LessonWorkspace({
         <p className="mpin-eyebrow" style={{ margin: "14px 0 4px" }}>
           {stageLabels[currentStage].toUpperCase()} · LANGKAH {stageStepIndex + 1} DARI {stageSteps.length}
         </p>
-        <h2 className="lesson-current-step-title">{currentStep.kind === "node" ? (currentStage === "challenge" ? "Misi Tantangan" : (currentStep.nodes?.[0]?.type === "practice" || currentStep.nodes?.[0]?.type === "code") ? "Saatnya Mencoba" : "Kenali Konsepnya") : currentStep.title}</h2>
+        <h2 className="lesson-current-step-title">{currentStep.kind === "node" ? (currentStage === "challenge" ? "Misi Tantangan" : (currentStep.nodes?.[0] && isPracticeNode(currentStep.nodes[0])) ? "Saatnya Mencoba" : "Kenali Konsepnya") : currentStep.title}</h2>
       </section>
 
       <section key={currentStep.id} className={`lesson-stage-panel lesson-slide-card lesson-stage-card lesson-stage-card--${currentStep.kind}`} aria-label="Slide pembelajaran saat ini" style={panelStyle}>
@@ -738,6 +754,11 @@ export default function LessonWorkspace({
               {content.introduction?.description || topic.description ||
                 "Di akhir topik ini, kamu akan menyelesaikan proyek Scratch sesuai tujuan belajar."}
             </p>
+            {currentStep.node?.content && (
+              <p aria-label="Gambaran misi topik" style={{ lineHeight: 1.7, whiteSpace: "pre-wrap" }}>
+                {currentStep.node.content}
+              </p>
+            )}
             <p>
               Kenali misi lewat Brief, pahami konsepnya di Materi, lalu ikuti setiap langkah Praktik secara berurutan.
               Setelah itu, cek pemahamanmu, coba tantangan bonus, dan kirim hasil karyamu.
@@ -875,6 +896,9 @@ export default function LessonWorkspace({
         )}
         {currentStep.kind === "reflection" && (
           <section aria-label="Refleksi siswa" style={{ display: "grid", gap: 16 }}>
+            {(currentStep.nodes ?? []).map((node, index) => (
+              <div key={node.id ?? `reflection-prompt-${index}`}>{renderNode(node)}</div>
+            ))}
             <div>
               <p style={{ margin: "0 0 6px", color: "var(--v6-color-text-muted, #5E6B64)" }}>Ceritakan pengalaman belajarmu. Tidak ada jawaban benar atau salah.</p>
               <p style={{ margin: 0, fontSize: 14 }}>Jawab dengan singkat atau panjang. Kamu boleh melewati bagian ini.</p>
