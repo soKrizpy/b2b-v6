@@ -8277,16 +8277,16 @@ html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-explan
   color: #493713 !important;
 }
 html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout {
-  border-color: #806126 !important;
-  border-left-color: #D6A437 !important;
-  background: #3A2D18 !important;
-  color: #F8E8BE !important;
+  border-color: #655477 !important;
+  border-left-color: #B99AE8 !important;
+  background: #30263F !important;
+  color: #F0EAF8 !important;
 }
 html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout strong {
-  color: #F2C96D !important;
+  color: #DCCAF8 !important;
 }
 html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout p {
-  color: #F8E8BE !important;
+  color: #F0EAF8 !important;
 }
 
 
@@ -8308,10 +8308,10 @@ html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callou
 .lesson-tips-callout strong { display: block; color: #765313 !important; }
 .lesson-tips-callout p { color: #493713 !important; }
 html[data-theme="dark"] .lesson-tips-callout {
-  border-color: #806126 !important;
-  border-left-color: #D6A437 !important;
-  background: #3A2D18 !important;
-  color: #F8E8BE !important;
+  border-color: #655477 !important;
+  border-left-color: #B99AE8 !important;
+  background: #30263F !important;
+  color: #F0EAF8 !important;
 }
-html[data-theme="dark"] .lesson-tips-callout strong { color: #F2C96D !important; }
-html[data-theme="dark"] .lesson-tips-callout p { color: #F8E8BE !important; }
+html[data-theme="dark"] .lesson-tips-callout strong { color: #DCCAF8 !important; }
+html[data-theme="dark"] .lesson-tips-callout p { color: #F0EAF8 !important; }
