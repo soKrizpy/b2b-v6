@@ -481,6 +481,39 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("Kamu boleh meminta bantuan Tutor.");
   });
 
+  it("uses the same Challenge renderer for authored learning-path challenge nodes", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 320, module_id: 29, module_title: "Scratch Beginner", title: "Kebun Kupu-Kupu", description: null, order_index: 4, engine_topic_id: "scratch-beginner-05" },
+      content: {
+        learningPath: [{
+          id: "challenge-node",
+          type: "challenge",
+          title: "Kebun Kupu-Kupu",
+          instructions: "Buat tiga kupu-kupu dengan kecepatan berbeda.",
+          code: "glide to mouse-pointer",
+          xp: 20,
+        }],
+        challenge: [], project: null, estimatedDurationMinutes: 40,
+      },
+      stages: [
+        { stage_key: "brief", status: "completed" },
+        { stage_key: "materials", status: "completed" },
+        { stage_key: "practice", status: "completed" },
+        { stage_key: "check", status: "completed" },
+        { stage_key: "challenge", status: "in_progress" },
+      ],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain('aria-label="Tantangan topik"');
+    expect(html).toContain("lesson-node--challenge");
+    expect(html).toContain("Kebun Kupu-Kupu");
+    expect(html).toContain("Buat tiga kupu-kupu dengan kecepatan berbeda.");
+    expect(html).toContain("+20 XP");
+    expect(html).toContain("glide to mouse-pointer");
+    expect(html).toContain('aria-label="Salin contoh kode tantangan"');
+  });
+
   it("shows the topic-specific project outcome and lets students copy its code example", () => {
     const topic = {
       id: 301, module_id: 29, module_title: "Scratch Beginner", title: "Robot Pengantar Pesan",
