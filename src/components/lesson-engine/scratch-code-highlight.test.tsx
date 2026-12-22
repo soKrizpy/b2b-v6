@@ -55,7 +55,7 @@ describe("Scratch code syntax highlighting", () => {
     }));
     expect(html).toContain("Mulai proyek");
     expect(html).toContain("catatan bebas");
-    expect(html).toContain(">gerak</span>");
+    expect(html).toContain(">gerak </span>");
     expect(html).toContain("scratch-code-value\">5</span>");
     expect(html).toContain("scratch-code-value\">langkah</span>");
     expect(html).toContain("\n");
