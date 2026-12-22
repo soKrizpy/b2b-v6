@@ -597,7 +597,7 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("Kebun Kupu-Kupu");
     expect(html).toContain("Buat tiga kupu-kupu dengan kecepatan berbeda.");
     expect(html).toContain("+20 XP");
-    expect(html).toContain("glide to mouse-pointer");
+    expect(html).toContain("glide</span> to mouse-pointer");
     expect(html).toContain('aria-label="Salin contoh kode tantangan"');
   });
 
