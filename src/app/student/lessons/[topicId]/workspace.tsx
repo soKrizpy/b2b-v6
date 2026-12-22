@@ -585,13 +585,6 @@ export default function LessonWorkspace({
       <Link className="lesson-workspace-back" href="/student/lessons">
         ← Kembali ke Peta Petualangan
       </Link>
-      <header className="lesson-slide-topic-header lesson-topic-hero" style={{ margin: "20px 0 16px" }}>
-        <p className="mpin-eyebrow">{topic.module_title.toUpperCase()} · TOPIK {topic.order_index + 1}</p>
-        <h1 style={{ fontSize: 30, margin: "6px 0" }}>{topic.title}</h1>
-        {topic.description && <p style={{ lineHeight: 1.6, opacity: 0.8 }}>{topic.description}</p>}
-        {content.estimatedDurationMinutes && <small>Estimasi {content.estimatedDurationMinutes} menit</small>}
-      </header>
-
       <section className="lesson-workspace-progress lesson-slide-progress" aria-label="Progres langkah belajar" style={panelStyle}>
         <div style={{ display: "flex", justifyContent: "space-between", gap: 12, alignItems: "center", flexWrap: "wrap" }}>
           <strong>
