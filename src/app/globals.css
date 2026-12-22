@@ -8050,3 +8050,71 @@ html[data-theme="dark"] .lesson-node-instructions {
   border-color: color-mix(in srgb, var(--lesson-node-accent, #93C5FD) 30%, var(--v6-color-border, rgba(196,165,253,.2))) !important;
   background: color-mix(in srgb, var(--lesson-node-accent, #93C5FD) 12%, var(--v6-color-surface, #1B1530)) !important;
 }
+
+
+/* Student lesson semantic colors — high-visibility stage identity.
+   Each slide gets a distinct, readable color family; keep code editor neutral. */
+.lesson-stage-card--lesson,
+.lesson-stage-card--code,
+.lesson-stage-card--practice,
+.lesson-stage-card--experiment,
+.lesson-stage-card--challenge {
+  border-top: 7px solid var(--lesson-slide-accent) !important;
+  border-color: color-mix(in srgb, var(--lesson-slide-accent) 42%, var(--v6-color-border, #dbe4ef)) !important;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--lesson-slide-accent) 16%, var(--v6-color-surface, #fff)),
+    color-mix(in srgb, var(--lesson-slide-accent) 7%, var(--v6-color-surface, #fff)) 58%,
+    var(--v6-color-surface, #fff)) !important;
+}
+.lesson-stage-card--lesson { --lesson-slide-accent: #2875D0; }
+.lesson-stage-card--code { --lesson-slide-accent: #7655C9; }
+.lesson-stage-card--practice { --lesson-slide-accent: #23834D; }
+.lesson-stage-card--experiment { --lesson-slide-accent: #D18A00; }
+.lesson-stage-card--challenge { --lesson-slide-accent: #D94F78; }
+
+.lesson-node {
+  border: 1px solid color-mix(in srgb, var(--lesson-node-accent) 42%, var(--v6-color-border, #dbe4ef)) !important;
+  border-top: 6px solid var(--lesson-node-accent) !important;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--lesson-node-accent) 13%, var(--v6-color-surface, #fff)),
+    color-mix(in srgb, var(--lesson-node-accent) 5%, var(--v6-color-surface, #fff)) 72%) !important;
+}
+.lesson-node--lesson { --lesson-node-accent: #2875D0; --lesson-node-tint: rgba(40,117,208,.13); }
+.lesson-node--practice { --lesson-node-accent: #23834D; --lesson-node-tint: rgba(35,131,77,.13); }
+.lesson-node--experiment { --lesson-node-accent: #D18A00; --lesson-node-tint: rgba(209,138,0,.14); }
+.lesson-node--code { --lesson-node-accent: #7655C9; --lesson-node-tint: rgba(118,85,201,.13); }
+.lesson-node--challenge { --lesson-node-accent: #D94F78; --lesson-node-tint: rgba(217,79,120,.13); }
+.lesson-node-heading .lesson-node-kicker { color: var(--lesson-node-accent) !important; }
+.lesson-node-icon {
+  color: var(--lesson-node-accent) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent) 20%, var(--v6-color-surface, #fff)) !important;
+}
+.lesson-node-instructions {
+  border: 1px solid color-mix(in srgb, var(--lesson-node-accent) 42%, var(--v6-color-border, #dbe4ef)) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent) 12%, var(--v6-color-surface, #fff)) !important;
+}
+
+/* Dark mode uses the same semantic hues with brighter accents on purple surfaces. */
+html[data-theme="dark"] .lesson-stage-card--lesson { --lesson-slide-accent: #75B5FF; }
+html[data-theme="dark"] .lesson-stage-card--code { --lesson-slide-accent: #B9A0FF; }
+html[data-theme="dark"] .lesson-stage-card--practice { --lesson-slide-accent: #75DDA5; }
+html[data-theme="dark"] .lesson-stage-card--experiment { --lesson-slide-accent: #FFD166; }
+html[data-theme="dark"] .lesson-stage-card--challenge { --lesson-slide-accent: #FF91B1; }
+html[data-theme="dark"] .lesson-node--lesson { --lesson-node-accent: #75B5FF; --lesson-node-tint: rgba(117,181,255,.18); }
+html[data-theme="dark"] .lesson-node--practice { --lesson-node-accent: #75DDA5; --lesson-node-tint: rgba(117,221,165,.18); }
+html[data-theme="dark"] .lesson-node--experiment { --lesson-node-accent: #FFD166; --lesson-node-tint: rgba(255,209,102,.18); }
+html[data-theme="dark"] .lesson-node--code { --lesson-node-accent: #B9A0FF; --lesson-node-tint: rgba(185,160,255,.18); }
+html[data-theme="dark"] .lesson-node--challenge { --lesson-node-accent: #FF91B1; --lesson-node-tint: rgba(255,145,177,.18); }
+html[data-theme="dark"] .lesson-node {
+  border-color: color-mix(in srgb, var(--lesson-node-accent) 52%, var(--v6-color-border, rgba(196,165,253,.2))) !important;
+  background: linear-gradient(135deg,
+    color-mix(in srgb, var(--lesson-node-accent) 18%, var(--v6-color-surface, #1B1530)),
+    color-mix(in srgb, var(--lesson-node-accent) 8%, var(--v6-color-surface, #1B1530)) 72%) !important;
+}
+html[data-theme="dark"] .lesson-node-icon {
+  background: color-mix(in srgb, var(--lesson-node-accent) 24%, var(--v6-color-surface, #1B1530)) !important;
+}
+html[data-theme="dark"] .lesson-node-instructions {
+  border-color: color-mix(in srgb, var(--lesson-node-accent) 48%, var(--v6-color-border, rgba(196,165,253,.2))) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent) 17%, var(--v6-color-surface, #1B1530)) !important;
+}
