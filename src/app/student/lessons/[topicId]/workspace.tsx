@@ -755,7 +755,7 @@ export default function LessonWorkspace({
         <h2 className="lesson-current-step-title">{currentStep.kind === "node" ? (currentStage === "challenge" ? "Misi Tantangan" : (currentStep.nodes?.[0] && isPracticeNode(currentStep.nodes[0])) ? "Saatnya Mencoba" : "Kenali Konsepnya") : currentStep.title}</h2>
       </section>
 
-      <section key={currentStep.id} className={`lesson-stage-panel lesson-slide-card lesson-stage-card lesson-stage-card--${currentStep.kind}`} aria-label="Slide pembelajaran saat ini" style={panelStyle}>
+      <section key={currentStep.id} className={`lesson-stage-panel lesson-slide-card lesson-stage-card lesson-stage-card--${currentStep.kind === "node" ? (currentStep.nodes?.[0]?.title?.trim().toLowerCase() === "coba dulu!" || currentStep.nodes?.[0]?.title?.trim().toLowerCase() === "coba dulu" ? "experiment" : currentStage === "challenge" ? "challenge" : currentStep.nodes?.[0]?.type === "practice" ? "practice" : currentStep.nodes?.[0]?.type === "code" ? "code" : "lesson") : currentStep.kind}`} aria-label="Slide pembelajaran saat ini" style={panelStyle}>
         {currentStep.kind === "intro" && (
           <>
             {content.introduction?.title && content.introduction.title !== currentStep.title && (
