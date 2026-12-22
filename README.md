@@ -276,6 +276,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 
 
 ## 2026-12-22 — Student Lesson semantic colors
-- Standardized semantic accents across all 16 Student Lesson topics: blue for Brief/Materi and code examples, green for Praktik, warm orange for Coba Dulu!, purple for Cek Pemahaman, rose for Challenge, and teal for Refleksi.
-- Light Mode uses soft tinted surfaces with readable accents; Dark Mode uses coordinated brighter accents on the existing violet-led surfaces.
-- This is presentation-only. Topic content, stage ordering, navigation, progress, Quiz gates, and all backend/data contracts remain unchanged.
+- Replaced faint card gradients with visibly tinted semantic surfaces: stage cards use a 9px color edge and 26% Light / 24% Dark tint; learning nodes use a 7px edge and 22% tint.
+- Palette: Brief/Materi blue, code indigo, Praktik green, Coba Dulu! vivid orange, Cek Pemahaman purple, Refleksi teal, Challenge rose, and submission blue.
+- Dark Mode uses brighter matching hues on its purple-led base. Code editor surfaces remain neutral/dark.
+- Presentation-only: no lesson content, slide order, navigation, progress, Quiz gates, API, database, Auth/MPIN, or backend behavior changed.
