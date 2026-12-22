@@ -412,24 +412,6 @@ export default function LessonWorkspace({
     }
   }
 
-  async function completeCurrentStageAndContinue() {
-    if (busy || (currentStage !== "materials" && currentStage !== "practice")) return;
-    setMessage("");
-    try {
-      await saveStage(currentStage, "completed");
-      const nextIndex = lessonSteps.findIndex(
-        (step, index) => index > stepIndex && step.stage !== currentStage,
-      );
-      if (nextIndex >= 0) setStepIndex(nextIndex);
-      else setStepIndex((index) => Math.min(index + 1, lessonSteps.length - 1));
-      setFeedbackTone("success");
-      setMessage(`${stageLabels[currentStage]} selesai. Yuk lanjut!`);
-    } catch (error) {
-      setFeedbackTone("encourage");
-      setMessage(error instanceof Error ? error.message : "Progres belum tersimpan. Yuk coba lagi.");
-    }
-  }
-
   async function skipChallenge() {
     try {
       await saveStage("challenge", "skipped");
@@ -1165,11 +1147,6 @@ export default function LessonWorkspace({
             ) : null
           ) : (
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-              {(currentStage === "materials" || currentStage === "practice") && !isDone(currentRow) && (
-                <button type="button" style={buttonStyle} disabled={busy} onClick={completeCurrentStageAndContinue}>
-                  Sudah, lanjut →
-                </button>
-              )}
               {currentStage === "challenge" && !isDone(currentRow) && (
                 <button type="button" style={buttonStyle} disabled={busy} onClick={skipChallenge}>
                   Lewati tantangan
