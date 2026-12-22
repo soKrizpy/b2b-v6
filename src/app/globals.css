@@ -7961,3 +7961,30 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
     transition:none !important;
   }
 }
+
+
+/* Lesson Workspace — challenge node uses the same content renderer as guided nodes. */
+.lesson-node--challenge .lesson-node-xp {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #16a34a 14%, var(--v6-color-surface, #fff));
+  color: var(--v6-color-success-text, #166534);
+  font-size: 12px;
+  font-weight: 800;
+}
+.lesson-node-challenge-hint {
+  margin: 14px 0 0;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--lesson-node-accent, #a16207) 8%, var(--v6-color-surface, #fff));
+  color: var(--v6-color-text-muted, #64748b);
+  font-size: 13px;
+  line-height: 1.6;
+}
+html[data-theme="dark"] .lesson-node--challenge .lesson-node-xp {
+  background: rgba(74, 222, 128, .14);
+  color: #86efac;
+}
