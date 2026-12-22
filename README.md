@@ -286,3 +286,9 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Student Lesson Workspace tidak lagi menampilkan panel **Petunjuk Brief** yang memuat instruksi proyek panjang.
 - Hasil misi (judul dan deskripsi) tetap tampil. Data instruksi proyek, referensi, materi, node praktik, dan instruksi tantangan tidak diubah.
 - Perubahan berada pada renderer bersama, sehingga berlaku konsisten untuk semua topik yang menggunakan Lesson Workspace, tanpa perubahan database atau isi kurikulum.
+
+
+## 2026-12-22 — Scratch syntax highlighting
+- Student Lesson Workspace dan pratinjau topik Admin/Tutor memakai satu renderer ringan untuk memberi warna pada nama perintah Scratch berdasarkan kategori aslinya.
+- Warna kategori tetap sama pada Light/Dark Mode; parameter, angka, dan teks lain tetap netral. Bentuk kode, font, latar, salin kode, dan susunan baris tidak diubah.
+- Implementasi memakai pencocokan regex per baris dan CSS statis; tidak menambah dependency, JavaScript highlighter, request, atau proses database.
