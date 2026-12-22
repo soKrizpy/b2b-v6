@@ -8181,3 +8181,25 @@ html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node--chall
   background: color-mix(in srgb, var(--v6-color-surface, #1B1530) 88%, #8B5CF6 12%) !important;
   color: var(--v6-color-text-muted, #b7aacd) !important;
 }
+
+
+/* Dark Lesson slides: remove colored fills from all nested content surfaces.
+   The outer slide card remains purple; inner content uses transparent surfaces. */
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card :is(
+  .lesson-node-instructions,
+  .lesson-node-challenge-hint,
+  .lesson-node-xp,
+  .lesson-node-icon,
+  .lesson-code-wrap,
+  .lesson-code-wrap small,
+  .lesson-code-wrap pre
+) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-instructions {
+  border-color: var(--v6-color-border, #4b3b68) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-icon {
+  border-color: transparent !important;
+}
