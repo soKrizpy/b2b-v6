@@ -8348,3 +8348,33 @@ html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .le
 .lesson-code-wrap .scratch-code-command--variables { color: #FF8C1A !important; }
 .lesson-code-wrap .scratch-code-command--my-blocks { color: #FF6680 !important; }
 .lesson-code-wrap .scratch-code-command--pen { color: #0FBD8C !important; }
+
+
+/* Context labels are metadata, separate from the Scratch code itself. */
+.lesson-code-wrap .scratch-code-context {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 5px;
+  padding: 4px 9px;
+  border: 1px solid var(--border, #64748b);
+  border-radius: 6px;
+  background: var(--surface-subtle, rgba(127, 127, 127, .12));
+  color: var(--foreground, inherit);
+  font-family: inherit;
+  font-size: .82em;
+  line-height: 1.4;
+  vertical-align: middle;
+}
+.lesson-code-wrap .scratch-code-context-type {
+  color: var(--text-muted, #64748b);
+  font-size: .78em;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.lesson-code-wrap .scratch-code-context-name { font-weight: 700; }
+.lesson-code-wrap .scratch-code-structure {
+  color: var(--text-muted, #94a3b8) !important;
+  font-style: italic;
+}
