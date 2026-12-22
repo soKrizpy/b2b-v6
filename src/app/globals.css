@@ -8316,3 +8316,19 @@ html[data-theme="dark"] .lesson-tips-callout {
 }
 html[data-theme="dark"] .lesson-tips-callout strong { color: #765313 !important; }
 html[data-theme="dark"] .lesson-tips-callout p { color: #493713 !important; }
+
+/* Final high-specificity override: Tips Belajar must match the Light palette in Dark Mode too. */
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout {
+  background: #FFF1C2 !important;
+  background-color: #FFF1C2 !important;
+  background-image: none !important;
+  border: 1px solid #E2B94F !important;
+  border-left: 4px solid #C99522 !important;
+  color: #493713 !important;
+}
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout strong {
+  color: #765313 !important;
+}
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout p {
+  color: #493713 !important;
+}
