@@ -8136,3 +8136,12 @@ html[data-theme="dark"] .lesson-node-instructions {
 .lesson-slide-mode .lesson-node-icon {
   border: 0 !important;
 }
+
+
+/* Student Lesson — mode-based slide card surfaces: blue in Light, purple in Dark. */
+.lesson-workspace .lesson-stage-card {
+  background: color-mix(in srgb, #3B82F6 19%, var(--v6-color-surface, #FFFFFF)) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card {
+  background: color-mix(in srgb, #8B5CF6 25%, var(--v6-color-surface, #1B1530)) !important;
+}
