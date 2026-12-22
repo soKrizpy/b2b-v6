@@ -264,3 +264,11 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Label aktif menggunakan token `--palette-primary-text` untuk menjaga kontras. Focus keyboard tetap memakai outline primary; logout tetap danger red.
 - Aturan tablet yang sebelumnya menghidupkan kembali deskripsi dihapus. Aturan navbar bawah pada lebar <=760px dan perilaku collapse desktop tidak diubah.
 - CSS-only pada `src/app/globals.css`; tidak mengubah route, role, permission, logout action, data, backend, Auth/MPIN, atau Supabase.
+
+
+## 2026-12-22 — Scratch Beginner lesson audit
+- The 16 runtime topics remain in database order (topic IDs 146–156, 190–193, 157; `order_index` 0–15), all published, with 12 authored learning nodes each.
+- Student Workspace folds the first `Ini yang Akan Kamu Buat!` node into the existing Brief and keeps its topic-specific content; it no longer renders a second overview slide or repeated Brief heading.
+- Hands-on `Coba Dulu!` nodes are routed to Praktik even where the stored type is `lesson`. Explanation and code-demonstration nodes remain in Materi. Topic-specific Refleksi nodes are displayed inside the single optional Reflection activity rather than discarded.
+- Stable `engine_topic_id` values are not required to be numerically sequential: Topic 16 retains `scratch-foundation-12`, while Topics 12–15 use IDs 13–16. Display order remains `order_index + 1`; do not renumber stable IDs to match display order.
+- Read-only status check confirms module 29 is active and all 16 topics are published. No Supabase rows, quiz keys, student progress, or module status were changed.
