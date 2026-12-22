@@ -8288,3 +8288,30 @@ html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callou
 html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout p {
   color: #F8E8BE !important;
 }
+
+
+/* Reliable direct styling for the Brief's Tips Belajar callout. */
+.lesson-tips-callout {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 16px 0 0 !important;
+  padding: 14px 16px !important;
+  border: 1px solid #E2B94F !important;
+  border-left: 4px solid #C99522 !important;
+  border-radius: 12px !important;
+  background: #FFF1C2 !important;
+  color: #493713 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.lesson-tips-callout strong { display: block; color: #765313 !important; }
+.lesson-tips-callout p { color: #493713 !important; }
+html[data-theme="dark"] .lesson-tips-callout {
+  border-color: #806126 !important;
+  border-left-color: #D6A437 !important;
+  background: #3A2D18 !important;
+  color: #F8E8BE !important;
+}
+html[data-theme="dark"] .lesson-tips-callout strong { color: #F2C96D !important; }
+html[data-theme="dark"] .lesson-tips-callout p { color: #F8E8BE !important; }
