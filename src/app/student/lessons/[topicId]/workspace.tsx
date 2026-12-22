@@ -1160,9 +1160,6 @@ export default function LessonWorkspace({
           )}
         </div>
       </section>
-      <p className="lesson-workspace-quiz-note">
-        Kuis formal hanya tersedia setelah tugas dikirim dan Tutor mengirim laporan sesi.
-      </p>
     </main>
   );
 }
