@@ -604,3 +604,8 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Scratch command highlighting recognizes the full green-flag event phrase and additional command forms while keeping parameters and values neutral.
 - Structural closing markers such as "akhir" are shown as muted syntax, not mistaken for a Scratch category.
 - Sprite/Objek/Karakter labels are rendered as separate context chips, visually distinct from executable code. Existing code layout and copy behavior remain unchanged.
+
+
+## 2026-12-22 — Scratch suffix highlighting and hidden editor markers
+- Syntax highlighting colors command words across the full line, including modifiers after bracketed or parenthesized inputs. Input values remain neutral.
+- The editor-only closing marker "akhir" is omitted from the student-facing code preview to avoid confusion; line breaks and copied source remain unchanged.
