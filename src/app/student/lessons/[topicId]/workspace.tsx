@@ -64,11 +64,11 @@ type LessonStep = {
 };
 
 const stageOrder: StageKey[] = ["brief", "materials", "practice", "check", "challenge", "submission"];
-const displayOrder: DisplayStageKey[] = ["brief", "materials", "check", "reflection", "challenge", "submission"];
+const displayOrder: DisplayStageKey[] = ["brief", "materials", "practice", "check", "reflection", "challenge", "submission"];
 const stageLabels: Record<DisplayStageKey, string> = {
   brief: "Brief",
-  materials: "Materi + Praktik",
-  practice: "Latihan",
+  materials: "Materi",
+  practice: "Praktik",
   check: "Cek Pemahaman",
   reflection: "Refleksi",
   challenge: "Tantangan",
@@ -111,7 +111,7 @@ export default function LessonWorkspace({
     );
     const guidedSteps: LessonStep[] = guidedNodes.map((node, index) => ({
       id: node.id || `guided-${index}`,
-      stage: "materials" as const,
+      stage: node.type === "practice" ? "practice" as const : "materials" as const,
       kind: "node" as const,
       title: nodeTitle(node, node.type === "practice" ? `Praktik ${index + 1}` : `Materi ${index + 1}`),
       nodes: [node],
@@ -144,17 +144,25 @@ export default function LessonWorkspace({
           ? (content.challenge ?? []).map((challenge, index) => ({
               id: `legacy-challenge-${index}`,
               stage: "challenge" as const,
-              kind: "challenge" as const,
+              kind: "node" as const,
               title: challenge.title || `Tantangan ${index + 1}`,
-              challenge,
+              node: {
+                type: "challenge",
+                title: challenge.title || `Tantangan ${index + 1}`,
+                instructions: challenge.instructions,
+                code: challenge.code,
+                xp: challenge.xp,
+              },
             }))
           : [
               {
                 id: "challenge-optional",
                 stage: "challenge" as const,
-                kind: "challenge" as const,
+                kind: "node" as const,
                 title: "Tantangan Opsional",
-                challenge: {
+                node: {
+                  type: "challenge",
+                  title: "Tantangan Opsional",
                   instructions:
                     "Coba tambahkan satu ide kreatif pada proyekmu. Kamu boleh melewati tantangan ini dan langsung mengirim tugas utama.",
                 },
@@ -170,7 +178,7 @@ export default function LessonWorkspace({
     stageOrder.find((key) => !isDone(initialStages.find((row) => row.stage_key === key))) ?? "submission";
   const shouldOfferReflection = isDone(initialStages.find((row) => row.stage_key === "check"))
     && !initialStages.some((row) => row.stage_key === "challenge");
-  const firstDisplayStage = firstIncompleteStage === "practice" ? "materials" : firstIncompleteStage;
+  const firstDisplayStage = firstIncompleteStage;
   const firstIndex = Math.max(
     0,
     lessonSteps.findIndex((step) => step.stage === (shouldOfferReflection ? "reflection" : firstDisplayStage)),
@@ -237,6 +245,8 @@ export default function LessonWorkspace({
   );
   const currentStep = lessonSteps[Math.min(stepIndex, lessonSteps.length - 1)];
   const currentStage = currentStep.stage;
+  const hasPracticeSteps = lessonSteps.some((step) => step.stage === "practice");
+  const visibleDisplayOrder = displayOrder.filter((key) => key !== "practice" || hasPracticeSteps);
   const stageSteps = lessonSteps.filter((step) => step.stage === currentStage);
   const stageStepIndex = stageSteps.findIndex((step) => step.id === currentStep.id);
   const currentRow = currentStage === "reflection" ? undefined : completed.find((row) => row.stage_key === currentStage);
@@ -343,7 +353,7 @@ export default function LessonWorkspace({
           await saveStage(currentStage, "completed", [selected]);
         } else if (currentStage === "materials") {
           await saveStage("materials", "completed");
-          await saveStage("practice", "completed");
+          if (!hasPracticeSteps) await saveStage("practice", "completed");
         } else {
           await saveStage(currentStage, "completed");
         }
@@ -470,7 +480,7 @@ export default function LessonWorkspace({
       challenge: { icon: "🚀", label: "MISI TANTANGAN" },
     }[nodeKind];
     return (
-      <article className={`lesson-node lesson-node--${nodeKind}`} key={node.id ?? node.title}>
+      <article className={`lesson-node lesson-node--${nodeKind}`} key={node.id ?? node.title} aria-label={nodeKind === "challenge" ? "Tantangan topik" : undefined}>
         <header className="lesson-node-header">
           <span className="lesson-node-icon" aria-hidden="true">{nodeVisual.icon}</span>
           <div className="lesson-node-heading">
@@ -478,6 +488,7 @@ export default function LessonWorkspace({
               {/tips|variasi|eksplorasi/i.test(node.title ?? "") ? "TIPS & VARIASI" : /kode lengkap|program lengkap/i.test(node.title ?? "") ? "KODE LENGKAP" : nodeVisual.label}
             </p>
             <h3>{node.title || "Langkah Pembelajaran"}</h3>
+            {nodeKind === "challenge" && node.xp ? <span className="lesson-node-xp">+{node.xp} XP</span> : null}
           </div>
         </header>
         <div className="lesson-node-body">
@@ -511,7 +522,7 @@ export default function LessonWorkspace({
                     }
                   }}
                   className="lesson-code-copy"
-                  aria-label={`Salin kode untuk ${node.title || "langkah ini"}`}
+                  aria-label={nodeKind === "challenge" ? "Salin contoh kode tantangan" : `Salin kode untuk ${node.title || "langkah ini"}`}
                 >
                   <span aria-hidden="true">📋</span> Salin kode
                 </button>
@@ -579,7 +590,7 @@ export default function LessonWorkspace({
         </div>
 
         <small style={{ display: "block", marginTop: 10, lineHeight: 1.5, opacity: 0.75 }}>
-          Materi dan praktik digabung agar kamu bisa langsung mencoba. Refleksi hanya muncul sekali setelah Cek Pemahaman.
+          Materi dan Praktik dipelajari pada tahap terpisah. Refleksi hanya muncul sekali setelah Cek Pemahaman.
         </small>
 
         <nav
@@ -595,12 +606,12 @@ export default function LessonWorkspace({
             scrollbarWidth: "thin",
           }}
         >
-          {displayOrder.map((key, idx) => {
+          {visibleDisplayOrder.map((key, idx) => {
             const row = key === "reflection" ? undefined : completed.find((item) => item.stage_key === key);
             const reflectionDone = [reflectionAnswers.learnedToday, reflectionAnswers.favoritePart, reflectionAnswers.difficultPart].some((answer) => answer.trim().length > 0);
             const done = key === "reflection" ? reflectionDone : isDone(row);
             const isCurrent = key === currentStage;
-            const persistedStagesBefore = stageOrder.filter((stage) => displayOrder.indexOf(stage) < idx);
+            const persistedStagesBefore = stageOrder.filter((stage) => visibleDisplayOrder.indexOf(stage) < idx);
             const prevStagesDone = persistedStagesBefore.every((prevKey) => isDone(completed.find((item) => item.stage_key === prevKey)));
             const canJump = key === "reflection" ? prevStagesDone : done || isCurrent || prevStagesDone;
             const targetStep = lessonSteps.findIndex((step) => step.stage === key);
@@ -677,7 +688,7 @@ export default function LessonWorkspace({
                       : done ? "✓ Selesai" : isCurrent ? "● Misi aktif" : "🔒 Terkunci"}
                   </small>
                 </button>
-                {idx < displayOrder.length - 1 && (
+                {idx < visibleDisplayOrder.length - 1 && (
                   <span
                     aria-hidden="true"
                     style={{
