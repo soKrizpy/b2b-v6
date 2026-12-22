@@ -7985,6 +7985,6 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
   line-height: 1.6;
 }
 html[data-theme="dark"] .lesson-node--challenge .lesson-node-xp {
-  background: rgba(74, 222, 128, .14);
-  color: #86efac;
+  background: rgba(167, 139, 250, .16);
+  color: #D8C2FF;
 }
