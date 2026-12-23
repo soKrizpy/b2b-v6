@@ -270,6 +270,29 @@ describe("Fase 3 student learning flow", () => {
     expect(bossExhausted).toContain("Luar biasa!");
   });
 
+  it("hides long project instructions from the Brief for every topic while keeping the mission outcome", () => {
+    const longInstructions = "Fitur wajib: sprite mengganti kostum empat kali memakai ulangi (4) dan kostum berikutnya; ada tunggu di setiap langkah.";
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 28, module_id: 29, module_title: "Scratch Beginner", title: "Kucing Berjalan", description: "Topik 1", order_index: 0, engine_topic_id: "beginner-scratch-01" },
+      content: {
+        learningPath: [],
+        challenge: [],
+        project: { title: "Animasi Kostum", description: "Buat animasi sederhana.", instructions: longInstructions },
+        estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "in_progress" }],
+      submission: null,
+      projectHistory: [],
+      quizUnlocked: false,
+    }));
+
+    expect(html).not.toContain("PETUNJUK BRIEF");
+    expect(html).not.toContain(longInstructions);
+    expect(html).toContain("HASIL MISI TOPIK INI");
+    expect(html).toContain("Animasi Kostum");
+    expect(html).toContain("Buat animasi sederhana.");
+  });
+
   it("renders all 6 workspace stages with completion status and next-step guidance", () => {
     const html = renderToStaticMarkup(
       createElement(LessonWorkspace, {
@@ -284,13 +307,14 @@ describe("Fase 3 student learning flow", () => {
         quizUnlocked: false,
       }),
     );
-    expect(html).toContain("TOPIK 1");
+    expect(html).not.toContain("TOPIK 1");
     expect(html).toContain("Tahap workflow selesai: 1/6 (17%)");
     expect(html).toContain("Progres tahap workflow");
     expect(html).toContain('aria-label="Jalur misi belajar"');
     expect(html).toContain('aria-label="Brief: Selesai"');
-    expect(html).toContain('aria-label="Materi + Praktik: Misi aktif"');
-    expect(html).not.toContain('aria-label="Latihan: Terkunci"');
+    expect(html).toContain('aria-label="Materi: Misi aktif"');
+    expect(html).not.toContain('aria-label="Praktik: Terkunci"');
+    expect(html).not.toContain("Materi + Praktik");
     expect(html).toContain('aria-label="Cek: Terkunci"');
     expect(html).toContain('aria-label="Refleksi: Opsional"');
     expect(html).toContain('aria-label="Tantangan: Terkunci"');
@@ -330,11 +354,129 @@ describe("Fase 3 student learning flow", () => {
     expect(html).not.toContain("Contoh Blok");
     expect(html).toContain("Posisi langkah 2 dari 8");
     expect(html).toContain("Penjelasan tambahan yang tidak harus langsung dibaca.");
+    expect(html).toContain('aria-label="Materi: Misi aktif"');
+    expect(html).toContain('aria-label="Praktik: Terkunci"');
     expect(html).not.toContain("Baca penjelasan tambahan");
     expect(html).not.toContain("<details");
     expect(html).not.toContain("Refleksi Sebelum Cek");
     expect(html).not.toContain("Konten refleksi lama tidak boleh muncul.");
     expect(html.match(/aria-label="Refleksi: Opsional"/g) ?? []).toHaveLength(1);
+  });
+
+  it("keeps practice accessible when a topic has no authored materials node", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 319, module_id: 29, module_title: "Scratch Beginner", title: "Gerak Sprite", description: null, order_index: 2, engine_topic_id: "scratch-beginner-03" },
+      content: {
+        learningPath: [{ id: "practice-only", type: "practice", title: "Coba Gerakkan Sprite", content: "Tarik blok gerak lalu jalankan." }],
+        challenge: [], project: null, estimatedDurationMinutes: 30,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }, { stage_key: "materials", status: "in_progress" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain('aria-label="Praktik: Misi aktif"');
+    expect(html).not.toContain('aria-label="Materi: Terkunci"');
+    expect(html).toContain("Coba Gerakkan Sprite");
+    expect(html).toContain("Posisi langkah 2 dari 6");
+  });
+
+  it("folds the first authored overview into Brief instead of showing a duplicate slide", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 146, module_id: 29, module_title: "Scratch Beginner", title: "Mengenal Scratch", description: "Deskripsi topik", order_index: 0, engine_topic_id: "scratch-foundation-01" },
+      content: {
+        learningPath: [
+          { id: "node-01", type: "lesson", title: "Ini yang Akan Kamu Buat!", content: "Dua tokoh akan menyapa saat bendera hijau diklik." },
+          { id: "node-02", type: "lesson", title: "Mengenal Area Kerja", content: "Panggung dan sprite." },
+        ],
+        challenge: [], project: { title: "Kartu Perkenalan", description: "Dua tokoh menyapa." }, estimatedDurationMinutes: 45,
+      },
+      stages: [], submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain("Dua tokoh akan menyapa saat bendera hijau diklik.");
+    expect(html.match(/Ini yang Akan Kamu Buat!/g) ?? []).toHaveLength(1);
+    expect(html).toContain('aria-label="Materi: Terkunci"');
+    expect(html).not.toContain("Mengenal Area Kerja");
+  });
+
+  it("classifies hands-on Coba Dulu lesson nodes as Praktik", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 146, module_id: 29, module_title: "Scratch Beginner", title: "Mengenal Scratch", description: null, order_index: 0, engine_topic_id: "scratch-foundation-01" },
+      content: {
+        learningPath: [
+          { id: "overview", type: "lesson", title: "Ini yang Akan Kamu Buat!", content: "Buat dua tokoh." },
+          { id: "try", type: "lesson", title: "Coba Dulu!", content: "Jalankan satu blok untuk melihat hasilnya." },
+        ],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }, { stage_key: "materials", status: "completed" }, { stage_key: "practice", status: "in_progress" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain('aria-label="Praktik: Misi aktif"');
+    expect(html).toContain("lesson-node--experiment");
+    expect(html).toContain("COBA DULU");
+    expect(html).toContain("Coba Dulu!");
+    expect(html).toContain("Jalankan satu blok untuk melihat hasilnya.");
+  });
+
+  it("preserves each topic's authored reflection prompt inside the optional Reflection stage", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 146, module_id: 29, module_title: "Scratch Beginner", title: "Mengenal Scratch", description: null, order_index: 0, engine_topic_id: "scratch-foundation-01" },
+      content: {
+        learningPath: [
+          { id: "overview", type: "lesson", title: "Ini yang Akan Kamu Buat!", content: "Buat dua tokoh." },
+          { id: "reflection", type: "practice", title: "Refleksi", content: "Apa fungsi bendera hijau? Apa beda katakan dan katakan selama dua detik?" },
+        ],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [
+        { stage_key: "brief", status: "completed" },
+        { stage_key: "materials", status: "completed" },
+        { stage_key: "practice", status: "completed" },
+        { stage_key: "check", status: "completed" },
+      ],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain("Apa fungsi bendera hijau?");
+    expect(html).toContain("Apa hal baru yang kamu pelajari hari ini?");
+    expect(html.match(/aria-label="Refleksi siswa"/g) ?? []).toHaveLength(1);
+  });
+
+  it("renders Scratch-style blocks only for Scratch Beginner topic 1", () => {
+    const renderTopic = (orderIndex: number) => renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: {
+        id: orderIndex === 0 ? 146 : 147,
+        module_id: 29,
+        module_title: "Scratch Beginner",
+        title: orderIndex === 0 ? "Mengenal Scratch" : "Topik berikutnya",
+        description: null,
+        order_index: orderIndex,
+        engine_topic_id: orderIndex === 0 ? "scratch-foundation-01" : "scratch-foundation-02",
+      },
+      content: {
+        learningPath: [
+          { id: "overview", type: "lesson", title: "Ini yang Akan Kamu Buat!", content: "Dua tokoh akan menyapa." },
+          { id: "blocks", type: "lesson", title: "Susun Blok", content: "Coba susun blok berikut.", code: "Sprite Kucing:\\nketika bendera hijau diklik\\ngerak 10 langkah\\nkatakan [Halo!] selama (2) detik" },
+        ],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }, { stage_key: "materials", status: "in_progress" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    const topicOne = renderTopic(0);
+    expect(topicOne).toContain("scratch-block-preview");
+    expect(topicOne).toContain("scratch-block--event");
+    expect(topicOne).toContain("scratch-block--motion");
+    expect(topicOne).toContain("scratch-block--looks");
+    expect(topicOne).toContain("scratch-block-label");
+    expect(topicOne).not.toContain("<pre>");
+
+    const topicTwo = renderTopic(1);
+    expect(topicTwo).toContain("<pre>");
+    expect(topicTwo).not.toContain("scratch-block-preview");
   });
 
   it("renders code examples for lesson and practice nodes, not only code-type nodes", () => {
@@ -450,6 +592,8 @@ describe("Fase 3 student learning flow", () => {
     );
     expect(html).toContain('aria-label="Tantangan topik"');
     expect(html).toContain("MISI BONUS");
+    expect(html).toContain("lesson-node--challenge");
+    expect(html).toContain("Kamu boleh meminta bantuan Tutor.");
     expect(html).toContain("Pesan Rahasia");
     expect(html).toContain("Tambahkan pesan kedua yang hanya muncul setelah menerima broadcast.");
     expect(html).toContain("+15 XP");
@@ -457,6 +601,39 @@ describe("Fase 3 student learning flow", () => {
     expect(html).toContain("broadcast [pesan kedua]");
     expect(html).toContain("aria-label=\"Salin contoh kode tantangan\"");
     expect(html).toContain("Kamu boleh meminta bantuan Tutor.");
+  });
+
+  it("uses the same Challenge renderer for authored learning-path challenge nodes", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 320, module_id: 29, module_title: "Scratch Beginner", title: "Kebun Kupu-Kupu", description: null, order_index: 4, engine_topic_id: "scratch-beginner-05" },
+      content: {
+        learningPath: [{
+          id: "challenge-node",
+          type: "challenge",
+          title: "Kebun Kupu-Kupu",
+          instructions: "Buat tiga kupu-kupu dengan kecepatan berbeda.",
+          code: "glide to mouse-pointer",
+          xp: 20,
+        }],
+        challenge: [], project: null, estimatedDurationMinutes: 40,
+      },
+      stages: [
+        { stage_key: "brief", status: "completed" },
+        { stage_key: "materials", status: "completed" },
+        { stage_key: "practice", status: "completed" },
+        { stage_key: "check", status: "completed" },
+        { stage_key: "challenge", status: "in_progress" },
+      ],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain('aria-label="Tantangan topik"');
+    expect(html).toContain("lesson-node--challenge");
+    expect(html).toContain("Kebun Kupu-Kupu");
+    expect(html).toContain("Buat tiga kupu-kupu dengan kecepatan berbeda.");
+    expect(html).toContain("+20 XP");
+    expect(html).toContain("glide to mouse-pointer");
+    expect(html).toContain('aria-label="Salin contoh kode tantangan"');
   });
 
   it("shows the topic-specific project outcome and lets students copy its code example", () => {
@@ -496,7 +673,7 @@ describe("Fase 3 student learning flow", () => {
     expect(codeHtml).toContain("broadcast");
   });
 
-  it("renders one-based topic numbers for the first and last Scratch Beginner topics", () => {
+  it("keeps the redundant topic-number hero out of the student workspace", () => {
     const renderTopicNumber = (orderIndex: number) =>
       renderToStaticMarkup(
         createElement(LessonWorkspace, {
@@ -517,8 +694,8 @@ describe("Fase 3 student learning flow", () => {
         }),
       );
 
-    expect(renderTopicNumber(0)).toContain("TOPIK 1");
-    expect(renderTopicNumber(15)).toContain("TOPIK 16");
+    expect(renderTopicNumber(0)).not.toContain("TOPIK 1");
+    expect(renderTopicNumber(15)).not.toContain("TOPIK 16");
   });
 
   it("reports completed workflow stages independently from the current slide position", () => {
@@ -572,6 +749,25 @@ describe("Fase 3 student learning flow", () => {
       href: "/student/lessons/final-boss",
       actionLabel: "Buka Final Boss",
     });
+  });
+
+  it("keeps Praktik locked until the Materi stage is completed", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 151, module_id: 29, module_title: "Scratch Beginner", title: "Sensing dan Kondisi if/else", description: null, order_index: 5, engine_topic_id: "scratch-foundation-06" },
+      content: {
+        learningPath: [
+          { id: "materi-1", type: "lesson", title: "Kenali Sensing", content: "Materi pengenalan." },
+          { id: "praktik-1", type: "practice", title: "Coba Deteksi Sentuhan", content: "Uji sentuhan." },
+        ],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain('aria-label="Materi: Misi aktif"');
+    expect(html).toContain('aria-label="Praktik: Terkunci"');
+    expect(html).toContain("Tahap 2 dari 6");
   });
 
   it("renders accessible loading skeletons", () => {

@@ -119,7 +119,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 
 
 ## UI/UX polish — 2026-12-18
-- Student Experience includes the Student Dashboard, 16-topic Quest Map, reference-led Lesson Workspace, separate optional Reflection, and topic-specific bonus challenges. Preserve the six-stage progress contract and all existing server-owned access/progress rules.
+- Student Experience includes the Student Dashboard, 16-topic Quest Map, reference-led Lesson Workspace with distinct Materi and Praktik stages, separate optional Reflection, and topic-specific bonus challenges. Preserve the six-stage persisted progress contract and all existing server-owned access/progress rules.
 - Operational Experience includes Parent Hub, Tutor Workspace, and Admin operations workspace. Keep the compact mobile header consistent across roles: Bits2Bytes wordmark at left, then the learning tagline and Light/Dark control at right.
 - Responsive role screenshots and authenticated workflow assertions are part of the Preview quality gate; see `docs/v6/TESTING_AND_E2E_POLICY.md`.
 
@@ -264,3 +264,47 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Label aktif menggunakan token `--palette-primary-text` untuk menjaga kontras. Focus keyboard tetap memakai outline primary; logout tetap danger red.
 - Aturan tablet yang sebelumnya menghidupkan kembali deskripsi dihapus. Aturan navbar bawah pada lebar <=760px dan perilaku collapse desktop tidak diubah.
 - CSS-only pada `src/app/globals.css`; tidak mengubah route, role, permission, logout action, data, backend, Auth/MPIN, atau Supabase.
+
+
+## 2026-12-22 — Scratch Beginner lesson audit
+- The 16 runtime topics remain in database order (topic IDs 146–156, 190–193, 157; `order_index` 0–15), all published, with 12 authored learning nodes each.
+- Student Workspace folds the first `Ini yang Akan Kamu Buat!` node into the existing Brief and keeps its topic-specific content; it no longer renders a second overview slide or repeated Brief heading.
+- Hands-on `Coba Dulu!` nodes are routed to Praktik even where the stored type is `lesson`. Explanation and code-demonstration nodes remain in Materi. Topic-specific Refleksi nodes are displayed inside the single optional Reflection activity rather than discarded.
+- Stable `engine_topic_id` values are not required to be numerically sequential: Topic 16 retains `scratch-foundation-12`, while Topics 12–15 use IDs 13–16. Display order remains `order_index + 1`; do not renumber stable IDs to match display order.
+- Read-only status check confirms module 29 is active and all 16 topics are published. No Supabase rows, quiz keys, student progress, or module status were changed.
+- Read-only node audit found 13 `Coba Dulu!` nodes stored as `type: lesson`; the shared Workspace classifies these by learning purpose as Praktik without changing database records. There are 123 non-empty instructional code examples across 192 nodes; all 16 topics have a named project brief and challenge instructions, with starter code on 14 challenges. The design-only Topic 12 and playtesting Topic 15 intentionally do not use Scratch challenge code.
+
+
+## 2026-12-22 — Student Lesson semantic colors
+- Replaced faint card gradients with visibly tinted semantic surfaces: stage cards use a 9px color edge and 26% Light / 24% Dark tint; learning nodes use a 7px edge and 22% tint.
+- Palette: Brief/Materi blue, code indigo, Praktik green, Coba Dulu! vivid orange, Cek Pemahaman purple, Refleksi teal, Challenge rose, and submission blue.
+- Dark Mode uses brighter matching hues on its purple-led base. Code editor surfaces remain neutral/dark.
+- Presentation-only: no lesson content, slide order, navigation, progress, Quiz gates, API, database, Auth/MPIN, or backend behavior changed.
+
+
+## 2026-12-22 — Brief lesson dibuat lebih ringkas
+- Student Lesson Workspace tidak lagi menampilkan panel **Petunjuk Brief** yang memuat instruksi proyek panjang.
+- Hasil misi (judul dan deskripsi) tetap tampil. Data instruksi proyek, referensi, materi, node praktik, dan instruksi tantangan tidak diubah.
+- Perubahan berada pada renderer bersama, sehingga berlaku konsisten untuk semua topik yang menggunakan Lesson Workspace, tanpa perubahan database atau isi kurikulum.
+
+
+## 2026-12-22 — Scratch syntax highlighting
+- Student Lesson Workspace dan pratinjau topik Admin/Tutor memakai satu renderer ringan untuk memberi warna pada nama perintah Scratch berdasarkan kategori aslinya.
+- Warna kategori tetap sama pada Light/Dark Mode; parameter, angka, dan teks lain tetap netral. Bentuk kode, font, latar, salin kode, dan susunan baris tidak diubah.
+- Implementasi memakai pencocokan regex per baris dan CSS statis; tidak menambah dependency, JavaScript highlighter, request, atau proses database.
+
+
+## 2026-12-22 — Scratch code context labels and command coverage
+- Scratch command highlighting recognizes the full green-flag event phrase and additional command forms while keeping parameters and values neutral.
+- Structural closing markers such as "akhir" are shown as muted syntax, not mistaken for a Scratch category.
+- Sprite/Objek/Karakter labels are rendered as separate context chips, visually distinct from executable code. Existing code layout and copy behavior remain unchanged.
+
+
+## 2026-12-22 — Scratch suffix highlighting and hidden editor markers
+- Syntax highlighting colors command words across the full line, including modifiers after bracketed or parenthesized inputs. Input values remain neutral.
+- The editor-only closing marker "akhir" is omitted from the student-facing code preview to avoid confusion; line breaks and copied source remain unchanged.
+
+## 2026-12-23 — Scratch block visual pilot (Topic 1)
+- Scratch Beginner Topic 1 (`order_index = 0`, runtime topic ID 146) uses lightweight HTML/CSS Scratch-style visual blocks for lesson code examples. Other topics retain the existing plain-text code display.
+- This is a presentation-only pilot: source text and the existing copy action remain unchanged; no drag-and-drop, interpreter, dependency, API, database, or curriculum-content changes.
+- Evaluate the Preview appearance and mobile fit before considering any expansion to Topics 2–16.

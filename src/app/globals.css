@@ -7961,3 +7961,390 @@ html[data-theme="dark"][data-mode="dark"] .lesson-workspace .lesson-check-option
     transition:none !important;
   }
 }
+
+
+/* Lesson Workspace — challenge node uses the same content renderer as guided nodes. */
+.lesson-node--challenge .lesson-node-xp {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, #16a34a 14%, var(--v6-color-surface, #fff));
+  color: var(--v6-color-success-text, #166534);
+  font-size: 12px;
+  font-weight: 800;
+}
+.lesson-node-challenge-hint {
+  margin: 14px 0 0;
+  padding: 11px 13px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--lesson-node-accent, #a16207) 8%, var(--v6-color-surface, #fff));
+  color: var(--v6-color-text-muted, #64748b);
+  font-size: 13px;
+  line-height: 1.6;
+}
+html[data-theme="dark"] .lesson-node--challenge .lesson-node-xp {
+  background: rgba(167, 139, 250, .16);
+  color: #D8C2FF;
+}
+
+
+/* Student Lesson — canonical semantic colors for every topic, in both modes.
+   Keep surfaces light and restrained; semantic accents identify the learning task. */
+.lesson-stage-card--intro { --lesson-slide-accent: #2563EB; }
+.lesson-stage-card--check { --lesson-slide-accent: #7545C5; }
+.lesson-stage-card--reflection { --lesson-slide-accent: #238477; }
+.lesson-stage-card--challenge { --lesson-slide-accent: #C34268; }
+.lesson-stage-card--submission { --lesson-slide-accent: #2563EB; }
+
+.lesson-node--lesson {
+  --lesson-node-accent: #2866B5;
+  --lesson-node-tint: rgba(40, 102, 181, .055);
+}
+.lesson-node--practice {
+  --lesson-node-accent: #24834C;
+  --lesson-node-tint: rgba(36, 131, 76, .065);
+}
+.lesson-node--experiment {
+  --lesson-node-accent: #A96812;
+  --lesson-node-tint: rgba(169, 104, 18, .075);
+}
+.lesson-node--code {
+  --lesson-node-accent: #2866B5;
+  --lesson-node-tint: rgba(40, 102, 181, .055);
+}
+.lesson-node--challenge {
+  --lesson-node-accent: #C34268;
+  --lesson-node-tint: rgba(195, 66, 104, .07);
+}
+.lesson-node-instructions {
+  border-color: color-mix(in srgb, var(--lesson-node-accent, #2866B5) 24%, var(--v6-color-border, #dbe4ef)) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent, #2866B5) 8%, var(--v6-color-surface, #fff)) !important;
+}
+
+html[data-theme="dark"] .lesson-stage-card--intro { --lesson-slide-accent: #93C5FD; }
+html[data-theme="dark"] .lesson-stage-card--check { --lesson-slide-accent: #C4B5FD; }
+html[data-theme="dark"] .lesson-stage-card--reflection { --lesson-slide-accent: #5EEAD4; }
+html[data-theme="dark"] .lesson-stage-card--challenge { --lesson-slide-accent: #FDA4AF; }
+html[data-theme="dark"] .lesson-stage-card--submission { --lesson-slide-accent: #93C5FD; }
+
+html[data-theme="dark"] .lesson-node--lesson,
+html[data-theme="dark"] .lesson-node--code {
+  --lesson-node-accent: #93C5FD;
+  --lesson-node-tint: rgba(147, 197, 253, .10);
+}
+html[data-theme="dark"] .lesson-node--practice {
+  --lesson-node-accent: #86EFAC;
+  --lesson-node-tint: rgba(134, 239, 172, .10);
+}
+html[data-theme="dark"] .lesson-node--experiment {
+  --lesson-node-accent: #FCD34D;
+  --lesson-node-tint: rgba(252, 211, 77, .10);
+}
+html[data-theme="dark"] .lesson-node--challenge {
+  --lesson-node-accent: #FDA4AF;
+  --lesson-node-tint: rgba(253, 164, 175, .10);
+}
+html[data-theme="dark"] .lesson-node-instructions {
+  border-color: color-mix(in srgb, var(--lesson-node-accent, #93C5FD) 30%, var(--v6-color-border, rgba(196,165,253,.2))) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent, #93C5FD) 12%, var(--v6-color-surface, #1B1530)) !important;
+}
+
+
+/* Student Lesson semantic palette — deliberately visible, not decorative gradients.
+   Each activity gets a distinct surface, edge, icon, and label color.
+   Keep editor/code blocks neutral so source remains readable. */
+.lesson-stage-card {
+  border: 1px solid color-mix(in srgb, var(--lesson-slide-accent) 52%, var(--v6-color-border, #dbe4ef)) !important;
+  border-top: 9px solid var(--lesson-slide-accent) !important;
+  background: color-mix(in srgb, var(--lesson-slide-accent) 26%, var(--v6-color-surface, #fff)) !important;
+}
+.lesson-stage-card--intro { --lesson-slide-accent: #2563EB; }
+.lesson-stage-card--lesson { --lesson-slide-accent: #2563EB; }
+.lesson-stage-card--code { --lesson-slide-accent: #4F46E5; }
+.lesson-stage-card--practice { --lesson-slide-accent: #16A34A; }
+.lesson-stage-card--experiment { --lesson-slide-accent: #F97316; }
+.lesson-stage-card--check { --lesson-slide-accent: #9333EA; }
+.lesson-stage-card--reflection { --lesson-slide-accent: #0D9488; }
+.lesson-stage-card--challenge { --lesson-slide-accent: #E11D48; }
+.lesson-stage-card--submission { --lesson-slide-accent: #2563EB; }
+
+.lesson-node {
+  border: 1px solid color-mix(in srgb, var(--lesson-node-accent) 58%, var(--v6-color-border, #dbe4ef)) !important;
+  border-top: 7px solid var(--lesson-node-accent) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent) 22%, var(--v6-color-surface, #fff)) !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--lesson-node-accent) 12%, transparent);
+}
+.lesson-node--lesson { --lesson-node-accent: #2563EB; }
+.lesson-node--practice { --lesson-node-accent: #16A34A; }
+.lesson-node--experiment { --lesson-node-accent: #F97316; }
+.lesson-node--code { --lesson-node-accent: #4F46E5; }
+.lesson-node--challenge { --lesson-node-accent: #E11D48; }
+.lesson-node-heading .lesson-node-kicker,
+.lesson-node-icon { color: var(--lesson-node-accent) !important; }
+.lesson-node-icon {
+  background: color-mix(in srgb, var(--lesson-node-accent) 24%, var(--v6-color-surface, #fff)) !important;
+  border: 1px solid color-mix(in srgb, var(--lesson-node-accent) 38%, transparent);
+}
+.lesson-node-instructions {
+  border: 1px solid color-mix(in srgb, var(--lesson-node-accent) 48%, var(--v6-color-border, #dbe4ef)) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent) 18%, var(--v6-color-surface, #fff)) !important;
+}
+
+/* Dark surfaces retain clear color identity while keeping foreground text readable. */
+html[data-theme="dark"] .lesson-stage-card {
+  border-color: color-mix(in srgb, var(--lesson-slide-accent) 62%, var(--v6-color-border, #4b3b68)) !important;
+  background: color-mix(in srgb, var(--lesson-slide-accent) 24%, var(--v6-color-surface, #1B1530)) !important;
+}
+html[data-theme="dark"] .lesson-stage-card--intro,
+html[data-theme="dark"] .lesson-stage-card--lesson,
+html[data-theme="dark"] .lesson-stage-card--submission { --lesson-slide-accent: #60A5FA; }
+html[data-theme="dark"] .lesson-stage-card--code { --lesson-slide-accent: #A5B4FC; }
+html[data-theme="dark"] .lesson-stage-card--practice { --lesson-slide-accent: #4ADE80; }
+html[data-theme="dark"] .lesson-stage-card--experiment { --lesson-slide-accent: #FB923C; }
+html[data-theme="dark"] .lesson-stage-card--check { --lesson-slide-accent: #C084FC; }
+html[data-theme="dark"] .lesson-stage-card--reflection { --lesson-slide-accent: #2DD4BF; }
+html[data-theme="dark"] .lesson-stage-card--challenge { --lesson-slide-accent: #FB7185; }
+
+html[data-theme="dark"] .lesson-node {
+  border-color: color-mix(in srgb, var(--lesson-node-accent) 66%, var(--v6-color-border, #4b3b68)) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent) 22%, var(--v6-color-surface, #1B1530)) !important;
+}
+html[data-theme="dark"] .lesson-node--lesson { --lesson-node-accent: #60A5FA; }
+html[data-theme="dark"] .lesson-node--practice { --lesson-node-accent: #4ADE80; }
+html[data-theme="dark"] .lesson-node--experiment { --lesson-node-accent: #FB923C; }
+html[data-theme="dark"] .lesson-node--code { --lesson-node-accent: #A5B4FC; }
+html[data-theme="dark"] .lesson-node--challenge { --lesson-node-accent: #FB7185; }
+html[data-theme="dark"] .lesson-node-icon {
+  background: color-mix(in srgb, var(--lesson-node-accent) 28%, var(--v6-color-surface, #1B1530)) !important;
+}
+html[data-theme="dark"] .lesson-node-instructions {
+  border-color: color-mix(in srgb, var(--lesson-node-accent) 58%, var(--v6-color-border, #4b3b68)) !important;
+  background: color-mix(in srgb, var(--lesson-node-accent) 20%, var(--v6-color-surface, #1B1530)) !important;
+}
+
+/* Student Lesson — retain the outer slide card; remove only nested content cards. */
+.lesson-slide-mode .lesson-node {
+  min-width: 0;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.lesson-slide-mode .lesson-node-icon {
+  border: 0 !important;
+}
+
+
+/* Student Lesson — mode-based slide card surfaces: blue in Light, purple in Dark. */
+.lesson-workspace .lesson-stage-card {
+  background: color-mix(in srgb, #3B82F6 19%, var(--v6-color-surface, #FFFFFF)) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card {
+  background: color-mix(in srgb, #8B5CF6 25%, var(--v6-color-surface, #1B1530)) !important;
+}
+
+
+/* Lesson slide cards use theme surfaces only; remove semantic accent strips and borders. */
+.lesson-workspace .lesson-stage-card {
+  border: 1px solid var(--v6-color-border, #dbe4ef) !important;
+  border-top: 1px solid var(--v6-color-border, #dbe4ef) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card {
+  border-color: var(--v6-color-border, #4b3b68) !important;
+}
+
+
+/* Student Lesson — Dark mode follows the same no-accent card treatment as Light mode.
+   Keep the purple theme surface; neutralize semantic activity colors inside the slide. */
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card {
+  border-color: var(--v6-color-border, #4b3b68) !important;
+  border-top-color: var(--v6-color-border, #4b3b68) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-kicker,
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-icon,
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-heading .lesson-node-kicker {
+  color: var(--v6-color-text-muted, #b7aacd) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-icon {
+  background: var(--v6-color-surface, #1B1530) !important;
+  border-color: var(--v6-color-border, #4b3b68) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-instructions,
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-challenge-hint {
+  border-color: var(--v6-color-border, #4b3b68) !important;
+  background: color-mix(in srgb, var(--v6-color-surface, #1B1530) 88%, #8B5CF6 12%) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node--challenge .lesson-node-xp {
+  background: color-mix(in srgb, var(--v6-color-surface, #1B1530) 88%, #8B5CF6 12%) !important;
+  color: var(--v6-color-text-muted, #b7aacd) !important;
+}
+
+
+/* Dark Lesson slides: remove colored fills from all nested content surfaces.
+   The outer slide card remains purple; inner content uses transparent surfaces. */
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card :is(
+  .lesson-node-instructions,
+  .lesson-node-challenge-hint,
+  .lesson-node-xp,
+  .lesson-node-icon,
+  .lesson-code-wrap,
+  .lesson-code-wrap small,
+  .lesson-code-wrap pre
+) {
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-instructions {
+  border-color: var(--v6-color-border, #4b3b68) !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-icon {
+  border-color: transparent !important;
+}
+
+
+/* Student Lesson Dark Mode — remove nested lesson cards and keep code samples in a clean purple-neutral surface. */
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node {
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-icon {
+  background: transparent !important;
+  border: 0 !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-code-wrap {
+  border: 1px solid #514568 !important;
+  border-radius: 12px !important;
+  background: #211B30 !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-code-header {
+  background: #2B243B !important;
+  border-bottom: 1px solid #514568 !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-code-wrap pre {
+  background: #211B30 !important;
+  color: #F1ECFA !important;
+}
+
+
+/* Tips Belajar callout only — warm gold surface inside the lesson slide. */
+.lesson-workspace .lesson-stage-card .lesson-node-explanation {
+  background: #FFF4D6 !important;
+  border: 1px solid #E7BE62 !important;
+  border-left: 4px solid #D6A437 !important;
+  color: #493713 !important;
+}
+.lesson-workspace .lesson-stage-card .lesson-node-explanation .lesson-node-copy {
+  color: #493713 !important;
+}
+.lesson-workspace .lesson-stage-card .lesson-node-explanation .lesson-node-callout-label {
+  color: #8A641B !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-explanation {
+  background: #3A2D18 !important;
+  border-color: #8B6A2B !important;
+  border-left-color: #D6A437 !important;
+  color: #F8E8BE !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-explanation .lesson-node-copy {
+  color: #F8E8BE !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-node-explanation .lesson-node-callout-label {
+  color: #F2C96D !important;
+}
+
+
+/* Tips Belajar — gold inner card, scoped only to the Brief callout. */
+.lesson-workspace .lesson-stage-card .lesson-tips-callout {
+  margin-top: 16px !important;
+  padding: 14px !important;
+  border: 1px solid #E2B94F !important;
+  border-left: 4px solid #C99522 !important;
+  border-radius: 12px !important;
+  background: #FFF1C2 !important;
+  color: #493713 !important;
+}
+.lesson-workspace .lesson-stage-card .lesson-tips-callout strong {
+  color: #765313 !important;
+}
+.lesson-workspace .lesson-stage-card .lesson-tips-callout p {
+  color: #493713 !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout {
+  border-color: #756443 !important;
+  border-left-color: #C6A96A !important;
+  background: #393226 !important;
+  color: #F3EBDD !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout strong {
+  color: #E7CE91 !important;
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout p {
+  color: #F3EBDD !important;
+}
+
+
+/* Reliable direct styling for the Brief's Tips Belajar callout. */
+.lesson-tips-callout {
+  display: block !important;
+  box-sizing: border-box !important;
+  width: 100% !important;
+  margin: 16px 0 0 !important;
+  padding: 14px 16px !important;
+  border: 1px solid #E2B94F !important;
+  border-left: 4px solid #C99522 !important;
+  border-radius: 12px !important;
+  background: #FFF1C2 !important;
+  color: #493713 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+.lesson-tips-callout strong { display: block; color: #765313 !important; }
+.lesson-tips-callout p { color: #493713 !important; }
+/* Keep Tips Belajar identical in both themes, as requested. */
+html[data-theme="dark"] .lesson-tips-callout {
+  border-color: #E2B94F !important;
+  border-left-color: #C99522 !important;
+  background: #FFF1C2 !important;
+  color: #493713 !important;
+}
+html[data-theme="dark"] .lesson-tips-callout strong { color: #765313 !important; }
+html[data-theme="dark"] .lesson-tips-callout p { color: #493713 !important; }
+
+/* Final high-specificity override: Tips Belajar must match the Light palette in Dark Mode too. */
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout {
+  background: #FFF1C2 !important;
+  background-color: #FFF1C2 !important;
+  background-image: none !important;
+  border: 1px solid #E2B94F !important;
+  border-left: 4px solid #C99522 !important;
+  color: #493713 !important;
+}
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout strong {
+  color: #765313 !important;
+}
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout p {
+  color: #493713 !important;
+}
+
+
+
+/* Scratch-style visual blocks — pilot limited to Scratch Beginner topic 1. */
+.scratch-block-preview { display:flex; flex-direction:column; align-items:flex-start; gap:5px; max-width:100%; padding:16px; overflow-x:auto; background:var(--v6-color-surface-muted, #F4F6FA); border-radius:0 0 14px 14px; }
+.scratch-block-label { margin:4px 0 5px; padding:5px 10px; border:1px solid var(--v6-color-border, #CBD5E1); border-radius:7px; background:var(--v6-color-surface, #fff); color:var(--v6-color-text, #243247); font-size:12px; font-weight:800; letter-spacing:.02em; }
+.scratch-block-row { position:relative; display:inline-flex; align-items:center; width:max-content; max-width:calc(100% - 4px); min-height:38px; padding:8px 13px; border:1px solid rgba(0,0,0,.12); border-radius:8px 12px 12px 12px; color:#fff; font-size:13px; font-weight:750; line-height:1.45; white-space:pre; box-shadow:0 2px 0 rgba(0,0,0,.13); }
+.scratch-block-row::before { content:""; position:absolute; top:-4px; left:15px; width:18px; height:7px; border-radius:0 0 7px 7px; background:inherit; }
+.scratch-block--event { background:#FFBF00; color:#342500; }
+.scratch-block--motion { background:#4C97FF; }
+.scratch-block--looks { background:#9966FF; }
+.scratch-block--control { background:#FFAB19; color:#392400; border-radius:8px 12px 16px 16px; }
+.scratch-block--operator { background:#59C059; color:#123B12; }
+.scratch-block--variable { background:#FF8C1A; color:#3D2100; }
+.scratch-block--other { background:#64748B; }
+@media(max-width:640px) { .scratch-block-preview { padding:12px; } .scratch-block-row { min-height:36px; padding:7px 10px; font-size:12px; } }

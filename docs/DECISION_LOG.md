@@ -995,3 +995,37 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - `workspace-navigation.css` sebelumnya memuat override label Tutor/Siswa yang tampil setelah `globals.css` karena urutan import. Override tersebut diubah menjadi icon-only untuk <=760px.
 - Semua bottom bar tetap solid/opaque, full-width, menempel bawah, tanpa blur/glassmorphism. E2E kini memeriksa ketiga role.
 - Tidak mengubah struktur desktop/tablet, jumlah/urutan route, logout, role, data, backend, Auth/MPIN, Supabase, atau Production.
+
+
+## 2026-12-22 — Separate Materi and Praktik; unify Challenge rendering
+
+- Materi and Praktik are distinct Student Lesson Workspace navigation stages. Authored learning-node order is preserved; `practice` nodes belong to Praktik and other guided nodes remain in Materi.
+- The existing six persisted workflow stages remain unchanged. Materi and Praktik completion are saved independently through the existing progress API. If a topic has no authored practice node, the empty Praktik navigation item is omitted and the legacy practice completion is preserved when Materi finishes.
+- Both challenge sources (`learningPath` challenge nodes and legacy `content.challenge` objects) are normalized into the same Challenge node renderer, including code copy, XP, and skip behavior. The duplicate legacy Challenge renderer is removed.
+- No database, curriculum content, API contract, authentication, or student data was changed.
+
+## 2026-12-22 — Scratch Beginner Brief deduplication and node classification
+- Fold the first authored `Ini yang Akan Kamu Buat!` node into the existing Brief stage; retain its body content and project title/description/instructions. Do not show a duplicate overview slide or repeated heading.
+- Classify hands-on `Coba Dulu!` nodes as Praktik even when their stored node type is `lesson`. Keep explanations and code demonstrations in Materi. Render topic-specific Refleksi nodes inside the single optional Reflection stage after Cek Pemahaman; do not discard their authored prompts.
+- Preserve the existing 12 database learning nodes per topic, all node IDs/order, formal Quiz keys, Final Boss, and student progress.
+- Stable engine mapping is intentionally distinct from display order: Topics 1–11 use `scratch-foundation-01`…`-11`; Topics 12–15 use `-13`…`-16`; Topic 16 retains `scratch-foundation-12`. UI numbering remains `order_index + 1`; no ID remap is authorized or needed.
+- Read-only verification found module 29 already active and all 16 topics published. No Supabase mutation, schema change, quiz/progress change, Auth/MPIN change, merge, or Production deployment was performed.
+
+
+## 2026-12-22 — Student Lesson semantic color map
+- Final palette: Brief/Materi blue (#2563EB), code indigo (#4F46E5), Praktik green (#16A34A), Coba Dulu! vivid orange (#F97316), Cek Pemahaman purple (#9333EA), Refleksi teal (#0D9488), Challenge rose (#E11D48), and submission blue (#2563EB).
+- Card surfaces now carry a visible 22–26% semantic tint with a strong 7–9px top edge; this replaces the prior barely visible gradient treatment.
+- Dark Mode uses bright corresponding hues on the violet-led base. The code editor remains neutral/dark.
+- Coba Dulu! remains in its existing Praktik workflow; all changes are presentation-only. No authored content, progression, API, database, Auth/MPIN, or student data changes.
+
+
+## 2026-12-22 — Hilangkan panel Petunjuk Brief
+- Owner meminta panel **Petunjuk Brief** di Student Lesson Workspace dihilangkan karena instruksinya terlalu panjang, berlaku untuk semua topik/modul.
+- Hapus hanya render panel instruksi proyek dari tahap Brief pada renderer bersama. Judul/deskripsi hasil misi tetap ditampilkan; instruksi proyek yang masih diperlukan pada tahap Kirim Tugas serta konten materi/praktik/tantangan tidak diubah.
+- Tidak mengubah data kurikulum, database, API, progres siswa, urutan slide, atau enam workflow stages.
+ 
+## 2026-12-23 — Scratch block visual pilot
+- Owner approved a Topic 1-only trial of Scratch-like visual code blocks before considering a wider rollout.
+- Use lightweight presentational HTML/CSS blocks; retain the original code string for the existing copy action. This pilot is not a drag-and-drop editor or Scratch interpreter.
+- Scope is Student Lesson Workspace Topic 1 (`order_index = 0`, topic ID 146) only. Topics 2–16 remain plain text. No curriculum records, database, API, backend, Auth/MPIN, or student progress are changed.
+- Acceptance requires visual review in Light/Dark and desktop/mobile plus the targeted regression test and exact-commit CI.

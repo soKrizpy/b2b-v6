@@ -207,7 +207,7 @@ Some legacy source identifiers/files may still contain the old “Begin to Scrat
 ## 2026-12-18 — Student lesson flow simplification
 - Preview UI combines each lesson node with its related practice/code nodes in one guided slide. The earlier progressive disclosure for long explanations was removed on 2026-12-20; all lesson explanation paragraphs render inline, with no “Baca penjelasan tambahan” control.
 - Reflection-like learningPath nodes are excluded, leaving one optional Reflection step after Cek Pemahaman.
-- The persisted six-stage progress contract remains unchanged; the combined Materi + Praktik UI completes the existing materials and practice stages using their existing progress endpoint.
+- The persisted six-stage progress contract remains unchanged. The Student Lesson Workspace now presents Materi and Praktik as distinct UI stages and saves each stage independently through the existing progress endpoint. Topics without authored practice nodes retain the existing fallback behavior and do not show an empty Praktik navigation item.
 - UI/test/docs only. No Supabase, schema, API, Auth/MPIN, student data, main, or Production changes.
 
 
@@ -568,3 +568,33 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Stylesheet `workspace-navigation.css` dimuat setelah `globals.css` dan sebelumnya memaksa label Tutor/Siswa tampil kembali dengan `display: block !important`. Aturan mobile tersebut dihapus; label link kini tersembunyi pada smartphone, sementara accessible name link tetap ada.
 - Surface mobile Tutor/Siswa ditegaskan solid/opaque tanpa background image atau blur. E2E memeriksa fixed bottom, jumlah kolom, label tersembunyi, alpha background, dan ketiadaan backdrop blur pada ketiga role.
 - Perubahan UI/CSS dan E2E saja. Tidak mengubah desktop/tablet sidebar, route, role/permission, logout action, data, backend, Auth/MPIN, Supabase, atau Production.
+
+
+## 2026-12-22 — Scratch Beginner Brief and node-classification audit
+- Read-only Supabase verification: module 29 is `is_active = true`; all 16 topics are published, ordered by `order_index` 0–15, each with 12 learning nodes.
+- Every topic's first learning node is the overview `Ini yang Akan Kamu Buat!`. The shared Workspace now folds its body into Brief and avoids rendering a duplicate overview slide/heading; no database node is deleted.
+- `Coba Dulu!` is a hands-on experiment despite its stored `type: lesson` and is routed to Praktik. Code demonstrations remain in Materi. Topic-specific Refleksi nodes are rendered within the optional Reflection stage instead of being filtered out and lost.
+- Stable engine IDs are intentionally not display-order IDs: Topic 16 remains `scratch-foundation-12`; Topics 12–15 use `scratch-foundation-13` through `-16`. Keep the 1–16 UI order based on `order_index + 1` and do not renumber the stable mapping.
+- Module status was already correct; no Supabase row/data write was performed. Existing content audit records code examples on 123/192 nodes and challenge code on 14/16 topics; Topics 12 and 15 intentionally use non-code design/playtesting challenges. Scratch Editor execution and child-testing remain outstanding.
+- Detailed read-only counts: 13/16 `Coba Dulu!` nodes are stored as `type: lesson` but are hands-on practice; 192 total nodes; 123 nodes have non-empty code examples; 16/16 project briefs and challenge instructions are present; 14/16 challenges have code. Topics 12 and 15 are intentional non-code challenge formats. There are 18 nodes with `type: code`; code panels are also supported on lesson/practice nodes.
+
+
+## 2026-12-22 — Student Lesson semantic color system
+- The earlier subtle color treatment was not visually strong enough. The latest CSS replaces it with distinct tinted card surfaces, high-visibility top edges, and matching icon/kicker colors.
+- Palette: blue Brief/Materi, indigo code, green Praktik, vivid orange Coba Dulu!, purple Cek Pemahaman, teal Refleksi, rose Challenge, blue submission. Dark Mode uses brighter matching variants.
+- Code panels stay neutral/dark. Coba Dulu! remains a presentation-only experiment node inside the existing Praktik workflow.
+- UI/CSS and documentation only; no curriculum data, API, database, Auth/MPIN, or student progress changes.
+- Validate the exact Preview commit and inspect representative slides in desktop/mobile, Light/Dark modes before visual acceptance.
+
+
+## 2026-12-22 — Brief lesson disederhanakan
+- Panel Student **Petunjuk Brief** yang menampilkan `content.project.instructions` dihapus dari tampilan Brief pada komponen bersama `src/app/student/lessons/[topicId]/workspace.tsx`.
+- Judul dan deskripsi hasil misi tetap tampil. Data proyek dan instruksi yang dipakai pada tahap Kirim Tugas maupun instruksi node/tantangan tetap dipertahankan.
+- Berlaku otomatis untuk semua topik/modul yang memakai Student Lesson Workspace; tidak ada perubahan Supabase, kurikulum, API, progres siswa, atau alur workflow.
+- Regression test memastikan instruksi panjang tidak muncul di Brief sementara hasil misi tetap terlihat.
+ 
+## 2026-12-23 — Scratch block visual pilot
+- Added a lightweight HTML/CSS Scratch-style block preview to Student Lesson Workspace code examples for Scratch Beginner Topic 1 only (`order_index = 0`, runtime topic ID 146, `scratch-foundation-01`). Topic 2–16 continue to use the existing plain-text `<pre><code>` rendering.
+- The renderer recognizes event, motion, looks, control, operator, variable, and fallback blocks, and separates Sprite/Objek/Karakter/Latar labels from executable blocks. Existing copied source remains unchanged; editor markers `akhir` are omitted from the visual preview only.
+- No drag-and-drop, interpreter, new dependency, data/API/backend, Supabase, Auth/MPIN, student progress, or deployment changes.
+- Regression test asserts Topic 1 block rendering and Topic 2 plain-text rendering. Check the exact Preview commit's CI and inspect Light/Dark at desktop/mobile before expanding scope.
