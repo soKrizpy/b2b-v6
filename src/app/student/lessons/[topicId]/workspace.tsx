@@ -53,6 +53,31 @@ type Props = {
   reflectionStorageReady?: boolean;
   quizUnlocked?: boolean;
 };
+function ScratchBlockPreview({ code }: { code: string }) {
+  const rows = code.split("\n").map((raw, index) => {
+    const trimmed = raw.trim();
+    if (!trimmed || /^akhir$/i.test(trimmed)) return null;
+    const indent = Math.min(Math.floor((raw.length - raw.trimStart().length) / 2), 5);
+    if (/^(sprite|objek|karakter|latar)\\s*:/i.test(trimmed)) {
+      return <div className="scratch-block-label" key={index}>{trimmed}</div>;
+    }
+    const lower = trimmed.toLowerCase();
+    const kind =
+      /^(ketika |when |upon )/.test(lower) ? "event" :
+      /^(gerak |move |putar |turn |pergi ke |go to |meluncur |glide )/.test(lower) ? "motion" :
+      /^(katakan |say |pikirkan |think |ubah kostum |switch costume|ganti kostum)/.test(lower) ? "looks" :
+      /^(ulangi |repeat |selamanya|forever|jika |if |tunggu |wait |kalau tidak|else)/.test(lower) ? "control" :
+      /^(gabungkan |join |acak |pick random|pilih acak|lebih besar|lebih kecil|sama dengan)/.test(lower) ? "operator" :
+      /^(ubah |set |tambah |change |setel)/.test(lower) ? "variable" : "other";
+    return <div className={`scratch-block-row scratch-block--${kind}`} key={index} style={{ marginLeft: `${indent * 14}px` }}>
+      <span>{trimmed}</span>
+    </div>;
+  });
+  return <div className="scratch-block-preview" aria-label="Susunan blok Scratch">
+    {rows}
+  </div>;
+}
+
 type LessonStep = {
   id: string;
   stage: DisplayStageKey;
@@ -577,7 +602,7 @@ export default function LessonWorkspace({
                   <span aria-hidden="true">📋</span> Salin kode
                 </button>
               </div>
-              <pre><code>{codeText}</code></pre>
+              {topic.order_index === 0 ? <ScratchBlockPreview code={codeText} /> : <pre><code>{codeText}</code></pre>}
             </div>
           )}
           {nodeKind === "challenge" && (
