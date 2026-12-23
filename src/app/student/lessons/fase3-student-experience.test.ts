@@ -444,6 +444,41 @@ describe("Fase 3 student learning flow", () => {
     expect(html.match(/aria-label="Refleksi siswa"/g) ?? []).toHaveLength(1);
   });
 
+  it("renders Scratch-style blocks only for Scratch Beginner topic 1", () => {
+    const renderTopic = (orderIndex: number) => renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: {
+        id: orderIndex === 0 ? 146 : 147,
+        module_id: 29,
+        module_title: "Scratch Beginner",
+        title: orderIndex === 0 ? "Mengenal Scratch" : "Topik berikutnya",
+        description: null,
+        order_index: orderIndex,
+        engine_topic_id: orderIndex === 0 ? "scratch-foundation-01" : "scratch-foundation-02",
+      },
+      content: {
+        learningPath: [
+          { id: "overview", type: "lesson", title: "Ini yang Akan Kamu Buat!", content: "Dua tokoh akan menyapa." },
+          { id: "blocks", type: "lesson", title: "Susun Blok", content: "Coba susun blok berikut.", code: "Sprite Kucing:\\nketika bendera hijau diklik\\ngerak 10 langkah\\nkatakan [Halo!] selama (2) detik" },
+        ],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }, { stage_key: "materials", status: "in_progress" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    const topicOne = renderTopic(0);
+    expect(topicOne).toContain("scratch-block-preview");
+    expect(topicOne).toContain("scratch-block--event");
+    expect(topicOne).toContain("scratch-block--motion");
+    expect(topicOne).toContain("scratch-block--looks");
+    expect(topicOne).toContain("scratch-block-label");
+    expect(topicOne).not.toContain("<pre>");
+
+    const topicTwo = renderTopic(1);
+    expect(topicTwo).toContain("<pre>");
+    expect(topicTwo).not.toContain("scratch-block-preview");
+  });
+
   it("renders code examples for lesson and practice nodes, not only code-type nodes", () => {
     const renderNode = (node: { id: string; type: string; title: string; content: string; code: string }) =>
       renderToStaticMarkup(createElement(LessonWorkspace, {
