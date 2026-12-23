@@ -592,3 +592,9 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Judul dan deskripsi hasil misi tetap tampil. Data proyek dan instruksi yang dipakai pada tahap Kirim Tugas maupun instruksi node/tantangan tetap dipertahankan.
 - Berlaku otomatis untuk semua topik/modul yang memakai Student Lesson Workspace; tidak ada perubahan Supabase, kurikulum, API, progres siswa, atau alur workflow.
 - Regression test memastikan instruksi panjang tidak muncul di Brief sementara hasil misi tetap terlihat.
+ 
+## 2026-12-23 — Scratch block visual pilot
+- Added a lightweight HTML/CSS Scratch-style block preview to Student Lesson Workspace code examples for Scratch Beginner Topic 1 only (`order_index = 0`, runtime topic ID 146, `scratch-foundation-01`). Topic 2–16 continue to use the existing plain-text `<pre><code>` rendering.
+- The renderer recognizes event, motion, looks, control, operator, variable, and fallback blocks, and separates Sprite/Objek/Karakter/Latar labels from executable blocks. Existing copied source remains unchanged; editor markers `akhir` are omitted from the visual preview only.
+- No drag-and-drop, interpreter, new dependency, data/API/backend, Supabase, Auth/MPIN, student progress, or deployment changes.
+- Regression test asserts Topic 1 block rendering and Topic 2 plain-text rendering. Check the exact Preview commit's CI and inspect Light/Dark at desktop/mobile before expanding scope.
