@@ -54,7 +54,7 @@ type Props = {
   quizUnlocked?: boolean;
 };
 function ScratchBlockPreview({ code }: { code: string }) {
-  const rows = code.split("\n").map((raw, index) => {
+  const rows = code.replace(/\\n/g, "\n").split("\n").map((raw, index) => {
     const trimmed = raw.trim();
     if (!trimmed || /^akhir$/i.test(trimmed)) return null;
     const indent = Math.min(Math.floor((raw.length - raw.trimStart().length) / 2), 5);
