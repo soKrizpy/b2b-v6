@@ -1023,3 +1023,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Owner meminta panel **Petunjuk Brief** di Student Lesson Workspace dihilangkan karena instruksinya terlalu panjang, berlaku untuk semua topik/modul.
 - Hapus hanya render panel instruksi proyek dari tahap Brief pada renderer bersama. Judul/deskripsi hasil misi tetap ditampilkan; instruksi proyek yang masih diperlukan pada tahap Kirim Tugas serta konten materi/praktik/tantangan tidak diubah.
 - Tidak mengubah data kurikulum, database, API, progres siswa, urutan slide, atau enam workflow stages.
+ 
+## 2026-12-23 — Scratch block visual pilot
+- Owner approved a Topic 1-only trial of Scratch-like visual code blocks before considering a wider rollout.
+- Use lightweight presentational HTML/CSS blocks; retain the original code string for the existing copy action. This pilot is not a drag-and-drop editor or Scratch interpreter.
+- Scope is Student Lesson Workspace Topic 1 (`order_index = 0`, topic ID 146) only. Topics 2–16 remain plain text. No curriculum records, database, API, backend, Auth/MPIN, or student progress are changed.
+- Acceptance requires visual review in Light/Dark and desktop/mobile plus the targeted regression test and exact-commit CI.
