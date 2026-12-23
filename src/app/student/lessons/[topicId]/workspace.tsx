@@ -87,7 +87,7 @@ function ScratchBlockPreview({ code }: { code: string }) {
       }}>{trimmed}</div>;
     }
 
-    return <div className={\`scratch-block-row scratch-block--\${kind}\`} key={index} style={{ marginLeft: \`\${indent * 14}px\` }}>
+    return <div className={`scratch-block-row scratch-block--${kind}`} key={index} style={{ marginLeft: `${indent * 14}px` }}>
       <span>{trimmed}</span>
     </div>;
   });
