@@ -58,7 +58,7 @@ function ScratchBlockPreview({ code }: { code: string }) {
     const trimmed = raw.trim();
     if (!trimmed || /^akhir$/i.test(trimmed)) return null;
     const indent = Math.min(Math.floor((raw.length - raw.trimStart().length) / 2), 5);
-    if (/^(sprite|objek|karakter|latar)\\s*:/i.test(trimmed)) {
+    if (/^(sprite|objek|karakter|latar)\s*:/i.test(trimmed)) {
       return <div className="scratch-block-label" key={index}>{trimmed}</div>;
     }
     const lower = trimmed.toLowerCase();
