@@ -99,7 +99,7 @@ Umpan balik: skor utility membantu membandingkan pilihan tindakan berdasarkan tu
    **Kunci: B**
    Pembahasan: Jawaban B benar karena pemilihan aksi menilai tindakan saat ini, sedangkan perencanaan menyusun rangkaian tindakan menuju tujuan.
 
-Kunci topik 9: C, B, D, A, C.
+Kunci topik 9: A, B, D, A, B.
 
 ---
 
@@ -196,7 +196,7 @@ Umpan balik: broadcast and wait menahan kelanjutan skrip pengirim sampai skrip y
    **Kunci: C**
    Pembahasan: Jawaban C benar karena inisialisasi memastikan variabel dan status siap ketika event misi mulai diterima.
 
-Kunci topik 10: C, B, D, A, C.
+Kunci topik 10: D, B, D, A, C.
 
 ---
 
@@ -393,7 +393,7 @@ Umpan balik: Cloud Variables Scratch menyimpan nilai numerik. Jangan menyimpan d
    **Kunci: D**
    Pembahasan: Jawaban D benar karena simulasi lokal memberi jalur uji ketika fitur cloud tidak tersedia, tanpa mengklaim multiplayer daring.
 
-Kunci topik 12: D, B, C, A, D.
+Kunci topik 12: C, B, C, A, D.
 
 ---
 
