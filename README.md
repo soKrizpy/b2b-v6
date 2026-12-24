@@ -22,7 +22,7 @@ Scratch Beginner code examples use Scratch-category colors for standalone and ne
 - Each topic has one formative **Cek Pemahaman** multiple-choice question with exactly two options (A/B); it is unscored and separate from the formal Quiz.
 - Verified database state: 16 published topics, 12 learning nodes per topic, 5 formal quiz questions per topic (80 total), and a 20-question Final Boss.
 - Runtime curriculum data lives in Supabase module 29. Preserve its IDs, order, mappings, content, quizzes, assessment, and progress unless the owner approves a specific change.
-- Scratch Intermediate and Scratch Advance are not active and must not be generated or imported yet.
+- Admin → Materi & Proyek lists Scratch Beginner (module 29) and the owner-approved Scratch Intermediate content (module 32) for editing. This admin visibility does not create student assignments or change student progress. Scratch Advance remains deferred.
 - Old curriculum drafts and the obsolete `scratch-beginner-12-pertemuan.json` are not sources of truth.
 
 ## Formal Quiz consistency and versioning
