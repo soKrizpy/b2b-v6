@@ -704,3 +704,11 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Structural spot-check: 4 topic headings and 4 Quiz sections in each batch; 20 explanations in each batch; 20 Final Boss explanations. These are document checks only, not Scratch runtime tests.
 - Historical README note claiming 40 Batch 2–3 Quiz explanations were missing is stale; current batch files contain 20 explanations each.
 - Still pending: run projects in Scratch Editor 3.0, curate 12 blank `referenceUrl` fields in Batches 1–3, and test readability/feasibility with SMP learners. No runtime/database/Supabase/Production changes; docs only on `preview`.
+
+
+## 2026-12-24 — Scratch Advance integration handoff
+- Latest work on `preview`: Admin lesson catalog includes a future `Scratch Advance%` module row while retaining module IDs 29 and 32.
+- Student enrollment uses the existing Admin Edit Data Siswa flow; active modules are already loaded dynamically and require the explicit `Daftarkan & Aktifkan` action. Student Workspace only sees explicit `student_modules` assignments.
+- Shared Supabase project is used by Preview and Production. No Supabase writes, migrations, enrollments, assignments, Auth changes, or Production changes were made.
+- Advance curriculum docs are authored/audited through pass 6; no runtime database records exist yet. Scratch Editor execution, integration E2E, and runtime validation remain pending.
+- Do not claim Advance is visible on the website until its module/topic/assessment records exist. Do not write the shared database without fresh operation-specific approval.
