@@ -652,3 +652,9 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Cumulative Quiz keys across 60 questions are balanced A/B/C/D = 15/15/15/15.
 - Remaining: topics 13–16, Final Boss 20 questions, full content and Scratch 3.0 validation.
 - Draft content only; no runtime/database changes.
+
+## Scratch Advance — Status Persiapan Kurikulum (24 Desember 2026)
+- Seluruh 16 topik telah disusun dalam empat batch dokumentasi: 192/192 learning nodes; 16/16 Project Brief, proyek utama, misi bonus, Cek Pemahaman, dan Refleksi; 80/80 Quiz Formal.
+- Distribusi kunci Quiz Formal terverifikasi seimbang: A=20, B=20, C=20, D=20.
+- Final Boss 20 soal belum disusun. Audit menyeluruh lintas dokumen dan verifikasi proyek langsung di Scratch Editor masih menunggu.
+- Status hanya persiapan dokumentasi pada branch preview; belum diaktifkan di website, database, atau runtime. Tidak ada perubahan Supabase/produksi.
