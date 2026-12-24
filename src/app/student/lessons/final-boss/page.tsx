@@ -22,9 +22,9 @@ export default async function StudentFinalBossPage() {
     <main className="page student-final-boss">
       <Link className="student-final-boss-back" href="/student/lessons">← Kembali ke Scratch Forest</Link>
       <header className="student-final-boss-header">
-        <p className="mpin-eyebrow">SCRATCH FOREST · TANTANGAN TERAKHIR</p>
+        <p className="mpin-eyebrow">BITS2BYTES · TANTANGAN TERAKHIR</p>
         <h1><span aria-hidden="true">🏆 </span>{finalBoss.title}</h1>
-        <p>Uji pemahamanmu dari seluruh petualangan Scratch Beginner. Jawab 20 pertanyaan dengan teliti. Kamu memiliki maksimal dua kesempatan.</p>
+        <p>Uji pemahamanmu dari seluruh petualangan modul ini. Jawab 20 pertanyaan dengan teliti. Kamu memiliki maksimal dua kesempatan.</p>
       </header>
       <FinalBossRunner title={finalBoss.title} questions={finalBoss.questions} initialAttempts={finalBoss.attempts} />
     </main>
