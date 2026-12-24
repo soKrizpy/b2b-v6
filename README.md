@@ -399,3 +399,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Catatan historis pada bagian sebelumnya yang menyebut 40 Quiz Batch 2–3 belum memiliki pembahasan sudah tidak mencerminkan isi terkini: kedua batch kini masing-masing memuat 20 pembahasan.
 - Tetap pending: uji langsung proyek di Scratch Editor 3.0, kurasi 12 `referenceUrl` kosong Batch 1–3, serta pengujian dengan siswa SMP. Tidak ada perubahan runtime, database, Supabase, enrollment, assignment, atau Production.
 - Perubahan dokumentasi saja pada branch `preview`.
+
+
+## 2026-12-24 — Scratch Advance Admin integration preparation
+- Admin → Materi & Proyek now includes a module row whose title starts with `Scratch Advance`, while retaining the existing Beginner (29) and Intermediate (32) modules. The section appears only when the corresponding module row exists.
+- Admin → Edit Data Siswa already reads active modules dynamically and keeps enrollment explicit through the existing `Daftarkan & Aktifkan` action. Student Workspace remains enrollment-driven through `student_modules`; this change adds no automatic assignment.
+- Preview and Production share one Supabase database. No database rows, migrations, enrollments, assignments, student progress, Auth, or Production settings were changed. Consequently, Scratch Advance is not yet visible until its curriculum records are added through a separately approved operation.
+- Scratch Editor execution and runtime curriculum validation remain pending.
