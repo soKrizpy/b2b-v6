@@ -21,7 +21,7 @@
 3. Do not use the obsolete `scratch-beginner-12-pertemuan.json` as a source. It is an outdated 12-topic/12-meeting artifact and must not be restored or imported.
 4. Do not reconstruct, renumber, or overwrite the verified 16 topics from old drafts. Preserve existing topic IDs, order, `engine_topic_id` mappings, lesson content, quiz keys, Final Boss, and student progress unless the owner explicitly approves a specific change.
 5. Treat the database as runtime source of truth. Old source names/constants retained for application compatibility are not separate curricula and must not be used to create a second module.
-6. Scratch Intermediate preparation was explicitly reopened by the owner on 2026-12-20 for a 16-topic source-controlled blueprint and subsequent content authoring. It remains a draft only; Scratch Advance remains deferred. This approval does not authorize database writes, module activation, assignments, enrollment changes, or Production release.
+6. Scratch Intermediate (module 32) has owner-approved 16-topic content and is available in Admin → Materi & Proyek for editorial management. Its appearance in the Admin editor does not assign it to students or alter student progress. Scratch Beginner (module 29) remains the sole default student curriculum; no enrollment or assignment changes are included in this Admin visibility fix. Scratch Advance remains deferred.
 7. Any future curriculum change must update this document and README in the same Preview change. Never update Production or merge to `main` without separate owner approval.
 
 ## Cleanup record — 2026-12-16
@@ -37,11 +37,11 @@
 For curriculum work, read this file first. README and AI_HANDOFF link here. Historical audit notes, old drafts, prior module names/IDs, and old deployment checkpoints are not current instructions.
 
 
-## Approved future curriculum draft — 2026-12-20
+## Scratch Intermediate — Admin editorial access
 
 - Owner approved preparation of **Scratch Intermediate — 16 Topik** for larger students, with the planning assumption of kelas 4–6 SD.
 - The source-controlled blueprint is [SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md).
-- This is a future-curriculum draft, not a second active curriculum. Scratch Beginner module 29 remains the only active module.
+- Module 32 contains 16 published topic records and is exposed to Admin for editorial management. Scratch Beginner module 29 remains the default student curriculum; this Admin listing does not add enrollments or assignments.
 - Proposed structure: 16 topics/meetings; 12 learning nodes per topic; one main project and one optional bonus challenge per topic; one formative A/B check; five formal Quiz questions with four options per question; 20-question module Final Boss.
 - Reuse the shared Lesson Engine framework and approved Student Lesson visual standard. Keep Intermediate topic content distinct from Beginner.
 - No Supabase/database row, module/topic ID, enrollment, assignment, student progress, runtime quiz, Final Boss, schedule, or certificate was created or changed during blueprint preparation.
@@ -55,3 +55,9 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - Hands-on `Coba Dulu!` nodes belong to Praktik even if their stored type is `lesson`. Explanation and code-demonstration nodes belong to Materi. Topic-authored Refleksi prompts must appear in the one optional Reflection activity after Cek Pemahaman.
 - This audit did not mutate Supabase. Module active status was already correct.
 - Read-only content audit: 13 hands-on `Coba Dulu!` nodes are stored as `type: lesson` and must render in Praktik by instructional intent. There are 123 non-empty node code examples across 192 nodes; all 16 topics have project briefs and challenge instructions; 14 challenges include Scratch starter code. Topic 12 (paper game design) and Topic 15 (playtesting) are intentional non-code exceptions.
+
+
+## 2026-12-24 — Admin curriculum visibility
+
+- Admin → Materi & Proyek explicitly loads module IDs 29 (Scratch Beginner) and 32 (Scratch Intermediate), rather than filtering the query to module 29 only.
+- This is an Admin content-management visibility change. It does not mutate module rows, enrollments, assignments, topic progress, student access, or Production.
