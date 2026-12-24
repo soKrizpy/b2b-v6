@@ -121,14 +121,14 @@ Kompetensi: memisahkan sistem menjadi komponen berbasis peristiwa, mengatur komu
 5. Kontrak pesan: beri nama pesan berdasarkan peristiwa yang jelas, misalnya misi dimulai atau objek ditemukan.
 6. Urutan inisialisasi: pastikan variabel dan komponen siap sebelum event permainan dimulai.
 7. Duplikasi event: hindari beberapa skrip yang menanggapi pesan sama dan tanpa sengaja menggandakan skor atau efek.
-8. Antrean konseptual: pahami bahwa peristiwa yang datang berdekatan perlu diproses dengan urutan yang dirancang; buat List antrean jika proyek memerlukan kendali eksplisit.
+8. Antrean eksplisit: Scratch tidak menyediakan blok queue khusus. Jika perlu antrean FIFO, tambahkan event di akhir List, ambil dan hapus item pertama saat diproses, lalu tangani List kosong sebelum membaca item. Proses satu event pada satu waktu agar urutan dapat diperiksa.
 9. Data event: sertakan informasi peristiwa melalui variabel atau List yang disepakati, karena pesan broadcast Scratch tidak membawa parameter secara langsung.
 10. Sinkronisasi: tentukan kapan komponen harus menunggu hasil komponen lain sebelum melanjutkan.
 11. Penanganan konflik: cegah event berulang, event terlambat, dan event yang tidak relevan dengan status permainan.
 12. Pengujian sistem: catat urutan event dan pastikan setiap event menghasilkan respons tepat satu kali sesuai desain.
 
 ### Proyek Utama
-Buat permainan misi dengan pengendali, pemain, objek target, UI, dan skor. Gunakan pesan terstruktur seperti siapkan permainan, mulai misi, target ditemukan, dan misi selesai. Tentukan siapa yang mengirim dan menerima setiap pesan. Gunakan variabel status dan, bila perlu, List antrean untuk menata event yang harus diproses berurutan. Pastikan pesan tidak memicu penambahan skor ganda.
+Buat permainan misi dengan pengendali, pemain, objek target, UI, dan skor. Gunakan pesan terstruktur seperti siapkan permainan, mulai misi, target ditemukan, dan misi selesai. Tentukan siapa yang mengirim dan menerima setiap pesan. Jika event harus masuk antrean FIFO, tambahkan nama event dan data terkait ke akhir List, lalu ambil dan hapus item pertama saat pengendali memprosesnya. Tangani antrean kosong dan tetapkan satu pengendali sebagai pemilik List. Pastikan pesan tidak memicu penambahan skor ganda.
 
 **Uji proyek**
 - Semua komponen selesai inisialisasi sebelum misi dimulai.
