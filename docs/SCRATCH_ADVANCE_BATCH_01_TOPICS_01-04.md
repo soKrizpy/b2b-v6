@@ -129,8 +129,8 @@ Umpan balik: satu sumber status mengurangi konflik antar-skrip dan memudahkan pe
 2. Pemicu transisi adalah… A. Warna blok. B. Event atau kondisi yang ditetapkan. (Benar) C. Nama proyek. D. Ukuran panggung. Pembahasan: transisi terjadi saat pemicu terpenuhi.
 3. Risiko banyak boolean state? A. Boolean tidak tersedia. B. Sprite tak membaca boolean. C. Beberapa state dapat aktif bersamaan tanpa sengaja. (Benar) D. Boolean selalu kosong. Pembahasan: kombinasi boolean dapat menghasilkan keadaan bertentangan.
 4. Dua pemicu muncul bersamaan. Apa yang perlu dilakukan? A. Abaikan semua state. B. Hapus State. C. Jalankan tanpa aturan. D. Tetapkan prioritas konsisten. (Benar) Pembahasan: prioritas menjaga hasil tetap dapat diprediksi.
-5. Fungsi transition table? A. Menyimpan gambar. B. Mendokumentasikan state asal, pemicu, dan tujuan. (Benar) C. Menghitung ukuran sprite. D. Mengganti nama variabel. Pembahasan: tabel membantu memeriksa kelengkapan alur.
-Kunci batch topik 2: A, B, C, D, B.
+5. Fungsi transition table? A. Menyimpan gambar. B. Menghitung ukuran sprite. C. Mengganti nama variabel. D. Mendokumentasikan state asal, pemicu, dan tujuan. (Benar) Pembahasan: tabel membantu memeriksa kelengkapan alur.
+Kunci batch topik 2: A, B, C, D, D.
 
 ---
 
@@ -190,8 +190,8 @@ Umpan balik: FIFO memproses item yang datang paling awal.
 2. Struktur yang cocok untuk Undo? A. Queue B. Stack (Benar) C. Backdrop D. Broadcast. Pembahasan: aksi terbaru dibatalkan lebih dahulu.
 3. Stack berisi A, B, C; C paling baru. Pop mengambil… A. A B. B C. C (Benar) D. Semua. Pembahasan: Pop mengambil item terakhir masuk.
 4. Sebelum mengambil item pertama queue, periksa… A. Warna sprite. B. Jumlah backdrop. C. Nama proyek. D. Panjang List lebih dari nol. (Benar) Pembahasan: mencegah akses List kosong.
-5. Enqueue berarti… A. Hapus item terakhir. B. Tambahkan item ke akhir antrean. (Benar) C. Ganti semua item. D. Ambil item pertama. Pembahasan: enqueue memasukkan item baru di belakang.
-Kunci batch topik 3: A, B, C, D, B.
+5. Enqueue berarti… A. Hapus item terakhir. B. Ganti semua item. C. Tambahkan item ke akhir antrean. (Benar) D. Ambil item pertama. Pembahasan: enqueue memasukkan item baru di belakang.
+Kunci batch topik 3: A, B, C, D, C.
 
 ---
 
