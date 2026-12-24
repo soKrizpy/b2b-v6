@@ -645,7 +645,7 @@ export default function LessonWorkspace({
                   <span aria-hidden="true">📋</span> Salin kode
                 </button>
               </div>
-              {[29, 32].includes(topic.module_id) ? <ScratchBlockPreview code={codeText} /> : <pre><code>{codeText}</code></pre>}
+              {[29, 32, 34].includes(topic.module_id) ? <ScratchBlockPreview code={codeText} /> : <pre><code>{codeText}</code></pre>}
             </div>
           )}
           {nodeKind === "challenge" && (
