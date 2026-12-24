@@ -10,7 +10,7 @@ Siswa mampu mengukur perilaku proyek, menemukan bagian yang boros, memilih optim
 
 ### 12 Learning Nodes
 1. **Mengapa performa penting?** Kenali gejala proyek lambat: respons terlambat, animasi tersendat, atau terlalu banyak objek aktif.
-2. **Uji sebelum mengubah.** Jalankan skenario yang sama beberapa kali dan catat waktu atau jumlah kejadian yang dapat diamati.
+2. **Uji sebelum mengubah.** Scratch tidak menyediakan profiler performa bawaan. Jalankan skenario yang sama beberapa kali dan catat ukuran yang dapat diamati, seperti waktu dengan timer proyek, jumlah clone, atau jumlah pemeriksaan.
 3. **Temukan sumber beban.** Periksa loop terus-menerus, clone berlebihan, pemeriksaan berulang, dan pembaruan tampilan yang tidak diperlukan.
 4. **Biaya pengulangan.** Bandingkan satu pemeriksaan dengan pemeriksaan yang dilakukan terus-menerus pada setiap frame.
 5. **Pilih event yang tepat.** Gunakan event saat tindakan memang terjadi, bukan polling terus-menerus tanpa kebutuhan.
@@ -25,7 +25,7 @@ Siswa mampu mengukur perilaku proyek, menemukan bagian yang boros, memilih optim
 ### Project Brief
 - **title:** Eco Runner — Optimasi Proyek
 - **description:** Perbaiki proyek runner dengan banyak clone rintangan dan pemeriksaan yang berjalan terlalu sering.
-- **instructions:** Buat versi awal, tentukan skenario uji, catat gejalanya, optimalkan loop dan clone, lalu jalankan skenario yang sama. Tunjukkan bukti sebelum dan sesudah.
+- **instructions:** Buat versi awal, tentukan skenario uji yang dapat diulang, catat gejalanya dengan timer/variabel penghitung buatan sendiri, optimalkan loop dan clone, lalu jalankan skenario yang sama. Scratch tidak menyediakan profiler bawaan; tunjukkan bukti sebelum dan sesudah dari pengukuran proyek.
 - **referenceUrl:** https://scratch.mit.edu/projects/editor/
 
 ### Proyek Utama
@@ -126,7 +126,7 @@ Buat game arcade satu layar dengan kontrol sederhana. Informasi status harus dap
 **Kesalahan umum dan debugging:** teks terlalu kecil; warna status sulit dibedakan; tombol tidak memberi umpan balik; mode senyap justru menghilangkan informasi penting. Gunakan teks/ikon sebagai pengganti informasi yang sebelumnya hanya disampaikan lewat suara atau warna.
 
 ### Misi Bonus
-Tambahkan pilihan ukuran teks atau tingkat kontras tambahan menggunakan kostum/latar alternatif yang tetap konsisten dengan tata letak.
+Tambahkan pilihan ukuran teks atau tingkat kontras tambahan menggunakan kostum/latar alternatif yang tetap konsisten dengan tata letak. Fokus pada aksesibilitas yang dapat kamu bangun dan uji di dalam proyek; jangan mengklaim dukungan universal untuk screen reader atau seluruh platform hanya dari rancangan Scratch.
 
 ### Cek Pemahaman
 1. Mengapa status permainan tidak boleh dibedakan hanya dengan warna?
@@ -197,7 +197,7 @@ Siswa mampu menggabungkan beberapa bagian proyek melalui aturan komunikasi yang 
 6. **Hindari konflik data.** Tetapkan bagian yang bertanggung jawab mengubah setiap variabel bersama.
 7. **Integrasikan bertahap.** Hubungkan dua bagian, uji, lalu lanjutkan ke bagian berikutnya.
 8. **Tulis acceptance criteria.** Nyatakan kondisi yang harus terpenuhi agar fitur dianggap selesai.
-9. **Buat test case.** Siapkan input, tindakan, dan hasil yang diharapkan.
+9. **Buat test case.** Siapkan input, tindakan, dan hasil yang diharapkan; pengujian dilakukan dengan skenario manual yang dapat diulang, bukan framework unit test bawaan Scratch.
 10. **Lakukan regression test.** Uji kembali fitur lama setelah ada perubahan.
 11. **Catat versi dan perubahan.** Simpan ringkasan perubahan agar tim memahami apa yang berubah.
 12. **Telusuri kegagalan lintas bagian.** Periksa pesan, nilai variabel, urutan event, dan kondisi awal saat bagian tidak bekerja bersama.
@@ -205,7 +205,7 @@ Siswa mampu menggabungkan beberapa bagian proyek melalui aturan komunikasi yang 
 ### Project Brief
 - **title:** Mission Control — Sistem Terintegrasi
 - **description:** Bangun game misi yang terdiri dari kontrol pemain, sistem objektif, skor, musuh, dan antarmuka.
-- **instructions:** Rancang kontrak pesan dan data, integrasikan subsistem satu per satu, buat acceptance criteria serta test case, lalu lakukan regression test.
+- **instructions:** Rancang kontrak pesan dan data, integrasikan subsistem satu per satu, buat acceptance criteria serta test case manual, lalu lakukan regression test manual. Scratch tidak menyediakan framework unit test bawaan.
 - **referenceUrl:** https://scratch.mit.edu/projects/editor/
 
 ### Proyek Utama
