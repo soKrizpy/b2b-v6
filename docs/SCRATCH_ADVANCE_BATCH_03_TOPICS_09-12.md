@@ -66,11 +66,11 @@ Tambahkan perencanaan dua sampai tiga langkah. Bandingkan skor satu aksi langsun
 
 ### Quiz Formal (5 soal, masing-masing 4 opsi)
 1. Apa yang dimaksud utility dalam sistem pengambilan keputusan?
-   - A. Jumlah sprite di panggung.
+   - A. Nilai yang memperkirakan seberapa baik suatu aksi memenuhi tujuan.
    - B. Ukuran gambar latar.
-   - C. Nilai yang memperkirakan seberapa baik suatu aksi memenuhi tujuan.
+   - C. Jumlah sprite di panggung.
    - D. Urutan kostum yang dipakai agen.
-   **Kunci: C**
+   **Kunci: A**
 2. Mengapa aksi yang tidak aman sebaiknya disaring sebelum dibandingkan skornya?
    - A. Agar semua aksi mendapat skor sama.
    - B. Agar agen tidak memilih aksi yang melanggar prasyarat keselamatan.
@@ -91,10 +91,10 @@ Tambahkan perencanaan dua sampai tiga langkah. Bandingkan skor satu aksi langsun
    **Kunci: A**
 5. Apa perbedaan utama memilih aksi dan merencanakan beberapa langkah?
    - A. Keduanya selalu menghasilkan hal yang sama.
-   - B. Perencanaan tidak memerlukan tujuan.
-   - C. Memilih aksi menilai tindakan saat ini, sedangkan perencanaan menyusun urutan tindakan menuju tujuan.
+   - B. Memilih aksi menilai tindakan saat ini, sedangkan perencanaan menyusun urutan tindakan menuju tujuan.
+   - C. Perencanaan tidak memerlukan tujuan.
    - D. Memilih aksi hanya berlaku untuk sprite pemain.
-   **Kunci: C**
+   **Kunci: B**
 
 Kunci topik 9: C, B, D, A, C.
 
@@ -162,9 +162,9 @@ Buat panel log event yang menyimpan nama peristiwa dan nomor urutnya ke List. Ta
 1. Apa peran event dalam arsitektur berbasis peristiwa?
    - A. Menentukan ukuran panggung.
    - B. Menghapus semua variabel.
-   - C. Memicu respons ketika suatu kejadian berlangsung.
-   - D. Mengganti bahasa editor.
-   **Kunci: C**
+   - C. Mengganti bahasa editor.
+   - D. Memicu respons ketika suatu kejadian berlangsung.
+   **Kunci: D**
 2. Apa perbedaan broadcast dan broadcast and wait?
    - A. Keduanya selalu menghentikan semua sprite.
    - B. Broadcast and wait menunggu skrip penerima selesai sebelum skrip pengirim melanjutkan.
