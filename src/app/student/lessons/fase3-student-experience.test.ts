@@ -444,16 +444,16 @@ describe("Fase 3 student learning flow", () => {
     expect(html.match(/aria-label="Refleksi siswa"/g) ?? []).toHaveLength(1);
   });
 
-  it("renders Scratch-style blocks only for Scratch Beginner topic 1", () => {
-    const renderTopic = (orderIndex: number) => renderToStaticMarkup(createElement(LessonWorkspace, {
+  it("renders Scratch-style blocks for every Scratch Beginner topic and keeps other modules unchanged", () => {
+    const renderTopic = (orderIndex: number, moduleId = 29) => renderToStaticMarkup(createElement(LessonWorkspace, {
       topic: {
-        id: orderIndex === 0 ? 146 : 147,
-        module_id: 29,
-        module_title: "Scratch Beginner",
-        title: orderIndex === 0 ? "Mengenal Scratch" : "Topik berikutnya",
+        id: 146 + orderIndex,
+        module_id: moduleId,
+        module_title: moduleId === 29 ? "Scratch Beginner" : "Other Module",
+        title: orderIndex === 0 ? "Mengenal Scratch" : `Topik ${orderIndex + 1}`,
         description: null,
         order_index: orderIndex,
-        engine_topic_id: orderIndex === 0 ? "scratch-foundation-01" : "scratch-foundation-02",
+        engine_topic_id: `scratch-foundation-${String(orderIndex + 1).padStart(2, "0")}`,
       },
       content: {
         learningPath: [
@@ -466,17 +466,19 @@ describe("Fase 3 student learning flow", () => {
       submission: null, projectHistory: [], quizUnlocked: false,
     }));
 
-    const topicOne = renderTopic(0);
-    expect(topicOne).toContain("scratch-block-preview");
-    expect(topicOne).toContain("scratch-block--event");
-    expect(topicOne).toContain("scratch-block--motion");
-    expect(topicOne).toContain("scratch-block--looks");
-    expect(topicOne).toContain("scratch-block-label");
-    expect(topicOne).not.toContain("<pre>");
+    for (const orderIndex of [0, 1, 7, 15]) {
+      const html = renderTopic(orderIndex);
+      expect(html, `Scratch Beginner topic ${orderIndex + 1}`).toContain("scratch-block-preview");
+      expect(html).toContain("scratch-block--event");
+      expect(html).toContain("scratch-block--motion");
+      expect(html).toContain("scratch-block--looks");
+      expect(html).toContain("scratch-block-label");
+      expect(html).not.toContain("<pre>");
+    }
 
-    const topicTwo = renderTopic(1);
-    expect(topicTwo).toContain("<pre>");
-    expect(topicTwo).not.toContain("scratch-block-preview");
+    const otherModule = renderTopic(0, 30);
+    expect(otherModule).toContain("<pre>");
+    expect(otherModule).not.toContain("scratch-block-preview");
   });
 
   it("renders code examples for lesson and practice nodes, not only code-type nodes", () => {
