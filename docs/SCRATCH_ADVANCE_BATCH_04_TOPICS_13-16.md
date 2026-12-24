@@ -327,9 +327,9 @@ Buat dokumentasi teknis satu halaman yang berisi diagram subsistem, daftar pesan
 5. Presentasi proyek yang kuat menjelaskan...
    - A. Hanya nama sprite.
    - B. Hanya jumlah blok.
-   - C. Masalah, rancangan, keputusan teknis, dan bukti pengujian.
-   - D. Hanya durasi pengerjaan.
-   **Kunci: C**
+   - C. Hanya durasi pengerjaan.
+   - D. Masalah, rancangan, keputusan teknis, dan bukti pengujian.
+   **Kunci: D**
 
 ---
 
