@@ -31,7 +31,7 @@ Kompetensi: merancang agen permainan yang memilih aksi berdasarkan beberapa kebu
 12. Pengujian skenario: buat situasi dengan prioritas berbeda dan bandingkan keputusan agen; ubah satu bobot pada satu waktu.
 
 ### Proyek Utama
-Bangun robot penyelamat dengan minimal tiga aksi valid. Buat variabel keadaan untuk energi, jarak, bahaya, dan urgensi. Hitung skor utility setiap aksi menggunakan bobot yang ditentukan. Pilih aksi dengan skor tertinggi, jalankan, perbarui keadaan, lalu hitung ulang keputusan pada putaran berikutnya. Tampilkan skor dan alasan pilihan di layar.
+Bangun robot penyelamat dengan minimal tiga aksi valid. Buat variabel keadaan untuk energi, jarak, bahaya, dan urgensi. Tentukan prasyarat tiap aksi dan singkirkan aksi yang tidak valid sebelum membandingkan skor. Normalisasi faktor pada skala yang sama (misalnya 0–10), dokumentasikan bobot, dan pilih skor tertinggi; gunakan urutan prioritas tetap jika seri. Jalankan satu aksi, perbarui keadaan, lalu hitung ulang keputusan. Tampilkan skor dan alasan pilihan di layar.
 
 **Uji proyek**
 - Robot memilih mengisi energi ketika energi terlalu rendah dan aksi lain tidak aman.
@@ -128,7 +128,7 @@ Kompetensi: memisahkan sistem menjadi komponen berbasis peristiwa, mengatur komu
 12. Pengujian sistem: catat urutan event dan pastikan setiap event menghasilkan respons tepat satu kali sesuai desain.
 
 ### Proyek Utama
-Buat permainan misi dengan pengendali, pemain, objek target, UI, dan skor. Gunakan pesan terstruktur seperti siapkan permainan, mulai misi, target ditemukan, dan misi selesai. Tentukan siapa yang mengirim dan menerima setiap pesan. Jika event harus masuk antrean FIFO, tambahkan nama event dan data terkait ke akhir List, lalu ambil dan hapus item pertama saat pengendali memprosesnya. Tangani antrean kosong dan tetapkan satu pengendali sebagai pemilik List. Pastikan pesan tidak memicu penambahan skor ganda.
+Buat permainan misi dengan pengendali, pemain, objek target, UI, dan skor. Gunakan pesan terstruktur seperti siapkan permainan, mulai misi, target ditemukan, dan misi selesai. Tentukan siapa yang mengirim dan menerima setiap pesan. Jika event harus masuk antrean FIFO, simpan nama event dan payload pada dua List sejajar (indeks yang sama adalah satu pesan); tambahkan keduanya dalam satu prosedur enqueue dan hapus keduanya bersama-sama saat dequeue. Tangani antrean kosong dan tetapkan satu pengendali sebagai pemilik List. Pastikan pesan tidak memicu penambahan skor ganda.
 
 **Uji proyek**
 - Semua komponen selesai inisialisasi sebelum misi dimulai.
@@ -225,7 +225,7 @@ Kompetensi: mengumpulkan data permainan, membersihkan dan merangkum data, lalu m
 12. Interpretasi: tulis kesimpulan yang didukung data, sebutkan batas data, dan hindari menyatakan sebab-akibat hanya dari pola.
 
 ### Proyek Utama
-Buat dashboard mini dari data skor atau waktu penyelesaian permainan. Simpan setidaknya 10 hasil dalam List. Validasi data, hitung ringkasan statistik, lalu tampilkan grafik batang per kategori. Sediakan filter sederhana dan label sumbu. Tampilkan jumlah data yang digunakan agar pengguna tahu dasar perhitungannya.
+Buat dashboard mini dari data skor atau waktu penyelesaian permainan. Simpan hasil numerik dan label kategori dalam dua List sejajar; indeks yang sama harus merujuk pada satu catatan. Validasi data, hitung jumlah data valid, total, rata-rata (total dibagi jumlah data valid), minimum, dan maksimum. Tangani jumlah data valid nol sebelum membagi. Tampilkan grafik batang dengan skala berdasarkan nilai maksimum, filter sederhana, label sumbu, dan jumlah data yang sedang ditampilkan.
 
 **Uji proyek**
 - Rata-rata sesuai perhitungan manual pada data uji.
@@ -323,7 +323,7 @@ Kompetensi: memahami komunikasi data bersama, sinkronisasi keadaan permainan, id
 12. Pengujian multiplayer: uji dengan beberapa sesi/pemain yang diizinkan, amati keterlambatan, konflik, dan perilaku saat koneksi terputus.
 
 ### Proyek Utama
-Buat papan skor bersama atau permainan bergiliran menggunakan Cloud Variables jika fitur tersedia pada akun/proyek. Jangan merancangnya sebagai aksi real-time yang membutuhkan sinkronisasi cepat. Simpan data numerik dengan format yang dijelaskan, pisahkan skor lokal dan skor bersama, dan tampilkan kapan nilai terakhir diterima. Rancang aturan penulisan agar satu pemain tidak sembarang menimpa data pemain lain. Jika fitur cloud tidak tersedia, buat simulasi dua pemain lokal dan dokumentasikan bagian yang belum benar-benar tersinkronisasi.
+Buat papan skor bersama atau permainan bergiliran menggunakan Cloud Variables jika fitur tersedia pada akun/proyek. Jangan merancangnya sebagai aksi real-time yang membutuhkan sinkronisasi cepat. Simpan hanya angka dengan format yang didokumentasikan; jika beberapa nilai dikemas menjadi satu angka, tentukan batas digit dan validasi saat membaca. Pisahkan skor lokal dan skor bersama. Batasi frekuensi update—kirim saat nilai berubah atau akhir giliran, bukan setiap frame—dan tampilkan kapan nilai terakhir diterima. Rancang aturan giliran/kepemilikan agar pemain tidak sembarang menimpa data pemain lain. Jika fitur cloud tidak tersedia, buat simulasi dua pemain lokal dan dokumentasikan bagian yang belum benar-benar tersinkronisasi.
 
 **Uji proyek**
 - Data lokal dan cloud tidak tertukar.
