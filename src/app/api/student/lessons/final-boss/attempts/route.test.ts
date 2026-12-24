@@ -18,7 +18,6 @@ vi.mock("@/lib/auth/require-admin", () => ({
 }));
 vi.mock("@/lib/lesson-engine/final-boss", () => ({
   getStudentFinalBoss: mocks.getStudentFinalBoss,
-  SCRATCH_BEGINNER_ASSESSMENT_ID: 2,
   FINAL_BOSS_QUESTION_COUNT: 20,
 }));
 vi.mock("@/lib/supabase/admin", () => ({ createSupabaseAdminClient: mocks.createSupabaseAdminClient }));
