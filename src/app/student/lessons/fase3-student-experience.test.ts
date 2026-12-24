@@ -530,6 +530,28 @@ describe("Fase 3 student learning flow", () => {
     expect(html).not.toContain(">y: (pilih acak");
   });
 
+  it("colors Scratch sensing, sound, control, looks, event, and variable blocks", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 153, module_id: 29, module_title: "Scratch Beginner", title: "Efek Suara dan Umpan Balik Game", description: null, order_index: 14, engine_topic_id: "scratch-foundation-15" },
+      content: {
+        learningPath: [{
+          id: "full-block-families", type: "practice", title: "Contoh Kode",
+          content: "Uji respons saat sprite menyentuh target.",
+          code: "when green flag clicked\\nset [Score] to 0\\nforever\\n  if <touching [Target]?> then\\n    start sound [berhasil]\\n    change [color] effect by 25\\n    wait until <not <touching [Target]?>>\\n    change [Score] by 1\\n    broadcast [Mulai]\\n  end",
+        }],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+    for (const kind of ["event", "variable", "control", "sound", "looks"]) {
+      expect(html).toContain("scratch-block--" + kind);
+    }
+    expect(html).toContain("scratch-block-reporter--sensing");
+    expect(html).toContain("touching [Target]?");
+    expect(html).toContain("broadcast [Mulai]");
+  });
+
   it("renders code examples for lesson and practice nodes, not only code-type nodes", () => {
     const renderNode = (node: { id: string; type: string; title: string; content: string; code: string }) =>
       renderToStaticMarkup(createElement(LessonWorkspace, {
