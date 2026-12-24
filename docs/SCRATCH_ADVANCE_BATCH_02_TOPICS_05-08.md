@@ -121,7 +121,7 @@ Kompetensi: membangun peta secara algoritmis menggunakan grid, aturan pembangkit
 5. Membaca dan menulis sel: buat blok kustom untuk mengambil atau mengubah nilai sel pada baris dan kolom tertentu.
 6. Batas grid: periksa baris dan kolom sebelum mengakses List agar indeks tidak keluar dari ukuran peta.
 7. Aturan pembangkitan: gunakan peluang terkontrol untuk menentukan sel menjadi dinding atau ruang kosong.
-8. Seed dan pengulangan: hasil acak sulit dibandingkan; simpan hasil peta atau gunakan seed agar bug dapat direproduksi.
+8. Mengulang hasil acak: blok acak bawaan Scratch tidak menyediakan pengaturan seed. Simpan data peta yang dihasilkan untuk mengulang bug, atau buat generator angka pseudo-acak sendiri dengan variabel seed jika memang diperlukan.
 9. Titik khusus: tempatkan mulai dan tujuan setelah pembangkitan, pastikan keduanya bukan dinding dan tidak menempati sel sama.
 10. Validasi peta: periksa apakah tujuan dapat dicapai dari titik mulai; jika tidak, buat ulang atau perbaiki beberapa sel.
 11. Tampilan peta: gunakan clone atau sprite sel untuk menggambar grid dari data List, bukan menjadikan tampilan sebagai satu-satunya penyimpanan.
