@@ -374,3 +374,11 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Final Boss diverifikasi: 20 soal, 80 opsi, 20 pembahasan, distribusi kunci 5/5/5/5; tabel kunci cocok dengan kunci pada setiap soal.
 - Batch 1–3 masih memiliki 12 `referenceUrl` kosong. Field tetap ada; jangan mengisi dengan tautan acak. Perlu diputuskan apakah rujukan eksternal yang benar-benar relevan dibutuhkan.
 - Review isi Batch 1 dan Batch 4 dilakukan; validasi langsung seluruh proyek di Scratch Editor masih belum dilakukan. Materi tetap draft dokumentasi pada preview, bukan modul live.
+
+
+## 2026-12-24 — Scratch Advance audit teknis proyek (pass 4)
+- Batch 1: operasi Undo pada stack diperjelas agar bukan sekadar menampilkan aksi terakhir; proyek harus menyimpan data aksi yang cukup dan menjalankan kebalikan aksi untuk memulihkan keadaan.
+- Batch 2: prosedur fraktal diperjelas memakai parameter per pemanggilan; rumus indeks grid 10 kolom ditegaskan; BFS kini menentukan isi antrean, waktu penandaan visited, penyimpanan parent, dan pembalikan urutan rekonstruksi; variabel gerak clone harus diinisialisasi pada skrip clone.
+- Batch 3: antrean event Scratch ditegaskan sebagai implementasi List FIFO buatan sendiri (tambah di akhir, ambil/hapus item pertama, tangani kosong, satu pengendali memiliki antrean).
+- Verifikasi ini adalah audit dokumen dan konsistensi algoritma, bukan eksekusi proyek di Scratch Editor. Pengujian runtime tetap pending; `referenceUrl` kosong Batch 1–3 juga belum diputuskan.
+- Perubahan hanya dokumentasi pada branch `preview`; tidak ada perubahan runtime, database, Supabase, enrollment, assignment, atau Production.
