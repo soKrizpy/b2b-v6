@@ -31,7 +31,7 @@ Kompetensi: memahami prosedur yang memanggil dirinya sendiri, menentukan kondisi
 12. Tantangan desain: bandingkan pohon dua cabang dan tiga cabang; pilih parameter yang tetap terbaca dan tidak memenuhi layar.
 
 ### Proyek Utama
-Buat pohon fraktal interaktif dengan blok kustom rekursif yang memiliki input panjang, sudut, dan kedalaman. Jika kedalaman = 0, hentikan pemanggilan anak. Jika belum, simpan posisi dan arah, gambar cabang kiri dengan panjang dan kedalaman yang lebih kecil, pulihkan posisi dan arah induk, lalu gambar cabang kanan. Pulihkan lagi keadaan induk sebelum prosedur selesai. Jangan mengandalkan satu variabel global untuk menyimpan kedalaman atau panjang semua tingkat rekursi. Sediakan kontrol kedalaman terbatas, misalnya 0–6, dan tombol Gambar Ulang.
+Buat pohon fraktal interaktif dengan blok kustom rekursif yang memiliki input panjang, sudut, kedalaman, xAwal, yAwal, dan arahAwal. Jika kedalaman = 0, hentikan pemanggilan anak. Jika belum, gambar cabang kiri dengan panjang dan kedalaman yang lebih kecil, lalu panggil kembali prosedur untuk cabang kanan dari titik dan arah induk yang disimpan pada input. Pastikan setiap pemanggilan menerima nilai posisinya sendiri; jangan mengandalkan satu variabel global untuk menyimpan posisi, arah, panjang, atau kedalaman semua tingkat rekursi. Sediakan kontrol kedalaman terbatas, misalnya 0–6, dan tombol Gambar Ulang.
 
 **Uji proyek**
 - Kedalaman 0 tidak memanggil prosedur lagi.
