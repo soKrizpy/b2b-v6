@@ -54,12 +54,14 @@ type Props = {
   quizUnlocked?: boolean;
 };
 function renderScratchBlockText(text: string) {
-  const parts = text.split(/(\(?pilih acak\s*\([^)]*\)\s*sampai\s*\([^)]*\)\)?|\(?pick random\s*\([^)]*\)\s*to\s*\([^)]*\)\)?|\((?:gabungkan|join|lebih besar|lebih kecil|sama dengan)\b[^)]*\)|<[^>\n]*(?:touching|menyentuh|key \[|tombol|mouse down|mouse x|mouse y|\s[<>]=?\s|\s=\s|\b(?:and|or|not)\b)[^>\n]*>)/gi);
+  const parts = text.split(/(\\(?pilih acak\\s*\\([^)]*\\)\\s*sampai\\s*\\([^)]*\\)\\)?|\\(?pick random\\s*\\([^)]*\\)\\s*to\\s*\\([^)]*\\)\\)?|\\((?:gabungkan|join|lebih besar|lebih kecil|sama dengan|item\\s+[^)]*\\s+dari|panjang dari)\\b[^)]*\\)|<[^>\\n]*(?:touching|menyentuh|key \\[|tombol|mouse down|mouse x|mouse y|\\s(?:[<>]=?|=|≠|≤|≥)\\s|\\b(?:and|or|not)\\b)[^>\\n]*>)/gi);
   return parts.map((part, index) => {
-    const sensing = /^<[^>]*(?:touching|menyentuh|key \[|tombol|mouse down|mouse x|mouse y)/i.test(part);
-    const operator = /^\(?\s*(?:pilih acak|pick random|gabungkan|join|lebih besar|lebih kecil|sama dengan)\b/i.test(part) ||
-      /^<[^>]*(?:\s[<>]=?\s|\s=\s|\b(?:and|or|not)\b)/i.test(part);
+    const sensing = /^<[^>]*(?:touching|menyentuh|key \\[|tombol|mouse down|mouse x|mouse y)/i.test(part);
+    const variable = /^\\(?\\s*(?:item\\s+.*\\s+dari|panjang dari)\\b/i.test(part);
+    const operator = /^\\(?\\s*(?:pilih acak|pick random|gabungkan|join|lebih besar|lebih kecil|sama dengan)\\b/i.test(part) ||
+      /^<[^>]*(?:\\s(?:[<>]=?|=|≠|≤|≥)\\s|\\b(?:and|or|not)\\b)/i.test(part);
     if (sensing) return <span className="scratch-block-reporter scratch-block-reporter--sensing" key={index}>{part}</span>;
+    if (variable) return <span className="scratch-block-reporter scratch-block-reporter--variable" key={index}>{part}</span>;
     if (operator) return <span className="scratch-block-reporter" key={index}>{part}</span>;
     return <span key={index}>{part}</span>;
   });
@@ -642,7 +644,7 @@ export default function LessonWorkspace({
                   <span aria-hidden="true">📋</span> Salin kode
                 </button>
               </div>
-              {topic.module_id === 29 ? <ScratchBlockPreview code={codeText} /> : <pre><code>{codeText}</code></pre>}
+              {[29, 32].includes(topic.module_id) ? <ScratchBlockPreview code={codeText} /> : <pre><code>{codeText}</code></pre>}
             </div>
           )}
           {nodeKind === "challenge" && (
