@@ -1,7 +1,7 @@
 # Bits2Bytes v6 — Project Authority
 
 
-Scratch Beginner code examples use Scratch-category colors for standalone and nested reporter blocks. Random reporters such as `(pilih acak (1) sampai (10))` stay colored inside their parent block, and a `pergi ke x: ...` command followed by `y: ...` is rendered as one Motion block. Sprite labels and explanatory context remain plain text; copied source code is unchanged.
+Scratch Beginner code examples use Scratch-category colors across all 16 topics: Event, Motion, Looks, Sound, Control, Sensing, Operator, Variable, and Pen. Nested sensing/operator reporters retain their own category color, and a `pergi ke x: ...` command followed by `y: ...` stays one unwrapped Motion block. Sprite labels and explanatory context remain plain text; copied source code is unchanged.
 
 > **Current curriculum authority:** [docs/CURRICULUM_AUTHORITY.md](docs/CURRICULUM_AUTHORITY.md). The only active curriculum is **Scratch Beginner — 16 Topik** (Supabase module ID 29), with exactly 16 topics / 16 learning meetings. Do not use the obsolete 12-meeting JSON or old curriculum drafts.
 
