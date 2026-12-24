@@ -348,7 +348,8 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Editorial draft only; no database/runtime/enrollment/student-progress changes.
 
 ## Scratch Advance — Status Persiapan Kurikulum (24 Desember 2026)
-- Seluruh 16 topik telah disusun dalam empat batch dokumentasi: 192/192 learning nodes; 16/16 Project Brief, proyek utama, misi bonus, Cek Pemahaman, dan Refleksi; 80/80 Quiz Formal.
-- Distribusi kunci Quiz Formal terverifikasi seimbang: A=20, B=20, C=20, D=20.
-- Final Boss 20 soal belum disusun. Audit menyeluruh lintas dokumen dan verifikasi proyek langsung di Scratch Editor masih menunggu.
-- Status hanya persiapan dokumentasi pada branch preview; belum diaktifkan di website, database, atau runtime. Tidak ada perubahan Supabase/produksi.
+- Seluruh 16 topik telah disusun dalam empat batch dokumentasi: 192/192 learning nodes; 16/16 Project Brief empat field, proyek utama, Misi Bonus, Cek Pemahaman, dan Refleksi; 80/80 Quiz Formal.
+- Final Boss telah disusun: 20/20 soal dengan empat opsi; distribusi kunci terverifikasi A=5, B=5, C=5, D=5.
+- Audit struktur lintas empat batch: 16 topik; 12 learning nodes/topik; lima Quiz Formal/topik; Refleksi memakai tiga prompt standar dan ditempatkan setelah Cek Pemahaman; kunci Quiz Formal seimbang A=20, B=20, C=20, D=20. Judul topik diselaraskan dengan blueprint.
+- Belum dilakukan validasi eksekusi proyek di Scratch Editor. Audit editorial/akurasi teknis lanjutan masih diperlukan sebelum materi dinyatakan final.
+- Status hanya persiapan dokumentasi pada branch preview; belum diaktifkan di website, database, enrollment, assignment, atau progres siswa. Tidak ada perubahan Supabase/Production.
