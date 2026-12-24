@@ -9,7 +9,7 @@ type Topic = {
   project: { title: string; description: string; instructions: string; referenceUrl: string };
 };
 
-export default function TopicEditor({ topics, initialSelectedId }: { topics: Topic[]; initialSelectedId?: number }) {
+export default function TopicEditor({ moduleTitle, topics, initialSelectedId }: { moduleTitle: string; topics: Topic[]; initialSelectedId?: number }) {
   const router = useRouter();
   const [topicList, setTopicList] = useState<Topic[]>(topics);
   const [selectedId, setSelectedId] = useState(() => topics.some((topic) => topic.id === initialSelectedId) ? initialSelectedId! : topics[0]?.id ?? 0);
@@ -94,7 +94,7 @@ export default function TopicEditor({ topics, initialSelectedId }: { topics: Top
   const field: React.CSSProperties = { width: "100%", padding: 11, border: "1px solid var(--border, #d1d5db)", borderRadius: 9, background: "var(--card, #fff)" };
   if (!topicList.length) return <p>Belum ada topik yang dapat dikelola.</p>;
   return <div className="admin-topic-editor">
-    <nav className="admin-topic-list" aria-label="Pilih topik dalam modul Scratch Beginner">
+    <nav className="admin-topic-list" aria-label={`Pilih topik dalam modul ${moduleTitle}`}>
       <div className="admin-topic-list-heading"><strong>Daftar topik</strong><span>{topicList.length} bagian</span></div>
       {topicList.map((topic) => <button key={topic.id} type="button" onClick={() => choose(topic.id)}
         aria-pressed={selectedId === topic.id} className={selectedId === topic.id ? "is-selected" : ""}>
