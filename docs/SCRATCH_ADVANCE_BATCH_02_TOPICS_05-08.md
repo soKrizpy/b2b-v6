@@ -21,8 +21,8 @@ Kompetensi: memahami prosedur yang memanggil dirinya sendiri, menentukan kondisi
 2. Rekursi: prosedur rekursif memanggil prosedur yang sama untuk menyelesaikan bagian masalah yang lebih kecil.
 3. Kondisi dasar: tentukan kapan cabang tidak boleh dibuat lagi, misalnya saat kedalaman mencapai nol.
 4. Risiko tanpa henti: pemanggilan tanpa kondisi berhenti dapat terus berjalan dan membuat proyek macet.
-5. Parameter: kirim panjang cabang, sudut, dan kedalaman agar satu prosedur menghasilkan variasi.
-6. Blok kustom Scratch: rancang blok kustom gambar cabang dengan input panjang dan kedalaman.
+5. Parameter: kirim panjang cabang, sudut, dan kedalaman sebagai input blok kustom; gunakan input prosedur untuk menjaga nilai tiap tingkat rekursi tetap terpisah.
+6. Blok kustom Scratch: rancang blok gambar cabang dengan input panjang, sudut, dan kedalaman; panggil blok yang sama untuk cabang anak dengan nilai yang sudah dikurangi.
 7. Urutan gerak: maju sepanjang cabang, putar, gambar cabang anak, kembali ke posisi dan arah semula, lalu ulangi ke sisi lain.
 8. Menjaga keadaan: simpan posisi dan arah sebelum menggambar cabang anak; pulihkan setelahnya.
 9. Mengecilkan masalah: setiap cabang anak harus lebih pendek daripada induknya, misalnya panjang dikalikan 0,7.
@@ -31,7 +31,7 @@ Kompetensi: memahami prosedur yang memanggil dirinya sendiri, menentukan kondisi
 12. Tantangan desain: bandingkan pohon dua cabang dan tiga cabang; pilih parameter yang tetap terbaca dan tidak memenuhi layar.
 
 ### Proyek Utama
-Buat pohon fraktal interaktif dengan blok kustom rekursif. Gunakan kondisi dasar kedalaman sama dengan nol. Pada setiap tingkat, gambar batang, kurangi panjang cabang anak, lalu gambar dua cabang dengan sudut berbeda. Pulihkan posisi dan arah setelah setiap pemanggilan anak. Sediakan kontrol kedalaman terbatas, misalnya 0–6, dan tombol Gambar Ulang.
+Buat pohon fraktal interaktif dengan blok kustom rekursif yang memiliki input panjang, sudut, dan kedalaman. Jika kedalaman = 0, hentikan pemanggilan anak. Jika belum, simpan posisi dan arah, gambar cabang kiri dengan panjang dan kedalaman yang lebih kecil, pulihkan posisi dan arah induk, lalu gambar cabang kanan. Pulihkan lagi keadaan induk sebelum prosedur selesai. Jangan mengandalkan satu variabel global untuk menyimpan kedalaman atau panjang semua tingkat rekursi. Sediakan kontrol kedalaman terbatas, misalnya 0–6, dan tombol Gambar Ulang.
 
 **Uji proyek**
 - Kedalaman 0 tidak memanggil prosedur lagi.
@@ -128,7 +128,7 @@ Kompetensi: membangun peta secara algoritmis menggunakan grid, aturan pembangkit
 12. Pengujian generator: buat banyak peta, hitung peta yang valid, dan catat aturan yang sering menghasilkan jalan buntu.
 
 ### Proyek Utama
-Bangun generator peta grid 10 × 8. Simpan 80 status sel dalam List. Buat blok kustom untuk mengubah pasangan baris-kolom menjadi indeks List. Buat dinding berdasarkan peluang, lalu tempatkan titik mulai dan tujuan pada sel kosong. Periksa keterjangkauan sebelum menerima peta. Jika gagal, ulangi dengan batas jumlah percobaan agar generator tidak berputar tanpa akhir.
+Bangun generator peta grid 10 × 8. Simpan 80 status sel dalam List. Buat blok kustom untuk mengubah pasangan baris-kolom menjadi indeks List dengan rumus (baris - 1) × 10 + kolom; pastikan baris dan kolom dimulai dari 1 dan divalidasi sebelum membaca atau mengubah List. Buat dinding berdasarkan peluang, lalu tempatkan titik mulai dan tujuan pada sel kosong. Periksa keterjangkauan sebelum menerima peta. Jika gagal, ulangi dengan batas jumlah percobaan agar generator tidak berputar tanpa akhir.
 
 **Uji proyek**
 - List berisi tepat 80 nilai setelah peta dibuat.
@@ -225,7 +225,7 @@ Kompetensi: memodelkan pencarian jalur pada grid, menggunakan antrean dan daftar
 12. Menguji kasus sulit: uji tujuan dekat, tujuan terhalang, koridor sempit, jalur bercabang, dan peta tanpa jalur.
 
 ### Proyek Utama
-Buat pencari jalur BFS pada grid. Gunakan List untuk antrean, daftar kunjungan, dan parent. Masukkan titik mulai ke antrean. Selama antrean belum kosong dan tujuan belum ditemukan: ambil sel paling depan, periksa empat tetangganya, lalu masukkan tetangga yang valid dan belum dikunjungi sambil mencatat parent. Jika tujuan ditemukan, susun jalur dari parent dan tampilkan. Jika antrean kosong, tampilkan “Jalur tidak ditemukan”.
+Buat pencari jalur BFS pada grid. Gunakan List Antrean yang menyimpan indeks sel, List Dikunjungi, dan List Parent yang memiliki satu posisi untuk setiap sel. Inisialisasi Parent dengan 0, lalu masukkan indeks mulai ke antrean dan tandai mulai sebagai dikunjungi. Selama antrean belum kosong dan tujuan belum ditemukan: simpan item pertama sebagai sel aktif, hapus item pertama, periksa empat tetangganya yang berada di dalam batas, bukan dinding, dan belum dikunjungi. Tandai tetangga saat dimasukkan ke antrean dan simpan Parent[indeksTetangga] = indeksSelAktif. Jika tujuan ditemukan, mulai dari indeks tujuan, ikuti Parent sampai indeks mulai, lalu balik urutan jalur untuk menampilkannya. Jika antrean kosong, tampilkan “Jalur tidak ditemukan”.
 
 **Uji proyek**
 - BFS menemukan jalur pada koridor sederhana.
@@ -318,12 +318,12 @@ Kompetensi: membuat simulasi gerak berbasis posisi, kecepatan, percepatan, tumbu
 7. Gravitasi: tambahkan nilai gravitasi pada komponen kecepatan vertikal setiap langkah.
 8. Tumbukan batas: ketika partikel melewati lantai atau dinding, koreksi posisinya ke batas dan balik komponen kecepatan yang sesuai.
 9. Redaman: kalikan kecepatan setelah pantulan dengan faktor di bawah 1 untuk menggambarkan kehilangan energi.
-10. Clone partikel: gunakan clone agar setiap partikel memiliki posisi dan kecepatan awal sendiri; pisahkan variabel global dan variabel khusus clone dengan cermat.
+10. Clone partikel: gunakan variabel khusus sprite ini saja untuk posisi dan kecepatan tiap clone. Setelah membuat clone, inisialisasi nilai lokal clone tersebut pada skrip ketika aku mulai sebagai clone; jangan menganggap perubahan variabel lokal setelah pembuatan clone otomatis diteruskan dari sprite induk.
 11. Pengendalian jumlah: batasi jumlah clone dan hapus clone yang keluar dari area simulasi agar proyek tetap ringan.
 12. Eksperimen: ubah gravitasi, redaman, dan jumlah partikel satu per satu; catat dampaknya.
 
 ### Proyek Utama
-Bangun simulasi partikel yang jatuh dan memantul di dalam arena. Setiap partikel memiliki posisi, vx, vy, dan percepatan gravitasi. Pada setiap langkah, perbarui kecepatan lalu posisi. Saat menyentuh lantai, koreksi posisi agar tidak menembus batas dan balik vy dengan redaman. Gunakan clone untuk membuat beberapa partikel dengan batas jumlah yang jelas.
+Bangun simulasi partikel yang jatuh dan memantul di dalam arena. Sprite pengendali membuat clone, lalu setiap clone menginisialisasi posisi, vx, vy, dan percepatan lokalnya sendiri ketika mulai sebagai clone. Pada setiap langkah, perbarui kecepatan lalu posisi. Saat menyentuh lantai, koreksi posisi agar tidak menembus batas dan balik vy dengan redaman. Gunakan clone untuk membuat beberapa partikel dengan batas jumlah yang jelas.
 
 **Uji proyek**
 - Partikel jatuh ketika gravitasi aktif.
