@@ -1052,3 +1052,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Renderer bersama kini memetakan kategori tersebut ke warna Scratch; reporter sensing (misalnya `touching [Target]?`) dan operator tampil sebagai reporter inline berwarna.
 - Baris kode tetap satu baris; pasangan koordinat x/y tetap digabung. Label sprite dan teks instruksi tidak diwarnai sebagai blok.
 - Perubahan hanya presentasi Student Workspace module 29. String sumber/copy code, data kurikulum, database, API, progress, Auth/MPIN, dan Production tidak diubah.
+
+
+## 2026-12-24 — Scratch Advance authoring batch 1
+
+- Authored topics 1–4 with 12 nodes each, Project Brief, main project, optional bonus, A/B Cek Pemahaman, standard Refleksi, and five formal Quiz questions each.
+- Correct answer distribution for the 20 Quiz questions is A/B/C/D = 5/5/5/5.
+- Progress: 48/192 nodes (25%); 20/80 formal Quiz questions.
+- Scratch 3.0 editor validation is still pending; examples are authored drafts, not claimed as executed.
+- No database, runtime module, student assignment, enrollment, or progress changes.
