@@ -54,10 +54,8 @@ Tambahkan perencanaan dua sampai tiga langkah. Bandingkan skor satu aksi langsun
    - A. Mengurutkan aksi berdasarkan seberapa baik aksi memenuhi tujuan.
    - B. Mengubah kostum robot secara otomatis.
    **Kunci: A**
-2. Mengapa skor perlu dihitung ulang setelah keadaan berubah?
-   - A. Agar robot selalu mengulang aksi pertama.
-   - B. Karena aksi terbaik bergantung pada kondisi lingkungan saat ini.
-   **Kunci: B**
+
+Umpan balik: skor utility membantu membandingkan pilihan tindakan berdasarkan tujuan dan kondisi yang sedang dihadapi agen.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
@@ -148,10 +146,8 @@ Buat panel log event yang menyimpan nama peristiwa dan nomor urutnya ke List. Ta
    - A. Ketika pengirim perlu menunggu skrip penerima selesai sebelum melanjutkan.
    - B. Ketika pesan harus dihapus tanpa diproses.
    **Kunci: A**
-2. Mengapa nama pesan perlu memiliki arti yang jelas?
-   - A. Agar setiap sprite memiliki ukuran sama.
-   - B. Agar pengembang mudah memahami peristiwa dan menentukan penerimanya.
-   **Kunci: B**
+
+Umpan balik: broadcast and wait menahan kelanjutan skrip pengirim sampai skrip yang dipicu pesan selesai. Gunakan hanya jika urutan itu memang diperlukan.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
@@ -243,10 +239,8 @@ Tambahkan perbandingan dua kelompok data dan tampilkan perubahan nilai rata-rata
    - A. Agar semua nilai menjadi sama.
    - B. Agar data kosong atau tidak valid tidak merusak hasil analisis.
    **Kunci: B**
-2. Apa yang harus dilakukan sebelum menyimpulkan hasil dari grafik?
-   - A. Memeriksa label, skala, jumlah data, dan batas pengamatan.
-   - B. Menghapus nilai yang tidak sesuai harapan.
-   **Kunci: A**
+
+Umpan balik: pemeriksaan mencegah nilai kosong atau salah format masuk ke perhitungan. Hasil analisis menjadi lebih dapat dipercaya.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
@@ -339,10 +333,8 @@ Rancang protokol ronde sederhana dengan status menunggu, berlangsung, dan selesa
    - A. Kata sandi dan alamat pemain.
    - B. Nilai numerik permainan yang diperlukan dan tidak sensitif.
    **Kunci: B**
-2. Apa yang harus ditampilkan ketika pembaruan cloud belum diterima?
-   - A. Status belum tersinkron atau menunggu pembaruan, bukan mengklaim data sudah tersimpan.
-   - B. Pesan bahwa semua pemain pasti sudah menerima nilai terbaru.
-   **Kunci: A**
+
+Umpan balik: Cloud Variables Scratch menyimpan nilai numerik. Jangan menyimpan data pribadi; tampilkan status sinkronisasi secara jujur karena pembaruan dapat tertunda atau tidak tersedia.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
