@@ -91,7 +91,7 @@ function ScratchBlockPreview({ code }: { code: string }) {
     const lower = trimmed.toLowerCase();
     const kind =
       /^(ketika |when |upon |broadcast |siarkan |kirim pesan |saat menerima |when i receive )/.test(lower) ? "event" :
-      /^(gerak |move |putar |turn |pergi ke |go to |meluncur |glide |ubah x |ubah y |set x |set y |point in direction|arahkan ke |bounce on edge|jika di tepi|atur x ke |atur y ke |x\\s*:)/.test(lower) ? "motion" :
+      /^(gerak |move |putar |turn |pergi ke |go to |meluncur |glide |ubah x |ubah y |set x |set y |point in direction|arahkan ke |bounce on edge|jika di tepi|atur x ke |atur y ke |x\s*:)/.test(lower) ? "motion" :
       /^(katakan |say |pikirkan |think |ubah kostum |switch costume|ganti kostum|show\b|hide\b|next costume|kostum berikutnya|switch backdrop|ganti latar|tampilkan|sembunyikan|change .* effect|ubah efek|clear graphic effects|hapus efek grafis|change size|set size)/.test(lower) ? "looks" :
       /^(start sound|play sound|stop all sounds|mainkan suara|mulai suara|hentikan semua suara|change volume|set volume)/.test(lower) ? "sound" :
       /^(ulangi |repeat |selamanya|forever|jika\b|if\b|tunggu |wait |kalau tidak|else\b|stop |buat clone|create clone|delete this clone|hapus clone|buat salinan dari|buat klon dari|hapus salinan ini|hapus klon ini|wait until|tunggu sampai)/.test(lower) ? "control" :
