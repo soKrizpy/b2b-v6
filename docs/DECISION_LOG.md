@@ -1139,3 +1139,5 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Admin → Materi & Proyek now queries the existing module IDs 29 and 32 plus a future row whose title begins with `Scratch Advance`. The section remains absent until that module row exists.
 - The student editor already lists active modules dynamically; student access remains based on explicit `student_modules` enrollment. No auto-assignment is added.
 - Preview and Production share one Supabase database. No database/remote migration or row write was performed because that would also affect Production. Runtime records and activation remain pending separate authorization.
+
+- Final Boss integration must be module-scoped: the active enrollment determines the assessment; the gate is closed when that module has no assessment or topics are incomplete; attempts use that module's assessment ID. No module ID or assessment ID is hardcoded for Scratch Advance.
