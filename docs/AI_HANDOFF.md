@@ -598,3 +598,11 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Event, motion, looks, control, operator, and variable commands retain their semantic block colors. Sprite/Objek/Karakter/Latar labels and unknown explanatory lines remain neutral context text, not colored executable blocks. The editor marker `akhir` remains omitted from the visual preview only.
 - The existing copy action still copies the unchanged original source. Other modules keep their plain-text rendering.
 - Regression coverage checks representative first, second, middle, and final topics plus a non-module-29 workspace. No curriculum data, API/backend, Supabase, Auth/MPIN, student progress, or production deployment changes.
+
+
+## 2026-12-24 — Admin Scratch Intermediate visibility
+
+- Root cause: `src/app/admin/lessons/page.tsx` selected only `SCRATCH_BEGINNER_MODULE_ID`, so Module 32 could never appear in Admin → Materi & Proyek.
+- Preview fix: the Admin editor now queries explicit owner-approved IDs 29 and 32; the topic selector accessible label follows the displayed module title.
+- This change does not mutate Supabase rows or student enrollments/progress. Module 32 remains visible only in the Admin content editor as part of this change; Scratch Beginner remains the default student curriculum.
+- Verification pending on the resulting Preview commit; no Production merge/deployment.
