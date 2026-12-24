@@ -1079,3 +1079,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Batch 3 Quiz answer keys are balanced A/B/C/D = 5/5/5/5. Across Batches 1–3, cumulative distribution is 15/15/15/15.
 - Progress: 144/192 learning nodes (75%); 60/80 formal Quiz questions; 12/16 topic-level project and assessment sets.
 - Scratch Editor execution and full technical/editorial audit remain pending. Editorial preparation only; no database/runtime/module activation, enrollment, assignment, or student-progress changes.
+
+## Scratch Advance — Status Persiapan Kurikulum (24 Desember 2026)
+- Seluruh 16 topik telah disusun dalam empat batch dokumentasi: 192/192 learning nodes; 16/16 Project Brief, proyek utama, misi bonus, Cek Pemahaman, dan Refleksi; 80/80 Quiz Formal.
+- Distribusi kunci Quiz Formal terverifikasi seimbang: A=20, B=20, C=20, D=20.
+- Final Boss 20 soal belum disusun. Audit menyeluruh lintas dokumen dan verifikasi proyek langsung di Scratch Editor masih menunggu.
+- Status hanya persiapan dokumentasi pada branch preview; belum diaktifkan di website, database, atau runtime. Tidak ada perubahan Supabase/produksi.
