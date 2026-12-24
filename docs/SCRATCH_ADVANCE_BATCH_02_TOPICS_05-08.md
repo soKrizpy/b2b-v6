@@ -69,30 +69,35 @@ Umpan balik: kondisi dasar menghentikan pemanggilan ketika pekerjaan sudah menca
    - C. Nilai yang selalu bertambah.
    - D. Perintah untuk mengulang selamanya.
    **Kunci: A**
+   Pembahasan: Jawaban A benar karena kondisi dasar adalah aturan berhenti yang mencegah prosedur memanggil dirinya tanpa batas.
 2. Mengapa panjang cabang anak biasanya dibuat lebih pendek?
    - A. Agar sprite tidak dapat bergerak.
    - B. Agar setiap tingkat menjadi bagian lebih kecil dan pola menyusut.
    - C. Agar kondisi dasar dihapus.
    - D. Agar variabel tidak diperlukan.
    **Kunci: B**
+   Pembahasan: Jawaban B benar karena cabang yang makin pendek membentuk tingkat fraktal yang lebih kecil dan berulang.
 3. Apa risiko jika prosedur rekursif tidak memiliki kondisi berhenti?
    - A. Gambar otomatis tersimpan.
    - B. Semua variabel menjadi nol.
    - C. Pemanggilan dapat berlangsung terus dan membebani proyek.
    - D. Sprite langsung menghilang.
    **Kunci: C**
+   Pembahasan: Jawaban C benar karena rekursi tanpa kondisi berhenti dapat terus berjalan dan membebani proyek.
 4. Mengapa posisi dan arah perlu dipulihkan setelah menggambar cabang anak?
    - A. Agar ukuran panggung berubah.
    - B. Agar warna pena kembali acak.
    - C. Agar kedalaman selalu bertambah.
    - D. Agar cabang berikutnya dimulai dari titik dan arah induk yang benar.
    **Kunci: D**
+   Pembahasan: Jawaban D benar karena posisi dan arah induk harus dipulihkan agar cabang berikutnya dimulai dari keadaan yang tepat.
 5. Jika kedalaman maksimum dinaikkan, apa yang perlu diperhatikan?
    - A. Jumlah cabang dan waktu gambar dapat meningkat.
    - B. Hapus kondisi dasar.
    - C. Ubah semua sudut menjadi nol.
    - D. Hapus blok kustom.
    **Kunci: A**
+   Pembahasan: Jawaban A benar karena penambahan kedalaman dapat memperbanyak cabang dan meningkatkan waktu gambar.
 
 Kunci topik 5: A, B, C, D, A.
 
@@ -161,30 +166,35 @@ Umpan balik: List menyimpan status tiap sel secara terstruktur sehingga generato
    - C. 24
    - D. 28
    **Kunci: B**
+   Pembahasan: Jawaban B benar: indeks List dihitung (baris - 1) × jumlah kolom + kolom, yaitu (3 - 1) × 8 + 4 = 20.
 2. Mengapa pemeriksaan batas diperlukan sebelum mengakses List?
    - A. Agar sprite selalu menghadap kanan.
    - B. Agar peta memiliki lebih banyak warna.
    - C. Agar indeks tidak menunjuk ke lokasi di luar data.
    - D. Agar angka acak selalu sama.
    **Kunci: C**
+   Pembahasan: Jawaban C benar karena pemeriksaan batas mencegah indeks berada di luar rentang data List.
 3. Apa manfaat seed atau penyimpanan hasil peta?
    - A. Menghilangkan kebutuhan validasi.
    - B. Membuat semua sel menjadi dinding.
    - C. Mengubah ukuran panggung.
    - D. Membantu mengulang hasil yang sama saat menguji bug.
    **Kunci: D**
+   Pembahasan: Jawaban D benar karena seed atau hasil yang disimpan memungkinkan kondisi bug diulang secara konsisten.
 4. Mengapa titik mulai dan tujuan ditempatkan setelah dinding dibangkitkan?
    - A. Agar keduanya dapat ditempatkan pada sel yang dipastikan kosong.
    - B. Agar List tidak perlu dibuat.
    - C. Agar ukuran grid berubah sendiri.
    - D. Agar peluang acak menjadi nol.
    **Kunci: A**
+   Pembahasan: Jawaban A benar karena titik mulai dan tujuan harus berada pada sel yang valid, bukan tertutup dinding.
 5. Apa tujuan validasi keterjangkauan?
    - A. Menghitung jumlah kostum.
    - B. Memastikan tujuan dapat dicapai dari titik mulai.
    - C. Menghapus semua sel kosong.
    - D. Mempercepat animasi tanpa memeriksa jalur.
    **Kunci: B**
+   Pembahasan: Jawaban B benar karena validasi keterjangkauan memastikan tujuan dapat dicapai dari titik mulai.
 
 Kunci topik 6: B, C, D, A, B.
 
@@ -254,30 +264,35 @@ Umpan balik: BFS menelusuri grid per lapisan. Jaminan jumlah langkah minimum ber
    - C. Queue (antrean)
    - D. Penampil suara
    **Kunci: C**
+   Pembahasan: Jawaban C benar karena BFS memakai queue untuk menyimpan sel yang menunggu diperiksa secara FIFO.
 2. Mengapa sel ditandai sudah dikunjungi saat dimasukkan ke antrean?
    - A. Agar sel selalu menjadi tujuan.
    - B. Agar jalur menjadi acak.
    - C. Agar dinding ikut diperiksa.
    - D. Agar sel yang sama tidak dimasukkan berulang kali.
    **Kunci: D**
+   Pembahasan: Jawaban D benar karena menandai sel saat dimasukkan mencegah sel yang sama masuk antrean berkali-kali.
 3. Apa fungsi data parent?
    - A. Menyimpan sel sebelumnya untuk menyusun jalur kembali.
    - B. Mengubah warna semua sel.
    - C. Mengatur volume suara.
    - D. Menghitung jumlah sprite.
    **Kunci: A**
+   Pembahasan: Jawaban A benar karena data parent mencatat asal tiap sel sehingga jalur dapat disusun kembali dari tujuan.
 4. Kapan pencarian BFS menyatakan tidak ada jalur?
    - A. Saat titik mulai berada di grid.
    - B. Saat antrean kosong dan tujuan belum ditemukan.
    - C. Saat ada satu sel kosong.
    - D. Saat sprite menyentuh tepi panggung.
    **Kunci: B**
+   Pembahasan: Jawaban B benar karena antrean kosong tanpa menemukan tujuan berarti tidak ada jalur yang ditemukan.
 5. Mengapa BFS tidak selalu tepat untuk medan dengan biaya berbeda?
    - A. Karena BFS tidak dapat memakai List.
    - B. Karena BFS hanya dapat memeriksa satu sel.
    - C. Karena jumlah langkah paling sedikit belum tentu memiliki biaya total paling rendah.
    - D. Karena BFS selalu bergerak diagonal.
    **Kunci: C**
+   Pembahasan: Jawaban C benar karena BFS meminimalkan jumlah langkah pada biaya seragam, bukan total biaya pada medan berbobot berbeda.
 
 Kunci topik 7: C, D, A, B, C.
 
@@ -347,30 +362,35 @@ Umpan balik: percepatan mengubah kecepatan pada setiap langkah simulasi. Posisi 
    - C. Kostum
    - D. Percepatan
    **Kunci: D**
+   Pembahasan: Jawaban D benar karena percepatan menyatakan perubahan kecepatan terhadap waktu.
 2. Dalam model langkah sederhana, urutan pembaruan yang tepat adalah ...
    - A. Hapus posisi, lalu ubah kostum.
    - B. Perbarui kecepatan dari percepatan, lalu perbarui posisi dari kecepatan.
    - C. Perbarui posisi, lalu abaikan kecepatan.
    - D. Ubah warna, lalu hentikan simulasi.
    **Kunci: B**
+   Pembahasan: Jawaban B benar karena model langkah memperbarui kecepatan dari percepatan, lalu posisi dari kecepatan.
 3. Apa fungsi redaman saat partikel memantul?
    - A. Membuat partikel selalu bertambah cepat.
    - B. Menghilangkan batas arena.
    - C. Mengurangi besar kecepatan setelah pantulan.
    - D. Mengubah gravitasi menjadi nol.
    **Kunci: C**
+   Pembahasan: Jawaban C benar karena redaman mengurangi besar kecepatan setelah pantulan sehingga gerak berangsur melemah.
 4. Mengapa variabel posisi dan kecepatan clone sebaiknya dibuat khusus untuk sprite itu saja?
    - A. Agar setiap clone dapat menyimpan keadaan geraknya sendiri.
    - B. Agar semua clone berbagi posisi yang sama.
    - C. Agar jumlah clone selalu satu.
    - D. Agar panggung berubah ukuran.
    **Kunci: A**
+   Pembahasan: Jawaban A benar karena variabel lokal clone memberi setiap partikel keadaan geraknya sendiri.
 5. Apa dampak jika jumlah clone terus bertambah tanpa batas?
    - A. Proyek otomatis menjadi lebih akurat.
    - B. Semua partikel berhenti di tempat.
    - C. Gravitasi menghilang.
    - D. Kinerja proyek dapat menurun atau menjadi tersendat.
    **Kunci: D**
+   Pembahasan: Jawaban D benar karena clone yang terus bertambah dapat membebani proyek dan menurunkan kelancaran.
 
 Kunci topik 8: D, B, C, A, D.
 
