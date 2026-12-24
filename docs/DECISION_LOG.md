@@ -1086,3 +1086,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Audit struktur lintas empat batch: 16 topik; 12 learning nodes/topik; lima Quiz Formal/topik; Refleksi memakai tiga prompt standar dan ditempatkan setelah Cek Pemahaman; kunci Quiz Formal seimbang A=20, B=20, C=20, D=20. Judul topik diselaraskan dengan blueprint.
 - Belum dilakukan validasi eksekusi proyek di Scratch Editor. Audit editorial/akurasi teknis lanjutan masih diperlukan sebelum materi dinyatakan final.
 - Status hanya persiapan dokumentasi pada branch preview; belum diaktifkan di website, database, enrollment, assignment, atau progres siswa. Tidak ada perubahan Supabase/Production.
+
+## 2026-12-24 — Scratch Advance editorial audit, pass 1
+- Corrected Cek Pemahaman to the exact Module 29 rule: one two-option A/B question per topic, with explanatory feedback. Batch 2–4 had two questions per topic before correction.
+- Added explanations to all 20 Batch 4 formal Quiz questions and all 20 Final Boss questions.
+- Outstanding audit findings: 40 formal Quiz questions in Batch 2–3 still need explanations; 12 Project Brief `referenceUrl` values in Batch 1–3 are blank. Full semantic/technical project review and Scratch Editor runtime checks are still pending.
+- Documentation-only updates on `preview`; no runtime/database/Supabase/Production activation or changes.
