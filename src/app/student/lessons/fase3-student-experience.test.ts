@@ -537,7 +537,7 @@ describe("Fase 3 student learning flow", () => {
         learningPath: [{
           id: "full-block-families", type: "practice", title: "Contoh Kode",
           content: "Uji respons saat sprite menyentuh target.",
-          code: "when green flag clicked\\natur [Score] ke 0\\nforever\\n  if <touching [Target]?> then\\n    start sound [berhasil]\\n    change [color] effect by 25\\n    tunggu sampai <not <touching [Target]?>>\\n    change [Score] by 1\\n    siarkan [Mulai]\\n    sembunyikan\\n  end",
+          code: "when green flag clicked\\natur [Score] ke 0\\nforever\\n  if <touching [Target]?> then\\n    start sound [berhasil]\\n    change [color] effect by 25\\n    tunggu sampai <not <touching [Target]?>>\\n    change [Score] by 1\\n    siarkan [Mulai]\\n    sembunyikan\\n    pergi ke x: pilih acak (-200) sampai (200)\\n    y: pilih acak (-150) sampai (150)\\n  end",
         }],
         challenge: [], project: null, estimatedDurationMinutes: 45,
       },
@@ -549,7 +549,9 @@ describe("Fase 3 student learning flow", () => {
     }
     expect(html).toContain("scratch-block-reporter--sensing");
     expect(html).toContain("touching [Target]?");
-    expect(html).toContain("broadcast [Mulai]");
+    expect(html).toContain("siarkan [Mulai]");
+    expect(html).toContain("scratch-block-reporter");
+    expect(html).toContain("pilih acak (-200) sampai (200)");
   });
 
   it("renders code examples for lesson and practice nodes, not only code-type nodes", () => {
