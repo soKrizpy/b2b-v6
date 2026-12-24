@@ -390,3 +390,12 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Rujukan Scratch Foundation diperiksa untuk custom blocks, parameter, broadcast, list, dan clone independence. Ini menguatkan kelayakan konsep di level fitur, bukan membuktikan setiap proyek berjalan.
 - Struktur kurikulum tidak diubah: 16 topik dan 192 node tetap utuh. Validasi langsung di Scratch Editor untuk seluruh proyek masih pending; 12 referenceUrl Batch 1–3 masih kosong dan perlu keputusan kurasi.
 - Dokumentasi saja pada branch preview; tidak ada perubahan runtime, database, Supabase, assignment/enrollment, atau Production.
+
+
+## 2026-12-24 — Scratch Advance audit integrasi proyek (pass 6)
+- Audit lintas proyek memperjelas: generator grid Topik 6 menyisakan koridor valid sebelum randomisasi (agar tidak bergantung pada BFS yang baru diajarkan di Topik 7); utility AI menyaring aksi yang tidak valid, menormalkan faktor, dan menetapkan pemecah seri; dashboard memakai dua List sejajar dan menangani data kosong; antrean event menyimpan nama/payload dalam dua List sejajar; Cloud Variables dibatasi pada angka dan update tidak dikirim setiap frame.
+- Batch 4 diperjelas dengan pengukuran performa berulang pada skenario setara dan kepemilikan variabel skor/status oleh satu pengendali.
+- Pemeriksaan dokumen menghitung 4 topik per batch, 4 bagian Quiz per batch, 20 pembahasan per batch, serta 20 pembahasan Final Boss. Ini verifikasi struktur dokumen, bukan bukti semua skrip berjalan.
+- Catatan historis pada bagian sebelumnya yang menyebut 40 Quiz Batch 2–3 belum memiliki pembahasan sudah tidak mencerminkan isi terkini: kedua batch kini masing-masing memuat 20 pembahasan.
+- Tetap pending: uji langsung proyek di Scratch Editor 3.0, kurasi 12 `referenceUrl` kosong Batch 1–3, serta pengujian dengan siswa SMP. Tidak ada perubahan runtime, database, Supabase, enrollment, assignment, atau Production.
+- Perubahan dokumentasi saja pada branch `preview`.
