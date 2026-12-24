@@ -514,7 +514,7 @@ describe("Fase 3 student learning flow", () => {
         learningPath: [{
           id: "advance-state-machine", type: "code", title: "Pengendali State",
           content: "Gunakan satu variabel State untuk mengatur perilaku agen.",
-          code: "Sprite Pengendali:\nketika bendera hijau diklik\natur [State] ke [Idle]\nselamanya\n  jika <(State) = [Explore]> maka\n    siarkan [Mulai Jelajah]\n  end\nDefinisi [Pindah State]"},
+          code: "Sprite Pengendali:\nketika bendera hijau diklik\natur [State] ke [Idle]\nselamanya\n  jika <(State) = [Explore]> maka\n    siarkan [Mulai Jelajah]\n  end\n(lebih besar (Skor) (5))\nDefinisi [Pindah State]"},
         ],
         challenge: [], project: null, estimatedDurationMinutes: 45,
       },
