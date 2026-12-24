@@ -63,9 +63,9 @@ Tambahkan pilihan kualitas efek (normal/ringan). Dalam mode ringan, kurangi efek
 2. Clone yang sudah menyelesaikan tugas sebaiknya...
    - A. Dibiarkan selamanya.
    - B. Disembunyikan tetapi terus berjalan.
-   - C. Dibuat menjadi clone baru.
-   - D. Dihapus agar tidak membebani proyek.
-   **Kunci: D**
+   - C. Dihapus agar tidak membebani proyek.
+   - D. Dibuat menjadi clone baru.
+   **Kunci: C**
 3. Cache hasil perhitungan paling berguna ketika...
    - A. Perhitungan mahal dan input jarang berubah.
    - B. Nilai harus selalu acak.
@@ -221,9 +221,9 @@ Tambahkan satu subsistem inventaris sederhana menggunakan list. Dokumentasikan f
 1. Kontrak antarsubsistem berguna untuk...
    - A. Menghapus kebutuhan pengujian.
    - B. Membuat semua sprite memiliki tugas sama.
-   - C. Menyamakan aturan pesan dan data yang digunakan bersama.
-   - D. Mengacak nama variabel.
-   **Kunci: C**
+   - C. Mengacak nama variabel.
+   - D. Menyamakan aturan pesan dan data yang digunakan bersama.
+   **Kunci: D**
 2. Broadcast Scratch...
    - A. Selalu membawa banyak parameter.
    - B. Tidak membawa parameter secara langsung.
