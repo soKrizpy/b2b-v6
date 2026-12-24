@@ -44,15 +44,15 @@ export async function getStudentFinalBoss(studentId: string) {
     admin.from("module_assessment_attempts")
       .select("attempt_number,score,best_score,total_questions,correct_count,submitted_at")
       .eq("student_id", studentId)
-      .eq("assessment_id", SCRATCH_BEGINNER_ASSESSMENT_ID)
+      .eq("assessment_id", assessmentId)
       .order("attempt_number", { ascending: true }),
   ]);
 
   if (assessmentError || questionsError || attemptsError || !assessment) {
-    throw new Error("Unable to load the Scratch Forest Final Boss.");
+    throw new Error("Unable to load the module Final Boss.");
   }
   if (!questionRows || questionRows.length !== FINAL_BOSS_QUESTION_COUNT) {
-    throw new Error("The Scratch Forest Final Boss must contain exactly 20 questions.");
+    throw new Error("The module Final Boss must contain exactly 20 questions.");
   }
 
   return {
