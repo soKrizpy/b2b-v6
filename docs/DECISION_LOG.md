@@ -1099,3 +1099,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Clarified Scratch technical constraints: built-in random has no exposed seed; utility AI is a rule-based scoring system; Cloud Variables support numeric shared data and have eligibility/synchronization constraints, so the lesson project is a shared scoreboard or turn-based prototype rather than a real-time game.
 - Remaining: detailed review of Batch 1 and Batch 4 projects/content, Scratch Editor execution tests, and review of blank `referenceUrl` values in Batches 1–3.
 - Documentation-only changes on `preview`; no runtime/database/Supabase/Production activation or changes.
+
+## 2026-12-24 — Scratch Advance editorial audit, pass 3
+- Corrected all 20 Batch 4 formal Quiz explanations after review found several had been mapped to unrelated questions.
+- Verified module totals: 16 topics, 192 nodes, 16 A/B checks with feedback, 16 Reflections with the three canonical prompts, 80 formal Quiz questions with four options and explanations, balanced keys A/B/C/D = 20/20/20/20.
+- Verified Final Boss: 20 questions, 80 options, 20 explanations, balanced keys 5/5/5/5, and answer table matches question-level keys.
+- 12 `referenceUrl` fields in Batches 1–3 remain blank; do not fill with irrelevant generic links. Decide whether curated references are needed.
+- Document-level editorial/technical review of Batches 1 and 4 has been performed. Direct Scratch Editor execution remains pending.
+- Documentation-only updates on `preview`; no runtime/database/Supabase/Production changes.
