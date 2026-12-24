@@ -665,3 +665,9 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Ditambahkan pembahasan untuk 20 Quiz Formal Batch 4 dan 20 soal Final Boss.
 - Masih terbuka: 40 Quiz Formal Batch 2–3 memerlukan pembahasan; 12 Project Brief Batch 1–3 mempunyai `referenceUrl` kosong; audit semantik dan akurasi proyek lintas 16 topik; validasi langsung di Scratch Editor.
 - Jangan menyatakan materi final atau live. Tidak ada perubahan runtime/database/Supabase/Production.
+
+## Scratch Advance — audit editorial tahap 2 (2026-12-24)
+- Pembahasan 40 Quiz Formal Batch 2–3 telah ditambahkan; seluruh 80/80 Quiz Formal kini memiliki pembahasan. Kunci per topik Batch 3 telah disinkronkan dengan kunci aktual dan diverifikasi ulang.
+- Koreksi teknis: random bawaan Scratch tidak memiliki input seed; reproduksi hasil dilakukan dengan menyimpan peta atau membuat PRNG sendiri. Topik 9 menyebut utility AI sebagai sistem keputusan berbasis aturan, bukan machine learning. Topik 12 dibatasi ke papan skor/turn-based; jangan klaim real-time multiplayer. Cloud Variables numerik, memerlukan login dan status Scratcher, dan pembaruan dapat menghadapi keterlambatan/sinkronisasi.
+- Masih pending: audit rinci proyek Batch 1 dan 4, Scratch Editor run-through seluruh proyek, dan keputusan apakah 12 `referenceUrl` kosong Batch 1–3 perlu diisi dengan sumber yang benar-benar relevan.
+- Dokumentasi branch preview saja; tidak ada perubahan runtime/database/Supabase/Production.
