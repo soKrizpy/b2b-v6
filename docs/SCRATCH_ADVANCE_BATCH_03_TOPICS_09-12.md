@@ -17,7 +17,7 @@ Kompetensi: merancang agen permainan yang memilih aksi berdasarkan beberapa kebu
 - referenceUrl: ""
 
 ### 12 Learning Nodes
-1. Agen dan lingkungan: bedakan agen yang mengambil keputusan, keadaan lingkungan, dan aksi yang tersedia.
+1. Agen dan lingkungan: bedakan agen yang mengambil keputusan, keadaan lingkungan, dan aksi yang tersedia. Pada proyek ini, AI berarti sistem keputusan berbasis aturan dan skor utility, bukan model machine learning yang dilatih.
 2. Persepsi sederhana: kumpulkan informasi seperti energi, jarak ke korban, bahaya, dan sisa waktu.
 3. Daftar aksi: tentukan aksi yang mungkin, misalnya bergerak, menolong, mengisi energi, atau menunggu.
 4. Aturan kondisi: gunakan kondisi untuk menyingkirkan aksi yang tidak mungkin atau tidak aman.
@@ -303,35 +303,36 @@ Kunci topik 11: C, B, D, A, C.
 Kompetensi: memahami komunikasi data bersama, sinkronisasi keadaan permainan, identitas pemain, serta keterbatasan dan risiko penggunaan Cloud Variables di Scratch.
 
 ### Project Brief
-- title: Shared Score Arena
-- description: Arena skor bersama tempat beberapa pemain dapat mengirim skor dan melihat papan peringkat sederhana.
-- instructions: Rancang prototipe multiplayer berbasis Cloud Variables Scratch. Pisahkan data lokal dan data bersama, tentukan format angka yang aman, serta tampilkan status sinkronisasi. Jelaskan bahwa Cloud Variables memiliki batasan dan tidak sama dengan server game penuh. Uji perilaku ketika beberapa pemain memperbarui data berdekatan.
+- title: Shared Scoreboard Lab
+- description: Papan skor bersama tempat pemain dapat mengirim skor dan melihat hasil yang dibagikan; proyek ini bukan game real-time.
+- instructions: Rancang prototipe berbagi data berbasis Cloud Variables Scratch untuk papan skor atau permainan bergiliran. Pisahkan data lokal dan data bersama, tentukan format angka yang aman, serta tampilkan status sinkronisasi. Jelaskan bahwa Cloud Variables bukan server game real-time dan sinkronisasi dapat tertunda. Uji perilaku ketika beberapa pemain memperbarui data berdekatan.
 - referenceUrl: ""
 
 ### 12 Learning Nodes
 1. Multiplayer: bedakan permainan lokal satu pemain, permainan bergantian, dan permainan yang berbagi data secara daring.
 2. Data lokal dan bersama: data lokal hanya berlaku pada sesi atau pemain, sedangkan data cloud dibagikan melalui layanan cloud Scratch.
-3. Cloud Variables: pahami bahwa Cloud Variables Scratch menyimpan nilai numerik bersama dan memiliki batasan penggunaan.
-4. Kelayakan akun/proyek: periksa apakah proyek dan akun dapat menggunakan fitur cloud; jangan menjanjikan fitur tersedia untuk semua akun atau lingkungan.
+3. Cloud Variables: pahami bahwa Cloud Variables Scratch menyimpan nilai numerik yang dapat dibagikan; data interaksi dapat terlihat bersama nama pengguna. Jangan simpan informasi pribadi.
+4. Kelayakan akun/proyek: pengguna harus masuk ke Scratch dan akun berstatus Scratcher untuk menggunakan Cloud Variables; periksa kelayakan sebelum merancang uji bersama.
 5. Format data: rancang format angka yang ringkas dan terdokumentasi; jangan memasukkan teks bebas ke variabel cloud numerik.
 6. Identitas pemain: gunakan identitas tampilan yang aman dan jangan meminta kata sandi, alamat, atau informasi pribadi.
 7. Sinkronisasi: pahami bahwa pembaruan dapat tiba tidak bersamaan; tampilan lokal perlu membedakan data terakhir diterima dan aksi yang baru dikirim.
 8. Konflik penulisan: dua pemain dapat memperbarui nilai berdekatan; rancang aturan agar pembaruan tidak sembarang menimpa data.
 9. Keadaan permainan: pisahkan skor, status ronde, dan sinyal event; tentukan siapa yang berwenang mengubah tiap nilai.
-10. Keterbatasan cloud: pertimbangkan batas jumlah variabel, frekuensi pembaruan, ukuran data, dan latensi.
+10. Keterbatasan cloud: pertimbangkan batas jumlah variabel dan panjang nilai, frekuensi pembaruan, serta latensi. Hindari pembaruan berulang tanpa jeda.
 11. Privasi dan keamanan: jangan menyimpan rahasia atau data pribadi; anggap data cloud dapat terlihat oleh pengguna proyek.
 12. Pengujian multiplayer: uji dengan beberapa sesi/pemain yang diizinkan, amati keterlambatan, konflik, dan perilaku saat koneksi terputus.
 
 ### Proyek Utama
-Buat prototipe papan skor bersama menggunakan Cloud Variables jika fitur tersedia pada akun/proyek. Simpan data numerik dengan format yang dijelaskan, pisahkan skor lokal dan skor bersama, dan tampilkan kapan nilai terakhir diperbarui. Rancang aturan penulisan agar satu pemain tidak sembarang menimpa skor pemain lain. Jika fitur cloud tidak tersedia, buat simulasi dua pemain lokal dan dokumentasikan bagian yang belum benar-benar tersinkronisasi.
+Buat papan skor bersama atau permainan bergiliran menggunakan Cloud Variables jika fitur tersedia pada akun/proyek. Jangan merancangnya sebagai aksi real-time yang membutuhkan sinkronisasi cepat. Simpan data numerik dengan format yang dijelaskan, pisahkan skor lokal dan skor bersama, dan tampilkan kapan nilai terakhir diterima. Rancang aturan penulisan agar satu pemain tidak sembarang menimpa data pemain lain. Jika fitur cloud tidak tersedia, buat simulasi dua pemain lokal dan dokumentasikan bagian yang belum benar-benar tersinkronisasi.
 
 **Uji proyek**
 - Data lokal dan cloud tidak tertukar.
 - Format nilai cloud selalu numerik dan mengikuti batas yang ditentukan.
-- Dua sesi yang diizinkan dapat mengamati pembaruan bersama ketika layanan tersedia.
+- Dua sesi yang memenuhi syarat dapat mengamati pembaruan bersama atau giliran ketika layanan tersedia; jangan menjanjikan pembaruan seketika.
 - Tampilan membedakan data terakhir diterima dari data lokal yang belum tersinkron.
 - Proyek tidak meminta kata sandi atau informasi pribadi pemain.
 - Jika koneksi terputus atau cloud tidak tersedia, proyek memberi status yang jelas dan tidak mengklaim data telah tersimpan.
+- Alur permainan tetap dapat dijelaskan melalui mode bergiliran atau simulasi lokal tanpa cloud.
 
 **Kesalahan umum dan debugging**
 - Cloud tidak aktif: periksa kelayakan akun/proyek dan status layanan; sediakan mode simulasi lokal.
