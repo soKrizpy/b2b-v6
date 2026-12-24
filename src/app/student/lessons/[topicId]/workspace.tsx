@@ -97,7 +97,7 @@ function ScratchBlockPreview({ code }: { code: string }) {
       /^(ulangi |repeat |selamanya|forever|jika\b|if\b|tunggu |wait |kalau tidak|else\b|stop |buat clone|create clone|delete this clone|hapus clone|wait until|tunggu sampai)/.test(lower) ? "control" :
       /^(ask |tanya |answer\b|jawaban\b|touching\b|menyentuh\b|key \[|tombol \[|mouse x|mouse y|mouse down|distance to|jarak ke|timer\b|reset timer)/.test(lower) ? "sensing" :
       /^\(*\s*(gabungkan |join |acak |pick random|pilih acak|lebih besar|lebih kecil|sama dengan|and |or |not |\+|\-|\*|\/)/.test(lower) ? "operator" :
-      /^(ubah \[|set \[|tambah \[|change \[|setel \[|make a variable|delete a variable|set \w+ to |change \w+ by )/.test(lower) ? "variable" :
+      /^(ubah \[|set \[|tambah \[|change \[|setel \[|atur \[|make a variable|delete a variable|set \w+ to |change \w+ by |atur \w+ ke )/.test(lower) ? "variable" :
       /^(pen up|pen down|stamp\b|erase all|set pen |atur pena|cap sprite|hapus semua gambar pena)/.test(lower) ? "pen" :
       null;
 
