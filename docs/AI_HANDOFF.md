@@ -687,3 +687,11 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Batch 3: antrean event Scratch ditegaskan sebagai implementasi List FIFO buatan sendiri (tambah di akhir, ambil/hapus item pertama, tangani kosong, satu pengendali memiliki antrean).
 - Verifikasi ini adalah audit dokumen dan konsistensi algoritma, bukan eksekusi proyek di Scratch Editor. Pengujian runtime tetap pending; `referenceUrl` kosong Batch 1–3 juga belum diputuskan.
 - Perubahan hanya dokumentasi pada branch `preview`; tidak ada perubahan runtime, database, Supabase, enrollment, assignment, atau Production.
+
+
+## 2026-12-24 — Scratch Advance audit integrasi proyek (pass 5)
+- Batch 1 diperjelas: List kosong ditangani sebelum pembacaan item; State machine memakai satu pengendali, satu transisi per putaran, serta pelepasan tombol untuk mencegah input tertahan; Undo dibatasi pada operasi Tambah/Proses dengan aksi kebalikan yang konkret; Bubble Sort memakai batas putaran dan penanda pertukaran.
+- Batch 4 diperjelas: Scratch tidak memiliki profiler performa atau framework unit-test bawaan; pengukuran dilakukan dengan timer/penghitung proyek dan test case manual yang dapat diulang. Catatan aksesibilitas dibatasi pada fitur yang dapat dibangun dan diuji di dalam proyek, tanpa klaim dukungan universal screen reader/platform.
+- Rujukan Scratch Foundation diperiksa untuk custom blocks, parameter, broadcast, list, dan clone independence. Ini menguatkan kelayakan konsep di level fitur, bukan membuktikan setiap proyek berjalan.
+- Struktur kurikulum tidak diubah: 16 topik dan 192 node tetap utuh. Validasi langsung di Scratch Editor untuk seluruh proyek masih pending; 12 referenceUrl Batch 1–3 masih kosong dan perlu keputusan kurasi.
+- Dokumentasi saja pada branch preview; tidak ada perubahan runtime, database, Supabase, assignment/enrollment, atau Production.
