@@ -22,7 +22,7 @@ Kompetensi: memahami prosedur yang memanggil dirinya sendiri, menentukan kondisi
 3. Kondisi dasar: tentukan kapan cabang tidak boleh dibuat lagi, misalnya saat kedalaman mencapai nol.
 4. Risiko tanpa henti: pemanggilan tanpa kondisi berhenti dapat terus berjalan dan membuat proyek macet.
 5. Parameter: kirim panjang cabang, sudut, dan kedalaman sebagai input blok kustom; gunakan input prosedur untuk menjaga nilai tiap tingkat rekursi tetap terpisah.
-6. Blok kustom Scratch: rancang blok gambar cabang dengan input panjang, sudut, dan kedalaman; panggil blok yang sama untuk cabang anak dengan nilai yang sudah dikurangi.
+6. Blok kustom Scratch: rancang blok gambar cabang dengan input panjang, sudut, kedalaman, xAwal, yAwal, dan arahAwal agar setiap pemanggilan dapat memulihkan keadaan cabangnya sendiri.
 7. Urutan gerak: maju sepanjang cabang, putar, gambar cabang anak, kembali ke posisi dan arah semula, lalu ulangi ke sisi lain.
 8. Menjaga keadaan: simpan posisi dan arah sebelum menggambar cabang anak; pulihkan setelahnya.
 9. Mengecilkan masalah: setiap cabang anak harus lebih pendek daripada induknya, misalnya panjang dikalikan 0,7.
