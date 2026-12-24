@@ -360,3 +360,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Temuan yang masih harus dituntaskan: 40 Quiz Formal pada Batch 2–3 belum memiliki pembahasan; 12 Project Brief pada Batch 1–3 memiliki `referenceUrl` kosong; audit isi/akurasi teknis seluruh proyek dan validasi Scratch Editor belum selesai.
 - Audit struktur dasar tetap: 16 topik, 192 nodes, 80 Quiz Formal, Final Boss 20 soal; kunci formal dan Final Boss seimbang.
 - Status dokumentasi branch preview saja; tidak ada perubahan website/runtime, database, Supabase, atau Production.
+
+## 2026-12-24 — Scratch Advance audit (tahap editorial 2)
+- Pembahasan Quiz Formal Batch 2 dan 3 telah ditambahkan: 40/40. Kini seluruh 80 Quiz Formal pada empat batch memiliki pembahasan.
+- Ringkasan kunci per topik Batch 3 yang tidak cocok dengan jawaban aktual telah diperbaiki; hasil verifikasi ulang: 20 soal, empat opsi/soal, 20 pembahasan, distribusi A/B/C/D = 5/5/5/5.
+- Audit teknis memperjelas bahwa blok acak bawaan Scratch tidak menyediakan seed; hasil peta perlu disimpan atau memakai generator pseudo-acak sendiri bila seed diperlukan.
+- Topik 9 ditegaskan sebagai sistem keputusan berbasis aturan/utility, bukan model machine learning. Topik 12 diperjelas sebagai berbagi skor/permainan bergiliran, bukan sinkronisasi game real-time; Cloud Variables hanya numerik, data interaksi dapat terlihat, dan akses bergantung status akun.
+- Masih perlu audit rinci isi/proyek Batch 1 dan Batch 4, validasi langsung di Scratch Editor, serta peninjauan 12 `referenceUrl` kosong pada Batch 1–3. Tidak ada perubahan runtime, database, Supabase, atau Production.
