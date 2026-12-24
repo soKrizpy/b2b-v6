@@ -537,7 +537,7 @@ describe("Fase 3 student learning flow", () => {
         learningPath: [{
           id: "full-block-families", type: "practice", title: "Contoh Kode",
           content: "Uji respons saat sprite menyentuh target.",
-          code: "when green flag clicked\\nset [Score] to 0\\nforever\\n  if <touching [Target]?> then\\n    start sound [berhasil]\\n    change [color] effect by 25\\n    wait until <not <touching [Target]?>>\\n    change [Score] by 1\\n    broadcast [Mulai]\\n  end",
+          code: "when green flag clicked\\natur [Score] ke 0\\nforever\\n  if <touching [Target]?> then\\n    start sound [berhasil]\\n    change [color] effect by 25\\n    tunggu sampai <not <touching [Target]?>>\\n    change [Score] by 1\\n    siarkan [Mulai]\\n    sembunyikan\\n  end",
         }],
         challenge: [], project: null, estimatedDurationMinutes: 45,
       },
