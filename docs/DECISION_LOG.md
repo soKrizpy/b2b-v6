@@ -1045,3 +1045,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Follow the full Module 29 system unchanged: 12 learning nodes/topic; same four-field Project Brief; one main project + optional bonus; one A/B Cek Pemahaman; one Refleksi after Cek using the same three prompts; five formal Quiz questions/topic with four options and balanced A/B/C/D keys across 80 questions; Final Boss 20 questions with five keys per option.
 - Preparation only. No Supabase/database/module/topic IDs, runtime assessment records, assignments/enrollments, student progress, schedules, certificates, Auth/MPIN, backend, or Production changes.
 - Next: author in four-topic batches, then Final Boss and full content/technical audit. Runtime integration or activation requires separate explicit approval.
+
+
+## 2026-12-24 — Audit cakupan warna blok Scratch Beginner
+- Audit renderer menemukan keluarga blok yang belum dikenali: Sound, Sensing, Pen, serta sejumlah pola perintah Event, Looks, Control, dan Variable berbahasa Inggris/Indonesia.
+- Renderer bersama kini memetakan kategori tersebut ke warna Scratch; reporter sensing (misalnya `touching [Target]?`) dan operator tampil sebagai reporter inline berwarna.
+- Baris kode tetap satu baris; pasangan koordinat x/y tetap digabung. Label sprite dan teks instruksi tidak diwarnai sebagai blok.
+- Perubahan hanya presentasi Student Workspace module 29. String sumber/copy code, data kurikulum, database, API, progress, Auth/MPIN, dan Production tidak diubah.
