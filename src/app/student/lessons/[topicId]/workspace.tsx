@@ -87,12 +87,15 @@ function ScratchBlockPreview({ code }: { code: string }) {
 
     const lower = trimmed.toLowerCase();
     const kind =
-      /^(ketika |when |upon )/.test(lower) ? "event" :
-      /^(gerak |move |putar |turn |pergi ke |go to |meluncur |glide |ubah x |ubah y |set x |set y |x\s*:)/.test(lower) ? "motion" :
-      /^(katakan |say |pikirkan |think |ubah kostum |switch costume|ganti kostum|show |hide )/.test(lower) ? "looks" :
-      /^(ulangi |repeat |selamanya|forever|jika |if |tunggu |wait |kalau tidak|else|stop )/.test(lower) ? "control" :
-      /^\(*\s*(gabungkan |join |acak |pick random|pilih acak|lebih besar|lebih kecil|sama dengan|and |or |not )/.test(lower) ? "operator" :
-      /^(ubah |set |tambah |change |setel|make a variable|delete a variable)/.test(lower) ? "variable" :
+      /^(ketika |when |upon |broadcast |kirim pesan |saat menerima |when i receive )/.test(lower) ? "event" :
+      /^(gerak |move |putar |turn |pergi ke |go to |meluncur |glide |ubah x |ubah y |set x |set y |point in direction|arahkan ke |bounce on edge|jika di tepi)/.test(lower) ? "motion" :
+      /^(katakan |say |pikirkan |think |ubah kostum |switch costume|ganti kostum|show\b|hide\b|next costume|kostum berikutnya|switch backdrop|ganti latar|change .* effect|ubah efek|clear graphic effects|hapus efek grafis|change size|set size)/.test(lower) ? "looks" :
+      /^(start sound|play sound|stop all sounds|mainkan suara|mulai suara|hentikan semua suara|change volume|set volume)/.test(lower) ? "sound" :
+      /^(ulangi |repeat |selamanya|forever|jika\b|if\b|tunggu |wait |kalau tidak|else\b|stop |buat clone|create clone|delete this clone|hapus clone|wait until)/.test(lower) ? "control" :
+      /^(ask |tanya |answer\b|jawaban\b|touching\b|menyentuh\b|key \[|tombol \[|mouse x|mouse y|mouse down|distance to|jarak ke|timer\b|reset timer)/.test(lower) ? "sensing" :
+      /^\(*\s*(gabungkan |join |acak |pick random|pilih acak|lebih besar|lebih kecil|sama dengan|and |or |not |\+|\-|\*|\/)/.test(lower) ? "operator" :
+      /^(ubah \[|set \[|tambah \[|change \[|setel \[|make a variable|delete a variable|set \w+ to |change \w+ by )/.test(lower) ? "variable" :
+      /^(pen up|pen down|stamp\b|erase all|set pen |atur pena|cap sprite|hapus semua gambar pena)/.test(lower) ? "pen" :
       null;
 
     // Unknown prose is never styled as a Scratch block.
