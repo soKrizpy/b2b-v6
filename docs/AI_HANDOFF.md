@@ -622,3 +622,12 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Nested sensing/operator reporters receive inline category colors; sprite labels and explanatory prose remain neutral. Source code and copy behavior are unchanged.
 - Regression coverage added for Sound/Sensing/Control/Looks/Event/Variable examples. No curriculum rows, Supabase, APIs, progress, Auth/MPIN, or Production were changed.
 - Remaining validation: run targeted unit tests, full CI on the exact Preview commit, and inspect representative live topics in Preview.
+
+
+## Scratch Advance authoring status — 2026-12-24
+
+- Batch 1 topics 1–4 authored in `docs/SCRATCH_ADVANCE_BATCH_01_TOPICS_01-04.md`.
+- 48/192 nodes (25%); 4/16 briefs/projects/bonus/Cek/Refleksi; 20/80 Quiz questions.
+- Batch Quiz keys are balanced A/B/C/D = 5/5/5/5.
+- Remaining: topics 5–16, Final Boss 20 questions, full content and Scratch 3.0 validation.
+- Draft content only; no runtime/database changes.
