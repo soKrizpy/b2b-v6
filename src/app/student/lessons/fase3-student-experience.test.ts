@@ -481,6 +481,29 @@ describe("Fase 3 student learning flow", () => {
     expect(otherModule).not.toContain("scratch-block-preview");
   });
 
+
+  it("renders a standalone x/y coordinate pair as one colored Motion block", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 153, module_id: 29, module_title: "Scratch Beginner", title: "Operator, Perbandingan, dan Angka Acak", description: null, order_index: 7, engine_topic_id: "scratch-foundation-08" },
+      content: {
+        learningPath: [{
+          id: "safe-position", type: "lesson", title: "Batas Posisi Aman",
+          content: "Gunakan batas posisi berikut.",
+          code: "Batas posisi yang aman:\nx: (pilih acak (-200) sampai (200))\ny: (pilih acak (-150) sampai (150))",
+        }],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html.match(/scratch-block--motion/g) ?? []).toHaveLength(1);
+    expect(html).toContain("scratch-block-reporter");
+    expect(html).toContain("x:");
+    expect(html).toContain("y:");
+    expect(html).not.toContain(">y: (pilih acak");
+  });
+
   it("renders random reporters as green inline blocks and combines x/y coordinates in one Motion block", () => {
     const html = renderToStaticMarkup(createElement(LessonWorkspace, {
       topic: { id: 153, module_id: 29, module_title: "Scratch Beginner", title: "Operator, Perbandingan, dan Angka Acak", description: null, order_index: 7, engine_topic_id: "scratch-foundation-08" },
