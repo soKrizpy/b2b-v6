@@ -1123,3 +1123,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Rujukan Scratch Foundation diperiksa untuk custom blocks, parameter, broadcast, list, dan clone independence. Ini menguatkan kelayakan konsep di level fitur, bukan membuktikan setiap proyek berjalan.
 - Struktur kurikulum tidak diubah: 16 topik dan 192 node tetap utuh. Validasi langsung di Scratch Editor untuk seluruh proyek masih pending; 12 referenceUrl Batch 1–3 masih kosong dan perlu keputusan kurasi.
 - Dokumentasi saja pada branch preview; tidak ada perubahan runtime, database, Supabase, assignment/enrollment, atau Production.
+
+
+## 2026-12-24 — Scratch Advance project integration audit, pass 6
+- Clarified Batch 2 project feasibility: Topik 6 reserves a start-to-goal corridor before random wall generation so the baseline project is solvable without relying on BFS from Topik 7. Utility AI filters invalid actions, normalizes score factors, and defines tie-breaking. Event queues use paired Lists for event names and payloads. Data dashboards keep category/value Lists aligned and handle empty datasets.
+- Clarified Batch 3 Cloud Variable implementation: numeric format boundaries, update throttling, local/shared separation, and no per-frame cloud writes.
+- Clarified Batch 4 repeatable performance measurement and single-writer ownership of score/mission state during integration.
+- Document spot-check: each batch has four topic headings and four Quiz sections; each batch has 20 explanation markers; Final Boss has 20 explanation markers. This does not establish successful execution in Scratch Editor.
+- Corrected status interpretation: prior README text claiming 40 missing explanations in Batch 2–3 is historical/stale; current files contain 20 explanations per batch.
+- Remaining gates: Scratch Editor 3.0 execution tests, decision/curation for 12 blank `referenceUrl` fields in Batches 1–3, and learner testing. Documentation-only on `preview`; no runtime/database/Supabase/Production activation or changes.
