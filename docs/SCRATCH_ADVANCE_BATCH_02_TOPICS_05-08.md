@@ -128,13 +128,14 @@ Kompetensi: membangun peta secara algoritmis menggunakan grid, aturan pembangkit
 12. Pengujian generator: buat banyak peta, hitung peta yang valid, dan catat aturan yang sering menghasilkan jalan buntu.
 
 ### Proyek Utama
-Bangun generator peta grid 10 × 8. Simpan 80 status sel dalam List. Buat blok kustom untuk mengubah pasangan baris-kolom menjadi indeks List dengan rumus (baris - 1) × 10 + kolom; pastikan baris dan kolom dimulai dari 1 dan divalidasi sebelum membaca atau mengubah List. Buat dinding berdasarkan peluang, lalu tempatkan titik mulai dan tujuan pada sel kosong. Periksa keterjangkauan sebelum menerima peta. Jika gagal, ulangi dengan batas jumlah percobaan agar generator tidak berputar tanpa akhir.
+Bangun generator peta grid 10 × 8. Simpan 80 status sel dalam List. Buat blok kustom untuk mengubah pasangan baris-kolom menjadi indeks List dengan rumus (baris - 1) × 10 + kolom; pastikan baris dan kolom dimulai dari 1 dan divalidasi sebelum membaca atau mengubah List. Untuk peta minimum yang selalu dapat dimainkan, sisakan satu koridor dari titik mulai ke tujuan sebelum mengacak dinding; jangan menutup sel koridor. Tempatkan titik mulai dan tujuan setelah proses dinding. Jika menambahkan pemeriksaan keterjangkauan, gunakan tetangga empat arah dan batasi jumlah percobaan generator agar tidak berulang tanpa akhir.
 
 **Uji proyek**
 - List berisi tepat 80 nilai setelah peta dibuat.
 - Sel di baris dan kolom pertama serta terakhir dapat diakses dengan benar.
 - Titik mulai dan tujuan tidak berada di dinding atau pada sel yang sama.
-- Peta tanpa jalur tidak ditandai valid.
+- Koridor yang disisakan selalu menghubungkan titik mulai dan tujuan.
+- Jika pemeriksaan keterjangkauan tambahan diaktifkan, peta tanpa jalur tidak ditandai valid.
 - Generator berhenti setelah batas percobaan dan memberi pesan jika belum menemukan peta valid.
 
 **Kesalahan umum dan debugging**
