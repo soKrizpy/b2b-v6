@@ -1,45 +1,72 @@
 # Curriculum Authority — Bits2Bytes v6
 
-**Status: SINGLE ACTIVE RUNTIME CURRICULUM.** This document is the current authority for Student, Tutor, Admin, AI agents, and curriculum content work.
+**Status: SINGLE ACTIVE CURRICULUM.** This document is the only current curriculum authority for Student, Tutor, Admin, AI agents, and curriculum content work.
 
-## Active runtime module
+## Active module
 
 - **Name:** Scratch Beginner — 16 Topik
 - **Supabase module ID:** `29`
 - **Status:** active
-- **Audience:** kelas kecil, termasuk kelas 1 SD.
-- **Structure:** exactly **16 topics = 16 learning meetings**.
-- **Formative Check:** exactly one topic-specific multiple-choice question per topic, exactly two options (A/B), immediate explanatory feedback, and no score/attempt consumption. It is distinct from formal Quiz.
-- **Verified database state:** 16/16 topics published; each topic has 12 learning nodes and 5 formal quiz questions (80 total).
-- **Final Boss:** 20 questions covering the 16 topics.
-- Module 29 runtime content in Supabase remains authoritative and must not be overwritten from old drafts.
+- **Audience:** kelas kecil, termasuk kelas 1 SD. Keep language, concepts, quizzes, and projects age-appropriate and simple.
+- **Structure:** exactly **16 topics = 16 learning meetings**. Do not describe this module as 12 meetings.
+- **Formative Check:** exactly one topic-specific multiple-choice question per topic, with exactly two options (A/B), immediate explanatory feedback, and no score/attempt consumption. It is distinct from the formal Quiz.
+- **Verified database state:** 16/16 topics published; each topic has 12 learning nodes and 5 formal quiz questions (80 topic-quiz questions total).
+- **Final Boss:** 20 questions covering the 16 topics; keep the difficulty appropriate for Scratch Beginner.
+- The existing database content for module 29 is authoritative. Read the 16 topic records and their stored lesson content/quizzes from Supabase when working on this curriculum.
 
 ## Rules for all agents
 
-1. Preserve module 29 topic IDs, order, `engine_topic_id` mappings, lesson content, quiz keys, Final Boss, and student progress unless the owner explicitly approves a specific change.
-2. Do not use obsolete `scratch-beginner-12-pertemuan.json` or historical drafts as a source.
-3. Treat the database as runtime source of truth; source-controlled blueprints are editorial drafts, not active modules.
-4. Never merge to `main` or deploy Production without separate owner approval.
+1. Work only on Scratch Beginner module 29 unless the owner explicitly approves a different curriculum.
+2. Do not create, import, display, seed, or refer to another module as an active curriculum.
+3. Do not use the obsolete `scratch-beginner-12-pertemuan.json` as a source. It is an outdated 12-topic/12-meeting artifact and must not be restored or imported.
+4. Do not reconstruct, renumber, or overwrite the verified 16 topics from old drafts. Preserve existing topic IDs, order, `engine_topic_id` mappings, lesson content, quiz keys, Final Boss, and student progress unless the owner explicitly approves a specific change.
+5. Treat the database as runtime source of truth. Old source names/constants retained for application compatibility are not separate curricula and must not be used to create a second module.
+6. Scratch Intermediate (module 32) has owner-approved 16-topic content and is available in Admin → Materi & Proyek for editorial management. Its appearance in the Admin editor does not assign it to students or alter student progress. Scratch Beginner (module 29) remains the sole default student curriculum; no enrollment or assignment changes are included in this Admin visibility fix. Scratch Advance remains deferred.
+7. Any future curriculum change must update this document and README in the same Preview change. Never update Production or merge to `main` without separate owner approval.
 
-## Scratch Intermediate — module 32
+## Cleanup record — 2026-12-16
 
-- Owner-approved 16-topic curriculum for larger students, planning target kelas 4–6 SD.
-- Module 32 has 16 published topics and is exposed in Admin → Materi & Proyek for editorial management.
-- Its Admin visibility does not assign it to students or change student progress.
-- Scratch Beginner (29) remains the default Student curriculum unless a separate activation decision is approved.
+- Supabase now contains only active module 29.
+- All other curriculum modules, their topic records, assignments/enrollments, progress, quizzes/challenges, assessment data, and related certificate records were removed after owner approval.
+- Historical meeting records were preserved but detached from deleted module/topic references.
+- A pre-deletion snapshot is retained in Supabase schema `backup_curriculum_cleanup_20261216`. It is a recovery archive, not an active curriculum source. Do not restore it unless the owner explicitly requests recovery.
+- The active module was rechecked after cleanup: 16 published topics, 12 learning nodes per topic, and 5 formal quiz questions per topic.
+
+## Required reading
+
+For curriculum work, read this file first. README and AI_HANDOFF link here. Historical audit notes, old drafts, prior module names/IDs, and old deployment checkpoints are not current instructions.
+
+
+## Scratch Intermediate — Admin editorial access
+
+- Owner approved preparation of **Scratch Intermediate — 16 Topik** for larger students, with the planning assumption of kelas 4–6 SD.
 - The source-controlled blueprint is [SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](SCRATCH_INTERMEDIATE_16_TOPIC_BLUEPRINT.md).
+- Module 32 contains 16 published topic records and is exposed to Admin for editorial management. Scratch Beginner module 29 remains the default student curriculum; this Admin listing does not add enrollments or assignments.
+- Proposed structure: 16 topics/meetings; 12 learning nodes per topic; one main project and one optional bonus challenge per topic; one formative A/B check; five formal Quiz questions with four options per question; 20-question module Final Boss.
+- Reuse the shared Lesson Engine framework and approved Student Lesson visual standard. Keep Intermediate topic content distinct from Beginner.
+- No Supabase/database row, module/topic ID, enrollment, assignment, student progress, runtime quiz, Final Boss, schedule, or certificate was created or changed during blueprint preparation.
+- Content authoring and technical/editor/learner validation are the next draft stages. Runtime integration and activation require separate owner approval and the designated development-agent handoff.
 
-## Scratch Advance — preparation approved
 
-- Owner approved preparation of **Scratch Advance — 16 Topik** for **siswa SMP** on 2026-12-24.
-- The source-controlled blueprint is [SCRATCH_ADVANCE_16_TOPIC_BLUEPRINT.md](SCRATCH_ADVANCE_16_TOPIC_BLUEPRINT.md).
-- Advance must follow the **same complete learning and assessment system as Module 29**: 16 topics/meetings; 12 learning nodes per topic; Project Brief with the same four fields; one main project and one optional bonus per topic; one Cek Pemahaman A/B; one Refleksi after Cek using the same three prompts; five formal Quiz questions per topic (four options; 80 total with A/B/C/D answer distribution 20/20/20/20); and a 20-question Final Boss with five correct answers per option.
-- Do not create new workflow stages, assessment rules, attempt rules, progress gates, or a separate Student Workspace. Reuse the shared Lesson Engine and approved Student Lesson visual standard.
-- Content must be demonstrably more advanced than Scratch Intermediate (module 32), not a renamed repetition. Target computational thinking, algorithm design, data structures, state machines, procedural systems, pathfinding, simulation, AI decision-making, event architecture, data analysis, optimization, accessibility, and integrated systems.
-- This is preparation only. No new Supabase module/topic IDs, database rows, runtime Quiz/Final Boss, student assignments/enrollments, schedules, progress, certificates, or activation are authorized by the blueprint task.
+## 2026-12-22 — Runtime topic mapping and Brief audit
+- Read-only verification confirms module 29 (`Scratch Beginner — 16 Topik`) is active; all 16 topic records are published and have 12 `learningPath` nodes.
+- Student-facing numbering follows `order_index + 1`. The `engine_topic_id` values are stable identifiers, not display sequence numbers: Topics 1–11 map to `scratch-foundation-01`…`-11`; Topics 12–15 map to `-13`…`-16`; Topic 16 retains `scratch-foundation-12`. Preserve this intentional legacy mapping unless a separate data migration is explicitly approved.
+- The first overview node titled `Ini yang Akan Kamu Buat!` is part of Brief content, not a second Materi slide. Its body must remain visible in Brief.
+- Hands-on `Coba Dulu!` nodes belong to Praktik even if their stored type is `lesson`. Explanation and code-demonstration nodes belong to Materi. Topic-authored Refleksi prompts must appear in the one optional Reflection activity after Cek Pemahaman.
+- This audit did not mutate Supabase. Module active status was already correct.
+- Read-only content audit: 13 hands-on `Coba Dulu!` nodes are stored as `type: lesson` and must render in Praktik by instructional intent. There are 123 non-empty node code examples across 192 nodes; all 16 topics have project briefs and challenge instructions; 14 challenges include Scratch starter code. Topic 12 (paper game design) and Topic 15 (playtesting) are intentional non-code exceptions.
 
-## Required reading and change policy
 
-- Read this document before curriculum work.
-- Update this document and README when curriculum authority changes.
-- Keep all work on `preview` until the owner explicitly approves another step.
+## 2026-12-24 — Admin curriculum visibility
+
+- Admin → Materi & Proyek explicitly loads module IDs 29 (Scratch Beginner) and 32 (Scratch Intermediate), rather than filtering the query to module 29 only.
+- This is an Admin content-management visibility change. It does not mutate module rows, enrollments, assignments, topic progress, student access, or Production.
+
+
+## Scratch Advance — preparation approved (2026-12-24)
+
+- Target: siswa SMP; 16 topics/meetings.
+- Blueprint: [SCRATCH_ADVANCE_16_TOPIC_BLUEPRINT.md](SCRATCH_ADVANCE_16_TOPIC_BLUEPRINT.md).
+- Follow Module 29 without deviation: 12 nodes/topic; same Project Brief four-field shape; main project + optional bonus; one Cek A/B; one Refleksi after Cek with the same three prompts; five formal Quiz questions/topic (four options; balanced A/B/C/D keys across 80 questions); Final Boss 20 questions (five keys per option).
+- Reuse the shared Lesson Engine stages and Student Workspace. No new workflow, assessment, attempt, gate, or progress rules.
+- This is source-controlled preparation only. No runtime module/topic IDs, Supabase rows, enrollments, assignments, student progress, schedules, certificates, or activation.
