@@ -593,8 +593,8 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Berlaku otomatis untuk semua topik/modul yang memakai Student Lesson Workspace; tidak ada perubahan Supabase, kurikulum, API, progres siswa, atau alur workflow.
 - Regression test memastikan instruksi panjang tidak muncul di Brief sementara hasil misi tetap terlihat.
  
-## 2026-12-23 — Scratch block visual pilot
-- Added a lightweight HTML/CSS Scratch-style block preview to Student Lesson Workspace code examples for Scratch Beginner Topic 1 only (`order_index = 0`, runtime topic ID 146, `scratch-foundation-01`). Topic 2–16 continue to use the existing plain-text `<pre><code>` rendering.
-- The renderer recognizes event, motion, looks, control, operator, variable, and fallback blocks, and separates Sprite/Objek/Karakter/Latar labels from executable blocks. Existing copied source remains unchanged; editor markers `akhir` are omitted from the visual preview only.
-- No drag-and-drop, interpreter, new dependency, data/API/backend, Supabase, Auth/MPIN, student progress, or deployment changes.
-- Regression test asserts Topic 1 block rendering and Topic 2 plain-text rendering. Check the exact Preview commit's CI and inspect Light/Dark at desktop/mobile before expanding scope.
+## 2026-12-24 — Scratch block visuals expanded to all Beginner topics
+- Student Lesson Workspace now applies the Scratch-style visual block preview to every code example in module 29 (Scratch Beginner, Topics 1–16), regardless of topic order. This includes code-bearing lesson, practice, code, and challenge nodes routed through the shared node renderer.
+- Event, motion, looks, control, operator, and variable commands retain their semantic block colors. Sprite/Objek/Karakter/Latar labels and unknown explanatory lines remain neutral context text, not colored executable blocks. The editor marker `akhir` remains omitted from the visual preview only.
+- The existing copy action still copies the unchanged original source. Other modules keep their plain-text rendering.
+- Regression coverage checks representative first, second, middle, and final topics plus a non-module-29 workspace. No curriculum data, API/backend, Supabase, Auth/MPIN, student progress, or production deployment changes.
