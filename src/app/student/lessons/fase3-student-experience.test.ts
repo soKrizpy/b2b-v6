@@ -507,6 +507,31 @@ describe("Fase 3 student learning flow", () => {
     expect(html).not.toContain("<pre>");
   });
 
+  it("renders Scratch Advance code with the same colored block system", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 230, module_id: 34, module_title: "Scratch Advance", title: "State Machine dan Arsitektur Perilaku", description: null, order_index: 0, engine_topic_id: "scratch-advance-01" },
+      content: {
+        learningPath: [{
+          id: "advance-state-machine", type: "code", title: "Pengendali State",
+          content: "Gunakan satu variabel State untuk mengatur perilaku agen.",
+          code: "Sprite Pengendali:\nketika bendera hijau diklik\natur [State] ke [Idle]\nselamanya\n  jika <(State) = [Explore]> maka\n    siarkan [Mulai Jelajah]\n  end\nDefinisi [Pindah State]"},
+        ],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain("scratch-block-preview");
+    expect(html).toContain("scratch-block--event");
+    expect(html).toContain("scratch-block--variable");
+    expect(html).toContain("scratch-block--control");
+    expect(html).toContain("scratch-block--operator");
+    expect(html).toContain("scratch-block--custom");
+    expect(html).toContain("scratch-block-label");
+    expect(html).not.toContain("<pre>");
+  });
+
   it("renders a standalone x/y coordinate pair as one colored Motion block", () => {
     const html = renderToStaticMarkup(createElement(LessonWorkspace, {
       topic: { id: 153, module_id: 29, module_title: "Scratch Beginner", title: "Operator, Perbandingan, dan Angka Acak", description: null, order_index: 7, engine_topic_id: "scratch-foundation-08" },
