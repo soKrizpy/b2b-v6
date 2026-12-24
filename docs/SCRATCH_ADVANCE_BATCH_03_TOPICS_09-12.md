@@ -353,9 +353,9 @@ Rancang protokol ronde sederhana dengan status menunggu, berlangsung, dan selesa
 1. Apa karakteristik utama Cloud Variables di Scratch?
    - A. Menyimpan file gambar berukuran besar.
    - B. Menyimpan kata sandi pengguna.
-   - C. Menjalankan server game khusus.
-   - D. Menyimpan nilai numerik bersama dengan batasan tertentu.
-   **Kunci: D**
+   - C. Menyimpan nilai numerik bersama dengan batasan tertentu.
+   - D. Menjalankan server game khusus.
+   **Kunci: C**
 2. Mengapa data lokal dan data cloud perlu dibedakan?
    - A. Agar semua variabel memiliki nama sama.
    - B. Agar pengembang tahu data mana yang hanya berlaku lokal dan mana yang dibagikan.
