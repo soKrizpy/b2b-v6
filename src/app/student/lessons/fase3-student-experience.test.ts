@@ -444,7 +444,7 @@ describe("Fase 3 student learning flow", () => {
     expect(html.match(/aria-label="Refleksi siswa"/g) ?? []).toHaveLength(1);
   });
 
-  it("renders Scratch-style blocks for every Scratch Beginner topic and keeps other modules unchanged", () => {
+  it("renders Scratch-style blocks for Beginner and Intermediate topics while keeping non-Scratch modules unchanged", () => {
     const renderTopic = (orderIndex: number, moduleId = 29) => renderToStaticMarkup(createElement(LessonWorkspace, {
       topic: {
         id: 146 + orderIndex,
@@ -481,6 +481,31 @@ describe("Fase 3 student learning flow", () => {
     expect(otherModule).not.toContain("scratch-block-preview");
   });
 
+
+
+  it("colors Scratch Intermediate List blocks, List reporters, and custom blocks", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 198, module_id: 32, module_title: "Scratch Intermediate", title: "Mengenal List dan Kumpulan Data", description: null, order_index: 0, engine_topic_id: "scratch-intermediate-01" },
+      content: {
+        learningPath: [{
+          id: "intermediate-list", type: "code", title: "Contoh Pengelola List",
+          content: "Simpan pasangan nama dan kategori hewan.",
+          code: "Sprite Pengelola:\\nketika bendera hijau diklik\\natur [Indeks Pilihan] ke (1)\\ntambahkan [Kucing] ke [Koleksi Hewan]\\nsay (item (Indeks Pilihan) dari [Koleksi Hewan])\\nganti item (Indeks Pilihan) dari [Koleksi Hewan] dengan (Nama Hewan Baru)\\nhapus (Indeks Pilihan) dari [Koleksi Hewan]\\nDefinisi [Periksa Jawaban]\\njika <(Jawaban Pemain) = (item (Nomor Soal) dari [Kunci Jawaban])> maka\\n  ubah [Skor] sebesar (1)\\nend",
+        }],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain("scratch-block--variable");
+    expect(html).toContain("scratch-block-reporter--variable");
+    expect(html).toContain("scratch-block--custom");
+    expect(html).toContain("scratch-block--control");
+    expect(html).toContain("scratch-block--event");
+    expect(html).toContain("scratch-block-label");
+    expect(html).not.toContain("<pre>");
+  });
 
   it("renders a standalone x/y coordinate pair as one colored Motion block", () => {
     const html = renderToStaticMarkup(createElement(LessonWorkspace, {
