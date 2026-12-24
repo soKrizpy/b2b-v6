@@ -54,12 +54,12 @@ type Props = {
   quizUnlocked?: boolean;
 };
 function renderScratchBlockText(text: string) {
-  const parts = text.split(/(\\(?pilih acak\\s*\\([^)]*\\)\\s*sampai\\s*\\([^)]*\\)\\)?|\\(?pick random\\s*\\([^)]*\\)\\s*to\\s*\\([^)]*\\)\\)?|\\((?:gabungkan|join|lebih besar|lebih kecil|sama dengan|item\\s+[^)]*\\s+dari|panjang dari)\\b[^)]*\\)|<[^>\\n]*(?:touching|menyentuh|key \\[|tombol|mouse down|mouse x|mouse y|\\s(?:[<>]=?|=|≠|≤|≥)\\s|\\b(?:and|or|not)\\b)[^>\\n]*>)/gi);
+  const parts = text.split(/(\(?pilih acak\s*\([^)]*\)\s*sampai\s*\([^)]*\)\)?|\(?pick random\s*\([^)]*\)\s*to\s*\([^)]*\)\)?|\((?:gabungkan|join|lebih besar|lebih kecil|sama dengan|item\s+\([^)]*\)\s+dari\s+\[[^\]]+\]|panjang dari\s+\[[^\]]+\])\)|<[^>\n]*(?:touching|menyentuh|key \[|tombol|mouse down|mouse x|mouse y|\s(?:[<>]=?|=|≠|≤|≥)\s|\b(?:and|or|not)\b)[^>\n]*>)/gi);
   return parts.map((part, index) => {
-    const sensing = /^<[^>]*(?:touching|menyentuh|key \\[|tombol|mouse down|mouse x|mouse y)/i.test(part);
-    const variable = /^\\(?\\s*(?:item\\s+.*\\s+dari|panjang dari)\\b/i.test(part);
-    const operator = /^\\(?\\s*(?:pilih acak|pick random|gabungkan|join|lebih besar|lebih kecil|sama dengan)\\b/i.test(part) ||
-      /^<[^>]*(?:\\s(?:[<>]=?|=|≠|≤|≥)\\s|\\b(?:and|or|not)\\b)/i.test(part);
+    const sensing = /^<[^>]*(?:touching|menyentuh|key \[|tombol|mouse down|mouse x|mouse y)/i.test(part);
+    const variable = /^\(?\s*(?:item\s+\([^)]*\)\s+dari|panjang dari)\b/i.test(part);
+    const operator = /^\(?\s*(?:pilih acak|pick random|gabungkan|join|lebih besar|lebih kecil|sama dengan)\b/i.test(part) ||
+      /^<[^>]*(?:\s(?:[<>]=?|=|≠|≤|≥)\s|\b(?:and|or|not)\b)/i.test(part);
     if (sensing) return <span className="scratch-block-reporter scratch-block-reporter--sensing" key={index}>{part}</span>;
     if (variable) return <span className="scratch-block-reporter scratch-block-reporter--variable" key={index}>{part}</span>;
     if (operator) return <span className="scratch-block-reporter" key={index}>{part}</span>;
@@ -99,8 +99,9 @@ function ScratchBlockPreview({ code }: { code: string }) {
       /^(ulangi |repeat |selamanya|forever|jika\b|if\b|tunggu |wait |kalau tidak|else\b|stop |buat clone|create clone|delete this clone|hapus clone|buat salinan dari|buat klon dari|hapus salinan ini|hapus klon ini|wait until|tunggu sampai)/.test(lower) ? "control" :
       /^(ask |tanya |answer\b|jawaban\b|touching\b|menyentuh\b|key \[|tombol \[|mouse x|mouse y|mouse down|distance to|jarak ke|timer\b|reset timer)/.test(lower) ? "sensing" :
       /^\(*\s*(gabungkan |join |acak |pick random|pilih acak|lebih besar|lebih kecil|sama dengan|and |or |not |\+|\-|\*|\/)/.test(lower) ? "operator" :
-      /^(ubah \[|set \[|tambah \[|change \[|setel \[|atur \[|make a variable|delete a variable|set \w+ to |change \w+ by |atur \w+ ke )/.test(lower) ? "variable" :
+      /^(ubah \[|set \[|tambah \[|change \[|setel \[|atur \[|make a variable|delete a variable|set \w+ to |change \w+ by |atur \w+ ke |tambahkan?\s+\[|hapus (?:semua )?(?:dari|item)|ganti item|sisipkan .* ke |insert .* into |delete .* of |replace item)/.test(lower) ? "variable" :
       /^(pen up|pen down|stamp\b|erase all|set pen |atur pena|cap sprite|hapus semua gambar pena)/.test(lower) ? "pen" :
+      /^(definisi |define |blok kustom |my block )/.test(lower) ? "custom" :
       null;
 
     // Unknown prose is never styled as a Scratch block.
