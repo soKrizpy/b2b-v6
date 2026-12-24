@@ -66,9 +66,10 @@ function ScratchBlockPreview({ code }: { code: string }) {
   const lines = code.replace(/\\n/g, "\n").split("\n");
   const rows = lines.map((raw, index) => {
     const trimmedLine = raw.trim();
-    if (/^y\s*:/i.test(trimmedLine) && /^pergi ke x\s*:/i.test(lines[index - 1]?.trim() ?? "")) return null;
+    const previousLine = lines[index - 1]?.trim() ?? "";
+    if (/^y\s*:/i.test(trimmedLine) && (/^pergi ke x\s*:/i.test(previousLine) || /^x\s*:/i.test(previousLine))) return null;
     const nextLine = lines[index + 1]?.trim() ?? "";
-    const trimmed = /^pergi ke x\s*:/i.test(trimmedLine) && /^y\s*:/i.test(nextLine)
+    const trimmed = (/^pergi ke x\s*:/i.test(trimmedLine) || /^x\s*:/i.test(trimmedLine)) && /^y\s*:/i.test(nextLine)
       ? `${trimmedLine} ${nextLine}`
       : trimmedLine;
     if (!trimmed || /^akhir$/i.test(trimmed)) return null;
@@ -87,7 +88,7 @@ function ScratchBlockPreview({ code }: { code: string }) {
     const lower = trimmed.toLowerCase();
     const kind =
       /^(ketika |when |upon )/.test(lower) ? "event" :
-      /^(gerak |move |putar |turn |pergi ke |go to |meluncur |glide |ubah x |ubah y |set x |set y )/.test(lower) ? "motion" :
+      /^(gerak |move |putar |turn |pergi ke |go to |meluncur |glide |ubah x |ubah y |set x |set y |x\s*:)/.test(lower) ? "motion" :
       /^(katakan |say |pikirkan |think |ubah kostum |switch costume|ganti kostum|show |hide )/.test(lower) ? "looks" :
       /^(ulangi |repeat |selamanya|forever|jika |if |tunggu |wait |kalau tidak|else|stop )/.test(lower) ? "control" :
       /^\(*\s*(gabungkan |join |acak |pick random|pilih acak|lebih besar|lebih kecil|sama dengan|and |or |not )/.test(lower) ? "operator" :
