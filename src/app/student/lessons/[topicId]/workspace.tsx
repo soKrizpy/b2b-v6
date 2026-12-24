@@ -54,7 +54,7 @@ type Props = {
   quizUnlocked?: boolean;
 };
 function renderScratchBlockText(text: string) {
-  const parts = text.split(/(\(\s*(?:pilih acak|pick random|gabungkan|join|lebih besar|lebih kecil|sama dengan)\b[^)]*\))/gi);
+  const parts = text.split(/(\(pilih acak\s*\([^)]*\)\s*sampai\s*\([^)]*\)\)|\(pick random\s*\([^)]*\)\s*to\s*\([^)]*\)\)|\((?:gabungkan|join|lebih besar|lebih kecil|sama dengan)\b[^)]*\))/gi);
   return parts.map((part, index) =>
     /^\(\s*(?:pilih acak|pick random|gabungkan|join|lebih besar|lebih kecil|sama dengan)\b/i.test(part)
       ? <span className="scratch-block-reporter" key={index}>{part}</span>
