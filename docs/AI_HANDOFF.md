@@ -641,3 +641,14 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Cumulative Quiz keys across 40 questions are balanced A/B/C/D = 10/10/10/10.
 - Remaining: topics 9–16, Final Boss 20 questions, full content and Scratch 3.0 validation.
 - Draft content only; no runtime/database changes.
+
+
+## Scratch Advance authoring status — 2026-12-24 (Batch 3)
+
+- Batch 1 topics 1–4: 48 nodes, 20 formal Quiz questions.
+- Batch 2 topics 5–8: 48 nodes, 20 formal Quiz questions.
+- Batch 3 topics 9–12: 48 nodes, 20 formal Quiz questions, documented in `docs/SCRATCH_ADVANCE_BATCH_03_TOPICS_09-12.md`.
+- Cumulative: 144/192 nodes (75%); 12/16 briefs/projects/bonus/Cek/Refleksi; 60/80 Quiz questions.
+- Cumulative Quiz keys across 60 questions are balanced A/B/C/D = 15/15/15/15.
+- Remaining: topics 13–16, Final Boss 20 questions, full content and Scratch 3.0 validation.
+- Draft content only; no runtime/database changes.
