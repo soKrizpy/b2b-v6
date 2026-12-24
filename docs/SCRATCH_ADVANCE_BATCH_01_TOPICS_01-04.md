@@ -35,9 +35,11 @@ Sprite Pengendali:
 - ketika bendera hijau diklik
 - set indeks ke 1
 - set jumlahLangkah ke panjang List Langkah
-- ulangi jumlahLangkah kali: katakan item indeks selama 2 detik; ubah indeks sebesar 1
-- katakan “Semua langkah selesai.”
-List Langkah harus disiapkan sebelum skrip dijalankan. Tangani List kosong sebelum membaca item pertama.
+- jika panjang List Langkah = 0, katakan “Belum ada langkah”; jika tidak:
+  - set indeks ke 1; set jumlahLangkah ke panjang List Langkah
+  - ulangi jumlahLangkah kali: katakan item indeks selama 2 detik; ubah indeks sebesar 1
+  - katakan “Semua langkah selesai.”
+Siapkan List Langkah sebelum skrip dijalankan. Cabang kondisi kosong mencegah pembacaan item pertama saat List belum berisi data.
 
 ### Proyek, uji, dan diagnosis
 Hasil: pengguna memilih misi, melihat langkah satu per satu, dan mengetahui jumlahnya.
@@ -100,7 +102,7 @@ Sprite Agen:
 - ketika bendera hijau diklik; set State ke Idle
 - selamanya: jika State = Idle dan spasi ditekan, set State ke Explore
 - jika State = Explore dan menyentuh Target, set State ke Alert
-Lengkapi Alert → Act → Recover → Idle. Tetapkan prioritas bila dua event terjadi bersamaan.
+Lengkapi Alert → Act → Recover → Idle. Hanya satu skrip pengendali yang boleh mengubah State. Gunakan rangkaian if/else-if agar satu putaran hanya menjalankan satu transisi. Setelah membaca tombol spasi, tunggu sampai tombol dilepas sebelum menerima input berikutnya; beri jeda singkat pada loop pemeriksaan. Tetapkan prioritas bila dua event terjadi bersamaan.
 
 ### Proyek, uji, dan diagnosis
 Hasil: agen menampilkan state dan hanya menjalankan perilaku sesuai state aktif.
@@ -108,7 +110,7 @@ Hasil: agen menampilkan state dan hanya menjalankan perilaku sesuai state aktif.
 - Test 2: sentuh Target; agen masuk Alert lalu Act.
 - Test 3: setelah aksi selesai, Recover lalu Idle.
 - Test 4: event yang tidak diizinkan pada state tertentu tidak mengubah status.
-Kesalahan umum: banyak skrip mengubah State; state tanpa kondisi keluar; dua pemicu aktif tanpa aturan prioritas.
+Kesalahan umum: banyak skrip mengubah State; state tanpa kondisi keluar; dua pemicu aktif tanpa aturan prioritas; tombol yang ditahan memicu aksi berulang. Tetapkan satu pemilik State, gunakan satu transisi per putaran, dan tunggu input dilepas bila diperlukan.
 
 ### Misi Bonus
 Tambahkan Paused. Tentukan apakah Paused kembali ke state sebelumnya atau selalu ke Idle, lalu jelaskan alasan desain.
@@ -153,7 +155,7 @@ Kompetensi: menerapkan LIFO dan FIFO dengan List Scratch, termasuk kondisi koson
 6. Rancang operasi: enqueue menambah di akhir; dequeue mengambil item pertama; push menambah riwayat; pop mengambil item terakhir.
 7. Praktik 1: masukkan A, B, C. Pastikan tugas baru masuk di belakang.
 8. Praktik 2: proses item pertama dan hapus dari List; tampilkan tugas yang sedang diproses.
-9. Praktik 3: setiap aksi yang mengubah keadaan proyek dicatat ke Riwayat bersama data yang diperlukan; Undo mengambil aksi terakhir dan menjalankan kebalikannya.
+9. Praktik 3: catat jenis aksi dan nilainya ke Riwayat. Undo untuk aksi Tambah menghapus tugas yang tadi ditambahkan; Undo untuk aksi Proses mengembalikan tugas yang diproses ke bagian depan antrean. Jalankan kebalikan aksi terakhir, bukan hanya menampilkan namanya.
 10. Integrasi: tombol Tambah, Proses, Undo memperbarui data dan tampilan setelah operasi.
 11. Uji/debug: uji kosong, satu item, beberapa item, dan kapasitas penuh. Indeks List dimulai dari 1.
 12. Rangkuman: pilih struktur data sesuai urutan pemrosesan; stack dan queue tidak dapat dipertukarkan begitu saja.
@@ -162,7 +164,7 @@ Kompetensi: menerapkan LIFO dan FIFO dengan List Scratch, termasuk kondisi koson
 Operasi FIFO:
 - ketika menerima Proses; jika panjang Antrean > 0, simpan item 1, hapus item 1, tampilkan tugas; jika tidak, tampilkan “Antrean kosong”.
 Operasi LIFO:
-- ketika menerima Undo; jika panjang Riwayat > 0, ambil data aksi terakhir, hapus item terakhir, lalu jalankan kebalikan aksi itu pada keadaan proyek; jika tidak, tampilkan “Belum ada riwayat”. Simpan jenis aksi dan data yang diperlukan untuk membaliknya, bukan hanya nama aksi.
+- ketika menerima Undo; jika panjang Riwayat > 0, ambil data aksi terakhir, hapus item terakhir, lalu jalankan kebalikan aksi itu pada keadaan proyek; jika tidak, tampilkan “Belum ada riwayat”. Simpan jenis aksi dan data yang diperlukan untuk membaliknya, bukan hanya nama aksi. Untuk proyek ini, batasi Undo pada operasi Tambah dan Proses; setelah Undo, hapus riwayat yang tidak lagi sesuai agar urutan tetap konsisten.
 
 ### Proyek, uji, dan diagnosis
 - Test 1: masukkan A, B, C; proses menghasilkan A lalu B lalu C.
@@ -213,7 +215,7 @@ Kompetensi: menerapkan linear search, binary search pada data terurut, dan sorti
 5. Sorting: susun data menurut aturan. Bubble sort membandingkan pasangan berdekatan dan menukar bila urutan salah.
 6. Rancang data: List Data; variabel Target, Pemeriksaan, kiri, kanan, tengah, dan Ditemukan.
 7. Praktik 1: linear search mulai indeks 1; naikkan penghitung; berhenti saat target ditemukan atau indeks melewati panjang List.
-8. Praktik 2: bubble sort membandingkan item bersebelahan; tukar jika item kiri lebih besar; ulangi sampai tidak ada pertukaran.
+8. Praktik 2: bubble sort menjalankan beberapa putaran. Pada putaran ke-p, bandingkan pasangan dari indeks 1 sampai panjangData - p; tukar jika item kiri lebih besar. Reset penandaAdaPertukaran pada awal putaran dan berhenti lebih awal jika satu putaran selesai tanpa pertukaran.
 9. Praktik 3: binary search hitung tengah; jika sama selesai; jika terlalu kecil geser kiri; jika terlalu besar geser kanan.
 10. Integrasi: tombol Urutkan, Linear, Binary. Tombol Binary harus memeriksa bahwa data sudah terurut.
 11. Uji/debug: target di awal/tengah/akhir, target tidak ada, satu item, serta jumlah item genap dan ganjil.
@@ -224,6 +226,7 @@ Linear search:
 - set indeks ke 1; set Pemeriksaan ke 0; set Ditemukan ke 0
 - ulangi sampai indeks > panjang Data atau Ditemukan = 1
 - tambah Pemeriksaan; jika item indeks = Target, set Ditemukan ke 1; jika tidak, tambah indeks.
+Bubble sort: set putaran ke 1; selama putaran < panjang Data dan belum selesai, set adaPertukaran ke 0; periksa pasangan indeks 1 sampai panjang Data - putaran; tukar bila urutan salah dan set adaPertukaran ke 1; jika adaPertukaran = 0, selesai; jika tidak, tambah putaran.
 Binary search (Data wajib terurut):
 - set kiri ke 1; set kanan ke panjang Data; set Ditemukan ke 0
 - ulangi sampai kiri > kanan atau Ditemukan = 1
