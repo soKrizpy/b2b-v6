@@ -53,9 +53,24 @@ type Props = {
   reflectionStorageReady?: boolean;
   quizUnlocked?: boolean;
 };
+function renderScratchBlockText(text: string) {
+  const parts = text.split(/(\\(?\\s*(?:pilih acak|pick random|gabungkan|join|lebih besar|lebih kecil|sama dengan)\\b[^)]*\\))/gi);
+  return parts.map((part, index) =>
+    /^\\(\\s*(?:pilih acak|pick random|gabungkan|join|lebih besar|lebih kecil|sama dengan)\\b/i.test(part)
+      ? <span className="scratch-block-reporter" key={index}>{part}</span>
+      : <span key={index}>{part}</span>,
+  );
+}
+
 function ScratchBlockPreview({ code }: { code: string }) {
-  const rows = code.replace(/\\n/g, "\n").split("\n").map((raw, index) => {
-    const trimmed = raw.trim();
+  const lines = code.replace(/\\\\n/g, "\n").split("\n");
+  const rows = lines.map((raw, index) => {
+    const trimmedLine = raw.trim();
+    if (/^y\\s*:/i.test(trimmedLine) && /^pergi ke x\\s*:/i.test(lines[index - 1]?.trim() ?? "")) return null;
+    const nextLine = lines[index + 1]?.trim() ?? "";
+    const trimmed = /^pergi ke x\\s*:/i.test(trimmedLine) && /^y\\s*:/i.test(nextLine)
+      ? `${trimmedLine} ${nextLine}`
+      : trimmedLine;
     if (!trimmed || /^akhir$/i.test(trimmed)) return null;
     const indent = Math.min(Math.floor((raw.length - raw.trimStart().length) / 2), 5);
 
@@ -75,7 +90,7 @@ function ScratchBlockPreview({ code }: { code: string }) {
       /^(gerak |move |putar |turn |pergi ke |go to |meluncur |glide |ubah x |ubah y |set x |set y )/.test(lower) ? "motion" :
       /^(katakan |say |pikirkan |think |ubah kostum |switch costume|ganti kostum|show |hide )/.test(lower) ? "looks" :
       /^(ulangi |repeat |selamanya|forever|jika |if |tunggu |wait |kalau tidak|else|stop )/.test(lower) ? "control" :
-      /^(gabungkan |join |acak |pick random|pilih acak|lebih besar|lebih kecil|sama dengan|and |or |not )/.test(lower) ? "operator" :
+      /^\\(*\\s*(gabungkan |join |acak |pick random|pilih acak|lebih besar|lebih kecil|sama dengan|and |or |not )/.test(lower) ? "operator" :
       /^(ubah |set |tambah |change |setel|make a variable|delete a variable)/.test(lower) ? "variable" :
       null;
 
@@ -88,7 +103,7 @@ function ScratchBlockPreview({ code }: { code: string }) {
     }
 
     return <div className={`scratch-block-row scratch-block--${kind}`} key={index} style={{ marginLeft: `${indent * 14}px` }}>
-      <span>{trimmed}</span>
+      <span>{renderScratchBlockText(trimmed)}</span>
     </div>;
   });
   return <div className="scratch-block-preview" aria-label="Susunan blok Scratch">
