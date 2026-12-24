@@ -69,30 +69,35 @@ Umpan balik: skor utility membantu membandingkan pilihan tindakan berdasarkan tu
    - C. Jumlah sprite di panggung.
    - D. Urutan kostum yang dipakai agen.
    **Kunci: A**
+   Pembahasan: Jawaban A benar karena utility adalah nilai perkiraan untuk membandingkan seberapa baik suatu aksi memenuhi tujuan.
 2. Mengapa aksi yang tidak aman sebaiknya disaring sebelum dibandingkan skornya?
    - A. Agar semua aksi mendapat skor sama.
    - B. Agar agen tidak memilih aksi yang melanggar prasyarat keselamatan.
    - C. Agar variabel energi tidak berubah.
    - D. Agar daftar aksi selalu kosong.
    **Kunci: B**
+   Pembahasan: Jawaban B benar karena aksi yang melanggar prasyarat keselamatan harus dikeluarkan sebelum pemeringkatan.
 3. Apa risiko jika skala faktor utility sangat berbeda?
    - A. Semua aksi otomatis valid.
    - B. Agen tidak memerlukan bobot.
    - C. Semua skor pasti nol.
    - D. Faktor dengan angka paling besar dapat mendominasi keputusan.
    **Kunci: D**
+   Pembahasan: Jawaban D benar karena skala faktor yang tidak seimbang dapat membuat satu faktor mendominasi skor.
 4. Kapan agen sebaiknya menghitung ulang skor utility?
    - A. Setelah keadaan lingkungan berubah.
    - B. Hanya ketika proyek pertama kali dibuka.
    - C. Hanya saat kostum diganti.
    - D. Tidak perlu dihitung ulang.
    **Kunci: A**
+   Pembahasan: Jawaban A benar karena perubahan lingkungan dapat mengubah tindakan yang paling sesuai, sehingga skor perlu dihitung ulang.
 5. Apa perbedaan utama memilih aksi dan merencanakan beberapa langkah?
    - A. Keduanya selalu menghasilkan hal yang sama.
    - B. Memilih aksi menilai tindakan saat ini, sedangkan perencanaan menyusun urutan tindakan menuju tujuan.
    - C. Perencanaan tidak memerlukan tujuan.
    - D. Memilih aksi hanya berlaku untuk sprite pemain.
    **Kunci: B**
+   Pembahasan: Jawaban B benar karena pemilihan aksi menilai tindakan saat ini, sedangkan perencanaan menyusun rangkaian tindakan menuju tujuan.
 
 Kunci topik 9: C, B, D, A, C.
 
@@ -161,30 +166,35 @@ Umpan balik: broadcast and wait menahan kelanjutan skrip pengirim sampai skrip y
    - C. Mengganti bahasa editor.
    - D. Memicu respons ketika suatu kejadian berlangsung.
    **Kunci: D**
+   Pembahasan: Jawaban D benar karena event memicu respons ketika kejadian tertentu berlangsung.
 2. Apa perbedaan broadcast dan broadcast and wait?
    - A. Keduanya selalu menghentikan semua sprite.
    - B. Broadcast and wait menunggu skrip penerima selesai sebelum skrip pengirim melanjutkan.
    - C. Broadcast mengirim angka parameter secara langsung.
    - D. Broadcast and wait hanya dapat digunakan pada panggung.
    **Kunci: B**
+   Pembahasan: Jawaban B benar karena broadcast and wait menunggu skrip penerima selesai sebelum skrip pengirim melanjutkan.
 3. Mengapa pesan Scratch perlu dipasangkan dengan kontrak data yang disepakati?
    - A. Karena nama pesan otomatis membawa semua nilai variabel.
    - B. Agar pesan tidak dapat diterima sprite lain.
    - C. Agar semua komponen memakai satu variabel yang sama.
    - D. Karena broadcast tidak membawa parameter; komponen perlu tahu tempat membaca data terkait.
    **Kunci: D**
+   Pembahasan: Jawaban D benar karena broadcast tidak membawa parameter; penerima perlu membaca data dari variabel atau List yang disepakati.
 4. Apa penyebab umum skor bertambah dua kali setelah satu event?
    - A. Lebih dari satu skrip atau penerima memproses event yang sama tanpa pengendalian.
    - B. Panggung memakai latar baru.
    - C. Nama variabel terlalu pendek.
    - D. Sprite memiliki lebih dari satu kostum.
    **Kunci: A**
+   Pembahasan: Jawaban A benar karena beberapa penerima atau skrip dapat memproses satu event dan menggandakan perubahan skor.
 5. Mengapa tahap inisialisasi perlu selesai sebelum misi dimulai?
    - A. Agar event tidak memiliki nama.
    - B. Agar semua sprite bergerak bersamaan.
    - C. Agar komponen menerima event saat variabel dan statusnya sudah siap.
    - D. Agar List tidak digunakan.
    **Kunci: C**
+   Pembahasan: Jawaban C benar karena inisialisasi memastikan variabel dan status siap ketika event misi mulai diterima.
 
 Kunci topik 10: C, B, D, A, C.
 
@@ -254,30 +264,35 @@ Umpan balik: pemeriksaan mencegah nilai kosong atau salah format masuk ke perhit
    - C. Jumlahkan semua nilai lalu bagi dengan banyaknya nilai.
    - D. Hitung jumlah kategori tanpa melihat nilainya.
    **Kunci: C**
+   Pembahasan: Jawaban C benar karena rata-rata diperoleh dengan menjumlahkan semua nilai lalu membaginya dengan banyak data.
 2. Mengapa label sumbu penting pada grafik?
    - A. Agar warna grafik lebih banyak.
    - B. Agar pembaca memahami arti nilai dan kategori yang ditampilkan.
    - C. Agar data tidak perlu divalidasi.
    - D. Agar semua batang memiliki panjang sama.
    **Kunci: B**
+   Pembahasan: Jawaban B benar karena label menjelaskan arti nilai dan kategori sehingga grafik dapat ditafsirkan.
 3. Apa yang perlu dilakukan jika List tidak memiliki data valid?
    - A. Tetap membagi total dengan nol.
    - B. Mengarang nilai pengganti tanpa keterangan.
    - C. Menampilkan rata-rata nol seolah-olah hasil pengukuran.
    - D. Menampilkan pesan bahwa data belum cukup untuk dihitung.
    **Kunci: D**
+   Pembahasan: Jawaban D benar karena data kosong atau tidak valid tidak boleh menghasilkan rata-rata yang menyesatkan.
 4. Apa tujuan filter pada dashboard?
    - A. Menampilkan bagian data yang sesuai pilihan pengguna.
    - B. Menghapus data asli secara permanen.
    - C. Mengubah semua kategori menjadi satu.
    - D. Mengganti pertanyaan penelitian.
    **Kunci: A**
+   Pembahasan: Jawaban A benar karena filter menampilkan subset data sesuai pilihan tanpa menghapus data sumber.
 5. Apakah dua variabel yang bergerak bersama pasti memiliki hubungan sebab-akibat?
    - A. Ya, selalu.
    - B. Ya, jika grafik memakai warna berbeda.
    - C. Tidak; pola hubungan saja belum membuktikan sebab-akibat.
    - D. Tidak, karena grafik tidak dapat menampilkan data.
    **Kunci: C**
+   Pembahasan: Jawaban C benar karena korelasi atau pola bersama tidak dengan sendirinya membuktikan hubungan sebab-akibat.
 
 Kunci topik 11: C, B, D, A, C.
 
@@ -348,30 +363,35 @@ Umpan balik: Cloud Variables Scratch menyimpan nilai numerik. Jangan menyimpan d
    - C. Menyimpan nilai numerik bersama dengan batasan tertentu.
    - D. Menjalankan server game khusus.
    **Kunci: C**
+   Pembahasan: Jawaban C benar karena Cloud Variables menyimpan nilai numerik bersama dan memiliki batasan penggunaan.
 2. Mengapa data lokal dan data cloud perlu dibedakan?
    - A. Agar semua variabel memiliki nama sama.
    - B. Agar pengembang tahu data mana yang hanya berlaku lokal dan mana yang dibagikan.
    - C. Agar cloud tidak perlu koneksi.
    - D. Agar data pribadi dapat disimpan.
    **Kunci: B**
+   Pembahasan: Jawaban B benar karena pemisahan lokal dan cloud memperjelas data mana yang hanya tersedia pada satu proyek/sesi dan mana yang dibagikan.
 3. Apa risiko ketika dua pemain memperbarui nilai bersama hampir bersamaan?
    - A. Panggung otomatis berganti.
    - B. Semua clone terhapus.
    - C. Salah satu pembaruan dapat menimpa pembaruan lain jika aturan konflik tidak dirancang.
    - D. Nilai selalu bertambah dengan benar tanpa aturan.
    **Kunci: C**
+   Pembahasan: Jawaban C benar karena pembaruan hampir bersamaan dapat saling menimpa jika aturan konflik tidak dirancang.
 4. Informasi apa yang tidak boleh diminta atau disimpan dalam prototipe ini?
    - A. Kata sandi atau alamat pribadi pemain.
    - B. Skor permainan.
    - C. Nomor ronde.
    - D. Status sinkronisasi.
    **Kunci: A**
+   Pembahasan: Jawaban A benar karena kata sandi dan alamat pribadi merupakan informasi sensitif yang tidak boleh dikumpulkan untuk prototipe ini.
 5. Apa respons yang tepat jika fitur cloud tidak tersedia?
    - A. Mengklaim permainan sudah multiplayer daring.
    - B. Menghapus seluruh pengujian.
    - C. Meminta pemain membagikan kata sandi.
    - D. Menyediakan simulasi lokal dan menjelaskan keterbatasannya.
    **Kunci: D**
+   Pembahasan: Jawaban D benar karena simulasi lokal memberi jalur uji ketika fitur cloud tidak tersedia, tanpa mengklaim multiplayer daring.
 
 Kunci topik 12: D, B, C, A, D.
 
