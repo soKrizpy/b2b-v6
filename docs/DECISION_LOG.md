@@ -1061,3 +1061,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Progress: 48/192 nodes (25%); 20/80 formal Quiz questions.
 - Scratch 3.0 editor validation is still pending; examples are authored drafts, not claimed as executed.
 - No database, runtime module, student assignment, enrollment, or progress changes.
+
+
+## 2026-12-24 — Scratch Advance authoring batch 2
+
+- Authored topics 5–8: Recursion and Fractals, Procedural Generation and Grid Maps, Pathfinding and Grid Navigation, and Physics Simulation and Particle Systems.
+- Each topic includes 12 learning nodes, the four-field Project Brief, one main project, one optional bonus mission, A/B Cek Pemahaman, the standard three Refleksi prompts, and five four-option formal Quiz questions.
+- Batch 2 Quiz answer keys are balanced A/B/C/D = 5/5/5/5. Across Batches 1–2, cumulative distribution is 10/10/10/10.
+- Progress: 96/192 learning nodes (50%); 40/80 formal Quiz questions; 8/16 topic-level project and assessment sets.
+- Scratch Editor execution and full technical/editorial audit remain pending. This is editorial preparation only; no database/runtime/module activation, enrollment, assignment, or student-progress changes.
