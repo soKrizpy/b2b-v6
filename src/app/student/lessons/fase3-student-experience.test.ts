@@ -498,6 +498,9 @@ describe("Fase 3 student learning flow", () => {
 
     expect(html).toContain("scratch-block-reporter");
     expect(html).toContain("scratch-block--operator");
+    expect(html).toContain(">(pilih acak (1) sampai (10))</span>");
+    expect(html).toContain(">(pilih acak (-200) sampai (200))</span>");
+    expect(html).toContain(">(pilih acak (-150) sampai (150))</span>");
     expect(html).toContain("pergi ke x:");
     expect(html).toContain("y:");
     expect(html.match(/scratch-block--motion/g) ?? []).toHaveLength(1);
