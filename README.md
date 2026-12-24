@@ -337,3 +337,12 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Cumulative Quiz key distribution across Batches 1–2: A=10, B=10, C=10, D=10.
 - Final Boss remains pending until all 16 topics are authored. Scratch Editor verification and full technical audit remain pending.
 - Editorial draft only; no database/runtime/enrollment/student-progress changes.
+
+
+## 2026-12-24 — Scratch Advance authoring progress (Batch 3)
+
+- Authored Batch 3 (topics 9–12): [docs/SCRATCH_ADVANCE_BATCH_03_TOPICS_09-12.md](docs/SCRATCH_ADVANCE_BATCH_03_TOPICS_09-12.md).
+- Cumulative progress: 144/192 learning nodes (75%); 12/16 Project Briefs, main projects, bonus missions, A/B checks, and Reflections; 60/80 formal Quiz questions.
+- Cumulative Quiz key distribution across Batches 1–3: A=15, B=15, C=15, D=15.
+- Final Boss remains pending until all 16 topics are authored. Scratch Editor verification and full technical audit remain pending.
+- Editorial draft only; no database/runtime/enrollment/student-progress changes.
