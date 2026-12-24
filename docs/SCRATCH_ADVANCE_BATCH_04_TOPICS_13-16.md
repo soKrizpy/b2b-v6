@@ -43,10 +43,8 @@ Tambahkan pilihan kualitas efek (normal/ringan). Dalam mode ringan, kurangi efek
    - A. Agar perubahan dapat dibandingkan dengan kondisi awal yang sama.
    - B. Agar semua skrip harus diganti.
    **Kunci: A**
-2. Kapan hasil perhitungan tersimpan perlu dihitung ulang?
-   - A. Setiap frame, apa pun kondisinya.
-   - B. Ketika data masukan yang memengaruhinya berubah.
-   **Kunci: B**
+
+Umpan balik: kondisi awal menjadi pembanding. Tanpa pengukuran awal pada skenario yang sama, dampak optimasi sulit dinilai.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
@@ -125,10 +123,8 @@ Tambahkan pilihan ukuran teks atau tingkat kontras tambahan menggunakan kostum/l
    - A. Agar warna tidak boleh dipakai.
    - B. Karena bentuk, ikon, atau teks memberi petunjuk tambahan bagi lebih banyak pengguna.
    **Kunci: B**
-2. Cara terbaik mengetahui apakah instruksi mudah dipahami adalah...
-   - A. Mengamati pengguna mencoba tanpa dibimbing.
-   - B. Hanya membaca instruksi sendiri berulang kali.
-   **Kunci: A**
+
+Umpan balik: penanda tambahan seperti ikon dan teks membantu pengguna membedakan status meskipun mereka sulit membedakan warna tertentu.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
@@ -207,10 +203,8 @@ Tambahkan satu subsistem inventaris sederhana menggunakan list. Dokumentasikan f
    - A. Menambahkan parameter langsung ke broadcast.
    - B. Menyimpan data pada variabel/list yang disepakati sebelum mengirim pesan.
    **Kunci: B**
-2. Kapan regression test diperlukan?
-   - A. Setelah perubahan untuk memastikan fitur lama tetap berfungsi.
-   - B. Hanya ketika proyek pertama kali dibuat.
-   **Kunci: A**
+
+Umpan balik: broadcast hanya mengirim nama pesan. Data terkait harus disiapkan lebih dahulu pada variabel atau List yang disepakati penerima.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
@@ -289,10 +283,8 @@ Buat dokumentasi teknis satu halaman yang berisi diagram subsistem, daftar pesan
    - A. Semua fitur terlihat rumit.
    - B. Kriteria penerimaan terpenuhi dan hasil pengujian dapat ditunjukkan.
    **Kunci: B**
-2. Jika fitur baru merusak fitur lama, tindakan yang tepat adalah...
-   - A. Menjalankan regression test, menemukan perubahan penyebab, lalu memperbaikinya.
-   - B. Menghapus seluruh proyek dan memulai tanpa catatan.
-   **Kunci: A**
+
+Umpan balik: kriteria penerimaan dan hasil uji menunjukkan bahwa fitur inti bekerja. Tampilan rumit saja bukan bukti kualitas.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
