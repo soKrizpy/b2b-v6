@@ -1029,3 +1029,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Every code example rendered from lesson, practice, code, or challenge nodes uses the same lightweight semantic Scratch-style block preview. Event, motion, looks, control, operator, and variable commands receive their matching colors; sprite labels and non-command explanatory text stay neutral and outside executable block styling.
 - The original code string and copy action remain unchanged. Other modules continue to use plain-text code rendering. This is presentational HTML/CSS, not a drag-and-drop editor or interpreter.
 - No curriculum records, database, API, backend, Auth/MPIN, student progress, or production deployment changes. Verify representative topics, Light/Dark, desktop/mobile, targeted regression, and exact-commit CI before acceptance.
+
+
+## 2026-12-24 — Scratch Intermediate ditampilkan di Admin editor
+- Root cause: halaman Admin Materi & Proyek mengunci query ke module ID 29.
+- Admin editor kini memuat module ID 29 (Scratch Beginner) dan 32 (Scratch Intermediate) secara eksplisit. Python Beginner dan modul lain tidak ikut ditampilkan oleh perubahan ini.
+- Label aksesibilitas daftar topik mengikuti judul modul yang sedang dibuka.
+- Tidak mengubah data Supabase, status modul, enrollment, assignment, progres siswa, akses Student, atau Production.
