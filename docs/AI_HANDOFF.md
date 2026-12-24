@@ -712,3 +712,5 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Shared Supabase project is used by Preview and Production. No Supabase writes, migrations, enrollments, assignments, Auth changes, or Production changes were made.
 - Advance curriculum docs are authored/audited through pass 6; no runtime database records exist yet. Scratch Editor execution, integration E2E, and runtime validation remain pending.
 - Do not claim Advance is visible on the website until its module/topic/assessment records exist. Do not write the shared database without fresh operation-specific approval.
+
+- Final Boss is now module-scoped and ready to use each curriculum's own assessment record when present. The gate checks assessment existence and topic completion; attempt reads/writes use the selected assessment ID. No database records were seeded.
