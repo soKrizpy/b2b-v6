@@ -29,7 +29,7 @@ Siswa mampu mengukur perilaku proyek, menemukan bagian yang boros, memilih optim
 - **referenceUrl:** https://scratch.mit.edu/projects/editor/
 
 ### Proyek Utama
-Buat runner dengan pemain, rintangan, skor, dan kondisi selesai. Rancang satu skenario uji tetap, misalnya permainan berjalan selama durasi tertentu dengan pola rintangan yang sama. Catat jumlah clone yang aktif dan kapan skor diperbarui. Optimalkan pembuatan/penghapusan clone, hindari pemeriksaan yang tidak perlu, dan simpan hasil perhitungan yang dapat digunakan kembali. Bandingkan dua versi dengan kondisi uji yang setara.
+Buat runner dengan pemain, rintangan, skor, dan kondisi selesai. Rancang skenario uji tetap: durasi sama, pola rintangan sama, kondisi awal sama, dan jumlah percobaan sama untuk versi awal maupun versi optimasi. Gunakan timer Scratch untuk mencatat durasi, variabel penghitung untuk jumlah clone maksimum/total, dan penghitung pemeriksaan atau update. Catat metrik sebelum mengubah proyek. Optimalkan pembuatan/penghapusan clone, hindari pemeriksaan yang tidak perlu, dan simpan hasil perhitungan yang dapat digunakan kembali. Bandingkan kedua versi dengan kondisi uji yang setara; jangan menyebut satu versi lebih cepat hanya berdasarkan kesan.
 
 **Pengujian:** mulai ulang beberapa kali; pastikan pemain tetap bisa menghindar; skor tetap akurat; clone dibersihkan saat selesai; dan versi optimasi menghasilkan perilaku permainan yang sama.
 
@@ -209,7 +209,7 @@ Siswa mampu menggabungkan beberapa bagian proyek melalui aturan komunikasi yang 
 - **referenceUrl:** https://scratch.mit.edu/projects/editor/
 
 ### Proyek Utama
-Buat game misi dengan lima bagian: kontrol pemain, objektif, musuh, skor, dan antarmuka. Tentukan pesan seperti MULAI, OBJEKTIF_SELESAI, dan GAME_SELESAI. Jika pesan membutuhkan konteks, tulis nilai pada variabel/list bersama sebelum mengirim broadcast. Tentukan siapa yang boleh mengubah skor dan status misi. Integrasikan bagian satu per satu.
+Buat game misi dengan lima bagian: kontrol pemain, objektif, musuh, skor, dan antarmuka. Tentukan pesan seperti MULAI, OBJEKTIF_SELESAI, dan GAME_SELESAI. Tetapkan satu pengendali sebagai pemilik skor dan status misi; komponen lain mengirim permintaan/event, bukan menulis nilai tersebut langsung. Jika pesan membutuhkan payload, tulis data lalu kirim broadcast hanya jika penerima dapat membaca payload sebelum ditimpa event lain; untuk beberapa event berurutan atau payload berbeda, gunakan antrean pesan dari Topik 10. Gunakan broadcast and wait hanya jika pengirim memang harus menunggu seluruh penerima selesai. Integrasikan bagian satu per satu.
 
 **Pengujian:** uji mulai ulang; objektif selesai satu kali; skor tidak bertambah ganda; layar selesai muncul pada kondisi tepat; fitur lama tetap berjalan setelah subsistem baru ditambahkan.
 
