@@ -406,3 +406,5 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Admin → Edit Data Siswa already reads active modules dynamically and keeps enrollment explicit through the existing `Daftarkan & Aktifkan` action. Student Workspace remains enrollment-driven through `student_modules`; this change adds no automatic assignment.
 - Preview and Production share one Supabase database. No database rows, migrations, enrollments, assignments, student progress, Auth, or Production settings were changed. Consequently, Scratch Advance is not yet visible until its curriculum records are added through a separately approved operation.
 - Scratch Editor execution and runtime curriculum validation remain pending.
+
+- The shared Quest Map and Final Boss flow now resolve the assessment by the currently active enrolled module, verify that module's own assessment exists before unlocking, and save attempts against that assessment ID. This is code preparation only; no module assessment rows were created.
