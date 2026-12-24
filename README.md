@@ -304,7 +304,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Syntax highlighting colors command words across the full line, including modifiers after bracketed or parenthesized inputs. Input values remain neutral.
 - The editor-only closing marker "akhir" is omitted from the student-facing code preview to avoid confusion; line breaks and copied source remain unchanged.
 
-## 2026-12-23 — Scratch block visual pilot (Topic 1)
-- Scratch Beginner Topic 1 (`order_index = 0`, runtime topic ID 146) uses lightweight HTML/CSS Scratch-style visual blocks for lesson code examples. Other topics retain the existing plain-text code display.
-- This is a presentation-only pilot: source text and the existing copy action remain unchanged; no drag-and-drop, interpreter, dependency, API, database, or curriculum-content changes.
-- Evaluate the Preview appearance and mobile fit before considering any expansion to Topics 2–16.
+## 2026-12-24 — Scratch block visuals across Scratch Beginner
+- Student Lesson Workspace now renders every code example in active Scratch Beginner module 29 (all 16 topics) with the shared lightweight HTML/CSS Scratch-style visual block preview, including lesson, practice, code, and challenge nodes that expose a code example.
+- Sprite/Objek/Karakter/Latar labels and explanatory prose remain plain context text rather than executable blocks. Recognized Scratch commands use semantic block colors; unknown lines stay readable as neutral context.
+- The original source string and existing copy action remain unchanged. Non-module-29 workspaces retain plain-text code rendering. No drag-and-drop editor, interpreter, dependency, curriculum content, API, database, or student progress change.
