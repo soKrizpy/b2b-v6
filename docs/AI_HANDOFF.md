@@ -659,3 +659,9 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Audit struktur lintas empat batch: 16 topik; 12 learning nodes/topik; lima Quiz Formal/topik; Refleksi memakai tiga prompt standar dan ditempatkan setelah Cek Pemahaman; kunci Quiz Formal seimbang A=20, B=20, C=20, D=20. Judul topik diselaraskan dengan blueprint.
 - Belum dilakukan validasi eksekusi proyek di Scratch Editor. Audit editorial/akurasi teknis lanjutan masih diperlukan sebelum materi dinyatakan final.
 - Status hanya persiapan dokumentasi pada branch preview; belum diaktifkan di website, database, enrollment, assignment, atau progres siswa. Tidak ada perubahan Supabase/Production.
+
+## Scratch Advance — audit editorial tahap 1 (2026-12-24)
+- Diselaraskan: Cek Pemahaman pada topik 5–16 sebelumnya berisi dua soal; kini tepat satu soal A/B per topik, dengan feedback penjelas. Topik 1–4 sejak awal sudah satu soal.
+- Ditambahkan pembahasan untuk 20 Quiz Formal Batch 4 dan 20 soal Final Boss.
+- Masih terbuka: 40 Quiz Formal Batch 2–3 memerlukan pembahasan; 12 Project Brief Batch 1–3 mempunyai `referenceUrl` kosong; audit semantik dan akurasi proyek lintas 16 topik; validasi langsung di Scratch Editor.
+- Jangan menyatakan materi final atau live. Tidak ada perubahan runtime/database/Supabase/Production.
