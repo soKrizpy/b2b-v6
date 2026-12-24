@@ -102,21 +102,16 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
 
   return (
     <section className="quest-map-panel quest-map-card-layout quest-map-panel-adventure" aria-labelledby="quest-map-panel-title">
-      <div className="quest-map-panel-top">
-        <div>
-          <p className="mpin-eyebrow">PETUALANGANMU DIMULAI DI SINI</p>
-          <h2 id="quest-map-panel-title">Pilih Misi</h2>
-          <p>Selesaikan satu misi, lalu lanjutkan ke petualangan berikutnya. Kamu pasti bisa!</p>
-        </div>
-        {modules.length > 1 ? (
+      {modules.length > 1 ? (
+        <div className="quest-map-panel-top">
           <label className="quest-map-module-picker" htmlFor="quest-map-module-select">
             Pilih petualangan
             <select id="quest-map-module-select" value={selected?.id ?? ""} onChange={(event) => setSelectedId(event.target.value)}>
               {modules.map((module) => <option key={module.id} value={module.id}>{module.title}{module.status === "paused" ? " · Dijeda" : ""}</option>)}
             </select>
           </label>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       {selected ? (
         <div className="quest-adventure-progress" aria-label={`Progres ${selected.title}: ${selected.completedCount} dari ${selected.totalTopics} misi selesai`}>
