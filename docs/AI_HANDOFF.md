@@ -695,3 +695,12 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Rujukan Scratch Foundation diperiksa untuk custom blocks, parameter, broadcast, list, dan clone independence. Ini menguatkan kelayakan konsep di level fitur, bukan membuktikan setiap proyek berjalan.
 - Struktur kurikulum tidak diubah: 16 topik dan 192 node tetap utuh. Validasi langsung di Scratch Editor untuk seluruh proyek masih pending; 12 referenceUrl Batch 1–3 masih kosong dan perlu keputusan kurasi.
 - Dokumentasi saja pada branch preview; tidak ada perubahan runtime, database, Supabase, assignment/enrollment, atau Production.
+
+
+## Scratch Advance — audit integrasi proyek, pass 6 (2026-12-24)
+- Batch 2: Topik 6 now reserves a guaranteed start-to-goal corridor before random wall placement so its minimum playable version does not depend on BFS taught in Topic 7. Other additions clarify paired List entries for event/payload, utility preconditions/normalization/tie-breaks, and dashboard parallel Lists with empty-data handling.
+- Batch 3: Cloud Variable implementation now documents numeric packing boundaries, update throttling, and local/shared state separation.
+- Batch 4: performance comparisons require equal repeatable test conditions and measurable timer/counter metrics; system integration assigns score/mission-state ownership to one controller and routes payload-heavy events through the queue when needed.
+- Structural spot-check: 4 topic headings and 4 Quiz sections in each batch; 20 explanations in each batch; 20 Final Boss explanations. These are document checks only, not Scratch runtime tests.
+- Historical README note claiming 40 Batch 2–3 Quiz explanations were missing is stale; current batch files contain 20 explanations each.
+- Still pending: run projects in Scratch Editor 3.0, curate 12 blank `referenceUrl` fields in Batches 1–3, and test readability/feasibility with SMP learners. No runtime/database/Supabase/Production changes; docs only on `preview`.
