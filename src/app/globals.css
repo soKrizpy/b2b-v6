@@ -8347,4 +8347,5 @@ html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .le
 .scratch-block--operator { background:#59C059; color:#123B12; }
 .scratch-block--variable { background:#FF8C1A; color:#3D2100; }
 .scratch-block--other { background:#64748B; }
+.scratch-block-reporter { display:inline-flex; align-items:center; margin:0 2px; padding:2px 7px; border:1px solid rgba(18,59,18,.24); border-radius:999px; background:#59C059; color:#123B12; font-weight:800; white-space:pre; vertical-align:middle; }
 @media(max-width:640px) { .scratch-block-preview { padding:12px; } .scratch-block-row { min-height:36px; padding:7px 10px; font-size:12px; } }
