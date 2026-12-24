@@ -620,7 +620,7 @@ export default function LessonWorkspace({
                   <span aria-hidden="true">📋</span> Salin kode
                 </button>
               </div>
-              {topic.order_index === 0 ? <ScratchBlockPreview code={codeText} /> : <pre><code>{codeText}</code></pre>}
+              {topic.module_id === 29 ? <ScratchBlockPreview code={codeText} /> : <pre><code>{codeText}</code></pre>}
             </div>
           )}
           {nodeKind === "challenge" && (
