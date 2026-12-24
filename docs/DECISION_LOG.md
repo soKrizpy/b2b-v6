@@ -1024,8 +1024,8 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Hapus hanya render panel instruksi proyek dari tahap Brief pada renderer bersama. Judul/deskripsi hasil misi tetap ditampilkan; instruksi proyek yang masih diperlukan pada tahap Kirim Tugas serta konten materi/praktik/tantangan tidak diubah.
 - Tidak mengubah data kurikulum, database, API, progres siswa, urutan slide, atau enam workflow stages.
  
-## 2026-12-23 — Scratch block visual pilot
-- Owner approved a Topic 1-only trial of Scratch-like visual code blocks before considering a wider rollout.
-- Use lightweight presentational HTML/CSS blocks; retain the original code string for the existing copy action. This pilot is not a drag-and-drop editor or Scratch interpreter.
-- Scope is Student Lesson Workspace Topic 1 (`order_index = 0`, topic ID 146) only. Topics 2–16 remain plain text. No curriculum records, database, API, backend, Auth/MPIN, or student progress are changed.
-- Acceptance requires visual review in Light/Dark and desktop/mobile plus the targeted regression test and exact-commit CI.
+## 2026-12-24 — Scratch block visuals across all Beginner topics
+- Expanded the previously approved Topic 1 visual pilot to all 16 topics in Scratch Beginner module 29, at the shared Student Lesson Workspace renderer boundary.
+- Every code example rendered from lesson, practice, code, or challenge nodes uses the same lightweight semantic Scratch-style block preview. Event, motion, looks, control, operator, and variable commands receive their matching colors; sprite labels and non-command explanatory text stay neutral and outside executable block styling.
+- The original code string and copy action remain unchanged. Other modules continue to use plain-text code rendering. This is presentational HTML/CSS, not a drag-and-drop editor or interpreter.
+- No curriculum records, database, API, backend, Auth/MPIN, student progress, or production deployment changes. Verify representative topics, Light/Dark, desktop/mobile, targeted regression, and exact-commit CI before acceptance.
