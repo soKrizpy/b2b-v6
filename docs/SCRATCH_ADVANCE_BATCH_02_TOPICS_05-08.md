@@ -54,10 +54,8 @@ Tambahkan pilihan bentuk: pohon dua cabang, pohon tiga cabang, atau pola segitig
    - A. Agar warna sprite selalu berubah.
    - B. Agar pemanggilan berhenti ketika bagian masalah sudah cukup kecil.
    **Kunci: B**
-2. Jika kedalaman sudah nol, apa tindakan yang tepat?
-   - A. Menghentikan pemanggilan cabang anak.
-   - B. Memanggil prosedur yang sama berkali-kali.
-   **Kunci: A**
+
+Umpan balik: kondisi dasar menghentikan pemanggilan ketika pekerjaan sudah mencapai batas yang ditentukan. Tanpanya, prosedur dapat terus memanggil dirinya sendiri.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
@@ -148,10 +146,8 @@ Tambahkan tiga jenis medan: lantai biasa, lumpur yang memperlambat, dan portal. 
    - A. Agar setiap sel dapat diperiksa dan diubah secara teratur.
    - B. Agar sprite otomatis bergerak ke tujuan.
    **Kunci: A**
-2. Apa yang harus dilakukan jika peta acak tidak memiliki jalur menuju tujuan?
-   - A. Tetap menyebut peta itu berhasil.
-   - B. Menolak peta tersebut atau memperbaikinya sebelum digunakan.
-   **Kunci: B**
+
+Umpan balik: List menyimpan status tiap sel secara terstruktur sehingga generator dan pemeriksa jalur dapat membaca atau memperbaruinya.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
@@ -239,14 +235,12 @@ Buat pencari jalur BFS pada grid. Gunakan List untuk antrean, daftar kunjungan, 
 Tambahkan medan dengan biaya berbeda, misalnya jalan biasa bernilai 1 dan lumpur bernilai 3. Tunjukkan bahwa BFS tidak lagi menjamin biaya total minimum; rancang pengembangan pencarian berbobot sebagai tantangan analisis.
 
 ### Cek Pemahaman (A/B)
-1. Mengapa BFS memakai antrean?
-   - A. Agar sel dengan biaya terbesar selalu dipilih.
-   - B. Agar sel yang ditemukan lebih awal diperiksa lebih dulu dan pencarian berkembang per lapisan.
-   **Kunci: B**
-2. Kapan BFS menjamin jalur dengan jumlah langkah minimum?
+1. Kapan BFS menjamin jalur dengan jumlah langkah minimum?
    - A. Ketika semua gerakan memiliki biaya sama.
    - B. Ketika dinding dapat dilewati.
    **Kunci: A**
+
+Umpan balik: BFS menelusuri grid per lapisan. Jaminan jumlah langkah minimum berlaku pada graf tanpa bobot atau ketika setiap gerakan memiliki biaya yang sama.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
@@ -338,10 +332,8 @@ Tambahkan tumbukan sederhana antarpartikel dengan jarak minimum. Ketika dua part
    - A. Mengubah kecepatan dari waktu ke waktu.
    - B. Menghapus semua posisi partikel.
    **Kunci: A**
-2. Mengapa posisi dikoreksi ketika partikel menembus lantai?
-   - A. Agar gravitasi berhenti selamanya.
-   - B. Agar partikel kembali berada di dalam batas arena sebelum memantul.
-   **Kunci: B**
+
+Umpan balik: percepatan mengubah kecepatan pada setiap langkah simulasi. Posisi kemudian diperbarui berdasarkan kecepatan tersebut.
 
 ### Refleksi
 - Apa hal baru yang kamu pelajari?
