@@ -319,3 +319,12 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Blueprint: [docs/SCRATCH_ADVANCE_16_TOPIC_BLUEPRINT.md](docs/SCRATCH_ADVANCE_16_TOPIC_BLUEPRINT.md).
 - Use the complete Module 29 system unchanged: 16 topics/meetings; 12 learning nodes/topic; same four-field Project Brief; one main project and one optional bonus; one A/B Cek Pemahaman; one Refleksi after Cek with the same three prompts; five formal Quiz questions/topic with four options and balanced A/B/C/D keys across 80 questions; 20-question Final Boss with five keys per option.
 - This is editorial preparation only. No runtime module/topic IDs, Supabase rows, assignments, enrollments, progress, schedules, certificates, or Production changes.
+
+
+## 2026-12-24 — Scratch Advance authoring progress
+
+- Authored Batch 1 (topics 1–4): `docs/SCRATCH_ADVANCE_BATCH_01_TOPICS_01-04.md`.
+- Progress: 48/192 learning nodes (25%); 4/16 briefs, projects, bonus missions, A/B checks, and reflections; 20/80 formal Quiz questions.
+- Quiz correct-answer distribution in this batch: A=5, B=5, C=5, D=5.
+- Final Boss remains pending until all 16 topics are authored. Scratch Editor verification remains pending.
+- Editorial draft only; no database/runtime/enrollment/student-progress changes.
