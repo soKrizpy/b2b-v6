@@ -615,3 +615,10 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Do not create workflow stages, scoring, gates, attempt rules, or progress behavior. Reuse the shared Lesson Engine and Student Workspace.
 - Advance content must extend beyond Intermediate. Prepare in batches 1–4, 5–8, 9–12, 13–16; prepare Final Boss only after topic content is complete.
 - Blueprint/content preparation does not authorize runtime IDs, database rows, student assignments/enrollments, progress, or activation.
+
+
+## 2026-12-24 — Scratch Beginner block-color coverage audit
+- The shared module-29 renderer now recognizes Event, Motion, Looks, Sound, Control, Sensing, Operator, Variable, and Pen command families in Indonesian/English forms.
+- Nested sensing/operator reporters receive inline category colors; sprite labels and explanatory prose remain neutral. Source code and copy behavior are unchanged.
+- Regression coverage added for Sound/Sensing/Control/Looks/Event/Variable examples. No curriculum rows, Supabase, APIs, progress, Auth/MPIN, or Production were changed.
+- Remaining validation: run targeted unit tests, full CI on the exact Preview commit, and inspect representative live topics in Preview.
