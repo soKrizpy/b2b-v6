@@ -94,7 +94,7 @@ function ScratchBlockPreview({ code }: { code: string }) {
       /^(gerak |move |putar |turn |pergi ke |go to |meluncur |glide |ubah x |ubah y |set x |set y |point in direction|arahkan ke |bounce on edge|jika di tepi|atur x ke |atur y ke )/.test(lower) ? "motion" :
       /^(katakan |say |pikirkan |think |ubah kostum |switch costume|ganti kostum|show\b|hide\b|next costume|kostum berikutnya|switch backdrop|ganti latar|tampilkan|sembunyikan|change .* effect|ubah efek|clear graphic effects|hapus efek grafis|change size|set size)/.test(lower) ? "looks" :
       /^(start sound|play sound|stop all sounds|mainkan suara|mulai suara|hentikan semua suara|change volume|set volume)/.test(lower) ? "sound" :
-      /^(ulangi |repeat |selamanya|forever|jika\b|if\b|tunggu |wait |kalau tidak|else\b|stop |buat clone|create clone|delete this clone|hapus clone|wait until|tunggu sampai)/.test(lower) ? "control" :
+      /^(ulangi |repeat |selamanya|forever|jika\b|if\b|tunggu |wait |kalau tidak|else\b|stop |buat clone|create clone|delete this clone|hapus clone|buat salinan dari|buat klon dari|hapus salinan ini|hapus klon ini|wait until|tunggu sampai)/.test(lower) ? "control" :
       /^(ask |tanya |answer\b|jawaban\b|touching\b|menyentuh\b|key \[|tombol \[|mouse x|mouse y|mouse down|distance to|jarak ke|timer\b|reset timer)/.test(lower) ? "sensing" :
       /^\(*\s*(gabungkan |join |acak |pick random|pilih acak|lebih besar|lebih kecil|sama dengan|and |or |not |\+|\-|\*|\/)/.test(lower) ? "operator" :
       /^(ubah \[|set \[|tambah \[|change \[|setel \[|atur \[|make a variable|delete a variable|set \w+ to |change \w+ by |atur \w+ ke )/.test(lower) ? "variable" :
