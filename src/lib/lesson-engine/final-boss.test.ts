@@ -100,7 +100,7 @@ describe("getStudentFinalBoss", () => {
     });
 
     await expect(getStudentFinalBoss("student-a")).rejects.toThrow(
-      "The Scratch Forest Final Boss must contain exactly 20 questions.",
+      "The module Final Boss must contain exactly 20 questions.",
     );
   });
 });
