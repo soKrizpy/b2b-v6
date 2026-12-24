@@ -3,7 +3,7 @@
 Status: draft kurikulum untuk audit; belum diaktifkan pada aplikasi.
 Target: siswa SMP. Sistem pembelajaran dan asesmen mengikuti pola Modul 29 tanpa menambah tahap atau aturan baru.
 
-## Topik 13 — Optimasi Performa
+## Topik 13 — Optimasi Performa dan Pengelolaan Sumber Daya
 
 ### Tujuan
 Siswa mampu mengukur perilaku proyek, menemukan bagian yang boros, memilih optimasi yang tepat, lalu membandingkan hasil sebelum dan sesudah perubahan.
