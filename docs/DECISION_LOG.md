@@ -1132,3 +1132,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Document spot-check: each batch has four topic headings and four Quiz sections; each batch has 20 explanation markers; Final Boss has 20 explanation markers. This does not establish successful execution in Scratch Editor.
 - Corrected status interpretation: prior README text claiming 40 missing explanations in Batch 2–3 is historical/stale; current files contain 20 explanations per batch.
 - Remaining gates: Scratch Editor 3.0 execution tests, decision/curation for 12 blank `referenceUrl` fields in Batches 1–3, and learner testing. Documentation-only on `preview`; no runtime/database/Supabase/Production activation or changes.
+
+
+## 2026-12-24 — Scratch Advance Admin integration boundary
+- Approved scope: prepare Scratch Advance for SMP using the Module 29 structure; Admin may manage it and explicitly enroll students through the existing module assignment UI.
+- Admin → Materi & Proyek now queries the existing module IDs 29 and 32 plus a future row whose title begins with `Scratch Advance`. The section remains absent until that module row exists.
+- The student editor already lists active modules dynamically; student access remains based on explicit `student_modules` enrollment. No auto-assignment is added.
+- Preview and Production share one Supabase database. No database/remote migration or row write was performed because that would also affect Production. Runtime records and activation remain pending separate authorization.
