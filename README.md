@@ -346,3 +346,9 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Cumulative Quiz key distribution across Batches 1–3: A=15, B=15, C=15, D=15.
 - Final Boss remains pending until all 16 topics are authored. Scratch Editor verification and full technical audit remain pending.
 - Editorial draft only; no database/runtime/enrollment/student-progress changes.
+
+## Scratch Advance — Status Persiapan Kurikulum (24 Desember 2026)
+- Seluruh 16 topik telah disusun dalam empat batch dokumentasi: 192/192 learning nodes; 16/16 Project Brief, proyek utama, misi bonus, Cek Pemahaman, dan Refleksi; 80/80 Quiz Formal.
+- Distribusi kunci Quiz Formal terverifikasi seimbang: A=20, B=20, C=20, D=20.
+- Final Boss 20 soal belum disusun. Audit menyeluruh lintas dokumen dan verifikasi proyek langsung di Scratch Editor masih menunggu.
+- Status hanya persiapan dokumentasi pada branch preview; belum diaktifkan di website, database, atau runtime. Tidak ada perubahan Supabase/produksi.
