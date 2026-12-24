@@ -153,7 +153,7 @@ Kompetensi: menerapkan LIFO dan FIFO dengan List Scratch, termasuk kondisi koson
 6. Rancang operasi: enqueue menambah di akhir; dequeue mengambil item pertama; push menambah riwayat; pop mengambil item terakhir.
 7. Praktik 1: masukkan A, B, C. Pastikan tugas baru masuk di belakang.
 8. Praktik 2: proses item pertama dan hapus dari List; tampilkan tugas yang sedang diproses.
-9. Praktik 3: masukkan beberapa aksi ke Riwayat; Undo mengambil aksi paling akhir.
+9. Praktik 3: setiap aksi yang mengubah keadaan proyek dicatat ke Riwayat bersama data yang diperlukan; Undo mengambil aksi terakhir dan menjalankan kebalikannya.
 10. Integrasi: tombol Tambah, Proses, Undo memperbarui data dan tampilan setelah operasi.
 11. Uji/debug: uji kosong, satu item, beberapa item, dan kapasitas penuh. Indeks List dimulai dari 1.
 12. Rangkuman: pilih struktur data sesuai urutan pemrosesan; stack dan queue tidak dapat dipertukarkan begitu saja.
@@ -162,14 +162,14 @@ Kompetensi: menerapkan LIFO dan FIFO dengan List Scratch, termasuk kondisi koson
 Operasi FIFO:
 - ketika menerima Proses; jika panjang Antrean > 0, simpan item 1, hapus item 1, tampilkan tugas; jika tidak, tampilkan “Antrean kosong”.
 Operasi LIFO:
-- ketika menerima Undo; jika panjang Riwayat > 0, ambil item pada indeks panjang Riwayat, hapus item terakhir, tampilkan aksi; jika tidak, tampilkan “Belum ada riwayat”.
+- ketika menerima Undo; jika panjang Riwayat > 0, ambil data aksi terakhir, hapus item terakhir, lalu jalankan kebalikan aksi itu pada keadaan proyek; jika tidak, tampilkan “Belum ada riwayat”. Simpan jenis aksi dan data yang diperlukan untuk membaliknya, bukan hanya nama aksi.
 
 ### Proyek, uji, dan diagnosis
 - Test 1: masukkan A, B, C; proses menghasilkan A lalu B lalu C.
-- Test 2: riwayat 1, 2, 3; Undo mengambil 3 terlebih dahulu.
+- Test 2: lakukan tiga perubahan berurutan; Undo membalik perubahan ketiga terlebih dahulu dan keadaan proyek kembali ke kondisi sebelum perubahan itu.
 - Test 3: proses queue kosong memberi pesan aman.
 - Test 4: kapasitas penuh menolak item baru dengan pesan.
-Kesalahan umum: queue menghapus item terakhir; stack mengambil item pertama; akses List kosong; tampilan tidak diperbarui.
+Kesalahan umum: queue menghapus item terakhir; stack mengambil item pertama; akses List kosong; Undo hanya menampilkan nama aksi tanpa membalik perubahan; data aksi tidak cukup untuk memulihkan keadaan.
 
 ### Misi Bonus
 Buat dua antrean prioritas. Rancang aturan agar tugas prioritas dipilih lebih dahulu tetapi antrean biasa tidak diabaikan selamanya.
