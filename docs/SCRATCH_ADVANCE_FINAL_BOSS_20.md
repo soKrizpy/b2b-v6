@@ -24,11 +24,11 @@ Pilih satu jawaban paling tepat untuk setiap soal. Baca situasi dengan teliti da
    **Kunci: A**
 
 3. Prosedur rekursif menggambar cabang pohon terus memanggil dirinya sendiri dan tidak pernah berhenti. Perbaikan paling penting adalah...
-   - A. Menambah jumlah clone.
+   - A. Menentukan kondisi dasar atau batas kedalaman untuk menghentikan pemanggilan.
    - B. Mengubah warna pena.
    - C. Menghilangkan semua parameter.
-   - D. Menentukan kondisi dasar atau batas kedalaman untuk menghentikan pemanggilan.
-   **Kunci: D**
+   - D. Menambah jumlah clone.
+   **Kunci: A**
 
 4. Kamu membuat peta grid dan ingin menemukan rute dari titik awal ke tujuan. Sebelum memilih algoritma pencarian jalur, hal pertama yang perlu dipastikan adalah...
    - A. Semua sel harus memiliki warna yang sama.
@@ -59,11 +59,11 @@ Pilih satu jawaban paling tepat untuk setiap soal. Baca situasi dengan teliti da
    **Kunci: C**
 
 8. Sebuah proyek menjadi lambat karena banyak clone terus memeriksa kondisi yang sama meskipun tidak ada perubahan. Perbaikan yang paling masuk akal adalah...
-   - A. Menambah clone agar pemeriksaan terbagi.
+   - A. Mengurangi pemeriksaan yang tidak perlu dan menghapus clone saat tugasnya selesai.
    - B. Menghapus seluruh kondisi penting.
    - C. Menggandakan loop forever.
-   - D. Mengurangi pemeriksaan yang tidak perlu dan menghapus clone saat tugasnya selesai.
-   **Kunci: D**
+   - D. Menambah clone agar pemeriksaan terbagi.
+   **Kunci: A**
 
 9. Kamu menampilkan status energi dengan warna hijau, kuning, dan merah saja. Agar lebih mudah dipahami oleh lebih banyak pengguna, sebaiknya...
    - A. Menghilangkan indikator energi.
@@ -75,9 +75,9 @@ Pilih satu jawaban paling tepat untuk setiap soal. Baca situasi dengan teliti da
 10. Setelah sistem skor diubah, skor terlihat benar pada satu skenario tetapi fitur bonus lama tidak lagi bekerja. Tindakan yang tepat adalah...
    - A. Mengabaikan fitur bonus karena skor utama sudah benar.
    - B. Menghapus seluruh subsistem.
-   - C. Menjalankan regression test pada fitur yang terdampak, menelusuri perubahan, lalu memperbaikinya.
-   - D. Menambahkan efek visual baru.
-   **Kunci: C**
+   - C. Menambahkan efek visual baru.
+   - D. Menjalankan regression test pada fitur yang terdampak, menelusuri perubahan, lalu memperbaikinya.
+   **Kunci: D**
 
 11. Sebuah proyek menghasilkan peta acak. Untuk memeriksa apakah algoritma menghasilkan peta yang valid, pengujian sebaiknya...
    - A. Hanya melihat satu hasil yang kebetulan berhasil.
@@ -154,14 +154,14 @@ Pilih satu jawaban paling tepat untuk setiap soal. Baca situasi dengan teliti da
 |---:|:---:|---:|:---:|
 | 1 | B | 11 | D |
 | 2 | A | 12 | A |
-| 3 | D | 13 | B |
+| 3 | A | 13 | B |
 | 4 | C | 14 | A |
 | 5 | B | 15 | C |
 | 6 | D | 16 | D |
 | 7 | C | 17 | C |
-| 8 | D | 18 | B |
+| 8 | A | 18 | B |
 | 9 | B | 19 | D |
-| 10 | C | 20 | C |
+| 10 | D | 20 | C |
 
 ## Rekap
 - Jumlah soal: 20
