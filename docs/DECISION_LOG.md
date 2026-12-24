@@ -1107,3 +1107,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - 12 `referenceUrl` fields in Batches 1–3 remain blank; do not fill with irrelevant generic links. Decide whether curated references are needed.
 - Document-level editorial/technical review of Batches 1 and 4 has been performed. Direct Scratch Editor execution remains pending.
 - Documentation-only updates on `preview`; no runtime/database/Supabase/Production changes.
+
+
+## 2026-12-24 — Scratch Advance audit teknis proyek (pass 4)
+- Batch 1: operasi Undo pada stack diperjelas agar bukan sekadar menampilkan aksi terakhir; proyek harus menyimpan data aksi yang cukup dan menjalankan kebalikan aksi untuk memulihkan keadaan.
+- Batch 2: prosedur fraktal diperjelas memakai parameter per pemanggilan; rumus indeks grid 10 kolom ditegaskan; BFS kini menentukan isi antrean, waktu penandaan visited, penyimpanan parent, dan pembalikan urutan rekonstruksi; variabel gerak clone harus diinisialisasi pada skrip clone.
+- Batch 3: antrean event Scratch ditegaskan sebagai implementasi List FIFO buatan sendiri (tambah di akhir, ambil/hapus item pertama, tangani kosong, satu pengendali memiliki antrean).
+- Verifikasi ini adalah audit dokumen dan konsistensi algoritma, bukan eksekusi proyek di Scratch Editor. Pengujian runtime tetap pending; `referenceUrl` kosong Batch 1–3 juga belum diputuskan.
+- Perubahan hanya dokumentasi pada branch `preview`; tidak ada perubahan runtime, database, Supabase, enrollment, assignment, atau Production.
