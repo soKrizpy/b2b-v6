@@ -353,3 +353,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Audit struktur lintas empat batch: 16 topik; 12 learning nodes/topik; lima Quiz Formal/topik; Refleksi memakai tiga prompt standar dan ditempatkan setelah Cek Pemahaman; kunci Quiz Formal seimbang A=20, B=20, C=20, D=20. Judul topik diselaraskan dengan blueprint.
 - Belum dilakukan validasi eksekusi proyek di Scratch Editor. Audit editorial/akurasi teknis lanjutan masih diperlukan sebelum materi dinyatakan final.
 - Status hanya persiapan dokumentasi pada branch preview; belum diaktifkan di website, database, enrollment, assignment, atau progres siswa. Tidak ada perubahan Supabase/Production.
+
+## 2026-12-24 — Scratch Advance audit (tahap editorial 1)
+- Audit menemukan Batch 2–4 semula memiliki dua soal Cek Pemahaman per topik; sudah diselaraskan menjadi tepat satu soal A/B per topik dengan umpan balik. Standar Modul 29 dipertahankan.
+- Pembahasan Quiz Formal sudah tersedia pada Batch 1 dan ditambahkan pada Batch 4 (20 soal). Pembahasan Final Boss ditambahkan untuk 20 soal.
+- Temuan yang masih harus dituntaskan: 40 Quiz Formal pada Batch 2–3 belum memiliki pembahasan; 12 Project Brief pada Batch 1–3 memiliki `referenceUrl` kosong; audit isi/akurasi teknis seluruh proyek dan validasi Scratch Editor belum selesai.
+- Audit struktur dasar tetap: 16 topik, 192 nodes, 80 Quiz Formal, Final Boss 20 soal; kunci formal dan Final Boss seimbang.
+- Status dokumentasi branch preview saja; tidak ada perubahan website/runtime, database, Supabase, atau Production.
