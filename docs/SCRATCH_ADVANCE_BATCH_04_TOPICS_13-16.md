@@ -58,30 +58,40 @@ Umpan balik: kondisi awal menjadi pembanding. Tanpa pengukuran awal pada skenari
    - C. Mengganti seluruh sprite.
    - D. Menambah lebih banyak loop.
    **Kunci: B**
+
+Pembahasan: Pengukuran awal menjadi baseline. Gunakan skenario yang sama agar perbandingan sebelum dan sesudah optimasi adil.
 2. Clone yang sudah menyelesaikan tugas sebaiknya...
    - A. Dibiarkan selamanya.
    - B. Disembunyikan tetapi terus berjalan.
    - C. Dihapus agar tidak membebani proyek.
    - D. Dibuat menjadi clone baru.
    **Kunci: C**
+
+Pembahasan: Clone yang sudah tidak menjalankan tugas sebaiknya dihapus agar tidak terus memakai sumber daya.
 3. Cache hasil perhitungan paling berguna ketika...
    - A. Perhitungan mahal dan input jarang berubah.
    - B. Nilai harus selalu acak.
    - C. Hasil tidak pernah digunakan.
    - D. Setiap frame selalu membutuhkan input baru.
    **Kunci: A**
+
+Pembahasan: Cache berguna ketika perhitungan mahal dan input jarang berubah; perbarui cache saat input terkait berubah.
 4. Mengganti polling tanpa henti dengan event yang sesuai dapat...
    - A. Menghilangkan semua bug secara otomatis.
    - B. Membuat proyek tidak membutuhkan pengujian.
    - C. Mengurangi pemeriksaan yang tidak diperlukan.
    - D. Menjamin jumlah sprite selalu satu.
    **Kunci: C**
+
+Pembahasan: Event dapat menggantikan polling yang tidak diperlukan sehingga skrip tidak terus memeriksa kondisi tanpa alasan.
 5. Optimasi dinilai berhasil jika...
    - A. Kode menjadi lebih panjang.
    - B. Hasil penting tetap benar dan pengujian menunjukkan perbaikan.
    - C. Semua variabel dihapus.
    - D. Efek visual tidak dapat digunakan.
    **Kunci: B**
+
+Pembahasan: Optimasi harus mempertahankan hasil dan aturan yang benar, sementara pengujian menunjukkan perubahan yang terukur.
 
 ## Topik 14 — Pengalaman Pengguna dan Aksesibilitas
 
@@ -138,30 +148,40 @@ Umpan balik: penanda tambahan seperti ikon dan teks membantu pengguna membedakan
    - C. Mengacak letak tombol.
    - D. Menambah jumlah sprite.
    **Kunci: A**
+
+Pembahasan: Informasi penting perlu memiliki penanda selain warna, misalnya teks, bentuk, atau ikon.
 2. Indikator nyawa yang aksesibel sebaiknya...
    - A. Hanya berubah dari hijau ke merah.
    - B. Tidak pernah berubah.
    - C. Menggunakan warna disertai angka, ikon, atau teks.
    - D. Disembunyikan selama permainan.
    **Kunci: C**
+
+Pembahasan: Uji dengan pengguna mengungkap bagian yang membingungkan dan tidak selalu terlihat oleh pembuat.
 3. Umpan balik yang baik setelah tombol ditekan adalah...
    - A. Tidak ada perubahan apa pun.
    - B. Respons yang jelas bahwa aksi diterima.
    - C. Mengulang instruksi dari awal setiap saat.
    - D. Menutup permainan.
    **Kunci: B**
+
+Pembahasan: Pengaturan kontrol dan tantangan memberi pilihan yang lebih sesuai dengan kebutuhan pengguna.
 4. Mode mengurangi efek seharusnya...
    - A. Menghapus informasi skor.
    - B. Mengubah aturan permainan diam-diam.
    - C. Menonaktifkan semua kontrol.
    - D. Mengurangi gerak dekoratif tanpa menghilangkan informasi penting.
    **Kunci: D**
+
+Pembahasan: Kontrak menjelaskan format pesan/data dan tanggung jawab tiap subsistem sehingga integrasi lebih konsisten.
 5. Pengujian kegunaan paling kuat dilakukan dengan...
    - A. Meminta orang lain mencoba dan mengamati kesulitannya.
    - B. Menebak kebutuhan semua pengguna.
    - C. Hanya memeriksa warna favorit pembuat.
    - D. Menambah instruksi sebanyak mungkin.
    **Kunci: A**
+
+Pembahasan: Broadcast tidak membawa parameter; data disiapkan pada variabel atau List bersama sebelum pesan dikirim.
 
 ## Topik 15 — Integrasi Sistem dan Quality Engineering
 
@@ -218,30 +238,40 @@ Umpan balik: broadcast hanya mengirim nama pesan. Data terkait harus disiapkan l
    - C. Mengacak nama variabel.
    - D. Menyamakan aturan pesan dan data yang digunakan bersama.
    **Kunci: D**
+
+Pembahasan: Acceptance criteria menyatakan kondisi teramati yang harus dipenuhi agar fitur diterima.
 2. Broadcast Scratch...
    - A. Selalu membawa banyak parameter.
    - B. Tidak membawa parameter secara langsung.
    - C. Hanya dapat dipakai oleh satu sprite.
    - D. Otomatis menyimpan seluruh data proyek.
    **Kunci: B**
+
+Pembahasan: Integrasi bertahap membantu menemukan sumber masalah sebelum terlalu banyak komponen saling bergantung.
 3. Acceptance criteria menjelaskan...
    - A. Warna kostum yang disukai pembuat.
    - B. Jumlah komentar dalam skrip.
    - C. Nama semua anggota tim.
    - D. Kondisi yang harus terpenuhi agar fitur diterima.
    **Kunci: D**
+
+Pembahasan: Regression test memeriksa fitur lama yang mungkin terdampak perubahan sistem skor.
 4. Mengapa integrasi dilakukan bertahap?
    - A. Agar sumber masalah lebih mudah dilokalisasi.
    - B. Agar tidak perlu membuat test case.
    - C. Agar proyek tidak pernah berubah.
    - D. Agar semua subsistem berjalan tanpa komunikasi.
    **Kunci: A**
+
+Pembahasan: Edge case menguji batas dan kondisi tidak biasa, bukan hanya alur normal.
 5. Setelah mengubah sistem skor, regression test sebaiknya memeriksa...
    - A. Hanya tampilan kostum.
    - B. Hanya musik latar.
    - C. Perhitungan skor dan fitur lama yang bergantung padanya.
    - D. Kecepatan internet pengguna.
    **Kunci: C**
+
+Pembahasan: Pengujian perlu diulang setelah perbaikan untuk memastikan bug selesai dan tidak memunculkan masalah lain.
 
 ## Topik 16 — Proyek Akhir: Interactive Systems Capstone
 
@@ -298,30 +328,40 @@ Umpan balik: kriteria penerimaan dan hasil uji menunjukkan bahwa fitur inti beke
    - C. Menentukan masalah, pengguna, dan ruang lingkup.
    - D. Membuat dokumentasi setelah proyek selesai tanpa rencana.
    **Kunci: C**
+
+Pembahasan: Dokumentasi perubahan membantu tim memahami versi, keputusan, dan bagian yang berubah.
 2. Mengapa prototipe inti dibuat lebih dahulu?
    - A. Agar fitur tambahan tidak perlu diuji.
    - B. Agar alur utama dapat divalidasi sebelum kompleksitas bertambah.
    - C. Agar tidak perlu membagi masalah.
    - D. Agar semua sprite dibuat sekaligus.
    **Kunci: B**
+
+Pembahasan: Teknik Advance dipilih sesuai kebutuhan proyek; tidak semua teknik harus dipaksakan ke semua karya.
 3. Test case yang baik mencakup...
    - A. Hanya kondisi paling mudah.
    - B. Hanya tampilan awal.
    - C. Hanya komentar pada kode.
    - D. Kondisi normal, batas, dan kemungkinan kegagalan.
    **Kunci: D**
+
+Pembahasan: Prototipe inti memvalidasi alur utama sebelum kompleksitas fitur tambahan bertambah.
 4. Teknik dari topik sebelumnya sebaiknya...
    - A. Dipilih sesuai kebutuhan masalah dan rancangan.
    - B. Dipaksakan semuanya ke setiap proyek.
    - C. Digunakan tanpa pengujian.
    - D. Dihindari dalam proyek akhir.
    **Kunci: A**
+
+Pembahasan: Test case perlu memeriksa kondisi normal, batas, dan kemungkinan kegagalan.
 5. Presentasi proyek yang kuat menjelaskan...
    - A. Hanya nama sprite.
    - B. Hanya jumlah blok.
    - C. Hanya durasi pengerjaan.
    - D. Masalah, rancangan, keputusan teknis, dan bukti pengujian.
    **Kunci: D**
+
+Pembahasan: Presentasi yang kuat menjelaskan keputusan teknis dan bukti pengujian, bukan sekadar tampilan.
 
 ---
 
