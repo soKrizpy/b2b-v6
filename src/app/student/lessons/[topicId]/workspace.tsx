@@ -68,7 +68,7 @@ function ScratchBlockPreview({ code }: { code: string }) {
     const trimmedLine = raw.trim();
     if (/^y\s*:/i.test(trimmedLine) && /^pergi ke x\s*:/i.test(lines[index - 1]?.trim() ?? "")) return null;
     const nextLine = lines[index + 1]?.trim() ?? "";
-    const trimmed = /^pergi ke x\\s*:/i.test(trimmedLine) && /^y\s*:/i.test(nextLine)
+    const trimmed = /^pergi ke x\s*:/i.test(trimmedLine) && /^y\s*:/i.test(nextLine)
       ? `${trimmedLine} ${nextLine}`
       : trimmedLine;
     if (!trimmed || /^akhir$/i.test(trimmed)) return null;
