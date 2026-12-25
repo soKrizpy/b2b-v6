@@ -88,3 +88,35 @@ This pass changed curriculum documentation only. No database/Supabase rows, modu
 
 ### Scope boundary
 Documentation-only changes. No database/Supabase rows, module IDs, enrollment/assignment/progress, assessment runtime, Auth/MPIN, deployment, or Production changes. Playwright is not applicable to this documentation-only audit pass.
+
+## Batch 3 — Topics 9–12
+
+**Audit result:** Static technical review passed after tightening sprite coordinate bounds and documenting AI2 Companion TinyDB behavior. Runtime verification remains pending.
+
+### Structure and assessment checks
+- 4/4 topic sections; 48/48 learning nodes (12 per topic).
+- 4/4 four-field Project Briefs, products, Bonus Missions, A/B checks, and three-prompt Reflections.
+- 20/20 formal Quiz questions with explanations; marked correct options match declared keys.
+- Batch answer-key distribution: A=5, B=5, C=5, D=5.
+
+### Technical review and corrections
+1. **Topic 9 — Buku Gambar Digital:** Confirmed Canvas.Dragged argument order and DrawLine mapping: prevX/prevY to currentX/currentY. PaintColor, LineWidth, and Clear are valid Canvas properties/methods. No structural change needed.
+2. **Topic 10 — Kamera dan Album Fotoku:** Confirmed Camera.TakePicture raises AfterPicture(image), where image is the file path usable by Image.Picture. ListView.Elements and AfterPicking/Selection are used consistently. The session-only list limitation is clearly stated; camera permission/device compatibility remains a device test.
+3. **Topic 11 — Catatan Pintarku:** Confirmed TinyDB StoreValue(tag,value) and GetValue(tag,valueIfTagNotThere), including persistent local storage. Added a warning that projects tested through AI2 Companion can share the Companion TinyDB store, so stale data may appear across projects during development.
+4. **Topic 12 — Game Tangkap Bintang:** Made sprite coordinate behavior deterministic by setting OriginX/OriginY to 0. Added explicit player X bounds, star random-X bounds that account for sprite width, and a defined Clock interval/fall step. This prevents sprites from being partly outside the Canvas and removes the previously undefined fall-step variable.
+
+### Authoritative references checked
+- MIT App Inventor PaintPot tutorial: https://appinventor.mit.edu/explore/content/paintpot-part-1 — Dragged uses previous/current coordinates; DrawLine maps prevX/prevY to x1/y1 and currentX/currentY to x2/y2.
+- MIT App Inventor Camera: https://appinventor.mit.edu/explore/content/media — AfterPicture supplies the image file path, which can be used as Image.Picture.
+- MIT App Inventor Drawing and Animation: https://punya.appinventor.mit.edu/reference/components/animation.html — Canvas coordinates, DrawLine, ImageSprite origin, X/Y, and CollidedWith behavior.
+- MIT App Inventor TinyDB: https://code2.appinventor.mit.edu/reference/components/storage.html — StoreValue/GetValue, persistent local data, and AI Companion shared TinyDB caveat.
+
+### Runtime tests still required
+- Drawing: test drag lines, all three colors, clear, and line-width bonus on Android.
+- Camera album: allow camera permission, take at least three photos, select earlier items, and verify behavior after app restart.
+- TinyDB: save, close, reopen, read, missing-tag default, overwrite, and test carefully in Companion where projects can share data.
+- Catch Star: test sprite bounds on different screen sizes, movement timing, collision count, missed-star reset, and score-5 bonus.
+- Build APK and install/run on supported Android devices; record device, Android version, editor version, and actual outcomes.
+
+### Scope boundary
+Documentation-only changes. No database/Supabase rows, module IDs, enrollment/assignment/progress, assessment runtime, Auth/MPIN, deployment, or Production changes. Playwright is not applicable to this documentation-only audit pass.
