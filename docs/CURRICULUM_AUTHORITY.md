@@ -132,3 +132,10 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - Structure: 48/48 nodes; four briefs/products/bonus/Cek/Refleksi; 20/20 Quiz questions with matching keys; A/B/C/D = 5/5/5/5.
 - Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
 - AI2 Companion, physical Android, and APK build/install validation remain pending. Continue with Batch 4 next; no runtime/database activation.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit (Batch 4)
+
+- Static technical review of Topics 13–16 completed. Clarified sprite origins/bounds, game movement steps, separate game/countdown Clock intervals, lives/score/time state, wall ImageSprite assets, collision rollback, final quiz answer state/visibility/scoring, and APK build instructions.
+- Structure: 48/48 nodes; four briefs/products/bonus/Cek/Refleksi; 20/20 Quiz questions with matching keys; A/B/C/D = 5/5/5/5.
+- Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
+- All four batches have now passed static documentation review. AI2 Companion, physical Android, and APK build/install validation remain pending; no runtime/database activation.
