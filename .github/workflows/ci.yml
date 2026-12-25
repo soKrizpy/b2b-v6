@@ -79,11 +79,11 @@ jobs:
           else
             changed_files="$(git diff --name-only "${BEFORE_SHA}" "${GITHUB_SHA}")"
           fi
-          non_documentation_files="$(printf '%s\\n' "${changed_files}" | grep -Ev '^(docs/|README\\.md$|AGENTS\\.md$|\\.github/|.*\\.md$)' || true)"
+          non_documentation_files="$(echo "${changed_files}" | grep -Ev '^(docs/|README[.]md$|AGENTS[.]md$|[.]github/|.*[.]md$)' || true)"
           if [[ -n "${non_documentation_files}" ]]; then
             echo "app_changed=true" >> "$GITHUB_OUTPUT"
             echo "Application-affecting files changed:"
-            printf '%s\\n' "${non_documentation_files}"
+            echo "$non_documentation_files"
           else
             echo "app_changed=false" >> "$GITHUB_OUTPUT"
             echo "Documentation/workflow-only push; Preview E2E is not required."
