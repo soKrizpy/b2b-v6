@@ -366,10 +366,10 @@ Mengapa Screen pemanggil perlu memuat ulang data setelah menerima result “upda
 - Refleksi tiga prompt setelah Cek: 4/4.
 - Quiz Formal: 20/20 (5 per topik, empat opsi, satu kunci, pembahasan).
 - Distribusi kunci Quiz: A=5, B=5, C=5, D=5.
-- Final Boss: belum ditulis; disusun setelah Batch 1–4 selesai.
+- Final Boss: telah selesai ditulis dan diaudit secara statis pada [dokumen Final Boss](MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md): 20 soal, kunci A/B/C/D = 5/5/5/5.
 - Pengujian editor, AI2 Companion, perangkat Android, dan APK: **Belum diuji**. Ini adalah authoring dan pemeriksaan statis, bukan bukti runtime.
 
-## Catatan teknis untuk audit lanjutan
+## Catatan teknis untuk revisi atau validasi lanjutan
 
 1. ListView.Elements adalah list teks; data lengkap tetap disimpan pada List berisi Dictionary. SelectionIndex berbasis satu dan harus diperiksa sebelum select list item.
 2. Jangan membangun pencarian baru dari hasil filter sebelumnya; selalu mulai dari list sumber.
