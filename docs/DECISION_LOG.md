@@ -1,3 +1,12 @@
+## 2026-12-25 — Final MPIN policy is immutable unless owner explicitly revises it
+
+- The current MPIN rules are final. No agent/developer may change, reinterpret, weaken, expand, replace, or introduce MPIN rules or behavior, or revive superseded v5 plans.
+- No unsolicited MPIN improvements, experiments, redesigns, migrations, security-model, UI, or configuration changes are allowed.
+- Only the owner may explicitly request a specific revision to the MPIN policy itself. Until then, preserve the rules verbatim and stop if a task conflicts with them.
+- This rule applies to all agents, branches, environments, and deployments.
+
+---
+
 ## 2026-12-25 — Owner instruction: MPIN change freeze
 
 - Owner instruction: **Do not make any MPIN-related change or operation without a new, explicit, operation-specific written instruction from the owner.**
