@@ -351,10 +351,10 @@ Apa fungsi TinyDB pada aplikasi ini?
 - Refleksi tiga prompt setelah Cek: 4/4.
 - Quiz Formal: 20/20 (5 per topik, empat opsi, satu kunci, pembahasan).
 - Distribusi kunci Quiz: A=5, B=5, C=5, D=5.
-- Final Boss: belum ditulis; disusun setelah Batch 1–4 selesai.
+- Final Boss: telah selesai ditulis dan diaudit secara statis pada [dokumen Final Boss](MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md): 20 soal, kunci A/B/C/D = 5/5/5/5.
 - Pengujian editor, AI2 Companion, perangkat Android, dan APK: **Belum diuji**. Ini adalah authoring dan pemeriksaan statis, bukan bukti runtime.
 
-## Catatan teknis yang wajib dipertahankan saat audit lanjutan
+## Catatan teknis yang wajib dipertahankan saat revisi atau validasi lanjutan
 
 1. Untuk komunikasi antar-Screen gunakan `open another screen with start value`, `get start value`, event `OtherScreenClosed`, dan `close screen with value`. Setiap Screen mengelola komponen miliknya sendiri.
 2. Uji multi-screen pada Companion versi yang dipakai. Jika komunikasi lintas-Screen tidak berjalan pada jalur Companion yang tersedia, uji APK terpasang dan catat hasil sebenarnya.
