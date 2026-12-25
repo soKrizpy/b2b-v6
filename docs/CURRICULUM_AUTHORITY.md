@@ -86,3 +86,11 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - Batch 1 (topics 1–4) is authored in [MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md](MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md): 48/192 nodes, 4/16 briefs/products/bonus/Cek/Refleksi, and 20/80 formal Quiz questions. Batch Quiz keys are A/B/C/D = 5/5/5/5.
 - No Supabase/database rows, module/topic IDs, enrollment, assignment, student progress, Quiz runtime, Final Boss runtime, schedules, certificates, Auth/MPIN, or Production settings were created or changed. Runtime integration and activation require separate owner approval and designated development-agent handoff.
 - Batch 1 still needs technical validation in MIT App Inventor/AI2 Companion, especially numeric input handling and division-by-zero behavior in the calculator. Do not claim the batch is runtime-validated or final.
+
+## 2026-12-25 — MIT App Inventor Beginner authoring progress (Batch 2)
+
+- Batch 2 topics 5–8 authored in [MIT_APP_INVENTOR_BEGINNER_BATCH_02_TOPICS_05-08.md](MIT_APP_INVENTOR_BEGINNER_BATCH_02_TOPICS_05-08.md).
+- Cumulative progress: 8/16 topics; 96/192 learning nodes (50%); 8/16 Project Briefs, main products, Bonus Missions, A/B checks, and Reflections; 40/80 formal Quiz questions.
+- Cumulative formal Quiz answer keys across Batches 1–2 are balanced A/B/C/D = 10/10/10/10.
+- Batch 1–2 are editorial drafts only. AI2 Companion/device validation remains pending, including numeric input, ListView behavior, and audio playback.
+- No runtime/database/Supabase rows, enrollments, assignments, student progress, Auth/MPIN, or Production changes.
