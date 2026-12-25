@@ -1183,3 +1183,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Completed 20 Final Boss questions with explanations and balanced answer keys A/B/C/D = 5/5/5/5.
 - Topic 16 requires the guided Kuis Pintar example plus a student-selected independent app/game. Final outcome includes AI2 Companion testing and APK installation on Android.
 - This milestone is editorial documentation only. MIT App Inventor/Android execution, APK install, tutor/learner review, and runtime integration remain pending. No database rows, module IDs, enrollments, student progress, Auth/MPIN, deployment, or Production changes.
+
+## 2026-12-25 — MIT App Inventor Beginner static technical audit, Batch 1
+
+- Topics 1–4 reviewed statically. Structural counts and quiz answer keys verified. Topic 4 calculator guidance corrected to validate empty inputs, clarify NumbersOnly limitations, explicitly coerce numeric text, and guard division by zero.
+- Audit report: `docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md`.
+- No MIT App Inventor/Companion execution or APK installation test has been performed. Documentation-only change; no runtime/database/Supabase/Auth/MPIN/Production changes.
