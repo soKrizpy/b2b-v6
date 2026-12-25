@@ -724,3 +724,11 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Android outcome: AI2 Companion testing during development; final project builds and installs an APK on a student's Android phone. Topic 16 requires the complete guided Kuis Pintar example plus a separate student-selected app/game.
 - Batch 1 is a document draft only. Verify numeric TextBox input behavior, all blocks, Companion behavior, and APK compatibility before runtime handoff. No database/runtime/Supabase/Auth/MPIN/Production changes or deployment.
 - Next authoring task: Batch 2 topics 5–8.
+
+## 2026-12-25 — MIT App Inventor Beginner preparation (Batch 2)
+
+- Authored Batch 2 topics 5–8 in `docs/MIT_APP_INVENTOR_BEGINNER_BATCH_02_TOPICS_05-08.md`.
+- Cumulative editorial progress: 8/16 topics; 96/192 nodes; 8/16 briefs/products/bonus/Cek/Refleksi; 40/80 formal Quiz questions.
+- Cumulative Quiz keys across Batches 1–2 are balanced A/B/C/D = 10/10/10/10.
+- Pending: AI2 Companion/device validation for all authored projects, including TextBox numeric conversion, list updates, and audio playback. Continue with Batch 3 topics 9–12.
+- No runtime/database/Supabase/Auth/MPIN/Production changes.
