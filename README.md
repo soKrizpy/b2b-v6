@@ -408,3 +408,14 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Scratch Editor execution and runtime curriculum validation remain pending.
 
 - The shared Quest Map and Final Boss flow now resolve the assessment by the currently active enrolled module, verify that module's own assessment exists before unlocking, and save attempts against that assessment ID. This is code preparation only; no module assessment rows were created.
+
+## MIT App Inventor Beginner — approved curriculum preparation (2026-12-25)
+
+- Owner approved an editorial draft for **MIT App Inventor Beginner — 16 Topik**, targeting kelas 4–6 SD.
+- This is preparation only, not an active runtime module. Scratch Beginner (module 29) remains the only default active student curriculum.
+- Blueprint: [docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md](docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md).
+- Batch 1 topics 1–4 are authored in [docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md): 48 learning nodes, 4 main products, 4 optional bonus missions, 4 A/B checks, 4 reflections, and 20 formal Quiz questions.
+- Keep the Scratch Bits2Bytes learning contract: 12 nodes/topic; four-field Project Brief; one main product and optional bonus; one A/B Cek Pemahaman; one Refleksi after Cek with the three standard prompts; five formal Quiz questions/topic with four options and explanations; module Final Boss 20 questions after all topics are authored.
+- Target outcome: students test with MIT AI2 Companion and, by the final project, build an APK and install/run it on an Android phone. Topic 16 includes a fully guided Kuis Pintar example followed by a student-chosen project.
+- No runtime/database/Supabase, enrollment, assignment, student progress, Auth/MPIN, deployment, or Production changes are included. Runtime activation requires separate owner approval.
+- Authoring plan: Batch 1 (1–4), Batch 2 (5–8), Batch 3 (9–12), Batch 4 (13–16).
