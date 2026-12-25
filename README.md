@@ -433,3 +433,11 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Cumulative: 12/16 topics, 144/192 learning nodes (75%), 12/16 products/briefs/bonus/Cek/Refleksi, and 60/80 formal Quiz questions.
 - Cumulative Quiz keys across 60 questions: A/B/C/D = 15/15/15/15.
 - Technical validation in MIT App Inventor/AI2 Companion remains pending; documentation does not mean runtime activation.
+
+## 2026-12-25 — MIT App Inventor Beginner authoring completed (editorial draft)
+
+- All four batches are authored: 16/16 topics, 192/192 learning nodes, 16/16 main products, Bonus Missions, A/B checks, and Reflections.
+- Formal Quiz: 80 questions with balanced A/B/C/D keys = 20/20/20/20.
+- Final Boss: 20 integrative questions with balanced A/B/C/D keys = 5/5/5/5.
+- Batch files: [Batch 1](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md), [Batch 2](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_02_TOPICS_05-08.md), [Batch 3](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_03_TOPICS_09-12.md), [Batch 4](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_04_TOPICS_13-16.md). Blueprint: [docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md](docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md). Final Boss: [docs/MIT_APP_INVENTOR_BEGINNER_FINAL_BOSS_20.md](docs/MIT_APP_INVENTOR_BEGINNER_FINAL_BOSS_20.md).
+- This is an editorial draft only. MIT App Inventor/AI2 Companion, Android device, APK install, tutor/learner, and runtime validation remain pending. Scratch Beginner remains the only active default student curriculum; no database/runtime/Production activation occurred.
