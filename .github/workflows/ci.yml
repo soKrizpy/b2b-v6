@@ -65,15 +65,42 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Detect application changes
+        id: changes
+        shell: bash
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          if [[ "${BEFORE_SHA}" =~ ^0+$ ]]; then
+            changed_files="$(git diff-tree --no-commit-id --name-only -r "${GITHUB_SHA}")"
+          else
+            changed_files="$(git diff --name-only "${BEFORE_SHA}" "${GITHUB_SHA}")"
+          fi
+          non_documentation_files="$(printf '%s\\n' "${changed_files}" | grep -Ev '^(docs/|README\\.md$|AGENTS\\.md$|\\.github/|.*\\.md$)' || true)"
+          if [[ -n "${non_documentation_files}" ]]; then
+            echo "app_changed=true" >> "$GITHUB_OUTPUT"
+            echo "Application-affecting files changed:"
+            printf '%s\\n' "${non_documentation_files}"
+          else
+            echo "app_changed=false" >> "$GITHUB_OUTPUT"
+            echo "Documentation/workflow-only push; Preview E2E is not required."
+          fi
       - name: Set up Node.js
+        if: steps.changes.outputs.app_changed == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install dependencies
+        if: steps.changes.outputs.app_changed == 'true'
         run: npm install --no-audit --no-fund
       - name: Install Playwright Chromium
+        if: steps.changes.outputs.app_changed == 'true'
         run: npx playwright install --with-deps chromium
       - name: Require isolated Preview target for E2E
+        if: steps.changes.outputs.app_changed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -83,6 +110,7 @@ jobs:
           fi
           node -e 'const u = new URL(process.env.E2E_BASE_URL); if (!u.hostname.endsWith(".vercel.app") || u.hostname === "bits2bytes.vercel.app") { console.error("E2E_BASE_URL must be a Vercel Preview URL, never Production."); process.exit(1); }'
       - name: Wait until Preview serves this exact commit
+        if: steps.changes.outputs.app_changed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -100,6 +128,7 @@ jobs:
           echo "::error::Preview alias did not serve commit $GITHUB_SHA within 10 minutes. E2E was not started."
           exit 1
       - name: Run Playwright E2E
+        if: steps.changes.outputs.app_changed == 'true'
         run: npm run test:e2e
       - name: Upload Playwright report and responsive screenshots
         if: always()
