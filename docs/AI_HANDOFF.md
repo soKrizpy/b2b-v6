@@ -749,3 +749,10 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Blueprint: `docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md`.
 - All content remains editorial draft. Next gate: technical audit of component/event/block accuracy in MIT App Inventor; execute every project in AI2 Companion; verify camera/audio/TinyDB/Canvas/Clock/collision behavior; test APK build/install on supported Android devices; review child-friendly language and lesson pacing with tutors/learners.
 - Do not create runtime module rows or activate student access without separate owner approval and designated development-agent handoff. No database/Supabase/Auth/MPIN/Production changes were made.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit progress
+
+- Batch 1 Topics 1–4 static review complete; Topic 4 calculator now guards empty inputs, documents NumbersOnly keyboard-only behavior, uses explicit numeric coercion, and checks divide-by-zero before division.
+- Audit log: `docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md`.
+- Still pending: create/run all four projects in MIT App Inventor and AI2 Companion, physical Android testing, APK build/install checks. Do not call this runtime-verified and do not activate the module.
+- Next batch for static audit: Batch 2 Topics 5–8.
