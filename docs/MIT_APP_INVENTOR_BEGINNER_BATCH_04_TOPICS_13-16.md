@@ -99,11 +99,11 @@ Apa yang harus dilakukan ketika pemain bertabrakan dengan rintangan?
 5. Saat Game Over, Clock sebaiknya…  
    A. Dipercepat.  
    B. Dipindah ke Designer.  
-   C. Dinonaktifkan. **(Benar)**  
-   D. Diganti menjadi Label.  
+   C. Diganti menjadi Label.  
+   D. Dinonaktifkan. **(Benar)**  
    **Pembahasan:** Timer yang dinonaktifkan menghentikan gerakan rintangan setelah permainan selesai.
 
-**Kunci Topik 13:** C, A, D, B, C.
+**Kunci Topik 13:** C, A, D, B, D.
 
 ---
 
