@@ -414,12 +414,12 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 ## MIT App Inventor Beginner — approved curriculum preparation (2026-12-25)
 
 - Owner approved an editorial draft for **MIT App Inventor Beginner — 16 Topik**, targeting kelas 4–6 SD.
-- This is preparation only, not an active runtime module. Scratch Beginner (module 29) remains the only default active student curriculum.
+- Editorial authoring and static audit are complete. The owner has authorized ChatGPT/GAS to implement internal Bits2Bytes integration: application read/query code, Admin visibility/editor presentation, and existing Lesson Engine wiring. This is not an external MIT platform connection. The module is not active for students until valid existing runtime data is available and students are explicitly enrolled; Scratch Beginner (module 29) remains the only default active curriculum.
 - Blueprint: [docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md](docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md).
 - Batch 1 topics 1–4 are authored in [docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md): 48 learning nodes, 4 main products, 4 optional bonus missions, 4 A/B checks, 4 reflections, and 20 formal Quiz questions.
 - Keep the Scratch Bits2Bytes learning contract: 12 nodes/topic; four-field Project Brief; one main product and optional bonus; one A/B Cek Pemahaman; one Refleksi after Cek with the three standard prompts; five formal Quiz questions/topic with four options and explanations; module Final Boss 20 questions after all topics are authored.
 - Target outcome: students test with MIT AI2 Companion and, by the final project, build an APK and install/run it on an Android phone. Topic 16 includes a fully guided Kuis Pintar example followed by a student-chosen project.
-- No runtime/database/Supabase, enrollment, assignment, student progress, Auth/MPIN, deployment, or Production changes are included. Runtime activation requires separate owner approval.
+- Do not guess a module ID or mutate Supabase/database objects or data. If required runtime records are absent, stop and request separate owner authorization for that database operation. No auto-enrollment, student progress/enrollment changes, Auth/MPIN changes, merge, deployment, or Production activation are authorized.
 - Authoring plan: Batch 1 (1–4), Batch 2 (5–8), Batch 3 (9–12), Batch 4 (13–16).
 
 ## 2026-12-25 — MIT App Inventor Beginner authoring progress (Batch 2)
