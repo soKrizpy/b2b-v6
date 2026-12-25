@@ -472,3 +472,14 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 ## Multi-program curriculum roadmap
 
 Bits2Bytes is planned as a multi-program learning platform. The roadmap includes MIT App Inventor (Beginner/Intermediate/Advance), Python (Beginner/Intermediate/Advance), Roblox Studio (Beginner/Intermediate/Advance), plus future HTML/CSS/Web Development, Godot/Game Development, and additional subjects. Each program has its own level progression and modular curriculum documents. Scratch Beginner (module 29) remains the reference for Bits2Bytes learning structure and quality—not a source for copying Scratch-specific subject matter. Read [Curriculum Master Rules](docs/CURRICULUM_MASTER_RULES.md) for the canonical hierarchy and rules. Roadmap entries are plans, not proof of runtime modules or student availability.
+
+
+## 2026-12-25 — MIT App Inventor Beginner runtime data created (draft only)
+
+- Owner explicitly authorized the scoped creation of MIT App Inventor Beginner curriculum data in Supabase. The module row is **ID 36**, title **MIT App Inventor Beginner — 16 Topik**, level beginner, is_active=false.
+- Created 16 topic rows **IDs 248–263**, order indexes 0–15. Every topic is draft, has no published_at, and uses a database-generated unique engine_topic_id; these values were not guessed or copied from Scratch.
+- Imported 192 learning nodes, 16 four-field Project Briefs, 16 A/B formative checks, 16 bonus missions, and 80 formal Quiz questions into topics.lesson_content. Quiz keys verified A/B/C/D = 20/20/20/20.
+- Created Final Boss assessment **ID 7** with 20 questions. Keys verified A/B/C/D = 5/5/5/5. The current module_assessment_questions schema has no explanation column, so all 20 authored explanations are preserved in lesson_content.finalBossExplanations on Topic 16 as a sidecar. The existing Final Boss runtime does not yet surface those explanations.
+- Verified 16 topics, 192 nodes, 80 Quiz questions, 20 Final Boss questions, 16 unique engine IDs, zero student_modules rows, and zero enrollments rows for module 36.
+- No topic was published, no student was enrolled/assigned/released, and no student progress, Scratch content, MPIN, Auth, schema, or other database records were changed.
+- The Admin Preview source query already includes MIT App Inventor%, but the currently served Preview deployment is older and still shows only Scratch modules. No deployment or merge was performed. AI2 Companion, Android-device, APK, and tutor/learner runtime tests remain **Belum diuji**.
