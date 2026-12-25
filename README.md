@@ -550,3 +550,12 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Cumulative authoring Intermediate: 16/16 topik, 192/192 learning nodes, 80/80 Quiz Formal, dan 20/20 Final Boss. Kunci Quiz Formal A/B/C/D = 20/20/20/20.
 - Authoring kurikulum Intermediate lengkap. Yang tersisa: audit editorial seluruh materi, audit teknis komponen/blocks, serta validasi nyata di App Inventor Editor, AI2 Companion, Android, dan APK. Belum ada klaim uji runtime lulus.
 - Tetap dokumentasi di branch preview. Tidak ada module/topic ID atau runtime row Intermediate, perubahan Supabase/database, enrollment, assignment, publikasi, deployment, atau perubahan Production.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate static audit
+
+- Audit report: [docs/MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md](docs/MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
+- Structural totals and answer keys were checked across 16 topics, 80 formal Quiz questions, and 20 Final Boss questions. Final Boss key distribution is A/B/C/D = 5/5/5/5.
+- Selected MIT component references were checked for ListView index behavior, TinyDB/Companion behavior, Web API response/timeout/JSON handling, AccelerometerSensor, File scopes/events, DataFile, and CSV blocks. Batch 4's CSV block names and DataFile notes were corrected.
+- This is a structural and selected-reference audit, not a full editorial proofread, exhaustive block-by-block verification, or runtime test. Full editorial review and App Inventor Editor/AI2 Companion/Android/APK tests remain pending.
+- Runtime test matrix RT-01–RT-15 is documented. No Intermediate runtime rows, Supabase/database changes, enrollment, assignment, publication, deployment, or Production changes occurred.
