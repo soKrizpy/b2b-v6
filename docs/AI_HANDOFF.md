@@ -762,3 +762,9 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Batch 2 Topics 5–8 static review complete. Added explicit Kuis state/procedure, guess input validation (empty/range/integer), clarified list is in-memory only, and checked Sound vs Player methods/assets.
 - Audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
 - Still pending: execute projects in MIT App Inventor/AI2 Companion, physical Android tests, APK build/install. Next static audit batch: 3 (Topics 9–12).
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit progress (Batch 3)
+
+- Batch 3 Topics 9–12 static review complete. Verified Canvas.Dragged/DrawLine, Camera.AfterPicture, TinyDB methods, and collision event. Clarified sprite origins/bounds, Clock interval, and AI2 Companion shared TinyDB behavior.
+- Audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
+- Still pending: execute projects in MIT App Inventor/AI2 Companion, physical Android tests, APK build/install. Next static audit batch: 4 (Topics 13–16).
