@@ -61,4 +61,46 @@ describe("StaffTopicPreview", () => {
     expect(html).not.toContain("Tantangan");
     expect(html).not.toContain("Kenali Stage, sprite, dan titik awal");
   });
+
+  it("previews the complete App Inventor lesson contract without student writes", () => {
+    const html = renderToStaticMarkup(createElement(StaffTopicPreview, {
+      backHref: "/admin/lessons",
+      backLabel: "Kembali",
+      roleLabel: "ADMIN",
+      topic: { ...topic, id: 248, module_id: 36, title: "Kenalan dengan MIT App Inventor!" },
+      lessonContent: {
+        project: { title: "Peta Area Kerja Interaktif", description: "Aplikasi pengenalan area kerja.", instructions: "Buat empat tombol informasi." },
+        learningPath: [
+          { id: "ai2-m1", type: "lesson", title: "Kenali Designer", content: "Designer untuk menyusun tampilan." },
+          { id: "ai2-p1", type: "practice", title: "Praktik Tombol", instructions: "Buat event Button.Click." },
+        ],
+        formativeCheck: {
+          question: "Di bagian mana kita menyusun tindakan?",
+          options: [{ id: "A", label: "Blocks", correct: true }, { id: "B", label: "Properties", correct: false }],
+          correctOption: "A",
+          correctFeedback: "Betul! Blocks menyusun logika.",
+          incorrectFeedback: "Belum tepat. Blocks menyusun logika.",
+        },
+        quiz: Array.from({ length: 5 }, (_, index) => ({
+          question: "Quiz " + (index + 1),
+          options: ["A", "B", "C", "D"],
+          answer_index: index % 4,
+          explanation: "Pembahasan " + (index + 1),
+        })),
+        review: { keyConcepts: ["Designer dan Blocks"], learned: ["Kirim bukti aplikasi."] },
+        challenge: [{ title: "Misi Bonus", instructions: "Tambahkan tombol Bersihkan.", xp: 30 }],
+      },
+    }));
+
+    expect(html).toContain("Slide 1 dari 12");
+    expect(html).toContain("Peta Area Kerja Interaktif");
+    expect(html).toContain("Buka slide 4: Di bagian mana kita menyusun tindakan?");
+    expect(html).toContain("Buka slide 5: Refleksi setelah Cek Pemahaman");
+    expect(html).toContain("Buka slide 6: Quiz 1");
+    expect(html).toContain("Buka slide 10: Quiz 5");
+    expect(html).toContain("Buka slide 11: Hal penting yang sudah dipelajari");
+    expect(html).toContain("Buka slide 12: Misi Bonus");
+    expect(html).not.toContain("/api/student/lessons/");
+  });
+
 });
