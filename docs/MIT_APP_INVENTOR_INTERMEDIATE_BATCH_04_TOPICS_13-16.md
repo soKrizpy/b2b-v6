@@ -57,7 +57,7 @@ Tambahkan pilihan sensitivitas rendah/sedang/tinggi. Ubah faktor gerak, bukan ba
 **Feedback benar:** Tepat! Kalibrasi membantu permainan membandingkan perubahan terhadap posisi netral perangkat.  
 **Feedback salah:** Sensor dapat memiliki nilai dasar berbeda. Kalibrasi membuat kontrol lebih sesuai.
 
-### Reflection
+### Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
 2. Bagian mana yang paling kamu suka?
 3. Bagian mana yang masih terasa sulit?
@@ -133,7 +133,7 @@ Tambahkan ekspor data yang sudah difilter saja. Header tetap sama meskipun jumla
 **Feedback benar:** Betul! Konversi CSV memahami aturan tabel lebih baik daripada memecah teks sembarang.  
 **Feedback salah:** Koma bisa menjadi bagian dari isi kolom. Gunakan blok konversi CSV dan validasi.
 
-### Reflection
+### Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
 2. Bagian mana yang paling kamu suka?
 3. Bagian mana yang masih terasa sulit?
@@ -143,7 +143,7 @@ Tambahkan ekspor data yang sudah difilter saja. Header tetap sama meskipun jumla
    A. Data berbentuk baris dan kolom sebagai teks. **(Benar)** B. Hanya gambar. C. Kode sensor. D. File instalasi Android.  
    **Pembahasan:** CSV menyimpan nilai tabel dalam baris dan kolom.
 2. Mengapa urutan header harus konsisten?
-   A. Agar ukuran layar berubah. B. Agar aplikasi tidak perlu validasi. C. Agar nilai setiap kolom dibaca pada field tepat. **(Benar)** D. Agar file menjadi gambar.  
+   A. Agar nilai setiap kolom dibaca pada field tepat. **(Benar)** B. Agar ukuran layar berubah. C. Agar aplikasi tidak perlu validasi. D. Agar file menjadi gambar.  
    **Pembahasan:** Urutan kolom menentukan cara data diubah kembali menjadi record.
 3. Blok yang sesuai untuk mengubah tabel List menjadi teks CSV adalah…
    A. TinyDB.GetValue. B. list to csv table. **(Benar)** C. AccelerometerSensor.Shaking. D. Screen.OpenAnotherScreen.  
@@ -214,7 +214,7 @@ Tambahkan halaman Tentang dan Bantuan yang menjelaskan tujuan aplikasi, tombol u
 **Feedback benar:** Tepat! Matriks membantu mengulang tes dan melihat apakah perbaikan berhasil.  
 **Feedback salah:** Pengujian bukan sekadar mencoba secara acak. Catat kondisi, langkah, dan hasil.
 
-### Reflection
+### Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
 2. Bagian mana yang paling kamu suka?
 3. Bagian mana yang masih terasa sulit?
@@ -311,7 +311,7 @@ Tambahkan ekspor CSV katalog sesuai pola Topik 14 atau rekomendasi aktivitas ber
 **Feedback benar:** Betul! Penyimpanan lokal membuat fitur inti tetap berjalan walaupun koneksi terputus.  
 **Feedback salah:** API boleh menjadi pengayaan, tetapi fungsi utama katalog tidak boleh bergantung pada jaringan.
 
-### Reflection
+### Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
 2. Bagian mana yang paling kamu suka?
 3. Bagian mana yang masih terasa sulit?
@@ -330,7 +330,7 @@ Tambahkan ekspor CSV katalog sesuai pola Topik 14 atau rekomendasi aktivitas ber
    A. Semua API selalu salah. B. Aplikasi tidak boleh memakai tombol. C. TinyDB hanya bekerja saat online. D. Pengguna tetap dapat mengelola data lokal saat koneksi tidak tersedia. **(Benar)**  
    **Pembahasan:** TinyDB mendukung fungsi inti sehingga API tidak menjadi ketergantungan.
 5. Bukti terbaik bahwa capstone siap dipresentasikan adalah…
-   A. Hanya screenshot Designer. B. Nama aplikasi menarik. C. Fitur utama berjalan dan matriks uji mencatat hasil aktual. **(Benar)** D. Jumlah blok sebanyak mungkin.  
+   A. Hanya screenshot Designer. B. Nama aplikasi menarik. C. Jumlah blok sebanyak mungkin. D. Fitur utama berjalan dan matriks uji mencatat hasil aktual. **(Benar)**  
    **Pembahasan:** Proyek dinilai dari perilaku yang didemonstrasikan dan pengujian yang dapat ditelusuri.
 
 **Kunci Topik 16:** B, C, A, D, C.
@@ -345,7 +345,7 @@ Tambahkan ekspor CSV katalog sesuai pola Topik 14 atau rekomendasi aktivitas ber
 - Produk utama dengan kriteria dan test case: 4/4.
 - Bonus Mission: 4/4.
 - Cek Pemahaman A/B dan feedback benar/salah: 4/4.
-- Reflection tiga prompt setelah Cek: 4/4.
+- Refleksi tiga prompt setelah Cek: 4/4.
 - Quiz Formal: 20/20 (5 per topik, empat opsi, satu jawaban benar, pembahasan).
 - Kunci Quiz Batch 4 berdasarkan penanda (Benar): A=5, B=5, C=5, D=5.
 - Batch 4 melengkapi authoring 16 topik dan 192 learning nodes. Final Boss 20 soal masih belum ditulis.
