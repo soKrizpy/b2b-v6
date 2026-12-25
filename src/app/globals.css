@@ -70,8 +70,8 @@ html[data-theme="dark"] .admin-students-add { background:var(--v6-color-primary,
 .admin-student-action { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; min-height:42px; padding:0 12px; border-radius:10px; text-decoration:none; font-size:12px; font-weight:750; }
 .admin-students-empty { padding:28px; border:1px dashed var(--v6-color-border,var(--border-strong,#cbd5e1)); border-radius:16px; color:var(--v6-color-text-muted,var(--text-muted,#64748b)); text-align:center; }
 .admin-students-page .mpin-description { margin-top:18px; color:var(--v6-color-text-muted,var(--text-muted,#64748b)); font-size:12px; line-height:1.6; }
-@media (max-width:900px) and (min-width:561px) {
-  .admin-students-table-head,.admin-student-row { grid-template-columns:minmax(140px,1fr) minmax(130px,.9fr) minmax(110px,.7fr); gap:12px; }
+@media (max-width:1100px) and (min-width:561px) {
+  .admin-students-table-head,.admin-student-row { grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(110px,.7fr); gap:12px; }
   .admin-students-table-head span:last-child { display:none; }
   .admin-student-actions { grid-column:1 / -1; padding-top:10px; border-top:1px dashed var(--v6-color-border,var(--border,#dce4de)); }
 }
