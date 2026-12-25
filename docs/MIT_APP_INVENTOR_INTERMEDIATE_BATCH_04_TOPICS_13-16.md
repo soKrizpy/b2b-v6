@@ -21,13 +21,13 @@ Dokumen ini melengkapi 16 topik kurikulum. Ini bukan data runtime. Nama komponen
 ### 12 Learning Nodes
 1. **Misi Proyek** — Buat labirin kecil yang dapat dimainkan dengan memiringkan perangkat tanpa membuat bola bergerak liar.
 2. **Kenali Konsep** — Accelerometer mengukur percepatan pada sumbu X, Y, dan Z. Nilai berubah saat perangkat dimiringkan atau digerakkan. Setiap perangkat dan cara memegangnya dapat menghasilkan nilai berbeda.
-3. **Kenali Komponen** — Gunakan Canvas1, ImageSprite Bola, AccelerometerSensor1, tombol atas/bawah/kiri/kanan, jeda, dan reset. Periksa properti Available sebelum mengandalkan sensor.
+3. **Kenali Komponen** — Gunakan Canvas1, ImageSprite_Bola, tiga ImageSprite_Dinding (dinding berbentuk persegi panjang tanpa rotasi), AccelerometerSensor1, tombol atas/bawah/kiri/kanan, jeda, dan reset. Periksa properti Available sebelum mengandalkan sensor.
 4. **Rancang Tampilan** — Buat area labirin cukup besar, petunjuk cara memegang perangkat, status permainan, dan tombol kontrol alternatif yang mudah dijangkau.
-5. **Lihat Contoh Blocks** — Saat Kalibrasi ditekan, simpan nilai XAccel/YAccel saat itu sebagai titik netral. Pada AccelerationChanged, hitung selisih dari titik netral, kalikan faktor kecil, batasi perubahan posisi per pembaruan, lalu periksa tabrakan/batas Canvas sebelum mengubah koordinat bola.
+5. **Lihat Contoh Blocks** — Saat Kalibrasi ditekan, simpan nilai XAccel/YAccel saat itu sebagai titik netral. Pada AccelerationChanged, hitung selisih dari titik netral, kalikan faktor kecil, simpan koordinat bola sebelumnya, batasi perubahan posisi, lalu cek batas Canvas sebelum mengubah koordinat ImageSprite_Bola. Gunakan event ImageSprite_Bola.CollidedWith(other) untuk mengembalikan koordinat sebelumnya saat bola menyentuh salah satu dinding.
 6. **Praktik 1** — Tambahkan AccelerometerSensor dan tampilkan XAccel, YAccel, serta Available pada Label untuk observasi. Jangan langsung menggerakkan bola sebelum memahami arah nilai.
 7. **Praktik 2** — Buat kalibrasi: simpan nilai XAccel dan YAccel sebagai nilai dasar. Ulangi kalibrasi ketika posisi genggaman berubah.
-8. **Praktik 3** — Hubungkan selisih nilai sensor ke gerak bola. Gunakan pengali kecil dan batas maksimum perubahan koordinat agar bola tidak melompat jauh.
-9. **Rangkai Blocks Lengkap** — Cek `Available`; jika true set `Enabled` true dan lanjutkan kalibrasi, jika false tampilkan pesan serta gunakan tombol alternatif. Setelah mulai, baca `AccelerationChanged` → hitung perubahan relatif → batasi gerak → cek dinding/batas → perbarui posisi. Saat jeda atau permainan selesai, hentikan pemrosesan gerak.
+8. **Praktik 3** — Hubungkan selisih nilai sensor ke gerak ImageSprite_Bola. Gunakan pengali kecil dan batas maksimum perubahan koordinat agar bola tidak melompat jauh. Tambahkan tiga ImageSprite_Dinding berbentuk persegi panjang sebagai penghalang.
+9. **Rangkai Blocks Lengkap** — Cek `Available`; jika true set `Enabled` true dan lanjutkan kalibrasi, jika false tampilkan pesan serta gunakan tombol alternatif. Setelah mulai, baca `AccelerationChanged` → hitung perubahan relatif → simpan X/Y lama → batasi gerak dan cek batas Canvas → perbarui posisi. Pada `ImageSprite_Bola.CollidedWith(other)`, kembalikan X/Y lama agar bola tidak menembus dinding. Saat jeda atau permainan selesai, hentikan pemrosesan gerak.
 10. **Uji di Android** — Uji miring perlahan ke empat arah, posisi netral, kalibrasi ulang, sensor tidak tersedia, dan tombol arah. Arah X/Y dapat berbeda dari dugaan awal dan harus diamati pada perangkat.
 11. **Cari dan Perbaiki** — Bola terus bergerak: periksa titik netral dan dead zone kecil. Terlalu cepat: kecilkan faktor gerak dan batas perubahan. Arah terbalik: balik tanda pada sumbu setelah observasi. Tanpa sensor: gunakan tombol.
 12. **Rangkuman dan Siap Kirim** — Jelaskan fungsi X/Y, tunjukkan kalibrasi, dan demonstrasikan kontrol sensor serta kontrol alternatif.
@@ -41,7 +41,7 @@ Dokumen ini melengkapi 16 topik kurikulum. Ini bukan data runtime. Nama komponen
 - Perangkat diam setelah kalibrasi: bola relatif diam.
 - Miring ke setiap arah: bola bergerak ke arah permainan yang dirancang.
 - Perubahan nilai ekstrem: gerak tetap dibatasi.
-- Menyentuh dinding/batas: bola berhenti atau ditangani sesuai aturan.
+- Menyentuh salah satu ImageSprite_Dinding/batas Canvas: bola kembali ke koordinat sebelumnya dan tidak menembus penghalang.
 - Sensor tidak tersedia: pesan informatif dan tombol tetap berfungsi.
 - Jeda aktif: perubahan sensor tidak menggerakkan bola.
 
