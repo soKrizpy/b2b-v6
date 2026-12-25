@@ -110,9 +110,9 @@ Tingkat 2 dan 3 memperkaya pengalaman; siswa tidak boleh tertahan untuk menuntas
 | 1 | 1–4: Pengenalan, Salam, Profil, Kalkulator | Static audit passed after corrections; Companion/device validation pending |
 | 2 | 5–8: Kuis, Tebak Angka, Daftar, Suara | Static audit passed after corrections; Companion/device validation pending |
 | 3 | 9–12: Menggambar, Kamera, Catatan, Tangkap Bintang | Static audit passed after corrections; Companion/device validation pending |
-| 4 | 13–16: Hindari Rintangan, Skor, Labirin, Proyek Akhir | Draft authored; technical validation pending |
+| 4 | 13–16: Hindari Rintangan, Skor, Labirin, Proyek Akhir | Static audit passed after corrections; Companion/device validation pending |
 
-Batch 1–3 audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md). Batch 1–3 sudah diperiksa secara statis; jangan menganggap proyek sudah lolos uji perangkat.
+Batch 1–4 audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md). Seluruh 16 topik sudah diperiksa secara statis; jangan menganggap proyek sudah lolos uji perangkat.
 
 ## 7. Gate sebelum runtime
 
