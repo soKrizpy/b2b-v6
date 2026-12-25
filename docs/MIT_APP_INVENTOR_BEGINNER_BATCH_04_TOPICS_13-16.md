@@ -1,0 +1,431 @@
+# MIT App Inventor Beginner — Batch 4 (Topik 13–16)
+
+**Status:** Draft editorial pada branch `preview`; belum diimpor ke database dan belum ditampilkan kepada siswa.  
+**Cakupan batch:** 4 topik, 48 learning nodes, 4 Project Brief, 4 produk utama, 4 Misi Bonus, 4 Cek Pemahaman, 4 Refleksi, dan 20 soal Quiz Formal.  
+**Target:** Kelas 4–6 SD.
+
+## Standar batch
+- Tepat 12 learning nodes per topik.
+- Satu produk utama yang dapat dijalankan di Android; satu Misi Bonus opsional.
+- Empat field Project Brief, Cek A/B, Refleksi tiga prompt setelah Cek, dan lima Quiz Formal empat opsi beserta pembahasan per topik.
+- Uji dengan AI2 Companion. Topik 16 juga memandu Build APK dan pemasangan di Android.
+- Kunci Quiz batch: A/B/C/D = 5/5/5/5.
+
+---
+
+## Topik 13 — Game Hindari Rintangan
+
+**Kompetensi:** Siswa mengendalikan pemain, menggerakkan rintangan dengan Clock, dan mengakhiri permainan saat terjadi tabrakan.
+
+### Project Brief
+- **title:** Game Hindari Rintangan
+- **description:** Game sederhana untuk menggerakkan pemain menghindari benda yang bergerak turun.
+- **instructions:** Buat pemain di bagian bawah arena dan satu rintangan yang bergerak turun berulang. Sediakan tombol kiri dan kanan. Jika rintangan menyentuh pemain, hentikan gerakan dan tampilkan Game Over. Jika rintangan mencapai bawah tanpa mengenai pemain, kembalikan ke atas.
+- **referenceUrl:** ""
+
+### 12 Learning Nodes
+1. **Misi Proyek:** Buat Game Hindari Rintangan. Pemain bergerak ke kiri dan kanan untuk menghindari benda yang turun. Jika terkena, permainan selesai.
+2. **Kenali Konsep:** ImageSprite dapat bergerak di Canvas. Clock.Timer menggerakkan rintangan secara berkala. CollidedWith mendeteksi tabrakan antara pemain dan rintangan.
+3. **Kenali Komponen:** Gunakan Canvas_Arena, ImageSprite_Pemain, ImageSprite_Rintangan, Button_Kiri, Button_Kanan, Clock_Game, dan Label_Status.
+4. **Rancang Tampilan:** Buat project `HindariRintangan`. Letakkan pemain di bawah dan rintangan di atas. Tambahkan tombol kiri/kanan dan status “Hindari rintangan!”. Atur TimerInterval agar gerakan mudah diikuti.
+5. **Lihat Contoh Blocks:** Clock_Game.Timer menambah Y rintangan. Jika rintangan melewati tinggi Canvas, pindahkan kembali ke atas dan pilih X baru. ImageSprite_Pemain.CollidedWith(other) memeriksa apakah other adalah ImageSprite_Rintangan; jika ya, nonaktifkan Clock dan tampilkan Game Over.
+6. **Praktik 1 — Siapkan Arena:** Tambahkan Canvas, pemain, rintangan, tombol arah, Clock, dan Label_Status. Atur posisi awal. Pastikan kedua sprite terlihat pada Canvas.
+7. **Praktik 2 — Kendalikan Pemain:** Button_Kiri.Click mengurangi X pemain; Button_Kanan.Click menambah X. Batasi X agar pemain tetap berada dalam lebar Canvas. Uji kedua tombol.
+8. **Praktik 3 — Gerakkan Rintangan dan Tabrakan:** Aktifkan Clock_Game. Pada Timer, gerakkan rintangan turun dan reset saat melewati batas bawah. Pada CollidedWith, jika lawannya rintangan, hentikan Clock dan tampilkan “Game Over!”.
+9. **Rangkai Blocks Lengkap:** Initialize → posisi awal dan Clock aktif. Kiri/Kanan.Click → ubah X pemain dengan batas arena. Clock.Timer → tambah Y rintangan; jika melewati bawah, reset ke atas dan X acak. Pemain.CollidedWith(other) → jika other rintangan, Clock.TimerEnabled=false dan status Game Over.
+10. **Uji di Android:** Gerakkan pemain ke kiri/kanan, biarkan rintangan turun, dan uji menghindar. Uji juga sengaja terkena rintangan. Hasil yang diharapkan: permainan hanya berhenti ketika tabrakan terjadi.
+11. **Cari dan Perbaiki:** Jika rintangan diam, periksa Clock.TimerEnabled. Jika pemain keluar arena, periksa batas X. Jika Game Over tidak muncul, pastikan event CollidedWith berada pada pemain dan membandingkan other dengan rintangan.
+12. **Rangkuman dan Siap Kirim:** Kamu menggabungkan kontrol tombol, gerakan berkala, batas arena, dan tabrakan. Kirim video singkat saat berhasil menghindar dan saat Game Over.
+
+### Susunan Blocks acuan
+- when Screen1.Initialize do → set posisi awal pemain/rintangan; set Clock_Game.TimerEnabled to true.
+- when Button_Kiri.Click do → set ImageSprite_Pemain.X to max(batas kiri, X sekarang − langkah).
+- when Button_Kanan.Click do → set ImageSprite_Pemain.X to min(batas kanan, X sekarang + langkah).
+- when Clock_Game.Timer do → set rintangan.Y to Y sekarang + kecepatan; jika Y > Canvas_Arena.Height, reset Y ke atas dan pilih X acak.
+- when ImageSprite_Pemain.CollidedWith(other) do → if other = ImageSprite_Rintangan then disable Clock_Game and set Label_Status.Text to “Game Over!”.
+
+### Produk, Uji, dan Diagnosis
+**Produk:** Game Hindari Rintangan.
+- Uji 1: tombol kiri dan kanan menggerakkan pemain ke arah benar.
+- Uji 2: pemain tidak keluar dari arena.
+- Uji 3: rintangan bergerak turun dan kembali ke atas jika terlewat.
+- Uji 4: tabrakan menghentikan Clock dan menampilkan Game Over.
+**Kesalahan umum:** Clock tidak aktif, arah tombol tertukar, posisi pemain tidak dibatasi, atau event tabrakan memeriksa objek yang salah.
+
+### Misi Bonus
+Tambahkan rintangan kedua dengan kecepatan berbeda. Pastikan tabrakan dengan salah satu rintangan mengakhiri permainan.
+
+### Cek Pemahaman (A/B)
+Apa yang harus dilakukan ketika pemain bertabrakan dengan rintangan?
+- A. Menghentikan gerakan dan menampilkan Game Over. **(Benar)**
+- B. Menghapus semua project.
+
+**Umpan balik:** Event tabrakan dapat dipakai untuk mengubah status permainan. Saat pemain terkena rintangan, hentikan Clock agar permainan tidak terus berjalan.
+
+### Refleksi
+1. Apa hal baru yang kamu pelajari?
+2. Bagian mana yang paling kamu suka?
+3. Bagian mana yang paling sulit?
+
+### Quiz Formal
+1. Komponen untuk menggerakkan rintangan secara berkala adalah…  
+   A. Label.  
+   B. TinyDB.  
+   C. Clock. **(Benar)**  
+   D. TextBox.  
+   **Pembahasan:** Clock menjalankan Timer sesuai interval ketika TimerEnabled aktif.
+
+2. Tombol Kiri sebaiknya mengubah koordinat…  
+   A. X menjadi lebih kecil. **(Benar)**  
+   B. Y menjadi lebih besar.  
+   C. Lebar HP.  
+   D. Warna Canvas.  
+   **Pembahasan:** Pada sumbu X, nilai yang lebih kecil menggeser objek ke kiri.
+
+3. Event untuk mendeteksi sentuhan antar-sprite adalah…  
+   A. AfterPicture.  
+   B. Initialize.  
+   C. Click.  
+   D. CollidedWith. **(Benar)**  
+   **Pembahasan:** CollidedWith berjalan ketika sprite bersentuhan dengan sprite lain.
+
+4. Mengapa posisi pemain perlu dibatasi?  
+   A. Agar suara lebih keras.  
+   B. Agar pemain tidak keluar dari arena. **(Benar)**  
+   C. Agar nama project berubah.  
+   D. Agar aplikasi tersambung ke internet.  
+   **Pembahasan:** Batas koordinat menjaga pemain tetap berada di area permainan.
+
+5. Saat Game Over, Clock sebaiknya…  
+   A. Dipercepat.  
+   B. Dipindah ke Designer.  
+   C. Dinonaktifkan. **(Benar)**  
+   D. Diganti menjadi Label.  
+   **Pembahasan:** Timer yang dinonaktifkan menghentikan gerakan rintangan setelah permainan selesai.
+
+**Kunci Topik 13:** C, A, D, B, C.
+
+---
+
+## Topik 14 — Game Kejar Skor Tertinggi
+
+**Kompetensi:** Siswa menggabungkan variabel skor dan nyawa dengan timer permainan serta kondisi selesai.
+
+### Project Brief
+- **title:** Game Kejar Skor
+- **description:** Game menangkap bintang dengan batas waktu dan jumlah kesempatan.
+- **instructions:** Gerakkan pemain untuk menangkap bintang. Setiap tangkapan menambah skor. Jika bintang terlewat, nyawa berkurang. Permainan berlangsung selama 30 detik atau sampai nyawa habis. Tampilkan skor akhir dan pesan hasil.
+- **referenceUrl:** ""
+
+### 12 Learning Nodes
+1. **Misi Proyek:** Buat Game Kejar Skor Tertinggi. Tangkap bintang sebanyak mungkin sebelum waktu habis. Jangan terlalu sering melewatkan bintang karena nyawa terbatas.
+2. **Kenali Konsep:** Variabel menyimpan skor, nyawa, dan waktu tersisa. Clock permainan menggerakkan bintang; Clock waktu mengurangi hitungan detik. Kondisi selesai menghentikan kedua Clock.
+3. **Kenali Komponen:** Gunakan Canvas_Arena, ImageSprite_Pemain, ImageSprite_Bintang, Clock_Gerak, Clock_Waktu, Label_Skor, Label_Nyawa, Label_Waktu, dan Label_Status. Buat variabel global skor, nyawa, waktuSisa, dan permainanAktif.
+4. **Rancang Tampilan:** Buat project `KejarSkor`. Letakkan indikator skor, nyawa, dan waktu di bagian atas. Canvas berada di tengah dengan pemain dan bintang. Atur tombol kiri/kanan di bawah bila tidak memakai drag.
+5. **Lihat Contoh Blocks:** Saat bintang bertabrakan dengan pemain, tambah skor dan reset posisi bintang. Saat bintang melewati bawah, kurangi nyawa dan reset bintang. Clock_Waktu mengurangi waktuSisa satu setiap detik. Jika waktuSisa = 0 atau nyawa = 0, hentikan kedua Clock.
+6. **Praktik 1 — Inisialisasi Nilai:** Saat Screen1.Initialize, set skor=0, nyawa=3, waktuSisa=30, permainanAktif=true. Tampilkan nilai awal pada Label masing-masing dan aktifkan Clock_Gerak serta Clock_Waktu.
+7. **Praktik 2 — Atur Tangkapan dan Bintang Terlewat:** Saat bintang bertabrakan dengan pemain, tambah skor satu, perbarui Label_Skor, dan pindahkan bintang ke atas. Saat bintang melewati batas bawah, kurangi nyawa satu, perbarui Label_Nyawa, dan reset posisi bintang.
+8. **Praktik 3 — Timer dan Akhir Game:** Clock_Waktu.Timer mengurangi waktuSisa satu dan memperbarui Label_Waktu. Jika waktu habis atau nyawa nol, panggil satu prosedur AkhiriGame. Prosedur menonaktifkan kedua Clock, set permainanAktif=false, dan menampilkan skor akhir.
+9. **Rangkai Blocks Lengkap:** Initialize → nilai awal dan aktifkan dua Clock. Clock_Gerak → gerakkan bintang. Tangkapan → skor+1. Bintang terlewat → nyawa−1. Clock_Waktu → waktu−1. Kondisi waktu=0 atau nyawa=0 → AkhiriGame. Pastikan AkhiriGame hanya berjalan satu kali dengan memeriksa permainanAktif.
+10. **Uji di Android:** Uji tangkapan menambah skor, bintang terlewat mengurangi nyawa, dan waktu berkurang setiap detik. Uji akhir game karena waktu habis dan karena nyawa habis. Kedua kondisi harus menghentikan seluruh gerakan.
+11. **Cari dan Perbaiki:** Jika waktu berkurang terlalu cepat, periksa TimerInterval Clock_Waktu. Jika nyawa terus berkurang, periksa reset posisi bintang dan apakah satu bintang terlewat dihitung satu kali. Jika gerakan tetap berjalan setelah Game Over, pastikan kedua Clock dinonaktifkan.
+12. **Rangkuman dan Siap Kirim:** Kamu belajar mengelola beberapa variabel dan dua timer. Kirim bukti skor bertambah, nyawa berkurang, waktu habis, dan Game Over.
+
+### Susunan Blocks acuan
+- Screen1.Initialize → set skor=0; nyawa=3; waktuSisa=30; permainanAktif=true; update semua Label; aktifkan Clock_Gerak dan Clock_Waktu.
+- Clock_Gerak.Timer → gerakkan bintang; jika bintang melewati bawah dan permainanAktif, nyawa=nyawa−1; update Label_Nyawa; reset bintang; jika nyawa<=0 call AkhiriGame.
+- ImageSprite_Bintang.CollidedWith(other) → jika other=Pemain dan permainanAktif, skor=skor+1; update Label_Skor; reset bintang.
+- Clock_Waktu.Timer → jika permainanAktif, waktuSisa=waktuSisa−1; update Label_Waktu; jika waktuSisa<=0 call AkhiriGame.
+- procedure AkhiriGame → jika permainanAktif, set permainanAktif=false; disable Clock_Gerak dan Clock_Waktu; tampilkan skor akhir.
+
+### Produk, Uji, dan Diagnosis
+**Produk:** Game Kejar Skor.
+- Uji 1: tangkap bintang; skor bertambah satu.
+- Uji 2: biarkan bintang lewat; nyawa berkurang satu.
+- Uji 3: waktu turun setiap detik.
+- Uji 4: waktu mencapai nol; kedua Clock berhenti.
+- Uji 5: nyawa mencapai nol; kedua Clock berhenti.
+- Uji 6: Game Over hanya muncul satu kali.
+**Kesalahan umum:** timer memakai interval yang salah, nyawa berkurang berulang sebelum bintang di-reset, prosedur akhir dipanggil berkali-kali, atau salah satu Clock tetap aktif.
+
+### Misi Bonus
+Tambahkan tingkat kesulitan kedua saat skor mencapai 5 dengan menaikkan kecepatan bintang. Pastikan timer dan nyawa tetap berjalan sesuai aturan.
+
+### Cek Pemahaman (A/B)
+Kapan permainan harus berakhir?
+- A. Hanya ketika tombol warna ditekan.
+- B. Ketika waktu habis atau nyawa mencapai nol. **(Benar)**
+
+**Umpan balik:** Permainan memiliki dua kondisi selesai. Keduanya harus menghentikan seluruh timer agar game tidak terus berjalan.
+
+### Refleksi
+1. Apa hal baru yang kamu pelajari?
+2. Bagian mana yang paling kamu suka?
+3. Bagian mana yang paling sulit?
+
+### Quiz Formal
+1. Variabel yang cocok untuk menyimpan jumlah kesempatan pemain adalah…  
+   A. nyawa. **(Benar)**  
+   B. warna.  
+   C. nama project.  
+   D. lebar layar.  
+   **Pembahasan:** Nyawa menyimpan jumlah kesempatan yang masih dimiliki pemain.
+
+2. Jika nyawa mencapai nol, tindakan yang tepat adalah…  
+   A. Menambah waktu.  
+   B. Mempercepat Clock.  
+   C. Mengakhiri permainan. **(Benar)**  
+   D. Mengganti judul project.  
+   **Pembahasan:** Nyawa nol adalah salah satu kondisi Game Over.
+
+3. Mengapa prosedur AkhiriGame memeriksa permainanAktif?  
+   A. Agar warna bintang berubah.  
+   B. Agar Game Over tidak diproses berulang kali. **(Benar)**  
+   C. Agar TextBox menerima angka.  
+   D. Agar foto tersimpan.  
+   **Pembahasan:** Status permainan mencegah proses akhir dijalankan berkali-kali.
+
+4. Jika waktuSisa berkurang satu setiap detik, Clock_Waktu sebaiknya memiliki interval…  
+   A. 10 milidetik.  
+   B. 100 milidetik.  
+   C. 500 milidetik.  
+   D. 1000 milidetik. **(Benar)**  
+   **Pembahasan:** 1000 milidetik sama dengan satu detik.
+
+5. Apa yang harus dihentikan saat permainan selesai?  
+   A. Clock yang menggerakkan objek dan Clock yang menghitung waktu. **(Benar)**  
+   B. Hanya Label_Skor.  
+   C. Hanya tombol warna.  
+   D. Hanya Designer.  
+   **Pembahasan:** Semua timer yang mengubah keadaan permainan harus dihentikan.
+
+**Kunci Topik 14:** A, C, B, D, A.
+
+---
+
+## Topik 15 — Game Petualangan Labirin
+
+**Kompetensi:** Siswa membuat permainan labirin dengan kontrol arah, sprite dinding, titik tujuan, dan deteksi tabrakan.
+
+### Project Brief
+- **title:** Game Labirin
+- **description:** Game untuk mengarahkan karakter dari titik mulai menuju tujuan tanpa menembus dinding.
+- **instructions:** Buat arena labirin, karakter pemain, beberapa dinding, dan titik tujuan. Sediakan tombol atas, bawah, kiri, dan kanan. Jika karakter menyentuh dinding, kembalikan ke posisi sebelumnya. Jika menyentuh tujuan, tampilkan pesan menang.
+- **referenceUrl:** ""
+
+### 12 Learning Nodes
+1. **Misi Proyek:** Buat Game Petualangan Labirin. Arahkan karakter dari Start ke Finish dengan melewati jalur yang benar.
+2. **Kenali Konsep:** Posisi sprite ditentukan oleh X dan Y. Tombol arah mengubah koordinat. Tabrakan dengan dinding membatalkan gerakan; tabrakan dengan tujuan menandai permainan selesai.
+3. **Kenali Komponen:** Gunakan Canvas_Labirin, ImageSprite_Pemain, ImageSprite_Dinding1, ImageSprite_Dinding2, ImageSprite_Dinding3, ImageSprite_Tujuan, empat Button arah, dan Label_Status. Buat variabel posisiSebelumX dan posisiSebelumY.
+4. **Rancang Tampilan:** Buat project `GameLabirin`. Susun Canvas dengan latar labirin sederhana. Tempatkan pemain di Start, dinding sebagai ImageSprite dengan gambar/warna dinding, dan tujuan di Finish. Letakkan tombol arah di bawah Canvas.
+5. **Lihat Contoh Blocks:** Sebelum mengubah posisi, simpan X dan Y pemain ke posisiSebelumX/Y. Setelah bergerak, event CollidedWith memeriksa objek lain. Jika menyentuh salah satu dinding, kembalikan X dan Y ke posisi sebelumnya. Jika menyentuh Tujuan, tampilkan “Kamu berhasil!”.
+6. **Praktik 1 — Bangun Labirin:** Tambahkan Canvas, pemain, tiga sprite dinding, dan sprite tujuan. Atur ukuran dan posisi sehingga ada jalur yang dapat dilewati. Pastikan pemain tidak mulai menempel pada dinding.
+7. **Praktik 2 — Buat Kontrol Arah:** Setiap tombol menyimpan posisi pemain terlebih dahulu, lalu mengubah X atau Y sesuai arah. Uji satu tombol demi satu tombol. Gunakan langkah kecil agar gerakan mudah dikendalikan.
+8. **Praktik 3 — Cegah Menembus Dinding:** Pada ImageSprite_Pemain.CollidedWith(other), jika other adalah salah satu dinding, kembalikan X/Y ke posisiSebelumX/Y. Jika other adalah ImageSprite_Tujuan, tampilkan pesan menang dan nonaktifkan tombol arah.
+9. **Rangkai Blocks Lengkap:** Setiap event tombol: simpan X/Y lama → ubah koordinat sesuai arah. CollidedWith: jika other = Dinding1 atau Dinding2 atau Dinding3, pulihkan X/Y lama; jika other = Tujuan, tampilkan menang dan set status selesai. Pada setiap event tombol, abaikan input jika status selesai.
+10. **Uji di Android:** Coba bergerak ke empat arah. Sengaja sentuh dinding; karakter harus kembali ke posisi aman. Ikuti jalur menuju tujuan; pesan menang tampil dan kontrol berhenti.
+11. **Cari dan Perbaiki:** Jika karakter menembus dinding, pastikan posisi lama disimpan sebelum gerak dan pemulihan dilakukan saat tabrakan. Jika tidak bisa mencapai tujuan, periksa apakah dinding menutup jalur. Jika masih bergerak setelah menang, periksa status selesai pada setiap tombol.
+12. **Rangkuman dan Siap Kirim:** Kamu belajar koordinat, kontrol arah, tabrakan, dan status menang. Kirim screenshot labirin serta video perjalanan dari Start sampai Finish.
+
+### Susunan Blocks acuan
+- when Button_Atas.Click do → jika belum selesai: simpan X/Y lama; set Y pemain ke Y−langkah.
+- when Button_Bawah.Click do → jika belum selesai: simpan X/Y lama; set Y pemain ke Y+langkah.
+- when Button_Kiri.Click do → jika belum selesai: simpan X/Y lama; set X pemain ke X−langkah.
+- when Button_Kanan.Click do → jika belum selesai: simpan X/Y lama; set X pemain ke X+langkah.
+- when ImageSprite_Pemain.CollidedWith(other) do → jika other salah satu dinding, pulihkan X/Y; jika other=Tujuan, set selesai=true dan tampilkan “Kamu berhasil!”.
+
+### Produk, Uji, dan Diagnosis
+**Produk:** Game Labirin.
+- Uji 1: setiap tombol menggerakkan pemain ke arah yang benar.
+- Uji 2: sentuh dinding; pemain kembali ke posisi sebelum gerak.
+- Uji 3: pemain dapat mengikuti jalur tanpa menembus dinding.
+- Uji 4: sentuh tujuan; pesan menang muncul.
+- Uji 5: setelah menang, tombol arah tidak lagi menggerakkan pemain.
+**Kesalahan umum:** posisi lama disimpan setelah gerakan, objek dinding tidak masuk Canvas, jalur tertutup, atau status selesai tidak diperiksa.
+
+### Misi Bonus
+Tambahkan satu dinding bergerak yang berpindah perlahan. Uji agar jalur tetap bisa dilewati dan tabrakan dengan dinding bergerak juga membatalkan gerakan.
+
+### Cek Pemahaman (A/B)
+Mengapa posisi pemain disimpan sebelum bergerak?
+- A. Agar warna karakter berubah.
+- B. Agar aplikasi bisa mengembalikan pemain jika menabrak dinding. **(Benar)**
+
+**Umpan balik:** Posisi sebelumnya menjadi titik aman untuk memulihkan pemain setelah gerakan mengenai dinding.
+
+### Refleksi
+1. Apa hal baru yang kamu pelajari?
+2. Bagian mana yang paling kamu suka?
+3. Bagian mana yang paling sulit?
+
+### Quiz Formal
+1. Koordinat X digunakan untuk mengatur gerakan…  
+   A. Atas dan bawah.  
+   B. Kiri dan kanan. **(Benar)**  
+   C. Suara.  
+   D. Warna.  
+   **Pembahasan:** X mengatur posisi horizontal, yaitu kiri dan kanan.
+
+2. Mengapa posisi sebelumnya disimpan sebelum pemain bergerak?  
+   A. Untuk mengubah nama sprite.  
+   B. Untuk menghapus dinding.  
+   C. Untuk mengembalikan pemain jika menabrak dinding. **(Benar)**  
+   D. Untuk memutar musik.  
+   **Pembahasan:** Posisi sebelumnya menjadi titik aman ketika gerakan harus dibatalkan.
+
+3. Jika pemain menyentuh dinding, tindakan yang tepat adalah…  
+   A. Mengembalikan X dan Y ke posisi sebelumnya. **(Benar)**  
+   B. Menambah skor.  
+   C. Menutup aplikasi.  
+   D. Mengganti nama project.  
+   **Pembahasan:** Pemulihan koordinat mencegah pemain melewati dinding.
+
+4. Apa yang menandai keberhasilan menyelesaikan labirin?  
+   A. Menekan tombol Hapus.  
+   B. Mengubah warna Canvas.  
+   C. Membuka Designer.  
+   D. Menyentuh sprite Tujuan. **(Benar)**  
+   **Pembahasan:** Sprite tujuan menjadi penanda akhir jalur labirin.
+
+5. Setelah pemain mencapai tujuan, sebaiknya…  
+   A. Dinding dihapus tanpa pesan.  
+   B. Status selesai diaktifkan dan kontrol dihentikan. **(Benar)**  
+   C. Clock dipercepat tanpa batas.  
+   D. Koordinat pemain diacak.  
+   **Pembahasan:** Status selesai mencegah permainan terus menerima gerakan setelah menang.
+
+**Kunci Topik 15:** B, C, A, D, B.
+
+---
+
+## Topik 16 — Proyek Akhir: Aplikasi atau Game Karyaku!
+
+**Kompetensi:** Siswa merancang, membangun, menguji, memperbaiki, dan memasang aplikasi Android dengan mengintegrasikan kemampuan dari topik sebelumnya.
+
+### Project Brief
+- **title:** Aplikasi atau Game Karyaku
+- **description:** Proyek akhir untuk menunjukkan kemampuan membuat aplikasi Android. Siswa mengikuti satu contoh lengkap Kuis Pintar, lalu merancang aplikasi atau game pilihannya sendiri.
+- **instructions:** Selesaikan proyek contoh Kuis Pintar terlebih dahulu. Kuis memiliki halaman pembuka, tiga pertanyaan, empat pilihan jawaban per pertanyaan, pemeriksaan benar/salah, skor, halaman hasil, dan tombol Main Lagi. Setelah contoh berhasil diuji, buat satu aplikasi atau game pilihan sendiri dengan brief, fitur inti, pengujian, dan bukti berjalan di HP Android. Bangun APK dan pasang pada HP jika perangkat mendukung instalasi.
+- **referenceUrl:** ""
+
+### 12 Learning Nodes
+1. **Misi Proyek:** Hari ini kamu menjadi pembuat aplikasi. Kamu akan menyelesaikan contoh Kuis Pintar dari awal sampai bisa dijalankan di HP, lalu membuat satu karya pilihan sendiri.
+2. **Kenali Konsep:** Proyek lengkap menggabungkan tampilan, event, input, kondisi, variabel, dan pengujian. Aplikasi perlu memiliki alur mulai → bermain → hasil. Setelah selesai, APK dapat dibangun untuk dipasang pada perangkat Android yang kompatibel.
+3. **Kenali Komponen:** Untuk Kuis Pintar gunakan Screen1, Label_Judul, Label_Pertanyaan, empat Button_JawabanA/B/C/D, Button_Mulai, Button_Lanjut, Button_MainLagi, Label_UmpanBalik, Label_Skor, dan variabel global nomorSoal, skor, sudahMenjawab. Siapkan prosedur TampilkanSoal, PeriksaJawaban, dan AkhiriKuis.
+4. **Rancang Tampilan:** Buat project `KuisPintarFinal`. Rancang area pembuka, area kuis, dan area hasil pada Screen1. Atur komponen agar tidak bertumpuk pada layar HP. Pada awal aplikasi, tampilkan judul dan tombol Mulai; sembunyikan area pertanyaan sampai permainan dimulai.
+5. **Lihat Contoh Blocks:** Saat Mulai ditekan, set nomorSoal=1, skor=0, tampilkan pertanyaan pertama, dan tampilkan pilihan. Setiap tombol jawaban memanggil prosedur PeriksaJawaban dengan pilihan A/B/C/D. Prosedur memeriksa kunci untuk nomorSoal, memberi feedback, menambah skor jika benar, lalu menandai sudahMenjawab agar satu soal tidak dihitung berulang.
+6. **Praktik 1 — Bangun Tampilan dan Data Soal:** Buat layar pembuka dan area kuis. Siapkan tiga pertanyaan bertema teknologi dengan empat pilihan masing-masing. Tentukan kunci jawaban pada rancangan sebelum menyusun Blocks. Buat variabel nomorSoal=0, skor=0, dan sudahMenjawab=false.
+7. **Praktik 2 — Mulai dan Tampilkan Soal:** Buat event Button_Mulai.Click untuk menginisialisasi nilai, menampilkan area kuis, dan memanggil TampilkanSoal. Prosedur TampilkanSoal mengatur teks pertanyaan dan empat pilihan sesuai nomorSoal. Uji agar soal 1 tampil setelah Mulai.
+8. **Praktik 3 — Periksa Jawaban dan Hitung Skor:** Buat prosedur PeriksaJawaban(pilihan). Jika sudahMenjawab=true, abaikan input. Jika belum, cocokkan pilihan dengan kunci soal aktif. Tampilkan “Benar!” atau “Belum tepat”. Jika benar, tambah skor. Set sudahMenjawab=true dan tampilkan tombol Lanjut.
+9. **Rangkai Blocks Lengkap:** Button_Mulai → reset nomorSoal/skor/status → TampilkanSoal. Empat tombol jawaban → panggil PeriksaJawaban dengan huruf masing-masing. PeriksaJawaban → validasi satu jawaban per soal, cek kunci, feedback, skor, status. Button_Lanjut → jika soal belum terakhir, nomorSoal+1, reset sudahMenjawab=false, panggil TampilkanSoal; jika soal terakhir, tampilkan hasil dan skor. Button_MainLagi → kembali ke nilai awal dan halaman pembuka.
+10. **Uji di Android:** Jalankan Kuis Pintar melalui AI2 Companion. Uji jawaban benar, salah, menekan dua pilihan pada soal yang sama, pindah soal, hasil akhir, dan Main Lagi. Setelah itu uji proyek pilihan sendiri. Catat hasil yang diharapkan dan hasil aktual.
+11. **Cari dan Perbaiki:** Jika skor bertambah dua kali, periksa sudahMenjawab. Jika soal tidak berganti, periksa nomorSoal dan Button_Lanjut. Jika jawaban benar salah dinilai, periksa kunci setiap nomor. Jika tampilan terpotong di HP, atur ulang ukuran/penempatan komponen di Designer.
+12. **Rangkuman dan Siap Kirim:** Selesaikan Kuis Pintar, lalu tunjukkan aplikasi/game pilihanmu. Uji di HP Android, perbaiki temuan, Build → Android App (.apk), unduh APK, lalu pasang pada HP sesuai pengaturan keamanan perangkat. Jangan mengirim APK dari sumber yang tidak dikenal. Kirim screenshot Designer, Blocks, hasil Companion, dan bukti APK berhasil dibuka.
+
+### Susunan Blocks acuan — Kuis Pintar
+- Button_Mulai.Click → set nomorSoal=1; set skor=0; set sudahMenjawab=false; tampilkan area kuis; call TampilkanSoal.
+- procedure TampilkanSoal → jika nomorSoal=1 tampilkan pertanyaan 1 dan pilihan A–D; jika 2 tampilkan pertanyaan 2; jika 3 tampilkan pertanyaan 3.
+- Button_JawabanA/B/C/D.Click → call PeriksaJawaban dengan teks “A”/“B”/“C”/“D”.
+- procedure PeriksaJawaban(pilihan) → jika sudahMenjawab=false, cocokkan nomorSoal dan pilihan dengan kunci; jika benar tambah skor dan tampilkan “Benar!”; jika salah tampilkan “Belum tepat”; set sudahMenjawab=true.
+- Button_Lanjut.Click → jika nomorSoal < 3, tambah nomorSoal, set sudahMenjawab=false, call TampilkanSoal; jika nomorSoal = 3, tampilkan halaman hasil dan skor.
+- Button_MainLagi.Click → reset variabel dan kembali ke halaman pembuka.
+
+**Contoh isi tiga pertanyaan Kuis Pintar**
+1. Bagian App Inventor untuk menyusun tampilan adalah Designer. Pilihan: Designer / Blocks / Clock / TinyDB. Kunci: A.
+2. Komponen untuk menampilkan tulisan adalah Label. Pilihan: Button / Label / Camera / Canvas. Kunci: B.
+3. TinyDB digunakan untuk menyimpan data lokal. Pilihan: Sound / Image / TinyDB / Clock. Kunci: C.
+
+### Proyek mandiri siswa
+Setelah Kuis Pintar selesai, siswa memilih satu karya:
+- aplikasi bermanfaat (misalnya jadwal belajar, kamus mini, daftar belanja, penghitung tabungan), atau
+- game sederhana (misalnya tebak gambar, tangkap benda, atau labirin mini).
+
+Siswa mengisi brief singkat: nama karya, siapa yang akan memakai, masalah/hiburan yang ingin dibuat, dan tiga fitur inti. Tutor memeriksa agar ruang lingkup sesuai waktu dan kemampuan. Siswa tidak wajib membuat aplikasi yang sama dengan teman.
+
+### Produk, Uji, dan Diagnosis
+**Produk wajib 1:** Kuis Pintar yang lengkap dan berjalan.
+**Produk wajib 2:** Satu aplikasi atau game pilihan siswa.
+- Uji 1: tombol Mulai membuka pertanyaan pertama.
+- Uji 2: empat pilihan jawaban dapat dipilih dan feedback benar/salah sesuai.
+- Uji 3: satu pertanyaan hanya menambah skor paling banyak satu kali.
+- Uji 4: tombol Lanjut menampilkan soal berikutnya.
+- Uji 5: hasil akhir menampilkan skor dan tombol Main Lagi bekerja.
+- Uji 6: proyek pilihan sendiri memiliki fitur inti yang dapat diuji.
+- Uji 7: proyek diuji melalui AI2 Companion.
+- Uji 8: APK berhasil dibangun dan dipasang/dijalankan pada HP Android yang kompatibel.
+**Kesalahan umum:** skor bertambah berulang, kunci jawaban tidak sesuai soal, tombol Lanjut melompati hasil, komponen bertumpuk pada layar kecil, atau APK tidak kompatibel dengan perangkat. Catat pesan error dan perangkat/versi Android sebelum meminta bantuan; jangan mencoba mengabaikan peringatan keamanan.
+
+### Misi Bonus
+Tambahkan suara singkat untuk jawaban benar dan animasi/warna berbeda pada halaman hasil. Pastikan fitur tambahan tidak mengganggu fungsi kuis dan tetap dapat dimatikan bila perangkat tidak mendukung audio.
+
+### Cek Pemahaman (A/B)
+Apa bukti terpenting bahwa proyek akhir sudah siap digunakan?
+- A. Hanya tampilan Designer yang sudah rapi.
+- B. Aplikasi berhasil diuji dan berjalan pada HP Android. **(Benar)**
+
+**Umpan balik:** Tampilan saja belum cukup. Aplikasi harus menjalankan fitur utamanya dan diuji pada perangkat Android.
+
+### Refleksi
+1. Apa hal baru yang kamu pelajari?
+2. Bagian mana yang paling kamu suka?
+3. Bagian mana yang paling sulit?
+
+### Quiz Formal
+1. Mengapa proyek perlu diuji melalui AI2 Companion sebelum membuat APK?  
+   A. Agar nama project berubah.  
+   B. Agar semua gambar otomatis dibuat.  
+   C. Agar aplikasi bisa diuji langsung di HP selama proses pembuatan. **(Benar)**  
+   D. Agar tidak perlu membuat Blocks.  
+   **Pembahasan:** Companion membantu mencoba perubahan pada perangkat sebelum membangun APK.
+
+2. Apa fungsi Build Android App (.apk)?  
+   A. Membuat paket aplikasi Android yang dapat dipasang pada perangkat kompatibel. **(Benar)**  
+   B. Menghapus semua Blocks.  
+   C. Mengganti akun Google.  
+   D. Membuat koneksi Wi-Fi.  
+   **Pembahasan:** APK adalah paket aplikasi Android yang dapat dipasang jika kompatibel dan diizinkan perangkat.
+
+3. Mengapa tombol jawaban perlu dicegah agar tidak menghitung satu soal berulang?  
+   A. Agar warna tombol tetap sama.  
+   B. Agar ukuran layar tidak berubah.  
+   C. Agar suara tidak berbunyi.  
+   D. Agar skor hanya bertambah sekali untuk satu pertanyaan. **(Benar)**  
+   **Pembahasan:** Status sudahMenjawab mencegah satu soal dihitung lebih dari satu kali.
+
+4. Jika APK menampilkan peringatan saat akan dipasang, tindakan yang benar adalah…  
+   A. Mengabaikan semua peringatan tanpa membaca.  
+   B. Memastikan APK berasal dari project sendiri dan mengikuti pengaturan keamanan perangkat dengan pendampingan. **(Benar)**  
+   C. Mengirim APK ke orang tak dikenal.  
+   D. Mematikan semua perlindungan perangkat.  
+   **Pembahasan:** Pemasangan harus dilakukan dengan aman dan hanya untuk APK yang sumbernya diketahui.
+
+5. Setelah Kuis Pintar selesai, siswa sebaiknya…  
+   A. Menghapus project contoh.  
+   B. Berhenti tanpa menguji.  
+   C. Membuat aplikasi/game pilihannya dan menguji fitur inti. **(Benar)**  
+   D. Mengubah semua jawaban menjadi benar.  
+   **Pembahasan:** Proyek mandiri menunjukkan siswa dapat menerapkan konsep pada ide sendiri.
+
+**Kunci Topik 16:** C, A, D, B, C.
+
+---
+
+## Verifikasi struktur Batch 4
+- Topik: 4/4 (Topik 13–16).
+- Learning nodes: 48/48.
+- Project Brief empat field: 4/4.
+- Produk utama: 4/4; Topik 16 memiliki dua hasil wajib (contoh Kuis Pintar + proyek pilihan).
+- Misi Bonus: 4/4.
+- Cek Pemahaman A/B: 4/4.
+- Refleksi: 4/4.
+- Quiz Formal: 20/20.
+- Distribusi kunci Quiz: A=5, B=5, C=5, D=5.
+- Build APK, pemasangan, dan uji perangkat nyata: instruksi telah ditulis, eksekusi teknis masih pending.
+
+## Catatan audit teknis
+1. Topik 13: verifikasi ImageSprite.CollidedWith dan reset rintangan pada Clock.Timer.
+2. Topik 14: verifikasi dua Clock, status permainanAktif, dan prosedur AkhiriGame agar tidak dipanggil berulang.
+3. Topik 15: pastikan seluruh sprite dinding berada di Canvas dan pemulihan koordinat tidak membuat karakter terjebak.
+4. Topik 16: uji prosedur dengan parameter, empat tombol jawaban, pencegahan skor ganda, navigasi pertanyaan, dan layar hasil.
+5. Periksa Build APK dan pemasangan pada beberapa perangkat Android sasaran. Jangan menyatakan kompatibilitas universal tanpa pengujian.
+6. Batch 4 adalah draft editorial; uji langsung pada App Inventor/Companion dan perangkat nyata tetap menjadi gate sebelum runtime final.
