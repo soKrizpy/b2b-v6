@@ -74,3 +74,15 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - The shared Supabase database is used by Preview and Production. Therefore no module/topic/assessment rows or migrations were applied, and no Supabase, Auth, student progress, schedule, certificate, or Production changes were made. Runtime activation still requires an approved data operation.
 
 - Shared Final Boss routing now resolves an assessment by the active enrolled module rather than hard-coding the Beginner assessment ID. The Final Boss gate remains closed unless the selected module has a configured assessment and all its topics are complete. This does not create an assessment record or enroll any student.
+
+## MIT App Inventor Beginner — preparation approved (2026-12-25)
+
+- Owner approved preparation of **MIT App Inventor Beginner — 16 Topik** for kelas 4, 5, and 6 SD.
+- This is an approved editorial draft, not an active runtime curriculum. Scratch Beginner (module 29) remains the only default active student curriculum; no MIT App Inventor module ID or runtime records exist.
+- Blueprint: [MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md](MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md).
+- Author in four batches: topics 1–4, 5–8, 9–12, and 13–16. Each topic must have 12 learning nodes, one four-field Project Brief, one main product, one optional Bonus Mission, one A/B Cek Pemahaman, one Refleksi after Cek using the three standard prompts, and five four-option formal Quiz questions with explanations.
+- Preserve the shared Lesson Engine stages and Student Lesson Workspace; do not create new progress, scoring, gate, or attempt behavior.
+- Every topic must yield at least one runnable Android app/game. Use MIT AI2 Companion for iterative phone testing. Topic 16 must guide students through a complete example project (Kuis Pintar) and then a student-selected independent app/game; the final target is building an APK and installing/running it on an Android phone.
+- Batch 1 (topics 1–4) is authored in [MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md](MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md): 48/192 nodes, 4/16 briefs/products/bonus/Cek/Refleksi, and 20/80 formal Quiz questions. Batch Quiz keys are A/B/C/D = 5/5/5/5.
+- No Supabase/database rows, module/topic IDs, enrollment, assignment, student progress, Quiz runtime, Final Boss runtime, schedules, certificates, Auth/MPIN, or Production settings were created or changed. Runtime integration and activation require separate owner approval and designated development-agent handoff.
+- Batch 1 still needs technical validation in MIT App Inventor/AI2 Companion, especially numeric input handling and division-by-zero behavior in the calculator. Do not claim the batch is runtime-validated or final.
