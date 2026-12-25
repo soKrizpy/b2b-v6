@@ -53,9 +53,30 @@ type Props = {
   reflectionStorageReady?: boolean;
   quizUnlocked?: boolean;
 };
+function renderScratchBlockText(text: string) {
+  const parts = text.split(/(\(?pilih acak\s*\([^)]*\)\s*sampai\s*\([^)]*\)\)?|\(?pick random\s*\([^)]*\)\s*to\s*\([^)]*\)\)?|\((?:gabungkan|join|lebih besar|lebih kecil|sama dengan|item\s+\([^)]*\)\s+dari\s+\[[^\]]+\]|panjang dari\s+\[[^\]]+\])\)|<[^>\n]*(?:touching|menyentuh|key \[|tombol|mouse down|mouse x|mouse y|\s(?:[<>]=?|=|≠|≤|≥)\s|\b(?:and|or|not)\b)[^>\n]*>)/gi);
+  return parts.map((part, index) => {
+    const sensing = /^<[^>]*(?:touching|menyentuh|key \[|tombol|mouse down|mouse x|mouse y)/i.test(part);
+    const variable = /^\(?\s*(?:item\s+\([^)]*\)\s+dari|panjang dari)\b/i.test(part);
+    const operator = /^\(?\s*(?:pilih acak|pick random|gabungkan|join|lebih besar|lebih kecil|sama dengan)\b/i.test(part) ||
+      /^<[^>]*(?:\s(?:[<>]=?|=|≠|≤|≥)\s|\b(?:and|or|not)\b)/i.test(part);
+    if (sensing) return <span className="scratch-block-reporter scratch-block-reporter--sensing" key={index}>{part}</span>;
+    if (variable) return <span className="scratch-block-reporter scratch-block-reporter--variable" key={index}>{part}</span>;
+    if (operator) return <span className="scratch-block-reporter" key={index}>{part}</span>;
+    return <span key={index}>{part}</span>;
+  });
+}
+
 function ScratchBlockPreview({ code }: { code: string }) {
-  const rows = code.replace(/\\n/g, "\n").split("\n").map((raw, index) => {
-    const trimmed = raw.trim();
+  const lines = code.replace(/\\n/g, "\n").split("\n");
+  const rows = lines.map((raw, index) => {
+    const trimmedLine = raw.trim();
+    const previousLine = lines[index - 1]?.trim() ?? "";
+    if (/^y\s*:/i.test(trimmedLine) && (/^pergi ke x\s*:/i.test(previousLine) || /^x\s*:/i.test(previousLine))) return null;
+    const nextLine = lines[index + 1]?.trim() ?? "";
+    const trimmed = (/^pergi ke x\s*:/i.test(trimmedLine) || /^x\s*:/i.test(trimmedLine)) && /^y\s*:/i.test(nextLine)
+      ? `${trimmedLine} ${nextLine}`
+      : trimmedLine;
     if (!trimmed || /^akhir$/i.test(trimmed)) return null;
     const indent = Math.min(Math.floor((raw.length - raw.trimStart().length) / 2), 5);
 
@@ -71,12 +92,16 @@ function ScratchBlockPreview({ code }: { code: string }) {
 
     const lower = trimmed.toLowerCase();
     const kind =
-      /^(ketika |when |upon )/.test(lower) ? "event" :
-      /^(gerak |move |putar |turn |pergi ke |go to |meluncur |glide |ubah x |ubah y |set x |set y )/.test(lower) ? "motion" :
-      /^(katakan |say |pikirkan |think |ubah kostum |switch costume|ganti kostum|show |hide )/.test(lower) ? "looks" :
-      /^(ulangi |repeat |selamanya|forever|jika |if |tunggu |wait |kalau tidak|else|stop )/.test(lower) ? "control" :
-      /^(gabungkan |join |acak |pick random|pilih acak|lebih besar|lebih kecil|sama dengan|and |or |not )/.test(lower) ? "operator" :
-      /^(ubah |set |tambah |change |setel|make a variable|delete a variable)/.test(lower) ? "variable" :
+      /^(ketika |when |upon |broadcast |siarkan |kirim pesan |saat menerima |when i receive )/.test(lower) ? "event" :
+      /^(gerak |move |putar |turn |pergi ke |go to |meluncur |glide |ubah x |ubah y |set x |set y |point in direction|arahkan ke |bounce on edge|jika di tepi|atur x ke |atur y ke |x\s*:)/.test(lower) ? "motion" :
+      /^(katakan |say |pikirkan |think |ubah kostum |switch costume|ganti kostum|show\b|hide\b|next costume|kostum berikutnya|switch backdrop|ganti latar|tampilkan|sembunyikan|change .* effect|ubah efek|clear graphic effects|hapus efek grafis|change size|set size)/.test(lower) ? "looks" :
+      /^(start sound|play sound|stop all sounds|mainkan suara|mulai suara|hentikan semua suara|change volume|set volume)/.test(lower) ? "sound" :
+      /^(ulangi |repeat |selamanya|forever|jika\b|if\b|tunggu |wait |kalau tidak|else\b|stop |buat clone|create clone|delete this clone|hapus clone|buat salinan dari|buat klon dari|hapus salinan ini|hapus klon ini|wait until|tunggu sampai)/.test(lower) ? "control" :
+      /^(ask |tanya |answer\b|jawaban\b|touching\b|menyentuh\b|key \[|tombol \[|mouse x|mouse y|mouse down|distance to|jarak ke|timer\b|reset timer)/.test(lower) ? "sensing" :
+      /^\(*\s*(gabungkan |join |acak |pick random|pilih acak|lebih besar|lebih kecil|sama dengan|and |or |not |\+|\-|\*|\/)/.test(lower) ? "operator" :
+      /^(ubah \[|set \[|tambah \[|change \[|setel \[|atur \[|make a variable|delete a variable|set \w+ to |change \w+ by |atur \w+ ke |tambahkan?\s+\[|hapus (?:semua )?(?:dari|item)|hapus \(|ganti item|sisipkan .* ke |insert .* into |delete .* of |replace item)/.test(lower) ? "variable" :
+      /^(pen up|pen down|stamp\b|erase all|set pen |atur pena|cap sprite|hapus semua gambar pena)/.test(lower) ? "pen" :
+      /^(definisi |define |blok kustom |my block )/.test(lower) ? "custom" :
       null;
 
     // Unknown prose is never styled as a Scratch block.
@@ -88,7 +113,7 @@ function ScratchBlockPreview({ code }: { code: string }) {
     }
 
     return <div className={`scratch-block-row scratch-block--${kind}`} key={index} style={{ marginLeft: `${indent * 14}px` }}>
-      <span>{trimmed}</span>
+      <span>{renderScratchBlockText(trimmed)}</span>
     </div>;
   });
   return <div className="scratch-block-preview" aria-label="Susunan blok Scratch">
@@ -620,7 +645,7 @@ export default function LessonWorkspace({
                   <span aria-hidden="true">📋</span> Salin kode
                 </button>
               </div>
-              {topic.order_index === 0 ? <ScratchBlockPreview code={codeText} /> : <pre><code>{codeText}</code></pre>}
+              {[29, 32, 34].includes(topic.module_id) ? <ScratchBlockPreview code={codeText} /> : <pre><code>{codeText}</code></pre>}
             </div>
           )}
           {nodeKind === "challenge" && (

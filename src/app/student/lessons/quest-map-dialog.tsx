@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import type { StudentEnrolledModule, EnrolledModuleTopic } from "@/lib/student/enrolled-modules";
 import type { StudentQuestNode } from "@/lib/lesson-engine/quest-map";
-import { SCRATCH_BEGINNER_MODULE_ID, SCRATCH_BEGINNER_TOTAL_TOPICS } from "@/lib/constants/curriculum";
 import { StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
 
 const labels: Record<EnrolledModuleTopic["state"], string> = {
@@ -94,7 +93,6 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
   const activeModule = modules.find((module) => module.status === "active") ?? null;
   const [selectedId, setSelectedId] = useState("");
   const selected = modules.find((module) => module.id === selectedId) ?? activeModule ?? modules[0] ?? null;
-  const isScratchBeginner = Number(selected?.id) === SCRATCH_BEGINNER_MODULE_ID;
   const topics: Array<EnrolledModuleTopic | StudentQuestNode> =
     selected?.id === activeModule?.id && questNodes.length ? questNodes : selected?.topics ?? [];
   const nextTopic = topics.find((topic) => topic.state === "in_progress") ?? topics.find((topic) => topic.state === "available");
@@ -102,21 +100,16 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
 
   return (
     <section className="quest-map-panel quest-map-card-layout quest-map-panel-adventure" aria-labelledby="quest-map-panel-title">
-      <div className="quest-map-panel-top">
-        <div>
-          <p className="mpin-eyebrow">PETUALANGANMU DIMULAI DI SINI</p>
-          <h2 id="quest-map-panel-title">Pilih Misi</h2>
-          <p>Selesaikan satu misi, lalu lanjutkan ke petualangan berikutnya. Kamu pasti bisa!</p>
-        </div>
-        {modules.length > 1 ? (
+      {modules.length > 1 ? (
+        <div className="quest-map-panel-top">
           <label className="quest-map-module-picker" htmlFor="quest-map-module-select">
             Pilih petualangan
             <select id="quest-map-module-select" value={selected?.id ?? ""} onChange={(event) => setSelectedId(event.target.value)}>
               {modules.map((module) => <option key={module.id} value={module.id}>{module.title}{module.status === "paused" ? " · Dijeda" : ""}</option>)}
             </select>
           </label>
-        ) : null}
-      </div>
+        </div>
+      ) : null}
 
       {selected ? (
         <div className="quest-adventure-progress" aria-label={`Progres ${selected.title}: ${selected.completedCount} dari ${selected.totalTopics} misi selesai`}>
@@ -174,7 +167,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
                 </div>
               ))}
             </div>
-            {isScratchBeginner ? (
+            {selected?.id === activeModule?.id ? (
               <div className={`quest-final-boss-card ${finalBossUnlocked && selected?.status === "active" ? "is-unlocked" : "is-locked"}`}>
                 <span aria-hidden="true">
                   {finalBossUnlocked && selected?.status === "active" ? (
@@ -192,7 +185,7 @@ export default function QuestMapPanel({ modules, questNodes, finalBossUnlocked }
                 </span>
                 <div>
                   <strong>Final Boss</strong>
-                  <small>{finalBossUnlocked && selected?.status === "active" ? "Keren! Tantangan terakhir sudah terbuka." : `Selesaikan semua ${SCRATCH_BEGINNER_TOTAL_TOPICS} misi untuk membuka tantangan terakhir.`}</small>
+                  <small>{finalBossUnlocked && selected?.status === "active" ? "Keren! Tantangan terakhir sudah terbuka." : `Selesaikan semua ${selected?.totalTopics ?? topics.length} misi untuk membuka tantangan terakhir.`}</small>
                 </div>
                 {finalBossUnlocked && selected?.status === "active" ? <Link href="/student/lessons/final-boss">Hadapi tantangan <span aria-hidden="true">→</span></Link> : null}
               </div>

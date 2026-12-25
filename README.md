@@ -1,5 +1,8 @@
 # Bits2Bytes v6 — Project Authority
 
+
+Scratch Beginner (module 29), Scratch Intermediate (module 32), and Scratch Advance (module 34) code examples use Scratch-category colors. Supported categories include Event, Motion, Looks, Sound, Control, Sensing, Operator, Variable/List, Pen, and My Blocks. Nested sensing, operator, and List reporters retain their own category color; a `pergi ke x: ...` command followed by `y: ...` stays one unwrapped Motion block. Sprite labels and explanatory context remain plain text; copied source code is unchanged. Non-Scratch modules keep their existing code presentation.
+
 > **Current curriculum authority:** [docs/CURRICULUM_AUTHORITY.md](docs/CURRICULUM_AUTHORITY.md). The only active curriculum is **Scratch Beginner — 16 Topik** (Supabase module ID 29), with exactly 16 topics / 16 learning meetings. Do not use the obsolete 12-meeting JSON or old curriculum drafts.
 
 ## Project and infrastructure
@@ -19,7 +22,7 @@
 - Each topic has one formative **Cek Pemahaman** multiple-choice question with exactly two options (A/B); it is unscored and separate from the formal Quiz.
 - Verified database state: 16 published topics, 12 learning nodes per topic, 5 formal quiz questions per topic (80 total), and a 20-question Final Boss.
 - Runtime curriculum data lives in Supabase module 29. Preserve its IDs, order, mappings, content, quizzes, assessment, and progress unless the owner approves a specific change.
-- Scratch Intermediate and Scratch Advance are not active and must not be generated or imported yet.
+- Admin → Materi & Proyek lists Scratch Beginner (module 29) and the owner-approved Scratch Intermediate content (module 32) for editing. This admin visibility does not create student assignments or change student progress. Scratch Advance remains deferred.
 - Old curriculum drafts and the obsolete `scratch-beginner-12-pertemuan.json` are not sources of truth.
 
 ## Formal Quiz consistency and versioning
@@ -304,7 +307,104 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Syntax highlighting colors command words across the full line, including modifiers after bracketed or parenthesized inputs. Input values remain neutral.
 - The editor-only closing marker "akhir" is omitted from the student-facing code preview to avoid confusion; line breaks and copied source remain unchanged.
 
-## 2026-12-23 — Scratch block visual pilot (Topic 1)
-- Scratch Beginner Topic 1 (`order_index = 0`, runtime topic ID 146) uses lightweight HTML/CSS Scratch-style visual blocks for lesson code examples. Other topics retain the existing plain-text code display.
-- This is a presentation-only pilot: source text and the existing copy action remain unchanged; no drag-and-drop, interpreter, dependency, API, database, or curriculum-content changes.
-- Evaluate the Preview appearance and mobile fit before considering any expansion to Topics 2–16.
+## 2026-12-24 — Scratch block visuals across Scratch Beginner
+- Student Lesson Workspace now renders every code example in active Scratch Beginner module 29 (all 16 topics) with the shared lightweight HTML/CSS Scratch-style visual block preview, including lesson, practice, code, and challenge nodes that expose a code example.
+- Sprite/Objek/Karakter/Latar labels and explanatory prose remain plain context text rather than executable blocks. Recognized Scratch commands use semantic block colors; unknown lines stay readable as neutral context.
+- The original source string and existing copy action remain unchanged. Non-module-29 workspaces retain plain-text code rendering. No drag-and-drop editor, interpreter, dependency, curriculum content, API, database, or student progress change.
+
+
+## 2026-12-24 — Scratch Advance preparation for SMP
+
+- Preparation approved for Scratch Advance, targeted at SMP students.
+- Blueprint: [docs/SCRATCH_ADVANCE_16_TOPIC_BLUEPRINT.md](docs/SCRATCH_ADVANCE_16_TOPIC_BLUEPRINT.md).
+- Use the complete Module 29 system unchanged: 16 topics/meetings; 12 learning nodes/topic; same four-field Project Brief; one main project and one optional bonus; one A/B Cek Pemahaman; one Refleksi after Cek with the same three prompts; five formal Quiz questions/topic with four options and balanced A/B/C/D keys across 80 questions; 20-question Final Boss with five keys per option.
+- This is editorial preparation only. No runtime module/topic IDs, Supabase rows, assignments, enrollments, progress, schedules, certificates, or Production changes.
+
+
+## 2026-12-24 — Scratch Advance authoring progress
+
+- Authored Batch 1 (topics 1–4): `docs/SCRATCH_ADVANCE_BATCH_01_TOPICS_01-04.md`.
+- Progress: 48/192 learning nodes (25%); 4/16 briefs, projects, bonus missions, A/B checks, and reflections; 20/80 formal Quiz questions.
+- Quiz correct-answer distribution in this batch: A=5, B=5, C=5, D=5.
+- Final Boss remains pending until all 16 topics are authored. Scratch Editor verification remains pending.
+- Editorial draft only; no database/runtime/enrollment/student-progress changes.
+
+
+## 2026-12-24 — Scratch Advance authoring progress (Batch 2)
+
+- Authored Batch 2 (topics 5–8): [docs/SCRATCH_ADVANCE_BATCH_02_TOPICS_05-08.md](docs/SCRATCH_ADVANCE_BATCH_02_TOPICS_05-08.md).
+- Cumulative progress: 96/192 learning nodes (50%); 8/16 Project Briefs, main projects, bonus missions, A/B checks, and Reflections; 40/80 formal Quiz questions.
+- Cumulative Quiz key distribution across Batches 1–2: A=10, B=10, C=10, D=10.
+- Final Boss remains pending until all 16 topics are authored. Scratch Editor verification and full technical audit remain pending.
+- Editorial draft only; no database/runtime/enrollment/student-progress changes.
+
+
+## 2026-12-24 — Scratch Advance authoring progress (Batch 3)
+
+- Authored Batch 3 (topics 9–12): [docs/SCRATCH_ADVANCE_BATCH_03_TOPICS_09-12.md](docs/SCRATCH_ADVANCE_BATCH_03_TOPICS_09-12.md).
+- Cumulative progress: 144/192 learning nodes (75%); 12/16 Project Briefs, main projects, bonus missions, A/B checks, and Reflections; 60/80 formal Quiz questions.
+- Cumulative Quiz key distribution across Batches 1–3: A=15, B=15, C=15, D=15.
+- Final Boss remains pending until all 16 topics are authored. Scratch Editor verification and full technical audit remain pending.
+- Editorial draft only; no database/runtime/enrollment/student-progress changes.
+
+## Scratch Advance — Status Persiapan Kurikulum (24 Desember 2026)
+- Seluruh 16 topik telah disusun dalam empat batch dokumentasi: 192/192 learning nodes; 16/16 Project Brief empat field, proyek utama, Misi Bonus, Cek Pemahaman, dan Refleksi; 80/80 Quiz Formal.
+- Final Boss telah disusun: 20/20 soal dengan empat opsi; distribusi kunci terverifikasi A=5, B=5, C=5, D=5.
+- Audit struktur lintas empat batch: 16 topik; 12 learning nodes/topik; lima Quiz Formal/topik; Refleksi memakai tiga prompt standar dan ditempatkan setelah Cek Pemahaman; kunci Quiz Formal seimbang A=20, B=20, C=20, D=20. Judul topik diselaraskan dengan blueprint.
+- Belum dilakukan validasi eksekusi proyek di Scratch Editor. Audit editorial/akurasi teknis lanjutan masih diperlukan sebelum materi dinyatakan final.
+- Status hanya persiapan dokumentasi pada branch preview; belum diaktifkan di website, database, enrollment, assignment, atau progres siswa. Tidak ada perubahan Supabase/Production.
+
+## 2026-12-24 — Scratch Advance audit (tahap editorial 1)
+- Audit menemukan Batch 2–4 semula memiliki dua soal Cek Pemahaman per topik; sudah diselaraskan menjadi tepat satu soal A/B per topik dengan umpan balik. Standar Modul 29 dipertahankan.
+- Pembahasan Quiz Formal sudah tersedia pada Batch 1 dan ditambahkan pada Batch 4 (20 soal). Pembahasan Final Boss ditambahkan untuk 20 soal.
+- Temuan yang masih harus dituntaskan: 40 Quiz Formal pada Batch 2–3 belum memiliki pembahasan; 12 Project Brief pada Batch 1–3 memiliki `referenceUrl` kosong; audit isi/akurasi teknis seluruh proyek dan validasi Scratch Editor belum selesai.
+- Audit struktur dasar tetap: 16 topik, 192 nodes, 80 Quiz Formal, Final Boss 20 soal; kunci formal dan Final Boss seimbang.
+- Status dokumentasi branch preview saja; tidak ada perubahan website/runtime, database, Supabase, atau Production.
+
+## 2026-12-24 — Scratch Advance audit (tahap editorial 2)
+- Pembahasan Quiz Formal Batch 2 dan 3 telah ditambahkan: 40/40. Kini seluruh 80 Quiz Formal pada empat batch memiliki pembahasan.
+- Ringkasan kunci per topik Batch 3 yang tidak cocok dengan jawaban aktual telah diperbaiki; hasil verifikasi ulang: 20 soal, empat opsi/soal, 20 pembahasan, distribusi A/B/C/D = 5/5/5/5.
+- Audit teknis memperjelas bahwa blok acak bawaan Scratch tidak menyediakan seed; hasil peta perlu disimpan atau memakai generator pseudo-acak sendiri bila seed diperlukan.
+- Topik 9 ditegaskan sebagai sistem keputusan berbasis aturan/utility, bukan model machine learning. Topik 12 diperjelas sebagai berbagi skor/permainan bergiliran, bukan sinkronisasi game real-time; Cloud Variables hanya numerik, data interaksi dapat terlihat, dan akses bergantung status akun.
+- Masih perlu audit rinci isi/proyek Batch 1 dan Batch 4, validasi langsung di Scratch Editor, serta peninjauan 12 `referenceUrl` kosong pada Batch 1–3. Tidak ada perubahan runtime, database, Supabase, atau Production.
+
+## 2026-12-24 — Scratch Advance audit (tahap editorial 3)
+- Audit ulang seluruh Quiz Formal menemukan 20 pembahasan Batch 4 semula tertukar konteks antar-soal; seluruhnya telah ditulis ulang sesuai pertanyaan masing-masing.
+- Verifikasi kumulatif: 16 topik; 192 learning nodes; 16 Cek Pemahaman dengan dua opsi dan feedback; 16 Refleksi dengan tiga prompt baku; 80 Quiz Formal, masing-masing lima soal dan empat opsi; 80 pembahasan; distribusi kunci formal A/B/C/D = 20/20/20/20.
+- Final Boss diverifikasi: 20 soal, 80 opsi, 20 pembahasan, distribusi kunci 5/5/5/5; tabel kunci cocok dengan kunci pada setiap soal.
+- Batch 1–3 masih memiliki 12 `referenceUrl` kosong. Field tetap ada; jangan mengisi dengan tautan acak. Perlu diputuskan apakah rujukan eksternal yang benar-benar relevan dibutuhkan.
+- Review isi Batch 1 dan Batch 4 dilakukan; validasi langsung seluruh proyek di Scratch Editor masih belum dilakukan. Materi tetap draft dokumentasi pada preview, bukan modul live.
+
+
+## 2026-12-24 — Scratch Advance audit teknis proyek (pass 4)
+- Batch 1: operasi Undo pada stack diperjelas agar bukan sekadar menampilkan aksi terakhir; proyek harus menyimpan data aksi yang cukup dan menjalankan kebalikan aksi untuk memulihkan keadaan.
+- Batch 2: prosedur fraktal diperjelas memakai parameter per pemanggilan; rumus indeks grid 10 kolom ditegaskan; BFS kini menentukan isi antrean, waktu penandaan visited, penyimpanan parent, dan pembalikan urutan rekonstruksi; variabel gerak clone harus diinisialisasi pada skrip clone.
+- Batch 3: antrean event Scratch ditegaskan sebagai implementasi List FIFO buatan sendiri (tambah di akhir, ambil/hapus item pertama, tangani kosong, satu pengendali memiliki antrean).
+- Verifikasi ini adalah audit dokumen dan konsistensi algoritma, bukan eksekusi proyek di Scratch Editor. Pengujian runtime tetap pending; `referenceUrl` kosong Batch 1–3 juga belum diputuskan.
+- Perubahan hanya dokumentasi pada branch `preview`; tidak ada perubahan runtime, database, Supabase, enrollment, assignment, atau Production.
+
+
+## 2026-12-24 — Scratch Advance audit integrasi proyek (pass 5)
+- Batch 1 diperjelas: List kosong ditangani sebelum pembacaan item; State machine memakai satu pengendali, satu transisi per putaran, serta pelepasan tombol untuk mencegah input tertahan; Undo dibatasi pada operasi Tambah/Proses dengan aksi kebalikan yang konkret; Bubble Sort memakai batas putaran dan penanda pertukaran.
+- Batch 4 diperjelas: Scratch tidak memiliki profiler performa atau framework unit-test bawaan; pengukuran dilakukan dengan timer/penghitung proyek dan test case manual yang dapat diulang. Catatan aksesibilitas dibatasi pada fitur yang dapat dibangun dan diuji di dalam proyek, tanpa klaim dukungan universal screen reader/platform.
+- Rujukan Scratch Foundation diperiksa untuk custom blocks, parameter, broadcast, list, dan clone independence. Ini menguatkan kelayakan konsep di level fitur, bukan membuktikan setiap proyek berjalan.
+- Struktur kurikulum tidak diubah: 16 topik dan 192 node tetap utuh. Validasi langsung di Scratch Editor untuk seluruh proyek masih pending; 12 referenceUrl Batch 1–3 masih kosong dan perlu keputusan kurasi.
+- Dokumentasi saja pada branch preview; tidak ada perubahan runtime, database, Supabase, assignment/enrollment, atau Production.
+
+
+## 2026-12-24 — Scratch Advance audit integrasi proyek (pass 6)
+- Audit lintas proyek memperjelas: generator grid Topik 6 menyisakan koridor valid sebelum randomisasi (agar tidak bergantung pada BFS yang baru diajarkan di Topik 7); utility AI menyaring aksi yang tidak valid, menormalkan faktor, dan menetapkan pemecah seri; dashboard memakai dua List sejajar dan menangani data kosong; antrean event menyimpan nama/payload dalam dua List sejajar; Cloud Variables dibatasi pada angka dan update tidak dikirim setiap frame.
+- Batch 4 diperjelas dengan pengukuran performa berulang pada skenario setara dan kepemilikan variabel skor/status oleh satu pengendali.
+- Pemeriksaan dokumen menghitung 4 topik per batch, 4 bagian Quiz per batch, 20 pembahasan per batch, serta 20 pembahasan Final Boss. Ini verifikasi struktur dokumen, bukan bukti semua skrip berjalan.
+- Catatan historis pada bagian sebelumnya yang menyebut 40 Quiz Batch 2–3 belum memiliki pembahasan sudah tidak mencerminkan isi terkini: kedua batch kini masing-masing memuat 20 pembahasan.
+- Tetap pending: uji langsung proyek di Scratch Editor 3.0, kurasi 12 `referenceUrl` kosong Batch 1–3, serta pengujian dengan siswa SMP. Tidak ada perubahan runtime, database, Supabase, enrollment, assignment, atau Production.
+- Perubahan dokumentasi saja pada branch `preview`.
+
+
+## 2026-12-24 — Scratch Advance Admin integration preparation
+- Admin → Materi & Proyek now includes a module row whose title starts with `Scratch Advance`, while retaining the existing Beginner (29) and Intermediate (32) modules. The section appears only when the corresponding module row exists.
+- Admin → Edit Data Siswa already reads active modules dynamically and keeps enrollment explicit through the existing `Daftarkan & Aktifkan` action. Student Workspace remains enrollment-driven through `student_modules`; this change adds no automatic assignment.
+- Preview and Production share one Supabase database. No database rows, migrations, enrollments, assignments, student progress, Auth, or Production settings were changed. Consequently, Scratch Advance is not yet visible until its curriculum records are added through a separately approved operation.
+- Scratch Editor execution and runtime curriculum validation remain pending.
+
+- The shared Quest Map and Final Boss flow now resolve the assessment by the currently active enrolled module, verify that module's own assessment exists before unlocking, and save attempts against that assessment ID. This is code preparation only; no module assessment rows were created.

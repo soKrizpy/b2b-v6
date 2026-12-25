@@ -8335,10 +8335,10 @@ html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .le
 
 
 
-/* Scratch-style visual blocks — pilot limited to Scratch Beginner topic 1. */
+/* Scratch-style visual blocks for all Scratch Beginner topics. */
 .scratch-block-preview { display:flex; flex-direction:column; align-items:flex-start; gap:5px; max-width:100%; padding:16px; overflow-x:auto; background:var(--v6-color-surface-muted, #F4F6FA); border-radius:0 0 14px 14px; }
 .scratch-block-label { margin:4px 0 5px; padding:5px 10px; border:1px solid var(--v6-color-border, #CBD5E1); border-radius:7px; background:var(--v6-color-surface, #fff); color:var(--v6-color-text, #243247); font-size:12px; font-weight:800; letter-spacing:.02em; }
-.scratch-block-row { position:relative; display:inline-flex; align-items:center; width:max-content; max-width:calc(100% - 4px); min-height:38px; padding:8px 13px; border:1px solid rgba(0,0,0,.12); border-radius:8px 12px 12px 12px; color:#fff; font-size:13px; font-weight:750; line-height:1.45; white-space:pre; box-shadow:0 2px 0 rgba(0,0,0,.13); }
+.scratch-block-row { position:relative; display:inline-flex; flex:0 0 auto; align-items:center; width:max-content; max-width:none; min-height:38px; padding:8px 13px; border:1px solid rgba(0,0,0,.12); border-radius:8px 12px 12px 12px; color:#fff; font-size:13px; font-weight:750; line-height:1.45; white-space:pre; overflow-wrap:normal; word-break:normal; box-shadow:0 2px 0 rgba(0,0,0,.13); }
 .scratch-block-row::before { content:""; position:absolute; top:-4px; left:15px; width:18px; height:7px; border-radius:0 0 7px 7px; background:inherit; }
 .scratch-block--event { background:#FFBF00; color:#342500; }
 .scratch-block--motion { background:#4C97FF; }
@@ -8346,5 +8346,12 @@ html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .le
 .scratch-block--control { background:#FFAB19; color:#392400; border-radius:8px 12px 16px 16px; }
 .scratch-block--operator { background:#59C059; color:#123B12; }
 .scratch-block--variable { background:#FF8C1A; color:#3D2100; }
+.scratch-block--sound { background:#D65CD6; color:#3B123B; }
+.scratch-block--sensing { background:#4CBFE6; color:#123747; }
+.scratch-block--pen { background:#0FBD8C; color:#073D2D; }
+.scratch-block--custom { background:#FF6680; color:#4A1020; }
+.scratch-block-reporter--sensing { border-color:rgba(18,55,71,.25); background:#4CBFE6; color:#123747; }
+.scratch-block-reporter--variable { border-color:rgba(61,33,0,.24); background:#FF8C1A; color:#3D2100; }
 .scratch-block--other { background:#64748B; }
+.scratch-block-reporter { display:inline-flex; align-items:center; margin:0 2px; padding:2px 7px; border:1px solid rgba(18,59,18,.24); border-radius:999px; background:#59C059; color:#123B12; font-weight:800; white-space:pre; vertical-align:middle; }
 @media(max-width:640px) { .scratch-block-preview { padding:12px; } .scratch-block-row { min-height:36px; padding:7px 10px; font-size:12px; } }

@@ -53,7 +53,7 @@ describe("getStudentFinalBoss", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     mocks.queries.length = 0;
-    mocks.getStudentQuestMap.mockResolvedValue({ activeModule: true, finalBossUnlocked: true });
+    mocks.getStudentQuestMap.mockResolvedValue({ activeModule: true, finalBossUnlocked: true, finalBossAssessmentId: 2, module: { id: 29, title: "Scratch Beginner" } });
     mocks.createSupabaseAdminClient.mockReturnValue({ from: mocks.from });
     mocks.from.mockImplementation((table: string) => query(table));
   });
@@ -79,7 +79,7 @@ describe("getStudentFinalBoss", () => {
     })]);
     expect(mocks.getStudentQuestMap).toHaveBeenCalledWith("student-a");
     expect(mocks.queries.find((entry) => entry.table === "module_assessments")?.calls).toContainEqual([
-      "eq", "module_id", 29,
+      "eq", "id", 2,
     ]);
     expect(mocks.queries.find((entry) => entry.table === "module_assessment_attempts")?.calls).toEqual(expect.arrayContaining([
       ["eq", "student_id", "student-a"],
@@ -100,7 +100,7 @@ describe("getStudentFinalBoss", () => {
     });
 
     await expect(getStudentFinalBoss("student-a")).rejects.toThrow(
-      "The Scratch Forest Final Boss must contain exactly 20 questions.",
+      "The module Final Boss must contain exactly 20 questions.",
     );
   });
 });

@@ -1,5 +1,7 @@
 /** The selected beginner Scratch curriculum (database module 29). */
 export const SCRATCH_BEGINNER_MODULE_ID = 29;
+/** Admin-editable Scratch Intermediate curriculum; not assigned to students by this change. */
+export const SCRATCH_INTERMEDIATE_MODULE_ID = 32;
 export const SCRATCH_BEGINNER_ASSESSMENT_ID = 2;
 export const SCRATCH_BEGINNER_TOTAL_TOPICS = 16;
 

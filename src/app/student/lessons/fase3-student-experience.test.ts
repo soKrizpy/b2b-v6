@@ -444,16 +444,16 @@ describe("Fase 3 student learning flow", () => {
     expect(html.match(/aria-label="Refleksi siswa"/g) ?? []).toHaveLength(1);
   });
 
-  it("renders Scratch-style blocks only for Scratch Beginner topic 1", () => {
-    const renderTopic = (orderIndex: number) => renderToStaticMarkup(createElement(LessonWorkspace, {
+  it("renders Scratch-style blocks for Beginner and Intermediate topics while keeping non-Scratch modules unchanged", () => {
+    const renderTopic = (orderIndex: number, moduleId = 29) => renderToStaticMarkup(createElement(LessonWorkspace, {
       topic: {
-        id: orderIndex === 0 ? 146 : 147,
-        module_id: 29,
-        module_title: "Scratch Beginner",
-        title: orderIndex === 0 ? "Mengenal Scratch" : "Topik berikutnya",
+        id: 146 + orderIndex,
+        module_id: moduleId,
+        module_title: moduleId === 29 ? "Scratch Beginner" : "Other Module",
+        title: orderIndex === 0 ? "Mengenal Scratch" : `Topik ${orderIndex + 1}`,
         description: null,
         order_index: orderIndex,
-        engine_topic_id: orderIndex === 0 ? "scratch-foundation-01" : "scratch-foundation-02",
+        engine_topic_id: `scratch-foundation-${String(orderIndex + 1).padStart(2, "0")}`,
       },
       content: {
         learningPath: [
@@ -466,17 +466,142 @@ describe("Fase 3 student learning flow", () => {
       submission: null, projectHistory: [], quizUnlocked: false,
     }));
 
-    const topicOne = renderTopic(0);
-    expect(topicOne).toContain("scratch-block-preview");
-    expect(topicOne).toContain("scratch-block--event");
-    expect(topicOne).toContain("scratch-block--motion");
-    expect(topicOne).toContain("scratch-block--looks");
-    expect(topicOne).toContain("scratch-block-label");
-    expect(topicOne).not.toContain("<pre>");
+    for (const orderIndex of [0, 1, 7, 15]) {
+      const html = renderTopic(orderIndex);
+      expect(html, `Scratch Beginner topic ${orderIndex + 1}`).toContain("scratch-block-preview");
+      expect(html).toContain("scratch-block--event");
+      expect(html).toContain("scratch-block--motion");
+      expect(html).toContain("scratch-block--looks");
+      expect(html).toContain("scratch-block-label");
+      expect(html).not.toContain("<pre>");
+    }
 
-    const topicTwo = renderTopic(1);
-    expect(topicTwo).toContain("<pre>");
-    expect(topicTwo).not.toContain("scratch-block-preview");
+    const otherModule = renderTopic(0, 30);
+    expect(otherModule).toContain("<pre>");
+    expect(otherModule).not.toContain("scratch-block-preview");
+  });
+
+
+
+  it("colors Scratch Intermediate List blocks, List reporters, and custom blocks", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 198, module_id: 32, module_title: "Scratch Intermediate", title: "Mengenal List dan Kumpulan Data", description: null, order_index: 0, engine_topic_id: "scratch-intermediate-01" },
+      content: {
+        learningPath: [{
+          id: "intermediate-list", type: "code", title: "Contoh Pengelola List",
+          content: "Simpan pasangan nama dan kategori hewan.",
+          code: "Sprite Pengelola:\\nketika bendera hijau diklik\\natur [Indeks Pilihan] ke (1)\\ntambahkan [Kucing] ke [Koleksi Hewan]\\nsay (item (Indeks Pilihan) dari [Koleksi Hewan])\\nganti item (Indeks Pilihan) dari [Koleksi Hewan] dengan (Nama Hewan Baru)\\nhapus (Indeks Pilihan) dari [Koleksi Hewan]\\nDefinisi [Periksa Jawaban]\\njika <(Jawaban Pemain) = (item (Nomor Soal) dari [Kunci Jawaban])> maka\\n  ubah [Skor] sebesar (1)\\nend",
+        }],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain("scratch-block--variable");
+    expect(html).toContain("scratch-block-reporter--variable");
+    expect(html).toContain("scratch-block--custom");
+    expect(html).toContain("scratch-block--control");
+    expect(html).toContain("scratch-block--event");
+    expect(html).toContain("scratch-block-label");
+    expect(html).not.toContain("<pre>");
+  });
+
+  it("renders Scratch Advance code with the same colored block system", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 230, module_id: 34, module_title: "Scratch Advance", title: "State Machine dan Arsitektur Perilaku", description: null, order_index: 0, engine_topic_id: "scratch-advance-01" },
+      content: {
+        learningPath: [{
+          id: "advance-state-machine", type: "code", title: "Pengendali State",
+          content: "Gunakan satu variabel State untuk mengatur perilaku agen.",
+          code: "Sprite Pengendali:\nketika bendera hijau diklik\natur [State] ke [Idle]\nselamanya\n  jika <(State) = [Explore]> maka\n    siarkan [Mulai Jelajah]\n  end\n(lebih besar (Skor) (5))\nDefinisi [Pindah State]"},
+        ],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain("scratch-block-preview");
+    expect(html).toContain("scratch-block--event");
+    expect(html).toContain("scratch-block--variable");
+    expect(html).toContain("scratch-block--control");
+    expect(html).toContain("scratch-block--operator");
+    expect(html).toContain("scratch-block--custom");
+    expect(html).toContain("scratch-block-label");
+    expect(html).not.toContain("<pre>");
+  });
+
+  it("renders a standalone x/y coordinate pair as one colored Motion block", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 153, module_id: 29, module_title: "Scratch Beginner", title: "Operator, Perbandingan, dan Angka Acak", description: null, order_index: 7, engine_topic_id: "scratch-foundation-08" },
+      content: {
+        learningPath: [{
+          id: "safe-position", type: "lesson", title: "Batas Posisi Aman",
+          content: "Gunakan batas posisi berikut.",
+          code: "Batas posisi yang aman:\nx: (pilih acak (-200) sampai (200))\ny: (pilih acak (-150) sampai (150))",
+        }],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html.match(/scratch-block--motion/g) ?? []).toHaveLength(1);
+    expect(html).toContain("scratch-block-reporter");
+    expect(html).toContain("x:");
+    expect(html).toContain("y:");
+    expect(html).not.toContain(">y: (pilih acak");
+  });
+
+  it("renders random reporters as green inline blocks and combines x/y coordinates in one Motion block", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 153, module_id: 29, module_title: "Scratch Beginner", title: "Operator, Perbandingan, dan Angka Acak", description: null, order_index: 7, engine_topic_id: "scratch-foundation-08" },
+      content: {
+        learningPath: [{
+          id: "random-position", type: "lesson", title: "Pilih Acak",
+          content: "Atur posisi Bintang secara acak.",
+          code: "Sprite Bintang:\\n(pilih acak (1) sampai (10))\\npergi ke x: (pilih acak (-200) sampai (200))\\ny: (pilih acak (-150) sampai (150))",
+        }],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+
+    expect(html).toContain("scratch-block-reporter");
+    expect(html).toContain("scratch-block--operator");
+    expect(html).toContain(">(pilih acak (1) sampai (10))</span>");
+    expect(html).toContain(">(pilih acak (-200) sampai (200))</span>");
+    expect(html).toContain(">(pilih acak (-150) sampai (150))</span>");
+    expect(html).toContain("pergi ke x:");
+    expect(html).toContain("y:");
+    expect(html.match(/scratch-block--motion/g) ?? []).toHaveLength(1);
+    expect(html).not.toContain(">y: (pilih acak");
+  });
+
+  it("colors Scratch sensing, sound, control, looks, event, and variable blocks", () => {
+    const html = renderToStaticMarkup(createElement(LessonWorkspace, {
+      topic: { id: 153, module_id: 29, module_title: "Scratch Beginner", title: "Efek Suara dan Umpan Balik Game", description: null, order_index: 14, engine_topic_id: "scratch-foundation-15" },
+      content: {
+        learningPath: [{
+          id: "full-block-families", type: "practice", title: "Contoh Kode",
+          content: "Uji respons saat sprite menyentuh target.",
+          code: "when green flag clicked\\natur [Score] ke 0\\nforever\\n  if <touching [Target]?> then\\n    start sound [berhasil]\\n    change [color] effect by 25\\n    tunggu sampai <not <touching [Target]?>>\\n    change [Score] by 1\\n    siarkan [Mulai]\\n    sembunyikan\\n    pergi ke x: pilih acak (-200) sampai (200)\\n    y: pilih acak (-150) sampai (150)\\n  end",
+        }],
+        challenge: [], project: null, estimatedDurationMinutes: 45,
+      },
+      stages: [{ stage_key: "brief", status: "completed" }],
+      submission: null, projectHistory: [], quizUnlocked: false,
+    }));
+    for (const kind of ["event", "variable", "control", "sound", "looks"]) {
+      expect(html).toContain("scratch-block--" + kind);
+    }
+    expect(html).toContain("scratch-block-reporter--sensing");
+    expect(html).toContain("touching [Target]?");
+    expect(html).toContain("siarkan [Mulai]");
+    expect(html).toContain("scratch-block-reporter");
+    expect(html).toContain("pilih acak (-200) sampai (200)");
   });
 
   it("renders code examples for lesson and practice nodes, not only code-type nodes", () => {

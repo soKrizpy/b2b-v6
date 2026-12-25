@@ -1,9 +1,10 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const mocks = vi.hoisted(() => ({ getStudentEnrolledModules: vi.fn() }));
+const mocks = vi.hoisted(() => ({ getStudentEnrolledModules: vi.fn(), createSupabaseAdminClient: vi.fn() }));
 vi.mock("@/lib/student/enrolled-modules", () => ({
   getStudentEnrolledModules: mocks.getStudentEnrolledModules,
 }));
+vi.mock("@/lib/supabase/admin", () => ({ createSupabaseAdminClient: mocks.createSupabaseAdminClient }));
 import { getStudentQuestMap } from "./quest-map";
 
 const topics = Array.from({ length: 16 }, (_, index) => ({
@@ -16,7 +17,13 @@ const module29 = {
 };
 
 describe("getStudentQuestMap", () => {
-  beforeEach(() => { vi.clearAllMocks(); mocks.getStudentEnrolledModules.mockResolvedValue([module29]); });
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.getStudentEnrolledModules.mockResolvedValue([module29]);
+    mocks.createSupabaseAdminClient.mockReturnValue({ from: vi.fn(() => ({
+      select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: { id: 2 }, error: null }) }) }),
+    })) });
+  });
 
   it("requires a student identity", async () => {
     await expect(getStudentQuestMap(" ")).rejects.toThrow("Student identity is required.");
@@ -37,14 +44,19 @@ describe("getStudentQuestMap", () => {
   it("unlocks Final Boss after all sixteen Scratch Beginner topics are completed", async () => {
     const result = await getStudentQuestMap("student-a", 29);
     expect(result.finalBossUnlocked).toBe(true);
+    expect(result.finalBossAssessmentId).toBe(2);
   });
 
-  it("keeps Final Boss restricted to the selected Scratch Beginner module", async () => {
+  it("does not unlock Final Boss when the selected module has no assessment", async () => {
     mocks.getStudentEnrolledModules.mockResolvedValue([{
       ...module29, id: "11", title: "Begin to Scratch",
     }]);
+    mocks.createSupabaseAdminClient.mockReturnValue({ from: vi.fn(() => ({
+      select: () => ({ eq: () => ({ maybeSingle: async () => ({ data: null, error: null }) }) }),
+    })) });
     const result = await getStudentQuestMap("student-a", 11);
     expect(result.finalBossUnlocked).toBe(false);
+    expect(result.finalBossAssessmentId).toBe(null);
   });
 
   it("selects the first active enrollment when no module is specified", async () => {

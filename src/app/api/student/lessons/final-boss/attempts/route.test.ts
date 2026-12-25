@@ -18,7 +18,6 @@ vi.mock("@/lib/auth/require-admin", () => ({
 }));
 vi.mock("@/lib/lesson-engine/final-boss", () => ({
   getStudentFinalBoss: mocks.getStudentFinalBoss,
-  SCRATCH_BEGINNER_ASSESSMENT_ID: 2,
   FINAL_BOSS_QUESTION_COUNT: 20,
 }));
 vi.mock("@/lib/supabase/admin", () => ({ createSupabaseAdminClient: mocks.createSupabaseAdminClient }));
@@ -66,7 +65,7 @@ describe("POST Final Boss attempts", () => {
     vi.clearAllMocks();
     mocks.sameOrigin.mockReturnValue(true);
     mocks.requireStudent.mockResolvedValue({ user: { id: "student-a" } });
-    mocks.getStudentFinalBoss.mockResolvedValue({ unlocked: true, questions, attempts: emptyAttempts });
+    mocks.getStudentFinalBoss.mockResolvedValue({ unlocked: true, assessmentId: 2, questions, attempts: emptyAttempts });
   });
 
   it("rejects cross-origin requests before authentication", async () => {
@@ -99,7 +98,7 @@ describe("POST Final Boss attempts", () => {
 
   it("blocks a third attempt before reading or writing the answer key", async () => {
     mocks.getStudentFinalBoss.mockResolvedValue({
-      unlocked: true, questions, attempts: [{}, {}],
+      unlocked: true, assessmentId: 2, questions, attempts: [{}, {}],
     });
     const response = await POST(request());
     expect(response.status).toBe(409);
