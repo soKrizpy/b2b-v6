@@ -94,3 +94,11 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - Cumulative formal Quiz answer keys across Batches 1–2 are balanced A/B/C/D = 10/10/10/10.
 - Batch 1–2 are editorial drafts only. AI2 Companion/device validation remains pending, including numeric input, ListView behavior, and audio playback.
 - No runtime/database/Supabase rows, enrollments, assignments, student progress, Auth/MPIN, or Production changes.
+
+## 2026-12-25 — MIT App Inventor Beginner authoring progress (Batch 3)
+
+- Batch 3 topics 9–12 authored in [MIT_APP_INVENTOR_BEGINNER_BATCH_03_TOPICS_09-12.md](MIT_APP_INVENTOR_BEGINNER_BATCH_03_TOPICS_09-12.md).
+- Cumulative progress: 12/16 topics; 144/192 learning nodes (75%); 12/16 Project Briefs, main products, Bonus Missions, A/B checks, and Reflections; 60/80 formal Quiz questions.
+- Cumulative formal Quiz answer keys across Batches 1–3 are balanced A/B/C/D = 15/15/15/15.
+- AI2 Companion/device validation remains pending, including Canvas touch/drawing, Camera.AfterPicture path handling, TinyDB persistence, and ImageSprite collision/timer behavior.
+- No runtime/database/Supabase rows, enrollments, assignments, student progress, Auth/MPIN, or Production changes.
