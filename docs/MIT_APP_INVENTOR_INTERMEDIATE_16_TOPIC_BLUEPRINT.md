@@ -123,13 +123,13 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 | Batch 1 | Topik 1–4, 48 nodes, 4 brief/proyek/bonus/check/refleksi, 20 Quiz | Draft authored; actual answer markers balanced 5/5/5/5; key summary reconciled; technical audit pending |
 | Batch 2 | Topik 5–8, struktur sama | Draft authored; actual answer markers balanced 5/5/5/5 after correction; technical audit pending |
 | Batch 3 | Topik 9–12, struktur sama | Draft authored; actual answer markers balanced 5/5/5/5; technical audit pending |
-| Batch 4 | Topik 13–16, struktur sama | Belum dimulai |
+| Batch 4 | Topik 13–16, struktur sama | Draft authored; 48 nodes, 20 Quiz; actual keys 5/5/5/5; runtime pending |
 | Final Boss | 20 soal integratif, kunci seimbang | Belum dimulai |
 | Editorial audit | Usia SMP, alur, duplikasi Beginner, kejelasan bahasa | Belum dimulai |
 | Static technical audit | Kebenaran Blocks/komponen dan kelayakan proyek | Belum dimulai |
 | Runtime audit | Editor, AI2 Companion, Android, APK | Belum diuji |
 
-**Penting:** Blueprint dan Batch 1–3 adalah dokumen editorial, bukan runtime module. Belum ada module ID, topic ID, database row, Quiz runtime, Final Boss runtime, enrollment, assignment, atau publikasi yang dibuat. Semua tetap memerlukan otorisasi terpisah.
+**Penting:** Blueprint dan Batch 1–4 adalah dokumen editorial, bukan runtime module. Belum ada module ID, topic ID, database row, Quiz runtime, Final Boss runtime, enrollment, assignment, atau publikasi yang dibuat. Semua tetap memerlukan otorisasi terpisah.
 
 ## 9. Aturan kelanjutan
 
@@ -169,3 +169,13 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 - Cumulative progress: 12/16 topics, 144/192 learning nodes, 60/80 formal Quiz questions. Across Batches 1–3, keys are A/B/C/D = 15/15/15/15.
 - Batch 3 uses a public read-only JSONPlaceholder sample endpoint and includes offline/local fallback guidance. Endpoint availability, Web blocks, JSON decoding, and TinyDB behavior still require technical/runtime validation.
 - Batch 4, Final Boss, complete editorial/static technical audits, App Inventor Editor, AI2 Companion, Android, and APK tests remain pending. Documentation only; no Intermediate runtime records, Supabase, enrollment, assignment, publication, deployment, or Production changes.
+
+
+## 2026-12-25 — Batch 4 authoring checkpoint
+
+- Batch 4 topics 13–16 authored in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_04_TOPICS_13-16.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_04_TOPICS_13-16.md): 48 learning nodes, four Project Briefs/products/Bonus Missions/A-B checks/Reflections, and 20 formal Quiz questions with explanations.
+- Structural audit: 4/4 topics, 48/48 nodes, 4/4 briefs/products/bonus/checks/reflections, and 20/20 Quiz questions. Actual marked Quiz answers and key summaries verified at A/B/C/D = 5/5/5/5.
+- Cumulative authoring: 16/16 topics, 192/192 learning nodes, 16/16 briefs/products/bonus/checks/reflections, and 80/80 formal Quiz questions. Cumulative Quiz keys are A/B/C/D = 20/20/20/20.
+- Topics 13–16 cover accelerometer control with calibration and button fallback; CSV import/export with structural validation; modularity/accessibility/test matrices; and the integrated Aplikasi Katalog Aktivitas SMP capstone.
+- Final Boss (20 questions), full editorial audit, static technical audit, and actual App Inventor Editor/AI2 Companion/Android/APK tests remain pending. Accelerometer and File/CSV behavior must be validated on real target devices; no runtime pass is claimed.
+- Documentation only. No Intermediate module/topic IDs, runtime data, Supabase changes, enrollment, assignment, publication, deployment, or Production changes.
