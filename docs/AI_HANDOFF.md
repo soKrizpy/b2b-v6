@@ -16,8 +16,8 @@
 - Verified after cleanup: 16/16 topics published; 12 learning nodes per topic; 5 formal quiz questions per topic (80 total); Final Boss has 20 questions.
 - Audience is kelas kecil, including kelas 1 SD. Keep concepts, wording, projects, and assessment simple.
 - Runtime content is stored in Supabase module 29. Preserve topic IDs/order, `engine_topic_id`, lesson content, quiz keys, Final Boss, and student progress.
-- No other curriculum module remains in Supabase. Do not create or import another module.
-- Scratch Intermediate and Scratch Advance are deferred. Do not author their blueprints/content unless the owner reopens that scope.
+- Scratch Beginner is the only active student curriculum. MIT App Inventor Beginner module 36 also exists as an inactive draft with 16 draft topics; it is not assigned or released to students. Do not create additional module rows without separate explicit authorization.
+- Scratch Intermediate (module 32) and Scratch Advance (module 34) have owner-approved curriculum content. Keep their existing status and scope unchanged unless the owner gives a new instruction.
 - Do not use `scratch-beginner-12-pertemuan.json` or old Begin to Scratch drafts.
 
 
@@ -47,10 +47,10 @@
 - Topic completion/evaluation rules, Quiz gates, and Final Boss unlock logic are not part of this presentational fix. Preserve them and all student progress.
 - Historical statements in `docs/LESSON_ENGINE_CONTRACT.md` about module 11/Begin to Scratch and project-dependent Tutor report submission are superseded by `docs/CURRICULUM_AUTHORITY.md` and the 2026-12-13/16 owner decisions.
 
-## Supabase cleanup completed
+## Supabase cleanup completed — historical snapshot (2026-12-16)
 
 - Database: existing project `enfqoofluceqrlcjemfu`.
-- Only module 29 remains.
+- At the cleanup checkpoint on 2026-12-16, only module 29 remained. This was superseded by the separately owner-authorized MIT App Inventor Beginner import on 2026-12-25 (module 36, inactive draft).
 - Other module records and related topics, assignments/enrollments, progress, quizzes/challenges, assessment records, and certificates were removed after explicit owner approval.
 - Existing meeting/schedule rows were preserved but detached from removed module/topic IDs.
 - Backup snapshot: schema `backup_curriculum_cleanup_20261216`. Keep it; it is for recovery only and must not be treated as active data.
@@ -776,3 +776,14 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Batch 4 Topics 13–16 static review complete. Added explicit game sprite bounds, movement, separate timers, collision/rollback, final quiz answer key state, score/visibility transitions, and APK build instructions.
 - All four batches (Topics 1–16) now passed static documentation review; audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
 - Remaining gate: execute all 16 projects in MIT App Inventor/AI2 Companion; test physical Android devices; build/install APKs; tutor/learner review. Do not mark runtime verified or activate module/database before separate owner approval.
+
+
+## 2026-12-25 — MIT App Inventor Beginner current integration state
+
+- Runtime data is present in the existing Supabase project: module **36** (inactive), topics **248–263** (all draft), 192 learning nodes, 16 Project Briefs, 16 A/B formative checks, 16 optional bonus missions, 80 formal Quiz questions with explanations (A/B/C/D = 20/20/20/20), and Final Boss assessment **7** with 20 questions (A/B/C/D = 5/5/5/5).
+- There are no enrollments or student-module assignments for module 36. Scratch Beginner module 29 remains the only active default student curriculum. Do not publish/release or enroll students without separate owner direction.
+- Admin source query supports the `MIT App Inventor%` title prefix. The App Inventor Admin topic panel is read-only: no module delete, topic save, or topic delete controls. It shows the Project Brief and links to the full Staff Topic Preview.
+- Staff Topic Preview reads the App Inventor content shape: Project Brief, all ordered learningPath nodes, formativeCheck A/B options/feedback, three standard Reflection prompts after Cek, optional challenge, five formal Quiz questions and explanations (answer keys visible only to Admin), and review summary.
+- Existing preview behavior for topics without an authored `formativeCheck` remains unchanged.
+- Source commits for the current Admin/read-only preview integration are on `preview`. Exact-commit CI is running; the Vercel status currently reports a build-rate-limit failure and the served Preview deployment remains older. Do not claim the new UI is live until a successful Preview deployment is observed.
+- No Supabase/database mutation, schema change, enrollment, assignment, release, student progress, Auth/MPIN, or Production change occurred during this UI integration pass. MIT App Inventor editor/AI2 Companion, Android device, APK build/install, and tutor/learner tests remain **Belum diuji**.
