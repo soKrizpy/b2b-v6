@@ -447,3 +447,8 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Batch 1 Topics 1–4 passed static documentation review after calculator input validation was clarified and corrected.
 - Runtime validation in MIT App Inventor/AI2 Companion, Android devices, and APK build/install remains pending.
 - Audit log: [docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
+
+## 2026-12-25 — MIT App Inventor technical audit (Batch 2)
+
+- Batch 2 Topics 5–8 passed static review after clarifying quiz state, guessing-game input validation, ListView data flow, and Sound/Player guidance.
+- Runtime validation in AI2 Companion, Android devices, and APK build/install remains pending. See [technical audit log](docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
