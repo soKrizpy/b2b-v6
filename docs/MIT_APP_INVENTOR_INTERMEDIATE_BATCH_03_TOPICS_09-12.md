@@ -248,7 +248,7 @@ Tambahkan batas tiga percobaan manual berturut-turut. Setelah batas tercapai, mi
 2. **Kenali Konsep** — Cache adalah salinan lokal dari data yang pernah diterima. Cache bisa membantu saat offline, tetapi belum tentu paling baru.
 3. **Kenali Komponen** — Gunakan WebPublik, TinyDB1, btnPerbarui, lblStatus, lblJudul, lblIsi. Gunakan tag unik `cacheArtikelPublik`.
 4. **Rancang Tampilan** — Tampilkan label sumber data: “Data tersimpan” atau “Data terbaru”. Jangan menyamarkan cache sebagai data real-time.
-5. **Lihat Contoh Blocks** — Pada Screen.Initialize, panggil TinyDB1.GetValue dengan tag cacheArtikelPublik dan nilai jikaTagTidakAda berupa Dictionary kosong. Jika ada cache, tampilkan judul/isi dan status “Data tersimpan”. Pada GotText yang valid, decode JSON, tampilkan, lalu call TinyDB1.StoreValue dengan tag yang sama dan value Dictionary baru; ubah status menjadi “Data terbaru”.
+5. **Lihat Contoh Blocks** — Pada Screen.Initialize, panggil TinyDB1.GetValue dengan tag cacheArtikelPublik dan nilai jikaTagTidakAda berupa blok `create empty dictionary`. Jika ada cache, tampilkan judul/isi dan status “Data tersimpan”. Pada GotText yang valid, decode JSON, tampilkan, lalu call TinyDB1.StoreValue dengan tag yang sama dan value Dictionary baru; ubah status menjadi “Data terbaru”.
 6. **Praktik 1** — Tambahkan TinyDB dan komponen tampilan. Jalankan aplikasi pertama kali; pastikan keadaan tanpa cache memiliki pesan “Belum ada data tersimpan”.
 7. **Praktik 2** — Buat alur memuat cache pada Initialize. Periksa apakah nilai yang dikembalikan kosong sebelum mengambil key title/body.
 8. **Praktik 3** — Setelah data jaringan berhasil dan lolos pemeriksaan key, simpan Dictionary ke TinyDB. Jangan menimpa cache dengan respons kosong atau tidak valid.
