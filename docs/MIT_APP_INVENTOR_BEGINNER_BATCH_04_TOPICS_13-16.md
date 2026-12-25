@@ -38,11 +38,11 @@
 12. **Rangkuman dan Siap Kirim:** Kamu menggabungkan kontrol tombol, gerakan berkala, batas arena, dan tabrakan. Kirim video singkat saat berhasil menghindar dan saat Game Over.
 
 ### Susunan Blocks acuan
-- when Screen1.Initialize do → set posisi awal pemain/rintangan; set Clock_Game.TimerEnabled to true.
-- when Button_Kiri.Click do → set ImageSprite_Pemain.X to max(batas kiri, X sekarang − langkah).
-- when Button_Kanan.Click do → set ImageSprite_Pemain.X to min(batas kanan, X sekarang + langkah).
-- when Clock_Game.Timer do → set rintangan.Y to Y sekarang + kecepatan; jika Y > Canvas_Arena.Height, reset Y ke atas dan pilih X acak.
-- when ImageSprite_Pemain.CollidedWith(other) do → if other = ImageSprite_Rintangan then disable Clock_Game and set Label_Status.Text to “Game Over!”.
+- Screen1.Initialize → set OriginX/OriginY pemain dan rintangan=0; atur posisi awal; set Clock_Game.TimerInterval=100; set Clock_Game.TimerEnabled=true.
+- Button_Kiri.Click → set ImageSprite_Pemain.X to max(0, ImageSprite_Pemain.X−20).
+- Button_Kanan.Click → set ImageSprite_Pemain.X to min(Canvas_Arena.Width−ImageSprite_Pemain.Width, ImageSprite_Pemain.X+20).
+- Clock_Game.Timer → set ImageSprite_Rintangan.Y to Y sekarang+5; jika Y > Canvas_Arena.Height, set Y=0 dan X=random integer 0 sampai Canvas_Arena.Width−ImageSprite_Rintangan.Width.
+- ImageSprite_Pemain.CollidedWith(other) → if other=ImageSprite_Rintangan then disable Clock_Game, Button_Kiri, Button_Kanan; set Label_Status.Text to “Game Over!”.
 
 ### Produk, Uji, dan Diagnosis
 **Produk:** Game Hindari Rintangan.
@@ -132,11 +132,12 @@ Apa yang harus dilakukan ketika pemain bertabrakan dengan rintangan?
 12. **Rangkuman dan Siap Kirim:** Kamu belajar mengelola beberapa variabel dan dua timer. Kirim bukti skor bertambah, nyawa berkurang, waktu habis, dan Game Over.
 
 ### Susunan Blocks acuan
-- Screen1.Initialize → set skor=0; nyawa=3; waktuSisa=30; permainanAktif=true; update semua Label; aktifkan Clock_Gerak dan Clock_Waktu.
-- Clock_Gerak.Timer → gerakkan bintang; jika bintang melewati bawah dan permainanAktif, nyawa=nyawa−1; update Label_Nyawa; reset bintang; jika nyawa<=0 call AkhiriGame.
-- ImageSprite_Bintang.CollidedWith(other) → jika other=Pemain dan permainanAktif, skor=skor+1; update Label_Skor; reset bintang.
-- Clock_Waktu.Timer → jika permainanAktif, waktuSisa=waktuSisa−1; update Label_Waktu; jika waktuSisa<=0 call AkhiriGame.
-- procedure AkhiriGame → jika permainanAktif, set permainanAktif=false; disable Clock_Gerak dan Clock_Waktu; tampilkan skor akhir.
+- Screen1.Initialize → set OriginX/OriginY pemain dan bintang=0; set skor=0, nyawa=3, waktuSisa=30, permainanAktif=true; update Label_Skor/Label_Nyawa/Label_Waktu; set Clock_Gerak.TimerInterval=100; set Clock_Waktu.TimerInterval=1000; aktifkan kedua Clock.
+- Button_Kiri.Click → set ImageSprite_Pemain.X to max(0, X−20). Button_Kanan.Click → set X to min(Canvas_Arena.Width−ImageSprite_Pemain.Width, X+20).
+- Clock_Gerak.Timer → jika permainanAktif, tambah Y bintang 5; jika Y > Canvas_Arena.Height, kurangi nyawa satu, update Label_Nyawa, reset Y=0 dan X acak 0 sampai Canvas_Arena.Width−ImageSprite_Bintang.Width; jika nyawa<=0 call AkhiriGame.
+- ImageSprite_Bintang.CollidedWith(other) → jika other=ImageSprite_Pemain dan permainanAktif, tambah skor satu, update Label_Skor, reset Y=0 dan X acak dalam batas arena.
+- Clock_Waktu.Timer → jika permainanAktif, kurangi waktuSisa satu, update Label_Waktu; jika waktuSisa<=0 call AkhiriGame.
+- procedure AkhiriGame → jika permainanAktif, set permainanAktif=false; disable Clock_Gerak, Clock_Waktu, Button_Kiri, Button_Kanan; tampilkan Label_Status “Game Over!” dan skor akhir.
 
 ### Produk, Uji, dan Diagnosis
 **Produk:** Game Kejar Skor.
@@ -228,11 +229,12 @@ Kapan permainan harus berakhir?
 12. **Rangkuman dan Siap Kirim:** Kamu belajar koordinat, kontrol arah, tabrakan, dan status menang. Kirim screenshot labirin serta video perjalanan dari Start sampai Finish.
 
 ### Susunan Blocks acuan
-- when Button_Atas.Click do → jika belum selesai: simpan X/Y lama; set Y pemain ke Y−langkah.
-- when Button_Bawah.Click do → jika belum selesai: simpan X/Y lama; set Y pemain ke Y+langkah.
-- when Button_Kiri.Click do → jika belum selesai: simpan X/Y lama; set X pemain ke X−langkah.
-- when Button_Kanan.Click do → jika belum selesai: simpan X/Y lama; set X pemain ke X+langkah.
-- when ImageSprite_Pemain.CollidedWith(other) do → jika other salah satu dinding, pulihkan X/Y; jika other=Tujuan, set selesai=true dan tampilkan “Kamu berhasil!”.
+- Screen1.Initialize → set selesai=false; atur OriginX/OriginY seluruh sprite=0; atur posisi awal pemain.
+- Button_Atas.Click → jika selesai=false, simpan X/Y lama; set Y pemain ke Y−5.
+- Button_Bawah.Click → jika selesai=false, simpan X/Y lama; set Y pemain ke Y+5.
+- Button_Kiri.Click → jika selesai=false, simpan X/Y lama; set X pemain ke X−5.
+- Button_Kanan.Click → jika selesai=false, simpan X/Y lama; set X pemain ke X+5.
+- ImageSprite_Pemain.CollidedWith(other) → jika other=Dinding1/Dinding2/Dinding3, pulihkan X/Y lama; jika other=Tujuan, set selesai=true, tampilkan “Kamu berhasil!”, dan disable empat tombol arah.
 
 ### Produk, Uji, dan Diagnosis
 **Produk:** Game Labirin.
