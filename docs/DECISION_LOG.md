@@ -1,8 +1,19 @@
+## 2026-12-25 — MIT App Inventor Beginner Admin read-only integration
+
+- Continued the owner-approved internal integration for existing module 36 without changing Supabase data or schema.
+- Admin → Materi & Proyek source includes the MIT App Inventor title prefix. App Inventor topic details are read-only; module deletion and topic save/delete controls are hidden for this program.
+- The Staff Topic Preview reads the imported content contract: Project Brief, ordered learningPath, A/B formative check and feedback, post-check Reflection prompts, optional Bonus Mission, formal Quiz with explanations (answer keys visible only to Admin), and review summary.
+- Regression tests were added for complete App Inventor preview sequencing and the read-only Admin editor state. Existing legacy preview behavior remains covered.
+- Exact-commit CI is pending. Vercel currently reports a build-rate-limit failure; the served Preview deployment remains older. Do not claim the updated Admin page is live until deployment is confirmed.
+- No database/schema/row changes, enrollment, assignment, release, student progress, Auth/MPIN, or Production changes occurred in this UI pass.
+
+---
+
 ## 2026-12-25 — Owner instruction: ChatGPT/GAS owns curriculum and UI/UX
 
 - Owner explicitly changed the AI responsibility split: ChatGPT/GAS is now responsible for BOTH curriculum and UI/UX, including curriculum research, design, authoring, audit, revision, documentation, presentation-layer implementation, and UI testing.
 - The former rule assigning curriculum to Claude/another curriculum agent and restricting GAS to UI/UX is superseded and must not be used as an active instruction.
-- The primary development agent retains backend, database/Supabase, runtime data integration, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and cross-layer system integration.
+- The primary development agent retains database/Supabase operations and data mutations, backend outside the approved content read/query layer, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and security-sensitive cross-layer integration. ChatGPT/GAS owns the explicitly approved internal application-side curriculum read/query mapping, Admin presentation, and existing Lesson Engine wiring.
 - This change does not itself authorize backend/database/security changes, data mutations, deployment, merge, or production operations.
 
 ---
