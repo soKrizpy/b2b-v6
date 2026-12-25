@@ -173,22 +173,22 @@ Documentation-only changes. No database/Supabase rows, module IDs, enrollment/as
 - **Still not runtime verified:** all projects must be assembled and run in MIT App Inventor/AI2 Companion, then tested as APKs on target Android devices. Tutor/learner review remains pending. No website/database/runtime activation is authorized by this audit.
 
 
-## 2026-12-25 — Internal Bits2Bytes runtime-readiness audit
+## 2026-12-25 — Internal Bits2Bytes runtime-readiness audit (pre-import baseline; superseded)
 
 **Scope:** Read-only inspection of the existing Preview Admin page, application source, and the connected Supabase module/topic catalog. No database writes or student-data changes.
 
 ### Findings
 - The existing Admin → Materi & Proyek page reads module rows and then reads each module's non-archived topics. The current query was restricted to module IDs 29 and 32 plus titles beginning with Scratch Advance, so a future MIT App Inventor module could not appear even if its row existed.
 - Preview application code now includes the title prefix `MIT App Inventor%` in that Admin read query. This is an application-side query change only; it does not create a module or topic.
-- Read-only catalog query on 2026-12-25 returned four module rows: 29 Scratch Beginner (16 topics), 32 Scratch Intermediate (16), 33 Python Beginner (16), and 34 Scratch Advance (16). **No MIT App Inventor module row or topic records exist in the connected project.** No module ID has been guessed.
+- This was a pre-import catalog snapshot. At that time, four module rows were returned and no App Inventor module existed. This finding was superseded by the separately owner-authorized import recorded below (module 36, topics 248–263).
 - The existing Admin TopicEditor edits topic title, description, and the four Project Brief fields. It does not provide editing controls for the 12-node `lesson_content.learningPath`, formal Quiz questions, Cek Pemahaman, Reflection prompts, or Final Boss content. Its existing save API writes to Supabase; expanding those writes is outside the currently approved read-only database boundary.
 - Student Lesson Engine already consumes a topic's `lesson_content` through `getReleasedTopicWorkspace` and the existing workflow stages. Student access is derived from explicit module enrollment and topic release; no auto-enrollment or new lesson engine is needed.
 
 ### Current gate
 - **Admin query support:** application-side filter updated on Preview; it will include a module only when a matching database row exists.
-- **Runtime module/data:** blocked because the App Inventor module/topic rows do not exist. Creating or importing those records requires a separate authorized database operation by the database owner; do not create them from this task.
-- **Full curriculum editing in Admin:** not supported by the current TopicEditor. Do not represent the existing editor as a full learning-node/assessment editor. Any new write path requires separate authorization because it mutates Supabase data.
-- **Student runtime:** cannot be activated or browser-validated until valid module/topic data exists and students are explicitly enrolled/released through the established workflow.
+- **Runtime module/data:** the owner-authorized import is now complete: module 36 exists inactive, with 16 draft topics. No student access is granted. Do not create additional rows or change the imported records without separate operation-specific authorization.
+- **Full curriculum editing in Admin:** write editing for learning nodes/assessments is not authorized. The current App Inventor Admin panel is read-only and links to a complete content preview; save/delete controls are hidden for App Inventor. Any future write path requires separate authorization because it mutates Supabase data.
+- **Student runtime:** module 36 remains inactive and topics 248–263 remain draft. Student access is blocked until publication/release and explicit enrollment are separately authorized and completed.
 - No enrollment, assignment, progress, Quiz/Final Boss runtime, Auth/MPIN, schema, SQL, database rows, deployment, or Production settings were changed.
 
 
@@ -211,7 +211,7 @@ Documentation-only changes. No database/Supabase rows, module IDs, enrollment/as
 ### Verification status
 - Source change and tests are committed on Preview.
 - Test execution, typecheck, production build, CI, and authenticated browser E2E have not yet been verified for the final commit.
-- Runtime remains blocked by the missing MIT App Inventor module/topic records and the separate database-owner authorization requirement.
+- At the time of this formative-check compatibility change, runtime rows had not yet been imported. The later owner-authorized import is documented below; module remains inactive/draft.
 
 
 ## 2026-12-25 — Owner-authorized MIT App Inventor Beginner data import
@@ -230,7 +230,7 @@ Documentation-only changes. No database/Supabase rows, module IDs, enrollment/as
 - Verification query confirmed 16 unique database-generated engine_topic_id values, 0 student_modules rows, and 0 enrollments rows for module 36.
 
 ### Remaining gates
-- The Admin query change is present in Preview source, but the currently served Preview deployment still shows only the three Scratch modules. Deployment has not been attempted in this import task.
-- Admin TopicEditor still edits only topic title, description, and the four Project Brief fields; it does not edit learning nodes, formative checks, formal Quiz, or Final Boss.
-- Topics remain draft and module inactive until content-editor support, runtime validation, and owner-directed publication are complete. No automatic student access is enabled.
+- The Admin query and read-only App Inventor editor/preview changes are present in Preview source. The currently served Preview deployment is still older and shows only Scratch modules; a deployment of the newer source has not yet succeeded.
+- App Inventor Admin topic details are read-only and include a link to the complete Staff Topic Preview. The preview now displays authored learning nodes, A/B formative check, post-check reflection prompts, optional bonus, formal Quiz questions/explanations (keys restricted to Admin), review summary, and Project Brief. No content-save/delete action is exposed for App Inventor.
+- Topics remain draft and module inactive. Runtime validation and owner-directed publication/release are still required. No automatic student access is enabled.
 - MIT App Inventor editor assembly, AI2 Companion, physical Android, APK build/install, and tutor/learner review: **Belum diuji**.
