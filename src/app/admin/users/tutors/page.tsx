@@ -55,6 +55,10 @@ export default async function AdminTutorsPage() {
                   <div>
                     <h3>{tutor.name}</h3>
                     {tutor.email ? <p>{tutor.email}</p> : null}
+                    <div className="admin-operations-actions">
+                      <Link className="mpin-button mpin-button-secondary" href={`/admin/users/tutors/${encodeURIComponent(tutor.id)}`}>Detail</Link>
+                      <Link className="mpin-button mpin-button-secondary" href={`/admin/users/tutors/${encodeURIComponent(tutor.id)}/edit`}>Edit Data</Link>
+                    </div>
                     {tutor.whatsapp ? <p>{tutor.whatsapp}</p> : null}
                     <p>{students.length} siswa dengan penugasan aktif</p>
                     {tutorPasswordEnabled ? <TutorPasswordControls tutorId={tutor.id} /> : <p className="mpin-description">Pengelolaan password Tutor belum tersedia. Hubungi pengembang untuk mengaktifkannya.</p>}
