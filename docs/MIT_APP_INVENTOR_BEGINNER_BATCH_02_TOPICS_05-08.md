@@ -26,13 +26,13 @@
 ### 12 Learning Nodes
 1. **Misi Proyek:** Buat kuis tiga pertanyaan. Pemain membaca pertanyaan, memilih jawaban, lalu melihat umpan balik. Setelah tiga pertanyaan, aplikasi menampilkan pesan selesai.
 2. **Kenali Konsep:** Kondisi if/else membuat aplikasi memilih satu dari dua tindakan. Jika pilihan sama dengan jawaban benar, tampilkan “Benar!”. Jika tidak, tampilkan “Coba lagi!” atau “Belum tepat”.
-3. **Kenali Komponen:** Gunakan Label_Pertanyaan, Button_A, Button_B, Button_C, Label_UmpanBalik, dan Button_Lanjut. Siapkan juga Label_Nomor untuk nomor pertanyaan.
+3. **Kenali Komponen:** Gunakan Label_Pertanyaan, Button_A, Button_B, Button_C, Label_UmpanBalik, Button_Lanjut, dan Label_Nomor. Buat variabel global nomorSoal dengan nilai awal 1 dan jawabanBenar dengan nilai awal “A”.
 4. **Rancang Tampilan:** Buat project `KuisPintarMini`. Susun pertanyaan, tiga tombol pilihan, area umpan balik, dan tombol Lanjut. Pastikan teks tombol cukup pendek agar muat di HP.
-5. **Lihat Contoh Blocks:** Event Button_A.Click memeriksa apakah pilihan A adalah jawaban benar untuk pertanyaan aktif. Jika benar, set Label_UmpanBalik.Text ke “Benar!”. Else, set menjadi “Belum tepat, coba lagi pada soal berikutnya.” Pola sama digunakan untuk tombol B dan C.
-6. **Praktik 1 — Buat Pertanyaan Pertama:** Isi Label_Pertanyaan dengan pertanyaan pertama. Atur tiga tombol dengan pilihan A, B, dan C. Tentukan satu jawaban benar pada rancangan soal sebelum menyusun blocks.
-7. **Praktik 2 — Periksa Pilihan:** Buat event untuk masing-masing tombol. Gunakan kondisi membandingkan pilihan tombol dengan jawaban benar. Tampilkan umpan balik yang berbeda pada cabang then dan else.
-8. **Praktik 3 — Lanjut ke Pertanyaan Berikutnya:** Buat Button_Lanjut untuk mengganti teks pertanyaan dan pilihan ke soal kedua, lalu ketiga. Setelah soal ketiga, tampilkan pesan “Kuis selesai!”. Untuk topik ini, gunakan urutan sederhana yang ditentukan siswa; pengelolaan bank soal dinamis belum diperlukan.
-9. **Rangkai Blocks Lengkap:** Setiap tombol pilihan memiliki event sendiri dan kondisi if/else yang sesuai dengan kunci pertanyaan aktif. Button_Lanjut mengganti Label_Pertanyaan dan teks tiga pilihan berdasarkan urutan 1 → 2 → 3. Setelah soal 3, tombol menampilkan pesan akhir. Jangan menaruh pemeriksaan jawaban di event tombol Lanjut.
+5. **Lihat Contoh Blocks:** Buat prosedur TampilkanSoal yang mengatur teks pertanyaan, tiga pilihan, nomor soal, dan variabel jawabanBenar sesuai nomorSoal. Event Button_A.Click membandingkan jawabanBenar dengan “A”; jika sama tampilkan “Benar!”, jika tidak tampilkan “Belum tepat.” Tombol B dan C memakai pola yang sama.
+6. **Praktik 1 — Buat Pertanyaan Pertama:** Buat tiga soal contoh: (1) “Planet yang paling dekat dengan Matahari?” A Merkurius, B Venus, C Bumi; kunci A. (2) “Hasil 5 × 3 adalah?” A 10, B 15, C 20; kunci B. (3) “Komponen untuk menampilkan tulisan?” A Button, B Label, C Clock; kunci B. Siapkan nomorSoal=1 dan jawabanBenar sesuai soal yang sedang tampil.
+7. **Praktik 2 — Periksa Pilihan:** Buat event Button_A/B/C.Click. Masing-masing membandingkan huruf tombol dengan variabel jawabanBenar. Jika sama, tampilkan “Benar!”; jika berbeda, tampilkan “Belum tepat.”
+8. **Praktik 3 — Lanjut ke Pertanyaan Berikutnya:** Buat Button_Lanjut untuk menambah nomorSoal satu per satu dan memanggil prosedur TampilkanSoal. Setelah soal ketiga, tampilkan pesan “Kuis selesai!” dan nonaktifkan tombol pilihan serta Lanjut.
+9. **Rangkai Blocks Lengkap:** Screen1.Initialize → set nomorSoal=1; call TampilkanSoal. Prosedur TampilkanSoal → jika nomorSoal=1, tampilkan soal 1 dan set jawabanBenar=“A”; jika 2, tampilkan soal 2 dan set jawabanBenar=“B”; jika 3, tampilkan soal 3 dan set jawabanBenar=“B”; perbarui Label_Nomor. Button_A/B/C.Click → bandingkan huruf tombol dengan jawabanBenar dan tampilkan feedback. Button_Lanjut.Click → jika nomorSoal < 3, tambah nomorSoal dan panggil TampilkanSoal; jika nomorSoal=3, tampilkan “Kuis selesai!” serta nonaktifkan tombol.
 10. **Uji di Android:** Uji jawaban benar dan salah pada setiap pertanyaan. Pastikan umpan balik sesuai, tombol Lanjut mengubah pertanyaan sesuai urutan, dan soal terakhir menampilkan pesan selesai.
 11. **Cari dan Perbaiki:** Jika jawaban benar dinilai salah, periksa teks yang dibandingkan dan spasi. Jika soal melompat, periksa urutan perubahan Label pada Button_Lanjut. Jika semua pilihan menampilkan umpan balik sama, periksa cabang if/else masing-masing tombol.
 12. **Rangkuman dan Siap Kirim:** Kamu belajar kondisi if/else untuk membuat keputusan. Kirim screenshot satu pertanyaan, bukti jawaban benar dan salah, serta layar selesai.
@@ -119,20 +119,20 @@ Apa fungsi if/else pada kuis?
 ### 12 Learning Nodes
 1. **Misi Proyek:** Buat Game Tebak Angka. Aplikasi menyimpan angka rahasia yang tidak ditampilkan. Pemain menebak dan menerima petunjuk.
 2. **Kenali Konsep:** Variabel adalah tempat menyimpan nilai. Angka rahasia disimpan dalam variabel; angka yang diketik pemain menjadi tebakan. Angka acak membuat nilai rahasia dapat berbeda setiap ronde.
-3. **Kenali Komponen:** Gunakan TextBox_Tebakan, Button_Periksa, Button_MainLagi, Label_Petunjuk, dan Label_Status. Siapkan variabel global `angkaRahasia` dan `tebakan`.
-4. **Rancang Tampilan:** Buat project `TebakAngka`. Atur Hint TextBox_Tebakan menjadi “Masukkan angka 1–10”. Atur NumbersOnly bila tersedia. Tambahkan petunjuk aturan permainan.
+3. **Kenali Komponen:** Gunakan TextBox_Tebakan, Button_Periksa, Button_MainLagi, dan Label_Petunjuk. Atur NumbersOnly menjadi true. Siapkan variabel global `angkaRahasia` dan `tebakan`.
+4. **Rancang Tampilan:** Buat project `TebakAngka`. Atur Hint TextBox_Tebakan menjadi “Masukkan angka 1–10” dan NumbersOnly menjadi true. Properti ini membatasi keyboard, tetapi masih izinkan desimal dan tanda minus; Blocks tetap harus memeriksa bahwa tebakan adalah bilangan bulat 1–10. Tambahkan petunjuk aturan permainan.
 5. **Lihat Contoh Blocks:** Saat Screen1.Initialize atau tombol Main Lagi ditekan, set angkaRahasia ke random integer 1 sampai 10. Saat Periksa ditekan, simpan nilai input sebagai tebakan, lalu bandingkan dengan angkaRahasia.
 6. **Praktik 1 — Buat Variabel:** Buat variabel global angkaRahasia dengan nilai awal 1. Buat variabel tebakan dengan nilai awal 0. Variabel akan diisi ulang saat ronde dimulai.
 7. **Praktik 2 — Pilih Angka Acak:** Pada Screen1.Initialize, set angkaRahasia ke random integer from 1 to 10. Kosongkan TextBox dan tampilkan “Ayo tebak angka 1 sampai 10!”.
-8. **Praktik 3 — Bandingkan Tebakan:** Pada Button_Periksa.Click, baca input ke variabel tebakan. Jika tebakan lebih kecil, tampilkan “Terlalu kecil”; jika lebih besar, tampilkan “Terlalu besar”; jika sama, tampilkan “Tepat! Kamu berhasil!”.
-9. **Rangkai Blocks Lengkap:** Initialize → pilih angka acak 1–10 dan set petunjuk awal. Periksa.Click → simpan input; bandingkan dengan angkaRahasia; tampilkan petunjuk sesuai hasil. MainLagi.Click → pilih angka acak baru, kosongkan input, dan kembalikan petunjuk awal. Pastikan nilai angka acak tidak ditampilkan sebelum pemain berhasil.
+8. **Praktik 3 — Bandingkan Tebakan:** Pada Button_Periksa.Click, jika input kosong tampilkan “Masukkan angka 1–10”. Jika tidak kosong, set tebakan to (0 + TextBox_Tebakan.Text). Jika tebakan < 1 atau tebakan > 10 atau tebakan ≠ round(tebakan), tampilkan “Masukkan bilangan bulat 1–10”. Jika valid, bandingkan dengan angkaRahasia: lebih kecil → “Terlalu kecil”; lebih besar → “Terlalu besar”; sama → “Tepat! Kamu berhasil!”.
+9. **Rangkai Blocks Lengkap:** Initialize → pilih angka acak 1–10 dan set petunjuk awal. Periksa.Click → jika input kosong, tampilkan pesan; jika terisi, set tebakan=(0 + TextBox_Tebakan.Text); tolak nilai di luar 1–10 atau bukan bilangan bulat (tebakan ≠ round(tebakan)); jika valid, bandingkan dengan angkaRahasia dan tampilkan petunjuk. MainLagi.Click → pilih angka acak baru, kosongkan input, dan kembalikan petunjuk awal. Pastikan angka rahasia tidak ditampilkan sebelum pemain berhasil.
 10. **Uji di Android:** Mainkan beberapa ronde. Untuk menguji semua cabang, sementara gunakan angkaRahasia tetap (misalnya 6), lalu masukkan 3, 9, dan 6. Setelah semua cabang terbukti, kembalikan pemilihan angka acak.
-11. **Cari dan Perbaiki:** Jika petunjuk selalu sama, periksa operator perbandingan. Jika angka rahasia tidak berubah saat Main Lagi, pastikan blok random berada pada event MainLagi.Click. Jika input kosong, tampilkan pesan untuk memasukkan angka sebelum membandingkan.
+11. **Cari dan Perbaiki:** Jika petunjuk selalu sama, periksa operator perbandingan. Jika angka rahasia tidak berubah saat Main Lagi, pastikan blok random berada pada event MainLagi.Click. Jika muncul error bad arguments, periksa input kosong dan konversi 0 + TextBox.Text. Jika tebakan di luar aturan, pastikan validasi rentang dan bilangan bulat dilakukan sebelum perbandingan.
 12. **Rangkuman dan Siap Kirim:** Kamu belajar variabel, angka acak, dan perbandingan. Kirim screenshot aplikasi dan bukti tiga hasil petunjuk yang berbeda.
 
 ### Susunan Blocks acuan
 - when Screen1.Initialize do → set global angkaRahasia to random integer 1 to 10; set Label_Petunjuk.Text to “Ayo tebak angka 1 sampai 10!”
-- when Button_Periksa.Click do → set global tebakan to nilai angka dari TextBox_Tebakan.Text; if tebakan < angkaRahasia then “Terlalu kecil” else if tebakan > angkaRahasia then “Terlalu besar” else “Tepat!”
+- when Button_Periksa.Click do → if TextBox_Tebakan.Text = "" then tampilkan “Masukkan angka 1–10”; else set global tebakan to (0 + TextBox_Tebakan.Text); if tebakan < 1 or tebakan > 10 or tebakan ≠ round(tebakan) then tampilkan “Masukkan bilangan bulat 1–10”; else if tebakan < angkaRahasia then “Terlalu kecil” else if tebakan > angkaRahasia then “Terlalu besar” else “Tepat!”
 - when Button_MainLagi.Click do → pilih angkaRahasia acak baru; kosongkan TextBox_Tebakan; set Label_Petunjuk.Text ke pesan awal.
 
 ### Produk, Uji, dan Diagnosis
@@ -142,6 +142,7 @@ Apa fungsi if/else pada kuis?
 - Uji 3: angka rahasia 6, tebakan 6 → tepat.
 - Uji 4: Main Lagi memilih angka baru dan mengosongkan kolom.
 - Uji 5: input kosong meminta pemain memasukkan angka.
+- Uji 6: angka 0, 11, bilangan negatif, atau angka desimal ditolak dengan pesan rentang/format.
 **Kesalahan umum:** variabel tidak diinisialisasi, operator tertukar, random hanya dibuat sekali dan tidak diulang saat Main Lagi, atau input kosong ikut dibandingkan.
 
 ### Misi Bonus
