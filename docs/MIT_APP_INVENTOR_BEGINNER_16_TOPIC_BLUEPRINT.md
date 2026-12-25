@@ -109,7 +109,7 @@ Tingkat 2 dan 3 memperkaya pengalaman; siswa tidak boleh tertahan untuk menuntas
 |---|---|---|
 | 1 | 1–4: Pengenalan, Salam, Profil, Kalkulator | Draft authored; technical validation pending |
 | 2 | 5–8: Kuis, Tebak Angka, Daftar, Suara | Draft authored; technical validation pending |
-| 3 | 9–12: Menggambar, Kamera, Catatan, Tangkap Bintang | Belum dimulai |
+| 3 | 9–12: Menggambar, Kamera, Catatan, Tangkap Bintang | Draft authored; technical validation pending |
 | 4 | 13–16: Hindari Rintangan, Skor, Labirin, Proyek Akhir | Belum dimulai |
 
 ## 7. Gate sebelum runtime
