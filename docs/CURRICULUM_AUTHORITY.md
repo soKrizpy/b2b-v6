@@ -261,3 +261,13 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Selected technical reference checks cover ListView indexing, TinyDB and Companion sharing, Web GotText/responseCode/Timeout/JSON, AccelerometerSensor, File scopes/events, DataFile, and CSV conversion blocks.
 - Full editorial proofread, exhaustive block-by-block audit, App Inventor Editor/AI2 Companion/Android/APK testing remain pending. No runtime pass is claimed.
 - Authoring remains documentation-only. No Intermediate runtime IDs/rows, Supabase/database changes, enrollment, assignment, publication, student access, deployment, or Production changes.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate editorial and static technical audit complete
+
+- Completed static editorial and technical review of all 16 Intermediate topics and their assessment material. Structural verification: 16/16 topics, 192/192 learning nodes, 16/16 Project Briefs/products/Bonus Missions/A-B checks/Reflections, 80/80 formal Quiz questions with explanations, and 20/20 Final Boss questions.
+- Every batch's 20 formal Quiz answers are balanced A/B/C/D = 5/5/5/5; cumulative Quiz distribution is 20/20/20/20. Final Boss distribution is 5/5/5/5. Marked correct options were checked against each per-topic key summary and the Final Boss key table.
+- Static corrections include Batch 4 key balance and Refleksi headings; CSV import now explicitly uses File.ReadFrom → File.GotText → list from csv table; empty Dictionary instructions use the official create empty dictionary block; Topic 15 has a buildable starter catalogue; Topic 16 screen names and CRUD flows are standardized.
+- Relevant component/block contracts were cross-checked against official MIT App Inventor documentation for Screen navigation, Dictionary/List blocks, ListView, TinyDB, Web, AccelerometerSensor, File, DataFile, and CSV. Details: [MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md](MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
+- Runtime remains **Belum diuji**: assembling all projects in App Inventor Editor, AI2 Companion tests, Android device behavior, APK build/install, and tutor/learner review remain outstanding. The static audit is not a runtime pass.
+- Intermediate remains documentation-only. No module/topic IDs or runtime rows, Supabase/database mutations, enrollment, assignment, publication, student access, deployment, or Production changes occurred.
