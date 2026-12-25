@@ -1,41 +1,54 @@
 # Pembagian Tanggung Jawab AI Agent — Bits2Bytes v6
 
-Aturan wajib lintas-agent untuk GAS (Google AI Studio), agent pengembang utama, ChatGPT, Kiro, dan agent AI lain.
+Aturan wajib lintas-agent untuk ChatGPT/GAS, agent pengembang utama, Kiro, dan agent AI lain.
 
-## GAS — UI/UX ONLY
+## ChatGPT/GAS — KURIKULUM + UI/UX
 
-GAS hanya boleh mengerjakan:
-- Audit visual dan usability.
+Atas instruksi tertulis pemilik proyek pada 2026-12-25, ChatGPT/GAS bertanggung jawab atas DUA domain berikut:
+
+### 1. Kurikulum
+- Riset kebutuhan belajar, perancangan struktur modul/topik, learning objectives, urutan pembelajaran, dan pemetaan kompetensi.
+- Menulis, mengaudit, merevisi, dan menjaga konsistensi materi, instruksi, contoh, praktik, proyek, tantangan, kuis, evaluasi, kunci jawaban, dan umpan balik.
+- Menyesuaikan bahasa, kedalaman, aktivitas, dan asesmen dengan usia/jenjang sasaran.
+- Menyiapkan spesifikasi konten dan kontrak data kurikulum untuk integrasi.
+- Memastikan tidak ada duplikasi, inkonsistensi, atau perubahan yang merusak kurikulum/modul lain.
+- Memelihara dokumen otoritas kurikulum, blueprint, audit, dan handoff yang relevan.
+
+### 2. UI/UX
+- Audit visual, usability, dan alur interaksi.
 - Layout, spacing, typography, warna, ikon, styling, dan responsive behavior.
-- Komponen presentasional serta interaksi UI yang tidak mengubah business logic.
+- Komponen presentasional serta interaksi UI dalam batas frontend yang tidak mengubah business logic/backend.
 - Konsistensi Light Mode/Dark Mode sesuai `docs/v6/DESIGN-SYSTEM.md`.
 - Aksesibilitas antarmuka: contrast, focus, keyboard navigation, semantic markup, labels, dan touch targets.
-- UI-focused visual regression / component tests.
+- UI-focused visual regression / component tests dan audit Playwright untuk perilaku UI yang relevan.
 
-### Larangan GAS
-GAS tidak boleh mengubah, membuat, menghapus, menghubungkan, atau mengonfigurasi:
+### Batas integrasi kurikulum
+ChatGPT/GAS boleh menyiapkan seluruh konten kurikulum, spesifikasi, struktur, validasi statis, serta implementasi UI penyajiannya. Namun, membuat atau mengubah integrasi backend/data nyata—termasuk schema/table/row Supabase, SQL/migration/RPC/trigger/RLS/Storage, API/server actions, data-access layer, authorization, Auth, atau enrollment—tetap milik agent pengembang utama. ChatGPT/GAS tidak boleh menyamarkan perubahan backend sebagai pekerjaan kurikulum atau UI.
+
+### Larangan ChatGPT/GAS
+ChatGPT/GAS tidak boleh mengubah, membuat, menghapus, menghubungkan, atau mengonfigurasi:
 - Supabase/database: schema, table, column, row, SQL, migration, RPC, trigger, RLS/policy, Storage, atau data siswa.
 - Backend: API routes, server actions, middleware, server-side business logic, data-access/query layer, authorization.
 - Authentication/security: Auth, session, credentials, MPIN, password, role/permission, token, signing.
 - Environment/secrets: .env*, environment variables, API keys, Supabase keys, CI secrets.
 - Infrastructure: Vercel project/linkage, domain, deployment settings, hosting, CI/CD, GitHub Actions.
-- Dependencies/package/build configuration, unless the owner explicitly revises this boundary.
+- Dependencies/package/build configuration, kecuali pemilik memberi instruksi tertulis terpisah.
 
-GAS tidak boleh menjalankan database commands, migrations, seed scripts, data mutations, secret checks/updates, deployment, merge, atau GitHub sync. Dilarang membuat mock/localStorage fallback untuk menggantikan backend nyata.
+ChatGPT/GAS tidak boleh menjalankan database commands, migrations, seed scripts, data mutations, secret checks/updates, deployment, merge, atau GitHub sync tanpa otorisasi terpisah yang sesuai. Dilarang membuat mock/localStorage fallback untuk menggantikan backend nyata.
 
-Jika UI membutuhkan perubahan backend/API/data contract, GAS harus berhenti pada batas UI, melaporkan blocker dan kebutuhan integrasi kepada agent pengembang utama, serta tidak membuat workaround backend.
+Jika kurikulum/UI membutuhkan perubahan backend/API/data contract, ChatGPT/GAS harus menyiapkan spesifikasi dan acceptance criteria lalu berhenti pada batas integrasi, melaporkan kebutuhan kepada agent pengembang utama, serta tidak membuat workaround backend.
 
-## Agent pengembang utama — SYSTEM / INTEGRATION
+## Agent pengembang utama — SYSTEM / BACKEND / INTEGRATION
 
-Agent pengembang utama bertanggung jawab atas arsitektur aplikasi, frontend behavior yang terkait business logic, backend/API/server actions/middleware, data access, integrasi Supabase, Auth/authorization/session/MPIN/security, environment/secrets, Vercel/CI/CD/infrastruktur, serta pengujian lintas-layer.
+Agent pengembang utama bertanggung jawab atas arsitektur aplikasi, frontend behavior yang terkait business logic, backend/API/server actions/middleware, data access, integrasi konten kurikulum ke data/runtime nyata, Supabase, Auth/authorization/session/MPIN/security, environment/secrets, Vercel/CI/CD/infrastruktur, serta pengujian lintas-layer.
 
 Akses teknis bukan izin. Perubahan database, credentials/secrets, Auth/MPIN, infrastructure, production, merge, atau deploy tetap memerlukan persetujuan eksplisit pemilik sesuai AGENTS.md dan instruksi terbaru.
 
-## Handoff
+## Handoff dan kolaborasi
 
-- GAS melaporkan temuan UI/UX, file UI terdampak, bukti visual, acceptance criteria, dan blocker integrasi.
-- Agent pengembang utama menilai dan mengerjakan kebutuhan backend/data contract secara terpisah setelah otorisasi yang sesuai.
-- Agent pengembang utama meninjau diff UI GAS sebelum integrasi; jangan menimpa perubahan UI tanpa memeriksa diff.
+- ChatGPT/GAS menyerahkan spesifikasi kurikulum, kontrak konten, temuan UI/UX, file UI terdampak, bukti visual, acceptance criteria, dan blocker integrasi secara jelas.
+- Agent pengembang utama mengerjakan kebutuhan backend/data contract dan integrasi sistem setelah otorisasi yang sesuai.
+- Agent pengembang utama meninjau diff UI/kurikulum sebelum integrasi; jangan menimpa perubahan tanpa memeriksa diff.
 - Semua agent wajib membaca README.md, AGENTS.md, dokumen ini, dan dokumen domain terkait.
 - Jika batas tanggung jawab tidak jelas, berhenti dan minta keputusan pemilik.
 
@@ -43,10 +56,10 @@ Akses teknis bukan izin. Perubahan database, credentials/secrets, Auth/MPIN, inf
 
 - Produksi hanya memiliki Light Mode dan Dark Mode; tema gemstone empat warna sudah pensiun.
 - Ikuti docs/v6/DESIGN-SYSTEM.md dan pertahankan kontrak visual yang telah disetujui.
-- Saat tugas hanya UI/UX, jangan mengubah navigasi, role permissions, data, atau business logic.
+- Saat tugas hanya kurikulum/UI/UX, jangan mengubah navigasi otorisasi, role permissions, data runtime, atau business logic.
 - Semua perubahan kode/dokumen dilakukan di branch preview. Jangan membuat branch lain.
 - Tidak ada sync/push/merge/deploy/production promotion tanpa otorisasi pemilik yang berlaku.
 - Laporkan file yang diubah, alasan, test yang benar-benar dijalankan, PASS/FAIL/BLOCKED, dan sisa temuan.
 - Jangan memasukkan secret atau data pribadi siswa ke prompt, laporan, screenshot, atau log.
 
-Hanya pemilik proyek yang dapat mengubah pembagian tanggung jawab ini secara tertulis.
+Pembagian tanggung jawab ini diubah berdasarkan instruksi tertulis pemilik proyek pada 2026-12-25. Perubahan batas backend/infrastruktur tetap memerlukan instruksi tertulis terpisah.
