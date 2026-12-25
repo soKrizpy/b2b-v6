@@ -32,24 +32,58 @@ body { background: var(--surface-subtle, #f8fafc); color: var(--text-primary, #1
 .mpin-warning { margin: 22px 0 0; color: var(--text-subtle, #526075); font-size: 12px; line-height: 1.5; }
 @media (max-width: 560px) { .mpin-page { padding: 24px 16px; } .mpin-card { padding: 20px; } .mpin-card h1 { font-size: 24px; } }
 
-.admin-students-page { max-width: 1040px; }
-.admin-students-header { display: flex; justify-content: space-between; align-items:flex-end; gap: 20px; margin-bottom: 24px; }
-.admin-students-header h1 { margin: 0; font-size: 30px; letter-spacing: -.03em; }
-.admin-students-header p:not(.mpin-eyebrow) { margin: 9px 0 0; color: var(--text-muted, #64748b); line-height: 1.5; }
-.admin-students-count { flex: 0 0 auto; padding: 8px 12px; border-radius: 999px; background: var(--border, #e2e8f0); color: var(--text-secondary, #334155); font-size: 13px; font-weight: 700; }
-.admin-students-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
-.admin-student-row { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px; border: 1px solid var(--border, #e2e8f0); border-radius: 12px; background:var(--surface, #fff); }
-.admin-student-info { display: grid; gap: 5px; min-width: 0; }
-.admin-student-info strong { color: var(--text-primary, #172033); font-size: 16px; }
-.admin-student-info span { color: var(--text-muted, #64748b); font-size: 13px; }
-.admin-student-info code { color: var(--text-subtle, #526075); font-size: 12px; overflow-wrap: anywhere; }
-.admin-student-action { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; text-decoration: none; }
-.admin-students-empty { padding: 24px; border: 1px dashed var(--border-strong, #cbd5e1); border-radius: 12px; color: var(--text-muted, #64748b); text-align: center; }
-@media (max-width: 560px) {
-  .admin-students-header { align-items:flex-start; flex-direction: column; }
-  .admin-student-row { align-items: stretch; flex-direction: column; }
-  .admin-student-action { width: 100%; }
+.admin-students-page { max-width: 1160px; }
+.admin-students-header { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:24px; }
+.admin-students-header h1 { margin:0; font-size:clamp(26px,3vw,32px); letter-spacing:-.035em; }
+.admin-students-header p:not(.mpin-eyebrow) { max-width:680px; margin:9px 0 0; color:var(--v6-color-text-muted,var(--text-muted,#64748b)); line-height:1.55; }
+.admin-students-count { flex:0 0 auto; padding:9px 13px; border:1px solid var(--v6-color-border,var(--border,#e2e8f0)); border-radius:999px; background:var(--v6-color-surface-muted,var(--surface-subtle,#f5f7fa)); color:var(--v6-color-text,var(--text-secondary,#334155)); font-size:13px; font-weight:750; }
+.admin-students-add { background:var(--v6-color-primary,#1677e8); color:var(--v6-color-on-primary,#fff); border-color:transparent; box-shadow:0 3px 9px rgba(22,119,232,.16); }
+html[data-theme="dark"] .admin-students-add { background:var(--v6-color-primary,#a78bfa); color:var(--v6-color-on-primary,#171022); box-shadow:0 3px 12px rgba(167,139,250,.16); }
+.admin-students-page .admin-tariff-form { align-items:center; gap:10px; margin:0 0 18px !important; padding:14px; border:1px solid var(--v6-color-border,var(--border,#dce4de)); border-radius:16px; background:var(--v6-color-surface,var(--surface,#fff)); }
+.admin-students-page .admin-tariff-form label { flex:0 0 auto; width:100%; margin-bottom:0; color:var(--v6-color-text,var(--text-secondary,#475569)); font-size:13px; }
+.admin-students-page .admin-tariff-form input { flex:1 1 280px; width:auto; max-width:none; min-height:48px; border-radius:11px; background:var(--v6-color-surface-muted,var(--surface-subtle,#f5f7fa)); }
+.admin-students-page .admin-tariff-form button,.admin-students-page .admin-tariff-form a { min-height:48px; }
+.admin-students-table { overflow:hidden; border:1px solid var(--v6-color-border,var(--border,#dce4de)); border-radius:18px; background:var(--v6-color-surface,var(--surface,#fff)); box-shadow:0 5px 20px rgba(20,35,28,.045); }
+.admin-students-table-head,.admin-student-row { display:grid; grid-template-columns:minmax(180px,1.15fr) minmax(150px,.95fr) minmax(130px,.75fr) minmax(300px,1.8fr); align-items:center; gap:16px; }
+.admin-students-table-head { padding:13px 18px; background:var(--v6-color-surface-muted,var(--surface-subtle,#f5f7fa)); color:var(--v6-color-text-muted,var(--text-muted,#64748b)); font-size:11px; font-weight:850; letter-spacing:.09em; text-transform:uppercase; }
+.admin-students-list { display:grid; gap:0; margin:0; padding:0; list-style:none; }
+.admin-student-row { min-width:0; padding:16px 18px; border-top:1px solid var(--v6-color-border,var(--border,#dce4de)); background:var(--v6-color-surface,var(--surface,#fff)); transition:background-color .15s ease; }
+.admin-student-row:first-child { border-top:0; }
+.admin-student-row:hover { background:var(--v6-color-surface-muted,var(--surface-subtle,#f5f7fa)); }
+.admin-student-info,.admin-student-contact { display:grid; gap:5px; min-width:0; }
+.admin-student-info strong { color:var(--v6-color-text,var(--text-primary,#172033)); font-size:15px; font-weight:800; overflow-wrap:anywhere; }
+.admin-student-contact span { color:var(--v6-color-text,var(--text-secondary,#334155)); font-size:13px; overflow-wrap:anywhere; }
+.admin-student-contact small,.admin-student-muted { color:var(--v6-color-text-muted,var(--text-muted,#64748b)); font-size:12px; }
+.admin-student-mpin-cell .admin-student-mpin { display:flex; align-items:center; gap:8px; min-width:0; }
+.admin-student-mpin-cell .mpin-revealed { min-width:64px; color:var(--v6-color-text,var(--text-primary,#172033)); font-size:14px; font-weight:800; letter-spacing:.12em; }
+.admin-student-mpin-cell .admin-student-action { width:44px; min-width:44px; min-height:44px; padding:0; border-radius:11px; }
+.admin-student-actions { display:flex; flex-wrap:wrap; align-items:center; gap:7px; min-width:0; }
+.admin-student-action { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; min-height:42px; padding:0 12px; border-radius:10px; text-decoration:none; font-size:12px; font-weight:750; }
+.admin-students-empty { padding:28px; border:1px dashed var(--v6-color-border,var(--border-strong,#cbd5e1)); border-radius:16px; color:var(--v6-color-text-muted,var(--text-muted,#64748b)); text-align:center; }
+.admin-students-page .mpin-description { margin-top:18px; color:var(--v6-color-text-muted,var(--text-muted,#64748b)); font-size:12px; line-height:1.6; }
+@media (max-width:900px) and (min-width:561px) {
+  .admin-students-table-head,.admin-student-row { grid-template-columns:minmax(140px,1fr) minmax(130px,.9fr) minmax(110px,.7fr); gap:12px; }
+  .admin-students-table-head span:last-child { display:none; }
+  .admin-student-actions { grid-column:1 / -1; padding-top:10px; border-top:1px dashed var(--v6-color-border,var(--border,#dce4de)); }
 }
+@media (max-width:560px) {
+  .admin-students-header { align-items:stretch; flex-direction:column; gap:14px; }
+  .admin-students-header .admin-operations-actions { align-items:stretch; flex-direction:column; }
+  .admin-students-header .admin-students-count { align-self:flex-start; }
+  .admin-students-page .admin-tariff-form { align-items:stretch; flex-direction:column; }
+  .admin-students-page .admin-tariff-form input,.admin-students-page .admin-tariff-form button,.admin-students-page .admin-tariff-form a { width:100%; max-width:none; }
+  .admin-students-table { overflow:visible; border:0; background:transparent; box-shadow:none; }
+  .admin-students-table-head { display:none; }
+  .admin-students-list { gap:11px; }
+  .admin-student-row { grid-template-columns:minmax(0,1fr); gap:11px; padding:15px; border:1px solid var(--v6-color-border,var(--border,#dce4de)); border-radius:15px; background:var(--v6-color-surface,var(--surface,#fff)); box-shadow:0 3px 12px rgba(20,35,28,.035); }
+  .admin-student-info strong { font-size:16px; }
+  .admin-student-contact { grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:8px; }
+  .admin-student-contact small { text-align:right; }
+  .admin-student-mpin-cell { padding:9px 0; border-top:1px solid var(--v6-color-border,var(--border,#dce4de)); border-bottom:1px solid var(--v6-color-border,var(--border,#dce4de)); }
+  .admin-student-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .admin-student-actions .admin-student-action { width:100%; min-width:0; min-height:46px; padding:0 8px; white-space:normal; text-align:center; }
+}
+
 
 .auth-form { margin-top: 22px; }
 .auth-form input { width: min(100%, 360px); letter-spacing: normal; font: 15px Arial, Helvetica, sans-serif; }
