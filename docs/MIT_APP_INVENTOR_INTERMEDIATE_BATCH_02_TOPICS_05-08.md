@@ -93,7 +93,7 @@ A. Elements. **(Benar)** B. Width. C. Selection. D. BackgroundColor.
    A. Hanya ketika aplikasi dihapus. B. Saat warna layar berubah. C. Setelah data klub ditambah atau diubah. **(Benar)** D. Setiap kali tombol volume ditekan.
    **Pembahasan:** ListView perlu dibangun ulang ketika sumber datanya berubah agar pilihan yang terlihat tetap sesuai.
 
-**Kunci Topik 5:** D, C, D, A, C.
+**Kunci Topik 5:** D, A, D, A, C.
 
 ---
 
@@ -178,7 +178,7 @@ A. Hanya buku pertama. B. Tidak membatasi hasil berdasarkan kategori. **(Benar)*
    A. Agar semuaBuku otomatis hilang. B. Agar data sumber tetap utuh dan hasil saat ini dapat dibangun ulang. **(Benar)** C. Agar tidak perlu memeriksa syarat. D. Agar aplikasi selalu online.
    **Pembahasan:** Memisahkan sumber dan hasil mencegah filter lama menghilangkan record dari pencarian berikutnya.
 
-**Kunci Topik 6:** D, C, C, D, B.
+**Kunci Topik 6:** D, C, C, B, B.
 
 ---
 
@@ -261,7 +261,7 @@ A. Mengubah warna tombol. B. Menghapus daftar sebelum mendaftar. C. Membandingka
    A. Agar hanya record yang memenuhi aturan yang disimpan. **(Benar)** B. Agar input selalu kosong. C. Agar semua data, termasuk yang salah, tersimpan. D. Agar aplikasi memerlukan internet.
    **Pembahasan:** Menyimpan setelah validasi menjaga koleksi tetap berisi record yang lengkap dan sesuai aturan.
 
-**Kunci Topik 7:** C, B, C, D, A.
+**Kunci Topik 7:** A, B, C, D, A.
 
 ---
 
