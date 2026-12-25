@@ -1228,3 +1228,14 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Auth/security/authorization, MPIN, secrets/environment, Vercel/infrastructure, CI/CD, deployment, merge to main, and Production remain outside this authorization. MPIN freeze remains highest priority.
 - Student access remains explicit enrollment only; no auto-enrollment. Preserve Scratch modules, student progress/enrollment, and all existing Lesson Engine gates/assessment rules.
 - Implementation target is `preview`; verify the exact commit with typecheck, unit tests, build, relevant Playwright E2E, and CI before reporting completion. No merge/deployment is implied.
+
+
+## 2026-12-25 — Owner direction: Bits2Bytes multi-program curriculum roadmap
+
+- Owner plans Bits2Bytes as a multi-program curriculum platform, not limited to Scratch or MIT App Inventor.
+- Explicit three-level paths: **Python Beginner / Intermediate / Advance** and **Roblox Studio Beginner / Intermediate / Advance**. MIT App Inventor also has the same three planned levels.
+- Future program families include HTML/CSS / Web Development, Godot / Game Development, and additional subjects/platforms as the owner decides. Their level structures must be defined per program; do not assume every program has exactly three levels.
+- Canonical planning hierarchy: Program → Level/Course → Module → Topic/Lesson → Learning Nodes and Assessments. Keep each program and level's blueprint/content modular rather than creating one giant curriculum file.
+- Scratch Beginner module 29 remains the pedagogical and Bits2Bytes Lesson Engine reference. Reuse its learning structure and quality standards, not Scratch-specific subject matter or project content.
+- This is a roadmap/documentation decision only. It creates no database records, IDs, enrollments, assignments, student progress, or runtime modules.
+- Full rules: docs/CURRICULUM_MASTER_RULES.md.
