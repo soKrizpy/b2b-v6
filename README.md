@@ -19,7 +19,7 @@ Scratch Beginner (module 29), Scratch Intermediate (module 32), and Scratch Adva
 ## Active curriculum — single source of truth
 
 - Read [Curriculum Authority](docs/CURRICULUM_AUTHORITY.md) before any curriculum work. For the complete end-to-end implementation checklist, known Quiz blocker, and required tests, follow [Curriculum Completion Runbook](docs/CURRICULUM_COMPLETION_RUNBOOK.md).
-- Only active module: **Scratch Beginner — 16 Topik**, module ID `29`.
+- Only active student module: **Scratch Beginner — 16 Topik**, module ID `29`. An inactive draft curriculum also exists: **MIT App Inventor Beginner — 16 Topik**, module ID `36`, with topics `248–263`; it is not published, released, or assigned to students.
 - Audience: kelas kecil, termasuk kelas 1 SD; keep the content simple and age-appropriate.
 - Exactly 16 topics = 16 learning meetings.
 - Each topic has one formative **Cek Pemahaman** multiple-choice question with exactly two options (A/B); it is unscored and separate from the formal Quiz.
