@@ -32,7 +32,7 @@ test.describe("Admin Kelola Siswa visual and responsive", () => {
 
     const rows = page.locator(".admin-student-row");
     await expect(rows.first()).toBeVisible();
-    await expect(rows).toHaveCount(await rows.count());
+    expect(await rows.count(), "Daftar siswa harus memuat minimal satu baris").toBeGreaterThan(0);
 
     const firstRow = rows.first();
     await expect(firstRow.getByRole("link", { name: "Edit Data" })).toBeVisible();
@@ -53,6 +53,7 @@ test.describe("Admin Kelola Siswa visual and responsive", () => {
       };
     });
     expect(appearance.rowRadius).not.toBe("0px");
+    expect(appearance.primaryBackground).not.toBe("rgba(0, 0, 0, 0)");
     expect(appearance.rowBackground).not.toBe("rgba(0, 0, 0, 0)");
 
     for (const viewport of [
