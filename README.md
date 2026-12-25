@@ -417,7 +417,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 ## MIT App Inventor Beginner — approved curriculum preparation (2026-12-25)
 
 - Owner approved an editorial draft for **MIT App Inventor Beginner — 16 Topik**, targeting kelas 4–6 SD.
-- Editorial authoring and static audit are complete. The owner has authorized ChatGPT/GAS to implement internal Bits2Bytes integration: application read/query code, Admin visibility/editor presentation, and existing Lesson Engine wiring. This is not an external MIT platform connection. The module is not active for students until valid existing runtime data is available and students are explicitly enrolled; Scratch Beginner (module 29) remains the only default active curriculum.
+- Editorial authoring and static audit are complete. Runtime data was separately imported with owner authorization as module 36 (inactive) and topics 248–263 (all draft). ChatGPT/GAS is authorized for internal Bits2Bytes read/query integration, Admin visibility/read-only presentation, and existing Lesson Engine wiring. This is not an external MIT platform connection. No student access exists until publication/release and explicit enrollment are separately authorized and completed; Scratch Beginner (module 29) remains the only active default student curriculum.
 - Blueprint: [docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md](docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md).
 - Batch 1 topics 1–4 are authored in [docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md): 48 learning nodes, 4 main products, 4 optional bonus missions, 4 A/B checks, 4 reflections, and 20 formal Quiz questions.
 - Keep the Scratch Bits2Bytes learning contract: 12 nodes/topic; four-field Project Brief; one main product and optional bonus; one A/B Cek Pemahaman; one Refleksi after Cek with the three standard prompts; five formal Quiz questions/topic with four options and explanations; module Final Boss 20 questions after all topics are authored.
@@ -445,7 +445,7 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Formal Quiz: 80 questions with balanced A/B/C/D keys = 20/20/20/20.
 - Final Boss: 20 integrative questions with balanced A/B/C/D keys = 5/5/5/5.
 - Batch files: [Batch 1](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md), [Batch 2](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_02_TOPICS_05-08.md), [Batch 3](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_03_TOPICS_09-12.md), [Batch 4](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_04_TOPICS_13-16.md). Blueprint: [docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md](docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md). Final Boss: [docs/MIT_APP_INVENTOR_BEGINNER_FINAL_BOSS_20.md](docs/MIT_APP_INVENTOR_BEGINNER_FINAL_BOSS_20.md).
-- This is an editorial draft only. MIT App Inventor/AI2 Companion, Android device, APK install, tutor/learner, and runtime validation remain pending. Scratch Beginner remains the only active default student curriculum; no database/runtime/Production activation occurred.
+- At this authoring checkpoint the material was an editorial draft. The later owner-authorized import is recorded below. MIT App Inventor/AI2 Companion, Android device, APK install, tutor/learner, and student-runtime validation remain pending. Scratch Beginner remains the only active default student curriculum.
 
 ## 2026-12-25 — MIT App Inventor technical audit
 
@@ -479,7 +479,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Owner explicitly authorized the scoped creation of MIT App Inventor Beginner curriculum data in Supabase. The module row is **ID 36**, title **MIT App Inventor Beginner — 16 Topik**, level beginner, is_active=false.
 - Created 16 topic rows **IDs 248–263**, order indexes 0–15. Every topic is draft, has no published_at, and uses a database-generated unique engine_topic_id; these values were not guessed or copied from Scratch.
 - Imported 192 learning nodes, 16 four-field Project Briefs, 16 A/B formative checks, 16 bonus missions, and 80 formal Quiz questions into topics.lesson_content. Quiz keys verified A/B/C/D = 20/20/20/20.
-- Created Final Boss assessment **ID 7** with 20 questions. Keys verified A/B/C/D = 5/5/5/5. The current module_assessment_questions schema has no explanation column, so all 20 authored explanations are preserved in lesson_content.finalBossExplanations on Topic 16 as a sidecar. The existing Final Boss runtime does not yet surface those explanations.
+- Created Final Boss assessment **ID 7** with 20 questions. Keys verified A/B/C/D = 5/5/5/5. Final Boss explanations are optional under the owner-approved curriculum rule; 20 draft explanations are preserved in lesson_content.finalBossExplanations on Topic 16 as surplus, not a release blocker. Formal Quiz explanations remain mandatory.
 - Verified 16 topics, 192 nodes, 80 Quiz questions, 20 Final Boss questions, 16 unique engine IDs, zero student_modules rows, and zero enrollments rows for module 36.
 - No topic was published, no student was enrolled/assigned/released, and no student progress, Scratch content, MPIN, Auth, schema, or other database records were changed.
 - The Admin Preview source query already includes MIT App Inventor%, but the currently served Preview deployment is older and still shows only Scratch modules. No deployment or merge was performed. AI2 Companion, Android-device, APK, and tutor/learner runtime tests remain **Belum diuji**.
@@ -490,3 +490,13 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Every formal Quiz question must include a meaningful explanation.
 - Final Boss explanations are optional. Final Boss still requires 20 integrative questions per module, four options, one correct answer per question, and balanced answer keys under [Curriculum Master Rules](docs/CURRICULUM_MASTER_RULES.md).
 - This is the shared rule for current and future Bits2Bytes programs; do not add schema/runtime work solely to display Final Boss explanations.
+
+
+## 2026-12-25 — MIT App Inventor Admin read-only integration
+
+- Admin → Materi & Proyek source now includes the `MIT App Inventor%` module prefix. Module 36 and its 16 draft topics can be listed once the updated Preview source is deployed.
+- App Inventor topic details are read-only: module delete, topic save, and topic delete controls are hidden. The panel shows the Project Brief and links to the full Staff Topic Preview.
+- Staff Topic Preview displays the ordered learningPath, Project Brief, authored A/B formative check and feedback, the three standard Reflection prompts after Cek, optional Bonus Mission, formal Quiz questions/explanations (answer keys only for Admin), and review summary.
+- Existing Scratch/legacy preview behavior is preserved for topics without an authored `formativeCheck`.
+- Source changes are committed on `preview`; exact-commit CI/E2E is pending. The currently served Preview deployment remains older and does not yet show App Inventor. No deployment or merge was performed in this integration pass.
+- No database/schema/row changes, enrollments, assignments, releases, student progress, Auth/MPIN, or Production changes occurred in this UI pass. AI2 Companion, Android, APK, and tutor/learner validation remain **Belum diuji**.
