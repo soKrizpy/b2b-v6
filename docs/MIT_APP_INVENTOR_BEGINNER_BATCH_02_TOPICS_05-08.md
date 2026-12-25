@@ -189,13 +189,13 @@ Apa kegunaan variabel angkaRahasia?
    **Pembahasan:** Ronde baru membutuhkan angka rahasia baru agar permainan dapat diulang.
 
 5. Mengapa input kosong perlu diperiksa?  
-   A. Supaya pemain tidak membandingkan tebakan yang belum diisi. **(Benar)**  
-   B. Agar layar berubah menjadi gelap.  
-   C. Agar aplikasi menghapus variabel.  
+   A. Agar layar berubah menjadi gelap.  
+   B. Agar aplikasi menghapus variabel.  
+   C. Supaya pemain tidak membandingkan tebakan yang belum diisi. **(Benar)**  
    D. Agar suara otomatis diputar.  
    **Pembahasan:** Pemeriksaan input membuat aplikasi memberi arahan yang jelas sebelum melakukan perbandingan.
 
-**Kunci Topik 6:** A, C, B, D, A.
+**Kunci Topik 6:** A, C, B, D, C.
 
 ---
 
@@ -282,13 +282,13 @@ Apa fungsi List pada aplikasi?
    **Pembahasan:** Validasi sederhana menjaga isi daftar tetap berguna dan mudah dibaca.
 
 5. Apa yang dilakukan Hapus Semua?  
-   A. Mengosongkan List dan memperbarui tampilan. **(Benar)**  
-   B. Mengganti warna HP.  
-   C. Menambah item baru.  
-   D. Menutup Designer.  
+   A. Mengganti warna HP.  
+   B. Menambah item baru.  
+   C. Menutup Designer.  
+   D. Mengosongkan List dan memperbarui tampilan. **(Benar)**  
    **Pembahasan:** List harus dikosongkan dan ListView diperbarui agar hasilnya terlihat di layar.
 
-**Kunci Topik 7:** C, A, D, B, A.
+**Kunci Topik 7:** C, A, D, B, D.
 
 ---
 
