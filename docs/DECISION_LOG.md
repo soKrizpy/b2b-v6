@@ -1151,3 +1151,13 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Preview and Production share one Supabase database. No database/remote migration or row write was performed because that would also affect Production. Runtime records and activation remain pending separate authorization.
 
 - Final Boss integration must be module-scoped: the active enrollment determines the assessment; the gate is closed when that module has no assessment or topics are incomplete; attempts use that module's assessment ID. No module ID or assessment ID is hardcoded for Scratch Advance.
+
+## 2026-12-25 — MIT App Inventor Beginner preparation approved
+
+- Owner approved preparation of MIT App Inventor Beginner for kelas 4, 5, and 6 SD, with 16 topics/meetings authored in four batches (1–4, 5–8, 9–12, 13–16).
+- Reuse the Scratch Bits2Bytes content contract: 12 learning nodes/topic; four-field Project Brief; one main product/topic; one optional bonus; one A/B Cek Pemahaman; one Refleksi after Cek using the three standard prompts; five four-option formal Quiz questions/topic with explanations; 20-question module Final Boss after all topics are complete.
+- Every topic must produce at least one runnable Android app/game. Use MIT AI2 Companion for testing; final outcome includes building and installing an APK on Android.
+- Topic 16 includes a fully guided Kuis Pintar example (start screen, questions, four answer choices, correctness feedback, score, result, replay) followed by a student-selected independent app/game.
+- Batch 1 topics 1–4 authored in `docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md`; blueprint in `docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md`.
+- This approval is for curriculum documentation preparation only. Scratch Beginner module 29 remains the only active default student curriculum. No module/topic IDs, database rows, enrollments, assignments, student progress, Quiz runtime, Final Boss runtime, Auth/MPIN, deployment, or Production were changed.
+- Technical validation of Batch 1 in MIT App Inventor/AI2 Companion remains pending; in particular, verify numeric TextBox input and division-by-zero handling.
