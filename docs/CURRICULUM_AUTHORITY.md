@@ -222,3 +222,13 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Batch 2 Quiz keys verified A/B/C/D = 5/5/5/5. Topics cover dynamic ListView/detail, search/filter/sort, validated forms and duplicate prevention, and state synchronization across Screens.
 - Combined Batch 1–2 progress: 8/16 topics, 96/192 learning nodes, 40/80 formal Quiz questions. Full technical audit and actual editor/AI2 Companion/Android/APK testing remain pending.
 - Intermediate remains documentation-only. No module/topic runtime records, enrollment, assignment, publication, or student access were created or changed.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Quiz correction and Batch 3
+
+- A full key audit compared each marked correct option against the per-topic key summary. Batch 1's 20 marked answers were balanced A/B/C/D = 5/5/5/5; key summaries for Topics 2–4 were corrected to match the marked options.
+- Batch 2's marked answers initially were not balanced. Six option positions were reordered while preserving the correct answer meaning; Batch 2 now has A/B/C/D = 5/5/5/5. All per-topic key summaries now match actual correct markers.
+- Batch 3 topics 9–12 authored in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md): 48 nodes, four Project Briefs/products/Bonus Missions/A-B checks/Reflections, and 20 formal Quiz questions with explanations. Keys verified against marked answers and summaries at A/B/C/D = 5/5/5/5.
+- Cumulative Intermediate authoring: 12/16 topics, 144/192 learning nodes, 60/80 formal Quiz questions. Cumulative key distribution A/B/C/D = 15/15/15/15.
+- Batch 3 topics cover public read-only Web API GET, JSON-to-Dictionary decoding, loading/error/timeout/retry, and TinyDB cache/offline behavior. Static technical audit and runtime validation remain pending.
+- Batch 4, Final Boss, complete editorial/static technical audits, App Inventor Editor, AI2 Companion, Android, and APK tests remain outstanding. Intermediate remains documentation-only; no module/topic runtime records, enrollment, assignment, publication, student access, database mutation, deployment, or Production change occurred.
