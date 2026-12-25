@@ -63,11 +63,11 @@
 - Preserve Vercel project `bits2bytes`, Production URL `https://bits2bytes.vercel.app`, and existing Supabase project.
 - Avoid repeated builds/deployments. Group related changes and inspect CI/Preview evidence for the exact commit.
 
-## Agent responsibility
+## Agent responsibility — current owner decision (2026-12-25)
 
-- Google AI Studio: UI/UX only.
-- Primary development agent: application logic, backend, integrations, database, Auth/security, secrets/infrastructure.
-- Follow `docs/AI_AGENT_RESPONSIBILITIES.md`; no agent may exceed its assigned scope.
+- ChatGPT/GAS owns BOTH curriculum and UI/UX, including curriculum research, authoring, audit, revision, documentation, presentation-layer implementation, and UI testing.
+- The primary development agent owns backend, database/Supabase, runtime data integration, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and cross-layer integration/testing.
+- This supersedes the older GAS-UI-only / separate curriculum-agent wording. Follow `AGENTS.md` and `docs/AI_AGENT_RESPONSIBILITIES.md` as the current authority.
 
 ## Important implementation caution
 
