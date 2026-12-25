@@ -523,3 +523,12 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Quiz keys verified A/B/C/D = 5/5/5/5. Topics cover dynamic ListView, search/filter/sorting, form validation/duplicate prevention, and multi-Screen state synchronization.
 - Combined progress: 8/16 topics, 96/192 learning nodes, 40/80 formal Quiz questions. Full technical audit and App Inventor editor, AI2 Companion, Android, and APK tests remain pending.
 - Intermediate remains documentation-only: no module/topic runtime records, enrollment, assignment, student release, or deployment was created.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate progress (Batch 3)
+
+- Batch 3 topics 9–12 authored in [docs/MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md](docs/MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md): 48 learning nodes, four Project Briefs/products/Bonus Missions/A-B checks/Reflections, and 20 formal Quiz questions with explanations.
+- Quiz key audit corrected the earlier report: Batch 1's marked answers were already balanced 5/5/5/5 but key summaries for Topics 2–4 were inaccurate; summaries now match. Batch 2's marked answers were not balanced and have been corrected by reordering six options; Batch 2 is now 5/5/5/5. Batch 3 is also 5/5/5/5. All per-topic summaries match actual marked correct answers.
+- Cumulative: 12/16 topics, 144/192 learning nodes (75%), 12/16 Project Briefs/products/Bonus Missions/Cek/Reflections, and 60/80 formal Quiz questions. Cumulative Quiz keys A/B/C/D = 15/15/15/15.
+- Batch 4 (Topics 13–16), Final Boss (20 questions), full editorial/static technical audit, and actual MIT App Inventor Editor/AI2 Companion/Android/APK tests remain pending. Batch 3 API endpoint and component behavior must be verified before claiming technical/runtime pass.
+- Intermediate remains documentation-only: no Intermediate module/topic runtime records, database/Supabase changes, enrollment, assignment, student release, deployment, or Production changes.
