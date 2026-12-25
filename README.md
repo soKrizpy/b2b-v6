@@ -36,8 +36,10 @@ Scratch Beginner (module 29), Scratch Intermediate (module 32), and Scratch Adva
 ## AI agent boundaries
 
 - Read `AGENTS.md` and [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md).
-- ChatGPT/GAS owns curriculum and UI/UX: curriculum research, design, authoring, audit, revision, documentation, and presentation-layer implementation/testing.
-- The primary development agent owns backend, database/Supabase, runtime data integration, Auth/security, secrets/environment, infrastructure, and CI/CD. Sensitive operations still require explicit owner approval.
+- ChatGPT/GAS owns curriculum, UI/UX, and the explicitly owner-approved INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content mapping, Admin module visibility/editor presentation, and reuse of the existing Lesson Engine.
+- This does not mean connecting Bits2Bytes to MIT App Inventor. Students open MIT App Inventor independently for practice.
+- GAS must not mutate Supabase or create/change database objects/data, SQL/migrations/RPC/triggers/RLS/Storage, Auth/authorization/security, MPIN, secrets, infrastructure, CI/CD, or Production. Missing data objects require a separate owner-approved operation; never guess module IDs or use mock data.
+- The primary development agent retains ownership of database/Supabase operations, Auth/security, secrets/environment, infrastructure, CI/CD, and security-sensitive cross-layer integration. Deployment, merge, and Production promotion still require separate explicit approval.
 
 ## Quality and change policy
 
