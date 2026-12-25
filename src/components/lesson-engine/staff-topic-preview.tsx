@@ -56,6 +56,8 @@ export default function StaffTopicPreview({ backHref, backLabel, roleLabel, topi
   }
 
   const slides: PreviewSlide[] = [];
+
+  if (hasAuthoredFormativeCheck) {
   if (typeof project.title === "string" && project.title) {
     slides.push({
       section: "Project Brief",
@@ -67,8 +69,6 @@ export default function StaffTopicPreview({ backHref, backLabel, roleLabel, topi
       </>,
     });
   }
-
-  if (hasAuthoredFormativeCheck) {
     learningPath.forEach((node, index) => slides.push({
       section: node.type === "practice" || node.type === "code" ? "Latihan & Praktik" : "Materi",
       title: node.title?.trim() || "Langkah " + (index + 1),
@@ -147,6 +147,17 @@ export default function StaffTopicPreview({ backHref, backLabel, roleLabel, topi
       title: node.title?.trim() || "Tantangan " + (index + 1),
       content: renderNode(node, index),
     }));
+  if (typeof project.title === "string" && project.title) {
+    slides.push({
+      section: "Project Brief",
+      title: project.title,
+      content: <>
+        {typeof project.description === "string" && <p>{project.description}</p>}
+        {typeof project.instructions === "string" && <p>{project.instructions}</p>}
+        {typeof project.referenceUrl === "string" && project.referenceUrl ? <p><a href={project.referenceUrl} target="_blank" rel="noreferrer">Buka referensi proyek</a></p> : null}
+      </>,
+    });
+  }
   }
 
   if (!slides.length) {
