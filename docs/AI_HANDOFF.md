@@ -732,3 +732,11 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Cumulative Quiz keys across Batches 1–2 are balanced A/B/C/D = 10/10/10/10.
 - Pending: AI2 Companion/device validation for all authored projects, including TextBox numeric conversion, list updates, and audio playback. Continue with Batch 3 topics 9–12.
 - No runtime/database/Supabase/Auth/MPIN/Production changes.
+
+## 2026-12-25 — MIT App Inventor Beginner preparation (Batch 3)
+
+- Authored Batch 3 topics 9–12 in `docs/MIT_APP_INVENTOR_BEGINNER_BATCH_03_TOPICS_09-12.md`.
+- Cumulative editorial progress: 12/16 topics; 144/192 nodes; 12/16 briefs/products/bonus/Cek/Refleksi; 60/80 formal Quiz questions.
+- Cumulative Quiz keys across Batches 1–3 are balanced A/B/C/D = 15/15/15/15.
+- Pending technical checks: Canvas.Dragged/DrawLine; Camera.AfterPicture path and ListView; TinyDB persistence; Clock.Timer and ImageSprite.CollidedWith. Continue with Batch 4 topics 13–16 and Final Boss after all topics.
+- No runtime/database/Supabase/Auth/MPIN/Production changes.
