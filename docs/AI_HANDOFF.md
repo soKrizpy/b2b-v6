@@ -768,3 +768,9 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Batch 3 Topics 9–12 static review complete. Verified Canvas.Dragged/DrawLine, Camera.AfterPicture, TinyDB methods, and collision event. Clarified sprite origins/bounds, Clock interval, and AI2 Companion shared TinyDB behavior.
 - Audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
 - Still pending: execute projects in MIT App Inventor/AI2 Companion, physical Android tests, APK build/install. Next static audit batch: 4 (Topics 13–16).
+
+## 2026-12-25 — MIT App Inventor Beginner static audit complete
+
+- Batch 4 Topics 13–16 static review complete. Added explicit game sprite bounds, movement, separate timers, collision/rollback, final quiz answer key state, score/visibility transitions, and APK build instructions.
+- All four batches (Topics 1–16) now passed static documentation review; audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
+- Remaining gate: execute all 16 projects in MIT App Inventor/AI2 Companion; test physical Android devices; build/install APKs; tutor/learner review. Do not mark runtime verified or activate module/database before separate owner approval.
