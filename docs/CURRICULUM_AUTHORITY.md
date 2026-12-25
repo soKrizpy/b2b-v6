@@ -1,5 +1,17 @@
 # Curriculum Authority — Bits2Bytes v6
 
+> **Mandatory master rulebook:** All future curriculum work must begin with [CURRICULUM_MASTER_RULES.md](CURRICULUM_MASTER_RULES.md). It defines the durable curriculum structure, assessment standards, quality audits, App Inventor Beginner/Intermediate/Advance roadmap, and the role of Scratch Beginner module 29 as the reference model.
+
+## MIT App Inventor roadmap — owner direction 2026-12-25
+
+- The owner plans three distinct curricula: **MIT App Inventor Beginner, Intermediate, and Advance**.
+- **Scratch Beginner (module 29)** is the reference for Bits2Bytes learning structure, Lesson Engine workflow, 12-node topic composition, Project Brief, Cek Pemahaman, Reflection, formal Quiz, Final Boss, and quality standards. Do not copy Scratch subject matter or projects into App Inventor.
+- MIT App Inventor Beginner has a 16-topic editorial blueprint for kelas 4–6 SD. It is not a runtime module yet.
+- Intermediate and Advance are planned future levels. Their content must provide genuine progression and must not simply repeat Beginner projects. Audience assumptions remain provisional until their blueprints are reviewed.
+- Read [Curriculum Master Rules](CURRICULUM_MASTER_RULES.md) before authoring or auditing any of these modules.
+- This roadmap does not create database records, module IDs, enrollments, assignments, progress, or runtime assessments. Verify runtime state before describing any module as active.
+
+
 **Status: SINGLE ACTIVE CURRICULUM.** This document is the only current curriculum authority for Student, Tutor, Admin, AI agents, and curriculum content work.
 
 ## Active module
