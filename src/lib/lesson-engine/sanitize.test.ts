@@ -22,10 +22,21 @@ describe("student lesson answer-key sanitization", () => {
       challenge: [{ title: "Tantangan", correctAnswer: "secret" }],
       project: { title: "Game", description: "Buat game", instructions: "Langkah", correct_answer: "private" },
       estimatedDurationMinutes: 30, quiz: [{ answer_index: 3 }], internalNotes: "not for students",
+      formativeCheck: {
+        question: "Apa fungsi Designer?",
+        options: [{ id: "A", label: "Tampilan" }, { id: "B", label: "Logika" }],
+        correctOption: "A", correctFeedback: "Betul", incorrectFeedback: "Coba lagi",
+        internalNotes: "must not be exposed",
+      },
     })).toEqual({
       learningPath: [{ title: "Materi" }],
       challenge: [{ title: "Tantangan" }],
       project: { title: "Game", description: "Buat game", instructions: "Langkah" },
+      formativeCheck: {
+        question: "Apa fungsi Designer?",
+        options: [{ id: "A", label: "Tampilan" }, { id: "B", label: "Logika" }],
+        correctOption: "A", correctFeedback: "Betul", incorrectFeedback: "Coba lagi",
+      },
       estimatedDurationMinutes: 30,
       introduction: null, objectives: [], review: null, completion: null,
     });
