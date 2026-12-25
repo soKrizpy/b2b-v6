@@ -569,3 +569,6 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Relevant official MIT component/block contracts were cross-checked. Full findings and RT-01–RT-15 runtime test matrix: [MIT App Inventor Intermediate Static Audit](docs/MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
 - **Still untested:** project assembly in App Inventor Editor, AI2 Companion, Android device tests, APK build/install, and tutor/learner review. No runtime pass is claimed.
 - Intermediate remains documentation-only. No module/topic runtime IDs/rows, Supabase/database changes, enrollment, assignment, publication, student access, deployment, or Production changes were made.
+
+
+- Final static-audit clarifications: procedure result uses its `result` output socket (not a separate `return` block); the accelerometer maze now specifies the wall sprites/assets and `CollidedWith` rollback behavior. See the [Intermediate Static Audit](docs/MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
