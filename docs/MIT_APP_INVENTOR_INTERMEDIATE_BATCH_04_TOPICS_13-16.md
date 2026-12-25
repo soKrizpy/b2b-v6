@@ -90,7 +90,7 @@ Tambahkan pilihan sensitivitas rendah/sedang/tinggi. Ubah faktor gerak, bukan ba
 ### Project Brief
 - **title:** Pengelola Data Kegiatan
 - **description:** Aplikasi mengelola daftar kegiatan fiktif, mengekspor daftar menjadi CSV, lalu membaca kembali file contoh.
-- **instructions:** Gunakan data fiktif dengan kolom kode, namaKegiatan, kategori, dan durasiMenit. Simpan data utama di TinyDB. Ekspor memakai File.SaveFile dan blok List to CSV Table. Impor file contoh dari Assets atau lokasi aplikasi yang sesuai, lalu uraikan dengan CSV Table to List. Periksa header dan jumlah kolom sebelum memasukkan data.
+- **instructions:** Gunakan data fiktif dengan kolom kode, namaKegiatan, kategori, dan durasiMenit. Simpan data utama di TinyDB. Ekspor memakai File.SaveFile dan blok list to csv table. Impor file contoh dari Assets atau lokasi aplikasi yang sesuai, lalu uraikan dengan list from csv table. Periksa header dan jumlah kolom sebelum memasukkan data.
 - **referenceUrl:** https://ai2.appinventor.mit.edu/reference/components/storage.html#File
 
 ### 12 Learning Nodes
@@ -98,11 +98,11 @@ Tambahkan pilihan sensitivitas rendah/sedang/tinggi. Ubah faktor gerak, bukan ba
 2. **Kenali Konsep** — CSV adalah teks berbentuk tabel. Baris memisahkan record dan kolom memisahkan nilai. Nilai yang mengandung koma, tanda kutip, atau baris baru memerlukan aturan quoting; jangan memecah setiap baris hanya dengan split koma.
 3. **Kenali Komponen** — Gunakan TinyDB1, File1, ListView1, tombol Ekspor/Impor, Label status, dan List blocks. Untuk dataset latihan lebih kompleks, DataFile dapat membaca CSV dan menyediakan Rows/Columns setelah sumber diproses.
 4. **Rancang Tampilan** — Tampilkan daftar kegiatan, jumlah record, status file, dan konfirmasi sebelum mengganti data. Beri label bahwa data latihan bersifat fiktif.
-5. **Lihat Contoh Blocks** — Ambil List of Dictionaries dari TinyDB, ubah menjadi List of Lists dengan urutan kolom tetap, gunakan List to CSV Table, lalu File.SaveFile. Untuk impor, baca file contoh, gunakan CSV Table to List, validasi header dan panjang setiap baris, lalu ubah baris valid menjadi record.
+5. **Lihat Contoh Blocks** — Ambil List of Dictionaries dari TinyDB, ubah menjadi List of Lists dengan urutan kolom tetap, gunakan list to csv table, lalu File.SaveFile. Untuk impor, baca file contoh, gunakan list from csv table, validasi header dan panjang setiap baris, lalu ubah baris valid menjadi record.
 6. **Praktik 1** — Tetapkan header: kode, namaKegiatan, kategori, durasiMenit. Buat minimal empat record fiktif dan pastikan setiap record memiliki empat field.
 7. **Praktik 2** — Buat proses konversi Dictionary menjadi baris List dengan urutan kolom yang sama. Tambahkan header sebagai baris pertama dan konversi tabel menggunakan blok CSV.
 8. **Praktik 3** — Ekspor ke nama file jelas, misalnya kegiatan_latihan.csv. Tampilkan status setelah event AfterFileSaved. Jangan menyatakan file berhasil sebelum event tersebut.
-9. **Rangkai Blocks Lengkap** — Ekspor: muat data → buat header dan baris → List to CSV Table → SaveFile → AfterFileSaved. Impor: baca file → CSV Table to List → cek header → cek jumlah kolom dan tipe nilai → pratinjau → konfirmasi → simpan ke TinyDB.
+9. **Rangkai Blocks Lengkap** — Ekspor: muat data → buat header dan baris → list to csv table → SaveFile → AfterFileSaved. Impor: baca file → list from csv table → cek header → cek jumlah kolom dan tipe nilai → pratinjau → konfirmasi → simpan ke TinyDB.
 10. **Uji di Android** — Uji file contoh dari Assets terlebih dahulu. Uji lokasi penyimpanan pada Companion dan APK secara terpisah karena lokasi dan batasan akses dapat berbeda menurut Scope dan versi Android. Jangan menjadikan akses folder publik sebagai syarat utama.
 11. **Cari dan Perbaiki** — Kolom bergeser: periksa urutan field. Data terpotong: periksa jumlah kolom. Nama kegiatan berisi koma: gunakan konversi CSV, bukan split sederhana. File tidak ditemukan: periksa nama, Scope, dan lokasi.
 12. **Rangkuman dan Siap Kirim** — Jelaskan struktur baris/kolom, tunjukkan ekspor dan impor, serta periksa data sebelum mengganti koleksi lokal.
@@ -146,8 +146,8 @@ Tambahkan ekspor data yang sudah difilter saja. Header tetap sama meskipun jumla
    A. Agar ukuran layar berubah. B. Agar aplikasi tidak perlu validasi. C. Agar nilai setiap kolom dibaca pada field tepat. **(Benar)** D. Agar file menjadi gambar.  
    **Pembahasan:** Urutan kolom menentukan cara data diubah kembali menjadi record.
 3. Blok yang sesuai untuk mengubah tabel List menjadi teks CSV adalah…
-   A. TinyDB.GetValue. B. List to CSV Table. **(Benar)** C. AccelerometerSensor.Shaking. D. Screen.OpenAnotherScreen.  
-   **Pembahasan:** List to CSV Table mengubah kumpulan baris dan kolom menjadi teks CSV.
+   A. TinyDB.GetValue. B. list to csv table. **(Benar)** C. AccelerometerSensor.Shaking. D. Screen.OpenAnotherScreen.  
+   **Pembahasan:** list to csv table mengubah kumpulan baris dan kolom menjadi teks CSV.
 4. Kapan aplikasi boleh menampilkan status ekspor berhasil?
    A. Saat tombol disentuh. B. Sebelum SaveFile dipanggil. C. Saat file belum dibuat. D. Setelah event AfterFileSaved diterima. **(Benar)**  
    **Pembahasan:** Event tersebut menandakan proses penulisan file telah selesai.
@@ -358,6 +358,7 @@ Tambahkan ekspor CSV katalog sesuai pola Topik 14 atau rekomendasi aktivitas ber
 
 1. Dokumentasi AccelerometerSensor menjelaskan Available, Enabled, XAccel/YAccel/ZAccel, serta event AccelerationChanged dan Shaking. Nilai sumbu dan arah harus diamati pada perangkat uji; materi menggunakan kalibrasi relatif dan pembatasan gerak. Referensi: https://ai2.appinventor.mit.edu/reference/components/sensors.html#AccelerometerSensor
 2. Dokumentasi File menjelaskan SaveFile, ReadFrom, AfterFileSaved, dan bahwa lokasi file bergantung pada Scope, Companion/compiled app, serta versi Android. Materi mengutamakan file latihan dalam Assets/private app scope dan mewajibkan verifikasi perangkat. Referensi: https://ai2.appinventor.mit.edu/reference/components/storage.html#File
-3. Dokumentasi Storage juga menyediakan DataFile untuk membaca CSV/JSON serta Rows, Columns, dan ColumnNames. Jika dipilih, uji pemrosesan asinkron dan struktur file pada versi editor yang dipakai. Referensi: https://ai2.appinventor.mit.edu/reference/components/storage.html#DataFile
-4. Semua contoh data harus fiktif. Jangan meminta nama lengkap, nomor telepon, alamat, lokasi presisi, akun, atau foto pribadi siswa.
-5. Tidak ada klaim sensor, CSV, izin file, AI2 Companion, Android, atau APK telah diuji. Audit runtime tetap pekerjaan terpisah.
+3. Dokumentasi Storage juga menyediakan DataFile untuk membaca CSV/JSON serta Rows, Columns, dan ColumnNames. SourceFile/ReadFile memproses file secara asinkron; DataFile tidak menyediakan event selesai, sehingga alur harus memastikan data sudah siap sebelum membaca properti hasil. Referensi: https://ai2.appinventor.mit.edu/reference/components/storage.html#DataFile
+4. Nama blok CSV resmi pada Blocks adalah `list to csv table` untuk ekspor tabel dan `list from csv table` untuk impor tabel. Blok ekspor mengutip field dengan tanda kutip ganda; jangan menggantinya dengan pemisahan teks berdasarkan koma. Referensi: https://appinventor.mit.edu/explore/ai2/support/blocks/lists.html
+5. Semua contoh data harus fiktif. Jangan meminta nama lengkap, nomor telepon, alamat, lokasi presisi, akun, atau foto pribadi siswa.
+6. Tidak ada klaim sensor, CSV, izin file, AI2 Companion, Android, atau APK telah diuji. Audit runtime tetap pekerjaan terpisah.
