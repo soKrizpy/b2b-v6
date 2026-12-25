@@ -70,6 +70,10 @@ html[data-theme="dark"] .admin-students-add { background:var(--v6-color-primary,
 .admin-student-action { display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; min-height:42px; padding:0 12px; border-radius:10px; text-decoration:none; font-size:12px; font-weight:750; }
 .admin-students-empty { padding:28px; border:1px dashed var(--v6-color-border,var(--border-strong,#cbd5e1)); border-radius:16px; color:var(--v6-color-text-muted,var(--text-muted,#64748b)); text-align:center; }
 .admin-students-page .mpin-description { margin-top:18px; color:var(--v6-color-text-muted,var(--text-muted,#64748b)); font-size:12px; line-height:1.6; }
+.admin-mpin-toast { position:fixed; top:20px; right:20px; z-index:10000; width:max-content; max-width:min(420px,calc(100vw - 32px)); padding:13px 16px; border:1px solid var(--v6-color-danger-border,#fecaca); border-radius:12px; background:var(--v6-color-surface,#fff); color:var(--v6-color-danger,#b91c1c); box-shadow:0 12px 32px rgba(15,23,42,.18); font-size:13px; font-weight:650; line-height:1.45; animation:admin-mpin-toast-in .18s ease-out; }
+@keyframes admin-mpin-toast-in { from { opacity:0; transform:translateY(-8px); } to { opacity:1; transform:translateY(0); } }
+@media(max-width:560px) { .admin-mpin-toast { top:12px; right:12px; left:12px; width:auto; max-width:none; } }
+
 @media (max-width:1100px) and (min-width:561px) {
   .admin-students-table-head,.admin-student-row { grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(110px,.7fr); gap:12px; }
   .admin-students-table-head span:last-child { display:none; }
