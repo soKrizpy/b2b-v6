@@ -311,26 +311,27 @@ Properti apa yang dibaca untuk mengambil tulisan yang diketik pengguna di TextBo
 2. **Kenali Konsep:** Blok matematika melakukan perhitungan. Operator tambah, kurang, kali, dan bagi menerima dua nilai. Kondisi if/else membantu aplikasi memilih tindakan sesuai keadaan, misalnya memeriksa apakah pembagi bernilai nol.
 3. **Kenali Komponen:** Gunakan TextBox_Angka1, TextBox_Angka2, Button_Tambah, Button_Kurang, Button_Kali, Button_Bagi, dan Label_Hasil. Atur NumbersOnly pada kedua TextBox jika tersedia pada versi komponen yang digunakan.
 4. **Rancang Tampilan:** Buat project `KalkulatorMini`. Tambahkan judul, dua label petunjuk angka, dua TextBox, empat tombol operasi, dan Label_Hasil. Atur Hint “Angka pertama” dan “Angka kedua”.
-5. **Lihat Contoh Blocks:** Pada event Button_Tambah.Click, set Label_Hasil.Text ke hasil blok matematika tambah yang memakai TextBox_Angka1.Text dan TextBox_Angka2.Text sebagai input numerik. Pastikan nilai TextBox dipakai sebagai angka, bukan digabung sebagai tulisan.
+5. **Lihat Contoh Blocks:** Pada event Button_Tambah.Click, set Label_Hasil.Text ke hasil blok matematika tambah yang memakai TextBox_Angka1.Text dan TextBox_Angka2.Text sebagai input. App Inventor dapat memakai teks angka pada soket matematika; jika ingin memaksa konversi numerik, tambahkan 0 pada nilai TextBox. Pastikan input kosong diperiksa sebelum operasi.
 6. **Praktik 1 — Siapkan Layar:** Tambahkan semua komponen dan beri nama konsisten. Atur Text tombol menjadi “+”, “−”, “×”, dan “÷”. Uji apakah kedua kolom dapat diisi angka.
 7. **Praktik 2 — Tambah dan Kurang:** Buat event Button_Tambah.Click dan Button_Kurang.Click. Masing-masing mengambil dua input lalu memakai blok matematika yang sesuai. Tampilkan hasil di Label_Hasil.
-8. **Praktik 3 — Kali, Bagi, dan Cek Nol:** Buat event perkalian. Untuk pembagian, periksa nilai TextBox_Angka2 sebelum menghitung. Jika sama dengan 0, tampilkan “Tidak bisa membagi dengan nol”. Jika tidak, tampilkan hasil pembagian.
-9. **Rangkai Blocks Lengkap:** Empat event tombol berdiri sendiri. Tambah: set hasil ke A + B. Kurang: A − B. Kali: A × B. Bagi: if B = 0 then tampilkan pesan; else set hasil ke A ÷ B. Gunakan blok matematika dan konversi nilai input ke angka sesuai blok/versi App Inventor yang digunakan; jangan menggabungkan input sebagai teks.
+8. **Praktik 3 — Kali, Bagi, dan Cek Nol:** Buat event perkalian. Sebelum setiap operasi, periksa apakah kedua TextBox tidak kosong. Jika ada yang kosong, tampilkan “Isi kedua angka terlebih dahulu”. Jika lengkap, hitung hasilnya. Untuk pembagian, periksa nilai TextBox_Angka2 sebelum menghitung. Jika sama dengan 0, tampilkan “Tidak bisa membagi dengan nol”. Jika tidak, tampilkan hasil pembagian.
+9. **Rangkai Blocks Lengkap:** Empat event tombol berdiri sendiri. Pada setiap event, periksa lebih dahulu apakah TextBox_Angka1.Text atau TextBox_Angka2.Text kosong. Jika salah satu kosong, tampilkan “Isi kedua angka terlebih dahulu” dan jangan menjalankan operasi. Jika keduanya terisi, gunakan blok matematika dengan TextBox.Text sebagai operand; untuk konversi eksplisit, gunakan blok tambah 0 + TextBox.Text. Tambah: A + B. Kurang: A − B. Kali: A × B. Bagi: periksa B = 0 terlebih dahulu; jika ya tampilkan pesan, jika tidak hitung A ÷ B.
 10. **Uji di Android:** Uji 8 + 2 = 10; 8 − 2 = 6; 8 × 2 = 16; 8 ÷ 2 = 4. Uji juga 8 ÷ 0; aplikasi harus menampilkan pesan dan tidak mencoba menampilkan hasil pembagian.
-11. **Cari dan Perbaiki:** Jika hasil seperti penggabungan angka, periksa bahwa input dipakai sebagai nilai numerik. Jika hasil operasi salah, cocokkan blok operator. Jika pembagian nol tetap dihitung, pastikan pemeriksaan B = 0 berada sebelum blok pembagian pada cabang else.
+11. **Cari dan Perbaiki:** Jika muncul error bad arguments, periksa input kosong terlebih dahulu. Jika hasil tidak numerik, gunakan pola 0 + TextBox.Text untuk konversi. Jika hasil operasi salah, cocokkan blok operator. Jika pembagian nol tetap dihitung, pastikan pemeriksaan B = 0 berada sebelum blok pembagian pada cabang else.
 12. **Rangkuman dan Siap Kirim:** Kamu belajar empat operasi matematika dan kondisi untuk mencegah pembagian dengan nol. Kirim screenshot layar kalkulator, blocks empat tombol, serta tabel hasil pengujian.
 
 ### Susunan Blocks acuan
-- when Button_Tambah.Click do → set Label_Hasil.Text to (angka(TextBox_Angka1.Text) + angka(TextBox_Angka2.Text))
-- when Button_Kurang.Click do → set Label_Hasil.Text to (angka(TextBox_Angka1.Text) − angka(TextBox_Angka2.Text))
-- when Button_Kali.Click do → set Label_Hasil.Text to (angka(TextBox_Angka1.Text) × angka(TextBox_Angka2.Text))
-- when Button_Bagi.Click do
-  - if angka(TextBox_Angka2.Text) = 0
-    - set Label_Hasil.Text to “Tidak bisa membagi dengan nol”
-  - else
-    - set Label_Hasil.Text to (angka(TextBox_Angka1.Text) ÷ angka(TextBox_Angka2.Text))
+Untuk setiap tombol operasi, gunakan pola pemeriksaan input berikut sebelum menghitung:
+- if TextBox_Angka1.Text = "" or TextBox_Angka2.Text = "" → set Label_Hasil.Text to “Isi kedua angka terlebih dahulu” dan jangan lanjutkan operasi.
+- else → lanjutkan ke blok matematika.
 
-**Catatan implementasi:** “angka(…)” pada daftar di atas adalah penjelasan bahwa input harus diproses sebagai nilai numerik, bukan nama blok literal. Saat authoring runtime, gunakan konektor/blok matematika yang tersedia di MIT App Inventor dan validasi hasil langsung pada Companion. Jangan menyalin notasi penjelas ini sebagai blok bernama angka.
+Rincian event:
+- when Button_Tambah.Click do → jika kedua input terisi, set Label_Hasil.Text to (0 + TextBox_Angka1.Text) + (0 + TextBox_Angka2.Text).
+- when Button_Kurang.Click do → jika kedua input terisi, set Label_Hasil.Text to (0 + TextBox_Angka1.Text) − (0 + TextBox_Angka2.Text).
+- when Button_Kali.Click do → jika kedua input terisi, set Label_Hasil.Text to (0 + TextBox_Angka1.Text) × (0 + TextBox_Angka2.Text).
+- when Button_Bagi.Click do → jika kedua input terisi, periksa (0 + TextBox_Angka2.Text) = 0; jika benar tampilkan “Tidak bisa membagi dengan nol”; jika salah set Label_Hasil.Text to (0 + TextBox_Angka1.Text) ÷ (0 + TextBox_Angka2.Text).
+
+**Catatan implementasi:** Angka 0 + TextBox.Text adalah pola konversi eksplisit untuk teks angka menjadi nilai numerik dalam blok matematika. Susun dengan blok Math yang tersedia; notasi di atas menjelaskan hubungan blok, bukan teks yang diketik ke dalam editor.
 
 ### Produk, Uji, dan Diagnosis
 **Produk:** Kalkulator Empat Operasi.
@@ -339,7 +340,9 @@ Properti apa yang dibaca untuk mengambil tulisan yang diketik pengguna di TextBo
 - Uji 3: 8 × 2 menghasilkan 16.
 - Uji 4: 8 ÷ 2 menghasilkan 4.
 - Uji 5: 8 ÷ 0 menampilkan pesan peringatan.
-- Uji 6: ganti angka dengan 12 dan 3; semua operasi ikut berubah.
+- Uji 6: kosongkan salah satu input lalu tekan setiap tombol; pesan pengisian tampil dan tidak ada operasi yang dijalankan.
+- Uji 7: ganti angka dengan 12 dan 3; semua operasi ikut berubah.
+- Uji 8: coba angka desimal dan bilangan negatif; hasil mengikuti operasi matematika.
 **Kesalahan umum:** input dianggap teks, operator tertukar, blok hasil masuk ke event yang salah, atau kondisi pembagi nol diletakkan setelah pembagian. Uji setiap tombol dengan angka kecil yang hasilnya mudah diperiksa.
 
 ### Misi Bonus
@@ -413,7 +416,7 @@ Apa yang harus dilakukan aplikasi jika angka kedua adalah 0 saat pengguna memili
 
 ## Catatan audit teknis sebelum batch dianggap final
 
-1. Validasi perilaku input numerik TextBox dan konversinya pada MIT App Inventor versi yang digunakan; notasi `angka(...)` di dokumen adalah penjelasan, bukan blok literal.
-2. Uji empat operasi kalkulator pada AI2 Companion, termasuk pembagi nol dan input kosong.
+1. Audit statis mengonfirmasi TextBox.Text adalah properti input teks; NumbersOnly membatasi keyboard saja. Karena itu input kosong tetap harus ditangani sebelum operasi.
+2. Uji empat operasi kalkulator pada AI2 Companion, termasuk pembagi nol, input kosong, desimal, dan bilangan negatif.
 3. Pastikan susunan komponen dan event berjalan di perangkat Android yang dipakai siswa.
 4. Periksa kembali seluruh instruksi dengan tutor/siswa sasaran untuk memastikan istilah UI mudah ditemukan.
