@@ -419,3 +419,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Target outcome: students test with MIT AI2 Companion and, by the final project, build an APK and install/run it on an Android phone. Topic 16 includes a fully guided Kuis Pintar example followed by a student-chosen project.
 - No runtime/database/Supabase, enrollment, assignment, student progress, Auth/MPIN, deployment, or Production changes are included. Runtime activation requires separate owner approval.
 - Authoring plan: Batch 1 (1–4), Batch 2 (5–8), Batch 3 (9–12), Batch 4 (13–16).
+
+## 2026-12-25 — MIT App Inventor Beginner authoring progress (Batch 2)
+
+- Batch 2 topics 5–8: [docs/MIT_APP_INVENTOR_BEGINNER_BATCH_02_TOPICS_05-08.md](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_02_TOPICS_05-08.md).
+- Cumulative: 8/16 topics, 96/192 learning nodes (50%), 8/16 products/briefs/bonus/Cek/Refleksi, and 40/80 formal Quiz questions.
+- Cumulative Quiz keys across 40 questions: A/B/C/D = 10/10/10/10.
+- Technical validation in MIT App Inventor/AI2 Companion remains pending; documentation does not mean runtime activation.
