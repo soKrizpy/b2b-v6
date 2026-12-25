@@ -171,3 +171,22 @@ Documentation-only changes. No database/Supabase rows, module IDs, enrollment/as
 - Final Boss: 20 questions, 80 options, 20 explanations, answer table matches all marked keys.
 - Aggregate structure: 16 topics; 192 learning nodes; 16 briefs/products/bonus/Cek/Refleksi; 80 Quiz Formal questions with 80 explanations and balanced keys 20/20/20/20; Final Boss 20 questions with balanced keys 5/5/5/5.
 - **Still not runtime verified:** all projects must be assembled and run in MIT App Inventor/AI2 Companion, then tested as APKs on target Android devices. Tutor/learner review remains pending. No website/database/runtime activation is authorized by this audit.
+
+
+## 2026-12-25 — Internal Bits2Bytes runtime-readiness audit
+
+**Scope:** Read-only inspection of the existing Preview Admin page, application source, and the connected Supabase module/topic catalog. No database writes or student-data changes.
+
+### Findings
+- The existing Admin → Materi & Proyek page reads module rows and then reads each module's non-archived topics. The current query was restricted to module IDs 29 and 32 plus titles beginning with Scratch Advance, so a future MIT App Inventor module could not appear even if its row existed.
+- Preview application code now includes the title prefix `MIT App Inventor%` in that Admin read query. This is an application-side query change only; it does not create a module or topic.
+- Read-only catalog query on 2026-12-25 returned four module rows: 29 Scratch Beginner (16 topics), 32 Scratch Intermediate (16), 33 Python Beginner (16), and 34 Scratch Advance (16). **No MIT App Inventor module row or topic records exist in the connected project.** No module ID has been guessed.
+- The existing Admin TopicEditor edits topic title, description, and the four Project Brief fields. It does not provide editing controls for the 12-node `lesson_content.learningPath`, formal Quiz questions, Cek Pemahaman, Reflection prompts, or Final Boss content. Its existing save API writes to Supabase; expanding those writes is outside the currently approved read-only database boundary.
+- Student Lesson Engine already consumes a topic's `lesson_content` through `getReleasedTopicWorkspace` and the existing workflow stages. Student access is derived from explicit module enrollment and topic release; no auto-enrollment or new lesson engine is needed.
+
+### Current gate
+- **Admin query support:** application-side filter updated on Preview; it will include a module only when a matching database row exists.
+- **Runtime module/data:** blocked because the App Inventor module/topic rows do not exist. Creating or importing those records requires a separate authorized database operation by the database owner; do not create them from this task.
+- **Full curriculum editing in Admin:** not supported by the current TopicEditor. Do not represent the existing editor as a full learning-node/assessment editor. Any new write path requires separate authorization because it mutates Supabase data.
+- **Student runtime:** cannot be activated or browser-validated until valid module/topic data exists and students are explicitly enrolled/released through the established workflow.
+- No enrollment, assignment, progress, Quiz/Final Boss runtime, Auth/MPIN, schema, SQL, database rows, deployment, or Production settings were changed.
