@@ -127,7 +127,7 @@ Apa fungsi if/else pada kuis?
 6. **Praktik 1 — Buat Variabel:** Buat variabel global angkaRahasia dengan nilai awal 1. Buat variabel tebakan dengan nilai awal 0. Variabel akan diisi ulang saat ronde dimulai.
 7. **Praktik 2 — Pilih Angka Acak:** Pada Screen1.Initialize, set angkaRahasia ke random integer from 1 to 10. Kosongkan TextBox dan tampilkan “Ayo tebak angka 1 sampai 10!”.
 8. **Praktik 3 — Bandingkan Tebakan:** Pada Button_Periksa.Click, jika input kosong tampilkan “Masukkan angka 1–10”. Jika tidak kosong, set tebakan to (0 + TextBox_Tebakan.Text). Jika tebakan < 1 atau tebakan > 10 atau tebakan ≠ round(tebakan), tampilkan “Masukkan bilangan bulat 1–10”. Jika valid, bandingkan dengan angkaRahasia: lebih kecil → “Terlalu kecil”; lebih besar → “Terlalu besar”; sama → “Tepat! Kamu berhasil!”.
-9. **Rangkai Blocks Lengkap:** Initialize → pilih angka acak 1–10 dan set petunjuk awal. Periksa.Click → jika input kosong, tampilkan pesan; jika terisi, set tebakan=(0 + TextBox_Tebakan.Text); tolak nilai di luar 1–10 atau bukan bilangan bulat (tebakan ≠ round(tebakan)); jika valid, bandingkan dengan angkaRahasia dan tampilkan petunjuk. MainLagi.Click → pilih angka acak baru, kosongkan input, dan kembalikan petunjuk awal. Pastikan angka rahasia tidak ditampilkan sebelum pemain berhasil.
+9. **Rangkai Blocks Lengkap:** Initialize → pilih angka acak 1–10 dan set petunjuk awal. Periksa.Click → jika input kosong, tampilkan pesan; jika terisi, set tebakan=(0 + TextBox_Tebakan.Text); tolak nilai di luar 1–10 atau bukan bilangan bulat (tebakan ≠ round(tebakan)); jika valid, bandingkan dengan angkaRahasia dan tampilkan petunjuk. MainLagi.Click → pilih angka acak baru, set tebakan=0, kosongkan input, dan kembalikan petunjuk awal. Pastikan angka rahasia tidak ditampilkan sebelum pemain berhasil.
 10. **Uji di Android:** Mainkan beberapa ronde. Untuk menguji semua cabang, sementara gunakan angkaRahasia tetap (misalnya 6), lalu masukkan 3, 9, dan 6. Setelah semua cabang terbukti, kembalikan pemilihan angka acak.
 11. **Cari dan Perbaiki:** Jika petunjuk selalu sama, periksa operator perbandingan. Jika angka rahasia tidak berubah saat Main Lagi, pastikan blok random berada pada event MainLagi.Click. Jika muncul error bad arguments, periksa input kosong dan konversi 0 + TextBox.Text. Jika tebakan di luar aturan, pastikan validasi rentang dan bilangan bulat dilakukan sebelum perbandingan.
 12. **Rangkuman dan Siap Kirim:** Kamu belajar variabel, angka acak, dan perbandingan. Kirim screenshot aplikasi dan bukti tiga hasil petunjuk yang berbeda.
@@ -214,7 +214,7 @@ Apa kegunaan variabel angkaRahasia?
 
 ### 12 Learning Nodes
 1. **Misi Proyek:** Buat Daftar Kegiatan Harianku. Pengguna dapat menambahkan beberapa kegiatan dan melihat semuanya dalam satu daftar.
-2. **Kenali Konsep:** List adalah kumpulan beberapa nilai dalam satu tempat. Setiap item memiliki posisi. Kita dapat menambah item ke List dan menampilkan daftar tersebut.
+2. **Kenali Konsep:** List adalah kumpulan beberapa nilai dalam satu tempat. Setiap item memiliki posisi. Kita dapat menambah item ke List dan menampilkan daftar tersebut. Pada proyek ini daftar disimpan selama aplikasi berjalan; belum disimpan permanen setelah aplikasi ditutup.
 3. **Kenali Komponen:** Gunakan TextBox_Kegiatan, Button_Tambah, Button_HapusSemua, ListView_Kegiatan, dan Label_Status. Buat variabel global `daftarKegiatan` sebagai list kosong.
 4. **Rancang Tampilan:** Buat project `DaftarKegiatan`. Letakkan kolom input, tombol Tambah, ListView, tombol Hapus Semua, dan Label_Status. Gunakan Hint “Contoh: membaca buku”.
 5. **Lihat Contoh Blocks:** Saat Button_Tambah.Click ditekan, jika TextBox_Kegiatan.Text tidak kosong, tambahkan teks tersebut ke global daftarKegiatan lalu set ListView_Kegiatan.Elements ke daftarKegiatan.
@@ -315,7 +315,7 @@ Apa fungsi List pada aplikasi?
 7. **Praktik 2 — Pasangkan Tombol:** Tambahkan tiga tombol dan tiga komponen Sound. Atur Source Sound_Tepuk ke file tepuk, Sound_Bel ke file bel, dan Sound_Lucu ke file lucu. Periksa nama file dengan teliti.
 8. **Praktik 3 — Buat Event Play:** Pada Blocks, buat event Click untuk setiap tombol dan panggil method Play pada Sound yang cocok. Jangan menukar pasangan tombol dan suara.
 9. **Rangkai Blocks Lengkap:** Button_Tepuk.Click → call Sound_Tepuk.Play; Button_Bel.Click → call Sound_Bel.Play; Button_Lucu.Click → call Sound_Lucu.Play. Jika suara terlalu panjang atau terpotong, periksa durasi dan karakteristik file, bukan menambahkan banyak event tanpa tujuan.
-10. **Uji di Android:** Jalankan lewat AI2 Companion dan uji ketiga tombol. Pastikan volume HP aktif dan izin/perangkat audio tersedia. Hasil yang diharapkan: setiap tombol memainkan suara yang sesuai.
+10. **Uji di Android:** Jalankan lewat AI2 Companion dan uji ketiga tombol. Pastikan volume HP aktif dan perangkat audio tersedia. Hasil yang diharapkan: setiap tombol memainkan suara yang sesuai.
 11. **Cari dan Perbaiki:** Jika tidak ada suara, periksa volume, Source, nama file Media, dan koneksi Companion. Jika suara tertukar, periksa komponen Sound yang dipanggil event. Jika file tidak ditemukan, unggah ulang file dengan nama yang benar.
 12. **Rangkuman dan Siap Kirim:** Kamu belajar menghubungkan tombol dengan komponen audio. Kirim screenshot Designer, daftar file Media, Blocks, dan video singkat tiga suara dimainkan.
 
