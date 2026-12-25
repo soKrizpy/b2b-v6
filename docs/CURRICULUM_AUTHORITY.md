@@ -111,3 +111,10 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - Batch 4 is documented in [MIT_APP_INVENTOR_BEGINNER_BATCH_04_TOPICS_13-16.md](MIT_APP_INVENTOR_BEGINNER_BATCH_04_TOPICS_13-16.md).
 - All materials remain editorial drafts. Technical validation in MIT App Inventor/AI2 Companion, Android device testing, Build APK/install verification, tutor/learner review, and runtime integration are pending.
 - Scratch Beginner module 29 remains the only active default student curriculum. No module/topic IDs, database rows, enrollment, assignment, student progress, assessment runtime, Auth/MPIN, or Production changes were made.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit (Batch 1)
+
+- Static technical review of Topics 1–4 completed. Structure: 48/48 nodes, four briefs/products/bonus/Cek/Refleksi, 20/20 Quiz questions; correct-answer markers match declared keys and distribution remains A/B/C/D = 5/5/5/5.
+- Topic 4 calculator guidance corrected: NumbersOnly keyboard behavior clarified; empty inputs guarded before arithmetic; explicit numeric coercion and division-by-zero check added; tests expanded for blank/decimal/negative input.
+- Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
+- This is static documentation review only. AI2 Companion, physical Android, and APK build/install validation remain pending. Continue with Batch 2 only after reporting this gate; do not activate runtime or write database rows.
