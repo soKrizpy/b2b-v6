@@ -1,6 +1,6 @@
 # MIT App Inventor Intermediate — Blueprint 16 Topik
 
-**Status:** Blueprint, Batch 1–4 (Topik 1–16), dan Final Boss 20 soal telah ditulis sebagai draft editorial. Audit editorial/teknis lengkap dan uji runtime masih belum selesai.
+**Status:** Blueprint, Batch 1–4 (Topik 1–16), dan Final Boss 20 soal telah ditulis sebagai draft editorial. Audit struktur dan referensi komponen utama selesai; review editorial penuh, audit seluruh blok, dan uji runtime masih belum selesai.
 **Target:** Siswa SMP (kelas 7–9).
 **Prasyarat:** Menyelesaikan MIT App Inventor Beginner atau lulus asesmen kesiapan setara.
 **Struktur:** 16 topik = 16 pertemuan; empat batch, masing-masing empat topik.
@@ -126,7 +126,7 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 | Batch 4 | Topik 13–16, struktur sama | Authored; 48 nodes, 20 Quiz; keys 5/5/5/5; runtime pending |
 | Final Boss | 20 soal integratif, kunci seimbang | Authored; 20/20 soal, 80 opsi, keys 5/5/5/5; runtime pending |
 | Editorial audit | Usia SMP, alur, duplikasi Beginner, kejelasan bahasa | Belum dimulai |
-| Static technical audit | Kebenaran Blocks/komponen dan kelayakan proyek | Belum dimulai |
+| Static technical audit | Kebenaran Blocks/komponen dan kelayakan proyek | Struktur dan referensi komponen utama ditinjau; audit seluruh blok masih perlu dituntaskan |
 | Runtime audit | Editor, AI2 Companion, Android, APK | Belum diuji |
 
 **Penting:** Blueprint dan Batch 1–4 adalah dokumen editorial, bukan runtime module. Belum ada module ID, topic ID, database row, Quiz runtime, Final Boss runtime, enrollment, assignment, atau publikasi yang dibuat. Semua tetap memerlukan otorisasi terpisah.
@@ -189,3 +189,11 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 - Intermediate authoring is complete: 16/16 topics, 192/192 learning nodes, 80/80 formal Quiz questions, and 20/20 Final Boss questions. Formal Quiz keys A/B/C/D = 20/20/20/20; Final Boss keys = 5/5/5/5.
 - Remaining work: full editorial audit of all 16 topics and assessments, static technical/component audit, and device/runtime validation in App Inventor Editor, AI2 Companion, Android, and APK. No runtime pass is claimed.
 - Documentation only. No module/topic IDs, runtime rows, Supabase changes, enrollment, assignment, publication, deployment, or Production changes.
+
+
+## 2026-12-25 — Intermediate static audit checkpoint
+
+- Added [MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md](MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md) with cumulative structural results, official component-reference checks, corrections, and runtime test matrix RT-01–RT-15.
+- The official CSV block labels in Batch 4 were corrected to `list to csv table` and `list from csv table`; DataFile's asynchronous parsing/no-completion-event behavior is explicitly noted.
+- Main reference checks cover ListView indexing, TinyDB/Companion behavior, Web response/timeout/JSON handling, AccelerometerSensor, File scope/events, DataFile, and CSV list blocks.
+- This checkpoint is not a full manual editorial proofread or an App Inventor block-by-block/runtime pass. Full editorial review, exhaustive block audit, AI2 Companion, Android, and APK tests remain pending.
