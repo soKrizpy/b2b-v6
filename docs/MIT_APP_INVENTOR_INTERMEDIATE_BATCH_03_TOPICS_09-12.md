@@ -9,7 +9,7 @@
 - Data contoh fiktif; tidak mengirim data siswa ke API.
 - API latihan memakai GET publik tanpa akun, API key, token, atau secret.
 - Endpoint contoh: `https://jsonplaceholder.typicode.com/posts/1` (GET read-only, data placeholder). Respons dan ketersediaan layanan harus diperiksa kembali saat praktik; jangan menjadikannya ketergantungan untuk menyelesaikan proyek.
-- Web component: `Url`, method `Get`, event `GotText(url, responseCode, responseType, responseContent)`, event `TimedOut(url)`, dan JSON decode hanya pada topik 10.
+- Web component: `Url`, method `Get`, event `GotText(url, responseCode, responseType, responseContent)`, event `TimedOut(url)`, properti `Timeout`, dan `JsonTextDecodeWithDictionaries` pada topik 10. Nilai `Timeout = 0` berarti menunggu tanpa batas; topik 11 memakai 10000 ms untuk latihan.
 - Setiap proyek mempunyai data cadangan lokal agar tetap dapat dipraktikkan ketika jaringan tidak tersedia.
 - Quiz Formal lima soal/topik, empat opsi, satu jawaban benar, dan pembahasan. Kunci batch ini disusun A/B/C/D = 5/5/5/5.
 
@@ -31,13 +31,13 @@
 2. **Kenali Konsep** — Web API adalah cara aplikasi meminta data dari layanan lain. Untuk latihan ini kita hanya membaca data dengan GET, bukan mengirim atau mengubah data.
 3. **Kenali Komponen** — Tambahkan Button `btnAmbilData`, Label `lblStatus`, Label `lblHasil`, dan komponen non-visible Web `WebPublik`. Gunakan nama yang sama pada semua Blocks.
 4. **Rancang Tampilan** — Tampilkan judul, tombol “Ambil Data”, status singkat, dan area hasil. Atur lblHasil agar teks panjang dapat dibaca; sediakan teks awal “Belum ada data”.
-5. **Lihat Contoh Blocks** — Pada `btnAmbilData.Click`: set `WebPublik.Url` ke `https://jsonplaceholder.typicode.com/posts/1`, set `lblStatus.Text` ke “Meminta data…”, lalu call `WebPublik.Get`. Pada `WebPublik.GotText`, tampilkan `responseContent` di lblHasil dan ubah status menjadi “Data diterima”. Ini masih respons mentah, belum diurai.
+5. **Lihat Contoh Blocks** — Pada `btnAmbilData.Click`: set `WebPublik.Url` ke `https://jsonplaceholder.typicode.com/posts/1`, set `lblStatus.Text` ke “Meminta data…”, lalu call `WebPublik.Get`. Pada `WebPublik.GotText`, periksa `responseCode`. Jika nilainya 200, tampilkan `responseContent` di lblHasil dan ubah status menjadi “Data diterima”; jika bukan 200, tampilkan pesan gagal. Ini masih respons mentah, belum diurai.
 6. **Praktik 1** — Buat Designer dan beri nama komponen sesuai daftar. Jalankan Companion. Pastikan tombol dan label terlihat.
 7. **Praktik 2** — Susun blok Click untuk mengatur URL, status, dan memanggil Get. Tekan tombol saat perangkat terhubung internet; amati perubahan status.
 8. **Praktik 3** — Susun event GotText dengan empat parameter. Tampilkan responseCode dan responseContent pada label. Pastikan teks tidak dianggap sebagai Blocks yang dapat ditempel.
 9. **Rangkai Blocks Lengkap** — Lengkapi Click → set Url → set status → Get; GotText → tampilkan kode respons dan isi respons. Jangan menaruh blok decode JSON pada topik ini.
 10. **Uji di Android** — Uji dengan internet aktif dan amati kode respons serta isi. Uji juga ketika internet dimatikan: proyek belum boleh menganggap permintaan selalu berhasil.
-11. **Cari dan Perbaiki** — Jika GotText tidak terjadi, periksa URL, koneksi, nama Web component, dan apakah Get benar-benar dipanggil. Jika respons kosong, tampilkan status dan coba lagi nanti; jangan menyalahkan pengguna.
+11. **Cari dan Perbaiki** — Jika GotText tidak terjadi, periksa URL, koneksi, nama Web component, dan apakah Get benar-benar dipanggil. Pastikan responseCode diperiksa sebelum menampilkan hasil sebagai sukses. Jika respons kosong, tampilkan status dan coba lagi nanti; jangan menyalahkan pengguna.
 12. **Rangkuman dan Siap Kirim** — Siswa dapat menjelaskan alur tombol → Get → GotText, menunjukkan respons publik, dan menjelaskan bahwa respons jaringan bisa gagal.
 
 ### Produk utama: Penjelajah Data Publik
@@ -95,7 +95,7 @@ Tambahkan kotak pilihan ID artikel 1–10. Validasi bahwa input berupa angka dal
 - **title:** Katalog Informasi dari API
 - **description:** Aplikasi mengubah respons JSON menjadi data terstruktur dan menampilkan judul serta isi artikel contoh.
 - **instructions:** Gunakan endpoint latihan yang sama. Setelah GotText menerima respons, panggil `WebPublik.JsonTextDecodeWithDictionaries(responseContent)`, simpan hasilnya ke variabel global recordArtikel, lalu ambil key `title` dan `body`. Tampilkan data cadangan jika proses gagal atau field tidak tersedia.
-- **referenceUrl:** https://ai2.appinventor.mit.edu/reference/components/connectivity.html#Web
+- **referenceUrl:** https://ai2.appinventor.mit.edu/reference/other/json-web-apis.html
 
 ### 12 Learning Nodes
 
@@ -166,14 +166,14 @@ Tampilkan juga nilai id dan userId sebagai metadata kecil. Jangan mengubahnya me
 ### Project Brief
 - **title:** Aplikasi Info Publik Tahan Gangguan
 - **description:** Aplikasi menampilkan status memuat, berhasil, atau gagal, dan menyediakan tombol coba lagi.
-- **instructions:** Gunakan WebPublik dan endpoint latihan. Tambahkan Label status, tombol Ambil Data dan Coba Lagi. Periksa responseCode pada GotText, tangani TimedOut, dan batasi retry manual melalui tombol agar alur mudah dipahami.
+- **instructions:** Gunakan WebPublik dan endpoint latihan. Tambahkan Label status, tombol Ambil Data dan Coba Lagi. Atur `WebPublik.Timeout` ke 10000 milidetik (10 detik), periksa responseCode pada GotText, tangani TimedOut, dan batasi retry manual melalui tombol agar alur mudah dipahami.
 - **referenceUrl:** https://ai2.appinventor.mit.edu/reference/components/connectivity.html#Web
 
 ### 12 Learning Nodes
 
 1. **Misi Proyek** — Buat aplikasi yang tetap memberi petunjuk ketika jaringan lambat atau permintaan gagal.
 2. **Kenali Konsep** — Permintaan jaringan tidak selalu berhasil. Loading berarti sedang menunggu; berhasil berarti respons diterima sesuai harapan; gagal berarti aplikasi perlu menjelaskan langkah berikutnya.
-3. **Kenali Komponen** — Gunakan WebPublik, btnAmbilData, btnCobaLagi, lblStatus, lblHasil, dan Notifier1. Atur properti \`WebPublik.Timeout\` ke 10000 milidetik sebagai batas tunggu latihan. Buat variabel global statusPermintaan dan jumlahPercobaan.
+3. **Kenali Komponen** — Gunakan WebPublik, btnAmbilData, btnCobaLagi, lblStatus, lblHasil, dan Notifier1. Atur properti `WebPublik.Timeout` ke 10000 milidetik sebagai batas tunggu latihan. Buat variabel global statusPermintaan dan jumlahPercobaan.
 4. **Rancang Tampilan** — Sediakan status yang mudah terlihat, hasil, dan tombol Coba Lagi. Tombol retry dapat disembunyikan atau dinonaktifkan saat tidak relevan.
 5. **Lihat Contoh Blocks** — Saat meminta: status “Memuat…”, jumlahPercobaan bertambah, tombol retry disembunyikan. Pada GotText: periksa responseCode; bila 200, tampilkan hasil dan “Berhasil”; bila tidak, tampilkan “Data belum dapat diambil” dan aktifkan retry. Pada TimedOut: tampilkan “Permintaan terlalu lama” dan aktifkan retry.
 6. **Praktik 1** — Tambahkan komponen dan status awal “Siap mengambil data”. Pastikan hasil lama dibersihkan atau diberi label “Data sebelumnya”.
@@ -317,3 +317,9 @@ Simpan teks waktu pembaruan yang dibuat saat data berhasil diterima. Tampilkan s
 - Kunci Quiz Batch 3: A=5, B=5, C=5, D=5.
 - Endpoint menggunakan data placeholder publik; runtime endpoint dan blok harus diuji ulang sebelum materi dinyatakan lolos audit teknis.
 - Belum dilakukan pengujian di App Inventor Editor, AI2 Companion, perangkat Android, atau APK.
+
+
+### Catatan referensi teknis awal
+- Dokumentasi MIT App Inventor untuk Web API dan JSON menunjukkan alur Get → GotText, penggunaan responseCode 200, decode melalui JsonTextDecodeWithDictionaries, dan akses key title/body. Referensi: https://ai2.appinventor.mit.edu/reference/other/json-web-apis.html
+- Referensi Web component menjelaskan bahwa GotText terjadi saat respons selesai, TimedOut terjadi saat permintaan melewati batas waktu, dan Timeout bernilai 0 berarti menunggu tanpa batas. Referensi: https://ai2.appinventor.mit.edu/reference/components/connectivity.html#Web
+- Ini merupakan pemeriksaan terhadap dokumentasi resmi, bukan pengujian proyek di editor atau perangkat. Pastikan kompatibilitas pada versi App Inventor/Android yang digunakan saat runtime audit.
