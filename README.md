@@ -559,3 +559,13 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Selected MIT component references were checked for ListView index behavior, TinyDB/Companion behavior, Web API response/timeout/JSON handling, AccelerometerSensor, File scopes/events, DataFile, and CSV blocks. Batch 4's CSV block names and DataFile notes were corrected.
 - This is a structural and selected-reference audit, not a full editorial proofread, exhaustive block-by-block verification, or runtime test. Full editorial review and App Inventor Editor/AI2 Companion/Android/APK tests remain pending.
 - Runtime test matrix RT-01–RT-15 is documented. No Intermediate runtime rows, Supabase/database changes, enrollment, assignment, publication, deployment, or Production changes occurred.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate editorial/static technical audit
+
+- Completed static editorial and technical review for all 16 topics: 192 learning nodes, 16 Project Briefs/products/Bonus Missions/A-B checks/Reflections, 80 formal Quiz questions with explanations, and 20 Final Boss questions.
+- Verified actual marked answer positions against per-topic summaries: formal Quiz keys are A/B/C/D = 20/20/20/20; Final Boss keys are 5/5/5/5.
+- Corrections: Batch 4 answer-key imbalance fixed; all Batch 4 Reflection headings standardized to **Refleksi**; CSV import clarified as File.ReadFrom → File.GotText → list from csv table; official empty Dictionary block name corrected; Topic 15 starter project and Topic 16 capstone component/screen/CRUD flows made more explicit.
+- Relevant official MIT component/block contracts were cross-checked. Full findings and RT-01–RT-15 runtime test matrix: [MIT App Inventor Intermediate Static Audit](docs/MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
+- **Still untested:** project assembly in App Inventor Editor, AI2 Companion, Android device tests, APK build/install, and tutor/learner review. No runtime pass is claimed.
+- Intermediate remains documentation-only. No module/topic runtime IDs/rows, Supabase/database changes, enrollment, assignment, publication, student access, deployment, or Production changes were made.
