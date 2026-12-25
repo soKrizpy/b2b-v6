@@ -714,3 +714,13 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Do not claim Advance is visible on the website until its module/topic/assessment records exist. Do not write the shared database without fresh operation-specific approval.
 
 - Final Boss is now module-scoped and ready to use each curriculum's own assessment record when present. The gate checks assessment existence and topic completion; attempt reads/writes use the selected assessment ID. No database records were seeded.
+
+## 2026-12-25 — MIT App Inventor Beginner curriculum preparation
+
+- Owner approved an editorial preparation draft for MIT App Inventor Beginner, targeting kelas 4–6 SD, in four batches of four topics.
+- Blueprint: `docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md`.
+- Batch 1 topics 1–4: `docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md`; 48/192 nodes, 4/16 project briefs/products/bonus/Cek/Refleksi, and 20/80 formal Quiz questions. Batch answer keys balanced A/B/C/D = 5/5/5/5.
+- Keep the shared Scratch-derived authoring contract: 12 nodes/topic, four-field brief, one main product, one optional bonus, one A/B check, one post-check reflection with three standard prompts, five four-option formal Quiz questions with explanations, and module Final Boss 20 questions after all topics are authored.
+- Android outcome: AI2 Companion testing during development; final project builds and installs an APK on a student's Android phone. Topic 16 requires the complete guided Kuis Pintar example plus a separate student-selected app/game.
+- Batch 1 is a document draft only. Verify numeric TextBox input behavior, all blocks, Companion behavior, and APK compatibility before runtime handoff. No database/runtime/Supabase/Auth/MPIN/Production changes or deployment.
+- Next authoring task: Batch 2 topics 5–8.
