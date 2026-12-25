@@ -96,10 +96,10 @@ describe("StaffTopicPreview", () => {
     expect(html).toContain("Peta Area Kerja Interaktif");
     expect(html).toContain("Buka slide 4: Di bagian mana kita menyusun tindakan?");
     expect(html).toContain("Buka slide 5: Refleksi setelah Cek Pemahaman");
-    expect(html).toContain("Buka slide 6: Quiz 1");
-    expect(html).toContain("Buka slide 10: Quiz 5");
-    expect(html).toContain("Buka slide 11: Hal penting yang sudah dipelajari");
-    expect(html).toContain("Buka slide 12: Misi Bonus");
+    expect(html).toContain("Buka slide 7: Quiz 1");
+    expect(html).toContain("Buka slide 11: Quiz 5");
+    expect(html).toContain("Buka slide 12: Hal penting yang sudah dipelajari");
+    expect(html).toContain("Buka slide 6: Misi Bonus");
     expect(html).not.toContain("/api/student/lessons/");
   });
 
