@@ -170,7 +170,7 @@ Apa kelebihan procedure result dibanding procedure biasa?
    A. Agar tombol berubah warna. B. Agar perhitungan tidak memakai masukan yang belum lengkap. **(Benar)** C. Agar procedure terhapus. D. Agar Screen bertambah.
    **Pembahasan:** Validasi mencegah perhitungan berjalan dengan data yang belum diberikan.
 
-**Kunci Topik 2:** A, C, D, B, D.
+**Kunci Topik 2:** B, C, D, A, B.
 
 ---
 
@@ -251,7 +251,7 @@ Apa yang digunakan Dictionary untuk menemukan sebuah nilai?
    A. get start value. B. make a list. C. set value for key. **(Benar)** D. close screen.
    **Pembahasan:** set value for key memperbarui value pada pasangan key yang dipilih.
 
-**Kunci Topik 3:** A, C, D, B, C.
+**Kunci Topik 3:** C, D, A, B, C.
 
 ---
 
@@ -336,7 +336,7 @@ Apa fungsi TinyDB pada aplikasi ini?
    A. Agar judul menjadi tebal. B. Agar TinyDB tersambung internet. C. Agar aplikasi membuat Screen baru. D. Agar aplikasi tidak mengakses posisi yang tidak ada atau item yang salah. **(Benar)**
    **Pembahasan:** Indeks yang tidak valid dapat menyebabkan error atau mengubah record yang tidak dimaksud.
 
-**Kunci Topik 4:** A, C, D, B, D.
+**Kunci Topik 4:** D, A, B, C, D.
 
 ---
 
