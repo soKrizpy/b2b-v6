@@ -120,3 +120,34 @@ Documentation-only changes. No database/Supabase rows, module IDs, enrollment/as
 
 ### Scope boundary
 Documentation-only changes. No database/Supabase rows, module IDs, enrollment/assignment/progress, assessment runtime, Auth/MPIN, deployment, or Production changes. Playwright is not applicable to this documentation-only audit pass.
+
+## Batch 4 — Topics 13–16
+
+**Audit result:** Static technical review passed after clarifying game movement, timer state, collision handling, and final quiz flow. Runtime verification remains pending.
+
+### Structure and assessment checks
+- 4/4 topic sections; 48/48 learning nodes (12 per topic).
+- 4/4 four-field Project Briefs, main products, Bonus Missions, A/B checks, and three-prompt Reflections.
+- 20/20 formal Quiz questions with explanations; marked correct options match declared keys.
+- Batch answer-key distribution: A=5, B=5, C=5, D=5.
+
+### Technical review and corrections
+1. **Topic 13 — Game Hindari Rintangan:** Set both sprites' OriginX/OriginY to 0 so X/Y coordinates use the top-left origin; defined initial positions, 20-pixel button movement, player bounds, 100 ms Clock interval, 5-pixel fall step, and random obstacle bounds. Game Over now disables the Clock and direction buttons.
+2. **Topic 14 — Game Kejar Skor Tertinggi:** Added missing left/right controls to the component list and defined two distinct timers: 100 ms for falling-object movement and 1000 ms for countdown seconds. Added initial sprite positions, bounds-aware random reset, lives/score/time updates, and a guarded AkhiriGame procedure that stops both clocks and controls once.
+3. **Topic 15 — Game Petualangan Labirin:** Added the missing selesai state, explicit direction-button names and 5-pixel movement, OriginX/OriginY setup, and a real image asset for wall ImageSprites (ImageSprite does not use Canvas PaintColor as its picture). Collision handling restores the prior position on walls and disables controls on reaching the goal. The optional moving-wall bonus now calls for a Clock component.
+4. **Topic 16 — Proyek Akhir:** Added jawabanBenar to the quiz state, exact answer-key assignments for all three example questions, score-label updates, answer-button lockout, Button_Lanjut visibility rules, result-page transition, and Main Lagi return to the opening page. Confirmed the documented Build menu choice is Android App (.apk).
+
+### Authoritative references checked
+- MIT App Inventor Drawing and Animation: https://punya.appinventor.mit.edu/reference/components/animation.html — ImageSprite origin, X/Y, dimensions, collision events, and Canvas coordinates.
+- MIT App Inventor animation teaching module: https://appinventor.mit.edu/explore/teach/module-2-2/animation.html — Clock.TimerInterval is in milliseconds and Timer events support repeated sprite movement/game countdowns.
+- MIT App Inventor Build APK guide: https://appinventor.mit.edu/explore/ai2/build — Build → Android App (.apk), download, transfer to Android, and install.
+
+### Runtime tests still required
+- Topic 13: both movement buttons, bounds, obstacle reset, collision, Game Over, and disabled controls.
+- Topic 14: score on catch, one life lost per missed star, countdown accuracy, both Game Over conditions, and exactly-once AkhiriGame behavior.
+- Topic 15: all four movement directions, wall collision rollback, reachable goal, and controls disabled after winning.
+- Topic 16: opening/quiz/result visibility, all answer keys, correct and incorrect answers, duplicate-answer prevention, score, next question, Main Lagi, and student-selected project.
+- Build APK, transfer/install/run on supported Android devices, and record device/Android/editor versions and actual results. Do not claim universal compatibility.
+
+### Scope boundary
+Documentation-only changes. No database/Supabase rows, module IDs, enrollment/assignment/progress, assessment runtime, Auth/MPIN, deployment, or Production changes. Playwright is not applicable to this documentation-only audit pass.
