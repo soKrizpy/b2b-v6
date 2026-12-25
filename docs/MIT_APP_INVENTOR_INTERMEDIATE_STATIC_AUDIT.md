@@ -117,3 +117,5 @@ Audit Final Boss memeriksa nomor soal 1–20, jumlah opsi, penanda jawaban benar
 - Audit editorial statis dan audit teknis statis atas alur proyek, nama komponen/event/metode, susunan Blocks acuan, dan keterkaitan praktik–produk–test case telah dilakukan. Pengujian dengan menyusun seluruh proyek di editor, uji perangkat, dan review tutor/siswa tetap belum dilakukan.
 - Sebelum modul dinyatakan siap dipakai, jalankan matriks RT-01 sampai RT-15 dan catat perangkat, versi Android, versi Companion/editor, hasil aktual, serta bukti.
 - Tidak ada module ID/topic ID Intermediate, runtime row, Supabase/database mutation, enrollment, assignment, publication, student access, deployment, atau Production change dalam pekerjaan ini.
+
+14. Brief Topik 13 diselaraskan dengan nama komponen dan aset yang dipakai pada node: Canvas1, ImageSprite_Bola, ImageSprite_Dinding1–3, AccelerometerSensor1, tombol kontrol, `bola.png`, dan `dinding.png`.
