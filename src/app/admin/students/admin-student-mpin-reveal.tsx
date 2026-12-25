@@ -47,7 +47,7 @@ export default function AdminStudentMpinReveal({
         !response.ok ||
         !result.success ||
         typeof result.mpin !== "string" ||
-        !/^\\d{6}$/.test(result.mpin)
+        !/^\d{6}$/.test(result.mpin)
       ) {
         setError(
           result.error ||
