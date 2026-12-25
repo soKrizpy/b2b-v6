@@ -169,3 +169,13 @@ Use the conceptual hierarchy **Program → Level/Course → Module → Topic/Les
 Scratch Beginner module 29 remains the reference implementation for Bits2Bytes lesson structure and quality. Its Scratch-specific content must not be copied into Python, Roblox, App Inventor, Web Development, or Godot curricula. See [CURRICULUM_MASTER_RULES.md](CURRICULUM_MASTER_RULES.md) for the full multi-program rules and level-progression requirements.
 
 This roadmap records future intent only. It does not create module records, IDs, topic data, enrollments, assignments, or runtime availability.
+
+
+## 2026-12-25 — MIT App Inventor Beginner database state (owner-authorized)
+
+- Supabase module **36** now exists as **MIT App Inventor Beginner — 16 Topik**, level=beginner, is_active=false.
+- Topic rows **248–263** were created in order 0–15. All 16 remain status=draft with published_at=null; no student-facing release occurred.
+- Runtime content imported: 192 learning nodes, 16 Project Briefs, 16 A/B formative checks, 16 bonus missions, and 80 formal Quiz items. Quiz key distribution verified 20/20/20/20.
+- Final Boss assessment **7** contains 20 questions; key distribution verified 5/5/5/5. Because the existing module_assessment_questions table has no explanation column, the 20 explanations are preserved as topics.lesson_content.finalBossExplanations on Topic 16. Runtime display of these explanations is not yet implemented.
+- No enrollment, assignment, release event, student progress, Scratch, MPIN, Auth, or schema changes were made. Scratch Beginner module 29 remains the only active default student curriculum.
+- Admin query source supports the MIT App Inventor% title prefix, but the served Preview deployment has not updated and still shows the previous three Scratch modules. No deployment or merge was performed. Actual App Inventor/AI2 Companion, Android-device, and APK tests remain **Belum diuji**.
