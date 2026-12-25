@@ -83,7 +83,7 @@ Tambahkan kotak pilihan ID artikel 1–10. Validasi bahwa input berupa angka dal
    A. Pesan “Meminta data…” agar pengguna tahu proses berlangsung. B. Pesan “Berhasil” walau belum ada respons. C. Hasil lama sebagai data baru. D. Layar kosong tanpa petunjuk. **(Benar)**
    **Pembahasan:** Status proses memberi umpan balik yang jujur sambil menunggu respons.
 
-**Kunci Topik 9:** A, C, D, B, A.
+**Kunci Topik 9:** A, C, D, B, D.
 
 ---
 
@@ -228,7 +228,7 @@ Tambahkan batas tiga percobaan manual berturut-turut. Setelah batas tercapai, mi
    A. Memanggil kembali procedure permintaan dan memperbarui status. **(Benar)** B. Menampilkan data baru tanpa meminta. C. Menghapus aplikasi. D. Mengubah kode respons sebelumnya.
    **Pembahasan:** Retry harus menjalankan alur permintaan yang sama dan menampilkan status proses terbaru.
 
-**Kunci Topik 11:** A, B, C, D, A.
+**Kunci Topik 11:** A, C, B, D, A.
 
 ---
 
