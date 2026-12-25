@@ -483,3 +483,10 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Verified 16 topics, 192 nodes, 80 Quiz questions, 20 Final Boss questions, 16 unique engine IDs, zero student_modules rows, and zero enrollments rows for module 36.
 - No topic was published, no student was enrolled/assigned/released, and no student progress, Scratch content, MPIN, Auth, schema, or other database records were changed.
 - The Admin Preview source query already includes MIT App Inventor%, but the currently served Preview deployment is older and still shows only Scratch modules. No deployment or merge was performed. AI2 Companion, Android-device, APK, and tutor/learner runtime tests remain **Belum diuji**.
+
+
+## 2026-12-25 — Assessment explanation rule clarification
+
+- Every formal Quiz question must include a meaningful explanation.
+- Final Boss explanations are optional. Final Boss still requires 20 integrative questions per module, four options, one correct answer per question, and balanced answer keys under [Curriculum Master Rules](docs/CURRICULUM_MASTER_RULES.md).
+- This is the shared rule for current and future Bits2Bytes programs; do not add schema/runtime work solely to display Final Boss explanations.
