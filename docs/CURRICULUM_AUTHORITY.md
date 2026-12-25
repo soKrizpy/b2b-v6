@@ -206,3 +206,11 @@ This roadmap records future intent only. It does not create module records, IDs,
 - This is curriculum planning only. No Intermediate module ID, topic IDs, database rows, assessment runtime, enrollment, assignment, publication, or student access has been created. Do not infer or reuse Beginner module 36 or topic IDs 248–263.
 - Batch authoring, formal Quiz, Final Boss, editorial audit, static technical audit, and runtime testing are not yet complete. Verify official component/block behavior as each batch is authored.
 - Keep Intermediate distinct from Beginner; use only fictitious sample data, public read-only APIs without secrets, and offline fallback. No database/runtime mutation, deployment, or release is authorized by this preparation request.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Batch 1 authoring
+
+- Batch 1 topics 1–4 authored in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_01_TOPICS_01-04.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_01_TOPICS_01-04.md): 48/48 learning nodes, four briefs/products/bonus/checks/reflections, and 20/20 formal Quiz questions.
+- Quiz key distribution verified A/B/C/D = 5/5/5/5. Topics cover multi-screen navigation and data passing, reusable procedures and result values, Dictionary records, and TinyDB local persistence/CRUD.
+- This is an editorial draft with structural checks; full static technical audit and actual MIT App Inventor/AI2 Companion/Android/APK tests remain pending.
+- No Intermediate module ID, topic IDs, runtime rows, enrollment, assignment, publication, or student access were created or changed. Beginner module 36 and topic IDs 248–263 are not to be reused for Intermediate.
