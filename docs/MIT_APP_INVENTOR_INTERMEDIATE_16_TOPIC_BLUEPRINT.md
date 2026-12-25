@@ -1,6 +1,6 @@
 # MIT App Inventor Intermediate — Blueprint 16 Topik
 
-**Status:** Blueprint kurikulum dan peta kompetensi awal; belum ada batch materi, Quiz, Final Boss, atau data runtime.
+**Status:** Blueprint dan Batch 1 (Topik 1–4) telah ditulis sebagai draft editorial; Batch 2–4, Final Boss, audit teknis lengkap, dan uji runtime masih belum selesai.
 **Target:** Siswa SMP (kelas 7–9).
 **Prasyarat:** Menyelesaikan MIT App Inventor Beginner atau lulus asesmen kesiapan setara.
 **Struktur:** 16 topik = 16 pertemuan; empat batch, masing-masing empat topik.
@@ -119,7 +119,7 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 | Tahap | Deliverable | Status |
 |---|---|---|
 | Blueprint | Peta kompetensi 16 topik, target SMP, prasyarat, batas level | Selesai sebagai rancangan awal |
-| Batch 1 | Topik 1–4, 48 nodes, 4 brief/proyek/bonus/check/refleksi, 20 Quiz | Belum dimulai |
+| Batch 1 | Topik 1–4, 48 nodes, 4 brief/proyek/bonus/check/refleksi, 20 Quiz | Draft authored; structural count and Quiz key balance checked; technical audit pending |
 | Batch 2 | Topik 5–8, struktur sama | Belum dimulai |
 | Batch 3 | Topik 9–12, struktur sama | Belum dimulai |
 | Batch 4 | Topik 13–16, struktur sama | Belum dimulai |
@@ -128,7 +128,7 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 | Static technical audit | Kebenaran Blocks/komponen dan kelayakan proyek | Belum dimulai |
 | Runtime audit | Editor, AI2 Companion, Android, APK | Belum diuji |
 
-**Penting:** Blueprint ini bukan batch materi lengkap dan bukan runtime module. Belum ada module ID, topic ID, database row, Quiz runtime, Final Boss runtime, enrollment, assignment, atau publikasi yang dibuat. Semua tetap memerlukan otorisasi terpisah.
+**Penting:** Blueprint dan Batch 1 adalah dokumen editorial, bukan runtime module. Belum ada module ID, topic ID, database row, Quiz runtime, Final Boss runtime, enrollment, assignment, atau publikasi yang dibuat. Semua tetap memerlukan otorisasi terpisah.
 
 ## 9. Aturan kelanjutan
 
@@ -139,3 +139,13 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 5. Tulis Final Boss setelah 16 topik selesai agar cakupan integratif mewakili seluruh modul.
 6. Update dokumen authority dan README saat status authoring berubah.
 7. Jangan membuat/mengubah data Supabase, schema, module/topic IDs, enrollment, assignment, progress, assessment runtime, Auth/MPIN, deployment, atau Production tanpa otorisasi operasi yang spesifik.
+
+
+## 2026-12-25 — Batch 1 authoring checkpoint
+
+- Batch 1 topics 1–4 authored in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_01_TOPICS_01-04.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_01_TOPICS_01-04.md).
+- Structural authoring count: 4/16 topics, 48/192 learning nodes, 4/16 Project Briefs, main products, Bonus Missions, A/B checks, and Reflections; 20/80 formal Quiz questions.
+- Batch 1 Quiz keys checked at A/B/C/D = 5/5/5/5. Formal Quiz explanations are present in the authored questions.
+- Topics cover multi-screen navigation/start values, reusable procedures and procedure results, Dictionary records, and TinyDB persistence with list-of-dictionary CRUD.
+- This is an editorial draft and initial structural check only. A full technical audit of every block/property and runtime tests in the current App Inventor editor, AI2 Companion, Android, and APK remain pending. In particular, multi-screen behavior must be tested in the actual Companion/device setup.
+- No Intermediate module/topic IDs or runtime data were created; no Supabase, enrollment, assignment, student progress, publication, deployment, or Production change occurred.
