@@ -1,6 +1,6 @@
 # Bits2Bytes v6 — Project Authority
 
-> **Mandatory curriculum rulebook:** [docs/CURRICULUM_MASTER_RULES.md](docs/CURRICULUM_MASTER_RULES.md). Read this before any curriculum design, authoring, audit, or integration. Scratch Beginner (module 29) is the reference model for Bits2Bytes learning structure; the planned MIT App Inventor roadmap is Beginner → Intermediate → Advance. These are separate curricula and must not copy Scratch subject matter.
+ > **Mandatory curriculum rulebook:** [docs/CURRICULUM_MASTER_RULES.md](docs/CURRICULUM_MASTER_RULES.md). Read this before any curriculum design, authoring, audit, or integration. Scratch Beginner (module 29) is the reference model for Bits2Bytes learning structure; MIT App Inventor has three separate levels: Beginner → Intermediate → Advance. These are separate curricula and must not copy Scratch subject matter.
 
 
 
@@ -27,6 +27,15 @@ Scratch Beginner (module 29), Scratch Intermediate (module 32), and Scratch Adva
 - Runtime curriculum data lives in Supabase module 29. Preserve its IDs, order, mappings, content, quizzes, assessment, and progress unless the owner approves a specific change.
 - Admin → Materi & Proyek lists Scratch Beginner (module 29) and the owner-approved Scratch Intermediate content (module 32) for editing. This admin visibility does not create student assignments or change student progress. Scratch Advance remains deferred.
 - Old curriculum drafts and the obsolete `scratch-beginner-12-pertemuan.json` are not sources of truth.
+
+### MIT App Inventor Intermediate — editorial curriculum status
+
+- **Authoring complete:** 16/16 topics, 192/192 learning nodes, 16 Project Briefs, 16 main projects, 16 optional Bonus Missions, 16 Cek Pemahaman A/B, and 16 Reflections.
+- **Formal Quiz:** 80/80 questions (five per topic), each with four options and an explanation; answer keys A/B/C/D = 20/20/20/20.
+- **Final Boss:** 20/20 integrative questions; answer keys A/B/C/D = 5/5/5/5. Final Boss explanations are optional.
+- **Static editorial and technical audit:** complete; see [blueprint](docs/MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md) and [static audit](docs/MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
+- **Audience/prerequisite:** SMP kelas 7–9; Beginner completion or equivalent skills.
+- **Important boundary:** this is a completed documentation draft only. No verified Intermediate runtime module/topic records, publication, enrollment, assignment, student access, or App Inventor/Android runtime tests. Scratch Beginner module 29 remains the only active default student curriculum.
 
 ## Formal Quiz consistency and versioning
 
