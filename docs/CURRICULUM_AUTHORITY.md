@@ -6,7 +6,7 @@
 
 - The owner plans three distinct curricula: **MIT App Inventor Beginner, Intermediate, and Advance**.
 - **Scratch Beginner (module 29)** is the reference for Bits2Bytes learning structure, Lesson Engine workflow, 12-node topic composition, Project Brief, Cek Pemahaman, Reflection, formal Quiz, Final Boss, and quality standards. Do not copy Scratch subject matter or projects into App Inventor.
-- MIT App Inventor Beginner has a 16-topic editorial blueprint for kelas 4–6 SD. It is not a runtime module yet.
+- MIT App Inventor Beginner has 16 runtime topics under module 36 for kelas 4–6 SD. The module is inactive and all topics remain draft; it is not available to students.
 - Intermediate and Advance are planned future levels. Their content must provide genuine progression and must not simply repeat Beginner projects. Audience assumptions remain provisional until their blueprints are reviewed.
 - Read [Curriculum Master Rules](CURRICULUM_MASTER_RULES.md) before authoring or auditing any of these modules.
 - This roadmap does not create database records, module IDs, enrollments, assignments, progress, or runtime assessments. Verify runtime state before describing any module as active.
@@ -90,7 +90,7 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 ## MIT App Inventor Beginner — preparation approved (2026-12-25)
 
 - Owner approved preparation of **MIT App Inventor Beginner — 16 Topik** for kelas 4, 5, and 6 SD.
-- This is an owner-approved curriculum and internal Bits2Bytes integration target. ChatGPT/GAS is authorized to implement application-side read/query paths, content mapping, Admin visibility/editor presentation, and reuse of the existing Lesson Engine. It is not active for students until a valid existing module record/runtime data source is available and explicit enrollment is performed. Scratch Beginner (module 29) remains the only default active student curriculum. Never guess an App Inventor module ID or create database rows.
+- This is an owner-approved curriculum and internal Bits2Bytes integration target. The owner separately authorized and completed the import of module 36 and its 16 draft topics. ChatGPT/GAS is authorized to implement application-side read/query paths, content mapping, Admin visibility/editor presentation, and reuse of the existing Lesson Engine. Module 36 remains inactive and unavailable to students until publication/release and explicit enrollment are separately authorized and completed. Scratch Beginner (module 29) remains the only active default student curriculum. Never guess an App Inventor module ID or create additional database rows.
 - Blueprint: [MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md](MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md).
 - Author in four batches: topics 1–4, 5–8, 9–12, and 13–16. Each topic must have 12 learning nodes, one four-field Project Brief, one main product, one optional Bonus Mission, one A/B Cek Pemahaman, one Refleksi after Cek using the three standard prompts, and five four-option formal Quiz questions with explanations.
 - Preserve the shared Lesson Engine stages and Student Lesson Workspace; do not create new progress, scoring, gate, or attempt behavior.
@@ -186,3 +186,13 @@ This roadmap records future intent only. It does not create module records, IDs,
 - **Formal Quiz:** explanation for every question is mandatory.
 - **Final Boss:** explanation after each answer is optional; a clear result without per-question discussion is acceptable. The 20-question count, four options, one correct answer, and balanced key distribution remain required by the master rules.
 - This clarification applies across Bits2Bytes programs and levels. See [Curriculum Master Rules](CURRICULUM_MASTER_RULES.md).
+
+
+## 2026-12-25 — MIT App Inventor Admin read-only preview integration
+
+- Admin → Materi & Proyek source query includes modules whose titles begin with `MIT App Inventor`; module 36 and its 16 draft topics are eligible for display.
+- The App Inventor Admin topic panel is intentionally read-only: it shows topic/Project Brief details and links to the complete Staff Topic Preview. Module delete and topic save/delete controls are hidden for this program because those actions mutate database rows outside the current integration authorization.
+- Staff Topic Preview now understands the App Inventor content contract: Project Brief, ordered learningPath nodes, formativeCheck with A/B options and feedback, the three standard Reflection prompts after Cek, optional challenge, five formal Quiz questions with explanations (answer keys shown only to Admin), and review summary.
+- Existing Scratch/legacy preview behavior remains unchanged when a topic has no authored `formativeCheck`.
+- Source changes are committed on `preview`; exact-commit CI/E2E and a new Preview deployment are still pending. The currently served Preview page remains an older deployment.
+- No Supabase/database rows, schema, enrollment, assignment, release, student progress, Auth/MPIN, or Production data was changed in this integration pass. AI2 Companion, Android, APK, and tutor/learner validation remain **Belum diuji**.
