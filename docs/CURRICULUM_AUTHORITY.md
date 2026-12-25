@@ -78,7 +78,7 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 ## MIT App Inventor Beginner — preparation approved (2026-12-25)
 
 - Owner approved preparation of **MIT App Inventor Beginner — 16 Topik** for kelas 4, 5, and 6 SD.
-- This is an owner-approved curriculum and internal Bits2Bytes integration target, but it is not active for students until an existing valid module record/runtime data is available and explicit enrollment is performed. Scratch Beginner (module 29) remains the only default active student curriculum. Never guess an App Inventor module ID or create database rows.
+- This is an owner-approved curriculum and internal Bits2Bytes integration target. ChatGPT/GAS is authorized to implement application-side read/query paths, content mapping, Admin visibility/editor presentation, and reuse of the existing Lesson Engine. It is not active for students until a valid existing module record/runtime data source is available and explicit enrollment is performed. Scratch Beginner (module 29) remains the only default active student curriculum. Never guess an App Inventor module ID or create database rows.
 - Blueprint: [MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md](MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md).
 - Author in four batches: topics 1–4, 5–8, 9–12, and 13–16. Each topic must have 12 learning nodes, one four-field Project Brief, one main product, one optional Bonus Mission, one A/B Cek Pemahaman, one Refleksi after Cek using the three standard prompts, and five four-option formal Quiz questions with explanations.
 - Preserve the shared Lesson Engine stages and Student Lesson Workspace; do not create new progress, scoring, gate, or attempt behavior.
@@ -109,7 +109,7 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - Formal Quiz: 80/80 questions, five per topic, four options and explanations; answer keys balanced A/B/C/D = 20/20/20/20.
 - Final Boss: 20/20 integrative questions with explanations; answer keys balanced A/B/C/D = 5/5/5/5. See [MIT_APP_INVENTOR_BEGINNER_FINAL_BOSS_20.md](MIT_APP_INVENTOR_BEGINNER_FINAL_BOSS_20.md).
 - Batch 4 is documented in [MIT_APP_INVENTOR_BEGINNER_BATCH_04_TOPICS_13-16.md](MIT_APP_INVENTOR_BEGINNER_BATCH_04_TOPICS_13-16.md).
-- All materials remain editorial drafts. Technical validation in MIT App Inventor/AI2 Companion, Android device testing, Build APK/install verification, tutor/learner review, and runtime integration are pending.
+- Editorial authoring and static technical audit are complete. Internal Bits2Bytes application integration is owner-authorized and is the next implementation task. Technical validation in MIT App Inventor/AI2 Companion, Android device testing, APK build/install verification, and tutor/learner review remain pending.
 - Scratch Beginner module 29 remains the only active default student curriculum. No module/topic IDs, database rows, enrollment, assignment, student progress, assessment runtime, Auth/MPIN, or Production changes were made.
 
 ## 2026-12-25 — MIT App Inventor Beginner technical audit (Batch 1)
