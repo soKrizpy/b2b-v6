@@ -6,7 +6,7 @@
 **Execution branch:** `preview` only  
 **Primary authority:** [CURRICULUM_AUTHORITY.md](CURRICULUM_AUTHORITY.md)
 
-> This document tells Claude (and any other development agent) how to audit, repair, and prove the complete active curriculum flow. It is an execution checklist, not permission to replace curriculum content or perform an unapproved Production release.
+> This runbook is maintained and executed by ChatGPT/GAS as the curriculum owner under the project owner's instruction dated 2026-12-25. Other agents may assist, but the current ownership and boundaries in `docs/AI_AGENT_RESPONSIBILITIES.md` take precedence. This is an execution checklist, not permission to perform an unapproved Production release.
 
 ## 1. Mission and definition of done
 
