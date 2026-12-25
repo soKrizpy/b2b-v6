@@ -426,3 +426,10 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 - Cumulative: 8/16 topics, 96/192 learning nodes (50%), 8/16 products/briefs/bonus/Cek/Refleksi, and 40/80 formal Quiz questions.
 - Cumulative Quiz keys across 40 questions: A/B/C/D = 10/10/10/10.
 - Technical validation in MIT App Inventor/AI2 Companion remains pending; documentation does not mean runtime activation.
+
+## 2026-12-25 — MIT App Inventor Beginner authoring progress (Batch 3)
+
+- Batch 3 topics 9–12: [docs/MIT_APP_INVENTOR_BEGINNER_BATCH_03_TOPICS_09-12.md](docs/MIT_APP_INVENTOR_BEGINNER_BATCH_03_TOPICS_09-12.md).
+- Cumulative: 12/16 topics, 144/192 learning nodes (75%), 12/16 products/briefs/bonus/Cek/Refleksi, and 60/80 formal Quiz questions.
+- Cumulative Quiz keys across 60 questions: A/B/C/D = 15/15/15/15.
+- Technical validation in MIT App Inventor/AI2 Companion remains pending; documentation does not mean runtime activation.
