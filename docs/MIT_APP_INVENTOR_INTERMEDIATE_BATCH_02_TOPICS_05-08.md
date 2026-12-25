@@ -81,7 +81,7 @@ Mengapa SelectionIndex harus diperiksa sebelum mengambil item dari daftar?
 A. Mengubah Dictionary menjadi database online. B. Menghapus semua record. C. Membuat Screen otomatis. D. Menampilkan daftar pilihan dari kumpulan teks. **(Benar)**
    **Pembahasan:** ListView menampilkan pilihan yang berasal dari Elements; data detail tetap disimpan pada koleksi record.
 2. Properti yang berisi daftar teks untuk ditampilkan ListView adalah…
-   A. Selection. B. Width. C. Elements. **(Benar)** D. BackgroundColor.
+A. Elements. **(Benar)** B. Width. C. Selection. D. BackgroundColor.
    **Pembahasan:** Elements berisi kumpulan teks yang menjadi item pilihan ListView.
 3. SelectionIndex yang valid untuk item pertama adalah…
    A. 0. B. -1. C. 2. D. 1. **(Benar)**
@@ -172,7 +172,7 @@ A. OR. B. NOT. C. AND. **(Benar)** D. XOR.
 A. ListView otomatis mengurutkan data. B. Semua judul menjadi kosong. C. Pencarian tidak membedakan huruf besar dan kecil. **(Benar)** D. Kategori berubah.
    **Pembahasan:** Menyamakan kapitalisasi membuat “Sains” dan “sains” dapat dicocokkan.
 4. Apa arti pilihan kategori “Semua”?
-   A. Hanya buku pertama. B. Menghapus kategori. C. Menampilkan pesan error. D. Tidak membatasi hasil berdasarkan kategori. **(Benar)**
+A. Hanya buku pertama. B. Tidak membatasi hasil berdasarkan kategori. **(Benar)** C. Menampilkan pesan error. D. Menghapus kategori.
    **Pembahasan:** Filter kategori dilewati ketika pengguna memilih “Semua”; pencarian judul tetap dapat berlaku.
 5. Mengapa hasil pencarian sebaiknya disimpan pada list terpisah?
    A. Agar semuaBuku otomatis hilang. B. Agar data sumber tetap utuh dan hasil saat ini dapat dibangun ulang. **(Benar)** C. Agar tidak perlu memeriksa syarat. D. Agar aplikasi selalu online.
@@ -246,7 +246,7 @@ Kapan aplikasi boleh menjalankan StoreValue untuk pendaftaran?
 
 ### Quiz Formal
 1. Mengapa input kosong harus diperiksa sebelum dikonversi menjadi angka?
-A. Agar ListView berubah warna. B. Agar aplikasi membuka Screen. C. Agar proses konversi tidak memakai nilai yang belum tersedia. **(Benar)** D. Agar TinyDB menghapus tag.
+A. Agar proses konversi tidak memakai nilai yang belum tersedia. **(Benar)** B. Agar aplikasi membuka Screen. C. Agar ListView berubah warna. D. Agar TinyDB menghapus tag.
    **Pembahasan:** Validasi kosong lebih dulu mencegah perhitungan atau perbandingan memakai masukan yang belum ada.
 2. Properti NumbersOnly pada TextBox sebaiknya dianggap sebagai…
    A. Pengganti seluruh validasi. B. Bantuan keyboard, bukan satu-satunya pemeriksaan data. **(Benar)** C. Penyimpanan permanen. D. Pemeriksa kode ganda.
