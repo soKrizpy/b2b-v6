@@ -151,3 +151,21 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - Structure: 48/48 nodes; four briefs/products/bonus/Cek/Refleksi; 20/20 Quiz questions with matching keys; A/B/C/D = 5/5/5/5.
 - Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
 - All four batches have now passed static documentation review. AI2 Companion, physical Android, and APK build/install validation remain pending; no runtime/database activation.
+
+
+## Multi-program curriculum roadmap — owner direction 2026-12-25
+
+Bits2Bytes is intended to support multiple curriculum programs, each with its own level/course path and modular content. The owner's planned roadmap includes:
+
+- **MIT App Inventor:** Beginner, Intermediate, Advance.
+- **Python:** Beginner, Intermediate, Advance.
+- **Roblox Studio:** Beginner, Intermediate, Advance.
+- **HTML/CSS / Web Development:** future program; level structure to be defined.
+- **Godot / Game Development:** future program; level structure to be defined.
+- Additional subjects/platforms may be added later; this list is not a limit.
+
+Use the conceptual hierarchy **Program → Level/Course → Module → Topic/Lesson → Learning Nodes and Assessments**. Keep each program/level's blueprint and topic batches modular. Not every program must have three levels; follow the owner's approved roadmap for that program.
+
+Scratch Beginner module 29 remains the reference implementation for Bits2Bytes lesson structure and quality. Its Scratch-specific content must not be copied into Python, Roblox, App Inventor, Web Development, or Godot curricula. See [CURRICULUM_MASTER_RULES.md](CURRICULUM_MASTER_RULES.md) for the full multi-program rules and level-progression requirements.
+
+This roadmap records future intent only. It does not create module records, IDs, topic data, enrollments, assignments, or runtime availability.
