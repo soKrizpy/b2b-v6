@@ -271,3 +271,10 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Relevant component/block contracts were cross-checked against official MIT App Inventor documentation for Screen navigation, Dictionary/List blocks, ListView, TinyDB, Web, AccelerometerSensor, File, DataFile, and CSV. Details: [MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md](MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
 - Runtime remains **Belum diuji**: assembling all projects in App Inventor Editor, AI2 Companion tests, Android device behavior, APK build/install, and tutor/learner review remain outstanding. The static audit is not a runtime pass.
 - Intermediate remains documentation-only. No module/topic IDs or runtime rows, Supabase/database mutations, enrollment, assignment, publication, student access, deployment, or Production changes occurred.
+
+
+### Final static-audit clarifications
+
+- Procedure result pada Topik 2 Batch 1 memakai soket hasil (`result`) di blok prosedur; tidak ada blok `return` terpisah.
+- Topik 13 Batch 4 kini menyebut komponen, aset, dan event tabrakan ImageSprite secara eksplisit. Dinding menggunakan sprite persegi panjang tanpa rotasi; tabrakan mengembalikan bola ke koordinat sebelumnya.
+- Static review tetap tidak menggantikan perakitan dan pengujian proyek di editor/perangkat. Semua RT-01–RT-15 tetap **Belum diuji** sampai bukti aktual dicatat.
