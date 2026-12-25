@@ -9,7 +9,7 @@
 | Curriculum | Role | Status / audience |
 |---|---|---|
 | Scratch Beginner (module 29) | Reference implementation and system standard | Existing canonical reference; 16 topics, designed for younger elementary learners |
-| MIT App Inventor Beginner | First Android-app development level | Blueprint drafted; target kelas 4–6 SD |
+| MIT App Inventor Beginner | First Android-app development level | Runtime data imported as inactive draft (module 36, 16 topics); target kelas 4–6 SD; Admin preview integration and device validation pending |
 | MIT App Inventor Intermediate | Second level; builds on Beginner | Planned; author only after Beginner structure and progression are audited |
 | MIT App Inventor Advance | Third level; more complex independent applications | Planned; author only after Intermediate progression is defined |
 
