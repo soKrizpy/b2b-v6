@@ -1,0 +1,141 @@
+# MIT App Inventor Intermediate — Blueprint 16 Topik
+
+**Status:** Blueprint kurikulum dan peta kompetensi awal; belum ada batch materi, Quiz, Final Boss, atau data runtime.
+**Target:** Siswa SMP (kelas 7–9).
+**Prasyarat:** Menyelesaikan MIT App Inventor Beginner atau lulus asesmen kesiapan setara.
+**Struktur:** 16 topik = 16 pertemuan; empat batch, masing-masing empat topik.
+**Platform:** MIT App Inventor 2; AI2 Companion untuk uji selama pengembangan. Proyek akhir diarahkan menjadi APK, tetapi build dan instalasi perangkat tetap harus diuji dan dicatat.
+
+## 1. Tujuan dan batas level
+
+Pada akhir Intermediate, siswa diharapkan mampu merancang aplikasi Android dengan beberapa layar, mengelola data terstruktur, menyimpan dan mengolah koleksi data, mengambil data dari layanan web publik, menangani kondisi jaringan, membuat interaksi berbasis sensor, serta menguji aplikasi secara sistematis.
+
+Intermediate bukan Beginner yang diberi tampilan lebih rumit. Siswa diasumsikan sudah mengenal Designer, Blocks, event, komponen UI dasar, input/output, kondisi, variabel, List, TinyDB, media, Canvas/sprite, dan pengujian awal melalui AI2 Companion.
+
+Fokus peningkatan:
+- Dari satu layar dan satu alur sederhana menjadi aplikasi multi-layar dengan alur navigasi dan data yang konsisten.
+- Dari blok berulang menjadi prosedur yang menerima argumen dan mengembalikan hasil.
+- Dari teks/list sederhana menjadi Dictionary dan data record yang memiliki field.
+- Dari penyimpanan satu nilai menjadi operasi tambah, baca, ubah, hapus, cari, dan filter data lokal.
+- Dari aplikasi sepenuhnya lokal menjadi integrasi Web API publik read-only, pemrosesan JSON, status loading, kegagalan, retry, dan cache lokal.
+- Dari mengikuti instruksi langkah demi langkah menjadi mengambil keputusan desain, menguji kasus normal dan tepi, serta menjelaskan alasan solusi.
+
+Bukan cakupan Intermediate:
+- Firebase/cloud database, autentikasi akun, pembayaran, chat real-time, server milik siswa, atau layanan yang membutuhkan API key/secret.
+- Mengumpulkan data pribadi nyata siswa, kontak, lokasi presisi, foto pribadi, atau kredensial.
+- Menggunakan extension pihak ketiga sebagai syarat utama pembelajaran.
+- Menganggap aplikasi berhasil hanya karena proyek tersusun di editor; semua hasil perangkat harus diuji terpisah.
+
+## 2. Kontrak Bits2Bytes
+
+Ikuti [Curriculum Master Rules](CURRICULUM_MASTER_RULES.md) tanpa membuat Lesson Engine baru:
+- 16 topik, 12 learning nodes per topik (192 total).
+- Satu Project Brief dengan empat field: `title`, `description`, `instructions`, `referenceUrl`.
+- Satu aplikasi utama yang dapat dijalankan dan diuji per topik.
+- Satu Bonus Mission opsional per topik.
+- Satu Cek Pemahaman A/B dengan satu jawaban benar dan feedback penjelasan.
+- Satu Reflection setelah Cek Pemahaman, memakai tiga prompt standar.
+- Lima Quiz formal per topik, empat opsi dan penjelasan per soal (80 soal); kunci A/B/C/D harus 20/20/20/20.
+- Final Boss 20 soal integratif; kunci A/B/C/D harus 5/5/5/5. Penjelasan Final Boss opsional.
+- Urutan 12 learning nodes sama dengan kontrak global. Jangan menghitung enam workflow stages Student Lesson Workspace sebagai learning nodes.
+- Setiap contoh Blocks harus berupa blok MIT App Inventor yang benar, dengan nama komponen konsisten, susunan koneksi jelas, dan sesuai dengan Designer/praktik.
+- Setiap proyek memiliki hasil yang terlihat, kriteria selesai, kasus uji, dan minimal satu jalur troubleshooting.
+- Praktik lebih dominan daripada teori; bahasa Indonesia jelas, hangat, dan sesuai siswa SMP tanpa terlalu kekanak-kanakan.
+
+## 3. Peta 16 topik
+
+| No. | Topik | Kompetensi inti | Produk utama |
+|---:|---|---|---|
+| 1 | Navigasi Multi-Halaman dan Kirim Data | Menambah Screen, berpindah layar, mengirim dan menerima nilai antar-screen | Aplikasi Jelajah Informasi Sekolah Fiktif |
+| 2 | Prosedur, Argumen, dan Nilai Balik | Membuat prosedur reusable, argumen, dan procedure with result | Kalkulator Biaya Kegiatan |
+| 3 | Dictionary: Data yang Memiliki Struktur | Membuat dan membaca pasangan key-value serta record bertingkat sederhana | Kartu Koleksi Buku Digital |
+| 4 | TinyDB untuk Data Terstruktur | Menyimpan, memuat, memperbarui, dan menghapus kumpulan record lokal | Koleksi Buku Pribadi Fiktif |
+| 5 | ListView Dinamis dan Halaman Detail | Menampilkan daftar dari data, memilih item, dan membuka detail yang tepat | Katalog Klub dan Ekstrakurikuler Fiktif |
+| 6 | Pencarian, Filter, dan Pengurutan | Menelusuri data, menyaring berdasarkan kriteria, dan mengurutkan hasil | Pencari Koleksi Buku |
+| 7 | Form Cerdas dan Validasi Data | Memvalidasi field, mencegah data kosong/ganda/tidak masuk akal, dan memberi feedback | Form Pendaftaran Kegiatan Simulasi |
+| 8 | State Aplikasi dan Alur Pengguna | Menjaga status terpilih, navigasi, perubahan data, dan ringkasan UI tetap konsisten | Dashboard Agenda Belajar |
+| 9 | Mengambil Data dari Web API | Menggunakan komponen Web, URL, Get, dan event GotText untuk data publik | Penjelajah Data Publik |
+| 10 | Membaca JSON dan Menampilkan Detail | Mengurai JSON menjadi Dictionary/List dan mengambil field yang diperlukan | Katalog Informasi dari API |
+| 11 | Loading, Error, dan Retry Jaringan | Mengelola status permintaan, timeout/kegagalan, pesan pengguna, dan percobaan ulang | Aplikasi Info Publik Tahan Gangguan |
+| 12 | Cache Lokal dan Mode Offline | Menyimpan hasil terakhir secara lokal, membedakan data baru/lama, dan tetap berguna saat offline | Pembaca Data Publik Offline |
+| 13 | Interaksi Sensor Accelerometer | Membaca perubahan percepatan dan mengubahnya menjadi interaksi terkontrol | Game Labirin Miring |
+| 14 | Impor dan Ekspor Data CSV | Mengubah List menjadi CSV dan sebaliknya; membaca/menyimpan file dengan batasan perangkat yang jelas | Pengelola Data Kegiatan |
+| 15 | Modularisasi, Aksesibilitas, dan Pengujian | Memecah logika ke prosedur, memperbaiki keterbacaan UI, dan membuat matriks uji | Audit dan Perbaikan Aplikasi |
+| 16 | Proyek Akhir: Aplikasi Katalog Aktivitas SMP | Mengintegrasikan multi-screen, prosedur, Dictionary, TinyDB, pencarian, validasi, dan pengujian; API menjadi fitur tambahan jika koneksi tersedia | Aplikasi Katalog Aktivitas SMP |
+
+## 4. Urutan batch dan ketergantungan
+
+### Batch 1 — Struktur aplikasi dan data (Topik 1–4)
+Siswa berpindah dari aplikasi satu layar ke multi-screen, membuat prosedur reusable, memahami record Dictionary, lalu menyimpan data terstruktur dengan TinyDB. Topik 3 membedakan konsep Dictionary dari List yang telah dikenal pada Beginner.
+
+### Batch 2 — Pengelolaan data dan pengalaman pengguna (Topik 5–8)
+Siswa menghubungkan daftar ke data, membuat pencarian/filter, memvalidasi masukan, dan menjaga state antarlayar. Semua data latihan harus fiktif; jangan memakai data pribadi siswa.
+
+### Batch 3 — Web, JSON, dan ketahanan aplikasi (Topik 9–12)
+Siswa meminta data dari endpoint publik read-only, memahami struktur JSON, menampilkan loading/error/retry, lalu menyimpan cache lokal. Contoh endpoint harus diverifikasi sebelum batch ditulis; jangan gunakan endpoint yang memerlukan API key, akun, atau data pribadi. Sediakan fallback data lokal untuk jaringan yang tidak tersedia.
+
+### Batch 4 — Sensor, pertukaran data, kualitas, dan capstone (Topik 13–16)
+Siswa memakai accelerometer dengan ambang yang dapat diatur, mempelajari CSV dengan data contoh, merapikan struktur dan aksesibilitas, lalu membangun capstone. Sensor dan File/CSV wajib diuji di perangkat; jangan mengklaim dukungan seragam antarversi Android.
+
+## 5. Standar proyek dan batas keselamatan
+
+- Data contoh untuk aplikasi katalog, formulir, dan agenda harus fiktif. Jangan meminta nama lengkap, alamat, nomor telepon, lokasi presisi, akun, atau foto pribadi.
+- Web API hanya memakai endpoint publik yang tidak memerlukan autentikasi dan tidak menerima data pribadi. Utamakan operasi GET/read-only.
+- Jangan menyimpan token, API key, password, atau secret di Blocks maupun file proyek.
+- Untuk proyek jaringan, jelaskan bahwa koneksi bisa lambat/tidak tersedia. Aplikasi harus memiliki pesan status dan fallback yang masuk akal.
+- Untuk sensor, jelaskan bahwa nilai sensor berbeda antarperangkat dan gunakan kalibrasi/ambang sederhana. Jangan mengklaim sebagai alat ukur medis atau keselamatan.
+- Untuk File/CSV, uji alur baca/tulis dan izin pada versi Android yang didukung; jika akses file berbeda, sediakan demonstrasi tutor atau dataset contoh yang telah disiapkan.
+- Jangan menganggap semua siswa memiliki perangkat Android, akun MIT, koneksi internet stabil, atau izin instal APK. Kerja berpasangan dan demonstrasi tutor tetap valid.
+- Setiap topik menyelesaikan satu produk inti tanpa menjadikan Bonus Mission sebagai syarat kelulusan.
+
+## 6. Standar capstone Topik 16
+
+Produk wajib: **Aplikasi Katalog Aktivitas SMP** dengan data kegiatan fiktif, minimal:
+1. Halaman beranda dan halaman daftar/detail.
+2. Data record yang konsisten dan disimpan di TinyDB.
+3. Tambah, lihat, ubah, dan hapus data.
+4. Pencarian atau filter.
+5. Validasi input dan pesan kesalahan yang membantu.
+6. Prosedur reusable untuk operasi yang berulang.
+7. Uji data kosong, data ganda, data panjang, restart aplikasi, dan perpindahan layar.
+8. Bukti pengujian melalui AI2 Companion dan build APK bila perangkat mendukung.
+
+Integrasi API publik boleh menjadi fitur pengayaan, bukan ketergantungan agar capstone inti bisa digunakan. Siswa memilih tema/jenis aktivitas dan desain visual sendiri, tetapi harus memenuhi kriteria fungsi dan pengujian.
+
+## 7. Referensi teknis awal
+
+Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis, periksa kembali blok, komponen, event, properti, metode, dan kompatibilitas terhadap dokumentasi MIT App Inventor terkini.
+
+- [Screen / navigation concepts](https://ai2.appinventor.mit.edu/reference/components/)
+- [Procedure Blocks](https://appinventor.mit.edu/explore/ai2/support/blocks/procedures.html)
+- [List Blocks](https://appinventor.mit.edu/explore/ai2/support/blocks/lists.html)
+- [Dictionary Blocks](https://ai2.appinventor.mit.edu/reference/blocks/dictionaries.html)
+- [Web component reference](https://ai2.appinventor.mit.edu/reference/components/connectivity.html#Web)
+- [File component reference](https://ai2.appinventor.mit.edu/reference/components/storage.html#File)
+- [AccelerometerSensor reference](https://ai2.appinventor.mit.edu/reference/components/sensors.html#AccelerometerSensor)
+
+## 8. Tahapan authoring dan quality gates
+
+| Tahap | Deliverable | Status |
+|---|---|---|
+| Blueprint | Peta kompetensi 16 topik, target SMP, prasyarat, batas level | Selesai sebagai rancangan awal |
+| Batch 1 | Topik 1–4, 48 nodes, 4 brief/proyek/bonus/check/refleksi, 20 Quiz | Belum dimulai |
+| Batch 2 | Topik 5–8, struktur sama | Belum dimulai |
+| Batch 3 | Topik 9–12, struktur sama | Belum dimulai |
+| Batch 4 | Topik 13–16, struktur sama | Belum dimulai |
+| Final Boss | 20 soal integratif, kunci seimbang | Belum dimulai |
+| Editorial audit | Usia SMP, alur, duplikasi Beginner, kejelasan bahasa | Belum dimulai |
+| Static technical audit | Kebenaran Blocks/komponen dan kelayakan proyek | Belum dimulai |
+| Runtime audit | Editor, AI2 Companion, Android, APK | Belum diuji |
+
+**Penting:** Blueprint ini bukan batch materi lengkap dan bukan runtime module. Belum ada module ID, topic ID, database row, Quiz runtime, Final Boss runtime, enrollment, assignment, atau publikasi yang dibuat. Semua tetap memerlukan otorisasi terpisah.
+
+## 9. Aturan kelanjutan
+
+1. Baca [Curriculum Master Rules](CURRICULUM_MASTER_RULES.md) dan [Curriculum Authority](CURRICULUM_AUTHORITY.md) sebelum melanjutkan.
+2. Tulis empat batch terpisah; jangan menjejalkan seluruh 16 topik ke satu file besar.
+3. Audit setiap batch sebelum lanjut ke batch berikutnya. Pastikan jumlah node, komponen, nama blocks, dan state saling konsisten.
+4. Kunci Quiz harus seimbang secara kumulatif; rencanakan distribusi 5/5/5/5 per batch sehingga total menjadi 20/20/20/20.
+5. Tulis Final Boss setelah 16 topik selesai agar cakupan integratif mewakili seluruh modul.
+6. Update dokumen authority dan README saat status authoring berubah.
+7. Jangan membuat/mengubah data Supabase, schema, module/topic IDs, enrollment, assignment, progress, assessment runtime, Auth/MPIN, deployment, atau Production tanpa otorisasi operasi yang spesifik.
