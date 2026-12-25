@@ -532,3 +532,12 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Cumulative: 12/16 topics, 144/192 learning nodes (75%), 12/16 Project Briefs/products/Bonus Missions/Cek/Reflections, and 60/80 formal Quiz questions. Cumulative Quiz keys A/B/C/D = 15/15/15/15.
 - Batch 4 (Topics 13–16), Final Boss (20 questions), full editorial/static technical audit, and actual MIT App Inventor Editor/AI2 Companion/Android/APK tests remain pending. Batch 3 API endpoint and component behavior must be verified before claiming technical/runtime pass.
 - Intermediate remains documentation-only: no Intermediate module/topic runtime records, database/Supabase changes, enrollment, assignment, student release, deployment, or Production changes.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Batch 4 authored
+
+- Batch 4 topics 13–16 are drafted in [docs/MIT_APP_INVENTOR_INTERMEDIATE_BATCH_04_TOPICS_13-16.md](docs/MIT_APP_INVENTOR_INTERMEDIATE_BATCH_04_TOPICS_13-16.md): 48 learning nodes, four briefs/products/bonus/checks/reflections, and 20 formal Quiz questions with explanations.
+- Structural audit: 16/16 topics, 192/192 learning nodes, 16/16 required topic artifacts, and 80/80 formal Quiz questions authored across all four batches. Actual Quiz answer markers and topic key summaries match; cumulative A/B/C/D distribution is 20/20/20/20.
+- Batch 4 adds accelerometer control with calibration and button fallback, CSV import/export with validation, modularity/accessibility/testing, and the Aplikasi Katalog Aktivitas SMP capstone.
+- Remaining: 20-question Final Boss, full editorial audit, static technical audit, and actual App Inventor Editor/AI2 Companion/Android/APK testing. Accelerometer and file access are not runtime-tested.
+- Intermediate remains documentation-only. No Intermediate module/topic runtime records, Supabase/database changes, enrollment, assignment, publication, deployment, or Production changes occurred.
