@@ -155,7 +155,7 @@ Tambahkan ekspor data yang sudah difilter saja. Header tetap sama meskipun jumla
    A. Memasukkannya tanpa pemeriksaan. B. Menghapus seluruh TinyDB. C. Menandai/menolak baris dan memberi pesan jelas. **(Benar)** D. Mengubahnya menjadi gambar.  
    **Pembahasan:** Validasi mencegah record rusak masuk ke koleksi utama.
 
-**Kunci Topik 14:** A, C, B, D, C.
+**Kunci Topik 14:** A, A, B, D, C.
 
 ---
 
@@ -333,7 +333,7 @@ Tambahkan ekspor CSV katalog sesuai pola Topik 14 atau rekomendasi aktivitas ber
    A. Hanya screenshot Designer. B. Nama aplikasi menarik. C. Jumlah blok sebanyak mungkin. D. Fitur utama berjalan dan matriks uji mencatat hasil aktual. **(Benar)**  
    **Pembahasan:** Proyek dinilai dari perilaku yang didemonstrasikan dan pengujian yang dapat ditelusuri.
 
-**Kunci Topik 16:** B, C, A, D, C.
+**Kunci Topik 16:** B, C, A, D, D.
 
 ---
 
