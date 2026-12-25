@@ -10,10 +10,10 @@
 |---|---|---|
 | Scratch Beginner (module 29) | Reference implementation and system standard | Existing canonical reference; 16 topics, designed for younger elementary learners |
 | MIT App Inventor Beginner | First Android-app development level | Runtime data imported as inactive draft (module 36, 16 topics); target kelas 4–6 SD; Admin preview integration and device validation pending |
-| MIT App Inventor Intermediate | Second level; builds on Beginner | Planned; author only after Beginner structure and progression are audited |
-| MIT App Inventor Advance | Third level; more complex independent applications | Planned; author only after Intermediate progression is defined |
+| MIT App Inventor Intermediate | Second level; builds on Beginner; target siswa SMP kelas 7–9 | Editorial authoring and static audit complete: 16 topics, 192 nodes, 80 formal Quiz questions, and 20 Final Boss questions; runtime and tutor/learner review not performed |
+| MIT App Inventor Advance | Third level; more complex independent applications | Planned; define progression from the completed Intermediate curriculum before authoring |
 
-The three App Inventor levels are distinct modules, not one oversized module. Do not claim that Intermediate or Advance is already authored, imported, active, assigned, or tested unless verified in the relevant source and runtime.
+The three App Inventor levels are distinct curricula, not one oversized module. MIT App Inventor Intermediate has completed editorial authoring and static review in Git documentation only; it has no verified runtime module/topic records and is not active, assigned, published, or runtime-tested. MIT App Inventor Advance remains planned. Never infer runtime availability from authored documents.
 
 The existing App Inventor Beginner documents are editorial source material only until valid runtime records exist. Their presence in Git does not prove that a module exists in Supabase or is available to students.
 
