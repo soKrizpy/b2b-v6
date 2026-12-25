@@ -124,7 +124,7 @@ export default async function AdminStudentsPage({
                 <span role="columnheader">MPIN</span>
                 <span role="columnheader">Aksi</span>
               </div>
-              <ul className="admin-students-list">
+              <ul className="admin-students-list" role="rowgroup">
                 {students.map((student) => (
                   <li key={student.id} className="admin-student-row" role="row">
                     <div className="admin-student-info" role="cell">
