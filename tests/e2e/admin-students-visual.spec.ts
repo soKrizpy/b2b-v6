@@ -8,7 +8,7 @@ async function loginAsAdmin(page: Page) {
   await page.getByLabel("Email Tutor / Admin").fill(ADMIN_EMAIL);
   await page.getByRole("textbox", { name: "Kata sandi" }).fill(ADMIN_PASSWORD);
   await page.getByRole("button", { name: "Masuk sebagai Tutor" }).click();
-  await expect(page).toHaveURL(/\\/admin(?:\\/|$)/, { timeout: 30_000 });
+  await expect(page).toHaveURL(/\/admin(?:\/|$)/, { timeout: 30_000 });
 }
 
 async function assertNoHorizontalOverflow(page: Page) {
