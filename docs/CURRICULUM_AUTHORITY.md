@@ -232,3 +232,13 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Cumulative Intermediate authoring: 12/16 topics, 144/192 learning nodes, 60/80 formal Quiz questions. Cumulative key distribution A/B/C/D = 15/15/15/15.
 - Batch 3 topics cover public read-only Web API GET, JSON-to-Dictionary decoding, loading/error/timeout/retry, and TinyDB cache/offline behavior. Static technical audit and runtime validation remain pending.
 - Batch 4, Final Boss, complete editorial/static technical audits, App Inventor Editor, AI2 Companion, Android, and APK tests remain outstanding. Intermediate remains documentation-only; no module/topic runtime records, enrollment, assignment, publication, student access, database mutation, deployment, or Production change occurred.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Batch 4 authoring
+
+- Batch 4 topics 13–16 authored in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_04_TOPICS_13-16.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_04_TOPICS_13-16.md): 48 learning nodes, four Project Briefs/products/Bonus Missions/A-B checks/Reflections, and 20 formal Quiz questions with explanations.
+- Structural audit verified 4/4 topics, 48/48 nodes, and 4/4 of each required topic artifact. Actual marked Quiz answers match each topic key summary; Batch 4 distribution A/B/C/D = 5/5/5/5.
+- Cumulative authoring is now 16/16 topics, 192/192 learning nodes, 16/16 Project Briefs/products/Bonus Missions/A-B checks/Reflections, and 80/80 formal Quiz questions. Cumulative Quiz keys A/B/C/D = 20/20/20/20.
+- Batch 4 covers accelerometer interaction, CSV import/export, modularity/accessibility/testing, and the Aplikasi Katalog Aktivitas SMP capstone.
+- Final Boss (20 questions), complete editorial audit, static technical audit, and App Inventor Editor/AI2 Companion/Android/APK tests remain pending. No runtime behavior is claimed as tested.
+- Intermediate remains documentation-only. No module/topic IDs, runtime rows, Supabase/database changes, enrollment, assignment, publication, student access, deployment, or Production changes occurred.
