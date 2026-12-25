@@ -252,3 +252,12 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Cumulative Intermediate authoring is complete: 16/16 topics, 192/192 learning nodes, 80/80 formal Quiz questions, and 20/20 Final Boss questions. Formal Quiz key distribution = 20/20/20/20; Final Boss = 5/5/5/5.
 - Remaining: full editorial audit of all topic and assessment content, static technical/component audit, and actual App Inventor Editor/AI2 Companion/Android/APK validation. No runtime behavior is claimed as tested.
 - Documentation only. No Intermediate module/topic IDs, runtime rows, Supabase/database changes, enrollment, assignment, student access, publication, deployment, or Production changes.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate static audit checkpoint
+
+- Added [MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md](MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md) with cumulative structural audit, selected official MIT component-reference checks, corrections, and runtime matrix RT-01–RT-15.
+- Corrected Batch 4 CSV block names to the official `list to csv table` and `list from csv table`; clarified DataFile asynchronous parsing and lack of a completion event.
+- Selected technical reference checks cover ListView indexing, TinyDB and Companion sharing, Web GotText/responseCode/Timeout/JSON, AccelerometerSensor, File scopes/events, DataFile, and CSV conversion blocks.
+- Full editorial proofread, exhaustive block-by-block audit, App Inventor Editor/AI2 Companion/Android/APK testing remain pending. No runtime pass is claimed.
+- Authoring remains documentation-only. No Intermediate runtime IDs/rows, Supabase/database changes, enrollment, assignment, publication, student access, deployment, or Production changes.
