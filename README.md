@@ -467,3 +467,8 @@ For the current handoff, read [docs/AI_HANDOFF.md](docs/AI_HANDOFF.md). Historic
 
 - Batch 4 Topics 13–16 passed static review after clarifying game movement/timers/collisions and the final quiz state/score/result flow.
 - All four batches have now passed static review. Actual AI2 Companion, Android-device, and APK build/install validation remain pending. See [technical audit log](docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
+
+
+## Multi-program curriculum roadmap
+
+Bits2Bytes is planned as a multi-program learning platform. The roadmap includes MIT App Inventor (Beginner/Intermediate/Advance), Python (Beginner/Intermediate/Advance), Roblox Studio (Beginner/Intermediate/Advance), plus future HTML/CSS/Web Development, Godot/Game Development, and additional subjects. Each program has its own level progression and modular curriculum documents. Scratch Beginner (module 29) remains the reference for Bits2Bytes learning structure and quality—not a source for copying Scratch-specific subject matter. Read [Curriculum Master Rules](docs/CURRICULUM_MASTER_RULES.md) for the canonical hierarchy and rules. Roadmap entries are plans, not proof of runtime modules or student availability.
