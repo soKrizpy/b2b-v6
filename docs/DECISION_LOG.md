@@ -1,3 +1,13 @@
+## 2026-12-25 — Owner instruction: MPIN change freeze
+
+- Owner instruction: **Do not make any MPIN-related change or operation without a new, explicit, operation-specific written instruction from the owner.**
+- This includes enabling/disabling/removing MPIN v5, source/UI/API changes, login or account-creation changes, flags/environment/secrets, key or backup operations, reveal/update/reset/rotation, encryption/hash/migration, SQL/RPC/database changes, tests using real credentials, deploys, rollback, and cleanup.
+- Preserve the existing MPIN system, all student credentials and related records, Auth identities, keys/backups, and login behavior exactly as found. Do not experiment or improvise.
+- Older MPIN v5 plans, decisions, approvals, and handoff notes are historical only and do not grant permission. Any unrelated task that could affect MPIN or student login must stop and be clarified first.
+- This is a documentation-only owner rule; no application code, feature flags, environment variables, database, student data, secrets, or deployments were changed.
+
+---
+
 
 
 ## 2026-12-21 — Sidebar desktop/tablet diseragamkan
