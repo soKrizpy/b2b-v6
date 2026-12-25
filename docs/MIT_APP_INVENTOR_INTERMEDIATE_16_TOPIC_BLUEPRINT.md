@@ -111,6 +111,7 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 - [List Blocks](https://appinventor.mit.edu/explore/ai2/support/blocks/lists.html)
 - [Dictionary Blocks](https://ai2.appinventor.mit.edu/reference/blocks/dictionaries.html)
 - [Web component reference](https://ai2.appinventor.mit.edu/reference/components/connectivity.html#Web)
+- [Using Web APIs with JSON](https://ai2.appinventor.mit.edu/reference/other/json-web-apis.html)
 - [File component reference](https://ai2.appinventor.mit.edu/reference/components/storage.html#File)
 - [AccelerometerSensor reference](https://ai2.appinventor.mit.edu/reference/components/sensors.html#AccelerometerSensor)
 
