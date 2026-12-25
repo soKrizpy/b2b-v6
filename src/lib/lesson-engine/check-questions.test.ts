@@ -14,10 +14,27 @@ describe("Scratch Beginner formative checks", () => {
     }
   });
 
-  it("maps database topic order to the matching question", () => {
+  it("maps database topic order to the matching legacy Scratch question", () => {
     expect(getTopicCheckQuestion(0)?.question).toContain("menjalankan proyek");
     expect(getTopicCheckQuestion(15)?.question).toContain("proyek akhir");
     expect(getTopicCheckQuestion(-1)).toBeNull();
     expect(getTopicCheckQuestion(16)).toBeNull();
+  });
+
+  it("prefers a valid module-authored A/B check over the Scratch fallback", () => {
+    const authored = {
+      question: "Apa fungsi Designer?",
+      options: [{ id: "A", label: "Menyusun tampilan" }, { id: "B", label: "Menyusun logika" }],
+      correctOption: "A",
+      correctFeedback: "Betul! Designer digunakan untuk menyusun tampilan.",
+      incorrectFeedback: "Belum tepat. Blocks digunakan untuk menyusun logika.",
+    };
+    expect(getTopicCheckQuestion(0, authored, false)).toEqual(authored);
+    expect(getTopicCheckQuestion(0, authored)?.question).toBe("Apa fungsi Designer?");
+  });
+
+  it("does not fall back to Scratch questions for another module when its check is missing or invalid", () => {
+    expect(getTopicCheckQuestion(0, undefined, false)).toBeNull();
+    expect(getTopicCheckQuestion(0, { question: "Tidak lengkap" }, false)).toBeNull();
   });
 });
