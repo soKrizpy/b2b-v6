@@ -190,3 +190,25 @@ Documentation-only changes. No database/Supabase rows, module IDs, enrollment/as
 - **Full curriculum editing in Admin:** not supported by the current TopicEditor. Do not represent the existing editor as a full learning-node/assessment editor. Any new write path requires separate authorization because it mutates Supabase data.
 - **Student runtime:** cannot be activated or browser-validated until valid module/topic data exists and students are explicitly enrolled/released through the established workflow.
 - No enrollment, assignment, progress, Quiz/Final Boss runtime, Auth/MPIN, schema, SQL, database rows, deployment, or Production settings were changed.
+
+
+## 2026-12-25 — Lesson Engine formative-check compatibility
+
+**Scope:** Application-source compatibility only; no Supabase/database mutation.
+
+### Finding
+- The existing Student Lesson Workspace previously selected its formative A/B question solely by `topic.order_index` from the static Scratch Beginner question list.
+- The student-content sanitizer did not expose a module-authored formative check.
+- Without a module-specific content path, a future App Inventor topic could show an unrelated Scratch question even if its own A/B question had been authored.
+
+### Preview source change
+- Added support for `lesson_content.formativeCheck` with question, exactly two ordered A/B options, `correctOption`, `correctFeedback`, and `incorrectFeedback`.
+- Student sanitizer now exposes only those allowlisted formative-check fields; formal Quiz answer keys remain excluded from student lesson content and continue through the server-authoritative Quiz path.
+- Lesson Workspace prefers the topic-authored formative check.
+- The legacy index-based Scratch question list is now explicitly used only for Scratch Beginner module 29. Other modules without a valid authored check show the existing not-available state instead of inheriting Scratch questions.
+- Added unit coverage for authored-check precedence, invalid/missing non-Scratch checks, and safe sanitizer output.
+
+### Verification status
+- Source change and tests are committed on Preview.
+- Test execution, typecheck, production build, CI, and authenticated browser E2E have not yet been verified for the final commit.
+- Runtime remains blocked by the missing MIT App Inventor module/topic records and the separate database-owner authorization requirement.
