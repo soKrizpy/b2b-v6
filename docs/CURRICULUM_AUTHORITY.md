@@ -102,3 +102,12 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - Cumulative formal Quiz answer keys across Batches 1–3 are balanced A/B/C/D = 15/15/15/15.
 - AI2 Companion/device validation remains pending, including Canvas touch/drawing, Camera.AfterPicture path handling, TinyDB persistence, and ImageSprite collision/timer behavior.
 - No runtime/database/Supabase rows, enrollments, assignments, student progress, Auth/MPIN, or Production changes.
+
+## 2026-12-25 — MIT App Inventor Beginner authoring completed (editorial draft)
+
+- Four batches are authored: 16/16 topics and 192/192 learning nodes; every topic has a four-field Project Brief, one main product, one optional Bonus Mission, one A/B Cek Pemahaman, and one Refleksi.
+- Formal Quiz: 80/80 questions, five per topic, four options and explanations; answer keys balanced A/B/C/D = 20/20/20/20.
+- Final Boss: 20/20 integrative questions with explanations; answer keys balanced A/B/C/D = 5/5/5/5. See [MIT_APP_INVENTOR_BEGINNER_FINAL_BOSS_20.md](MIT_APP_INVENTOR_BEGINNER_FINAL_BOSS_20.md).
+- Batch 4 is documented in [MIT_APP_INVENTOR_BEGINNER_BATCH_04_TOPICS_13-16.md](MIT_APP_INVENTOR_BEGINNER_BATCH_04_TOPICS_13-16.md).
+- All materials remain editorial drafts. Technical validation in MIT App Inventor/AI2 Companion, Android device testing, Build APK/install verification, tutor/learner review, and runtime integration are pending.
+- Scratch Beginner module 29 remains the only active default student curriculum. No module/topic IDs, database rows, enrollment, assignment, student progress, assessment runtime, Auth/MPIN, or Production changes were made.
