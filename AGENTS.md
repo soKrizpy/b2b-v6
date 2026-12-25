@@ -5,6 +5,17 @@ Read this file and `README.md` before every task. README is the project authorit
 
 ## OWNER-ONLY MPIN CHANGE FREEZE — 2026-12-25 (HIGHEST PRIORITY)
 
+## FINAL MPIN POLICY — IMMUTABLE UNLESS OWNER EXPLICITLY REVISES IT
+
+**The current MPIN rules are final. Do not change, reinterpret, weaken, expand, replace, or introduce new MPIN rules or behavior.** This applies to every AI agent, developer, branch, environment, and deployment.
+
+- Treat the existing MPIN policy and the owner's latest explicit decisions as the sole governing rules. Do not revive superseded v5 plans or historical approvals.
+- Do not make unsolicited MPIN improvements, experiments, redesigns, migrations, security-model changes, UI changes, or configuration changes.
+- Do not alter these written MPIN rules or their priority/order as part of another task.
+- Only the owner may explicitly request a specific revision to the MPIN policy itself. Until such a request is given, preserve the rules verbatim and stop if a task conflicts with them.
+- A request to work on an unrelated feature is never permission to touch MPIN or reinterpret this policy.
+
+
 **MPIN is strictly off-limits unless the owner gives a new, explicit, operation-specific written instruction.** This rule supersedes every older MPIN/v5 decision, implementation note, migration plan, rollout flag instruction, and historical approval anywhere in this repository.
 
 - Do not create, edit, refactor, enable, disable, remove, migrate, reset, regenerate, reveal, decrypt, re-encrypt, rewrap, hash, compare, back up, restore, rotate, or otherwise operate on MPIN functionality, credentials, secrets, keys, envelopes, hashes, login flows, APIs, RPCs, database objects/data, environment variables, or deployment settings.
