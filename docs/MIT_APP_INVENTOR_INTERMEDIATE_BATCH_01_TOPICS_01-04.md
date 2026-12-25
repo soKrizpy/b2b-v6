@@ -190,11 +190,11 @@ Apa kelebihan procedure result dibanding procedure biasa?
 3. **Kenali Komponen:** Gunakan TextBox_Judul, TextBox_Penulis, TextBox_Kategori, Button_BuatKartu, Button_UbahKategori, Button_Periksa, dan Label_Kartu. Buat variabel global dataBuku untuk menampung Dictionary.
 4. **Rancang Tampilan:** Buat project `KartuBukuDigital`. Susun tiga input, tiga tombol, dan satu area hasil. Tambahkan petunjuk bahwa data yang dimasukkan hanya contoh buku fiktif.
 5. **Lihat Contoh Blocks:** Gunakan blok Dictionaries `make a dictionary` untuk membuat key “judul”, “penulis”, “kategori” dengan value dari input. Gunakan `get value for key` untuk membaca field. Gunakan `set value for key` untuk memperbarui kategori.
-6. **Praktik 1 — Bentuk Dictionary:** Buat variabel global dataBuku sebagai Dictionary kosong. Pada Button_BuatKartu.Click, periksa input kosong. Jika lengkap, set dataBuku menjadi Dictionary dengan tiga pasangan key-value dari TextBox.
+6. **Praktik 1 — Bentuk Dictionary:** Buat variabel global dataBuku memakai blok `create empty dictionary`. Pada Button_BuatKartu.Click, periksa input kosong. Jika lengkap, set dataBuku menjadi Dictionary dengan tiga pasangan key-value dari TextBox.
 7. **Praktik 2 — Baca Field:** Setelah Dictionary dibuat, ambil value untuk key “judul”, “penulis”, dan “kategori”. Gabungkan ketiganya ke Label_Kartu dengan baris baru agar informasi mudah dibaca.
 8. **Praktik 3 — Periksa dan Ubah:** Button_Periksa.Click memeriksa apakah key “penulis” ada di dataBuku. Jika ada, tampilkan penulis. Button_UbahKategori.Click mengubah value untuk key “kategori”, lalu tampilkan kembali seluruh kartu.
 9. **Rangkai Blocks Lengkap:**
-   - initialize global dataBuku to make a dictionary (kosong).
+   - initialize global dataBuku to `create empty dictionary`.
    - Button_BuatKartu.Click → jika salah satu input kosong, tampilkan pesan; else set global dataBuku to make a dictionary: “judul” → TextBox_Judul.Text; “penulis” → TextBox_Penulis.Text; “kategori” → TextBox_Kategori.Text; kemudian panggil tampilkanKartu.
    - procedure tampilkanKartu do → set Label_Kartu.Text ke join “Judul: ” + get value for key “judul” in dataBuku + baris baru + “Penulis: ” + get value for key “penulis” + baris baru + “Kategori: ” + get value for key “kategori”.
    - Button_Periksa.Click → if is key “penulis” in dictionary dataBuku, tampilkan value penulis; else tampilkan “Data buku belum dibuat”.
