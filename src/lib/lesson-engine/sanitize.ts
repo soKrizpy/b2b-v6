@@ -27,9 +27,10 @@ function sanitizeFormativeCheck(value: unknown) {
 }
 
 export function sanitizeStudentLessonContent(content: Record<string, unknown>) {
+  const formativeCheck = sanitizeFormativeCheck(content.formativeCheck);
   return {
     learningPath: removeLessonAnswerKeys(content.learningPath ?? []),
-    formativeCheck: sanitizeFormativeCheck(content.formativeCheck),
+    ...(formativeCheck ? { formativeCheck } : {}),
     challenge: removeLessonAnswerKeys(content.challenge ?? []),
     project: removeLessonAnswerKeys(content.project ?? null),
     estimatedDurationMinutes: content.estimatedDurationMinutes ?? null,
