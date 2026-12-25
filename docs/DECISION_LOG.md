@@ -1218,3 +1218,13 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Static technical review of all four batches (Topics 1–16) completed. Batch 4 clarified sprite bounds, game timers and collision behavior, maze rollback, final quiz state/score flow, and APK build instructions.
 - Audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
 - All four batches are static-review complete only. MIT App Inventor/AI2 Companion execution, Android device tests, APK build/install, and tutor/learner review remain pending. Documentation-only; no runtime/database/Supabase/Auth/MPIN/Production changes.
+
+
+## 2026-12-25 — Owner authorizes internal App Inventor integration by ChatGPT/GAS
+
+- ChatGPT/GAS is explicitly authorized to implement the internal Bits2Bytes application integration for MIT App Inventor Beginner: application-level read/query paths, content-contract mapping, Admin → Materi & Proyek visibility/editor presentation, and reuse of the existing Student Lesson Engine and assessment/reflection flow.
+- This is NOT an external integration with MIT App Inventor. No MIT API, account connection, project sync, import/export, or connector is required; students open MIT App Inventor independently for practice.
+- This authorization does not permit Supabase/database mutations or object changes: no schema/table/column/row, SQL, migration, RPC, trigger, RLS, Storage, seed, backup/restore, or student-data changes. Existing data may be read through approved application paths. If a new data record/object is required, stop and request separate authorization; never guess a module ID.
+- Auth/security/authorization, MPIN, secrets/environment, Vercel/infrastructure, CI/CD, deployment, merge to main, and Production remain outside this authorization. MPIN freeze remains highest priority.
+- Student access remains explicit enrollment only; no auto-enrollment. Preserve Scratch modules, student progress/enrollment, and all existing Lesson Engine gates/assessment rules.
+- Implementation target is `preview`; verify the exact commit with typecheck, unit tests, build, relevant Playwright E2E, and CI before reporting completion. No merge/deployment is implied.
