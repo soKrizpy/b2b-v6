@@ -78,7 +78,7 @@ Mengapa SelectionIndex harus diperiksa sebelum mengambil item dari daftar?
 
 ### Quiz Formal
 1. Fungsi utama ListView pada proyek ini adalah…
-   A. Mengubah Dictionary menjadi database online. B. Menampilkan daftar pilihan dari kumpulan teks. **(Benar)** C. Membuat Screen otomatis. D. Menghapus semua record.
+A. Mengubah Dictionary menjadi database online. B. Menghapus semua record. C. Membuat Screen otomatis. D. Menampilkan daftar pilihan dari kumpulan teks. **(Benar)**
    **Pembahasan:** ListView menampilkan pilihan yang berasal dari Elements; data detail tetap disimpan pada koleksi record.
 2. Properti yang berisi daftar teks untuk ditampilkan ListView adalah…
    A. Selection. B. Width. C. Elements. **(Benar)** D. BackgroundColor.
@@ -93,7 +93,7 @@ Mengapa SelectionIndex harus diperiksa sebelum mengambil item dari daftar?
    A. Hanya ketika aplikasi dihapus. B. Saat warna layar berubah. C. Setelah data klub ditambah atau diubah. **(Benar)** D. Setiap kali tombol volume ditekan.
    **Pembahasan:** ListView perlu dibangun ulang ketika sumber datanya berubah agar pilihan yang terlihat tetap sesuai.
 
-**Kunci Topik 5:** B, C, D, A, C.
+**Kunci Topik 5:** D, C, D, A, C
 
 ---
 
@@ -163,13 +163,13 @@ Mengapa setiap pencarian sebaiknya dimulai lagi dari semuaBuku?
 
 ### Quiz Formal
 1. Mengapa pencarian dimulai dari semuaBuku?
-   A. Agar ListView tidak bisa dipilih. B. Agar data sumber tetap lengkap untuk pencarian berikutnya. **(Benar)** C. Agar TinyDB terhapus. D. Agar Screen bertambah.
+A. Agar ListView tidak bisa dipilih. B. Agar Screen bertambah. C. Agar TinyDB terhapus. D. Agar data sumber tetap lengkap untuk pencarian berikutnya. **(Benar)**
    **Pembahasan:** List sumber tidak diubah oleh filter, sehingga setiap pencarian baru dapat memeriksa seluruh record.
 2. Jika judul harus mengandung kata pencarian dan kategori juga harus sesuai, operator logika yang tepat adalah…
-   A. AND. **(Benar)** B. NOT. C. OR. D. XOR.
+A. OR. B. NOT. C. AND. **(Benar)** D. XOR.
    **Pembahasan:** Kedua syarat harus benar bersamaan agar record masuk ke hasil.
 3. Apa manfaat mengubah input dan judul menjadi lowercase sebelum dibandingkan?
-   A. Pencarian tidak membedakan huruf besar dan kecil. **(Benar)** B. Semua judul menjadi kosong. C. ListView otomatis mengurutkan data. D. Kategori berubah.
+A. ListView otomatis mengurutkan data. B. Semua judul menjadi kosong. C. Pencarian tidak membedakan huruf besar dan kecil. **(Benar)** D. Kategori berubah.
    **Pembahasan:** Menyamakan kapitalisasi membuat “Sains” dan “sains” dapat dicocokkan.
 4. Apa arti pilihan kategori “Semua”?
    A. Hanya buku pertama. B. Menghapus kategori. C. Menampilkan pesan error. D. Tidak membatasi hasil berdasarkan kategori. **(Benar)**
@@ -178,7 +178,7 @@ Mengapa setiap pencarian sebaiknya dimulai lagi dari semuaBuku?
    A. Agar semuaBuku otomatis hilang. B. Agar data sumber tetap utuh dan hasil saat ini dapat dibangun ulang. **(Benar)** C. Agar tidak perlu memeriksa syarat. D. Agar aplikasi selalu online.
    **Pembahasan:** Memisahkan sumber dan hasil mencegah filter lama menghilangkan record dari pencarian berikutnya.
 
-**Kunci Topik 6:** B, A, A, D, B.
+**Kunci Topik 6:** D, C, C, D, B
 
 ---
 
@@ -246,13 +246,13 @@ Kapan aplikasi boleh menjalankan StoreValue untuk pendaftaran?
 
 ### Quiz Formal
 1. Mengapa input kosong harus diperiksa sebelum dikonversi menjadi angka?
-   A. Agar proses konversi tidak memakai nilai yang belum tersedia. **(Benar)** B. Agar aplikasi membuka Screen. C. Agar ListView berubah warna. D. Agar TinyDB menghapus tag.
+A. Agar ListView berubah warna. B. Agar aplikasi membuka Screen. C. Agar proses konversi tidak memakai nilai yang belum tersedia. **(Benar)** D. Agar TinyDB menghapus tag.
    **Pembahasan:** Validasi kosong lebih dulu mencegah perhitungan atau perbandingan memakai masukan yang belum ada.
 2. Properti NumbersOnly pada TextBox sebaiknya dianggap sebagai…
    A. Pengganti seluruh validasi. B. Bantuan keyboard, bukan satu-satunya pemeriksaan data. **(Benar)** C. Penyimpanan permanen. D. Pemeriksa kode ganda.
    **Pembahasan:** Pengaturan keyboard membantu input, tetapi data tetap perlu diperiksa di Blocks.
 3. Cara yang tepat untuk mencegah kode peserta ganda adalah…
-   A. Membandingkan kode input dengan key kode pada setiap record. **(Benar)** B. Menghapus daftar sebelum mendaftar. C. Mengubah warna tombol. D. Membandingkan jadwal kegiatan.
+A. Mengubah warna tombol. B. Menghapus daftar sebelum mendaftar. C. Membandingkan kode input dengan key kode pada setiap record. **(Benar)** D. Membandingkan jadwal kegiatan.
    **Pembahasan:** Kode unik dibandingkan dengan kode yang telah tersimpan agar satu kode tidak dipakai dua kali.
 4. Jika usia latihan harus 12 sampai 18, nilai yang diterima adalah…
    A. 11. B. 19. C. 20. D. 12 dan 18. **(Benar)**
@@ -261,7 +261,7 @@ Kapan aplikasi boleh menjalankan StoreValue untuk pendaftaran?
    A. Agar hanya record yang memenuhi aturan yang disimpan. **(Benar)** B. Agar input selalu kosong. C. Agar semua data, termasuk yang salah, tersimpan. D. Agar aplikasi memerlukan internet.
    **Pembahasan:** Menyimpan setelah validasi menjaga koleksi tetap berisi record yang lengkap dan sesuai aturan.
 
-**Kunci Topik 7:** A, B, A, D, C.
+**Kunci Topik 7:** C, B, C, D, A
 
 ---
 
