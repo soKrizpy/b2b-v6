@@ -118,3 +118,10 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - Topic 4 calculator guidance corrected: NumbersOnly keyboard behavior clarified; empty inputs guarded before arithmetic; explicit numeric coercion and division-by-zero check added; tests expanded for blank/decimal/negative input.
 - Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
 - This is static documentation review only. AI2 Companion, physical Android, and APK build/install validation remain pending. Continue with Batch 2 only after reporting this gate; do not activate runtime or write database rows.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit (Batch 2)
+
+- Static technical review of Topics 5–8 completed. Clarified Kuis state (nomorSoal, jawabanBenar, TampilkanSoal), guessing-game empty/range/integer validation, ListView update flow and in-memory lifetime, and Sound/Player usage.
+- Structure: 48/48 nodes; four briefs/products/bonus/Cek/Refleksi; 20/20 Quiz questions with correct-key markers matching declared keys; A/B/C/D = 5/5/5/5.
+- Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
+- AI2 Companion, physical Android, and APK build/install validation remain pending. Continue with Batch 3 next; no runtime/database activation.
