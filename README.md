@@ -15,7 +15,7 @@ Scratch Beginner (module 29), Scratch Intermediate (module 32), and Scratch Adva
 
 ## Active curriculum — single source of truth
 
-- Read [Curriculum Authority](docs/CURRICULUM_AUTHORITY.md) before any curriculum work. For the complete end-to-end implementation checklist, known Quiz blocker, required tests, and Claude handoff, follow [Curriculum Completion Runbook](docs/CURRICULUM_COMPLETION_RUNBOOK.md).
+- Read [Curriculum Authority](docs/CURRICULUM_AUTHORITY.md) before any curriculum work. For the complete end-to-end implementation checklist, known Quiz blocker, and required tests, follow [Curriculum Completion Runbook](docs/CURRICULUM_COMPLETION_RUNBOOK.md).
 - Only active module: **Scratch Beginner — 16 Topik**, module ID `29`.
 - Audience: kelas kecil, termasuk kelas 1 SD; keep the content simple and age-appropriate.
 - Exactly 16 topics = 16 learning meetings.
@@ -36,8 +36,8 @@ Scratch Beginner (module 29), Scratch Intermediate (module 32), and Scratch Adva
 ## AI agent boundaries
 
 - Read `AGENTS.md` and [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md).
-- Google AI Studio is UI/UX-only. It must not modify Supabase, backend, Auth/MPIN, secrets, infrastructure, CI secrets, or deployments.
-- The primary development agent owns backend, integrations, database, Auth/security, and infrastructure. Sensitive operations still require explicit owner approval.
+- ChatGPT/GAS owns curriculum and UI/UX: curriculum research, design, authoring, audit, revision, documentation, and presentation-layer implementation/testing.
+- The primary development agent owns backend, database/Supabase, runtime data integration, Auth/security, secrets/environment, infrastructure, and CI/CD. Sensitive operations still require explicit owner approval.
 
 ## Quality and change policy
 
