@@ -9,6 +9,28 @@ import { loadMpinKeyring } from "@/lib/security/mpin-envelope";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
 const json=(status:number,body:Record<string,unknown>)=>NextResponse.json(body,{status,headers:{"Cache-Control":"private, no-store, max-age=0",Pragma:"no-cache"}});
+export async function PATCH(request:Request){
+ if(!isSameOriginRequest(request)) return json(403,{error:"Permintaan lintas situs ditolak."});
+ try{
+  await requireAdmin();
+  const parsed=await readJsonBody(request,2048);
+  if(!parsed.ok || !parsed.value || typeof parsed.value!=="object") return json(400,{error:"Data Tutor tidak valid."});
+  const body=parsed.value as Record<string,unknown>;
+  const tutorId=typeof body.tutorId==="string"?body.tutorId:"";
+  const fullName=typeof body.fullName==="string"?body.fullName.trim():"";
+  const whatsapp=typeof body.whatsapp==="string"?body.whatsapp.trim():"";
+  if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(tutorId) || !fullName || fullName.length>120 || (whatsapp && !/^[0-9+()\\s.-]{8,24}$/.test(whatsapp))) return json(400,{error:"Nama atau nomor WhatsApp tidak valid."});
+  const admin=createSupabaseAdminClient();
+  const {data,error}=await admin.from("profiles").update({full_name:fullName,whatsapp:whatsapp||null}).eq("id",tutorId).eq("role","teacher").select("id").maybeSingle();
+  if(error) return json(503,{error:"Data Tutor belum dapat diperbarui. Coba lagi."});
+  if(!data) return json(404,{error:"Akun Tutor tidak ditemukan."});
+  return json(200,{success:true});
+ }catch(error){
+  if(error instanceof AuthorizationError) return json(error.status,{error:"Akses Admin diperlukan."});
+  return json(503,{error:"Data Tutor belum dapat diperbarui. Coba lagi."});
+ }
+}
+
 export async function POST(request:Request){
  if(!isSameOriginRequest(request)) return json(403,{error:"Permintaan lintas situs ditolak."});
  try{
