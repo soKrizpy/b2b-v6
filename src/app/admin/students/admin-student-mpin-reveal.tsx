@@ -47,7 +47,7 @@ export default function AdminStudentMpinReveal({
         !response.ok ||
         !result.success ||
         typeof result.mpin !== "string" ||
-        !/^\d{6}$/.test(result.mpin)
+        !/^\\d{6}$/.test(result.mpin)
       ) {
         setError(
           result.error ||
@@ -64,32 +64,43 @@ export default function AdminStudentMpinReveal({
     }
   }
 
+  function toggleVisibility() {
+    if (mpin) {
+      hide();
+      return;
+    }
+    void reveal();
+  }
+
   return (
     <div className="admin-student-mpin">
-      {mpin ? (
-        <>
-          <output className="mpin-revealed" aria-label="MPIN siswa">
-            {mpin}
-          </output>
-          <button
-            className="mpin-text-button"
-            type="button"
-            onClick={hide}
-            disabled={busy}
-          >
-            Sembunyikan
-          </button>
-        </>
-      ) : (
-        <button
-          className="admin-student-action mpin-button mpin-button-secondary"
-          type="button"
-          onClick={reveal}
-          disabled={busy}
-        >
-          {busy ? "Memuat..." : "Tampilkan MPIN"}
-        </button>
-      )}
+      <output className="mpin-revealed" aria-label={mpin ? "MPIN siswa" : "MPIN siswa tersembunyi"}>
+        {mpin || "••••••"}
+      </output>
+      <button
+        className="admin-student-action mpin-button mpin-button-secondary"
+        type="button"
+        onClick={toggleVisibility}
+        disabled={busy}
+        aria-label={mpin ? "Sembunyikan MPIN" : "Tampilkan MPIN"}
+        aria-pressed={Boolean(mpin)}
+        title={mpin ? "Sembunyikan MPIN" : "Tampilkan MPIN"}
+      >
+        {mpin ? (
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M3 3l18 18" />
+            <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+            <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5.2 0 8.8 4.5 9.8 6.1a1.6 1.6 0 0 1 0 1.8 16 16 0 0 1-3.1 3.4" />
+            <path d="M6.2 6.2a16.5 16.5 0 0 0-4 4.9 1.6 1.6 0 0 0 0 1.8C3.2 14.5 6.8 19 12 19c1.1 0 2.1-.2 3-.6" />
+          </svg>
+        ) : (
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M2.2 12s3.5-7 9.8-7 9.8 7 9.8 7-3.5 7-9.8 7-9.8-7-9.8-7Z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        )}
+      </button>
+      {busy ? <span className="mpin-description">Memuat...</span> : null}
       {error ? (
         <span className="mpin-error" role="status">
           {error}
