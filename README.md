@@ -500,3 +500,11 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Existing Scratch/legacy preview behavior is preserved for topics without an authored `formativeCheck`.
 - Source changes are committed on `preview`; exact-commit CI/E2E is pending. The currently served Preview deployment remains older and does not yet show App Inventor. No deployment or merge was performed in this integration pass.
 - No database/schema/row changes, enrollments, assignments, releases, student progress, Auth/MPIN, or Production changes occurred in this UI pass. AI2 Companion, Android, APK, and tutor/learner validation remain **Belum diuji**.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate curriculum preparation
+
+- Owner requested a separate **MIT App Inventor Intermediate** curriculum for siswa SMP (kelas 7–9), with Beginner completion or equivalent skills as prerequisite.
+- Blueprint: [docs/MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](docs/MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md).
+- The blueprint maps 16 topics across multi-screen navigation, procedures, Dictionary, TinyDB CRUD, dynamic lists, search/filter, form validation, app state, public Web API/JSON, network error handling/offline cache, accelerometer, CSV, accessibility/testing, and a capstone.
+- Current status is blueprint only. Topic batches, 80 formal Quiz questions, 20-question Final Boss, audits, and Android runtime tests have not yet been authored/completed. No module or topic records were created; no student access was changed.
