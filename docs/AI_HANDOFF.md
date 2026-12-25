@@ -65,8 +65,10 @@
 
 ## Agent responsibility — current owner decision (2026-12-25)
 
-- ChatGPT/GAS owns BOTH curriculum and UI/UX, including curriculum research, authoring, audit, revision, documentation, presentation-layer implementation, and UI testing.
-- The primary development agent owns backend, database/Supabase, runtime data integration, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and cross-layer integration/testing.
+- ChatGPT/GAS owns curriculum, UI/UX, and owner-approved INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content mapping, Admin module visibility/editor presentation, and wiring into the existing Lesson Engine.
+- This is not an external MIT App Inventor integration; students use MIT App Inventor independently.
+- GAS may not mutate Supabase or create/change schema/tables/rows/SQL/migrations/RPC/triggers/RLS/Storage, Auth/security/authorization, MPIN, secrets, Vercel/infrastructure, CI/CD, or Production. Do not guess module IDs or create mock data. Any missing database object requires separate owner authorization.
+- The primary development agent retains database/Supabase operations, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and security-sensitive cross-layer work. Merge/deploy still requires explicit owner approval.
 - This supersedes the older GAS-UI-only / separate curriculum-agent wording. Follow `AGENTS.md` and `docs/AI_AGENT_RESPONSIBILITIES.md` as the current authority.
 
 ## Important implementation caution
