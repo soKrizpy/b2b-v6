@@ -756,3 +756,9 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Audit log: `docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md`.
 - Still pending: create/run all four projects in MIT App Inventor and AI2 Companion, physical Android testing, APK build/install checks. Do not call this runtime-verified and do not activate the module.
 - Next batch for static audit: Batch 2 Topics 5–8.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit progress (Batch 2)
+
+- Batch 2 Topics 5–8 static review complete. Added explicit Kuis state/procedure, guess input validation (empty/range/integer), clarified list is in-memory only, and checked Sound vs Player methods/assets.
+- Audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
+- Still pending: execute projects in MIT App Inventor/AI2 Companion, physical Android tests, APK build/install. Next static audit batch: 3 (Topics 9–12).
