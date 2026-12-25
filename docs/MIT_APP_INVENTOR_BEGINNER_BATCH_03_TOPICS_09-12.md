@@ -191,12 +191,12 @@ Event apa yang menerima hasil setelah Camera selesai mengambil foto?
 
 5. Jika kamera tidak terbuka, hal pertama yang perlu diperiksa adalah…  
    A. Warna Label.  
-   B. Nama variabel skor.  
-   C. Izin kamera dan dukungan perangkat. **(Benar)**  
+   B. Izin kamera dan dukungan perangkat. **(Benar)**  
+   C. Nama variabel skor.  
    D. Urutan Quiz Formal.  
    **Pembahasan:** Kamera memerlukan izin dan perangkat yang mendukung penggunaan kamera.
 
-**Kunci Topik 10:** C, A, D, B, C.
+**Kunci Topik 10:** C, A, D, B, B.
 
 ---
 
