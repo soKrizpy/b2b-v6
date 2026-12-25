@@ -179,3 +179,10 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Final Boss assessment **7** contains 20 questions; key distribution verified 5/5/5/5. Because the existing module_assessment_questions table has no explanation column, the 20 explanations are preserved as topics.lesson_content.finalBossExplanations on Topic 16. Runtime display of these explanations is not yet implemented.
 - No enrollment, assignment, release event, student progress, Scratch, MPIN, Auth, or schema changes were made. Scratch Beginner module 29 remains the only active default student curriculum.
 - Admin query source supports the MIT App Inventor% title prefix, but the served Preview deployment has not updated and still shows the previous three Scratch modules. No deployment or merge was performed. Actual App Inventor/AI2 Companion, Android-device, and APK tests remain **Belum diuji**.
+
+
+## 2026-12-25 — Owner clarification: assessment explanations
+
+- **Formal Quiz:** explanation for every question is mandatory.
+- **Final Boss:** explanation after each answer is optional; a clear result without per-question discussion is acceptable. The 20-question count, four options, one correct answer, and balanced key distribution remain required by the master rules.
+- This clarification applies across Bits2Bytes programs and levels. See [Curriculum Master Rules](CURRICULUM_MASTER_RULES.md).
