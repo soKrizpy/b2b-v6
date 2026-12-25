@@ -190,3 +190,46 @@ Use Playwright for Bits2Bytes web UI behavior only when a relevant runtime page 
 5. [AI Agent Responsibilities](AI_AGENT_RESPONSIBILITIES.md) and `AGENTS.md` before repository/application changes.
 
 When resuming work, first verify the current `preview` branch head and read the relevant current files. Treat this rulebook as the durable curriculum standard, but always verify live database/runtime status rather than trusting an old status statement.
+
+
+## 12. Multi-program curriculum roadmap
+
+Bits2Bytes is a multi-program learning platform, not a single-subject Scratch or App Inventor course. Future curriculum planning must use a reusable program structure so additional subjects can be added without changing the core learning contract.
+
+### Planned program families
+
+| Program / subject | Planned levels | Status |
+|---|---|---|
+| Scratch | Beginner is the reference module; further levels are separate future curriculum decisions | Beginner reference exists |
+| MIT App Inventor | Beginner, Intermediate, Advance | Beginner blueprint drafted; Intermediate and Advance planned |
+| Python | Beginner, Intermediate, Advance | Planned |
+| Roblox Studio | Beginner, Intermediate, Advance | Planned |
+| HTML/CSS / Web Development | Level structure to be defined in its own roadmap | Planned |
+| Godot / Game Development | Level structure to be defined in its own roadmap | Planned |
+| Other subjects/platforms | Define levels and prerequisites per subject | Open-ended roadmap |
+
+The owner may add more programs at any time. Do not constrain Bits2Bytes to the rows in this table. Do not assume every program must have exactly three levels: use the level structure explicitly approved for that program. Python and Roblox are explicitly planned as three-level paths.
+
+### Canonical curriculum hierarchy
+
+Use this conceptual hierarchy when planning and organizing future curriculum:
+
+**Program → Level/Course → Module → Topic/Lesson → Learning Nodes and Assessments**
+
+- **Program:** subject or platform, such as Scratch, Python, Roblox Studio, MIT App Inventor, HTML/CSS, or Godot.
+- **Level/Course:** Beginner, Intermediate, Advance, or another owner-approved level name.
+- **Module:** a coherent course unit or curriculum package. A level may contain one or more modules if the curriculum design requires it.
+- **Topic/Lesson:** one scheduled learning meeting with a defined outcome and project.
+- **Learning Nodes and Assessments:** the lesson's instructional sequence, project brief, practice, checks, Quiz, reflection, challenge, and relevant evaluation.
+
+Keep each program and level's content modular. Do not put every program, course, and lesson into one giant curriculum file. Give each level its own blueprint and topic-batch documents, while linking all of them to this master rulebook.
+
+### Cross-program consistency and progression
+
+- The shared Bits2Bytes learning contract in this document is the default across programs: clear learning outcomes, practical work, consistent topic composition, formative check, reflection, formal assessment, and meaningful capstone/project evidence.
+- A program may need subject-specific changes to tools, projects, age range, node examples, or assessment format. Document those differences in that program's blueprint; do not silently break the shared contract.
+- Beginner teaches foundations with strong guidance. Intermediate combines foundations into more independent, multi-feature work. Advance expects architecture/design decisions, robust implementation, testing, and independent problem solving.
+- These level descriptions are progression principles, not permission to repeat the same projects with harder wording. Each level must have distinct competencies, prerequisites, projects, and assessment coverage.
+- Define target ages, prerequisites, tools/software versions, device requirements, and expected learner outcomes for each program/level before authoring its full topic set.
+- Reuse Scratch Beginner module 29 as the reference for Bits2Bytes pedagogy and runtime experience, not as a universal subject-matter template.
+- Never mark a planned program or level as authored, runtime-ready, active, or assigned merely because it appears in this roadmap.
