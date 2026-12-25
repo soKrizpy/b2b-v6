@@ -212,3 +212,25 @@ Documentation-only changes. No database/Supabase rows, module IDs, enrollment/as
 - Source change and tests are committed on Preview.
 - Test execution, typecheck, production build, CI, and authenticated browser E2E have not yet been verified for the final commit.
 - Runtime remains blocked by the missing MIT App Inventor module/topic records and the separate database-owner authorization requirement.
+
+
+## 2026-12-25 — Owner-authorized MIT App Inventor Beginner data import
+
+**Scope:** One module row, 16 topic rows with authored lesson_content, 80 formal Quiz items, and one 20-question Final Boss assessment. No schema changes, enrollment, student assignments/releases, progress changes, Scratch edits, MPIN/Auth work, deployment, or merge.
+
+### Import result
+- Module: **36 — MIT App Inventor Beginner — 16 Topik**; level=beginner; is_active=false.
+- Topics: **248–263**, 16/16 rows; all status=draft, published_at=null.
+- Learning nodes: **192/192**.
+- Project Briefs: **16/16**, each with title, description, instructions, and referenceUrl.
+- A/B formative checks: **16/16**; bonus missions: **16/16**.
+- Formal Quiz: **80/80**, with explanations; answer keys A/B/C/D = **20/20/20/20**.
+- Final Boss assessment: **ID 7**, 20/20 questions; keys A/B/C/D = **5/5/5/5**.
+- The existing module_assessment_questions table has no explanation column. The 20 Final Boss explanations are preserved in Topic 16 lesson_content.finalBossExplanations; the current Final Boss runtime query/UI does not load or display them. Do not claim explanation feedback is live.
+- Verification query confirmed 16 unique database-generated engine_topic_id values, 0 student_modules rows, and 0 enrollments rows for module 36.
+
+### Remaining gates
+- The Admin query change is present in Preview source, but the currently served Preview deployment still shows only the three Scratch modules. Deployment has not been attempted in this import task.
+- Admin TopicEditor still edits only topic title, description, and the four Project Brief fields; it does not edit learning nodes, formative checks, formal Quiz, or Final Boss.
+- Topics remain draft and module inactive until content-editor support, runtime validation, and owner-directed publication are complete. No automatic student access is enabled.
+- MIT App Inventor editor assembly, AI2 Companion, physical Android, APK build/install, and tutor/learner review: **Belum diuji**.
