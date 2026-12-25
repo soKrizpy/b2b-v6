@@ -2,7 +2,7 @@
 
 **Tanggal:** 2026-12-25  
 **Branch:** `preview`  
-**Status:** Audit struktur dan referensi teknis utama selesai; validasi di App Inventor Editor, AI2 Companion, perangkat Android, dan APK belum dilakukan.
+**Status:** Audit struktur, editorial statis, dan pemeriksaan teknis statis terhadap instruksi Blocks/komponen selesai. Validasi di App Inventor Editor, AI2 Companion, perangkat Android, dan APK belum dilakukan.
 
 ## 1. Ringkasan hasil
 
@@ -14,7 +14,7 @@
 | Produk utama | 16/16 |
 | Bonus Mission | 16/16 |
 | Cek Pemahaman | 16/16; format A/B dan feedback benar/salah |
-| Reflection | 16/16; tiga prompt baku setelah Cek |
+| Refleksi | 16/16; tiga prompt baku setelah Cek |
 | Quiz Formal | 80/80; lima per topik |
 | Quiz options dan pembahasan | Empat opsi dan pembahasan pada setiap soal |
 | Kunci Quiz Formal | A/B/C/D = 20/20/20/20 |
@@ -60,19 +60,26 @@ Audit Final Boss memeriksa nomor soal 1–20, jumlah opsi, penanda jawaban benar
 
 ### 3.4 File dan CSV
 
-- `File.SaveFile` menulis file; `AfterFileSaved(fileName)` menandakan konten telah ditulis.
+- `File.ReadFrom(fileName)` membaca file dan mengirim teks melalui event `File.GotText(text)`. `File.SaveFile(text,fileName)` menulis file; `AfterFileSaved(fileName)` menandakan konten telah ditulis.
 - Lokasi file dipengaruhi Scope, Companion atau APK, dan versi Android. Scope App merupakan default yang direkomendasikan untuk kebanyakan aplikasi; Assets bersifat read-only.
 - `DataFile` membaca CSV/JSON secara asinkron ke properti Rows, Columns, dan ColumnNames; dokumentasi menyatakan DataFile tidak memiliki event selesai.
-- Nama blok CSV resmi: `list to csv table` untuk ekspor tabel dan `list from csv table` untuk impor tabel. Pemisahan teks berdasarkan koma secara manual tidak boleh digunakan sebagai parser CSV.
+- Nama blok CSV resmi: `list to csv table` untuk ekspor tabel dan `list from csv table` untuk impor tabel. `list from csv table` menerima teks CSV, sehingga pemanggilannya harus dilakukan dari `File.GotText(text)` setelah `ReadFrom` selesai. Pemisahan teks berdasarkan koma secara manual tidak boleh digunakan sebagai parser CSV.
 - Uji round-trip untuk koma, tanda kutip, baris baru, header salah, jumlah kolom tidak sesuai, dan tipe data tidak valid sebelum memakai data impor untuk mengganti koleksi.
 - Referensi: https://ai2a.appinventor.mit.edu/reference/components/storage.html dan https://appinventor.mit.edu/explore/ai2/support/blocks/lists.html
 
 ## 4. Koreksi yang dilakukan selama audit
 
 1. Istilah blok CSV pada Batch 4 diselaraskan dengan nama resmi: `list to csv table` dan `list from csv table`.
-2. Catatan DataFile diperjelas: pemrosesan asinkron dan tidak menyediakan event selesai; jangan membaca Rows/Columns sebelum sumber selesai diproses.
-3. Catatan File menegaskan bahwa lokasi Companion dan APK dapat berbeda, Assets tidak dapat ditulis, dan status berhasil baru ditampilkan setelah AfterFileSaved.
-4. Final Boss dibuat sebagai dokumen terpisah dan dihubungkan dari blueprint, authority, dan README. Penjelasan Final Boss tetap opsional sesuai aturan pemilik.
+2. Alur impor CSV diperjelas: `File.ReadFrom("//kegiatan_contoh.csv")` → `File.GotText(text)` → `list from csv table(text)` → validasi header/kolom/tipe → pratinjau → konfirmasi → simpan. File contoh harus ditambahkan ke Assets.
+3. Catatan DataFile diperjelas: pemrosesan asinkron dan tidak menyediakan event selesai; jangan membaca Rows/Columns sebelum sumber selesai diproses.
+4. Catatan File menegaskan bahwa lokasi Companion dan APK dapat berbeda, Assets tidak dapat ditulis, dan status berhasil baru ditampilkan setelah AfterFileSaved.
+5. Blok Dictionary kosong pada Batch 1 dan Batch 3 diperbaiki menjadi blok resmi `create empty dictionary`.
+6. Topik 13 memperjelas pemeriksaan `AccelerometerSensor.Available` dan pengaktifan `Enabled` sebelum membaca event sensor, dengan kontrol tombol sebagai fallback.
+7. Topik 15 diperjelas menjadi starter app katalog satu layar yang dapat dibangun dari awal, dengan prosedur validasi/simpan/muat/pesan dan matriks uji yang sesuai.
+8. Topik 16 menstandarkan nama `ScreenBeranda`/`ScreenDetail`, komponen form, mode `NEW`/edit, pemetaan ID, validasi CRUD, konfirmasi hapus, dan pemuatan ulang setelah Screen ditutup.
+9. Audit kunci Batch 4 menemukan distribusi aktual sebelumnya A/B/C/D = 4/5/7/4. Dua posisi jawaban benar dipindahkan tanpa mengubah makna jawaban; kunci per topik diselaraskan dan distribusi sekarang 5/5/5/5.
+10. Judul `Reflection` pada Batch 4 diseragamkan menjadi `Refleksi`.
+11. Final Boss tetap terpisah. Penjelasan Final Boss opsional sesuai aturan pemilik.
 
 ## 5. Matriks uji runtime — belum dijalankan
 
@@ -97,8 +104,8 @@ Audit Final Boss memeriksa nomor soal 1–20, jumlah opsi, penanda jawaban benar
 ## 6. Keputusan dan batas rilis
 
 - Authoring Intermediate lengkap: 16 topik, 192 nodes, 80 Quiz Formal, dan 20 Final Boss.
-- Audit statis dokumen dan pemeriksaan referensi komponen utama selesai. Ini bukan bukti aplikasi berjalan.
+- Audit editorial dan teknis statis dokumen selesai; ini bukan bukti aplikasi berjalan atau seluruh blok telah dieksekusi.
 - Tidak ada ambang kelulusan Final Boss yang ditetapkan dalam dokumen ini; jangan mengarang ambang skor. Ikuti kebijakan asesmen Bits2Bytes yang berlaku.
-- Sebelum integrasi runtime, selesaikan review editorial manusia untuk konsistensi bahasa, instruksi blok yang dapat diikuti, dan keterkaitan antara node praktik, produk, serta test case.
+- Audit editorial statis dan audit teknis statis atas alur proyek, nama komponen/event/metode, susunan Blocks acuan, dan keterkaitan praktik–produk–test case telah dilakukan. Pengujian dengan menyusun seluruh proyek di editor, uji perangkat, dan review tutor/siswa tetap belum dilakukan.
 - Sebelum modul dinyatakan siap dipakai, jalankan matriks RT-01 sampai RT-15 dan catat perangkat, versi Android, versi Companion/editor, hasil aktual, serta bukti.
 - Tidak ada module ID/topic ID Intermediate, runtime row, Supabase/database mutation, enrollment, assignment, publication, student access, deployment, atau Production change dalam pekerjaan ini.
