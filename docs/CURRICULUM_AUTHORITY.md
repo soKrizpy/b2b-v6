@@ -196,3 +196,13 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Existing Scratch/legacy preview behavior remains unchanged when a topic has no authored `formativeCheck`.
 - Source changes are committed on `preview`; exact-commit CI/E2E and a new Preview deployment are still pending. The currently served Preview page remains an older deployment.
 - No Supabase/database rows, schema, enrollment, assignment, release, student progress, Auth/MPIN, or Production data was changed in this integration pass. AI2 Companion, Android, APK, and tutor/learner validation remain **Belum diuji**.
+
+
+## MIT App Inventor Intermediate — preparation approved (2026-12-25)
+
+- Owner requested preparation of **MIT App Inventor Intermediate** for siswa SMP (kelas 7–9), building on Beginner or equivalent skills.
+- Blueprint: [MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md).
+- The initial blueprint defines 16 topics in four batches: multi-screen navigation and data passing; reusable procedures; Dictionary and TinyDB records; dynamic lists/search/filter/validation/state; public read-only Web API and JSON; loading/error/retry/offline cache; accelerometer; CSV import/export; modularity/accessibility/testing; and an integrated capstone.
+- This is curriculum planning only. No Intermediate module ID, topic IDs, database rows, assessment runtime, enrollment, assignment, publication, or student access has been created. Do not infer or reuse Beginner module 36 or topic IDs 248–263.
+- Batch authoring, formal Quiz, Final Boss, editorial audit, static technical audit, and runtime testing are not yet complete. Verify official component/block behavior as each batch is authored.
+- Keep Intermediate distinct from Beginner; use only fictitious sample data, public read-only APIs without secrets, and offline fallback. No database/runtime mutation, deployment, or release is authorized by this preparation request.
