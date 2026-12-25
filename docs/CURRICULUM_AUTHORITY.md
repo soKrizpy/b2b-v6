@@ -214,3 +214,11 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Quiz key distribution verified A/B/C/D = 5/5/5/5. Topics cover multi-screen navigation and data passing, reusable procedures and result values, Dictionary records, and TinyDB local persistence/CRUD.
 - This is an editorial draft with structural checks; full static technical audit and actual MIT App Inventor/AI2 Companion/Android/APK tests remain pending.
 - No Intermediate module ID, topic IDs, runtime rows, enrollment, assignment, publication, or student access were created or changed. Beginner module 36 and topic IDs 248–263 are not to be reused for Intermediate.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Batch 2 authoring
+
+- Batch 2 topics 5–8 drafted in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_02_TOPICS_05-08.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_02_TOPICS_05-08.md): 48 learning nodes, four briefs/products/bonus/checks/reflections, and 20 formal Quiz questions.
+- Batch 2 Quiz keys verified A/B/C/D = 5/5/5/5. Topics cover dynamic ListView/detail, search/filter/sort, validated forms and duplicate prevention, and state synchronization across Screens.
+- Combined Batch 1–2 progress: 8/16 topics, 96/192 learning nodes, 40/80 formal Quiz questions. Full technical audit and actual editor/AI2 Companion/Android/APK testing remain pending.
+- Intermediate remains documentation-only. No module/topic runtime records, enrollment, assignment, publication, or student access were created or changed.
