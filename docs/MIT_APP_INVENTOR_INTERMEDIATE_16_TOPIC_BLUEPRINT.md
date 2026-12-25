@@ -120,11 +120,11 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 | Tahap | Deliverable | Status |
 |---|---|---|
 | Blueprint | Peta kompetensi 16 topik, target SMP, prasyarat, batas level | Selesai sebagai rancangan awal |
-| Batch 1 | Topik 1–4, 48 nodes, 4 brief/proyek/bonus/check/refleksi, 20 Quiz | Draft authored; actual answer markers balanced 5/5/5/5; key summary reconciled; technical audit pending |
-| Batch 2 | Topik 5–8, struktur sama | Draft authored; actual answer markers balanced 5/5/5/5 after correction; technical audit pending |
-| Batch 3 | Topik 9–12, struktur sama | Draft authored; actual answer markers balanced 5/5/5/5; technical audit pending |
-| Batch 4 | Topik 13–16, struktur sama | Authored; 48 nodes, 20 Quiz; keys 5/5/5/5; runtime pending |
-| Final Boss | 20 soal integratif, kunci seimbang | Authored; 20/20 soal, 80 opsi, keys 5/5/5/5; runtime pending |
+| Batch 1 | Topik 1–4, 48 nodes, 4 brief/proyek/bonus/check/refleksi, 20 Quiz | Authored; editorial and static technical review complete; keys 5/5/5/5; runtime not tested |
+| Batch 2 | Topik 5–8, struktur sama | Authored; editorial and static technical review complete; keys 5/5/5/5; runtime not tested |
+| Batch 3 | Topik 9–12, struktur sama | Authored; editorial and static technical review complete; keys 5/5/5/5; runtime not tested |
+| Batch 4 | Topik 13–16, struktur sama | Authored; editorial and static technical review complete; keys 5/5/5/5; runtime not tested |
+| Final Boss | 20 soal integratif, kunci seimbang | Authored and statically audited; 20/20 soal, 80 opsi, keys 5/5/5/5; runtime not tested |
 | Editorial audit | Usia SMP, alur, duplikasi Beginner, kejelasan bahasa, konsistensi node–produk–asesmen | Selesai secara statis; tutor/siswa belum review |
 | Static technical audit | Nama komponen/event/metode, alur Blocks acuan, kelayakan proyek, File/CSV, Dictionary, sensor, multi-Screen | Selesai secara statis dengan pemeriksaan dokumentasi resmi; runtime belum diverifikasi |
 | Runtime audit | Editor, AI2 Companion, Android, APK | Belum diuji; matriks RT-01–RT-15 tersedia |
