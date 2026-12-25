@@ -226,7 +226,7 @@ Documentation-only changes. No database/Supabase rows, module IDs, enrollment/as
 - A/B formative checks: **16/16**; bonus missions: **16/16**.
 - Formal Quiz: **80/80**, with explanations; answer keys A/B/C/D = **20/20/20/20**.
 - Final Boss assessment: **ID 7**, 20/20 questions; keys A/B/C/D = **5/5/5/5**.
-- The existing module_assessment_questions table has no explanation column. The 20 Final Boss explanations are preserved in Topic 16 lesson_content.finalBossExplanations; the current Final Boss runtime query/UI does not load or display them. Do not claim explanation feedback is live.
+- Final Boss explanations were not a required curriculum deliverable under the owner clarification dated 2026-12-25. Twenty draft explanations happen to be preserved in Topic 16 lesson_content.finalBossExplanations, but the existing Final Boss runtime does not load or display them; this is not a blocker. Formal Quiz explanations remain required and are stored with all 80 questions.
 - Verification query confirmed 16 unique database-generated engine_topic_id values, 0 student_modules rows, and 0 enrollments rows for module 36.
 
 ### Remaining gates
