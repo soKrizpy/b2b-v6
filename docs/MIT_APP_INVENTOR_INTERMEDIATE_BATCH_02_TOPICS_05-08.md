@@ -258,7 +258,7 @@ Kapan aplikasi boleh menjalankan StoreValue untuk pendaftaran?
    A. 11. B. 19. C. 20. D. 12 dan 18. **(Benar)**
    **Pembahasan:** Batas 12 dan 18 termasuk rentang yang diperbolehkan; angka di bawah atau di atasnya ditolak.
 5. Mengapa blok StoreValue diletakkan setelah seluruh validasi?
-   A. Agar input selalu kosong. B. Agar semua data, termasuk yang salah, tersimpan. C. Agar hanya record yang memenuhi aturan yang disimpan. **(Benar)** D. Agar aplikasi memerlukan internet.
+   A. Agar hanya record yang memenuhi aturan yang disimpan. **(Benar)** B. Agar input selalu kosong. C. Agar semua data, termasuk yang salah, tersimpan. D. Agar aplikasi memerlukan internet.
    **Pembahasan:** Menyimpan setelah validasi menjaga koleksi tetap berisi record yang lengkap dan sesuai aturan.
 
 **Kunci Topik 7:** C, B, A, D, C.
@@ -348,7 +348,7 @@ Mengapa Screen pemanggil perlu memuat ulang data setelah menerima result “upda
    A. Agar tombol kembali berubah warna. B. Agar daftar menjadi alfabetis. C. Agar aplikasi membuka browser. D. Agar Screen pemanggil dapat membaca data terbaru setelah kembali. **(Benar)**
    **Pembahasan:** StoreValue harus selesai sebelum Screen pemanggil memuat ulang sumber data.
 5. Cara yang tepat menghitung jumlah agenda selesai adalah…
-   A. Menetapkan angka tetap pada Label. B. Menambah satu setiap kali dashboard dibuka. C. Menghitung record yang statusnya “Selesai” dari agendaList. **(Benar)** D. Menghitung jumlah tombol.
+   A. Menetapkan angka tetap pada Label. B. Menambah satu setiap kali dashboard dibuka. C. Menghitung jumlah tombol. D. Menghitung record yang statusnya “Selesai” dari agendaList. **(Benar)**
    **Pembahasan:** Ringkasan harus berasal dari data aktual, bukan angka tetap atau penambahan manual yang dapat tidak sinkron.
 
 **Kunci Topik 8:** C, A, B, D, C.
