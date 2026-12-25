@@ -1,6 +1,6 @@
 # MIT App Inventor Intermediate — Blueprint 16 Topik
 
-**Status:** Blueprint dan Batch 1 (Topik 1–4) telah ditulis sebagai draft editorial; Batch 2–4, Final Boss, audit teknis lengkap, dan uji runtime masih belum selesai.
+**Status:** Blueprint dan Batch 1–3 (Topik 1–12) telah ditulis sebagai draft editorial; Batch 4, Final Boss, audit editorial/teknis lengkap, dan uji runtime masih belum selesai.
 **Target:** Siswa SMP (kelas 7–9).
 **Prasyarat:** Menyelesaikan MIT App Inventor Beginner atau lulus asesmen kesiapan setara.
 **Struktur:** 16 topik = 16 pertemuan; empat batch, masing-masing empat topik.
@@ -119,16 +119,16 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 | Tahap | Deliverable | Status |
 |---|---|---|
 | Blueprint | Peta kompetensi 16 topik, target SMP, prasyarat, batas level | Selesai sebagai rancangan awal |
-| Batch 1 | Topik 1–4, 48 nodes, 4 brief/proyek/bonus/check/refleksi, 20 Quiz | Draft authored; structural count and Quiz key balance checked; technical audit pending |
-| Batch 2 | Topik 5–8, struktur sama | Draft authored; structural count and Quiz key balance checked; technical audit pending |
-| Batch 3 | Topik 9–12, struktur sama | Belum dimulai |
+| Batch 1 | Topik 1–4, 48 nodes, 4 brief/proyek/bonus/check/refleksi, 20 Quiz | Draft authored; actual answer markers balanced 5/5/5/5; key summary reconciled; technical audit pending |
+| Batch 2 | Topik 5–8, struktur sama | Draft authored; actual answer markers balanced 5/5/5/5 after correction; technical audit pending |
+| Batch 3 | Topik 9–12, struktur sama | Draft authored; actual answer markers balanced 5/5/5/5; technical audit pending |
 | Batch 4 | Topik 13–16, struktur sama | Belum dimulai |
 | Final Boss | 20 soal integratif, kunci seimbang | Belum dimulai |
 | Editorial audit | Usia SMP, alur, duplikasi Beginner, kejelasan bahasa | Belum dimulai |
 | Static technical audit | Kebenaran Blocks/komponen dan kelayakan proyek | Belum dimulai |
 | Runtime audit | Editor, AI2 Companion, Android, APK | Belum diuji |
 
-**Penting:** Blueprint dan Batch 1 adalah dokumen editorial, bukan runtime module. Belum ada module ID, topic ID, database row, Quiz runtime, Final Boss runtime, enrollment, assignment, atau publikasi yang dibuat. Semua tetap memerlukan otorisasi terpisah.
+**Penting:** Blueprint dan Batch 1–3 adalah dokumen editorial, bukan runtime module. Belum ada module ID, topic ID, database row, Quiz runtime, Final Boss runtime, enrollment, assignment, atau publikasi yang dibuat. Semua tetap memerlukan otorisasi terpisah.
 
 ## 9. Aturan kelanjutan
 
@@ -158,3 +158,13 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 - Batch 2 Quiz keys checked A/B/C/D = 5/5/5/5. Topics cover dynamic ListView/detail display, search/filter/sorting, staged form validation and duplicate prevention, and multi-Screen app state synchronization using TinyDB and start values/results.
 - This is editorial drafting and structural validation only. Full technical/static audit and actual editor, AI2 Companion, Android, and APK tests remain pending. Particular checks include ListView selection/index behavior, text/list sorting blocks, validation/conversion order, and reload behavior across Screen navigation.
 - No Intermediate module/topic IDs or runtime data were created; no Supabase, enrollment, assignment, student progress, publication, deployment, or Production change occurred.
+
+
+## 2026-12-25 — Batch 2 Quiz correction and Batch 3 authoring checkpoint
+
+- A second pass compared the marked correct option on every Quiz question with each topic's key summary. Batch 1's 20 marked answers were already balanced 5/5/5/5, but summaries for Topics 2–4 were inconsistent; all summaries now match the marked answers.
+- Batch 2's marked answers were not balanced. Six answer choices were reordered without changing the correct meaning, yielding A/B/C/D = 5/5/5/5. Its per-topic key summaries were regenerated from the actual marked options.
+- Batch 3 topics 9–12 authored in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md): 48 learning nodes, four briefs/products/bonus/checks/reflections, and 20 Quiz questions. Actual answer markers and per-topic summaries were reconciled; batch distribution A/B/C/D = 5/5/5/5.
+- Cumulative progress: 12/16 topics, 144/192 learning nodes, 60/80 formal Quiz questions. Across Batches 1–3, keys are A/B/C/D = 15/15/15/15.
+- Batch 3 uses a public read-only JSONPlaceholder sample endpoint and includes offline/local fallback guidance. Endpoint availability, Web blocks, JSON decoding, and TinyDB behavior still require technical/runtime validation.
+- Batch 4, Final Boss, complete editorial/static technical audits, App Inventor Editor, AI2 Companion, Android, and APK tests remain pending. Documentation only; no Intermediate runtime records, Supabase, enrollment, assignment, publication, deployment, or Production changes.
