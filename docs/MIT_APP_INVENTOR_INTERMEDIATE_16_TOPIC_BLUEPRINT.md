@@ -1,6 +1,6 @@
 # MIT App Inventor Intermediate — Blueprint 16 Topik
 
-**Status:** Blueprint, Batch 1–4 (Topik 1–16), dan Final Boss 20 soal telah ditulis sebagai draft editorial. Audit struktur dan referensi komponen utama selesai; review editorial penuh, audit seluruh blok, dan uji runtime masih belum selesai.
+**Status:** Blueprint, Batch 1–4 (Topik 1–16), dan Final Boss 20 soal telah ditulis. Audit struktur, editorial statis, dan teknis statis selesai; penyusunan proyek di App Inventor Editor, uji AI2 Companion/perangkat Android/APK, serta review tutor/siswa masih belum dilakukan.
 **Target:** Siswa SMP (kelas 7–9).
 **Prasyarat:** Menyelesaikan MIT App Inventor Beginner atau lulus asesmen kesiapan setara.
 **Struktur:** 16 topik = 16 pertemuan; empat batch, masing-masing empat topik.
@@ -125,9 +125,9 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 | Batch 3 | Topik 9–12, struktur sama | Draft authored; actual answer markers balanced 5/5/5/5; technical audit pending |
 | Batch 4 | Topik 13–16, struktur sama | Authored; 48 nodes, 20 Quiz; keys 5/5/5/5; runtime pending |
 | Final Boss | 20 soal integratif, kunci seimbang | Authored; 20/20 soal, 80 opsi, keys 5/5/5/5; runtime pending |
-| Editorial audit | Usia SMP, alur, duplikasi Beginner, kejelasan bahasa | Belum dimulai |
-| Static technical audit | Kebenaran Blocks/komponen dan kelayakan proyek | Struktur dan referensi komponen utama ditinjau; audit seluruh blok masih perlu dituntaskan |
-| Runtime audit | Editor, AI2 Companion, Android, APK | Belum diuji |
+| Editorial audit | Usia SMP, alur, duplikasi Beginner, kejelasan bahasa, konsistensi node–produk–asesmen | Selesai secara statis; tutor/siswa belum review |
+| Static technical audit | Nama komponen/event/metode, alur Blocks acuan, kelayakan proyek, File/CSV, Dictionary, sensor, multi-Screen | Selesai secara statis dengan pemeriksaan dokumentasi resmi; runtime belum diverifikasi |
+| Runtime audit | Editor, AI2 Companion, Android, APK | Belum diuji; matriks RT-01–RT-15 tersedia |
 
 **Penting:** Blueprint dan Batch 1–4 adalah dokumen editorial, bukan runtime module. Belum ada module ID, topic ID, database row, Quiz runtime, Final Boss runtime, enrollment, assignment, atau publikasi yang dibuat. Semua tetap memerlukan otorisasi terpisah.
 
@@ -197,3 +197,13 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 - The official CSV block labels in Batch 4 were corrected to `list to csv table` and `list from csv table`; DataFile's asynchronous parsing/no-completion-event behavior is explicitly noted.
 - Main reference checks cover ListView indexing, TinyDB/Companion behavior, Web response/timeout/JSON handling, AccelerometerSensor, File scope/events, DataFile, and CSV list blocks.
 - This checkpoint is not a full manual editorial proofread or an App Inventor block-by-block/runtime pass. Full editorial review, exhaustive block audit, AI2 Companion, Android, and APK tests remain pending.
+
+
+## 2026-12-25 — Intermediate editorial and static technical audit complete
+
+- Reviewed all 16 topics, all 192 learning nodes, 16 Project Briefs, main products, Bonus Missions, A/B checks, Reflections, 80 formal Quiz questions, and the 20-question Final Boss.
+- Verified the structure per batch: 4 topics, 48 nodes, 20 Quiz questions, 20 explanations, four A/B checks, and four Reflections. Formal Quiz keys in every batch are A/B/C/D = 5/5/5/5; cumulative keys are 20/20/20/20. Final Boss keys are 5/5/5/5.
+- Corrected the Batch 4 Quiz imbalance, standardized its Reflection headings, clarified CSV import through File.GotText, used the official create-empty-dictionary block, and tightened the runnable starter project/capstone flows.
+- Cross-checked the relevant Screen navigation, Dictionary/List, ListView, TinyDB, Web, AccelerometerSensor, File, DataFile, and CSV block contracts against official MIT App Inventor references. See [Static Audit](MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
+- This is a static editorial/technical audit, not proof that the 16 projects run. Every project still needs assembly and test in the current App Inventor Editor and AI2 Companion, plus Android/APK validation where required. Tutor/learner review is also outstanding.
+- Intermediate remains documentation-only. No module/topic runtime IDs or rows, Supabase/database mutations, enrollment, assignment, publication, student access, deployment, or Production changes were made.
