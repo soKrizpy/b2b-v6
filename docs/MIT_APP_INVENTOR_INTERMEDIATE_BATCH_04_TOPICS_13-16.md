@@ -15,7 +15,7 @@ Dokumen ini melengkapi 16 topik kurikulum. Ini bukan data runtime. Nama komponen
 ### Project Brief
 - **title:** Game Labirin Miring
 - **description:** Pemain menggerakkan bola di dalam labirin dengan memiringkan perangkat. Tombol arah tetap tersedia sebagai kontrol alternatif.
-- **instructions:** Buat satu layar permainan dengan Canvas, ImageSprite Bola, dinding/halangan, AccelerometerSensor, dan empat tombol arah. Gunakan XAccel/YAccel untuk menggerakkan bola secara bertahap. Kalibrasikan posisi netral saat permainan dimulai, batasi kecepatan, serta sediakan jeda dan reset.
+- **instructions:** Buat satu layar permainan dengan Canvas1, ImageSprite_Bola, ImageSprite_Dinding1–3, AccelerometerSensor1, Button_Atas/Bawah/Kiri/Kanan, Button_Kalibrasi, Button_Jeda, dan Button_Reset. Tambahkan aset sederhana `bola.png` dan `dinding.png` melalui Media; gunakan gambar dinding persegi panjang tanpa rotasi. Gunakan XAccel/YAccel untuk menggerakkan bola secara bertahap. Kalibrasikan posisi netral saat permainan dimulai, batasi kecepatan, serta sediakan jeda dan reset.
 - **referenceUrl:** https://ai2.appinventor.mit.edu/reference/components/sensors.html#AccelerometerSensor
 
 ### 12 Learning Nodes
@@ -24,7 +24,7 @@ Dokumen ini melengkapi 16 topik kurikulum. Ini bukan data runtime. Nama komponen
 3. **Kenali Komponen** — Gunakan Canvas1, ImageSprite_Bola, tiga ImageSprite_Dinding (dinding berbentuk persegi panjang tanpa rotasi), AccelerometerSensor1, tombol atas/bawah/kiri/kanan, jeda, dan reset. Periksa properti Available sebelum mengandalkan sensor.
 4. **Rancang Tampilan** — Buat area labirin cukup besar, petunjuk cara memegang perangkat, status permainan, dan tombol kontrol alternatif yang mudah dijangkau.
 5. **Lihat Contoh Blocks** — Saat Kalibrasi ditekan, simpan nilai XAccel/YAccel saat itu sebagai titik netral. Pada AccelerationChanged, hitung selisih dari titik netral, kalikan faktor kecil, simpan koordinat bola sebelumnya, batasi perubahan posisi, lalu cek batas Canvas sebelum mengubah koordinat ImageSprite_Bola. Gunakan event ImageSprite_Bola.CollidedWith(other) untuk mengembalikan koordinat sebelumnya saat bola menyentuh salah satu dinding.
-6. **Praktik 1** — Tambahkan AccelerometerSensor dan tampilkan XAccel, YAccel, serta Available pada Label untuk observasi. Jangan langsung menggerakkan bola sebelum memahami arah nilai.
+6. **Praktik 1** — Tambahkan AccelerometerSensor1 dan tampilkan XAccel, YAccel, serta Available pada Label untuk observasi. Jangan langsung menggerakkan bola sebelum memahami arah nilai.
 7. **Praktik 2** — Buat kalibrasi: simpan nilai XAccel dan YAccel sebagai nilai dasar. Ulangi kalibrasi ketika posisi genggaman berubah.
 8. **Praktik 3** — Hubungkan selisih nilai sensor ke gerak ImageSprite_Bola. Gunakan pengali kecil dan batas maksimum perubahan koordinat agar bola tidak melompat jauh. Tambahkan tiga ImageSprite_Dinding berbentuk persegi panjang sebagai penghalang.
 9. **Rangkai Blocks Lengkap** — Cek `Available`; jika true set `Enabled` true dan lanjutkan kalibrasi, jika false tampilkan pesan serta gunakan tombol alternatif. Setelah mulai, baca `AccelerationChanged` → hitung perubahan relatif → simpan X/Y lama → batasi gerak dan cek batas Canvas → perbarui posisi. Pada `ImageSprite_Bola.CollidedWith(other)`, kembalikan X/Y lama agar bola tidak menembus dinding. Saat jeda atau permainan selesai, hentikan pemrosesan gerak.
