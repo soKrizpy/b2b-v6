@@ -7,7 +7,9 @@
 - The owner plans three distinct curricula: **MIT App Inventor Beginner, Intermediate, and Advance**.
 - **Scratch Beginner (module 29)** is the reference for Bits2Bytes learning structure, Lesson Engine workflow, 12-node topic composition, Project Brief, Cek Pemahaman, Reflection, formal Quiz, Final Boss, and quality standards. Do not copy Scratch subject matter or projects into App Inventor.
 - MIT App Inventor Beginner has 16 runtime topics under module 36 for kelas 4–6 SD. The module is inactive and all topics remain draft; it is not available to students.
-- Intermediate and Advance are planned future levels. Their content must provide genuine progression and must not simply repeat Beginner projects. Audience assumptions remain provisional until their blueprints are reviewed.
+- **MIT App Inventor Intermediate:** editorial authoring and static editorial/technical audit are complete in Git documentation: 16 topics, 192 learning nodes, 16 four-field Project Briefs, 16 main projects, 16 optional Bonus Missions, 16 A/B checks, 16 Reflections, 80 formal Quiz questions with explanations, and 20 Final Boss questions. Target: siswa SMP kelas 7–9; prerequisite: Beginner or equivalent skills. This is documentation-only: no verified Intermediate runtime module/topic records, publication, enrollment, assignment, student access, or runtime tests exist.
+- **MIT App Inventor Advance** remains planned. Its blueprint must define genuine progression beyond Intermediate rather than repeat its projects. 
+- Intermediate source documents: [Blueprint](MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md), [Batch 1](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_01_TOPICS_01-04.md), [Batch 2](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_02_TOPICS_05-08.md), [Batch 3](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md), [Batch 4](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_04_TOPICS_13-16.md), [Final Boss](MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md), and [Static Audit](MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
 - Read [Curriculum Master Rules](CURRICULUM_MASTER_RULES.md) before authoring or auditing any of these modules.
 - This roadmap does not create database records, module IDs, enrollments, assignments, progress, or runtime assessments. Verify runtime state before describing any module as active.
 
@@ -28,8 +30,8 @@
 
 ## Rules for all agents
 
-1. Work only on Scratch Beginner module 29 unless the owner explicitly approves a different curriculum.
-2. Do not create, import, display, seed, or refer to another module as an active curriculum.
+1. Scratch Beginner module 29 remains the only active default student curriculum. Work on another curriculum only when the owner explicitly approves it; MIT App Inventor Intermediate authoring is owner-approved and its current scope is editorial curriculum documents only.
+2. Do not create, import, seed, publish, assign, or describe another module as active without the relevant explicit approval and verified runtime state. Admin editorial visibility, where separately approved, does not imply student access.
 3. Do not use the obsolete `scratch-beginner-12-pertemuan.json` as a source. It is an outdated 12-topic/12-meeting artifact and must not be restored or imported.
 4. Do not reconstruct, renumber, or overwrite the verified 16 topics from old drafts. Preserve existing topic IDs, order, `engine_topic_id` mappings, lesson content, quiz keys, Final Boss, and student progress unless the owner explicitly approves a specific change.
 5. Treat the database as runtime source of truth. Old source names/constants retained for application compatibility are not separate curricula and must not be used to create a second module.
