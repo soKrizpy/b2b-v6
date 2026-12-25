@@ -1195,3 +1195,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Topics 5–8 reviewed statically. Added explicit question state/procedure; strengthened guess input validation; documented ListView data refresh and in-memory-only behavior; verified Sound/Player role and Play/Stop methods against MIT documentation.
 - Audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
 - No Companion/device/APK execution has been performed. Documentation-only changes; no runtime/database/Supabase/Auth/MPIN/Production changes.
+
+## 2026-12-25 — MIT App Inventor Beginner static technical audit, Batch 3
+
+- Topics 9–12 reviewed statically. Confirmed Canvas drawing coordinates, camera path handoff, TinyDB persistence, and sprite collision; clarified Sprite origins/bounds and Companion TinyDB behavior.
+- Audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
+- No Companion/device/APK execution has been performed. Documentation-only changes; no runtime/database/Supabase/Auth/MPIN/Production changes.
