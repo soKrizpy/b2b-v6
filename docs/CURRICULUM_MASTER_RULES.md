@@ -103,7 +103,7 @@ The levels must form a real learning progression. Do not merely rename the same 
 - AI2 Companion is the primary development-time testing path. Include safe APK build/install guidance in the capstone.
 
 ### Intermediate
-- Audience assumption is provisional: learners who have completed Beginner or demonstrate equivalent skills, typically upper elementary to early secondary.
+- MIT App Inventor Intermediate target is defined in its module blueprint as siswa SMP (kelas 7–9), with completion of Beginner or equivalent skills as prerequisite. This is a curriculum target, not proof of runtime module creation.
 - Require more independent planning, multiple screens or coordinated components where appropriate, reusable procedures, structured data, richer state management, and more involved user flows.
 - Projects should combine previously learned concepts and require learners to make some design decisions, not just follow every step.
 - Introduce persistent data, device capabilities, or external services only when the prerequisite concepts, privacy, permissions, connectivity, and failure handling can be taught responsibly.
