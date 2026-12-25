@@ -18,7 +18,8 @@ Read this file and `README.md` before every task. README is the project authorit
 
 ## Mandatory AI agent responsibility boundaries
 
-Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **GAS is UI/UX-only** and must not touch Supabase/database/schema/data/migrations, backend/API/server actions/middleware/data access, Auth/MPIN/session/token/security, environment variables/secrets, Vercel/infrastructure/CI secrets, deployment, or Git synchronization. The primary development agent owns system/backend/integration work; sensitive operations still require explicit owner approval. If a UI task reveals a backend/data-contract blocker, GAS must stop at the UI boundary and report it; no backend workaround or mock fallback is allowed. Only the owner may change this division in writing.
+Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **ChatGPT/GAS owns CURRICULUM + UI/UX** under the owner's written instruction dated 2026-12-25. This includes curriculum research, design, authoring, audit, revision, static validation, curriculum documentation/specifications, and UI/UX implementation/audit/testing. The primary development agent owns backend, database/Supabase, runtime data integration, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and cross-layer system integration. ChatGPT/GAS must not change those system layers, mutate data, deploy, merge, or sync GitHub without separate, explicit authorization. If curriculum/UI work reveals a backend/data-contract requirement, prepare a clear specification and handoff; do not implement a backend workaround or mock fallback. The owner may revise this division in writing.
+
 
 ## Before changing anything
 
@@ -61,12 +62,13 @@ The v5-era notes retained in `docs/` are historical source material. Current v6 
 Any AI may continue work, but must read repository docs rather than relying on chat memory. Keep `docs/AI_HANDOFF.md` factual and current. Record decisions in `docs/DECISION_LOG.md`. If two instructions conflict, stop and ask the project owner; do not silently choose a risky interpretation.
 
 ## Communication
-Use clear Indonesian for user-facing explanations. Be concise but specific. Do not ask the user to repeat facts already recorded. Ask one focused question only when a required decision is missing.
+Use clear Indonesian for user-facing explanations. Be concise but specific. Do not ask the user to repeat facts already recorded.
 
 
 ## Historical MPIN v5 implementation notes — superseded
 
 The following historical MPIN v5 implementation decisions are retained only for traceability. They are NOT authorization to change MPIN. The OWNER-ONLY MPIN CHANGE FREEZE above takes precedence. Do not act on these notes unless the owner gives a new, explicit, operation-specific written instruction.
+
 
 ## Mandatory E2E quality gate
 - Before every task, read `docs/v6/TESTING_AND_E2E_POLICY.md` in addition to the relevant feature docs.
