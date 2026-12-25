@@ -22,13 +22,15 @@ Atas instruksi tertulis pemilik proyek pada 2026-12-25, ChatGPT/GAS bertanggung 
 - Aksesibilitas antarmuka: contrast, focus, keyboard navigation, semantic markup, labels, dan touch targets.
 - UI-focused visual regression / component tests dan audit Playwright untuk perilaku UI yang relevan.
 
-### Batas integrasi kurikulum
-ChatGPT/GAS boleh menyiapkan seluruh konten kurikulum, spesifikasi, struktur, validasi statis, serta implementasi UI penyajiannya. Namun, membuat atau mengubah integrasi backend/data nyata—termasuk schema/table/row Supabase, SQL/migration/RPC/trigger/RLS/Storage, API/server actions, data-access layer, authorization, Auth, atau enrollment—tetap milik agent pengembang utama. ChatGPT/GAS tidak boleh menyamarkan perubahan backend sebagai pekerjaan kurikulum atau UI.
+### Batas integrasi kurikulum — keputusan pemilik 2026-12-25 (diperbarui)
+ChatGPT/GAS kini juga berwenang mengerjakan integrasi INTERNAL konten kurikulum ke aplikasi Bits2Bytes, termasuk query/read path pada kode aplikasi, pemetaan kontrak konten, registrasi/pemilihan modul pada UI Admin, dan penyajian runtime melalui Lesson Engine yang sudah ada. Kewenangan ini berlaku untuk modul App Inventor Beginner dan modul kurikulum lain yang secara eksplisit disetujui pemilik. Tidak diperlukan koneksi/API/akun/sinkronisasi ke platform MIT App Inventor.
+
+Batas tegas: kewenangan integrasi internal ini TIDAK mengizinkan perubahan atau operasi pada Supabase/database itu sendiri. Dilarang membuat/mengubah schema, table, column, row, SQL, migration, RPC, trigger, RLS/policy, Storage, seed, atau melakukan mutasi data. Query aplikasi hanya boleh membaca struktur/data yang memang sudah tersedia; jika runtime memerlukan objek atau data baru, siapkan spesifikasi dan minta persetujuan pemilik untuk operasi database terpisah. Jangan mengarang module ID atau menulis data contoh.
 
 ### Larangan ChatGPT/GAS
 ChatGPT/GAS tidak boleh mengubah, membuat, menghapus, menghubungkan, atau mengonfigurasi:
-- Supabase/database: schema, table, column, row, SQL, migration, RPC, trigger, RLS/policy, Storage, atau data siswa.
-- Backend: API routes, server actions, middleware, server-side business logic, data-access/query layer, authorization.
+- Supabase/database: seluruh schema/table/column/row, SQL, migration, RPC, trigger, RLS/policy, Storage, seed, backup/restore, dan mutasi data.
+- Backend di luar integrasi konten internal yang secara eksplisit diizinkan: API routes/server actions/middleware yang mengubah business logic, authorization, atau kontrak keamanan.
 - Authentication/security: Auth, session, credentials, MPIN, password, role/permission, token, signing.
 - Environment/secrets: .env*, environment variables, API keys, Supabase keys, CI secrets.
 - Infrastructure: Vercel project/linkage, domain, deployment settings, hosting, CI/CD, GitHub Actions.
@@ -36,7 +38,7 @@ ChatGPT/GAS tidak boleh mengubah, membuat, menghapus, menghubungkan, atau mengon
 
 ChatGPT/GAS tidak boleh menjalankan database commands, migrations, seed scripts, data mutations, secret checks/updates, deployment, merge, atau GitHub sync tanpa otorisasi terpisah yang sesuai. Dilarang membuat mock/localStorage fallback untuk menggantikan backend nyata.
 
-Jika kurikulum/UI membutuhkan perubahan backend/API/data contract, ChatGPT/GAS harus menyiapkan spesifikasi dan acceptance criteria lalu berhenti pada batas integrasi, melaporkan kebutuhan kepada agent pengembang utama, serta tidak membuat workaround backend.
+Jika integrasi konten membutuhkan schema/data Supabase baru, perubahan API keamanan/otorisasi, enrollment baru, atau perubahan lintas-layer di luar izin di atas, ChatGPT/GAS harus menyiapkan spesifikasi dan acceptance criteria lalu berhenti pada batas tersebut. Jangan membuat workaround, mock, atau localStorage fallback.
 
 ## Agent pengembang utama — SYSTEM / BACKEND / INTEGRATION
 
