@@ -110,7 +110,7 @@ Tingkat 2 dan 3 memperkaya pengalaman; siswa tidak boleh tertahan untuk menuntas
 | 1 | 1–4: Pengenalan, Salam, Profil, Kalkulator | Draft authored; technical validation pending |
 | 2 | 5–8: Kuis, Tebak Angka, Daftar, Suara | Draft authored; technical validation pending |
 | 3 | 9–12: Menggambar, Kamera, Catatan, Tangkap Bintang | Draft authored; technical validation pending |
-| 4 | 13–16: Hindari Rintangan, Skor, Labirin, Proyek Akhir | Belum dimulai |
+| 4 | 13–16: Hindari Rintangan, Skor, Labirin, Proyek Akhir | Draft authored; technical validation pending |
 
 ## 7. Gate sebelum runtime
 
@@ -122,3 +122,11 @@ Dokumentasi blueprint dan batch tidak berarti modul aktif atau siap dipakai sisw
 - Keseimbangan kunci Quiz formal 80 soal dan Final Boss 20 soal.
 - Review bahasa dan keterbacaan untuk kelas 4–6 SD.
 - Persetujuan pemilik terpisah untuk perubahan database/runtime dan aktivasi.
+
+
+## 8. Status authoring keseluruhan (2026-12-25)
+
+- Empat batch editorial selesai ditulis: 16/16 topik, 192/192 learning nodes, 16/16 Project Brief, produk utama, Misi Bonus, Cek Pemahaman, dan Refleksi.
+- Quiz Formal: 80/80 soal; distribusi kunci A/B/C/D = 20/20/20/20.
+- Final Boss: 20/20 soal; distribusi kunci A/B/C/D = 5/5/5/5.
+- Seluruh konten masih draft editorial. Validasi blocks di MIT App Inventor, AI2 Companion, beberapa perangkat Android, Build APK, pemasangan, review tutor/siswa, dan persetujuan runtime masih pending.
