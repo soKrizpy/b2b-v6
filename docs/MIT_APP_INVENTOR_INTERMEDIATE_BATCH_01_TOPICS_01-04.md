@@ -111,12 +111,12 @@ Blok apa yang digunakan ScreenDetail untuk membaca nilai yang dikirim oleh Scree
 2. **Kenali Konsep:** Procedure mengelompokkan beberapa blok agar dapat dipanggil berulang. Argumen adalah nilai yang dikirim ke prosedur. Procedure result mirip procedure biasa, tetapi mengembalikan sebuah nilai yang bisa dipakai oleh blok lain.
 3. **Kenali Komponen:** Gunakan TextBox_BiayaPeserta, TextBox_JumlahPeserta, TextBox_BiayaTambahan, Button_Hitung, Label_Rincian, dan Notifier1. Atur NumbersOnly pada TextBox sebagai bantuan keyboard; tetap periksa kolom kosong dan nilai negatif di Blocks.
 4. **Rancang Tampilan:** Buat project `KalkulatorKegiatan`. Susun tiga input berlabel jelas, tombol Hitung, dan Label_Rincian. Tampilkan contoh format angka pada Hint. Jangan meminta data pembayaran atau identitas asli.
-5. **Lihat Contoh Blocks:** Buat procedure result bernama `hitungTotal` dengan argumen `biaya`, `peserta`, dan `tambahan`. Pada blok return, kembalikan hasil biaya × peserta + tambahan. Buat procedure `tampilkanRincian` yang menerima total dan mengatur Label_Rincian.Text.
+5. **Lihat Contoh Blocks:** Buat procedure result bernama `hitungTotal` dengan argumen `biaya`, `peserta`, dan `tambahan`. Pasang ekspresi biaya × peserta + tambahan pada soket hasil (`result`) di blok procedure result. Buat procedure `tampilkanRincian` yang menerima total dan mengatur Label_Rincian.Text.
 6. **Praktik 1 — Siapkan Input:** Tambahkan tiga TextBox dan komponen hasil. Atur Hint, NumbersOnly, dan tombol. Pastikan kolom jumlah peserta tidak menerima nilai kosong saat dihitung.
-7. **Praktik 2 — Buat Procedure Result:** Pada Blocks → Procedures, buat procedure result `hitungTotal`. Tambahkan tiga argumen melalui mutator. Susun operasi perkalian biaya dan peserta, lalu tambahkan biaya tambahan pada soket return.
+7. **Praktik 2 — Buat Procedure Result:** Pada Blocks → Procedures, buat procedure result `hitungTotal`. Tambahkan tiga argumen melalui mutator. Susun operasi perkalian biaya dan peserta, lalu tambahkan biaya tambahan pada ekspresi yang dipasang ke soket hasil (`result`).
 8. **Praktik 3 — Panggil Prosedur:** Buat procedure `tampilkanRincian` dengan argumen total. Pada Button_Hitung.Click, periksa input kosong dan nilai negatif. Jika valid, konversikan teks angka, panggil hitungTotal, lalu kirim hasilnya ke tampilkanRincian.
 9. **Rangkai Blocks Lengkap:**
-   - procedure result hitungTotal(biaya, peserta, tambahan) → return (biaya × peserta) + tambahan.
+   - procedure result hitungTotal(biaya, peserta, tambahan) → isi soket hasil (`result`) dengan ekspresi (biaya × peserta) + tambahan.
    - procedure tampilkanRincian(total) → set Label_Rincian.Text ke join “Total simulasi: ” dan total.
    - Button_Hitung.Click → jika ada input kosong tampilkan pesan; else jika salah satu nilai negatif tampilkan pesan; else set totalHitung ke call hitungTotal(0 + BiayaPeserta.Text, 0 + JumlahPeserta.Text, 0 + BiayaTambahan.Text), lalu call tampilkanRincian(totalHitung).
    - Semua argumen diisi melalui soket argumen pada call block, bukan diketik menjadi teks kode.
@@ -125,7 +125,7 @@ Blok apa yang digunakan ScreenDetail untuk membaca nilai yang dikirim oleh Scree
 12. **Rangkuman dan Siap Kirim:** Kamu sudah mengemas rumus menjadi procedure result dan memakai procedure lain untuk menampilkan hasil. Kirim tampilan, definisi dua prosedur, dan tabel uji input-hasil.
 
 ### Susunan Blocks acuan
-- `to hitungTotal biaya peserta tambahan result`: return (biaya × peserta) + tambahan.
+- `to hitungTotal biaya peserta tambahan result`: isi soket hasil (`result`) dengan ekspresi (biaya × peserta) + tambahan.
 - `to tampilkanRincian total do`: set Label_Rincian.Text ke join teks keterangan dan total.
 - Button_Hitung.Click: validasi tiga input; jika valid, panggil hitungTotal dengan tiga angka; masukkan nilai balik ke tampilkanRincian.
 
@@ -358,7 +358,7 @@ Apa fungsi TinyDB pada aplikasi ini?
 
 1. Untuk komunikasi antar-Screen gunakan `open another screen with start value`, `get start value`, event `OtherScreenClosed`, dan `close screen with value`. Setiap Screen mengelola komponen miliknya sendiri.
 2. Uji multi-screen pada Companion versi yang dipakai. Jika komunikasi lintas-Screen tidak berjalan pada jalur Companion yang tersedia, uji APK terpasang dan catat hasil sebenarnya.
-3. Procedure result harus mengembalikan nilai melalui soket return; procedure biasa hanya menjalankan aksi.
+3. Procedure result mengembalikan nilai melalui soket hasil (`result`) pada blok prosedur; tidak ada blok `return` terpisah. Procedure biasa hanya menjalankan aksi.
 4. Dictionary memakai key yang konsisten; jangan menyamakan Dictionary dengan List atau teks JSON.
 5. TinyDB menggunakan tag-value. Simpan satu List berisi Dictionary pada tag yang sama; setiap mutasi harus diikuti StoreValue.
 6. TinyDB pada AI Companion dapat berbagi penyimpanan antar-project yang berjalan melalui Companion. Gunakan tag khusus dan data uji, jangan menganggap data Companion sebagai data produksi.
