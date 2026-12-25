@@ -125,3 +125,10 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - Structure: 48/48 nodes; four briefs/products/bonus/Cek/Refleksi; 20/20 Quiz questions with correct-key markers matching declared keys; A/B/C/D = 5/5/5/5.
 - Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
 - AI2 Companion, physical Android, and APK build/install validation remain pending. Continue with Batch 3 next; no runtime/database activation.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit (Batch 3)
+
+- Static technical review of Topics 9–12 completed. Confirmed Canvas.Dragged/DrawLine coordinate mapping, Camera.AfterPicture path usage, TinyDB StoreValue/GetValue, and ImageSprite.CollidedWith. Clarified AI2 Companion TinyDB sharing and made game sprite origins/bounds and Clock fall step explicit.
+- Structure: 48/48 nodes; four briefs/products/bonus/Cek/Refleksi; 20/20 Quiz questions with matching keys; A/B/C/D = 5/5/5/5.
+- Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
+- AI2 Companion, physical Android, and APK build/install validation remain pending. Continue with Batch 4 next; no runtime/database activation.
