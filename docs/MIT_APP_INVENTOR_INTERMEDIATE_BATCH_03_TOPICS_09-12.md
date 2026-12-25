@@ -23,7 +23,7 @@
 - **title:** Penjelajah Data Publik
 - **description:** Aplikasi meminta satu contoh artikel dari layanan data publik, lalu menampilkan judul dan isi singkatnya.
 - **instructions:** Tambahkan komponen Web non-visible dan komponen Label. Saat tombol ditekan, isi Url dengan endpoint latihan lalu panggil Get. Tampilkan respons mentah sementara; jangan mengirim identitas atau data pribadi.
-- **referenceUrl:** https://ai2.appinventor.mit.edu/reference/components/connectivity.html#Web
+- **referenceUrl:** https://ai2.appinventor.mit.edu/reference/other/json-web-apis.html
 
 ### 12 Learning Nodes
 
@@ -173,9 +173,9 @@ Tampilkan juga nilai id dan userId sebagai metadata kecil. Jangan mengubahnya me
 
 1. **Misi Proyek** — Buat aplikasi yang tetap memberi petunjuk ketika jaringan lambat atau permintaan gagal.
 2. **Kenali Konsep** — Permintaan jaringan tidak selalu berhasil. Loading berarti sedang menunggu; berhasil berarti respons diterima sesuai harapan; gagal berarti aplikasi perlu menjelaskan langkah berikutnya.
-3. **Kenali Komponen** — Gunakan WebPublik, btnAmbilData, btnCobaLagi, lblStatus, lblHasil, dan Notifier1. Buat variabel global statusPermintaan dan jumlahPercobaan.
+3. **Kenali Komponen** — Gunakan WebPublik, btnAmbilData, btnCobaLagi, lblStatus, lblHasil, dan Notifier1. Atur properti \`WebPublik.Timeout\` ke 10000 milidetik sebagai batas tunggu latihan. Buat variabel global statusPermintaan dan jumlahPercobaan.
 4. **Rancang Tampilan** — Sediakan status yang mudah terlihat, hasil, dan tombol Coba Lagi. Tombol retry dapat disembunyikan atau dinonaktifkan saat tidak relevan.
-5. **Lihat Contoh Blocks** — Saat meminta: status “Memuat…”, jumlahPercobaan bertambah, tombol retry disembunyikan. Pada GotText: periksa responseCode; bila sukses, tampilkan hasil dan “Berhasil”; bila tidak, tampilkan “Data belum dapat diambil” dan aktifkan retry. Pada TimedOut: tampilkan “Permintaan terlalu lama” dan aktifkan retry.
+5. **Lihat Contoh Blocks** — Saat meminta: status “Memuat…”, jumlahPercobaan bertambah, tombol retry disembunyikan. Pada GotText: periksa responseCode; bila 200, tampilkan hasil dan “Berhasil”; bila tidak, tampilkan “Data belum dapat diambil” dan aktifkan retry. Pada TimedOut: tampilkan “Permintaan terlalu lama” dan aktifkan retry.
 6. **Praktik 1** — Tambahkan komponen dan status awal “Siap mengambil data”. Pastikan hasil lama dibersihkan atau diberi label “Data sebelumnya”.
 7. **Praktik 2** — Buat procedure `mulaiPermintaan` yang mengatur status, jumlah percobaan, dan memanggil Get. Gunakan procedure yang sama untuk tombol Ambil Data dan Coba Lagi.
 8. **Praktik 3** — Tambahkan GotText dengan pemeriksaan responseCode dan TimedOut dengan pesan timeout. Jangan menampilkan “Berhasil” hanya karena event GotText terjadi; periksa kode respons.
