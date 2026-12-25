@@ -242,3 +242,13 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Batch 4 covers accelerometer interaction, CSV import/export, modularity/accessibility/testing, and the Aplikasi Katalog Aktivitas SMP capstone.
 - Final Boss (20 questions), complete editorial audit, static technical audit, and App Inventor Editor/AI2 Companion/Android/APK tests remain pending. No runtime behavior is claimed as tested.
 - Intermediate remains documentation-only. No module/topic IDs, runtime rows, Supabase/database changes, enrollment, assignment, publication, student access, deployment, or Production changes occurred.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Final Boss authored
+
+- Authored [MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md](MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md): 20 integrative questions spanning Topics 1–16, each with four options and exactly one correct answer.
+- Static audit verified 20 numbered questions, 80 options, 20 correct-answer markers, 20 answer-key rows, and actual key distribution A/B/C/D = 5/5/5/5. Each key table entry corresponds to the marked correct option.
+- Optional post-answer discussions are included as editorial support, not as a required runtime/schema feature.
+- Cumulative Intermediate authoring is complete: 16/16 topics, 192/192 learning nodes, 80/80 formal Quiz questions, and 20/20 Final Boss questions. Formal Quiz key distribution = 20/20/20/20; Final Boss = 5/5/5/5.
+- Remaining: full editorial audit of all topic and assessment content, static technical/component audit, and actual App Inventor Editor/AI2 Companion/Android/APK validation. No runtime behavior is claimed as tested.
+- Documentation only. No Intermediate module/topic IDs, runtime rows, Supabase/database changes, enrollment, assignment, student access, publication, deployment, or Production changes.
