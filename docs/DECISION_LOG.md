@@ -1161,3 +1161,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Batch 1 topics 1–4 authored in `docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md`; blueprint in `docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md`.
 - This approval is for curriculum documentation preparation only. Scratch Beginner module 29 remains the only active default student curriculum. No module/topic IDs, database rows, enrollments, assignments, student progress, Quiz runtime, Final Boss runtime, Auth/MPIN, deployment, or Production were changed.
 - Technical validation of Batch 1 in MIT App Inventor/AI2 Companion remains pending; in particular, verify numeric TextBox input and division-by-zero handling.
+
+## 2026-12-25 — MIT App Inventor Beginner authoring progress (Batch 2)
+
+- Authored topics 5–8 in `docs/MIT_APP_INVENTOR_BEGINNER_BATCH_02_TOPICS_05-08.md`.
+- Cumulative: 8/16 topics, 96/192 learning nodes, 40/80 formal Quiz questions; 8/16 project briefs, products, bonus missions, A/B checks, and reflections.
+- Verified cumulative Quiz key distribution A/B/C/D = 10/10/10/10.
+- Draft documentation only; device/AI2 Companion validation and runtime integration remain pending. No database, enrollment, progress, Auth/MPIN, or Production changes.
