@@ -67,6 +67,14 @@ Audit Final Boss memeriksa nomor soal 1–20, jumlah opsi, penanda jawaban benar
 - Uji round-trip untuk koma, tanda kutip, baris baru, header salah, jumlah kolom tidak sesuai, dan tipe data tidak valid sebelum memakai data impor untuk mengganti koleksi.
 - Referensi: https://ai2a.appinventor.mit.edu/reference/components/storage.html dan https://appinventor.mit.edu/explore/ai2/support/blocks/lists.html
 
+
+### 3.5 Procedures, Dictionary, dan List blocks
+
+- `procedure result` mengembalikan nilai melalui soket hasil (`result`) pada blok prosedur. Tidak ada blok `return` terpisah; ekspresi perhitungan dipasang pada soket hasil tersebut.
+- Untuk Dictionary kosong gunakan `create empty dictionary`; `make a dictionary` digunakan untuk membentuk pasangan key-value. `get value for key`, `set value for key`, dan `is key in dictionary?` adalah blok yang sesuai untuk membaca, memperbarui, dan memeriksa field.
+- `select list item` dan operasi indeks List memakai indeks mulai dari 1. `add items to list` menerima item sebagai argumen terpisah, sedangkan `append to list` menerima satu List untuk ditambahkan.
+- Referensi: https://ai2.appinventor.mit.edu/reference/blocks/procedures.html, https://ai2.appinventor.mit.edu/reference/blocks/dictionaries.html, dan https://ai2.appinventor.mit.edu/reference/blocks/lists.html
+
 ## 4. Koreksi yang dilakukan selama audit
 
 1. Istilah blok CSV pada Batch 4 diselaraskan dengan nama resmi: `list to csv table` dan `list from csv table`.
