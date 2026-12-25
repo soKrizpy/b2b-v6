@@ -23,6 +23,31 @@ Setiap topik wajib memuat:
 - Satu produk utama dengan instruksi pembuatan dan hasil yang dapat diuji.
 - Satu Misi Bonus yang spesifik dan opsional.
 - Satu Cek Pemahaman pilihan A/B, dengan satu jawaban benar dan umpan balik penjelasan.
+
+### Kontrak data Cek Pemahaman untuk Lesson Engine
+
+Simpan satu pertanyaan formatif per topik pada `lesson_content.formativeCheck` agar pertanyaannya mengikuti program dan topik, bukan nomor urut Scratch:
+
+```json
+{
+  "question": "Apa fungsi Designer?",
+  "options": [
+    { "id": "A", "label": "Menyusun tampilan aplikasi" },
+    { "id": "B", "label": "Menyusun logika aplikasi" }
+  ],
+  "correctOption": "A",
+  "correctFeedback": "Betul! Designer digunakan untuk menyusun tampilan.",
+  "incorrectFeedback": "Belum tepat. Blocks digunakan untuk menyusun logika."
+}
+```
+
+- `options` harus tepat dua pilihan dan berurutan A lalu B.
+- `correctOption` hanya boleh A atau B.
+- Kedua feedback wajib menjelaskan alasan dengan bahasa ramah anak.
+- Field ini berbeda dari `lesson_content.quiz` (lima soal formal) dan tidak mengubah kesempatan/nilai Quiz.
+- Student Lesson Engine harus mengutamakan `formativeCheck` milik topik. Pertanyaan statis berdasarkan urutan hanya boleh menjadi fallback khusus Scratch Beginner module 29; modul lain yang tidak memiliki check harus menampilkan status belum tersedia, bukan pertanyaan Scratch.
+- `correctOption` dipakai oleh UI Cek Pemahaman formatif yang tidak dinilai; kunci formal Quiz tetap disimpan dan divalidasi melalui jalur server yang sudah ada.
+
 - Satu Refleksi setelah Cek Pemahaman, memakai tiga prompt standar.
 - Lima soal Quiz Formal per topik; setiap soal memiliki empat opsi, satu kunci, dan pembahasan. Total modul: 80 soal.
 - Final Boss 20 soal integratif setelah seluruh 16 topik selesai ditulis; distribusi kunci A/B/C/D harus 5/5/5/5.
