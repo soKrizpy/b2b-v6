@@ -1,6 +1,6 @@
 # MIT App Inventor Intermediate — Batch 4 Topik 13–16
 
-**Status:** Draft editorial; audit teknis dan uji runtime masih pending.  
+**Status:** Authoring editorial selesai; audit editorial dan teknis statis selesai. Penyusunan proyek di editor dan pengujian runtime belum dilakukan.  
 **Target:** Siswa SMP kelas 7–9.  
 **Blueprint:** [MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md)
 
@@ -348,11 +348,11 @@ Tambahkan ekspor CSV katalog sesuai pola Topik 14 atau rekomendasi aktivitas ber
 - Refleksi tiga prompt setelah Cek: 4/4.
 - Quiz Formal: 20/20 (5 per topik, empat opsi, satu jawaban benar, pembahasan).
 - Kunci Quiz Batch 4 berdasarkan penanda (Benar): A=5, B=5, C=5, D=5.
-- Batch 4 melengkapi authoring 16 topik dan 192 learning nodes. Final Boss 20 soal masih belum ditulis.
+- Batch 4 melengkapi authoring 16 topik dan 192 learning nodes. Final Boss 20 soal telah selesai ditulis dan diaudit pada [dokumen Final Boss](MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md).
 - CSV memakai blok konversi CSV dan validasi struktur; jangan mengajarkan pemisahan teks hanya dengan koma.
 - Accelerometer membutuhkan uji perangkat fisik; sediakan tombol alternatif.
 - File Scope dan perilaku Companion/APK harus diuji terpisah.
-- Tidak ada pengujian App Inventor Editor, AI2 Companion, Android, atau APK dilakukan saat authoring dokumen ini.
+- Tidak ada pengujian App Inventor Editor, AI2 Companion, Android, atau APK dilakukan; seluruh status runtime tetap **Belum diuji**.
 
 ## Catatan teknis dan batas validasi
 
