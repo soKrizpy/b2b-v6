@@ -93,7 +93,7 @@ A. Mengubah Dictionary menjadi database online. B. Menghapus semua record. C. Me
    A. Hanya ketika aplikasi dihapus. B. Saat warna layar berubah. C. Setelah data klub ditambah atau diubah. **(Benar)** D. Setiap kali tombol volume ditekan.
    **Pembahasan:** ListView perlu dibangun ulang ketika sumber datanya berubah agar pilihan yang terlihat tetap sesuai.
 
-**Kunci Topik 5:** D, C, D, A, C
+**Kunci Topik 5:** D, C, D, A, C.
 
 ---
 
@@ -178,7 +178,7 @@ A. ListView otomatis mengurutkan data. B. Semua judul menjadi kosong. C. Pencari
    A. Agar semuaBuku otomatis hilang. B. Agar data sumber tetap utuh dan hasil saat ini dapat dibangun ulang. **(Benar)** C. Agar tidak perlu memeriksa syarat. D. Agar aplikasi selalu online.
    **Pembahasan:** Memisahkan sumber dan hasil mencegah filter lama menghilangkan record dari pencarian berikutnya.
 
-**Kunci Topik 6:** D, C, C, D, B
+**Kunci Topik 6:** D, C, C, D, B.
 
 ---
 
@@ -261,7 +261,7 @@ A. Mengubah warna tombol. B. Menghapus daftar sebelum mendaftar. C. Membandingka
    A. Agar hanya record yang memenuhi aturan yang disimpan. **(Benar)** B. Agar input selalu kosong. C. Agar semua data, termasuk yang salah, tersimpan. D. Agar aplikasi memerlukan internet.
    **Pembahasan:** Menyimpan setelah validasi menjaga koleksi tetap berisi record yang lengkap dan sesuai aturan.
 
-**Kunci Topik 7:** C, B, C, D, A
+**Kunci Topik 7:** C, B, C, D, A.
 
 ---
 
@@ -351,7 +351,7 @@ Mengapa Screen pemanggil perlu memuat ulang data setelah menerima result “upda
    A. Menetapkan angka tetap pada Label. B. Menambah satu setiap kali dashboard dibuka. C. Menghitung jumlah tombol. D. Menghitung record yang statusnya “Selesai” dari agendaList. **(Benar)**
    **Pembahasan:** Ringkasan harus berasal dari data aktual, bukan angka tetap atau penambahan manual yang dapat tidak sinkron.
 
-**Kunci Topik 8:** C, A, B, B, C.
+**Kunci Topik 8:** C, A, B, B, D.
 
 ---
 
