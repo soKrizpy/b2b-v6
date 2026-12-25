@@ -166,7 +166,7 @@ Mengapa setiap pencarian sebaiknya dimulai lagi dari semuaBuku?
    A. Agar ListView tidak bisa dipilih. B. Agar data sumber tetap lengkap untuk pencarian berikutnya. **(Benar)** C. Agar TinyDB terhapus. D. Agar Screen bertambah.
    **Pembahasan:** List sumber tidak diubah oleh filter, sehingga setiap pencarian baru dapat memeriksa seluruh record.
 2. Jika judul harus mengandung kata pencarian dan kategori juga harus sesuai, operator logika yang tepat adalah…
-   A. OR. B. NOT. C. AND. **(Benar)** D. XOR.
+   A. AND. **(Benar)** B. NOT. C. OR. D. XOR.
    **Pembahasan:** Kedua syarat harus benar bersamaan agar record masuk ke hasil.
 3. Apa manfaat mengubah input dan judul menjadi lowercase sebelum dibandingkan?
    A. Pencarian tidak membedakan huruf besar dan kecil. **(Benar)** B. Semua judul menjadi kosong. C. ListView otomatis mengurutkan data. D. Kategori berubah.
@@ -178,7 +178,7 @@ Mengapa setiap pencarian sebaiknya dimulai lagi dari semuaBuku?
    A. Agar semuaBuku otomatis hilang. B. Agar data sumber tetap utuh dan hasil saat ini dapat dibangun ulang. **(Benar)** C. Agar tidak perlu memeriksa syarat. D. Agar aplikasi selalu online.
    **Pembahasan:** Memisahkan sumber dan hasil mencegah filter lama menghilangkan record dari pencarian berikutnya.
 
-**Kunci Topik 6:** B, C, A, D, B.
+**Kunci Topik 6:** B, A, A, D, B.
 
 ---
 
@@ -246,7 +246,7 @@ Kapan aplikasi boleh menjalankan StoreValue untuk pendaftaran?
 
 ### Quiz Formal
 1. Mengapa input kosong harus diperiksa sebelum dikonversi menjadi angka?
-   A. Agar ListView berubah warna. B. Agar aplikasi membuka Screen. C. Agar proses konversi tidak memakai nilai yang belum tersedia. **(Benar)** D. Agar TinyDB menghapus tag.
+   A. Agar proses konversi tidak memakai nilai yang belum tersedia. **(Benar)** B. Agar aplikasi membuka Screen. C. Agar ListView berubah warna. D. Agar TinyDB menghapus tag.
    **Pembahasan:** Validasi kosong lebih dulu mencegah perhitungan atau perbandingan memakai masukan yang belum ada.
 2. Properti NumbersOnly pada TextBox sebaiknya dianggap sebagai…
    A. Pengganti seluruh validasi. B. Bantuan keyboard, bukan satu-satunya pemeriksaan data. **(Benar)** C. Penyimpanan permanen. D. Pemeriksa kode ganda.
@@ -261,7 +261,7 @@ Kapan aplikasi boleh menjalankan StoreValue untuk pendaftaran?
    A. Agar hanya record yang memenuhi aturan yang disimpan. **(Benar)** B. Agar input selalu kosong. C. Agar semua data, termasuk yang salah, tersimpan. D. Agar aplikasi memerlukan internet.
    **Pembahasan:** Menyimpan setelah validasi menjaga koleksi tetap berisi record yang lengkap dan sesuai aturan.
 
-**Kunci Topik 7:** C, B, A, D, C.
+**Kunci Topik 7:** A, B, A, D, C.
 
 ---
 
@@ -345,13 +345,13 @@ Mengapa Screen pemanggil perlu memuat ulang data setelah menerima result “upda
    A. Menghapus project. B. Memuat ulang data dan membangun ulang daftar/tampilan. **(Benar)** C. Mengabaikan perubahan. D. Mengubah semua id.
    **Pembahasan:** Pemanggil harus membaca data terbaru agar UI tidak menampilkan state lama.
 4. Mengapa perubahan TinyDB disimpan sebelum ScreenDetail ditutup?
-   A. Agar tombol kembali berubah warna. B. Agar daftar menjadi alfabetis. C. Agar aplikasi membuka browser. D. Agar Screen pemanggil dapat membaca data terbaru setelah kembali. **(Benar)**
+   A. Agar tombol kembali berubah warna. B. Agar Screen pemanggil dapat membaca data terbaru setelah kembali. **(Benar)** C. Agar aplikasi membuka browser. D. Agar daftar menjadi alfabetis.
    **Pembahasan:** StoreValue harus selesai sebelum Screen pemanggil memuat ulang sumber data.
 5. Cara yang tepat menghitung jumlah agenda selesai adalah…
    A. Menetapkan angka tetap pada Label. B. Menambah satu setiap kali dashboard dibuka. C. Menghitung jumlah tombol. D. Menghitung record yang statusnya “Selesai” dari agendaList. **(Benar)**
    **Pembahasan:** Ringkasan harus berasal dari data aktual, bukan angka tetap atau penambahan manual yang dapat tidak sinkron.
 
-**Kunci Topik 8:** C, A, B, D, C.
+**Kunci Topik 8:** C, A, B, B, C.
 
 ---
 
