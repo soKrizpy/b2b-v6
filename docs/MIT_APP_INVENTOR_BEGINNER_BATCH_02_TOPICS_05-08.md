@@ -38,10 +38,12 @@
 12. **Rangkuman dan Siap Kirim:** Kamu belajar kondisi if/else untuk membuat keputusan. Kirim screenshot satu pertanyaan, bukti jawaban benar dan salah, serta layar selesai.
 
 ### Susunan Blocks acuan
-- when Button_A.Click do → if pilihan A adalah kunci soal aktif then set Label_UmpanBalik.Text to “Benar!” else set Label_UmpanBalik.Text to “Belum tepat.”
-- when Button_B.Click do → periksa pilihan B dengan pola yang sama.
-- when Button_C.Click do → periksa pilihan C dengan pola yang sama.
-- when Button_Lanjut.Click do → jika soal 1 tampilkan soal 2; jika soal 2 tampilkan soal 3; jika soal 3 tampilkan “Kuis selesai!”.
+- Screen1.Initialize → set global nomorSoal to 1; call TampilkanSoal.
+- procedure TampilkanSoal → if nomorSoal=1: set Label_Pertanyaan to “Planet yang paling dekat dengan Matahari?”, Button_A.Text=“Merkurius”, Button_B.Text=“Venus”, Button_C.Text=“Bumi”, jawabanBenar=“A”; else if nomorSoal=2: set pertanyaan “Hasil 5 × 3 adalah?”, pilihan “10”, “15”, “20”, jawabanBenar=“B”; else: set pertanyaan “Komponen untuk menampilkan tulisan?”, pilihan “Button”, “Label”, “Clock”, jawabanBenar=“B”. Set Label_Nomor ke nomor soal aktif.
+- when Button_A.Click do → if global jawabanBenar=“A” then set Label_UmpanBalik.Text to “Benar!” else set menjadi “Belum tepat.”
+- when Button_B.Click do → gunakan pemeriksaan yang sama dengan “B”.
+- when Button_C.Click do → gunakan pemeriksaan yang sama dengan “C”.
+- when Button_Lanjut.Click do → if nomorSoal < 3 then set nomorSoal to nomorSoal+1; call TampilkanSoal; else tampilkan “Kuis selesai!” dan set Enabled=false untuk tiga tombol pilihan serta Button_Lanjut.
 
 ### Produk, Uji, dan Diagnosis
 **Produk:** Kuis Pilihan Ganda tiga pertanyaan.
@@ -120,8 +122,8 @@ Apa fungsi if/else pada kuis?
 1. **Misi Proyek:** Buat Game Tebak Angka. Aplikasi menyimpan angka rahasia yang tidak ditampilkan. Pemain menebak dan menerima petunjuk.
 2. **Kenali Konsep:** Variabel adalah tempat menyimpan nilai. Angka rahasia disimpan dalam variabel; angka yang diketik pemain menjadi tebakan. Angka acak membuat nilai rahasia dapat berbeda setiap ronde.
 3. **Kenali Komponen:** Gunakan TextBox_Tebakan, Button_Periksa, Button_MainLagi, dan Label_Petunjuk. Atur NumbersOnly menjadi true. Siapkan variabel global `angkaRahasia` dan `tebakan`.
-4. **Rancang Tampilan:** Buat project `TebakAngka`. Atur Hint TextBox_Tebakan menjadi “Masukkan angka 1–10” dan NumbersOnly menjadi true. Properti ini membatasi keyboard, tetapi masih izinkan desimal dan tanda minus; Blocks tetap harus memeriksa bahwa tebakan adalah bilangan bulat 1–10. Tambahkan petunjuk aturan permainan.
-5. **Lihat Contoh Blocks:** Saat Screen1.Initialize atau tombol Main Lagi ditekan, set angkaRahasia ke random integer 1 sampai 10. Saat Periksa ditekan, simpan nilai input sebagai tebakan, lalu bandingkan dengan angkaRahasia.
+4. **Rancang Tampilan:** Buat project `TebakAngka`. Atur Hint TextBox_Tebakan menjadi “Masukkan angka 1–10” dan NumbersOnly menjadi true. Properti ini membatasi keyboard, tetapi masih mengizinkan desimal dan tanda minus; Blocks tetap harus memeriksa bahwa tebakan adalah bilangan bulat 1–10. Tambahkan petunjuk aturan permainan.
+5. **Lihat Contoh Blocks:** Saat Screen1.Initialize dan Button_MainLagi.Click, pilih angkaRahasia dengan blok random integer dari 1 sampai 10. Saat Button_Periksa.Click, periksa input kosong; jika terisi, ubah teks angka menjadi nilai numerik dengan blok 0 + TextBox_Tebakan.Text, pastikan bilangan bulat 1–10, lalu bandingkan dengan angkaRahasia.
 6. **Praktik 1 — Buat Variabel:** Buat variabel global angkaRahasia dengan nilai awal 1. Buat variabel tebakan dengan nilai awal 0. Variabel akan diisi ulang saat ronde dimulai.
 7. **Praktik 2 — Pilih Angka Acak:** Pada Screen1.Initialize, set angkaRahasia ke random integer from 1 to 10. Kosongkan TextBox dan tampilkan “Ayo tebak angka 1 sampai 10!”.
 8. **Praktik 3 — Bandingkan Tebakan:** Pada Button_Periksa.Click, jika input kosong tampilkan “Masukkan angka 1–10”. Jika tidak kosong, set tebakan to (0 + TextBox_Tebakan.Text). Jika tebakan < 1 atau tebakan > 10 atau tebakan ≠ round(tebakan), tampilkan “Masukkan bilangan bulat 1–10”. Jika valid, bandingkan dengan angkaRahasia: lebih kecil → “Terlalu kecil”; lebih besar → “Terlalu besar”; sama → “Tepat! Kamu berhasil!”.
