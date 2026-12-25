@@ -120,7 +120,7 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 |---|---|---|
 | Blueprint | Peta kompetensi 16 topik, target SMP, prasyarat, batas level | Selesai sebagai rancangan awal |
 | Batch 1 | Topik 1–4, 48 nodes, 4 brief/proyek/bonus/check/refleksi, 20 Quiz | Draft authored; structural count and Quiz key balance checked; technical audit pending |
-| Batch 2 | Topik 5–8, struktur sama | Belum dimulai |
+| Batch 2 | Topik 5–8, struktur sama | Draft authored; structural count and Quiz key balance checked; technical audit pending |
 | Batch 3 | Topik 9–12, struktur sama | Belum dimulai |
 | Batch 4 | Topik 13–16, struktur sama | Belum dimulai |
 | Final Boss | 20 soal integratif, kunci seimbang | Belum dimulai |
@@ -148,4 +148,13 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 - Batch 1 Quiz keys checked at A/B/C/D = 5/5/5/5. Formal Quiz explanations are present in the authored questions.
 - Topics cover multi-screen navigation/start values, reusable procedures and procedure results, Dictionary records, and TinyDB persistence with list-of-dictionary CRUD.
 - This is an editorial draft and initial structural check only. A full technical audit of every block/property and runtime tests in the current App Inventor editor, AI2 Companion, Android, and APK remain pending. In particular, multi-screen behavior must be tested in the actual Companion/device setup.
+- No Intermediate module/topic IDs or runtime data were created; no Supabase, enrollment, assignment, student progress, publication, deployment, or Production change occurred.
+
+
+## 2026-12-25 — Batch 2 authoring checkpoint
+
+- Batch 2 topics 5–8 authored in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_02_TOPICS_05-08.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_02_TOPICS_05-08.md).
+- Structural authoring count now 8/16 topics, 96/192 learning nodes, eight Project Briefs/products/Bonus Missions/A-B checks/Reflections, and 40/80 formal Quiz questions across Batches 1–2.
+- Batch 2 Quiz keys checked A/B/C/D = 5/5/5/5. Topics cover dynamic ListView/detail display, search/filter/sorting, staged form validation and duplicate prevention, and multi-Screen app state synchronization using TinyDB and start values/results.
+- This is editorial drafting and structural validation only. Full technical/static audit and actual editor, AI2 Companion, Android, and APK tests remain pending. Particular checks include ListView selection/index behavior, text/list sorting blocks, validation/conversion order, and reload behavior across Screen navigation.
 - No Intermediate module/topic IDs or runtime data were created; no Supabase, enrollment, assignment, student progress, publication, deployment, or Production change occurred.
