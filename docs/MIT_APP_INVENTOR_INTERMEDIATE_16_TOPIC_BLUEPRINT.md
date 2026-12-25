@@ -1,6 +1,6 @@
 # MIT App Inventor Intermediate — Blueprint 16 Topik
 
-**Status:** Blueprint dan Batch 1–3 (Topik 1–12) telah ditulis sebagai draft editorial; Batch 4, Final Boss, audit editorial/teknis lengkap, dan uji runtime masih belum selesai.
+**Status:** Blueprint, Batch 1–4 (Topik 1–16), dan Final Boss 20 soal telah ditulis sebagai draft editorial. Audit editorial/teknis lengkap dan uji runtime masih belum selesai.
 **Target:** Siswa SMP (kelas 7–9).
 **Prasyarat:** Menyelesaikan MIT App Inventor Beginner atau lulus asesmen kesiapan setara.
 **Struktur:** 16 topik = 16 pertemuan; empat batch, masing-masing empat topik.
@@ -123,8 +123,8 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 | Batch 1 | Topik 1–4, 48 nodes, 4 brief/proyek/bonus/check/refleksi, 20 Quiz | Draft authored; actual answer markers balanced 5/5/5/5; key summary reconciled; technical audit pending |
 | Batch 2 | Topik 5–8, struktur sama | Draft authored; actual answer markers balanced 5/5/5/5 after correction; technical audit pending |
 | Batch 3 | Topik 9–12, struktur sama | Draft authored; actual answer markers balanced 5/5/5/5; technical audit pending |
-| Batch 4 | Topik 13–16, struktur sama | Draft authored; 48 nodes, 20 Quiz; actual keys 5/5/5/5; runtime pending |
-| Final Boss | 20 soal integratif, kunci seimbang | Belum dimulai |
+| Batch 4 | Topik 13–16, struktur sama | Authored; 48 nodes, 20 Quiz; keys 5/5/5/5; runtime pending |
+| Final Boss | 20 soal integratif, kunci seimbang | Authored; 20/20 soal, 80 opsi, keys 5/5/5/5; runtime pending |
 | Editorial audit | Usia SMP, alur, duplikasi Beginner, kejelasan bahasa | Belum dimulai |
 | Static technical audit | Kebenaran Blocks/komponen dan kelayakan proyek | Belum dimulai |
 | Runtime audit | Editor, AI2 Companion, Android, APK | Belum diuji |
@@ -168,7 +168,7 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 - Batch 3 topics 9–12 authored in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md): 48 learning nodes, four briefs/products/bonus/checks/reflections, and 20 Quiz questions. Actual answer markers and per-topic summaries were reconciled; batch distribution A/B/C/D = 5/5/5/5.
 - Cumulative progress: 12/16 topics, 144/192 learning nodes, 60/80 formal Quiz questions. Across Batches 1–3, keys are A/B/C/D = 15/15/15/15.
 - Batch 3 uses a public read-only JSONPlaceholder sample endpoint and includes offline/local fallback guidance. Endpoint availability, Web blocks, JSON decoding, and TinyDB behavior still require technical/runtime validation.
-- Batch 4, Final Boss, complete editorial/static technical audits, App Inventor Editor, AI2 Companion, Android, and APK tests remain pending. Documentation only; no Intermediate runtime records, Supabase, enrollment, assignment, publication, deployment, or Production changes.
+- Batch 4 and Final Boss authoring are complete. Full editorial/static technical audits and App Inventor Editor, AI2 Companion, Android, and APK tests remain pending. Documentation only; no Intermediate runtime records, Supabase, enrollment, assignment, publication, deployment, or Production changes.
 
 
 ## 2026-12-25 — Batch 4 authoring checkpoint
@@ -179,3 +179,13 @@ Referensi berikut dipakai untuk memvalidasi rancangan topik. Saat batch ditulis,
 - Topics 13–16 cover accelerometer control with calibration and button fallback; CSV import/export with structural validation; modularity/accessibility/test matrices; and the integrated Aplikasi Katalog Aktivitas SMP capstone.
 - Final Boss (20 questions), full editorial audit, static technical audit, and actual App Inventor Editor/AI2 Companion/Android/APK tests remain pending. Accelerometer and File/CSV behavior must be validated on real target devices; no runtime pass is claimed.
 - Documentation only. No Intermediate module/topic IDs, runtime data, Supabase changes, enrollment, assignment, publication, deployment, or Production changes.
+
+
+## 2026-12-25 — Final Boss authoring checkpoint
+
+- Authored [MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md](MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md): 20 integrative questions spanning competencies from Topics 1–16, each with four options and exactly one correct answer.
+- Static answer audit: 20 questions, 80 options, 20 correct markers, and answer-key table of 20 rows. Actual answer distribution A/B/C/D = 5/5/5/5.
+- Final Boss explanations are included as optional editorial support; they are not a release requirement.
+- Intermediate authoring is complete: 16/16 topics, 192/192 learning nodes, 80/80 formal Quiz questions, and 20/20 Final Boss questions. Formal Quiz keys A/B/C/D = 20/20/20/20; Final Boss keys = 5/5/5/5.
+- Remaining work: full editorial audit of all 16 topics and assessments, static technical/component audit, and device/runtime validation in App Inventor Editor, AI2 Companion, Android, and APK. No runtime pass is claimed.
+- Documentation only. No module/topic IDs, runtime rows, Supabase changes, enrollment, assignment, publication, deployment, or Production changes.
