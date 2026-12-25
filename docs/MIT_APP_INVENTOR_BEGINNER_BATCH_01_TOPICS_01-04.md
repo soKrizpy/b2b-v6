@@ -303,7 +303,7 @@ Properti apa yang dibaca untuk mengambil tulisan yang diketik pengguna di TextBo
 ### Project Brief
 - **title:** Kalkulator Empat Operasi
 - **description:** Aplikasi kalkulator yang menjumlahkan, mengurangkan, mengalikan, dan membagi dua angka.
-- **instructions:** Buat dua kolom angka dan empat tombol operasi. Saat tombol ditekan, aplikasi menghitung hasil dan menampilkannya. Jika pengguna membagi dengan angka nol, tampilkan pesan bahwa pembagian dengan nol tidak dapat dilakukan.
+- **instructions:** Buat dua kolom angka dan empat tombol operasi. Saat tombol ditekan, aplikasi menghitung hasil dan menampilkannya. Jika salah satu kolom kosong, minta pengguna mengisi kedua angka. Jika pengguna membagi dengan angka nol, tampilkan pesan bahwa pembagian dengan nol tidak dapat dilakukan.
 - **referenceUrl:** ""
 
 ### 12 Learning Nodes
