@@ -1,3 +1,12 @@
+## 2026-12-25 — Owner instruction: ChatGPT/GAS owns curriculum and UI/UX
+
+- Owner explicitly changed the AI responsibility split: ChatGPT/GAS is now responsible for BOTH curriculum and UI/UX, including curriculum research, design, authoring, audit, revision, documentation, presentation-layer implementation, and UI testing.
+- The former rule assigning curriculum to Claude/another curriculum agent and restricting GAS to UI/UX is superseded and must not be used as an active instruction.
+- The primary development agent retains backend, database/Supabase, runtime data integration, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and cross-layer system integration.
+- This change does not itself authorize backend/database/security changes, data mutations, deployment, merge, or production operations.
+
+---
+
 ## 2026-12-25 — Owner instruction: MPIN change freeze
 
 - Owner instruction: **Do not make any MPIN-related change or operation without a new, explicit, operation-specific written instruction from the owner.**
@@ -93,7 +102,9 @@
 
 ---
 
-## 2026-12-15 — Pembagian tugas agent AI: GAS UI/UX only
+## Historical — 2026-12-15 — Pembagian tugas agent AI: GAS UI/UX only (SUPERSEDED 2026-12-25)
+
+> Catatan ini dipertahankan hanya untuk jejak keputusan lama. Pembagian GAS-UI/UX-only dan pemisahan pemilik kurikulum tidak lagi berlaku. Keputusan terbaru 2026-12-25 menetapkan ChatGPT/GAS sebagai pemilik kurikulum DAN UI/UX; lihat `docs/AI_AGENT_RESPONSIBILITIES.md` dan `AGENTS.md`.
 
 - Keputusan pemilik: Google AI Studio (GAS) hanya bertanggung jawab atas UI/UX dan presentasi antarmuka Bits2Bytes v6.
 - GAS dilarang mengubah database/Supabase/schema/data/migration/RPC/policy, backend/API/server actions/middleware/data access, Auth/MPIN/session/token/security, environment variables/secrets, Vercel/infrastruktur/CI secrets, deployment, merge, atau Git synchronization.
