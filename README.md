@@ -1,6 +1,6 @@
 # Bits2Bytes v6 — Project Authority
 
- > **Mandatory curriculum rulebook:** [docs/CURRICULUM_MASTER_RULES.md](docs/CURRICULUM_MASTER_RULES.md). Read this before any curriculum design, authoring, audit, or integration. Scratch Beginner (module 29) is the reference model for Bits2Bytes learning structure; MIT App Inventor has three separate levels: Beginner → Intermediate → Advance. These are separate curricula and must not copy Scratch subject matter.
+> **Mandatory curriculum rulebook:** [docs/CURRICULUM_MASTER_RULES.md](docs/CURRICULUM_MASTER_RULES.md). Read this before any curriculum design, authoring, audit, or integration. Scratch Beginner (module 29) is the reference model for Bits2Bytes learning structure; MIT App Inventor has three separate levels: Beginner → Intermediate → Advance. These are separate curricula and must not copy Scratch subject matter.
 
 
 
