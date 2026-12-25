@@ -108,7 +108,7 @@ Tingkat 2 dan 3 memperkaya pengalaman; siswa tidak boleh tertahan untuk menuntas
 | Batch | Topik | Status |
 |---|---|---|
 | 1 | 1–4: Pengenalan, Salam, Profil, Kalkulator | Draft authored; technical validation pending |
-| 2 | 5–8: Kuis, Tebak Angka, Daftar, Suara | Belum dimulai |
+| 2 | 5–8: Kuis, Tebak Angka, Daftar, Suara | Draft authored; technical validation pending |
 | 3 | 9–12: Menggambar, Kamera, Catatan, Tangkap Bintang | Belum dimulai |
 | 4 | 13–16: Hindari Rintangan, Skor, Labirin, Proyek Akhir | Belum dimulai |
 
