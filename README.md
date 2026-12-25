@@ -507,7 +507,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Owner requested a separate **MIT App Inventor Intermediate** curriculum for siswa SMP (kelas 7–9), with Beginner completion or equivalent skills as prerequisite.
 - Blueprint: [docs/MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](docs/MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md).
 - The blueprint maps 16 topics across multi-screen navigation, procedures, Dictionary, TinyDB CRUD, dynamic lists, search/filter, form validation, app state, public Web API/JSON, network error handling/offline cache, accelerometer, CSV, accessibility/testing, and a capstone.
-- Current status is blueprint only. Topic batches, 80 formal Quiz questions, 20-question Final Boss, audits, and Android runtime tests have not yet been authored/completed. No module or topic records were created; no student access was changed.
+- Current status: blueprint and Batches 1–2 are drafted as editorial documents (8/16 topics, 96/192 learning nodes, 40/80 formal Quiz questions). Batches 3–4, Final Boss, full editorial/technical audits, and Android runtime tests remain outstanding. No Intermediate module or topic runtime records were created; no student access was changed.
 
 
 ## 2026-12-25 — MIT App Inventor Intermediate Batch 1 authored
@@ -515,3 +515,11 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Batch 1 topics 1–4 are drafted in [docs/MIT_APP_INVENTOR_INTERMEDIATE_BATCH_01_TOPICS_01-04.md](docs/MIT_APP_INVENTOR_INTERMEDIATE_BATCH_01_TOPICS_01-04.md): 48 learning nodes, four project briefs/products/bonus/checks/reflections, and 20 formal Quiz questions.
 - Quiz keys verified A/B/C/D = 5/5/5/5. Full technical audit and App Inventor editor, AI2 Companion, Android, and APK testing remain pending.
 - Intermediate remains documentation-only: no module/topic records, student enrollment, assignment, release, or deployment was created.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Batch 2 authored
+
+- Batch 2 topics 5–8 are drafted in [docs/MIT_APP_INVENTOR_INTERMEDIATE_BATCH_02_TOPICS_05-08.md](docs/MIT_APP_INVENTOR_INTERMEDIATE_BATCH_02_TOPICS_05-08.md): 48 learning nodes, four project briefs/products/bonus/checks/reflections, and 20 formal Quiz questions.
+- Quiz keys verified A/B/C/D = 5/5/5/5. Topics cover dynamic ListView, search/filter/sorting, form validation/duplicate prevention, and multi-Screen state synchronization.
+- Combined progress: 8/16 topics, 96/192 learning nodes, 40/80 formal Quiz questions. Full technical audit and App Inventor editor, AI2 Companion, Android, and APK tests remain pending.
+- Intermediate remains documentation-only: no module/topic runtime records, enrollment, assignment, student release, or deployment was created.
