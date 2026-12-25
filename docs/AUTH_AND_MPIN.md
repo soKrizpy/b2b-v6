@@ -1,6 +1,9 @@
 # Authentication, Roles, and Student MPIN
 
-> Security and migration decisions in this document were recorded during the v5 predecessor work. Preserve them as historical context, but verify current v6 code, schema, flags, and owner approvals before performing any operation.
+> Security and migration decisions in this document were recorded during the v5 predecessor work. Preserve them as historical context only.
+
+
+> **OWNER-ONLY MPIN CHANGE FREEZE — 2026-12-25:** Do not make any MPIN-related change or operation unless the owner gives a new, explicit, operation-specific written instruction. This includes code/UI, flags, environment variables, login, reveal/update, keys/backups, encryption/hash, RPC/SQL/migrations, database records, tests involving real credentials, deploys, rollback, and deletion. Preserve the current MPIN system and all student credentials exactly as found. All older v5 decisions and approvals below are historical only and are superseded by this rule. If an unrelated change could affect MPIN or student login, stop and ask; do not improvise.
 
 ## Current v6 session refresh requirements (2026-12-13)
 
@@ -87,9 +90,9 @@ The production Admin `AddStudentForm` dispatches the `createStudent` Server Acti
 The Admin list query also selects `mpin` and passes the record into a client component. v5 must not do this. Use one server-side create/update/verify contract and test the complete lifecycle.
 
 
-## FINAL owner decision — v5 MPIN (2026-12-01)
+## Historical owner decision — v5 MPIN (2026-12-01; superseded 2026-12-25)
 
-This section supersedes any conflicting v5 recommendation above. Historical legacy findings remain factual and are not the v5 storage design.
+Historical record only. This section no longer authorizes implementation or changes. The 2026-12-25 OWNER-ONLY MPIN CHANGE FREEZE at the top of this document supersedes it.
 
 - MPIN format: exactly six digits.
 - Admin capability: authorized Admin can reveal the current MPIN repeatedly and update it through Dashboard Admin.

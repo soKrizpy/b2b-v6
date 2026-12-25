@@ -4,6 +4,22 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 type ApiResult = { success?: boolean; mpin?: string; error?: string; scanned?: number; rewrapped?: number; alreadyCurrent?: number; partial?: boolean };
 
+function EyeIcon({ visible }: { visible: boolean }) {
+  return visible ? (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3 3l18 18" />
+      <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+      <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7-.4 1-1.2 2.2-2.4 3.3" />
+      <path d="M6.2 6.2C3.9 7.6 2.7 9.6 2.5 12c.5 1.3 1.7 3.2 4.1 4.7A10.4 10.4 0 0 0 12 19c1.1 0 2.1-.2 3-.5" />
+    </svg>
+  ) : (
+    <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2.5 12S6 5 12 5s9.5 7 9.5 7-3.5 7-9.5 7-9.5-7-9.5-7Z" />
+      <circle cx="12" cy="12" r="2.5" />
+    </svg>
+  );
+}
+
 export default function MpinManager({
   studentId,
   enabled,
@@ -39,7 +55,7 @@ export default function MpinManager({
         { method: "POST", cache: "no-store", credentials: "same-origin" },
       );
       const result = (await response.json()) as ApiResult;
-      if (!response.ok || !result.success || typeof result.mpin !== "string" || !/^\d{6}$/.test(result.mpin)) {
+      if (!response.ok || !result.success || typeof result.mpin !== "string" || !/^\\d{6}$/.test(result.mpin)) {
         setError(result.error || "MPIN belum tersedia.");
         return;
       }
@@ -89,7 +105,7 @@ export default function MpinManager({
 
   async function update(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!/^\d{6}$/.test(newMpin)) return;
+    if (!/^\\d{6}$/.test(newMpin)) return;
     setBusy(true);
     setError("");
     setNotice("");
@@ -130,18 +146,28 @@ export default function MpinManager({
         <>
           <section className="mpin-section">
             <h2>MPIN saat ini</h2>
-            <p>MPIN hanya ditampilkan atas permintaan Admin dan otomatis disembunyikan setelah 15 detik.</p>
-            <button className="mpin-button" type="button" onClick={reveal} disabled={busy}>
-              {busy ? "Memproses..." : "Tampilkan MPIN"}
-            </button>
-            {revealedMpin ? (
-              <div className="mpin-revealed">
-                <output aria-label="MPIN siswa">{revealedMpin}</output>
-                <button className="mpin-text-button" type="button" onClick={hideMpin}>
-                  Sembunyikan
-                </button>
-              </div>
-            ) : null}
+            <p>Tekan ikon mata untuk melihat MPIN. MPIN otomatis disembunyikan kembali setelah 15 detik.</p>
+            <div className="mpin-reveal-field">
+              <input
+                aria-label="MPIN saat ini"
+                type={revealedMpin ? "text" : "password"}
+                value={revealedMpin}
+                placeholder="••••••"
+                readOnly
+                autoComplete="off"
+              />
+              <button
+                className="mpin-visibility-button"
+                type="button"
+                onClick={revealedMpin ? hideMpin : reveal}
+                disabled={busy}
+                aria-label={revealedMpin ? "Sembunyikan MPIN" : "Tampilkan MPIN"}
+                title={revealedMpin ? "Sembunyikan MPIN" : "Tampilkan MPIN"}
+              >
+                <EyeIcon visible={Boolean(revealedMpin)} />
+              </button>
+            </div>
+            {busy ? <small role="status">Memuat MPIN...</small> : null}
           </section>
           <section className="mpin-section">
             <h2>Ubah MPIN</h2>
@@ -158,7 +184,7 @@ export default function MpinManager({
                 maxLength={6}
                 required
                 value={newMpin}
-                onChange={(event) => setNewMpin(event.target.value.replace(/\D/g, "").slice(0, 6))}
+                onChange={(event) => setNewMpin(event.target.value.replace(/\\D/g, "").slice(0, 6))}
                 placeholder="••••••"
               />
               <button className="mpin-button" type="submit" disabled={busy || newMpin.length !== 6}>

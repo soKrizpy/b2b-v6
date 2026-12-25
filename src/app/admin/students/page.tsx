@@ -8,6 +8,7 @@ import {
 } from "@/lib/admin/list-students";
 import PerformanceProbe from "@/components/performance-probe";
 import { logPerf } from "@/lib/perf-log";
+import AdminStudentMpinReveal from "./admin-student-mpin-reveal";
 
 export const dynamic = "force-dynamic";
 
@@ -88,7 +89,7 @@ export default async function AdminStudentsPage({
           <div>
             <p className="mpin-eyebrow">BITS2BYTES · ADMIN</p>
             <h1>Kelola Siswa</h1>
-            <p>Daftar siswa aktif (maksimal {ADMIN_STUDENTS_MAX_PAGE_SIZE} siswa per halaman). Nilai MPIN tidak pernah ditampilkan di daftar ini.</p>
+            <p>Daftar siswa aktif (maksimal {ADMIN_STUDENTS_MAX_PAGE_SIZE} siswa per halaman). Admin dapat menampilkan MPIN lengkap untuk akun yang datanya masih dapat dipulihkan.</p>
           </div>
           <div className="admin-operations-actions"><Link className="mpin-button" href="/admin/students/new">+ Tambah Siswa</Link><span className="admin-students-count">
             {loadError ? "Data tidak tersedia" : `${total.toLocaleString("id-ID")} siswa · Hal ${page}/${totalPages}`}
@@ -127,6 +128,7 @@ export default async function AdminStudentsPage({
                   <div className="admin-operations-actions">
                     <Link className="admin-student-action mpin-button mpin-button-secondary" href={"/admin/students/" + encodeURIComponent(student.id) + "/edit"}>Edit Data</Link>
                     <Link className="admin-student-action mpin-button mpin-button-secondary" href={"/admin/students/" + encodeURIComponent(student.id) + "/topics"}>Buka Topik</Link>
+                    <AdminStudentMpinReveal studentId={student.id} />
                     <Link className="admin-student-action mpin-button" href={"/admin/students/" + encodeURIComponent(student.id) + "/mpin"}>Kelola MPIN</Link>
                   </div>
                 </li>
@@ -153,7 +155,7 @@ export default async function AdminStudentsPage({
           </>
         )}
         <p className="mpin-description">
-          Daftar ini hanya menampilkan profil siswa untuk kebutuhan pengelolaan kelas dan data. Nilai MPIN tidak pernah dimuat atau ditampilkan pada halaman ini.
+          MPIN hanya ditampilkan setelah Admin memilih Tampilkan MPIN, hanya di halaman ini, dan otomatis disembunyikan setelah 15 detik. MPIN lama yang hanya tersimpan sebagai hash tidak dapat dipulihkan.
         </p>
       </main>
     </>
