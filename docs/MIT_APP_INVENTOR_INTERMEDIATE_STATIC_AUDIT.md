@@ -55,8 +55,8 @@ Audit Final Boss memeriksa nomor soal 1–20, jumlah opsi, penanda jawaban benar
 
 - `Available` memeriksa keberadaan sensor; `Enabled` mengaktifkan sensor.
 - `AccelerationChanged(xAccel, yAccel, zAccel)` memberikan nilai pada tiga sumbu. Arah X/Y mengikuti orientasi perangkat; uji pada perangkat nyata tetap wajib.
-- Materi menggunakan kalibrasi, dead zone, batas perubahan gerak, dan tombol alternatif.
-- Referensi: https://appinventor.mit.edu/explore/content/sensors
+- Materi menggunakan kalibrasi, dead zone, batas perubahan gerak, tombol alternatif, dan event `ImageSprite.CollidedWith(other)` untuk mengembalikan bola ke koordinat sebelumnya saat menyentuh dinding. Collision ImageSprite berbasis bounding rectangle; dinding dibuat persegi panjang dan sprite tidak diputar.
+- Referensi: https://appinventor.mit.edu/explore/content/sensors dan https://appinventor.mit.edu/explore/content/animation
 
 ### 3.4 File dan CSV
 
