@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import { getTutorAssignmentWorkspace } from "@/lib/admin/tutor-assignments";
 import TutorPasswordControls from "./tutor-password-controls";
+import AdminUsersTabs from "../admin-users-tabs";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,7 @@ export default async function AdminTutorsPage() {
           <Link className="mpin-button" href="/admin/operations/assignments">Kelola Penugasan</Link>
         </div>
       </header>
+      <AdminUsersTabs active="tutors" />
       <section className="admin-operations-section" aria-labelledby="tutor-list-heading">
         <div className="admin-operations-section-heading">
           <div><p className="mpin-eyebrow">DAFTAR AKUN</p><h2 id="tutor-list-heading">{tutors.length} Tutor</h2></div>
