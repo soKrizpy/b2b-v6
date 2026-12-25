@@ -9,6 +9,7 @@ import {
 import PerformanceProbe from "@/components/performance-probe";
 import { logPerf } from "@/lib/perf-log";
 import AdminStudentMpinReveal from "./admin-student-mpin-reveal";
+import AdminUsersTabs from "../users/admin-users-tabs";
 
 export const dynamic = "force-dynamic";
 
@@ -95,6 +96,8 @@ export default async function AdminStudentsPage({
             {loadError ? "Data tidak tersedia" : `${total.toLocaleString("id-ID")} siswa · Hal ${page}/${totalPages}`}
           </span></div>
         </header>
+
+        <AdminUsersTabs active="students" />
 
         <form method="get" action="/admin/students" className="admin-tariff-form" style={{ marginBottom: 16 }}>
           <label htmlFor="student-search">Cari nama siswa</label>
