@@ -507,7 +507,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Owner requested a separate **MIT App Inventor Intermediate** curriculum for siswa SMP (kelas 7–9), with Beginner completion or equivalent skills as prerequisite.
 - Blueprint: [docs/MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](docs/MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md).
 - The blueprint maps 16 topics across multi-screen navigation, procedures, Dictionary, TinyDB CRUD, dynamic lists, search/filter, form validation, app state, public Web API/JSON, network error handling/offline cache, accelerometer, CSV, accessibility/testing, and a capstone.
-- Current status: blueprint and Batches 1–2 are drafted as editorial documents (8/16 topics, 96/192 learning nodes, 40/80 formal Quiz questions). Batches 3–4, Final Boss, full editorial/technical audits, and Android runtime tests remain outstanding. No Intermediate module or topic runtime records were created; no student access was changed.
+- Historical checkpoint (before Batch 3/4 and Final Boss authoring): only the blueprint and Batches 1–2 had been drafted (8/16 topics, 96/192 learning nodes, 40/80 formal Quiz questions). See the dated 2026-12-25 progress entries below for the current authoring status.
 
 
 ## 2026-12-25 — MIT App Inventor Intermediate Batch 1 authored
