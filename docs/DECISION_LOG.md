@@ -1189,3 +1189,9 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Topics 1–4 reviewed statically. Structural counts and quiz answer keys verified. Topic 4 calculator guidance corrected to validate empty inputs, clarify NumbersOnly limitations, explicitly coerce numeric text, and guard division by zero.
 - Audit report: `docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md`.
 - No MIT App Inventor/Companion execution or APK installation test has been performed. Documentation-only change; no runtime/database/Supabase/Auth/MPIN/Production changes.
+
+## 2026-12-25 — MIT App Inventor Beginner static technical audit, Batch 2
+
+- Topics 5–8 reviewed statically. Added explicit question state/procedure; strengthened guess input validation; documented ListView data refresh and in-memory-only behavior; verified Sound/Player role and Play/Stop methods against MIT documentation.
+- Audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
+- No Companion/device/APK execution has been performed. Documentation-only changes; no runtime/database/Supabase/Auth/MPIN/Production changes.
