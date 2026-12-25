@@ -155,7 +155,7 @@ Apa kelebihan procedure result dibanding procedure biasa?
 
 ### Quiz Formal
 1. Tujuan utama procedure adalah…
-   A. Mengelompokkan blok agar dapat dipanggil kembali. **(Benar)** B. Menghapus semua variabel. C. Mengganti Screen. D. Mengubah warna Android.
+   A. Menghapus semua variabel. B. Mengelompokkan blok agar dapat dipanggil kembali. **(Benar)** C. Mengganti Screen. D. Mengubah warna Android.
    **Pembahasan:** Procedure mengemas rangkaian aksi agar tidak perlu menyusun ulang blok yang sama.
 2. Nilai yang dikirim saat procedure dipanggil disebut…
    A. Event. B. Komponen. C. Argumen. **(Benar)** D. Screen.
@@ -164,10 +164,10 @@ Apa kelebihan procedure result dibanding procedure biasa?
    A. Menutup aplikasi. B. Mengirim SMS. C. Menghapus Screen. D. Mengembalikan sebuah nilai. **(Benar)**
    **Pembahasan:** Nilai balik dapat disambungkan ke input blok lain atau disimpan pada variabel.
 4. Rumus biaya 12000 untuk 10 peserta ditambah 30000 adalah…
-   A. 42000. B. 150000. **(Benar)** C. 120000. D. 300000.
+   A. 150000. **(Benar)** B. 42000. C. 120000. D. 300000.
    **Pembahasan:** 12000 × 10 = 120000, lalu ditambah 30000 menjadi 150000.
 5. Mengapa input kosong diperiksa sebelum memanggil hitungTotal?
-   A. Agar tombol berubah warna. B. Agar procedure terhapus. C. Agar Screen bertambah. D. Agar perhitungan tidak memakai masukan yang belum lengkap. **(Benar)**
+   A. Agar tombol berubah warna. B. Agar perhitungan tidak memakai masukan yang belum lengkap. **(Benar)** C. Agar procedure terhapus. D. Agar Screen bertambah.
    **Pembahasan:** Validasi mencegah perhitungan berjalan dengan data yang belum diberikan.
 
 **Kunci Topik 2:** A, C, D, B, D.
@@ -236,13 +236,13 @@ Apa yang digunakan Dictionary untuk menemukan sebuah nilai?
 
 ### Quiz Formal
 1. Dictionary menyimpan data dalam bentuk…
-   A. Pasangan key-value. **(Benar)** B. Hanya gambar. C. Urutan Screen. D. Daftar event.
+   A. Hanya gambar. B. Urutan Screen. C. Pasangan key-value. **(Benar)** D. Daftar event.
    **Pembahasan:** Setiap key menjadi nama field yang dipasangkan dengan sebuah value.
 2. Jika ingin membaca judul buku dari Dictionary, key yang dipakai adalah…
-   A. 1. B. “Button”. C. “judul”. **(Benar)** D. “Screen1”.
+   A. 1. B. “Button”. C. “Screen1”. D. “judul”. **(Benar)**
    **Pembahasan:** Key harus sama dengan nama field yang digunakan ketika Dictionary dibuat.
 3. Blok untuk memeriksa apakah key tersedia adalah…
-   A. make a list. B. open another screen. C. TinyDB.StoreValue. D. is key in dictionary? **(Benar)**
+   A. is key in dictionary? **(Benar)** B. make a list. C. open another screen. D. TinyDB.StoreValue.
    **Pembahasan:** Blok tersebut menghasilkan nilai benar/salah berdasarkan keberadaan key di Dictionary.
 4. Apa akibat jika ejaan key “penulis” berbeda saat data dibaca?
    A. Screen otomatis berganti. B. Field yang diminta tidak ditemukan atau hasilnya kosong/default. **(Benar)** C. Semua data terhapus. D. Aplikasi langsung membangun APK.
@@ -321,16 +321,16 @@ Apa fungsi TinyDB pada aplikasi ini?
 
 ### Quiz Formal
 1. TinyDB menyimpan data menggunakan pasangan…
-   A. Tag dan value. **(Benar)** B. Screen dan Button. C. URL dan password. D. Event dan warna.
+   A. Screen dan Button. B. URL dan password. C. Event dan warna. D. Tag dan value. **(Benar)**
    **Pembahasan:** Tag adalah nama penyimpanan, sedangkan value adalah data yang disimpan.
 2. Mengapa aplikasi memuat TinyDB saat Screen1.Initialize?
-   A. Untuk menghapus semua data. B. Untuk membuka kamera. C. Agar data tersimpan sebelumnya muncul saat aplikasi dimulai. **(Benar)** D. Agar project berganti nama.
+   A. Agar data tersimpan sebelumnya muncul saat aplikasi dimulai. **(Benar)** B. Untuk menghapus semua data. C. Untuk membuka kamera. D. Agar project berganti nama.
    **Pembahasan:** GetValue membaca kembali value yang disimpan pada tag.
 3. Jika satu List berisi beberapa Dictionary, struktur itu cocok untuk…
-   A. Menyimpan hanya satu angka. B. Menampilkan wallpaper. C. Mengganti Screen. D. Mengelola kumpulan record dengan field masing-masing. **(Benar)**
+   A. Menyimpan hanya satu angka. B. Mengelola kumpulan record dengan field masing-masing. **(Benar)** C. Menampilkan wallpaper. D. Mengganti Screen.
    **Pembahasan:** List menampung banyak record, sementara tiap Dictionary menyimpan field pada satu record.
 4. Setelah kategori buku diubah, langkah penting agar perubahan bertahan setelah aplikasi ditutup adalah…
-   A. Mengubah warna tombol. B. Menyimpan kembali daftar ke TinyDB. **(Benar)** C. Membuka Screen baru. D. Menghapus aplikasi.
+   A. Mengubah warna tombol. B. Membuka Screen baru. C. Menyimpan kembali daftar ke TinyDB. **(Benar)** D. Menghapus aplikasi.
    **Pembahasan:** Perubahan di variabel belum otomatis tersimpan; StoreValue harus dijalankan setelah mutasi.
 5. Mengapa indeks pilihan perlu diperiksa sebelum menghapus item?
    A. Agar judul menjadi tebal. B. Agar TinyDB tersambung internet. C. Agar aplikasi membuat Screen baru. D. Agar aplikasi tidak mengakses posisi yang tidak ada atau item yang salah. **(Benar)**
