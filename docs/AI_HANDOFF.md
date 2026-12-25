@@ -719,12 +719,12 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 
 ## 2026-12-25 — MIT App Inventor Beginner curriculum preparation
 
-- Owner approved an editorial preparation draft for MIT App Inventor Beginner, targeting kelas 4–6 SD, in four batches of four topics.
+- Owner approved MIT App Inventor Beginner for kelas 4–6 SD. Editorial authoring and static technical audit are complete (16 topics/192 nodes, 80 formal Quiz questions, and 20 Final Boss questions).
 - Blueprint: `docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md`.
 - Batch 1 topics 1–4: `docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md`; 48/192 nodes, 4/16 project briefs/products/bonus/Cek/Refleksi, and 20/80 formal Quiz questions. Batch answer keys balanced A/B/C/D = 5/5/5/5.
 - Keep the shared Scratch-derived authoring contract: 12 nodes/topic, four-field brief, one main product, one optional bonus, one A/B check, one post-check reflection with three standard prompts, five four-option formal Quiz questions with explanations, and module Final Boss 20 questions after all topics are authored.
 - Android outcome: AI2 Companion testing during development; final project builds and installs an APK on a student's Android phone. Topic 16 requires the complete guided Kuis Pintar example plus a separate student-selected app/game.
-- Batch 1 is a document draft only. Verify numeric TextBox input behavior, all blocks, Companion behavior, and APK compatibility before runtime handoff. No database/runtime/Supabase/Auth/MPIN/Production changes or deployment.
+- On 2026-12-25, owner explicitly authorized ChatGPT/GAS to implement internal Bits2Bytes integration: application read/query paths, content mapping, Admin → Materi & Proyek visibility/editor presentation, and reuse of the existing Lesson Engine/assessment/reflection flow. This is not an MIT API/account/project integration; students open MIT App Inventor independently. Do not create or change Supabase schema/rows/SQL/migrations/RPC/RLS/Storage or guess a module ID. If required runtime records are absent, stop and request separate database authorization. No auto-enrollment; no Scratch progress/enrollment changes; MPIN remains frozen. AI2 Companion, Android device, APK build/install, and tutor/learner testing remain pending. No Production activation or deployment is authorized./Supabase/Auth/MPIN/Production changes or deployment.
 - Next authoring task: Batch 2 topics 5–8.
 
 ## 2026-12-25 — MIT App Inventor Beginner preparation (Batch 2)
