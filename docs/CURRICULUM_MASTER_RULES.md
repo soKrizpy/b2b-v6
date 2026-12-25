@@ -50,7 +50,7 @@ Unless the owner explicitly approves a different structure, each MIT App Invento
 - One Cek Pemahaman question per topic, exactly two options (A/B), one correct answer, and explanatory feedback.
 - One Reflection after Cek Pemahaman, using the standard three prompts.
 - Five formal Quiz questions per topic, each with four options, one correct answer, and an explanation: 80 questions per 16-topic module.
-- One 20-question Final Boss per module, with four options, one correct answer, and an explanation for every question.
+- One 20-question Final Boss per module, with four options and one correct answer per question. A post-answer explanation is optional and is not required by the shared curriculum standard.
 - Balanced answer-key distribution: each 16-topic module's 80 formal Quiz questions must have A/B/C/D = 20/20/20/20; each module Final Boss must have A/B/C/D = 5/5/5/5.
 - A technical audit, test matrix, and explicit record of what has and has not been runtime-tested.
 
@@ -143,7 +143,7 @@ The audience assumptions for Intermediate and Advance must be reviewed during th
 - Never change an existing student's completed assessment snapshot or score as a side effect of curriculum editing.
 
 ### Final Boss
-- Exactly 20 integrative questions per module, four options, one correct answer, and an explanation each.
+- Exactly 20 integrative questions per module, four options, and one correct answer each. Final Boss explanations are optional; the assessment may present the result without per-question discussion.
 - Balanced key distribution A/B/C/D = 5 each.
 - Cover the whole module, including practical debugging and safe project decisions.
 
@@ -233,3 +233,10 @@ Keep each program and level's content modular. Do not put every program, course,
 - Define target ages, prerequisites, tools/software versions, device requirements, and expected learner outcomes for each program/level before authoring its full topic set.
 - Reuse Scratch Beginner module 29 as the reference for Bits2Bytes pedagogy and runtime experience, not as a universal subject-matter template.
 - Never mark a planned program or level as authored, runtime-ready, active, or assigned merely because it appears in this roadmap.
+
+
+## 2026-12-25 — Owner clarification: Final Boss explanations are optional
+
+- Formal Quiz questions must include meaningful explanations; this remains mandatory across programs and levels.
+- Final Boss must contain 20 integrative questions with four options and one correct answer each, with balanced answer keys as specified above. Per-question explanations/discussion after answering are optional, not mandatory.
+- Do not add database columns, migrations, or runtime explanation UI solely to satisfy a Final Boss explanation requirement. A program may include optional explanations when useful.
