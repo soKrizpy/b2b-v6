@@ -1,6 +1,6 @@
 # MIT App Inventor Beginner — Blueprint 16 Topik
 
-**Status:** Draft kurikulum, disiapkan atas persetujuan pemilik pada 2026-12-25. Dokumentasi persiapan saja; belum menjadi modul runtime, belum memiliki module ID, belum diimpor ke Supabase, dan belum ditugaskan kepada siswa.  
+**Status:** Editorial authoring dan static technical audit selesai. Runtime data telah diimpor atas otorisasi pemilik sebagai module **36** dengan 16 topic rows **248–263**; modul tetap inactive dan seluruh topik berstatus draft, belum dirilis atau ditugaskan kepada siswa.  
 **Target:** Kelas 4, 5, dan 6 SD.  
 **Struktur:** 16 topik = 16 pertemuan; empat batch, masing-masing empat topik.  
 **Platform hasil:** Aplikasi Android yang dapat diuji di HP siswa melalui MIT AI2 Companion dan, pada proyek akhir, dibangun sebagai APK serta dipasang di HP Android.
@@ -8,7 +8,7 @@
 ## 1. Batas pengerjaan
 
 - Scratch Beginner (module 29) tetap menjadi acuan sistem pembelajaran yang sudah berjalan. Blueprint MIT App Inventor ini adalah kurikulum baru yang secara khusus disetujui pemilik untuk dipersiapkan.
-- Dokumen ini tidak membuat atau mengubah module/topic ID, row database, assignment, enrollment, jadwal, progres siswa, Quiz runtime, Final Boss runtime, atau sertifikat.
+- Blueprint ini adalah spesifikasi editorial, bukan instruksi untuk memutasi database. Import runtime module 36 dilakukan terpisah atas otorisasi eksplisit pemilik. Tidak ada enrollment, assignment, release, jadwal, progres siswa, atau sertifikat yang dibuat.
 - Tidak ada perubahan Supabase, Auth/MPIN, API, backend, environment, deployment, atau Production.
 - Semua pekerjaan editorial dilakukan pada branch `preview`; jangan membuat branch lain.
 - Gunakan bahasa Indonesia yang hangat, jelas, konkret, dan sesuai anak kelas 4–6 SD. Istilah komponen/block boleh memakai nama asli MIT App Inventor, lalu langsung diberi penjelasan sederhana.
@@ -139,7 +139,7 @@ Tingkat 2 dan 3 memperkaya pengalaman; siswa tidak boleh tertahan untuk menuntas
 
 Batch 1–4 audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md). Seluruh 16 topik sudah diperiksa secara statis; jangan menganggap proyek sudah lolos uji perangkat.
 
-## 7. Gate sebelum runtime
+## 7. Gate sebelum rilis kepada siswa
 
 Dokumentasi blueprint dan batch tidak berarti modul aktif atau siap dipakai siswa. Sebelum integrasi runtime, lakukan audit:
 - Kebenaran nama komponen dan blocks terhadap MIT App Inventor saat ini.
@@ -156,4 +156,4 @@ Dokumentasi blueprint dan batch tidak berarti modul aktif atau siap dipakai sisw
 - Empat batch editorial selesai ditulis: 16/16 topik, 192/192 learning nodes, 16/16 Project Brief, produk utama, Misi Bonus, Cek Pemahaman, dan Refleksi.
 - Quiz Formal: 80/80 soal; distribusi kunci A/B/C/D = 20/20/20/20.
 - Final Boss: 20/20 soal; distribusi kunci A/B/C/D = 5/5/5/5.
-- Seluruh konten masih draft editorial. Validasi blocks di MIT App Inventor, AI2 Companion, beberapa perangkat Android, Build APK, pemasangan, review tutor/siswa, dan persetujuan runtime masih pending.
+- Seluruh 16 topik sudah diimpor sebagai draft pada module 36; module tetap inactive. Admin Preview menyajikan konten lengkap dalam mode read-only. Validasi blocks di MIT App Inventor, AI2 Companion, perangkat Android, Build APK, pemasangan, review tutor/siswa, dukungan editor tulis yang diotorisasi, dan keputusan rilis masih pending.
