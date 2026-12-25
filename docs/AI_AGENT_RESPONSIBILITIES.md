@@ -42,14 +42,14 @@ Jika integrasi konten membutuhkan schema/data Supabase baru, perubahan API keama
 
 ## Agent pengembang utama — SYSTEM / BACKEND / INTEGRATION
 
-Agent pengembang utama bertanggung jawab atas arsitektur aplikasi, frontend behavior yang terkait business logic, backend/API/server actions/middleware, data access, integrasi konten kurikulum ke data/runtime nyata, Supabase, Auth/authorization/session/MPIN/security, environment/secrets, Vercel/CI/CD/infrastruktur, serta pengujian lintas-layer.
+Agent pengembang utama bertanggung jawab atas arsitektur aplikasi, frontend behavior yang terkait business logic, backend/API/server actions/middleware di luar integrasi konten yang diizinkan, operasi database/Supabase, Auth/authorization/session/MPIN/security, environment/secrets, Vercel/CI/CD/infrastruktur, serta pengujian lintas-layer. Integrasi konten kurikulum INTERNAL di sisi aplikasi (query/read path, pemetaan, Admin, dan Lesson Engine) termasuk kewenangan ChatGPT/GAS sesuai persetujuan pemilik.
 
 Akses teknis bukan izin. Perubahan database, credentials/secrets, Auth/MPIN, infrastructure, production, merge, atau deploy tetap memerlukan persetujuan eksplisit pemilik sesuai AGENTS.md dan instruksi terbaru.
 
 ## Handoff dan kolaborasi
 
 - ChatGPT/GAS menyerahkan spesifikasi kurikulum, kontrak konten, temuan UI/UX, file UI terdampak, bukti visual, acceptance criteria, dan blocker integrasi secara jelas.
-- Agent pengembang utama mengerjakan kebutuhan backend/data contract dan integrasi sistem setelah otorisasi yang sesuai.
+- ChatGPT/GAS mengerjakan integrasi konten internal sesuai batas izin di atas. Agent pengembang utama menangani kebutuhan objek/data Supabase, security/authorization, serta integrasi lintas-layer yang berada di luar izin tersebut setelah otorisasi yang sesuai.
 - Agent pengembang utama meninjau diff UI/kurikulum sebelum integrasi; jangan menimpa perubahan tanpa memeriksa diff.
 - Semua agent wajib membaca README.md, AGENTS.md, dokumen ini, dan dokumen domain terkait.
 - Jika batas tanggung jawab tidak jelas, berhenti dan minta keputusan pemilik.
