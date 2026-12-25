@@ -18,6 +18,7 @@ export default function AdminStudentMpinReveal({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const errorTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function hide() {
     setMpin("");
@@ -27,11 +28,14 @@ export default function AdminStudentMpinReveal({
 
   useEffect(() => () => {
     if (timer.current) clearTimeout(timer.current);
+    if (errorTimer.current) clearTimeout(errorTimer.current);
   }, []);
 
   async function reveal() {
     setBusy(true);
     setError("");
+    if (errorTimer.current) clearTimeout(errorTimer.current);
+    errorTimer.current = null;
     hide();
     try {
       const response = await fetch(
@@ -53,12 +57,14 @@ export default function AdminStudentMpinReveal({
           result.error ||
             "MPIN asli tidak tersedia dalam data yang dapat dipulihkan.",
         );
+        errorTimer.current = setTimeout(() => setError(""), 3_000);
         return;
       }
       setMpin(result.mpin);
       timer.current = setTimeout(hide, 15_000);
     } catch {
       setError("MPIN tidak dapat ditampilkan saat ini.");
+      errorTimer.current = setTimeout(() => setError(""), 3_000);
     } finally {
       setBusy(false);
     }
@@ -102,9 +108,9 @@ export default function AdminStudentMpinReveal({
       </button>
       {busy ? <span className="mpin-description">Memuat...</span> : null}
       {error ? (
-        <span className="mpin-error" role="status">
+        <div className="admin-mpin-toast" role="alert" aria-live="assertive">
           {error}
-        </span>
+        </div>
       ) : null}
     </div>
   );
