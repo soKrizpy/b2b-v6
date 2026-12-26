@@ -677,7 +677,7 @@ if kode.isdecimal():
     level = int(kode)
     print("Level:", level)
 else:
-    print("Masukkan angka bulat positif")
+    print("Masukkan angka bulat 0 atau lebih")
 ~~~
 isdecimal() memeriksa apakah semua karakter dalam teks adalah digit desimal yang dapat dikonversi menjadi bilangan bulat. Jika benar, teks dapat diubah dengan int(). Jika tidak, program menampilkan pesan yang membantu.
 
@@ -719,7 +719,7 @@ and memastikan kedua syarat terpenuhi. Ubah punya_tiket menjadi False untuk meli
 
 ### 8. Praktik 3 — Memeriksa input sebelum konversi
 ~~~python
-teks_level = input("Level (angka bulat positif): ")
+teks_level = input("Level (angka bulat 0 atau lebih): ")
 
 if teks_level.isdecimal():
     level = int(teks_level)
@@ -727,7 +727,7 @@ if teks_level.isdecimal():
 else:
     print("Input belum valid. Coba gunakan angka.")
 ~~~
-Coba masukkan 3, lalu coba kata tiga. Angka diterima; kata ditolak dengan pesan yang ramah. isdecimal() menerima teks yang seluruh karakternya berupa digit; latihan ini menerima bilangan bulat nol atau positif, bukan bilangan negatif atau desimal.
+Coba masukkan 3, lalu coba kata tiga. Angka diterima; kata ditolak dengan pesan yang ramah. isdecimal() menerima teks yang seluruh karakternya berupa digit; latihan ini menerima angka bulat 0 atau lebih, bukan bilangan negatif atau desimal.
 
 ### 9. Rangkai Program Lengkap
 ~~~python
@@ -773,7 +773,7 @@ Level 3 dibuka. Selamat bermain!
 - **ValueError:** int() dijalankan sebelum memeriksa teks. Pastikan konversi berada di dalam blok if setelah isdecimal().
 - **Level di luar batas diterima:** tambahkan pemeriksaan level >= 1 and level <= 5.
 - **IndentationError:** periksa indentasi setiap blok if di dalam blok lain.
-- **Input negatif ditolak:** isdecimal() tidak menerima tanda minus atau titik desimal. Untuk latihan ini, aturan memang hanya menerima bilangan bulat positif atau nol.
+- **Input negatif ditolak:** isdecimal() tidak menerima tanda minus atau titik desimal. Untuk latihan ini, aturan memang hanya menerima angka bulat 0 atau lebih.
 - **Syarat dianggap lengkap padahal satu tidak:** gunakan and ketika semua syarat wajib benar.
 
 ### 12. Rangkuman dan Siap Kirim
