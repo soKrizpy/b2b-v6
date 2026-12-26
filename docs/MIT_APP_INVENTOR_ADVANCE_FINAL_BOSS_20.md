@@ -37,10 +37,10 @@
 
 5. Pengguna menekan Muat Ulang dua kali. Respons request kedua datang lebih dahulu, lalu respons pertama datang terlambat. Apa yang mencegah data lama menimpa data baru?  
    A. Mengosongkan semua Label.  
-   B. Mematikan internet.  
-   C. Menggunakan token/counter request dan mengabaikan respons yang tidak lagi aktif.  
+   B. Menggunakan token/counter request dan mengabaikan respons yang tidak lagi aktif.  
+   C. Mematikan internet.  
    D. Mengubah nama komponen Web.  
-   **Kunci: C.** Pembahasan: Token membantu mengenali respons mana yang masih relevan.
+   **Kunci: B.** Pembahasan: Token membantu mengenali respons mana yang masih relevan.
 
 6. API mengembalikan responseCode 500 tetapi responseContent berisi teks mirip JSON. Apa keputusan yang benar?  
    A. Memprosesnya sebagai data sukses karena ada teks.  
@@ -58,17 +58,17 @@
 
 8. Mengapa CloudDB.AppendValueToList sesuai untuk log perubahan bersama pada latihan?  
    A. Karena mengubah daftar menjadi file APK.  
-   B. Karena operasi append list didokumentasikan atomik untuk penambahan bersamaan.  
-   C. Karena tidak memerlukan jaringan.  
+   B. Karena tidak memerlukan jaringan.  
+   C. Karena operasi append list didokumentasikan atomik untuk penambahan bersamaan.  
    D. Karena menghapus duplikasi secara otomatis.  
-   **Kunci: B.** Pembahasan: Append atomik mengurangi risiko kehilangan entri ketika dua perangkat menambah log bersamaan.
+   **Kunci: C.** Pembahasan: Append atomik mengurangi risiko kehilangan entri ketika dua perangkat menambah log bersamaan.
 
 9. DataFile sedang membaca file JSON secara asinkron. Aplikasi langsung membaca Rows sebelum hasil parsing siap. Apa risiko utamanya?  
-   A. Semua Screen tertutup.  
+   A. UI menampilkan data kosong/lama karena hasil belum tersedia.  
    B. File berubah menjadi CSV.  
-   C. UI menampilkan data kosong/lama karena hasil belum tersedia.  
+   C. Semua Screen tertutup.  
    D. Bluetooth otomatis tersambung.  
-   **Kunci: C.** Pembahasan: Hasil DataFile harus digunakan setelah proses pembacaan/parsing selesai.
+   **Kunci: A.** Pembahasan: Hasil DataFile harus digunakan setelah proses pembacaan/parsing selesai.
 
 10. FilePicker mengembalikan Selection yang berbentuk content URI. Apa yang tidak boleh dilakukan?  
    A. Menjelaskan bahwa pilihan file berasal dari sistem.  
@@ -78,11 +78,11 @@
    **Kunci: D.** Pembahasan: URI bukan selalu path biasa; jangan mengarang konversi.
 
 11. Sensor tidak tersedia pada perangkat uji. Apa respons aplikasi yang paling baik?  
-   A. Menampilkan status tidak tersedia dan menyediakan data demo jika sesuai.  
+   A. Menyatakan hasil sensor presisi.  
    B. Menampilkan angka acak seolah sensor bekerja.  
-   C. Menyatakan hasil sensor presisi.  
+   C. Menampilkan status tidak tersedia dan menyediakan data demo jika sesuai.  
    D. Meminta izin yang tidak relevan.  
-   **Kunci: A.** Pembahasan: Ketersediaan sensor berbeda antarperangkat; UI harus jujur dan menyediakan alternatif.
+   **Kunci: C.** Pembahasan: Ketersediaan sensor berbeda antarperangkat; UI harus jujur dan menyediakan alternatif.
 
 12. Mengapa ambang sensor dan kalibrasi digunakan bersama?  
    A. Agar sensor tidak perlu diuji.  
@@ -94,44 +94,44 @@
 13. Perangkat yang tersedia hanya mendukung Bluetooth Low Energy. Materi memakai BluetoothClient bawaan. Apa kesimpulan yang benar?  
    A. BluetoothClient otomatis mengubah BLE menjadi SPP.  
    B. Semua Bluetooth pasti kompatibel.  
-   C. Perlu perangkat SPP atau extension BLE yang diverifikasi; jangan mengklaim komponen bawaan mendukung BLE.  
-   D. Menghapus izin Android akan memperbaiki koneksi.  
-   **Kunci: C.** Pembahasan: BluetoothClient bawaan menggunakan Bluetooth Classic SPP; BLE berada di luar cakupan komponen ini.
+   C. Menghapus izin Android akan memperbaiki koneksi.  
+   D. Perlu perangkat SPP atau extension BLE yang diverifikasi; jangan mengklaim komponen bawaan mendukung BLE.  
+   **Kunci: D.** Pembahasan: BluetoothClient bawaan menggunakan Bluetooth Classic SPP; BLE berada di luar cakupan komponen ini.
 
 14. LocationSensor baru saja diaktifkan tetapi koordinat belum tersedia. Apa yang harus dilakukan?  
-   A. Mengisi koordinat dengan angka perkiraan.  
+   A. Menunggu LocationChanged/provider dan menampilkan status belum tersedia.  
    B. Menampilkan alamat rumah dari data lama.  
    C. Menyimpan nilai nol sebagai lokasi valid.  
-   D. Menunggu LocationChanged/provider dan menampilkan status belum tersedia.  
-   **Kunci: D.** Pembahasan: Data lokasi mungkin memerlukan waktu; jangan mengganti data yang belum tersedia dengan tebakan.
+   D. Mengisi koordinat dengan angka perkiraan.  
+   **Kunci: A.** Pembahasan: Data lokasi mungkin memerlukan waktu; jangan mengganti data yang belum tersedia dengan tebakan.
 
 15. Clock tetap aktif setelah pengguna menekan Berhenti. Dampak yang paling mungkin adalah…  
-   A. event berkala tetap berjalan dan melakukan pekerjaan yang tidak diperlukan.  
-   B. aplikasi otomatis menjadi lebih hemat.  
+   A. aplikasi otomatis menjadi lebih hemat.  
+   B. event berkala tetap berjalan dan melakukan pekerjaan yang tidak diperlukan.  
    C. semua data berubah menjadi Dictionary.  
    D. APK terhapus.  
-   **Kunci: A.** Pembahasan: Timer perlu dihentikan ketika fitur berkala tidak lagi dibutuhkan.
+   **Kunci: B.** Pembahasan: Timer perlu dihentikan ketika fitur berkala tidak lagi dibutuhkan.
 
 16. Aplikasi tersedia dalam Bahasa Indonesia dan Inggris. Setelah bahasa diubah, beberapa pesan masih menggunakan bahasa lama. Akar masalah paling mungkin adalah…  
    A. sensor tidak tersedia.  
-   B. prosedur AturBahasa tidak memperbarui seluruh komponen/pesan yang relevan.  
-   C. TinyDB tidak bisa menyimpan angka.  
+   B. TinyDB tidak bisa menyimpan angka.  
+   C. prosedur AturBahasa tidak memperbarui seluruh komponen/pesan yang relevan.  
    D. Bluetooth tidak terhubung.  
-   **Kunci: B.** Pembahasan: Lokalisasi harus mengubah semua teks yang terkait, bukan hanya judul.
+   **Kunci: C.** Pembahasan: Lokalisasi harus mengubah semua teks yang terkait, bukan hanya judul.
 
 17. Mengapa aplikasi tidak boleh membedakan status hanya dengan warna?  
    A. Karena warna tidak pernah terlihat di layar.  
    B. Karena semua pengguna harus memakai tema yang sama.  
-   C. Karena label/teks membantu pengguna memahami status tanpa mengandalkan persepsi warna saja.  
-   D. Karena warna membuat APK gagal dibangun.  
-   **Kunci: C.** Pembahasan: Informasi penting perlu disampaikan dengan label atau bentuk lain selain warna.
+   C. Karena warna membuat APK gagal dibangun.  
+   D. Karena label/teks membantu pengguna memahami status tanpa mengandalkan persepsi warna saja.  
+   **Kunci: D.** Pembahasan: Informasi penting perlu disampaikan dengan label atau bentuk lain selain warna.
 
 18. Pengujian AI2 Companion lulus, tetapi APK hasil build belum pernah dipasang. Apa status yang tepat?  
    A. APK pasti lulus.  
-   B. Rilis sudah selesai.  
+   B. Companion lulus; APK masih belum diuji dan harus diperiksa terpisah.  
    C. Pengujian perangkat tidak diperlukan.  
-   D. Companion lulus; APK masih belum diuji dan harus diperiksa terpisah.  
-   **Kunci: D.** Pembahasan: Lingkungan Companion dan APK terpasang dapat berbeda.
+   D. Rilis sudah selesai.  
+   **Kunci: B.** Pembahasan: Lingkungan Companion dan APK terpasang dapat berbeda.
 
 19. Setelah defect diperbaiki, langkah berikutnya adalah…  
    A. menjalankan ulang test terkait dan regression checklist.  
@@ -142,10 +142,10 @@
 
 20. Capstone memiliki banyak fitur, tetapi tidak ada test matrix atau hasil aktual. Apakah proyek siap diserahkan?  
    A. Ya, karena fitur banyak.  
-   B. Belum; keputusan desain dan fungsi harus dibuktikan melalui pengujian yang dapat diulang.  
-   C. Ya, jika ikon menarik.  
+   B. Ya, jika ikon menarik.  
+   C. Belum; keputusan desain dan fungsi harus dibuktikan melalui pengujian yang dapat diulang.  
    D. Ya, jika semua fitur memakai internet.  
-   **Kunci: B.** Pembahasan: Capstone yang baik dibuktikan oleh kesesuaian solusi, konsistensi, dan bukti uji.
+   **Kunci: C.** Pembahasan: Capstone yang baik dibuktikan oleh kesesuaian solusi, konsistensi, dan bukti uji.
 
 ## Audit kunci
 - A: soal 2, 7, 11, 15, 19 = **5**
