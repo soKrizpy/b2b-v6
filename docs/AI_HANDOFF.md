@@ -845,3 +845,13 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Missing module title fails closed before report persistence. Existing same-origin check, Tutor authentication, meeting ownership, attendee membership, active module, and enrollment checks remain unchanged.
 - Regression tests cover the canonical Scratch Beginner module title, MIT App Inventor Intermediate, missing module metadata, and cross-origin rejection.
 - Scope excludes Auth/security redesign, MPIN, database schema/data operations, secrets, CI/CD, merge, and Production deployment. All code changes are on `preview`; no merge or Production deploy was performed.
+
+## 2026-12-26 — MIT App Inventor Advance authoring handoff
+
+- Advance editorial authoring is complete in the following files: `MIT_APP_INVENTOR_ADVANCE_16_TOPIC_BLUEPRINT.md`, `MIT_APP_INVENTOR_ADVANCE_BLUEPRINT_AUDIT.md`, `MIT_APP_INVENTOR_ADVANCE_BATCH_01_TOPICS_01-04.md` through Batch 04, `MIT_APP_INVENTOR_ADVANCE_FINAL_BOSS_20.md`, `MIT_APP_INVENTOR_ADVANCE_STATIC_AUDIT.md`, and `MIT_APP_INVENTOR_ADVANCE_INTEGRATION_READINESS.md`.
+- Counts: 16 topics, 192 learning nodes, 16 briefs/projects/bonus missions/A-B checks/reflection placements, 80 formal Quiz questions with explanations, and 20 Final Boss questions. Formal Quiz keys 20/20/20/20; Final Boss keys 5/5/5/5.
+- Each batch now includes structured runtime payloads for `formativeCheck` and `quiz`; check options follow the exact existing parser contract (A/B object entries). Reflection uses the shared Student UI, not a new lesson_content field.
+- Read-only source review confirmed Admin module listing/read-only editor, Admin topic preview, Student Workspace, check parser, Formal Quiz server scoring, and Final Boss runtime contracts. No code integration or runtime row creation was performed.
+- Before any import/activation: resolve the contradictory older Beginner/Intermediate runtime-status documentation by read-only verification; obtain a separate explicit operation approval for any database rows, activation, publication, enrollment, assignment, or student release. Never guess IDs.
+- Runtime tests still outstanding: authenticated Admin/Tutor/Student Preview after permitted records exist; all 16 App Inventor Editor/AI2 Companion projects; physical Android tests for Bluetooth, location, sensors, media/file, CloudDB; APK build/install. Mark all **Belum diuji** until evidenced.
+- Work is on `preview` only. No `main` merge or Production deployment. No database/Supabase, Auth/MPIN, secrets, infrastructure, or CI/CD changes.
