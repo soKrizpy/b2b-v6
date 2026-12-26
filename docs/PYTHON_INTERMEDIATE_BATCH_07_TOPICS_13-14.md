@@ -1,6 +1,6 @@
 # Python Intermediate — Materi Lengkap, Batch 07 (Topik 13–14)
 
-**Status:** Draft; audit editorial, struktural, teknis, dan runtime perlu diselesaikan.
+**Status:** Draft; review editorial dan semantik Topik 13–14 lulus. Pemeriksaan teknis/runtime menyeluruh masih terbuka.
 **Sasaran:** SMP kelas 7–9. **Baseline:** Python 3.12+, standard library saja.
 
 ---
@@ -663,4 +663,4 @@ Mengapa method `tambah_anggota()` memeriksa `isinstance(orang, Anggota)`?
 - Kunci Topik 14: B-C-D-A-B.
 - Posisi kunci diselaraskan dengan rotasi global blueprint; jawaban benar tetap pada opsi yang sama setelah label diperbarui.
 - Runtime Python 3.13.5: kedua proyek utama dijalankan dari script lengkap. Topik 13 output valid dan penolakan nama kosong/energi di luar rentang diverifikasi; Topik 14 kondisi tim kosong, penambahan dua object, penolakan input bertipe salah, energi cukup/tidak cukup, dan daftar akhir diverifikasi. Pengujian terbatas pada proyek utama dan skenario tersebut; snippet praktik/bonus belum seluruhnya diuji.
-- Audit editorial, seluruh snippet, seluruh jalur, dan kompatibilitas lintas versi Python masih terbuka.
+- Review editorial dan semantik 10 soal Formal Quiz lulus. Belum semua snippet/jalur input diuji dan kompatibilitas lintas versi Python belum diverifikasi.
