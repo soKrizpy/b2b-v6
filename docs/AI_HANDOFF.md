@@ -937,13 +937,13 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Batch 01 Topik 01–02 ditulis di `docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md`.
 - Progress: 2/16 topik. Setiap topik memiliki 12 nodes, project brief, main project, bonus, Cek A/B, Reflection, dan 5 Formal Quiz.
 - Belum ada interpreter execution; jangan tandai runtime PASS. Lakukan pemeriksaan struktur, editorial, dan eksekusi kode setelah batch materi lengkap.
-- Catatan progres awal Batch 01 telah superseded: seluruh Topik 01–16, Final Boss, dan runtime execution 115 listing kini selesai. Ikuti status dan langkah berikut pada bagian `Python Beginner — authoring and structural audit update` di bawah.
+- Catatan progres awal Batch 01 telah superseded: seluruh Topik 01–16, Final Boss, dan runtime execution 119 listing kini selesai. Ikuti status dan langkah berikut pada bagian `Python Beginner — authoring and structural audit update` di bawah.
 
 
 ### Python Beginner authoring — Batch 02 complete
 
 - Topik 03–04 tersedia di `docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md`.
-- Catatan progres awal Batch 02 telah superseded. Topik 03–04 sudah menjadi bagian dari 16 topik Beginner yang selesai; seluruh 115 listing Python telah dieksekusi pada Python 3.13.5. Rekonsiliasi output dan review editorial akhir masih berjalan.
+- Catatan progres awal Batch 02 telah superseded. Topik 03–04 sudah menjadi bagian dari 16 topik Beginner yang selesai; seluruh 119 listing Python telah dieksekusi pada Python 3.13.5. Rekonsiliasi output dan review editorial akhir masih berjalan.
 
 
 ### Python Beginner authoring — Batch 03 complete
@@ -955,7 +955,7 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 ### Python Beginner authoring — Batch 04 complete
 
 - Topik 09–12 tersedia di `docs/PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md`: while, for/range, break/continue, dan string.
-- Batch 04 mencakup Topik 09–12: while, for/range, break/continue, dan string. Seluruh 16 topik dan Final Boss kini selesai; seluruh 115 listing Python telah dieksekusi pada Python 3.13.5. Rekonsiliasi output menyeluruh dan review editorial akhir masih berjalan; lihat audit terbaru di `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+- Batch 04 mencakup Topik 09–12: while, for/range, break/continue, dan string. Seluruh 16 topik dan Final Boss kini selesai; seluruh 119 listing Python telah dieksekusi pada Python 3.13.5. Rekonsiliasi output menyeluruh dan review editorial akhir masih berjalan; lihat audit terbaru di `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
 - Tetap kurikulum/dokumentasi saja pada `preview`; tidak ada editor/runtime, integrasi, database/Supabase, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deploy, atau merge.
 
 
@@ -964,7 +964,7 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Batch 05 Topik 13–16: `docs/PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md`.
 - Materi inti Beginner lengkap secara editorial awal: 16 topik × 12 nodes, 16 Project Brief, proyek utama, Bonus Mission, Cek A/B, Refleksi, dan 80 Formal Quiz.
 - Capstone menggunakan list, fungsi, kondisi, while, string, dan input teks. Tidak menggunakan package eksternal atau fitur aplikasi khusus Bits2Bytes.
-- Final Boss 20 soal sudah dibuat; distribusi kunci Formal Quiz dan Final Boss sudah lulus audit. Audit struktural 16 topik/192 nodes/80 quiz lulus. Runtime execution pada Python 3.13.5 sudah memvalidasi seluruh 115 listing Python dari lima batch, seluruh 16 proyek utama, 12 kelompok skenario interaktif tambahan, dan 15 listing kode Final Boss. Berikutnya, selesaikan rekonsiliasi output baris demi baris dan review editorial mendalam.
+- Final Boss 20 soal sudah dibuat; distribusi kunci Formal Quiz dan Final Boss sudah lulus audit. Audit struktural 16 topik/192 nodes/80 quiz lulus. Runtime execution pada Python 3.13.5 sudah memvalidasi seluruh 119 listing Python dari lima batch, seluruh 16 proyek utama, 12 kelompok skenario interaktif tambahan, dan 15 listing kode Final Boss. Berikutnya, selesaikan rekonsiliasi output baris demi baris dan review editorial mendalam.
 - Belum ada deploy/merge atau perubahan aplikasi, editor/runtime, integrasi, database, aktivasi/publikasi, enrollment/assignment, atau akses siswa.
 
 
@@ -974,6 +974,6 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Beginner authoring is complete: 16/16 topics in five batch documents; 192 learning nodes; 16 Project Briefs, main projects, optional Bonus Missions, A/B checks, and reflections; 80 Formal Quiz questions.
 - Final Boss is complete: `docs/PYTHON_BEGINNER_FINAL_BOSS_20_QUESTIONS.md`, 20 questions with explanations and A/B/C/D keys balanced 5 each.
 - Structural audit: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`. All topic/node/brief/project/bonus/check/reflection/quiz counts pass. Formal Quiz keys pass A/B/C/D = 20 each after two B-to-D key-position corrections; Final Boss keys pass 5 each.
-- Runtime execution on Python 3.13.5 passed all 115 Python listings across the five batch documents; intentional debugging examples produced expected SyntaxError/NameError. Also passed 16/16 main projects, 12 additional interactive scenario groups, and 15 Final Boss code-listing checks. Runtime execution is PASS; line-by-line output reconciliation and deep editorial review remain outstanding. See `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+- Runtime execution on Python 3.13.5 passed all 119 Python listings across the five batch documents; intentional debugging examples produced expected SyntaxError/NameError. Also passed 16/16 main projects, 12 additional interactive scenario groups, and 15 Final Boss code-listing checks. Runtime execution is PASS; line-by-line output reconciliation and deep editorial review remain outstanding. See `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
 - Do not start Intermediate until Beginner's remaining audit work is closed.
 - Continue documentation-only on `preview`. No Python editor/IDE/terminal/runtime product, sandbox, application source, integration, database/Supabase, Auth/MPIN, secrets, CI/CD, IDs, activation/publication, enrollment/assignment/student release, deployment, or merge.
