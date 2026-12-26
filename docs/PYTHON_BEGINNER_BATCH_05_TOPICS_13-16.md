@@ -1,6 +1,6 @@
 # Python Beginner — Materi Lengkap, Batch 05 (Topik 13–16)
 
-**Status:** Draft authoring; belum final audit dan belum dieksekusi dengan interpreter.  
+**Status:** Authoring selesai; audit struktural lulus; audit runtime menyeluruh masih berlangsung.
 **Sasaran:** Kelas 4–6 SD. **Baseline:** Python 3.12+, standard library saja.
 
 ---
