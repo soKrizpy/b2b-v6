@@ -298,3 +298,12 @@ Batch 08 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md`.
 - Pengujian tidak membuktikan seluruh jalur menu, seluruh variasi data rusak, seluruh snippet praktik/bonus, atau kompatibilitas lintas versi.
 - Authoring materi mencapai 16/16 topik (100%), tetapi modul masih DRAFT sampai audit akhir seluruh topik, 80 Formal Quiz, distribusi kunci A/B/C/D 20 masing-masing, Final Boss 20 soal (5 per huruf), serta audit editorial/teknis/runtime selesai.
 - Tidak ada perubahan aplikasi, editor/runtime, database, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
+
+
+## 21. Python Intermediate — audit struktural dan rotasi kunci (2026-12-26)
+
+- Audit struktur PASS: 16 topik, 192 nodes, 16 Project Brief empat field, 16 proyek utama, 16 Bonus Mission, 16 Cek A/B, 16 Refleksi tiga prompt, 80 Formal Quiz.
+- Rotasi kunci global diselaraskan pada Batch 04, 06, dan 07. Distribusi seluruh 80 Formal Quiz: A=20, B=20, C=20, D=20.
+- Final Boss 20 soal dibuat dengan distribusi kunci A/B/C/D = 5/5/5/5.
+- Lihat `docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md` untuk bukti struktur dan daftar gate tersisa.
+- Status modul tetap DRAFT: audit editorial, review semantik kunci/distraktor, pemeriksaan seluruh snippet/output, dan runtime tests yang belum tercatat masih terbuka.
