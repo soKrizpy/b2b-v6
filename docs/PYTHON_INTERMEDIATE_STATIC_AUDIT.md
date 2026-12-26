@@ -298,3 +298,8 @@ Pengguna melaporkan telah memasang Python 3.12.7 dan berhasil menjalankan skrip 
 **Yang belum dibuktikan:** eksekusi runtime seluruh 128 blok dan skenario proyek utama pada Python 3.12.7. Runtime 128/128 sebelumnya terbukti pada Python 3.13.5; hasil itu tidak boleh dilabeli sebagai runtime Python 3.12.
 
 **Status modul:** tetap DRAFT. Gate runtime Python 3.12.7 harus ditutup sebelum Intermediate dinyatakan FINAL. Tidak ada perubahan CI/CD, deployment, database, atau aplikasi.
+
+
+## Penutupan checkpoint — 2026-12-26
+
+Koreksi status environment: pengguna telah memasang Python 3.12.7 dan melaporkan pemeriksaan sintaks melalui `compile()` berhasil. Pernyataan sebelumnya bahwa Python 3.12 belum terpasang hanya menggambarkan environment pengujian asisten, bukan komputer pengguna. Tidak ada permintaan untuk melanjutkan uji runtime Python 3.12.7; pekerjaan tambahan tersebut dihentikan. Karena itu, status Intermediate tetap **DRAFT / materi selesai, verifikasi runtime Python 3.12.7 belum dikonfirmasi**. Jangan menganggapnya FINAL secara teknis. Tidak ada perubahan aplikasi, database, CI/CD, deployment, atau branch utama.
