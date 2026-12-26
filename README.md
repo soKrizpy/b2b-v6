@@ -727,7 +727,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - **Blueprint:** [Python Intermediate 16 Topic Blueprint](docs/PYTHON_INTERMEDIATE_16_TOPIC_BLUEPRINT.md) — 16 topik dari algoritma/pemecahan masalah, struktur data, fungsi dan modul, exception, file teks, JSON/CSV, OOP dasar, testing/refactoring, hingga capstone.
 - **Batch 01:** [Topik 01–02](docs/PYTHON_INTERMEDIATE_BATCH_01_TOPICS_01-02.md) — Merancang Algoritma dan Memecah Masalah; Mengolah Teks dan Membuat Format Dinamis.
 - **Batch 02:** [Topik 03–04](docs/PYTHON_INTERMEDIATE_BATCH_02_TOPICS_03-04.md) — Tuple: Data Berurutan yang Tetap; Set: Mengelola Data Unik.
-- Status saat ini: blueprint selesai dan empat topik pertama ditulis sebagai draft (4/16). Batch 01 dan 02 telah menjalani pemeriksaan struktur; Batch 02 juga menjalani eksekusi proyek utama pada Python 3.13.5. Audit editorial/runtime menyeluruh modul Intermediate masih berjalan.
+- Status authoring: 16/16 topik selesai ditulis. Review editorial dan semantik seluruh 16 topik, 80 Formal Quiz, serta Final Boss 20 soal telah lulus. Pemeriksaan sintaks AST pada 128 blok Python lulus 128/128 di Python 3.13.5. Skenario runtime terpilih pada 16 proyek utama telah dijalankan; eksekusi semua snippet Praktik/Bonus dan verifikasi runtime Python 3.12 masih terbuka.
 - Baseline Python 3.12+, standard library saja. Kode tetap teks Python biasa, bukan blok Scratch. Tidak ada editor/runtime produk, integrasi, database, module/topic IDs, aktivasi/publikasi, enrollment/assignment, akses siswa, deployment, atau merge.
 - Python Advance (SMA) tetap menunggu Python Intermediate selesai.
 
@@ -801,3 +801,14 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 
 - Tambahan runtime audit pada Python 3.13.5: delapan proyek utama Batch 01–04 dijalankan ulang dan semuanya exit code 0 dengan output utama sesuai contoh. Proyek modular Topik 08 juga diuji dengan menjalankan `main.py`, menjalankan helper langsung, dan mengimpor helper tanpa menjalankan demo saat import.
 - Struktur dan distribusi asesmen diverifikasi ulang setelah koreksi: 16 topik/192 nodes/16 brief/16 proyek/16 bonus/16 cek A-B/16 refleksi/80 quiz; distribusi Formal Quiz A/B/C/D = 20/20/20/20. Final Boss memiliki 20 soal dan distribusi 5/5/5/5.
+
+
+### Python Intermediate — status audit terbaru (2026-12-26)
+
+- Authoring 16/16 topik selesai; struktur 192 learning nodes, 16 Project Brief empat field, 16 proyek utama, 16 Bonus Mission, 16 Cek Pemahaman A/B, 16 Refleksi, 80 Formal Quiz, dan Final Boss 20 soal telah diverifikasi.
+- Review editorial/semantik 16 topik, 80 kunci Formal Quiz, dan 20 soal Final Boss lulus. Distribusi kunci Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5.
+- Pemeriksaan sintaks AST seluruh 128 blok kode Python: 128/128 lulus pada Python 3.13.5.
+- Skenario runtime terpilih pada 16 proyek utama lulus. Belum diklaim bahwa seluruh potongan Praktik/Bonus dan seluruh jalur input sudah dijalankan.
+- Baseline dokumen Python 3.12+; interpreter 3.12 belum tersedia untuk verifikasi langsung. Kompatibilitas lintas versi tetap terbuka.
+- Status: **DRAFT, belum FINAL**. Python Advance (SMA) tetap menunggu Intermediate FINAL. Lihat [audit teknis](docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md).
+- Hanya kurikulum/materi/dokumentasi di branch preview; tidak ada editor/runtime aplikasi, backend, database, IDs, aktivasi/publikasi, deployment, atau merge.
