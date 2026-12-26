@@ -179,8 +179,8 @@ Status tahap ini: **PASS untuk review editorial dan semantik Topik 13–16 serta
 - [x] Review semantik seluruh 80 kunci Formal Quiz dan penjelasannya; seluruh kunci cocok dengan opsi yang benar dan rotasi global.
 - [x] Pemeriksaan manual contoh kode, label source/output, dan konsistensi output pada seluruh batch. Eksekusi runtime untuk setiap snippet tetap belum dilakukan.
 - [x] Jalankan skenario runtime terpilih pada seluruh 16 proyek utama, termasuk kasus batas/negatif yang relevan untuk setiap proyek.
-- [ ] Jalankan dan validasi seluruh snippet praktik serta Bonus Mission dalam konteks topik yang benar; pemeriksaan sintaks 128/128 sudah lulus, tetapi runtime setiap snippet belum ditutup.
-- [ ] Verifikasi kompatibilitas pada seluruh versi Python yang didukung; saat ini bukti runtime langsung menggunakan Python 3.13.5.
+- [x] Eksekusi seluruh 128 blok Python pada delapan batch telah dilakukan pada Python 3.13.5; snippet yang bergantung pada node sebelumnya dijalankan dalam rangkaian konteks yang sesuai. Perbandingan otomatis karakter-per-karakter terhadap seluruh blok Output belum dilakukan.
+- [ ] Verifikasi kompatibilitas lintas versi. Runtime langsung hanya tersedia pada Python 3.13.5; Python 3.12/3.14/PyPy tidak tersedia di environment.
 - [x] Review editorial Final Boss dan kesesuaian cakupan dengan seluruh materi.
 - [x] Perbarui README, AI_HANDOFF, blueprint, dan audit standar dengan status QA terbaru; penetapan FINAL tetap menunggu gate runtime dan kompatibilitas.
 
@@ -209,11 +209,36 @@ Catatan pengujian:
 - Topik 03 dan 04 menjalankan tuple, unpacking, set unik, operasi himpunan, dan dua contoh program utama.
 - Topik 05 dan 06 menjalankan akses/perubahan dictionary, nested dictionary, pencarian dan pembaruan record, serta contoh papan skor.
 - Hasil di atas membuktikan eksekusi tanpa exception untuk 51 blok tersebut. Perbandingan otomatis karakter-per-karakter terhadap semua blok Output belum dilakukan.
-- **Sisa runtime:** 77 dari 128 blok Python masih perlu dieksekusi dalam konteksnya, terutama Batch 04–08. Jalur input/file tambahan tetap perlu diuji sesuai kebutuhan topik.
+- **Eksekusi runtime:** 128/128 blok Python pada Batch 01–08 sudah dijalankan atau dijalankan sebagai rangkaian konteks pada Python 3.13.5 tanpa exception. Pemeriksaan kesesuaian output dengan seluruh blok Output secara otomatis belum dilakukan; beberapa jalur input/file tambahan masih perlu penguatan.
 
 ## 14. Ketersediaan interpreter lintas versi
 
 - Runtime aktif: Python 3.13.5.
 - Pemeriksaan environment menunjukkan executable Python 3.12, 3.14, dan PyPy tidak tersedia.
 - Tidak ada klaim kompatibilitas runtime langsung pada Python 3.12. Baseline materi tetap Python 3.12+; verifikasi versi tambahan belum dapat ditutup di environment ini.
+
+
+
+## 15. Runtime audit seluruh batch — status 2026-12-26
+
+Seluruh 128 fenced Python code blocks dari delapan dokumen batch telah dieksekusi pada Python 3.13.5. Hasil per batch:
+
+| Batch | Topik | Blok | Hasil eksekusi |
+|---|---|---:|---|
+| 01 | 01–02 | 12 | 12/12 tanpa exception |
+| 02 | 03–04 | 17 | 17/17 tanpa exception |
+| 03 | 05–06 | 22 | 22/22 tanpa exception |
+| 04 | 07–08 | 21 | 21/21 tanpa exception |
+| 05 | 09–10 | 16 | 16/16 tanpa exception |
+| 06 | 11–12 | 12 | 12/12 tanpa exception |
+| 07 | 13–14 | 12 | 12/12 tanpa exception |
+| 08 | 15–16 | 16 | 16/16 tanpa exception, termasuk snippet kontekstual yang dijalankan berurutan |
+| **Total** | **01–16** | **128** | **128/128** |
+
+Batas interpretasi hasil:
+- Uji ini mencatat keberhasilan eksekusi dan ketiadaan exception untuk blok kode. Beberapa potongan yang merupakan lanjutan dari definisi atau data pada node sebelumnya dijalankan bersama konteks yang diperlukan.
+- Proyek file I/O dijalankan di direktori sementara yang terisolasi; file JSON/CSV dan arsip teks tidak menyentuh data pengguna.
+- Hasil belum merupakan perbandingan otomatis karakter-per-karakter terhadap setiap blok Output yang tertulis di materi. Pemeriksaan output perlu tetap dilihat bersama contoh dan tabel uji topik.
+- Jalur runtime terpilih untuk seluruh 16 proyek utama juga telah diuji sebelumnya. Eksekusi 128 blok bukan pengganti pengujian input-edge tambahan pada seluruh proyek interaktif.
+- Versi runtime yang terbukti hanya Python 3.13.5. Python 3.12+ masih baseline yang dituju; interpreter Python 3.12 belum tersedia untuk uji langsung.
 
