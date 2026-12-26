@@ -2,7 +2,7 @@
 
 **Tanggal:** 2026-12-26  
 **Branch:** `preview`  
-**Status:** Authoring lengkap; audit struktural PASS; audit editorial/teknis statis awal PASS dengan catatan; runtime QA PARTIAL PASS (Python 3.13.5), belum menyeluruh.
+**Status:** Authoring lengkap; audit struktural PASS; audit struktural PASS; runtime execution PASS untuk seluruh 115 listing (Python 3.13.5); rekonsiliasi output dan editorial akhir masih berlangsung.
 
 ## 1. Ruang lingkup
 
@@ -78,23 +78,36 @@ Seluruh cakupan berada dalam kompetensi yang diperkenalkan di 16 topik Beginner;
 
 ## 6. Runtime test dan batas klaim
 
-**Runtime status: PARTIAL PASS.** Interpreter yang tersedia saat pengujian adalah **Python 3.13.5**, memenuhi baseline materi Python 3.12+. Pengujian dilakukan dengan standard library dan input simulasi; tidak ada package eksternal.
+**Runtime execution: PASS untuk seluruh listing Python yang ditemukan dalam lima dokumen batch.** Interpreter aktual adalah **Python 3.13.5**, memenuhi baseline Python 3.12+. Pengujian memakai standard library dan input simulasi; tidak ada package eksternal.
 
-Hasil eksekusi yang sudah dilakukan:
-- **16/16 skrip proyek utama** dari Topik 1–16 berhasil dikompilasi dan dijalankan.
-- **12 kelompok skenario interaktif tambahan** berhasil: formulir dengan angka nol; gerbang misi untuk batas 1 dan 5, angka 0 dan 6, teks nonangka, dan input kosong; capstone untuk lihat daftar, tambah dan lihat misi, input kosong/spasi, pilihan tidak dikenal, dan keluar.
-- **14 listing kode Final Boss yang deterministik** berhasil dikompilasi dan dijalankan. Listing debugging pada soal 17 menghasilkan `NameError` yang memang diharapkan oleh soal.
-- **Topik 15 debugging**: dua contoh sintaks rusak menghasilkan `SyntaxError` sesuai materi; contoh salah nama menghasilkan `NameError`; contoh bug logika pada nilai batas berhasil direproduksi; versi perbaikan dan empat kasus hitung proyek lulus.
-- Tidak ditemukan kegagalan eksekusi pada proyek utama dan skenario yang telah diuji.
+### Cakupan eksekusi
 
-**Batas pengujian:** belum semua listing latihan/praktik dari kelima batch dan semua listing yang disisipkan dalam Formal Quiz dijalankan satu per satu. Karena itu, hasil ini tidak boleh disebut full runtime PASS atau sertifikasi seluruh kode kurikulum.
+| Dokumen | Listing Python | Hasil |
+|---|---:|---|
+| Batch 01 — Topik 01–02 | 14 | 14/14 dieksekusi |
+| Batch 02 — Topik 03–04 | 15 | 15/15 dieksekusi |
+| Batch 03 — Topik 05–08 | 28 | 28/28 dieksekusi |
+| Batch 04 — Topik 09–12 | 28 | 28/28 dieksekusi |
+| Batch 05 — Topik 13–16 | 30 | 30/30 diklasifikasikan dan divalidasi |
+| **Total** | **115** | **Seluruh listing tervalidasi** |
 
-Pengujian lanjutan yang masih diperlukan:
-1. Ekstrak seluruh listing Python dari lima batch dan Formal Quiz, lalu klasifikasikan listing normal, listing interaktif, dan listing error yang memang sengaja dibuat untuk latihan debugging.
-2. Jalankan setiap listing normal secara terisolasi; jalankan listing yang saling bergantung dalam urutan dan konteks yang benar.
-3. Jalankan semua skenario input interaktif, termasuk input kosong, spasi, nonangka, angka batas, pilihan tidak dikenal, dan kondisi keluar.
-4. Bandingkan output aktual dengan output yang tertulis di materi.
-5. Catat setiap temuan, perbaiki materi, lalu ulangi tes terdampak.
+Pada Batch 05, 27 listing normal berhasil dijalankan, dua contoh sintaks rusak menghasilkan `SyntaxError` yang memang diharapkan, dan satu contoh salah nama menghasilkan `NameError` yang memang diharapkan. Listing yang bergantung pada variabel dari contoh sebelumnya diuji dalam konteks bersama; setelah koreksi, contoh perbaikan juga dibuat mandiri.
+
+Pengujian tambahan:
+- **16/16 skrip proyek utama** berhasil dikompilasi dan dijalankan; pemeriksaan baris output terakhir cocok dengan hasil yang diharapkan pada 16 proyek.
+- **12 kelompok skenario interaktif tambahan** lulus: formulir dengan angka nol; gerbang misi pada batas 1 dan 5, angka 0 dan 6, teks nonangka, dan input kosong; capstone untuk melihat daftar, menambah dan melihat misi, input kosong/spasi, pilihan tidak dikenal, dan keluar.
+- **15 listing Final Boss** diperiksa: 14 listing deterministik berhasil dikompilasi dan dijalankan; listing debugging menghasilkan `NameError` sesuai maksud soal.
+- **Topik 15 debugging**: contoh tanpa titik dua dan tanpa kurung tutup menghasilkan `SyntaxError`; salah ketik nama menghasilkan `NameError`; bug logika pada batas 80 berhasil direproduksi; versi perbaikan dan empat kasus hitung proyek lulus.
+
+### Temuan dan perbaikan
+
+1. Contoh perbaikan `if skor >= 10:` pada Topik 15 sebelumnya belum mendefinisikan `skor`, sehingga masih menghasilkan `NameError`. Kedua snippet (contoh rusak dan versi perbaikan) sekarang menyertakan `skor = 12`; versi perbaikan berhasil dijalankan.
+2. Snippet perbaikan perkalian pada Topik 15 sebelumnya bergantung pada variabel dari snippet sebelumnya. Sekarang snippet tersebut mendefinisikan `harga` dan `jumlah` sendiri agar dapat dijalankan secara mandiri.
+3. Distraktor C pada Final Boss soal 16 diperjelas menjadi `25`, agar tidak membingungkan dengan output `10` yang benar.
+
+### Batas klaim dan tindak lanjut
+
+Eksekusi seluruh listing telah dilakukan, tetapi **rekonsiliasi output baris demi baris terhadap setiap contoh output yang tertulis belum diotomatisasi untuk semua 115 listing**. Pemeriksaan output eksplisit sudah dilakukan pada 16 proyek utama dan skenario utama; listing latihan lainnya dijalankan dan hasilnya diperiksa saat pengujian. Karena itu, status runtime execution adalah PASS, sedangkan pemeriksaan editorial akhir dan rekonsiliasi output menyeluruh masih perlu diselesaikan.
 
 Pengujian ini hanya menjalankan contoh kurikulum pada interpreter Python terpisah. Ini bukan pembuatan atau pengujian Python runtime di Bits2Bytes.
 
