@@ -1,6 +1,6 @@
 # Python Beginner — Blueprint 16 Topik
 
-**Status:** Blueprint disetujui; authoring 16 topik telah selesai di lima dokumen batch. Audit editorial akhir masih berlangsung; lihat `PYTHON_BEGINNER_STATIC_AUDIT.md`.  
+**Status:** Python Beginner FINAL untuk kurikulum dan dokumentasi; 16 topik, asesmen, Capstone, dan audit editorial/struktural telah ditutup. Lihat `PYTHON_BEGINNER_STATIC_AUDIT.md`. Intermediate belum diauthor.  
 **Tanggal:** 2026-12-26  
 **Sasaran:** Kelas 4–6 SD.  
 **Prasyarat:** Mampu membaca instruksi sederhana, menggunakan keyboard, dan melakukan operasi hitung dasar. Tidak perlu pengalaman pemrograman.  
@@ -144,4 +144,4 @@ Blueprint ini tidak membuat atau mengubah:
 - Database/Supabase, Auth/MPIN, module/topic IDs, seed, migration, enrollment, assignment, publication, atau student access.
 - CI/CD, Vercel, infrastruktur, deployment, atau merge.
 
-**Status saat blueprint pertama diselesaikan (historis, sudah disupersede):** struktur 16 topik dan peta kompetensi telah dirancang, sedangkan materi dan pengujian belum dibuat. Status terkini: authoring Beginner 16/16 topik dan Final Boss telah selesai; struktur, distribusi kunci, eksekusi listing, serta review editorial putaran pertama telah diperiksa. Audit penutupan masih berlangsung; lihat `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`. Intermediate belum dimulai.
+**Status saat blueprint pertama diselesaikan (historis, sudah disupersede):** struktur 16 topik dan peta kompetensi telah dirancang, sedangkan materi dan pengujian belum dibuat. Status terkini: Python Beginner 16/16 topik dan Final Boss telah selesai, seluruh 100 soal telah ditinjau, Capstone telah diperiksa, dan validasi struktural/runtime lulus. Python Beginner FINAL; tahap berikutnya Python Intermediate. Lihat `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
