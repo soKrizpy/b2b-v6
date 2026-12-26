@@ -144,4 +144,4 @@ Blueprint ini tidak membuat atau mengubah:
 - Database/Supabase, Auth/MPIN, module/topic IDs, seed, migration, enrollment, assignment, publication, atau student access.
 - CI/CD, Vercel, infrastruktur, deployment, atau merge.
 
-**Status setelah blueprint:** struktur 16 topik dan peta kompetensi telah dirancang. Materi lengkap, proyek, 80 quiz, Final Boss, dan pengujian kode belum dibuat. Tahap berikutnya adalah authoring Python Beginner secara penuh, topik demi topik, lalu audit editorial, struktural, teknis, dan runtime kode.
+**Status saat blueprint pertama diselesaikan (historis, sudah disupersede):** struktur 16 topik dan peta kompetensi telah dirancang, sedangkan materi dan pengujian belum dibuat. Status terkini: authoring Beginner 16/16 topik dan Final Boss telah selesai; struktur, distribusi kunci, eksekusi listing, serta review editorial putaran pertama telah diperiksa. Audit penutupan masih berlangsung; lihat `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`. Intermediate belum dimulai.
