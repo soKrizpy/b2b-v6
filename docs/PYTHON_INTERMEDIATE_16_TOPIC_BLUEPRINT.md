@@ -108,4 +108,4 @@ Python tetap bahasa pemrograman berbasis teks, bukan Scratch blocks.
 
 Pekerjaan ini hanya kurikulum, materi, contoh kode, proyek, asesmen, audit, dan dokumentasi. Tidak termasuk editor/IDE/terminal produk, Python runtime/interpreter aplikasi, sandbox, layanan eksekusi kode, source aplikasi, integrasi fitur, database/Supabase, schema/migration/seed, module/topic IDs, enrollment, assignment, progress, assessment runtime writes, Auth/MPIN, secrets/environment, CI/CD, Vercel, infrastruktur, deployment, merge, atau student release.
 
-Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tahap aktif berikutnya; Python Advance menunggu Intermediate selesai.
+Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tahap aktif berikutnya; Batch 01 dan Batch 02 (Topik 01–04) telah ditulis sebagai draft. Python Advance menunggu Intermediate selesai.
