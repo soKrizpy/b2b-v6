@@ -679,3 +679,16 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - **Authoring 16/16 topik (100%) selesai.** Setiap topik ditulis dengan 12 learning nodes, Project Brief empat field, proyek utama, Bonus Mission, Cek Pemahaman A/B, Refleksi, dan 5 Formal Quiz.
 - Tahap berikutnya: susun Final Boss 20 soal, lalu audit keseluruhan 16 topik, 80 Formal Quiz, distribusi kunci, mutu editorial, payload, akurasi kode/output, privasi, dan eksekusi interpreter. Status runtime tetap **Belum diuji**.
 - Tidak ada editor/runtime, integrasi, database, aktivasi, deploy, atau merge.
+
+
+
+### Python curricula — editorial status (2026-12-26)
+
+- Owner-approved learner bands: Python Beginner kelas 4–6 SD, Intermediate kelas 7–9 SMP, Advance SMA.
+- **Python Beginner authoring complete:** 16/16 topics, 192/192 learning nodes, 16 four-field Project Briefs, 16 main projects, 16 optional Bonus Missions, 16 Cek Pemahaman A/B, and 16 post-check Reflections.
+- **Formal Quiz:** 80/80 questions; four options and explanations; answer keys A/B/C/D = 20/20/20/20.
+- **Final Boss:** 20/20 questions; four options and explanations; answer keys A/B/C/D = 5/5/5/5.
+- **Static structural/editorial audit:** see [Python Beginner Static Audit](docs/PYTHON_BEGINNER_STATIC_AUDIT.md). All required counts and key distributions pass. Runtime execution of the curriculum code has not yet been completed.
+- Source documents: [Blueprint](docs/PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md), [Batch 01](docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md), [Batch 02](docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md), [Batch 03](docs/PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md), [Batch 04](docs/PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md), [Batch 05](docs/PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md), and [Final Boss](docs/PYTHON_BEGINNER_FINAL_BOSS_20_QUESTIONS.md).
+- **Next quality gate:** deep editorial review and actual Python 3.12+ execution of code listings and interactive test cases. Do not start Intermediate until Beginner's outstanding audit work is closed.
+- Scope remains curriculum documentation only. No Python editor/runtime, app integration, database/Supabase, activation/publication, enrollment/assignment/student release, deployment, or merge is included.
