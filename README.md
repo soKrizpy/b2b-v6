@@ -633,7 +633,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 
 ### Python Beginner / Intermediate / Advance — persiapan editorial
 
-- Pemilik menginstruksikan tiga kurikulum Python terpisah pada 2026-12-26. Audit standar selesai; Python Beginner FINAL secara editorial dan struktural; blueprint Intermediate dan authoring Batch 01 Topik 01–02 telah dimulai; Advance belum dimulai.
+- Pemilik menginstruksikan tiga kurikulum Python terpisah pada 2026-12-26. Audit standar selesai; Python Beginner FINAL; Python Intermediate berstatus DRAFT dengan materi dan audit statis selesai; Python Advance blueprint tersedia dan Batch 01 Topik 01–02 mulai ditulis.
 - Pekerjaan ini khusus kurikulum dan materi: tidak membangun atau mengubah editor, IDE, terminal produk, interpreter/runtime aplikasi, sandbox, code execution, integrasi, database, aktivasi, atau deployment.
 - Ketiga kurikulum akan memakai pola 16 topik, 12 learning nodes/topik, Project Brief empat field, proyek utama, bonus opsional, Cek Pemahaman A/B, Refleksi setelah Cek, 5 Formal Quiz/topik, dan Final Boss 20 soal.
 - Lihat [Audit Standar Kurikulum Python](docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md) dan [Audit Python Beginner](docs/PYTHON_BEGINNER_STATIC_AUDIT.md). Status: **Python Beginner FINAL secara editorial dan struktural**. Seluruh 16 topik, 192 learning nodes, 80 Formal Quiz, dan 20 Final Boss telah ditinjau; lihat audit final. Tidak ada module ID/runtime records atau akses siswa yang dibuat.
@@ -862,3 +862,11 @@ Pengguna melaporkan pemeriksaan sintaks kode Batch 01–08 berhasil dijalankan p
 ### Penutupan checkpoint Python Intermediate — 2026-12-26
 
 Pengguna melaporkan pemeriksaan sintaks berhasil pada Python 3.12.7. Uji runtime Python 3.12.7 tidak dilanjutkan. Status Intermediate tetap **DRAFT** (materi dan audit statis selesai; verifikasi runtime Python 3.12.7 belum dikonfirmasi). Runtime 128 blok pada Python 3.13.5 tidak boleh dianggap sebagai bukti runtime Python 3.12.7.
+
+
+### Python Advance — blueprint dan authoring dimulai
+
+- Sasaran: SMA. Blueprint 16 topik: [Python Advance 16-Topic Blueprint](docs/PYTHON_ADVANCE_16_TOPIC_BLUEPRINT.md).
+- [Batch 01 — Topik 01–02](docs/PYTHON_ADVANCE_BATCH_01_TOPICS_01-02.md) memuat 24 learning nodes, dua proyek utama, Bonus Mission, Cek Pemahaman, refleksi, dan 10 Formal Quiz.
+- Progress authoring: 2/16 topik (24/192 learning nodes). Final Boss dan audit runtime belum dilakukan. Lihat [Python Advance Static Audit](docs/PYTHON_ADVANCE_STATIC_AUDIT.md).
+- Tetap kurikulum/dokumentasi saja pada `preview`; tidak ada module/topic ID, runtime records, aplikasi, database, integrasi, CI/CD, deployment, atau merge.
