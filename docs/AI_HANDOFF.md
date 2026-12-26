@@ -1108,3 +1108,15 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 
 - Verifikasi tambahan Python 3.13.5: delapan proyek utama Batch 01–04 dijalankan ulang; semua exit code 0 dan output utama cocok dengan contoh. Topik 08 modular diuji dengan menjalankan main, helper, dan import-only (demo tidak berjalan saat import).
 - Pemeriksaan ulang struktur dan kunci: 16 topik, 192 nodes, 16 brief, 16 proyek, 16 bonus, 16 Cek A/B, 16 Refleksi, 80 quiz; distribusi quiz A/B/C/D = 20/20/20/20. Final Boss 20 soal dengan distribusi 5/5/5/5.
+
+
+### Handoff terbaru — Python Intermediate (2026-12-26)
+
+- Seluruh 16 topik telah ditulis. Review editorial dan semantik untuk 16 topik, 80 Formal Quiz, dan Final Boss 20 soal telah lulus.
+- Struktur lulus: 192 nodes; 16 Project Brief empat field; 16 proyek utama; 16 Bonus Mission; 16 Cek Pemahaman A/B; 16 Refleksi tiga prompt; 80 Formal Quiz; Final Boss 20 soal.
+- Distribusi kunci: Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Seluruh 80 soal Formal Quiz memiliki penjelasan.
+- Pemeriksaan sintaks AST seluruh 128 fenced Python blocks lulus 128/128 pada Python 3.13.5.
+- Skenario runtime terpilih pada semua 16 proyek utama telah dijalankan. Jangan mengklaim seluruh snippet Praktik/Bonus atau semua jalur input sudah runtime-tested.
+- Masih terbuka: eksekusi snippet Praktik/Bonus dalam konteks topik yang benar, tambahan jalur input/file yang belum tercakup, dan verifikasi runtime Python 3.12 (baseline blueprint 3.12+; interpreter 3.12 belum tersedia).
+- Status tetap **DRAFT, belum FINAL**. Tutup semua gate di docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md sebelum mulai Python Advance.
+- Scope hanya kurikulum/materi/dokumentasi pada preview; jangan menyentuh editor/runtime aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
