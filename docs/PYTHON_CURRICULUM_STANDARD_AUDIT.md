@@ -201,3 +201,17 @@ Python Beginner has been closed as FINAL for curriculum and documentation. The n
 - Planned progression includes tuples, sets, dictionaries, nested structures, advanced functions, modules, exceptions, text files, JSON, CSV, OOP basics, testing, and an integrated local-data capstone.
 - Intermediate remains in draft authoring. Editorial, structural, technical, and runtime audits are pending; do not mark the new batch final or runtime-tested until evidence is recorded.
 - No module/topic IDs, database records, activation, publication, enrollment, assignment, student release, deployment, or merge.
+
+
+## 14. Python Intermediate Batch 02 — initial structural and runtime check (2026-12-26)
+
+Batch 02 has been authored in `docs/PYTHON_INTERMEDIATE_BATCH_02_TOPICS_03-04.md`.
+
+- Topic 03: Tuple — tuple creation, indexing, unpacking, single-item tuple, immutable sequence choice.
+- Topic 04: Set — uniqueness, membership, add/discard, union/intersection/difference, and sorted display.
+- Structural result: 2/2 topics; 24/24 learning nodes; 2/2 Project Briefs with exactly four fields; 2/2 main projects; 2/2 Bonus Missions; 2/2 A/B comprehension checks; 2/2 reflections; 10/10 Formal Quiz questions.
+- Quiz key positions: Topic 03 C-D-A-B-C; Topic 04 D-A-B-C-D. This follows the four-topic rotation in the Intermediate blueprint.
+- Both complete main project scripts were executed successfully with Python 3.13.5. Representative tuple and set operations were also asserted successfully.
+- Runtime scope is limited to the two main projects and listed representative operations. This does not establish that every example, every learner exercise, or every possible input path has been executed.
+- Editorial review and broader static/runtime QA for the whole Intermediate module remain pending. Batch 02 remains draft, not final.
+- No application/runtime integration, database, IDs, activation, publication, student access, deployment, or merge was performed.
