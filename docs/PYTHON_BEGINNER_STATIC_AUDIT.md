@@ -76,6 +76,18 @@ Seluruh cakupan berada dalam kompetensi yang diperkenalkan di 16 topik Beginner;
 | Sintaks dan eksekusi listing | PASS | 119 listing Python di lima batch telah dieksekusi atau diperiksa sesuai perilaku yang diharapkan; empat code fence Batch 05 diperbaiki dan diuji. Rekonsiliasi output tercetak per baris masih berlangsung. |
 | Versi Python aktual | PASS | Python 3.13.5, memenuhi baseline Python 3.12+. |
 
+### Hasil review editorial lanjutan
+
+- **Cek Pemahaman:** 16/16 topik memiliki tepat dua opsi A/B, satu kunci jawaban, serta feedback benar dan salah.
+- **Formal Quiz:** 80/80 soal memiliki empat opsi (320 opsi total), kunci, dan penjelasan. Distribusi kunci A/B/C/D tetap 20/20/20/20. Pemeriksaan stem menemukan satu stem generik yang dipakai dua kali; kedua pertanyaan sudah diperjelas berdasarkan konteks kodenya.
+- **Final Boss:** 20/20 soal memiliki empat opsi, satu kunci, dan penjelasan; distribusi kunci 5/5/5/5.
+- **Duplikasi dan petunjuk panjang opsi:** tidak ada lagi stem Formal Quiz yang identik setelah perbaikan. Jawaban benar tidak selalu menjadi opsi terpanjang (47/80 Formal Quiz dan 11/20 Final Boss berada pada panjang maksimum, termasuk seri).
+- **Code fence:** pemindaian lima batch menemukan 119 pembuka blok Python dan tidak ada pembuka fence yang malformed setelah empat perbaikan pada Topik 13 Batch 05.
+- **Kejelasan konsep:** contoh `or` di Topik 06 kini menggabungkan dua variabel jalur yang eksplisit; distraktor Cek Pemahaman Topik 15 diganti dari “kesalahan warna” menjadi `SyntaxError` agar menguji pembedaan jenis kesalahan.
+- **Bahasa dan privasi:** konteks proyek memakai data fiktif/aktivitas umum. Topik input secara eksplisit melarang data pribadi; tidak ditemukan permintaan password, token, API key, atau identitas anak.
+- **Output:** contoh utama dan skenario penting telah ditinjau; empat snippet list yang sebelumnya tersembunyi akibat fence salah sudah dijalankan dan cocok dengan hasil. Rekonsiliasi output untuk setiap contoh kecil masih perlu dituntaskan satu per satu.
+
+
 ## 6. Runtime test dan batas klaim
 
 **Runtime execution: PASS untuk seluruh listing Python yang ditemukan dalam lima dokumen batch.** Interpreter aktual adalah **Python 3.13.5**, memenuhi baseline Python 3.12+. Pengujian memakai standard library dan input simulasi; tidak ada package eksternal.
