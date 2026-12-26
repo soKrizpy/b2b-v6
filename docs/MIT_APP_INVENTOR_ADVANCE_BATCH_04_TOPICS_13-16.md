@@ -62,17 +62,17 @@
 1. Mengapa Clock perlu dikendalikan?  
    A. Agar aplikasi selalu online.  
    B. Karena Clock menghapus data.  
-   C. Agar semua Screen menjadi satu; tanpa memeriksa format data.
+   C. Agar semua Screen menjadi satu.
    D. Agar event berkala hanya berjalan ketika dibutuhkan.  
    **Kunci: D.** Pembahasan: Timer yang aktif tanpa kebutuhan menambah pekerjaan dan dapat mengganggu respons aplikasi.
 2. Jika satu item berubah, pilihan efisien adalah…  
-   A. memuat ulang semua data tanpa alasan; tanpa memeriksa format data.
+   A. memuat ulang semua data tanpa alasan.
    B. menutup aplikasi.  
    C. memperbarui bagian yang terdampak jika memungkinkan.  
    D. menghapus seluruh TinyDB.  
    **Kunci: C.** Pembahasan: Pembaruan terarah mengurangi pekerjaan yang tidak perlu.
 3. Apa risiko dua timer menjalankan pekerjaan yang sama?  
-   A. Tidak ada risiko apa pun; meskipun aturan aplikasi belum mengizinkan tindakan itu.
+   A. Tidak ada risiko apa pun.
    B. Semua event berhenti.  
    C. Ukuran layar berubah.  
    D. Pekerjaan berulang dapat terjadi dua kali dan membuat UI tidak stabil.  
@@ -86,7 +86,7 @@
 5. Kapan timer sebaiknya dinonaktifkan?  
    A. Hanya saat baterai 100%.  
    B. Saat aplikasi tidak lagi membutuhkan pekerjaan berkala.  
-   C. Setiap kali Label berubah; tanpa memeriksa data, izin, dan hasil proses.
+   C. Setiap kali Label berubah.
    D. Tidak pernah.  
    **Kunci: B.** Pembahasan: Siklus hidup timer harus mengikuti kebutuhan fitur dan status aplikasi.
 
@@ -101,7 +101,7 @@
     "options": [
       "Agar aplikasi selalu online.",
       "Karena Clock menghapus data.",
-      "Agar semua Screen menjadi satu; tanpa memeriksa format data.",
+      "Agar semua Screen menjadi satu.",
       "Agar event berkala hanya berjalan ketika dibutuhkan."
     ],
     "answer_index": 3,
@@ -110,7 +110,7 @@
   {
     "question": "Jika satu item berubah, pilihan efisien adalah…",
     "options": [
-      "memuat ulang semua data tanpa alasan; tanpa memeriksa format data.",
+      "memuat ulang semua data tanpa alasan.",
       "menutup aplikasi.",
       "memperbarui bagian yang terdampak jika memungkinkan.",
       "menghapus seluruh TinyDB."
@@ -121,7 +121,7 @@
   {
     "question": "Apa risiko dua timer menjalankan pekerjaan yang sama?",
     "options": [
-      "Tidak ada risiko apa pun; meskipun aturan aplikasi belum mengizinkan tindakan itu.",
+      "Tidak ada risiko apa pun.",
       "Semua event berhenti.",
       "Ukuran layar berubah.",
       "Pekerjaan berulang dapat terjadi dua kali dan membuat UI tidak stabil."
@@ -145,7 +145,7 @@
     "options": [
       "Hanya saat baterai 100%.",
       "Saat aplikasi tidak lagi membutuhkan pekerjaan berkala.",
-      "Setiap kali Label berubah; tanpa memeriksa data, izin, dan hasil proses.",
+      "Setiap kali Label berubah.",
       "Tidak pernah."
     ],
     "answer_index": 1,
@@ -213,7 +213,7 @@
 ### Formal Quiz — 5 soal
 1. Apa tujuan lokalisasi?  
    A. Menyesuaikan bahasa dan format agar sesuai pengguna.  
-   B. Menghapus semua Label; tanpa memeriksa data, izin, dan hasil proses.
+   B. Menghapus semua Label.
    C. Mengunci ukuran layar.  
    D. Mematikan aplikasi.  
    **Kunci: A.** Pembahasan: Lokalisasi menyesuaikan bahasa dan representasi informasi untuk konteks pengguna.
@@ -221,11 +221,11 @@
    A. Agar warnanya selalu hijau.  
    B. Agar pengguna memahami tindakan tanpa menebak ikon.  
    C. Agar tombol tidak memiliki event.  
-   D. Agar aplikasi memakai lebih banyak memori; tanpa memeriksa format data.
+   D. Agar aplikasi memakai lebih banyak memori.
    **Kunci: B.** Pembahasan: Label yang bermakna menjelaskan tujuan aksi.
 3. Jika teks terpotong, langkah pertama yang tepat adalah…  
    A. menghapus terjemahan.  
-   B. mengecilkan semua font sampai sekecil mungkin; tanpa memeriksa format data.
+   B. mengecilkan semua font sampai sekecil mungkin.
    C. memeriksa ukuran komponen, arrangement, dan panjang teks.  
    D. menghapus tombol.  
    **Kunci: C.** Pembahasan: Masalah layout perlu diperiksa sebelum mengorbankan keterbacaan.
@@ -237,7 +237,7 @@
    **Kunci: D.** Pembahasan: Aksesibilitas memerlukan lebih dari satu cara menyampaikan status.
 5. Apa yang perlu diuji setelah bahasa diganti?  
    A. Apakah semua komponen terkait ikut berubah dan teks tetap muat.  
-   B. Apakah aplikasi kehilangan TinyDB; tanpa memeriksa data, izin, dan hasil proses.
+   B. Apakah aplikasi kehilangan TinyDB.
    C. Apakah sensor Bluetooth aktif.  
    D. Apakah APK otomatis terbit.  
    **Kunci: A.** Pembahasan: Pergantian bahasa harus konsisten dan tidak merusak layout.
@@ -252,7 +252,7 @@
     "question": "Apa tujuan lokalisasi?",
     "options": [
       "Menyesuaikan bahasa dan format agar sesuai pengguna.",
-      "Menghapus semua Label; tanpa memeriksa data, izin, dan hasil proses.",
+      "Menghapus semua Label.",
       "Mengunci ukuran layar.",
       "Mematikan aplikasi."
     ],
@@ -265,7 +265,7 @@
       "Agar warnanya selalu hijau.",
       "Agar pengguna memahami tindakan tanpa menebak ikon.",
       "Agar tombol tidak memiliki event.",
-      "Agar aplikasi memakai lebih banyak memori; tanpa memeriksa format data."
+      "Agar aplikasi memakai lebih banyak memori."
     ],
     "answer_index": 1,
     "explanation": "Label yang bermakna menjelaskan tujuan aksi."
@@ -274,7 +274,7 @@
     "question": "Jika teks terpotong, langkah pertama yang tepat adalah…",
     "options": [
       "menghapus terjemahan.",
-      "mengecilkan semua font sampai sekecil mungkin; tanpa memeriksa format data.",
+      "mengecilkan semua font sampai sekecil mungkin.",
       "memeriksa ukuran komponen, arrangement, dan panjang teks.",
       "menghapus tombol."
     ],
@@ -296,7 +296,7 @@
     "question": "Apa yang perlu diuji setelah bahasa diganti?",
     "options": [
       "Apakah semua komponen terkait ikut berubah dan teks tetap muat.",
-      "Apakah aplikasi kehilangan TinyDB; tanpa memeriksa data, izin, dan hasil proses.",
+      "Apakah aplikasi kehilangan TinyDB.",
       "Apakah sensor Bluetooth aktif.",
       "Apakah APK otomatis terbit."
     ],
@@ -364,19 +364,19 @@
 
 ### Formal Quiz — 5 soal
 1. Test case yang baik mencakup…  
-   A. hanya nama aplikasi; tanpa memeriksa data, izin, dan hasil proses.
+   A. hanya nama aplikasi.
    B. warna dan ikon.  
    C. prasyarat, langkah, hasil harapan, dan hasil aktual.  
    D. hanya screenshot.  
    **Kunci: C.** Pembahasan: Rincian tersebut membuat pengujian dapat diulang dan dibandingkan.
 2. Apa informasi penting pada laporan defect?  
    A. Langkah reproduksi dan perbedaan hasil harapan/aktual.  
-   B. Nama panggilan teman; tanpa memeriksa data, izin, dan hasil proses.
+   B. Nama panggilan teman.
    C. Password aplikasi.  
    D. Jumlah stiker.  
    **Kunci: A.** Pembahasan: Defect harus dapat dipahami dan direproduksi oleh orang lain.
 3. Mengapa APK harus diuji terpisah dari Companion?  
-   A. Companion tidak bisa menjalankan proyek; meskipun aturan aplikasi belum mengizinkan tindakan itu.
+   A. Companion tidak bisa menjalankan proyek.
    B. APK selalu gagal.  
    C. APK tidak punya versi.  
    D. Lingkungan runtime dapat berbeda sehingga hasil Companion bukan bukti otomatis untuk APK.  
@@ -385,13 +385,13 @@
    A. Karena ClearAll hanya menghapus warna.  
    B. Karena dapat menghapus data lain yang tidak dimaksudkan untuk dibersihkan.  
    C. Karena TinyDB tidak menyimpan data.  
-   D. Karena tombol tidak dapat memanggil prosedur; tanpa memeriksa data, izin, dan hasil proses.
+   D. Karena tombol tidak dapat memanggil prosedur.
    **Kunci: B.** Pembahasan: Pembersihan harus dibatasi pada tag latihan agar tidak menghilangkan data pengguna.
 5. Apa tujuan regression checklist?  
    A. Mengganti semua test case.  
    B. Menghapus defect yang belum diperbaiki.  
    C. Memeriksa fitur lama setelah perubahan agar tidak rusak.  
-   D. Membuat aplikasi otomatis dipublikasikan; tanpa memeriksa format data.
+   D. Membuat aplikasi otomatis dipublikasikan.
    **Kunci: C.** Pembahasan: Regression testing memastikan perbaikan baru tidak menimbulkan masalah lama.
 
 
@@ -403,7 +403,7 @@
   {
     "question": "Test case yang baik mencakup…",
     "options": [
-      "hanya nama aplikasi; tanpa memeriksa data, izin, dan hasil proses.",
+      "hanya nama aplikasi.",
       "warna dan ikon.",
       "prasyarat, langkah, hasil harapan, dan hasil aktual.",
       "hanya screenshot."
@@ -415,7 +415,7 @@
     "question": "Apa informasi penting pada laporan defect?",
     "options": [
       "Langkah reproduksi dan perbedaan hasil harapan/aktual.",
-      "Nama panggilan teman; tanpa memeriksa data, izin, dan hasil proses.",
+      "Nama panggilan teman.",
       "Password aplikasi.",
       "Jumlah stiker."
     ],
@@ -425,7 +425,7 @@
   {
     "question": "Mengapa APK harus diuji terpisah dari Companion?",
     "options": [
-      "Companion tidak bisa menjalankan proyek; meskipun aturan aplikasi belum mengizinkan tindakan itu.",
+      "Companion tidak bisa menjalankan proyek.",
       "APK selalu gagal.",
       "APK tidak punya versi.",
       "Lingkungan runtime dapat berbeda sehingga hasil Companion bukan bukti otomatis untuk APK."
@@ -439,7 +439,7 @@
       "Karena ClearAll hanya menghapus warna.",
       "Karena dapat menghapus data lain yang tidak dimaksudkan untuk dibersihkan.",
       "Karena TinyDB tidak menyimpan data.",
-      "Karena tombol tidak dapat memanggil prosedur; tanpa memeriksa data, izin, dan hasil proses."
+      "Karena tombol tidak dapat memanggil prosedur."
     ],
     "answer_index": 1,
     "explanation": "Pembersihan harus dibatasi pada tag latihan agar tidak menghilangkan data pengguna."
@@ -450,7 +450,7 @@
       "Mengganti semua test case.",
       "Menghapus defect yang belum diperbaiki.",
       "Memeriksa fitur lama setelah perubahan agar tidak rusak.",
-      "Membuat aplikasi otomatis dipublikasikan; tanpa memeriksa format data."
+      "Membuat aplikasi otomatis dipublikasikan."
     ],
     "answer_index": 2,
     "explanation": "Regression testing memastikan perbaikan baru tidak menimbulkan masalah lama."
@@ -517,7 +517,7 @@
 ### Formal Quiz — 5 soal
 1. Langkah awal capstone adalah…  
    A. menentukan masalah/pengguna dan hasil yang ingin dicapai.  
-   B. menambahkan semua komponen yang tersedia; tanpa memeriksa format data.
+   B. menambahkan semua komponen yang tersedia.
    C. membuat APK sebelum desain.  
    D. meminta data pribadi pengguna.  
    **Kunci: A.** Pembahasan: Kebutuhan pengguna menentukan fitur dan struktur yang memang diperlukan.
@@ -525,24 +525,24 @@
    A. Agar fitur tidak perlu diuji.  
    B. Agar aplikasi tetap dapat didemonstrasikan saat perangkat/jaringan tidak tersedia.  
    C. Agar semua data menjadi publik.  
-   D. Agar aplikasi selalu memakai lokasi; meskipun aturan aplikasi belum mengizinkan tindakan itu.
+   D. Agar aplikasi selalu memakai lokasi.
    **Kunci: B.** Pembahasan: Fallback menjaga pengalaman tetap bermakna ketika ketergantungan eksternal gagal.
 3. Apa bukti yang paling kuat bahwa proyek selesai?  
-   A. Judul proyek yang menarik; meskipun aturan aplikasi belum mengizinkan tindakan itu.
+   A. Judul proyek yang menarik.
    B. Banyaknya Screen.  
    C. Aplikasi berjalan sesuai kriteria dan test matrix memiliki hasil aktual.  
    D. Screenshot Designer saja.  
    **Kunci: C.** Pembahasan: Hasil harus dibuktikan melalui perilaku aplikasi dan pengujian yang dapat diulang.
 4. Mengapa model data dan state machine dirancang sebelum Blocks lengkap?  
    A. Supaya tidak perlu validasi.  
-   B. Agar semua fitur dibuat acak; tanpa memeriksa data, izin, dan hasil proses.
+   B. Agar semua fitur dibuat acak.
    C. Agar tidak perlu menguji.  
    D. Agar alur dan aturan konsistensi jelas sebelum implementasi.  
    **Kunci: D.** Pembahasan: Rancangan awal mengurangi perubahan besar akibat aturan data yang belum jelas.
 5. Apa yang sebaiknya dilakukan setelah memperbaiki defect?  
    A. Menghapus test case.  
    B. Menjalankan ulang test terkait dan regression checklist.  
-   C. Langsung membagikan APK publik; meskipun proses belum selesai.
+   C. Langsung membagikan APK publik.
    D. Mengabaikan hasil aktual.  
    **Kunci: B.** Pembahasan: Perbaikan perlu diverifikasi dan dipastikan tidak merusak fitur yang sudah lulus.
 
@@ -556,7 +556,7 @@
     "question": "Langkah awal capstone adalah…",
     "options": [
       "menentukan masalah/pengguna dan hasil yang ingin dicapai.",
-      "menambahkan semua komponen yang tersedia; tanpa memeriksa format data.",
+      "menambahkan semua komponen yang tersedia.",
       "membuat APK sebelum desain.",
       "meminta data pribadi pengguna."
     ],
@@ -569,7 +569,7 @@
       "Agar fitur tidak perlu diuji.",
       "Agar aplikasi tetap dapat didemonstrasikan saat perangkat/jaringan tidak tersedia.",
       "Agar semua data menjadi publik.",
-      "Agar aplikasi selalu memakai lokasi; meskipun aturan aplikasi belum mengizinkan tindakan itu."
+      "Agar aplikasi selalu memakai lokasi."
     ],
     "answer_index": 1,
     "explanation": "Fallback menjaga pengalaman tetap bermakna ketika ketergantungan eksternal gagal."
@@ -577,7 +577,7 @@
   {
     "question": "Apa bukti yang paling kuat bahwa proyek selesai?",
     "options": [
-      "Judul proyek yang menarik; meskipun aturan aplikasi belum mengizinkan tindakan itu.",
+      "Judul proyek yang menarik.",
       "Banyaknya Screen.",
       "Aplikasi berjalan sesuai kriteria dan test matrix memiliki hasil aktual.",
       "Screenshot Designer saja."
@@ -589,7 +589,7 @@
     "question": "Mengapa model data dan state machine dirancang sebelum Blocks lengkap?",
     "options": [
       "Supaya tidak perlu validasi.",
-      "Agar semua fitur dibuat acak; tanpa memeriksa data, izin, dan hasil proses.",
+      "Agar semua fitur dibuat acak.",
       "Agar tidak perlu menguji.",
       "Agar alur dan aturan konsistensi jelas sebelum implementasi."
     ],
@@ -601,7 +601,7 @@
     "options": [
       "Menghapus test case.",
       "Menjalankan ulang test terkait dan regression checklist.",
-      "Langsung membagikan APK publik; meskipun proses belum selesai.",
+      "Langsung membagikan APK publik.",
       "Mengabaikan hasil aktual."
     ],
     "answer_index": 1,
