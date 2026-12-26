@@ -62,36 +62,98 @@
 ### Formal Quiz — 5 soal
 1. Apa arti proses asinkron?  
    A. Proses dapat selesai kemudian dan memberi hasil melalui event/callback.  
-   B. Aplikasi tidak pernah menerima event.  
+   B. Aplikasi tidak pernah menerima event; tanpa memeriksa data, izin, dan hasil proses.
    C. Semua proses pasti selesai bersamaan.  
    D. Aplikasi hanya bekerja offline.  
    **Kunci: A.** Pembahasan: Web.Get mengirim permintaan; hasilnya diterima melalui GotText saat tersedia.
 2. Dua permintaan dikirim berurutan, tetapi respons kedua tiba lebih dulu. Apa yang harus dilakukan?  
-   A. Menganggap respons pertama pasti benar.  
+   A. Menganggap respons pertama pasti benar; tanpa memeriksa data, izin, dan hasil proses.
    B. Memproses masing-masing pada panelnya dan memeriksa token/identitas permintaan.  
    C. Menutup aplikasi.  
    D. Menghapus semua status.  
    **Kunci: B.** Pembahasan: Urutan selesai tidak harus sama dengan urutan mulai; identitas permintaan mencegah data tertukar.
 3. Jika responseCode menunjukkan kegagalan, aplikasi sebaiknya…  
-   A. tetap mengurai body sebagai data sukses.  
+   A. tetap mengurai body sebagai data sukses; tanpa memeriksa data, izin, dan hasil proses.
    B. menampilkan angka acak.  
    C. mengubah panel lain.  
    D. menampilkan status gagal dan tidak memproses body sebagai hasil sukses.  
    **Kunci: D.** Pembahasan: Kode HTTP perlu diperiksa sebelum data dipakai.
 4. Tujuan requestCounter adalah…  
    A. mengenali apakah respons masih berasal dari permintaan terbaru.  
-   B. menghitung jumlah tombol.  
+   B. menghitung jumlah tombol; tanpa memeriksa data, izin, dan hasil proses.
    C. mempercepat internet.  
    D. menghapus event GotText.  
    **Kunci: A.** Pembahasan: Token sederhana membantu membedakan respons baru dan respons lama.
 5. Jika WebRingkas gagal tetapi WebDetail berhasil, dashboard yang baik…  
    A. menyembunyikan semua panel.  
-   B. menampilkan kedua panel sebagai sukses.  
+   B. menampilkan kedua panel sebagai sukses; tanpa memeriksa data, izin, dan hasil proses.
    C. mempertahankan hasil WebDetail dan memberi status gagal pada WebRingkas.  
    D. menghapus aplikasi.  
    **Kunci: C.** Pembahasan: Status setiap sumber harus independen agar satu kegagalan tidak merusak sumber lain.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa arti proses asinkron?",
+    "options": [
+      "Proses dapat selesai kemudian dan memberi hasil melalui event/callback.",
+      "Aplikasi tidak pernah menerima event; tanpa memeriksa data, izin, dan hasil proses.",
+      "Semua proses pasti selesai bersamaan.",
+      "Aplikasi hanya bekerja offline."
+    ],
+    "answer_index": 0,
+    "explanation": "Web.Get mengirim permintaan; hasilnya diterima melalui GotText saat tersedia."
+  },
+  {
+    "question": "Dua permintaan dikirim berurutan, tetapi respons kedua tiba lebih dulu. Apa yang harus dilakukan?",
+    "options": [
+      "Menganggap respons pertama pasti benar; tanpa memeriksa data, izin, dan hasil proses.",
+      "Memproses masing-masing pada panelnya dan memeriksa token/identitas permintaan.",
+      "Menutup aplikasi.",
+      "Menghapus semua status."
+    ],
+    "answer_index": 1,
+    "explanation": "Urutan selesai tidak harus sama dengan urutan mulai; identitas permintaan mencegah data tertukar."
+  },
+  {
+    "question": "Jika responseCode menunjukkan kegagalan, aplikasi sebaiknya…",
+    "options": [
+      "tetap mengurai body sebagai data sukses; tanpa memeriksa data, izin, dan hasil proses.",
+      "menampilkan angka acak.",
+      "mengubah panel lain.",
+      "menampilkan status gagal dan tidak memproses body sebagai hasil sukses."
+    ],
+    "answer_index": 3,
+    "explanation": "Kode HTTP perlu diperiksa sebelum data dipakai."
+  },
+  {
+    "question": "Tujuan requestCounter adalah…",
+    "options": [
+      "mengenali apakah respons masih berasal dari permintaan terbaru.",
+      "menghitung jumlah tombol; tanpa memeriksa data, izin, dan hasil proses.",
+      "mempercepat internet.",
+      "menghapus event GotText."
+    ],
+    "answer_index": 0,
+    "explanation": "Token sederhana membantu membedakan respons baru dan respons lama."
+  },
+  {
+    "question": "Jika WebRingkas gagal tetapi WebDetail berhasil, dashboard yang baik…",
+    "options": [
+      "menyembunyikan semua panel.",
+      "menampilkan kedua panel sebagai sukses; tanpa memeriksa data, izin, dan hasil proses.",
+      "mempertahankan hasil WebDetail dan memberi status gagal pada WebRingkas.",
+      "menghapus aplikasi."
+    ],
+    "answer_index": 2,
+    "explanation": "Status setiap sumber harus independen agar satu kegagalan tidak merusak sumber lain."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
@@ -214,35 +276,97 @@
 1. Mengapa pagination berguna?  
    A. Membagi data menjadi bagian yang lebih kecil untuk ditelusuri.  
    B. Menghapus data dari server.  
-   C. Mengubah JSON menjadi gambar.  
+   C. Mengubah JSON menjadi gambar; tanpa memeriksa data, izin, dan hasil proses.
    D. Menonaktifkan koneksi.  
    **Kunci: A.** Pembahasan: Halaman kecil membuat pemuatan dan navigasi dataset lebih terkontrol.
 2. Apa pemeriksaan sebelum membaca item dari respons JSON?  
    A. Menambah Screen.  
    B. Menghapus responseCode.  
    C. Memastikan respons sukses dan tipe hasil sesuai, misalnya List.  
-   D. Menjalankan Clock tanpa henti.  
+   D. Menjalankan Clock tanpa henti; tanpa memeriksa data, izin, dan hasil proses.
    **Kunci: C.** Pembahasan: Akses data harus mengikuti tipe hasil decode dan kondisi respons.
 3. Saat respons halaman baru gagal, pilihan yang paling aman adalah…  
    A. mengosongkan semua data.  
    B. mempertahankan hasil terakhir dan menampilkan status gagal.  
    C. menampilkan data acak.  
-   D. mengubah nomor halaman menjadi nol.  
+   D. mengubah nomor halaman menjadi nol; meskipun respons belum valid.
    **Kunci: B.** Pembahasan: Data yang masih valid sebaiknya tidak dihapus karena satu request gagal.
 4. Tombol Sebelumnya pada halaman pertama seharusnya…  
    A. mengirim halaman nol.  
    B. menutup aplikasi.  
-   C. membuka halaman terakhir.  
+   C. membuka halaman terakhir; tanpa memeriksa data, izin, dan hasil proses.
    D. nonaktif atau tetap menjaga nomor halaman minimal satu.  
    **Kunci: D.** Pembahasan: Nomor halaman harus berada dalam rentang yang didukung.
 5. Jika respons JSON ternyata Dictionary, bukan List, aplikasi harus…  
    A. memperlakukannya sebagai List.  
-   B. mengambil indeks pertama secara paksa.  
+   B. mengambil indeks pertama secara paksa; meskipun proses belum selesai.
    C. menangani bentuk tersebut sebagai respons tidak sesuai kontrak.  
    D. menyimpan respons ke password.  
    **Kunci: C.** Pembahasan: Validasi tipe mencegah blok mengambil elemen dari struktur yang salah.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Mengapa pagination berguna?",
+    "options": [
+      "Membagi data menjadi bagian yang lebih kecil untuk ditelusuri.",
+      "Menghapus data dari server.",
+      "Mengubah JSON menjadi gambar; tanpa memeriksa data, izin, dan hasil proses.",
+      "Menonaktifkan koneksi."
+    ],
+    "answer_index": 0,
+    "explanation": "Halaman kecil membuat pemuatan dan navigasi dataset lebih terkontrol."
+  },
+  {
+    "question": "Apa pemeriksaan sebelum membaca item dari respons JSON?",
+    "options": [
+      "Menambah Screen.",
+      "Menghapus responseCode.",
+      "Memastikan respons sukses dan tipe hasil sesuai, misalnya List.",
+      "Menjalankan Clock tanpa henti; tanpa memeriksa data, izin, dan hasil proses."
+    ],
+    "answer_index": 2,
+    "explanation": "Akses data harus mengikuti tipe hasil decode dan kondisi respons."
+  },
+  {
+    "question": "Saat respons halaman baru gagal, pilihan yang paling aman adalah…",
+    "options": [
+      "mengosongkan semua data.",
+      "mempertahankan hasil terakhir dan menampilkan status gagal.",
+      "menampilkan data acak.",
+      "mengubah nomor halaman menjadi nol; meskipun respons belum valid."
+    ],
+    "answer_index": 1,
+    "explanation": "Data yang masih valid sebaiknya tidak dihapus karena satu request gagal."
+  },
+  {
+    "question": "Tombol Sebelumnya pada halaman pertama seharusnya…",
+    "options": [
+      "mengirim halaman nol.",
+      "menutup aplikasi.",
+      "membuka halaman terakhir; tanpa memeriksa data, izin, dan hasil proses.",
+      "nonaktif atau tetap menjaga nomor halaman minimal satu."
+    ],
+    "answer_index": 3,
+    "explanation": "Nomor halaman harus berada dalam rentang yang didukung."
+  },
+  {
+    "question": "Jika respons JSON ternyata Dictionary, bukan List, aplikasi harus…",
+    "options": [
+      "memperlakukannya sebagai List.",
+      "mengambil indeks pertama secara paksa; meskipun proses belum selesai.",
+      "menangani bentuk tersebut sebagai respons tidak sesuai kontrak.",
+      "menyimpan respons ke password."
+    ],
+    "answer_index": 2,
+    "explanation": "Validasi tipe mencegah blok mengambil elemen dari struktur yang salah."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
@@ -363,7 +487,7 @@
 
 ### Formal Quiz — 5 soal
 1. Fungsi antrean offline adalah…  
-   A. menghapus semua perubahan.  
+   A. menghapus semua perubahan; meskipun respons belum valid.
    B. mengganti CloudDB.  
    C. menahan perubahan lokal sampai dapat disinkronkan.  
    D. mematikan TinyDB.  
@@ -371,17 +495,17 @@
 2. Mengapa setiap perubahan perlu changeId unik?  
    A. Untuk membedakan entri dan mencegah pengiriman ganda dianggap perubahan baru.  
    B. Untuk memperindah UI.  
-   C. Agar tidak ada konflik sama sekali.  
+   C. Agar tidak ada konflik sama sekali; meskipun hasil baca dan validasi belum selesai.
    D. Agar koneksi Bluetooth aktif.  
    **Kunci: A.** Pembahasan: ID perubahan membantu mengenali entri yang sama ketika proses sinkronisasi diulang.
 3. CloudDB.AppendValueToList berguna pada contoh ini karena…  
-   A. menghapus daftar setelah ditulis.  
+   A. menghapus daftar setelah ditulis; tanpa memeriksa format data.
    B. membuat semua record privat.  
    C. mengubah data menjadi CSV.  
    D. menambahkan entri ke daftar bersama secara atomik.  
    **Kunci: D.** Pembahasan: Dokumentasi CloudDB menjelaskan operasi append list atomik untuk penambahan bersamaan.
 4. Jika dua versi record bertabrakan, aplikasi sebaiknya…  
-   A. memilih versi yang lebih panjang.  
+   A. memilih versi yang lebih panjang; meskipun proses belum selesai.
    B. menyimpan kedua versi dan meminta keputusan yang terlihat.  
    C. menghapus versi lokal.  
    D. menutup CloudDB.  
@@ -389,11 +513,73 @@
 5. Apa batasan penting CloudDB untuk latihan ini?  
    A. Tidak bisa menyimpan nilai.  
    B. Hanya bekerja tanpa jaringan.  
-   C. Menggantikan semua permission Android.  
+   C. Menggantikan semua permission Android; meskipun aturan aplikasi belum mengizinkan tindakan itu.
    D. Bergantung pada layanan daring; data latihan tidak boleh berisi informasi pribadi.  
    **Kunci: D.** Pembahasan: CloudDB menggunakan server daring sehingga ketersediaan dan privasi perlu dipertimbangkan.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Fungsi antrean offline adalah…",
+    "options": [
+      "menghapus semua perubahan; meskipun respons belum valid.",
+      "mengganti CloudDB.",
+      "menahan perubahan lokal sampai dapat disinkronkan.",
+      "mematikan TinyDB."
+    ],
+    "answer_index": 2,
+    "explanation": "Antrean lokal menjaga perubahan ketika koneksi belum tersedia."
+  },
+  {
+    "question": "Mengapa setiap perubahan perlu changeId unik?",
+    "options": [
+      "Untuk membedakan entri dan mencegah pengiriman ganda dianggap perubahan baru.",
+      "Untuk memperindah UI.",
+      "Agar tidak ada konflik sama sekali; meskipun hasil baca dan validasi belum selesai.",
+      "Agar koneksi Bluetooth aktif."
+    ],
+    "answer_index": 0,
+    "explanation": "ID perubahan membantu mengenali entri yang sama ketika proses sinkronisasi diulang."
+  },
+  {
+    "question": "CloudDB.AppendValueToList berguna pada contoh ini karena…",
+    "options": [
+      "menghapus daftar setelah ditulis; tanpa memeriksa format data.",
+      "membuat semua record privat.",
+      "mengubah data menjadi CSV.",
+      "menambahkan entri ke daftar bersama secara atomik."
+    ],
+    "answer_index": 3,
+    "explanation": "Dokumentasi CloudDB menjelaskan operasi append list atomik untuk penambahan bersamaan."
+  },
+  {
+    "question": "Jika dua versi record bertabrakan, aplikasi sebaiknya…",
+    "options": [
+      "memilih versi yang lebih panjang; meskipun proses belum selesai.",
+      "menyimpan kedua versi dan meminta keputusan yang terlihat.",
+      "menghapus versi lokal.",
+      "menutup CloudDB."
+    ],
+    "answer_index": 1,
+    "explanation": "Pilihan eksplisit mencegah kehilangan data karena penimpaan diam-diam."
+  },
+  {
+    "question": "Apa batasan penting CloudDB untuk latihan ini?",
+    "options": [
+      "Tidak bisa menyimpan nilai.",
+      "Hanya bekerja tanpa jaringan.",
+      "Menggantikan semua permission Android; meskipun aturan aplikasi belum mengizinkan tindakan itu.",
+      "Bergantung pada layanan daring; data latihan tidak boleh berisi informasi pribadi."
+    ],
+    "answer_index": 3,
+    "explanation": "CloudDB menggunakan server daring sehingga ketersediaan dan privasi perlu dipertimbangkan."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
@@ -514,37 +700,99 @@
 
 ### Formal Quiz — 5 soal
 1. Apa fungsi File.ReadFrom pada proyek ini?  
-   A. Mengirim pesan Bluetooth.  
+   A. Mengirim pesan Bluetooth; tanpa memeriksa data, izin, dan hasil proses.
    B. Membaca isi berkas dan memicu event GotText saat teks tersedia.  
    C. Mengambil foto.  
    D. Membuat Screen baru.  
    **Kunci: B.** Pembahasan: File.ReadFrom membaca isi berkas; hasil teks diterima melalui event GotText.
 2. Mengapa aplikasi memproses teks berkas di File.GotText?  
    A. Karena event tersebut menandakan sensor tersedia.  
-   B. Karena event tersebut menghapus file setelah dibaca.  
+   B. Karena event tersebut menghapus file setelah dibaca; tanpa memeriksa format data.
    C. Karena isi teks baru tersedia untuk diproses setelah operasi baca selesai.  
    D. Karena TinyDB hanya menyimpan angka.  
    **Kunci: C.** Pembahasan: Hasil File.ReadFrom dikirim melalui GotText; decode dilakukan setelah teks diterima.
 3. Tujuan ValidasiRecord adalah…  
    A. memeriksa field wajib dan tipe sebelum data dipakai/disimpan.  
-   B. mengganti semua field dengan teks kosong.  
+   B. mengganti semua field dengan teks kosong; tanpa memeriksa format data.
    C. menambah ukuran gambar.  
    D. mengubah status Bluetooth.  
    **Kunci: A.** Pembahasan: Validasi mencegah record tidak sesuai skema masuk ke data aplikasi.
 4. File.SaveFile pada contoh menyimpan cadangan ke…  
    A. server Bits2Bytes.  
    B. Google Drive otomatis.  
-   C. folder unduhan publik tanpa izin.  
+   C. folder unduhan publik tanpa izin; tanpa memeriksa format data.
    D. ruang data aplikasi bila nama file tidak diawali slash.  
    **Kunci: D.** Pembahasan: Dokumentasi File menyebut nama tanpa slash ditulis ke direktori data privat aplikasi.
 5. Mengapa FilePicker.Selection tidak boleh selalu dianggap sebagai path biasa?  
    A. Karena nilainya selalu angka.  
    B. Karena nilainya dapat berupa content URI.  
-   C. Karena FilePicker tidak memilih berkas.  
+   C. Karena FilePicker tidak memilih berkas; tanpa memeriksa format data.
    D. Karena semua URI adalah password.  
    **Kunci: B.** Pembahasan: Komponen FilePicker mendokumentasikan Selection yang dapat berupa content URI.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa fungsi File.ReadFrom pada proyek ini?",
+    "options": [
+      "Mengirim pesan Bluetooth; tanpa memeriksa data, izin, dan hasil proses.",
+      "Membaca isi berkas dan memicu event GotText saat teks tersedia.",
+      "Mengambil foto.",
+      "Membuat Screen baru."
+    ],
+    "answer_index": 1,
+    "explanation": "File.ReadFrom membaca isi berkas; hasil teks diterima melalui event GotText."
+  },
+  {
+    "question": "Mengapa aplikasi memproses teks berkas di File.GotText?",
+    "options": [
+      "Karena event tersebut menandakan sensor tersedia.",
+      "Karena event tersebut menghapus file setelah dibaca; tanpa memeriksa format data.",
+      "Karena isi teks baru tersedia untuk diproses setelah operasi baca selesai.",
+      "Karena TinyDB hanya menyimpan angka."
+    ],
+    "answer_index": 2,
+    "explanation": "Hasil File.ReadFrom dikirim melalui GotText; decode dilakukan setelah teks diterima."
+  },
+  {
+    "question": "Tujuan ValidasiRecord adalah…",
+    "options": [
+      "memeriksa field wajib dan tipe sebelum data dipakai/disimpan.",
+      "mengganti semua field dengan teks kosong; tanpa memeriksa format data.",
+      "menambah ukuran gambar.",
+      "mengubah status Bluetooth."
+    ],
+    "answer_index": 0,
+    "explanation": "Validasi mencegah record tidak sesuai skema masuk ke data aplikasi."
+  },
+  {
+    "question": "File.SaveFile pada contoh menyimpan cadangan ke…",
+    "options": [
+      "server Bits2Bytes.",
+      "Google Drive otomatis.",
+      "folder unduhan publik tanpa izin; tanpa memeriksa format data.",
+      "ruang data aplikasi bila nama file tidak diawali slash."
+    ],
+    "answer_index": 3,
+    "explanation": "Dokumentasi File menyebut nama tanpa slash ditulis ke direktori data privat aplikasi."
+  },
+  {
+    "question": "Mengapa FilePicker.Selection tidak boleh selalu dianggap sebagai path biasa?",
+    "options": [
+      "Karena nilainya selalu angka.",
+      "Karena nilainya dapat berupa content URI.",
+      "Karena FilePicker tidak memilih berkas; tanpa memeriksa format data.",
+      "Karena semua URI adalah password."
+    ],
+    "answer_index": 1,
+    "explanation": "Komponen FilePicker mendokumentasikan Selection yang dapat berupa content URI."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
