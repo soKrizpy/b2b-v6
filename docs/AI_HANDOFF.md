@@ -826,3 +826,13 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Agent pengembang utama tetap memegang backend di luar integrasi konten yang disetujui, database/Supabase dan mutasinya, Auth/authorization/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, serta integrasi lintas-layer sensitif. Ini adalah batas tanggung jawab teknis, bukan otoritas kurikulum/UI/UX.
 - Pencabutan otoritas GAS/Claude tidak mengubah freeze MPIN, larangan mutasi database, atau syarat persetujuan terpisah untuk merge/deploy/Production.
 - Catatan lama yang menyebut Claude atau GAS sebagai pemilik/otoritas aktif tidak berlaku. Penyebutan nama pada catatan historis hanya merupakan atribusi pekerjaan masa lalu, bukan pemberian otoritas saat ini.
+
+
+## 2026-12-26 — MIT App Inventor Intermediate activation handoff
+
+- Konten Intermediate tetap dokumentasi editorial; belum ada module/topic runtime IDs terverifikasi dan belum ada import/publikasi/assignment/release siswa.
+- Student Lesson Workspace menerima `formativeCheck` yang ditulis per topik; daftar soal Scratch hanya fallback untuk module ID Scratch Beginner. Quiz mengambil lima soal dari `lesson_content`; Final Boss mengambil assessment dari modul enrollment terpilih dan memvalidasi 20 soal.
+- Admin → Materi & Proyek sudah membaca modul MIT App Inventor berdasarkan judul dan menampilkan topik dalam mode read-only. Student Quest Map dan dashboard memilih enrollment aktif.
+- Handoff backend yang masih terbuka: `src/app/api/tutor/reports/[meetingId]/[studentId]/route.ts` masih menyimpan `module_name: "Scratch Beginner"` secara tetap pada jalur operasional. Pemilik backend perlu membuat metadata laporan mengikuti modul aktual dari relasi topik, tanpa menerima nama modul dari klien. ChatGPT tidak mengubah API/backend tersebut.
+- Preview UI-only: empty state Tutor Reports digeneralisasi menjadi “modul yang aktif”.
+- Jangan import, aktifkan, publikasikan, assign, enroll, release, deploy manual, atau merge tanpa otorisasi khusus. Verifikasi semua perubahan pada exact Preview SHA; E2E wajib PASS.
