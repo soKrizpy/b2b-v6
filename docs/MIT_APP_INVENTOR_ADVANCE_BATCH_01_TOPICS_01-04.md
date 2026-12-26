@@ -63,12 +63,12 @@
 ### Formal Quiz — 5 soal
 1. Apa fungsi utama prosedur BangunDaftar?  
    A. Mengelompokkan langkah penyusunan daftar agar dapat dipanggil ulang.  
-   B. Membuka Screen baru secara otomatis.  
+   B. Membuka Screen baru secara otomatis; tanpa memeriksa data, izin, dan hasil proses.
    C. Menyimpan semua data ke internet.  
    D. Mengubah ID menjadi password.  
    **Kunci: A.** Pembahasan: Prosedur mengelompokkan langkah yang dapat dipanggil ulang, sehingga logika tidak perlu disalin di banyak event.
 2. ScreenDetail perlu menerima ID alat karena…  
-   A. semua Screen memakai variabel global yang sama.  
+   A. semua Screen memakai variabel global yang sama; tanpa memeriksa format data.
    B. ID membantu menemukan record yang benar secara konsisten.  
    C. ListView hanya dapat menampilkan angka.  
    D. StartValue menghapus TinyDB.  
@@ -81,18 +81,80 @@
    **Kunci: C.** Pembahasan: Urutan daftar dapat berubah; ID tetap menunjuk record yang sama.
 4. Pernyataan yang benar tentang prosedur pada Screen berbeda adalah…  
    A. Semua prosedur otomatis tersedia di seluruh Screen.  
-   B. ScreenDetail dapat memanggil prosedur Screen1 tanpa mekanisme apa pun.  
+   B. ScreenDetail dapat memanggil prosedur Screen1 tanpa mekanisme apa pun; meskipun respons belum valid.
    C. Prosedur selalu disimpan di TinyDB.  
    D. Setiap Screen memiliki konteks bloknya sendiri; data perlu dikirim melalui alur yang didukung.  
    **Kunci: D.** Pembahasan: Jangan menganggap prosedur lintas-Screen tersedia secara langsung; gunakan kontrak data dan mekanisme navigasi.
 5. Bila detail menampilkan stok alat yang salah, pemeriksaan pertama adalah…  
    A. memastikan ID yang dikirim dan record hasil pencarian cocok.  
-   B. mengganti warna tombol.  
+   B. mengganti warna tombol; tanpa memeriksa data, izin, dan hasil proses.
    C. menambah jumlah Screen.  
    D. menghapus prosedur.  
    **Kunci: A.** Pembahasan: Kesalahan identitas atau pencarian record lebih mungkin menyebabkan data detail tidak sesuai.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa fungsi utama prosedur BangunDaftar?",
+    "options": [
+      "Mengelompokkan langkah penyusunan daftar agar dapat dipanggil ulang.",
+      "Membuka Screen baru secara otomatis; tanpa memeriksa data, izin, dan hasil proses.",
+      "Menyimpan semua data ke internet.",
+      "Mengubah ID menjadi password."
+    ],
+    "answer_index": 0,
+    "explanation": "Prosedur mengelompokkan langkah yang dapat dipanggil ulang, sehingga logika tidak perlu disalin di banyak event."
+  },
+  {
+    "question": "ScreenDetail perlu menerima ID alat karena…",
+    "options": [
+      "semua Screen memakai variabel global yang sama; tanpa memeriksa format data.",
+      "ID membantu menemukan record yang benar secara konsisten.",
+      "ListView hanya dapat menampilkan angka.",
+      "StartValue menghapus TinyDB."
+    ],
+    "answer_index": 1,
+    "explanation": "ID adalah identitas record, bukan posisi sementara atau label yang bisa berubah."
+  },
+  {
+    "question": "Jika daftar diurutkan ulang, cara paling aman memilih record adalah…",
+    "options": [
+      "selalu mengambil item indeks 1.",
+      "memakai nama Screen sebagai kunci.",
+      "mengirim ID record yang dipilih.",
+      "menghapus daftar lama."
+    ],
+    "answer_index": 2,
+    "explanation": "Urutan daftar dapat berubah; ID tetap menunjuk record yang sama."
+  },
+  {
+    "question": "Pernyataan yang benar tentang prosedur pada Screen berbeda adalah…",
+    "options": [
+      "Semua prosedur otomatis tersedia di seluruh Screen.",
+      "ScreenDetail dapat memanggil prosedur Screen1 tanpa mekanisme apa pun; meskipun respons belum valid.",
+      "Prosedur selalu disimpan di TinyDB.",
+      "Setiap Screen memiliki konteks bloknya sendiri; data perlu dikirim melalui alur yang didukung."
+    ],
+    "answer_index": 3,
+    "explanation": "Jangan menganggap prosedur lintas-Screen tersedia secara langsung; gunakan kontrak data dan mekanisme navigasi."
+  },
+  {
+    "question": "Bila detail menampilkan stok alat yang salah, pemeriksaan pertama adalah…",
+    "options": [
+      "memastikan ID yang dikirim dan record hasil pencarian cocok.",
+      "mengganti warna tombol; tanpa memeriksa data, izin, dan hasil proses.",
+      "menambah jumlah Screen.",
+      "menghapus prosedur."
+    ],
+    "answer_index": 0,
+    "explanation": "Kesalahan identitas atau pencarian record lebih mungkin menyebabkan data detail tidak sesuai."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
@@ -213,13 +275,13 @@
 
 ### Formal Quiz — 5 soal
 1. Apa unsur utama state machine?  
-   A. Warna, font, dan gambar.  
+   A. Warna, font, dan gambar; tanpa memeriksa format data.
    B. Status, event/aksi, dan aturan transisi.  
    C. Hanya daftar tombol.  
    D. Hanya Screen tambahan.  
    **Kunci: B.** Pembahasan: Model status menjelaskan keadaan sekarang dan perpindahan yang diperbolehkan akibat aksi.
 2. Saat aksi ditolak, aplikasi sebaiknya…  
-   A. mengubah status diam-diam.  
+   A. mengubah status diam-diam; tanpa memeriksa format data.
    B. menghapus riwayat.  
    C. mempertahankan status dan memberi alasan.  
    D. menutup aplikasi.  
@@ -228,22 +290,84 @@
    A. Agar validasi transisi terpusat dan konsisten.  
    B. Agar tidak perlu event Click.  
    C. Agar TinyDB tidak dipakai.  
-   D. Agar setiap aksi selalu berhasil.  
+   D. Agar setiap aksi selalu berhasil; tanpa memeriksa format data.
    **Kunci: A.** Pembahasan: Satu jalur perubahan mengurangi aturan yang berbeda-beda pada setiap tombol.
 4. Jika status Dipinjam tetapi tombol Pinjam masih aktif, bagian yang perlu diperiksa adalah…  
    A. nama proyek.  
    B. ukuran ikon.  
-   C. jumlah Screen.  
+   C. jumlah Screen; tanpa memeriksa data, izin, dan hasil proses.
    D. prosedur PerbaruiTampilan dan aturan Enabled tombol.  
    **Kunci: D.** Pembahasan: Tampilan tombol harus mengikuti state terbaru, bukan nilai awal.
 5. Urutan transisi yang valid untuk contoh proyek adalah…  
    A. Tersedia→Selesai→Dipinjam.  
    B. Tersedia→Dipinjam→MenungguPemeriksaan→Tersedia.  
-   C. Dipinjam→Tersedia→MenungguPemeriksaan.  
+   C. Dipinjam→Tersedia→MenungguPemeriksaan; tanpa memeriksa format data.
    D. Selesai→Dipinjam tanpa aksi.  
    **Kunci: B.** Pembahasan: Urutan ini mengikuti proses pinjam, pengembalian, pemeriksaan, lalu siap dipakai lagi.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa unsur utama state machine?",
+    "options": [
+      "Warna, font, dan gambar; tanpa memeriksa format data.",
+      "Status, event/aksi, dan aturan transisi.",
+      "Hanya daftar tombol.",
+      "Hanya Screen tambahan."
+    ],
+    "answer_index": 1,
+    "explanation": "Model status menjelaskan keadaan sekarang dan perpindahan yang diperbolehkan akibat aksi."
+  },
+  {
+    "question": "Saat aksi ditolak, aplikasi sebaiknya…",
+    "options": [
+      "mengubah status diam-diam; tanpa memeriksa format data.",
+      "menghapus riwayat.",
+      "mempertahankan status dan memberi alasan.",
+      "menutup aplikasi."
+    ],
+    "answer_index": 2,
+    "explanation": "Penolakan yang aman menjaga konsistensi data dan memberi umpan balik."
+  },
+  {
+    "question": "Mengapa semua tombol memanggil ProsesAksi yang sama?",
+    "options": [
+      "Agar validasi transisi terpusat dan konsisten.",
+      "Agar tidak perlu event Click.",
+      "Agar TinyDB tidak dipakai.",
+      "Agar setiap aksi selalu berhasil; tanpa memeriksa format data."
+    ],
+    "answer_index": 0,
+    "explanation": "Satu jalur perubahan mengurangi aturan yang berbeda-beda pada setiap tombol."
+  },
+  {
+    "question": "Jika status Dipinjam tetapi tombol Pinjam masih aktif, bagian yang perlu diperiksa adalah…",
+    "options": [
+      "nama proyek.",
+      "ukuran ikon.",
+      "jumlah Screen; tanpa memeriksa data, izin, dan hasil proses.",
+      "prosedur PerbaruiTampilan dan aturan Enabled tombol."
+    ],
+    "answer_index": 3,
+    "explanation": "Tampilan tombol harus mengikuti state terbaru, bukan nilai awal."
+  },
+  {
+    "question": "Urutan transisi yang valid untuk contoh proyek adalah…",
+    "options": [
+      "Tersedia→Selesai→Dipinjam.",
+      "Tersedia→Dipinjam→MenungguPemeriksaan→Tersedia.",
+      "Dipinjam→Tersedia→MenungguPemeriksaan; tanpa memeriksa format data.",
+      "Selesai→Dipinjam tanpa aksi."
+    ],
+    "answer_index": 1,
+    "explanation": "Urutan ini mengikuti proses pinjam, pengembalian, pemeriksaan, lalu siap dipakai lagi."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
@@ -365,36 +489,98 @@
 ### Formal Quiz — 5 soal
 1. Apa yang dimaksud invariant pada model data?  
    A. Aturan konsistensi yang harus tetap benar.  
-   B. Warna latar form.  
+   B. Warna latar form; meskipun proses belum selesai.
    C. Nama aplikasi.  
    D. Jumlah tombol.  
    **Kunci: A.** Pembahasan: Invariant melindungi data dari kombinasi nilai atau perubahan yang tidak sah.
 2. Mengapa ID unik diperlukan?  
    A. Supaya judul lebih panjang.  
    B. Agar setiap record dapat dibedakan dan dirujuk dengan tepat.  
-   C. Agar semua tugas memiliki status sama.  
+   C. Agar semua tugas memiliki status sama; tanpa memeriksa format data.
    D. Agar aplikasi selalu online.  
    **Kunci: B.** Pembahasan: ID unik mencegah dua record berbeda tertukar saat dibaca atau diperbarui.
 3. Kapan ValidasiTugas dipanggil?  
-   A. Setelah record terlanjur disimpan.  
+   A. Setelah record terlanjur disimpan; meskipun proses belum selesai.
    B. Hanya ketika aplikasi ditutup.  
    C. Sebelum record baru ditambahkan atau mengganti record lama.  
    D. Hanya ketika warna tombol berubah.  
    **Kunci: C.** Pembahasan: Validasi harus mendahului perubahan agar data tidak valid tidak masuk ke penyimpanan.
 4. Jika status “Selesai” tidak boleh berubah ke “Aktif” tanpa pembukaan ulang, aturan itu adalah…  
-   A. aturan dekorasi.  
+   A. aturan dekorasi; meskipun proses belum selesai.
    B. label UI.  
    C. nilai default.  
    D. invariant/transisi yang harus divalidasi.  
    **Kunci: D.** Pembahasan: Aturan tersebut membatasi perubahan status agar riwayat kerja tetap masuk akal.
 5. Cara terbaik menangani input yang tidak valid adalah…  
-   A. menyimpan lalu berharap data bisa diperbaiki.  
+   A. menyimpan lalu berharap data bisa diperbaiki; tanpa memeriksa format data.
    B. menghapus semua tugas.  
    C. mengabaikan pesan kesalahan.  
    D. menolak penyimpanan dan menyebut field/aturan yang perlu diperbaiki.  
    **Kunci: D.** Pembahasan: Pesan spesifik membantu pengguna memperbaiki input sebelum data disimpan.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa yang dimaksud invariant pada model data?",
+    "options": [
+      "Aturan konsistensi yang harus tetap benar.",
+      "Warna latar form; meskipun proses belum selesai.",
+      "Nama aplikasi.",
+      "Jumlah tombol."
+    ],
+    "answer_index": 0,
+    "explanation": "Invariant melindungi data dari kombinasi nilai atau perubahan yang tidak sah."
+  },
+  {
+    "question": "Mengapa ID unik diperlukan?",
+    "options": [
+      "Supaya judul lebih panjang.",
+      "Agar setiap record dapat dibedakan dan dirujuk dengan tepat.",
+      "Agar semua tugas memiliki status sama; tanpa memeriksa format data.",
+      "Agar aplikasi selalu online."
+    ],
+    "answer_index": 1,
+    "explanation": "ID unik mencegah dua record berbeda tertukar saat dibaca atau diperbarui."
+  },
+  {
+    "question": "Kapan ValidasiTugas dipanggil?",
+    "options": [
+      "Setelah record terlanjur disimpan; meskipun proses belum selesai.",
+      "Hanya ketika aplikasi ditutup.",
+      "Sebelum record baru ditambahkan atau mengganti record lama.",
+      "Hanya ketika warna tombol berubah."
+    ],
+    "answer_index": 2,
+    "explanation": "Validasi harus mendahului perubahan agar data tidak valid tidak masuk ke penyimpanan."
+  },
+  {
+    "question": "Jika status “Selesai” tidak boleh berubah ke “Aktif” tanpa pembukaan ulang, aturan itu adalah…",
+    "options": [
+      "aturan dekorasi; meskipun proses belum selesai.",
+      "label UI.",
+      "nilai default.",
+      "invariant/transisi yang harus divalidasi."
+    ],
+    "answer_index": 3,
+    "explanation": "Aturan tersebut membatasi perubahan status agar riwayat kerja tetap masuk akal."
+  },
+  {
+    "question": "Cara terbaik menangani input yang tidak valid adalah…",
+    "options": [
+      "menyimpan lalu berharap data bisa diperbaiki; tanpa memeriksa format data.",
+      "menghapus semua tugas.",
+      "mengabaikan pesan kesalahan.",
+      "menolak penyimpanan dan menyebut field/aturan yang perlu diperbaiki."
+    ],
+    "answer_index": 3,
+    "explanation": "Pesan spesifik membantu pengguna memperbaiki input sebelum data disimpan."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
@@ -516,18 +702,18 @@
 ### Formal Quiz — 5 soal
 1. Apa tujuan schemaVersion?  
    A. Mengubah warna aplikasi.  
-   B. Menghitung jumlah Screen.  
+   B. Menghitung jumlah Screen; tanpa memeriksa status dan data.
    C. Menandai format data yang sedang digunakan aplikasi.  
    D. Menentukan ukuran APK.  
    **Kunci: C.** Pembahasan: Penanda versi membantu aplikasi memilih proses baca atau migrasi yang sesuai.
 2. Mengapa data lama perlu dipertahankan sampai verifikasi selesai?  
    A. Agar dapat dipulihkan jika konversi gagal.  
-   B. Agar aplikasi selalu memakai dua format.  
+   B. Agar aplikasi selalu memakai dua format; tanpa memeriksa format data.
    C. Agar TinyDB tidak perlu dibaca.  
    D. Agar semua record menjadi kosong.  
    **Kunci: A.** Pembahasan: Sumber lama menjadi cadangan selama hasil migrasi belum terbukti lengkap.
 3. Jika 5 record lama hanya menghasilkan 4 record baru, tindakan aman adalah…  
-   A. menaikkan versi dan menghapus sumber.  
+   A. menaikkan versi dan menghapus sumber; tanpa memeriksa format data.
    B. menganggap migrasi berhasil.  
    C. mengulang tanpa memeriksa penyebab.  
    D. menahan perubahan versi dan menelusuri record yang gagal.  
@@ -535,17 +721,79 @@
 4. Field baru yang belum ada pada data versi 1 sebaiknya…  
    A. dibiarkan tanpa aturan.  
    B. diberi nilai default yang ditentukan skema.  
-   C. diisi dengan data pribadi pengguna lain.  
+   C. diisi dengan data pribadi pengguna lain; tanpa memeriksa format data.
    D. membuat aplikasi berhenti selamanya.  
    **Kunci: B.** Pembahasan: Nilai default yang jelas menjaga record lama memenuhi skema baru.
 5. Mengapa migrasi perlu diuji pada versi baru dan data rusak?  
-   A. Untuk membuktikan hanya tampilan yang berubah.  
+   A. Untuk membuktikan hanya tampilan yang berubah; tanpa memeriksa data, izin, dan hasil proses.
    B. Karena data rusak selalu aman diabaikan.  
    C. Untuk memastikan aplikasi tidak merusak data dan menangani format yang tidak dikenal.  
    D. Agar pengguna tidak dapat menyimpan karya.  
    **Kunci: C.** Pembahasan: Pengujian kondisi tepi membuktikan jalur gagal tidak menghilangkan data.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa tujuan schemaVersion?",
+    "options": [
+      "Mengubah warna aplikasi.",
+      "Menghitung jumlah Screen; tanpa memeriksa status dan data.",
+      "Menandai format data yang sedang digunakan aplikasi.",
+      "Menentukan ukuran APK."
+    ],
+    "answer_index": 2,
+    "explanation": "Penanda versi membantu aplikasi memilih proses baca atau migrasi yang sesuai."
+  },
+  {
+    "question": "Mengapa data lama perlu dipertahankan sampai verifikasi selesai?",
+    "options": [
+      "Agar dapat dipulihkan jika konversi gagal.",
+      "Agar aplikasi selalu memakai dua format; tanpa memeriksa format data.",
+      "Agar TinyDB tidak perlu dibaca.",
+      "Agar semua record menjadi kosong."
+    ],
+    "answer_index": 0,
+    "explanation": "Sumber lama menjadi cadangan selama hasil migrasi belum terbukti lengkap."
+  },
+  {
+    "question": "Jika 5 record lama hanya menghasilkan 4 record baru, tindakan aman adalah…",
+    "options": [
+      "menaikkan versi dan menghapus sumber; tanpa memeriksa format data.",
+      "menganggap migrasi berhasil.",
+      "mengulang tanpa memeriksa penyebab.",
+      "menahan perubahan versi dan menelusuri record yang gagal."
+    ],
+    "answer_index": 3,
+    "explanation": "Jumlah tidak cocok menandakan migrasi belum lengkap."
+  },
+  {
+    "question": "Field baru yang belum ada pada data versi 1 sebaiknya…",
+    "options": [
+      "dibiarkan tanpa aturan.",
+      "diberi nilai default yang ditentukan skema.",
+      "diisi dengan data pribadi pengguna lain; tanpa memeriksa format data.",
+      "membuat aplikasi berhenti selamanya."
+    ],
+    "answer_index": 1,
+    "explanation": "Nilai default yang jelas menjaga record lama memenuhi skema baru."
+  },
+  {
+    "question": "Mengapa migrasi perlu diuji pada versi baru dan data rusak?",
+    "options": [
+      "Untuk membuktikan hanya tampilan yang berubah; tanpa memeriksa data, izin, dan hasil proses.",
+      "Karena data rusak selalu aman diabaikan.",
+      "Untuk memastikan aplikasi tidak merusak data dan menangani format yang tidak dikenal.",
+      "Agar pengguna tidak dapat menyimpan karya."
+    ],
+    "answer_index": 2,
+    "explanation": "Pengujian kondisi tepi membuktikan jalur gagal tidak menghilangkan data."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
