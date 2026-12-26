@@ -380,7 +380,7 @@
    A. menghapus daftar setelah ditulis.
    B. membuat semua record privat.  
    C. mengubah data menjadi CSV.  
-   D. menambahkan entri ke daftar bersama secara atomik.  
+   D. Menambahkan entri secara atomik.  
    **Kunci: D.** Pembahasan: Dokumentasi CloudDB menjelaskan operasi append list atomik untuk penambahan bersamaan.
 4. Jika dua versi record bertabrakan, aplikasi sebaiknya…  
    A. memilih versi yang lebih panjang.
@@ -429,7 +429,7 @@
       "menghapus daftar setelah ditulis.",
       "membuat semua record privat.",
       "mengubah data menjadi CSV.",
-      "menambahkan entri ke daftar bersama secara atomik."
+      "Menambahkan entri secara atomik."
     ],
     "answer_index": 3,
     "explanation": "Dokumentasi CloudDB menjelaskan operasi append list atomik untuk penambahan bersamaan."
