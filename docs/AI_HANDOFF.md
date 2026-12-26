@@ -1172,3 +1172,12 @@ Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenc
 **Batas pemeriksaan:** ini adalah pemindaian statis berbasis pola untuk fitur 3.13 yang dikenal, bukan bukti runtime Python 3.12 dan bukan audit menyeluruh seluruh API standard library. Pemeriksaan grammar Python 3.12 dan eksekusi interpreter 3.12 belum dapat dilakukan pada environment ini. Python 3.12 tidak terpasang; `uv python install 3.12 --offline` gagal karena paket interpreter tidak tersedia dalam cache dan jaringan dinonaktifkan. Docker juga tidak tersedia.
 
 **Kesimpulan gate:** tidak ada indikasi statis yang ditemukan bahwa materi sengaja bergantung pada fitur Python 3.13, tetapi kompatibilitas Python 3.12 belum terbukti. Status Intermediate tetap **DRAFT** sampai seluruh kode diuji dengan interpreter Python 3.12 pada environment yang menyediakannya.
+
+
+## Status penutupan Python Intermediate — 2026-12-26
+
+- Pengguna melaporkan Python 3.12.7 terpasang dan pemeriksaan sintaks `compile()` berhasil.
+- Runtime 128 blok sebelumnya diuji pada Python 3.13.5; jangan menyebutnya sebagai runtime Python 3.12.7.
+- Uji runtime Python 3.12.7 tidak dilanjutkan atas keputusan pengguna. Tidak perlu mendesak atau meminta pengujian tambahan.
+- Status: **DRAFT — materi dan audit statis selesai; verifikasi runtime Python 3.12.7 belum dikonfirmasi**.
+- Tetap dalam cakupan kurikulum/dokumentasi. Tidak ada perubahan aplikasi, database, Auth/MPIN, CI/CD, deployment, atau merge.
