@@ -305,10 +305,11 @@ bintang = 7
 punya_peta = True
 punya_kompas = False
 jalur_sungai_aman = True
+jalur_hutan_aman = False
 
 bintang_cukup = bintang >= 5
 peralatan_lengkap = punya_peta and punya_kompas
-ada_jalur = jalur_sungai_aman or False
+ada_jalur = jalur_sungai_aman or jalur_hutan_aman
 
 print("Bintang cukup:", bintang_cukup)
 print("Peralatan lengkap:", peralatan_lengkap)
