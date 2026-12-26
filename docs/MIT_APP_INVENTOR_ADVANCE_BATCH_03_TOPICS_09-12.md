@@ -72,7 +72,7 @@
    D. Menutup TinyDB.  
    **Kunci: B.** Pembahasan: Pembatalan bukan hasil pemilihan; aplikasi tidak boleh membuat catatan seolah media tersedia.
 3. Mengapa metadata foto sebaiknya dipisahkan dari referensi file?  
-   A. Agar aplikasi tidak perlu gambar; tanpa mempertimbangkan kebutuhan serta persetujuan pengguna.
+   A. Agar aplikasi tidak perlu gambar.
    B. Agar semua foto menjadi teks.  
    C. Agar izin kamera selalu diterima.  
    D. Agar judul dan catatan tetap dapat ditampilkan meskipun referensi media tidak tersedia.  
@@ -121,7 +121,7 @@
   {
     "question": "Mengapa metadata foto sebaiknya dipisahkan dari referensi file?",
     "options": [
-      "Agar aplikasi tidak perlu gambar; tanpa mempertimbangkan kebutuhan serta persetujuan pengguna.",
+      "Agar aplikasi tidak perlu gambar.",
       "Agar semua foto menjadi teks.",
       "Agar izin kamera selalu diterima.",
       "Agar judul dan catatan tetap dapat ditampilkan meskipun referensi media tidak tersedia."
@@ -378,11 +378,11 @@
 3. Apa kegunaan BytesAvailableToReceive?  
    A. Menghitung jumlah Screen.  
    B. Menentukan warna tombol.  
-   C. Memasangkan perangkat otomatis; tanpa menguji hasil di perangkat.
+   C. Memasangkan perangkat otomatis.
    D. Memeriksa jumlah byte yang tersedia sebelum membaca stream.  
    **Kunci: D.** Pembahasan: Pemeriksaan ini mencegah pembacaan ketika belum ada data yang tersedia.
 4. Pada Android 12+, apa yang perlu diperhatikan?  
-   A. Semua izin Bluetooth otomatis diberikan; tanpa menguji hasil di perangkat.
+   A. Semua izin Bluetooth otomatis diberikan.
    B. Izin BLUETOOTH_CONNECT/SCAN perlu ditangani sesuai event permission.  
    C. BluetoothClient berubah menjadi BLE.  
    D. Clock tidak dapat digunakan.  
@@ -427,7 +427,7 @@
     "options": [
       "Menghitung jumlah Screen.",
       "Menentukan warna tombol.",
-      "Memasangkan perangkat otomatis; tanpa menguji hasil di perangkat.",
+      "Memasangkan perangkat otomatis.",
       "Memeriksa jumlah byte yang tersedia sebelum membaca stream."
     ],
     "answer_index": 3,
@@ -436,7 +436,7 @@
   {
     "question": "Pada Android 12+, apa yang perlu diperhatikan?",
     "options": [
-      "Semua izin Bluetooth otomatis diberikan; tanpa menguji hasil di perangkat.",
+      "Semua izin Bluetooth otomatis diberikan.",
       "Izin BLUETOOTH_CONNECT/SCAN perlu ditangani sesuai event permission.",
       "BluetoothClient berubah menjadi BLE.",
       "Clock tidak dapat digunakan."
