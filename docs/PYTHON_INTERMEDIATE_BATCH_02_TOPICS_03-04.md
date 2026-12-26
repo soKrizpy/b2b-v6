@@ -1,6 +1,6 @@
 # Python Intermediate — Materi Lengkap, Batch 02 (Topik 03–04)
 
-**Status:** Draft materi; audit editorial, struktural, dan runtime batch masih perlu dituntaskan.
+**Status:** Draft; review editorial dan semantik Topik 03–04 lulus. Pemeriksaan teknis/runtime menyeluruh masih terbuka.
 **Sasaran:** SMP kelas 7–9. **Baseline:** Python 3.12+, standard library saja.
 **Prasyarat:** Python Beginner atau kompetensi setara, serta Topik 01–02 Intermediate.
 **Batas:** Kurikulum dan materi; tidak membuat atau mengintegrasikan editor/runtime Bits2Bytes.
