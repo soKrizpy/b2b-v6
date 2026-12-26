@@ -177,3 +177,8 @@ Status harus jujur: **PASS**, **FAIL**, **SKIPPED**, **BLOCKED**, **N/A**, atau 
 - **Catatan historis:** pada saat audit standar awal ini dibuat, belum ada topik Python yang diauthor. Status terkini telah berubah: Beginner 16/16 topik selesai; hasil struktur, runtime, dan output reconciliation ada di `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
 
 **Urutan kerja yang berlaku:** tuntaskan audit editorial mendalam Beginner terlebih dahulu. Setelah Beginner dinyatakan selesai, baru mulai Intermediate, lalu Advance.
+
+
+## 11. Pratinjau konsep dari topik mendatang
+
+Atas keputusan pemilik pada 2026-12-26, materi Python yang ditulis berikutnya boleh memperkenalkan konsep kecil dari topik yang akan datang sebagai pemanasan. Setiap penggunaan pertama wajib disertai penjelasan singkat, konkret, dan sesuai jenjang. Pratinjau tidak boleh menjadi prasyarat tersembunyi, menggantikan pembelajaran utama, atau menaikkan target kompetensi topik. Pembahasan lengkap tetap dilakukan pada topik yang dijadwalkan. Keputusan ini berlaku ke depan dan tidak mewajibkan revisi retroaktif pada materi yang telah ditulis.
