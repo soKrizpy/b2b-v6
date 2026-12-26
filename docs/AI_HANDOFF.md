@@ -952,3 +952,11 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Topik 05–08 tersedia di `docs/PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md`.
 - Progress 8/16 topik. Cakupan batch: operator hitung, comparison/Boolean logic, if/elif/else, nested decisions, dan input validation dengan isdigit().
 - Kode belum dieksekusi. Lanjutkan Topik 09–16, Final Boss 20 soal, lalu audit semua materi Beginner sebelum Intermediate dimulai.
+
+
+### Python Beginner authoring — Batch 04 complete
+
+- Topik 09–12 tersedia di `docs/PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md`: while, for/range, break/continue, dan string.
+- Progress Beginner: **12/16 topik (75%)**. Berikutnya author Topik 13–16 (list, fungsi, pengujian/debugging, capstone), kemudian Final Boss 20 soal.
+- Belum ada eksekusi interpreter. Setelah seluruh materi selesai, lakukan audit struktur/payload, editorial/usia, akurasi sintaks dan output, distribusi kunci jawaban, panjang opsi, privasi, serta eksekusi program dengan versi Python yang dicatat. Jangan klaim runtime PASS tanpa bukti.
+- Tetap kurikulum/dokumentasi saja pada `preview`; tidak ada editor/runtime, integrasi, database/Supabase, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deploy, atau merge.
