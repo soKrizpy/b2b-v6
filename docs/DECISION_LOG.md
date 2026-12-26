@@ -1429,3 +1429,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - File: `docs/PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md`.
 - Progress authoring Beginner: **12/16 topik (75%)**. Masih tersisa Topik 13–16, Final Boss 20 soal, lalu audit struktural, editorial, teknis, privasi, dan eksekusi kode.
 - Semua kode tetap **Belum diuji runtime**. Perubahan hanya dokumentasi kurikulum di `preview`; tidak ada editor/runtime produk, integrasi, database, aktivasi, deployment, atau merge.
+
+
+## 2026-12-26 — Python Beginner authoring Batch 05 selesai
+
+- Menulis Topik 13–16: list; fungsi dengan parameter/return; pengujian dan debugging; capstone Pengelola Misi Harian.
+- File: `docs/PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md`.
+- Authoring materi inti Beginner selesai **16/16 topik**. Setiap topik memiliki 12 learning nodes, Project Brief empat field, proyek utama, Bonus Mission, Cek A/B, Refleksi, dan lima Formal Quiz.
+- Berikutnya susun Final Boss 20 soal dan lakukan audit menyeluruh terhadap 16 topik/80 soal, distribusi kunci A/B/C/D, editorial kelas 4–6 SD, struktur payload, akurasi sintaks/output, privasi, dan eksekusi interpreter Python 3.12+.
+- Kode belum diuji runtime. Perubahan dokumentasi kurikulum di `preview` saja; tidak ada editor/runtime produk, integrasi, database, aktivasi, deployment, atau merge.
