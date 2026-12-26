@@ -45,16 +45,16 @@ Ikuti `docs/CURRICULUM_MASTER_RULES.md` dan `docs/LESSON_ENGINE_CONTRACT.md`:
 
 | No. | Topik | Kompetensi tingkat Advance | Produk utama |
 |---:|---|---|---|
-| 1 | Arsitektur Aplikasi: Pisahkan Tampilan, Data, dan Logika | Menentukan tanggung jawab Screen, komponen, prosedur, dan struktur data; mengurangi blok duplikat | Aplikasi Inventaris Laboratorium Mini |
+| 1 | Arsitektur Aplikasi: Pisahkan Tampilan, Data, dan Logika | Menentukan tanggung jawab tiap Screen, event, prosedur, dan struktur data dalam batas model Screen App Inventor; mengurangi blok duplikat | Aplikasi Inventaris Laboratorium Mini |
 | 2 | State Machine untuk Alur Aplikasi Kompleks | Memodelkan status dan transisi yang sah; mencegah aksi pada status yang salah | Aplikasi Alur Peminjaman Alat |
 | 3 | Model Data Tangguh dan Aturan Validasi | Menetapkan skema record, field wajib, aturan konsistensi, dan validasi lintas-field | Aplikasi Pengelola Proyek Tim |
 | 4 | Evolusi Data Lokal dan Migrasi Versi | Menyimpan versi skema, mendeteksi data lama, dan memigrasikan data TinyDB secara aman | Aplikasi Portofolio Offline |
 | 5 | Alur Asinkron dan Pengelolaan Beberapa Proses | Mengatur beberapa permintaan/event yang selesai tidak berurutan; menghindari hasil usang | Dashboard Informasi Multi-Sumber |
 | 6 | Klien API Lanjutan: Validasi Respons dan Pagination | Mengambil data bertahap, memvalidasi struktur respons, dan mengelola batas permintaan | Penjelajah Dataset Publik |
-| 7 | Sinkronisasi Offline dan Penyelesaian Konflik | Mengelola antrean perubahan lokal, versi data, konflik, dan sinkronisasi ulang yang aman | Aplikasi Catatan Tim Simulasi |
-| 8 | Pertukaran JSON dan Validasi Berkas | Membaca/menulis JSON terstruktur, memeriksa berkas tidak valid, dan memulihkan kegagalan impor | Pengelola Portofolio Berkas |
-| 9 | Alur Media: Ambil, Kelola, dan Bagikan Berkas | Mengelola hasil kamera/media, metadata sederhana, URI/path, dan berbagi dengan persetujuan pengguna | Jurnal Dokumentasi Kegiatan |
-| 10 | Sensor Gabungan dan Kalibrasi Interaksi | Menggabungkan pembacaan sensor yang relevan, kalibrasi, ambang, dan penyaringan nilai | Aplikasi Kompas Gerak Eksperimen |
+| 7 | Sinkronisasi Offline dan Penyelesaian Konflik | Mengelola antrean perubahan lokal, versi data, konflik, dan sinkronisasi antarperangkat menggunakan CloudDB dengan data fiktif | Aplikasi Catatan Tim Simulasi |
+| 8 | Pertukaran JSON dan Validasi Berkas | Menggunakan DataFile/File untuk membaca dataset JSON/CSV, memvalidasi struktur, dan memulihkan kegagalan impor | Pengelola Portofolio Berkas |
+| 9 | Alur Media: Ambil, Kelola, dan Bagikan Berkas | Mengelola hasil Camera dan pilihan FilePicker, membedakan path/URI, serta berbagi berkas hanya setelah tindakan pengguna | Jurnal Dokumentasi Kegiatan |
+| 10 | Sensor Gabungan dan Kalibrasi Interaksi | Menggabungkan AccelerometerSensor dan OrientationSensor, memeriksa ketersediaan, kalibrasi, ambang, dan penyaringan nilai | Aplikasi Kompas Gerak Eksperimen |
 | 11 | Komunikasi Bluetooth dengan Perangkat Eksternal | Membuat koneksi Bluetooth yang eksplisit, memeriksa status, mengirim/menerima pesan sederhana | Panel Kendali Perangkat Simulasi |
 | 12 | Aplikasi Berbasis Lokasi dengan Privasi | Menggunakan lokasi secara sadar izin, mengurangi presisi data, dan memberi kontrol pengguna | Jurnal Lokasi Fiktif / Pencatat Titik Kegiatan |
 | 13 | Performa, Siklus Hidup, dan Efisiensi Aplikasi | Mengurangi pekerjaan berulang, mengatur Clock/event, dan mengelola sumber daya | Dashboard Ringkas yang Efisien |
@@ -81,9 +81,9 @@ Siswa mengoptimalkan event/sumber daya, memperbaiki aksesibilitas/lokalisasi, me
 - Gunakan komponen dan blok bawaan MIT App Inventor sejauh mungkin. Jika fitur memerlukan extension, extension tidak boleh menjadi syarat wajib kecuali sudah diverifikasi, tersedia, aman, dan dijelaskan terpisah.
 - Jangan memakai API key, password, token, kredensial produksi, atau secret dalam Blocks, TinyDB, file proyek, maupun materi.
 - Web API hanya publik/read-only atau endpoint simulasi yang aman; tidak mengirim data pribadi siswa.
-- Sinkronisasi dan konflik dipraktikkan dengan data contoh/fiktif. Jangan menghubungkan proyek siswa ke backend Bits2Bytes atau database produksi.
-- File/media disimpan dan dibagikan hanya melalui alur yang memang didukung perangkat/Android target. Jelaskan perbedaan path/URI dan izin secara hati-hati; jangan menjanjikan perilaku identik di semua versi Android.
-- Bluetooth hanya diuji dengan perangkat milik sekolah/tutor yang memang disediakan dan diizinkan. Jangan meminta siswa memasangkan perangkat pribadi tanpa pengawasan.
+- CloudDB dapat dipakai hanya untuk demonstrasi sinkronisasi dua perangkat dengan data contoh/fiktif dan namespace proyek latihan. Jelaskan bahwa CloudDB memakai layanan Redis daring; tidak boleh menyimpan data pribadi atau menganggap layanan selalu tersedia. Jangan menghubungkan proyek siswa ke backend Bits2Bytes atau database produksi.
+- File/media dikelola melalui komponen resmi seperti Camera, FilePicker, File, atau Sharing hanya setelah API dan alur spesifiknya diverifikasi. FilePicker.Selection dapat berupa content URI; jangan menganggapnya selalu path filesystem. Jelaskan izin dan batas Android target secara hati-hati.
+- BluetoothClient bawaan menggunakan Bluetooth Classic Serial Port Profile (SPP), bukan Bluetooth Low Energy. Uji hanya dengan perangkat SPP milik sekolah/tutor yang disediakan dan diizinkan; Android 12+ memerlukan penanganan izin koneksi/pemindaian. Jangan meminta siswa memasangkan perangkat pribadi tanpa pengawasan.
 - Lokasi menggunakan data simulasi atau lokasi demonstrasi; jangan merekam lintasan nyata atau lokasi rumah siswa.
 - Sensor tidak boleh diposisikan sebagai alat ukur medis, keselamatan, atau ilmiah presisi.
 - Jangan mengasumsikan setiap siswa memiliki perangkat, koneksi, akun, atau izin instal APK. Sediakan opsi kerja berpasangan dan demonstrasi tutor.
@@ -131,7 +131,7 @@ Blueprint hanya boleh dinyatakan lulus setelah:
 
 Dokumen ini bukan runtime module. Tidak ada module ID, topic ID, engine ID, assessment ID, enrollment, assignment, publication, atau student release yang boleh ditebak atau dibuat dari blueprint. Integrasi aplikasi hanya boleh disiapkan setelah kontrak konten dan kemampuan reader/editor yang ada diperiksa. Runtime MIT App Inventor/AI2 Companion/Android/APK harus ditandai **Belum diuji** sampai benar-benar dijalankan dan hasilnya dicatat.
 
-## 10. Sumber standar internal
+## 10. Referensi teknis resmi yang diverifikasi untuk blueprint\n\n- Procedure Blocks: https://appinventor.mit.edu/explore/ai2/support/blocks/procedures.html — prosedur bernama, argumen, dan nilai balik tersedia; tetap perhatikan bahwa prosedur berada pada konteks Screen.\n- Dictionary Blocks: https://ai2a.appinventor.mit.edu/reference/blocks/dictionaries.html — Dictionary mendukung nilai teks, angka, boolean, list, dan dictionary lain.\n- Web APIs with JSON: https://ai2a.appinventor.mit.edu/reference/other/json-web-apis.html — Web.Get, GotText, responseCode, responseContent, dan JsonTextDecodeWithDictionaries tersedia.\n- Connectivity: https://ai2a.appinventor.mit.edu/reference/components/connectivity.html — BluetoothClient memakai SPP; BLE memerlukan extension terpisah. Android 12+ memiliki permission Bluetooth yang perlu ditangani.\n- Storage: https://ai2a.appinventor.mit.edu/reference/components/storage.html — CloudDB memakai Redis daring, DataFile membaca CSV/JSON, dan File memiliki scope penyimpanan.\n- Media: https://ai2a.appinventor.mit.edu/reference/components/media.html — Camera mengembalikan path melalui AfterPicture; FilePicker.Selection dapat berupa content URI.\n- Sensors: https://ai2a.appinventor.mit.edu/reference/components/sensors.html — sensor dapat tidak tersedia pada perangkat; LocationSensor menunggu provider/event dan harus diuji pada perangkat fisik.\n\n## 11. Sumber standar internal
 
 - `docs/CURRICULUM_MASTER_RULES.md`
 - `docs/CURRICULUM_AUTHORITY.md`
