@@ -174,14 +174,14 @@
 4. **Rancang Tampilan** — Tampilkan nomor halaman, jumlah item, dan status; tombol sebelumnya nonaktif di halaman pertama.
 5. **Lihat Contoh Blocks** — prosedur MuatHalaman(n) menyusun URL dari nomor halaman dan limit lalu memanggil WebData.Get.
 6. **Praktik 1** — Mulai dari halaman 1, limit 5. Pastikan URL berubah ketika nomor halaman berubah.
-7. **Praktik 2** — Di GotText, periksa responseCode dan gunakan JsonTextDecodeWithDictionaries. Periksa hasil dengan is a list? sebelum mengambil item.
-8. **Praktik 3** — Buat prosedur RenderHalaman(listData), kosongkan ListView hanya setelah respons valid, dan atur tombol berdasarkan nomor halaman.
-9. **Rangkai Blocks Lengkap** — Sebelumnya mengurangi nomor halaman minimal 1; Berikutnya menambah nomor; MuatHalaman dipanggil setelah perubahan. Jika respons gagal, pertahankan halaman sebelumnya.
+7. **Praktik 2** — Di GotText, periksa responseCode dan gunakan JsonTextDecodeWithDictionaries. Periksa hasil dengan is a list? sebelum mengambil item. Tangani juga event TimedOut(url).
+8. **Praktik 3** — Pisahkan page (halaman yang sudah tampil) dari requestedPage (halaman yang sedang diminta). Buat prosedur RenderHalaman(listData), kosongkan ListView hanya setelah respons valid, dan atur tombol berdasarkan status loading serta ada/tidaknya halaman berikutnya.
+9. **Rangkai Blocks Lengkap** — Tombol tidak mengubah page langsung; tombol hanya meminta MuatHalaman(page±1). Page baru ditetapkan setelah respons valid. Abaikan respons dengan URL yang bukan activeUrl. Jika halaman berikutnya mengembalikan List kosong, pertahankan halaman terakhir yang berisi data dan nonaktifkan Berikutnya. Jika respons gagal/timeout, pertahankan halaman sebelumnya.
 10. **Uji di Android** — Uji halaman 1, 2, kembali ke 1, respons kosong, dan koneksi terputus.
 11. **Cari dan Perbaiki** — Jika aplikasi error saat membaca data, pastikan JSON adalah List sebelum mengambil item dan pastikan List tidak kosong.
 12. **Rangkuman dan Siap Kirim** — Sertakan contoh URL per halaman, bentuk data yang diharapkan, dan hasil pengujian.
 
-**Pengujian:** (a) halaman 1 menampilkan lima record; (b) halaman 2 menampilkan record berbeda; (c) respons bukan List ditolak dengan pesan; (d) kegagalan jaringan tidak menghapus hasil terakhir.  
+**Pengujian:** (a) halaman 1 menampilkan lima record; (b) halaman 2 menampilkan record berbeda; (c) respons bukan List ditolak dengan pesan; (d) halaman di luar data mengunci tombol Berikutnya tanpa menghapus hasil terakhir; (e) timeout, ketukan ganda, dan respons lama tidak mengubah halaman aktif.  
 **Bonus Mission:** Tambahkan tombol “Muat Lagi” yang mengulang halaman aktif tanpa mengubah nomor halaman.  
 **Cek Pemahaman (A/B):** Sebelum mengambil item pertama dari hasil JSON, apa yang perlu dipastikan?  
 - A. Warna ListView sudah benar.
