@@ -1,0 +1,63 @@
+# MIT App Inventor Advance — Runtime Test Matrix
+
+**Status seluruh kasus:** Belum diuji.  
+**Tujuan:** Menjadi daftar uji wajib sebelum modul diintegrasikan dan diaktifkan. Jangan mengubah status menjadi PASS tanpa bukti aktual.
+
+## Data lingkungan yang wajib dicatat
+
+| Field | Nilai saat pengujian |
+|---|---|
+| Tanggal/waktu | Belum diisi |
+| MIT App Inventor Editor version/build | Belum diisi |
+| AI2 Companion version | Belum diisi |
+| Device model | Belum diisi |
+| Android version/API level | Belum diisi |
+| Network (Wi-Fi/mobile/offline) | Belum diisi |
+| Bluetooth device / SPP profile (jika ada) | Belum diisi |
+| Permission state | Belum diisi |
+| APK version code/name (jika diuji) | Belum diisi |
+| Tester dan bukti (screenshot/video/log) | Belum diisi |
+
+## A. Pengujian per topik
+
+| ID | Topik / fokus | Kasus utama | Kondisi tepi wajib | Hasil yang diharapkan | Status |
+|---|---|---|---|---|---|
+| ADV-RT-01 | Arsitektur dan navigasi | Pilih ID barang, buka detail, kembali | ID tidak dikenal; daftar diurutkan ulang | Detail tetap menunjuk record berdasarkan ID; data tidak tertukar | Belum diuji |
+| ADV-RT-02 | State machine | Jalankan Pinjam→Kembalikan→Selesaikan | Aksi tidak sah dan klik berulang | Hanya transisi sah yang mengubah status; status tidak sah tetap | Belum diuji |
+| ADV-RT-03 | Model data | Simpan record tugas valid | Judul/PIC kosong; ID ganda; prioritas tidak sah | Data invalid ditolak sebelum disimpan dengan pesan spesifik | Belum diuji |
+| ADV-RT-04 | Migrasi TinyDB | Migrasikan 3 record V1 ke V2 | Record rusak; versi tak dikenal; aplikasi tertutup saat migrasi | Data sumber tetap aman; schemaVersion hanya naik setelah verifikasi | Belum diuji |
+| ADV-RT-05 | Proses asinkron | Dua Web component memuat sumber berbeda | Salah satu endpoint gagal; request berulang; respons terlambat | Panel independen; respons lama tidak menimpa hasil terbaru | Belum diuji |
+| ADV-RT-06 | Pagination dan JSON API | Muat halaman 1 dan 2 | HTTP gagal; JSON bukan List; List kosong; offline | Halaman valid tampil; data lama tidak terhapus saat gagal | Belum diuji |
+| ADV-RT-07 | CloudDB dan konflik | Dua perangkat menambah log latihan | Offline; append gagal; dua versi record bertabrakan | Antrean lokal bertahan; log bersama tidak kehilangan entri; konflik terlihat | Belum diuji |
+| ADV-RT-08 | JSON file | Baca JSON aset dan ekspor cadangan | File kosong; field hilang; tipe salah; penyimpanan gagal | Record valid masuk; record invalid dilaporkan; ekspor selesai terkonfirmasi | Belum diuji |
+| ADV-RT-09 | Camera/ImagePicker | Ambil foto dan pilih gambar galeri | Izin ditolak; batal; file hilang setelah restart | Preview tampil; metadata tetap; referensi media hilang ditangani | Belum diuji |
+| ADV-RT-10 | Sensor gabungan | Baca accelerometer dan orientasi | Sensor tidak tersedia; noise; tombol berhenti | Ketersediaan ditampilkan; kalibrasi bekerja; event berhenti saat diminta | Belum diuji |
+| ADV-RT-11 | Bluetooth Classic SPP | Pair, connect, kirim ON/OFF, terima balasan | Belum paired; izin ditolak; koneksi putus; delimiter salah; BLE-only device | Status koneksi benar; pesan lengkap; BLE-only tidak diklaim kompatibel | Belum diuji |
+| ADV-RT-12 | LocationSensor | Mulai sesi dan terima LocationChanged | Izin ditolak; provider mati/lambat; accuracy 0; stop | Lokasi hanya tampil saat sesi aktif; status akurasi jujur; tidak ada penyimpanan otomatis | Belum diuji |
+| ADV-RT-13 | Performa dan Clock | Jalankan timer satu kali | Pindah layar; sesi berhenti; timer ganda | Hanya satu timer aktif; event berhenti saat tidak dibutuhkan | Belum diuji |
+| ADV-RT-14 | Aksesibilitas dan lokalisasi | Ganti Bahasa Indonesia/Inggris | Teks panjang; layar kecil; ukuran font besar | Semua label berubah; informasi tidak bergantung pada warna; tidak ada teks terpotong | Belum diuji |
+| ADV-RT-15 | Test strategy dan APK | Jalankan test matrix dan build APK | Companion berbeda dengan APK; izin; data lama | Defect direkam; APK diuji terpisah; metadata build benar | Belum diuji |
+| ADV-RT-16 | Capstone | Uji alur utama aplikasi siswa | Input invalid; fitur lanjutan offline; restart; layout | Kriteria sukses tercapai; fallback berfungsi; bukti uji lengkap | Belum diuji |
+
+## B. Pengujian Bits2Bytes setelah runtime data disetujui
+
+| ID | Role | Kasus | Hasil yang diharapkan | Status |
+|---|---|---|---|---|
+| ADV-B2B-01 | Admin | Modul Advance dan 16 topik tampil di Materi & Proyek | Modul read-only; jumlah dan urutan benar | Belum diuji |
+| ADV-B2B-02 | Admin | Preview seluruh 16 topik | Brief, 12 nodes, A/B check, Reflection, Bonus, Quiz, review tampil | Belum diuji |
+| ADV-B2B-03 | Tutor | Buka topik terjadwal dan laporan | Judul modul berasal dari relasi topic→module terverifikasi | Belum diuji |
+| ADV-B2B-04 | Student | Buka topik tanpa enrollment/release | Akses ditolak sesuai aturan yang ada | Belum diuji |
+| ADV-B2B-05 | Student | Buka topik setelah enrollment/release yang sah | Workspace dan progress stages tampil | Belum diuji |
+| ADV-B2B-06 | Student | Jawab Cek Pemahaman lalu Reflection | Feedback benar/salah; Reflection tepat setelah check; tidak memakai kesempatan Quiz | Belum diuji |
+| ADV-B2B-07 | Student | Kerjakan Formal Quiz | Lima soal; feedback server; dua kesempatan sesuai runtime; kunci tidak bocor ke client | Belum diuji |
+| ADV-B2B-08 | Student | Final Boss setelah syarat unlock | 20 soal; kunci server-side; attempt tercatat | Belum diuji |
+| ADV-B2B-09 | Admin/Tutor/Student | Playwright role flows pada exact Preview SHA | Semua flow lulus tanpa test di-skip; bukti run tersimpan | Belum diuji |
+
+## C. Kriteria kelulusan
+
+1. Semua ADV-RT-01–ADV-RT-16 dijalankan pada minimal satu perangkat Android target; kasus Bluetooth/CloudDB/location/sensor/media diuji pada perangkat yang mendukung fitur.
+2. Semua ADV-B2B-01–ADV-B2B-09 lulus setelah runtime records dan test access disiapkan dengan otorisasi terpisah.
+3. Tidak ada blocker kritis/high yang belum ditangani.
+4. Hasil Companion dan APK dicatat terpisah.
+5. Seluruh data uji adalah data fiktif; tidak menggunakan data pribadi, lokasi rumah, password, token, atau kredensial.
+6. Aktivasi/publication hanya dilakukan setelah laporan pengujian ditinjau dan pemilik memberi persetujuan eksplisit.
