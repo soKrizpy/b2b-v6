@@ -9,12 +9,12 @@
 
 ## MIT App Inventor Intermediate activation preparation — 2026-12-26
 
-- Prepared app-side generic curriculum presentation for Intermediate: Student Quest Map title, dashboard completion logic/copy, Tutor report copy, and Final Boss feedback no longer hardcode Scratch Beginner.
-- Added src/lib/student/dashboard.test.ts for 16-topic module-generic Final Boss readiness and incomplete-topic behavior.
-- Added [MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md](MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md) with source documents, current application support, exact content contract, and the database-owner handoff sequence.
-- No runtime module ID/topic IDs are verified. No DB/Supabase mutations, module activation, publication, enrollment, assignment, student release, manual deployment, merge, Auth/MPIN, or Production changes were made. The Git integration automatically queued a Preview deployment for the Preview commit.
-- Before claiming the module is ready for student activation, the database owner must import it as draft using the existing module 36 schema/import process and return the exact module/topic IDs; then run Admin preview audit and exact-SHA CI/E2E. Activation/publication/student access remain separate owner-approved operations.
-
+- Imported the complete Intermediate curriculum into the existing Supabase project `enfqoofluceqrlcjemfu`: module **37**, topics **264–279**, all retained as draft and module `is_active=false`.
+- Imported 16 × 12 = **192 learning nodes**, 16 Project Briefs, 16 A/B checks, 16 reflections, 16 Bonus Missions, **80 Formal Quiz questions** (with explanations), and Final Boss assessment **8** with 20 questions.
+- Verified quiz answer-key distributions: Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Database verification returned 16 populated topics, 16 draft, 0 published, module inactive.
+- Import was limited to curriculum content rows. No topic publication, module activation, enrollment, assignment, student release, schema change, or manual deployment was performed.
+- Remaining activation-readiness work: Admin preview audit, Tutor Reports API hardcode fix (currently reports `Scratch Beginner` rather than resolving the verified topic→module relation; backend owner must handle this), exact-SHA CI/Playwright verification, and an explicit owner decision before activation/publication/student access.
+- Source and runtime mapping: [MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md](MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md).
 ## Read first
 
 1. `AGENTS.md`
