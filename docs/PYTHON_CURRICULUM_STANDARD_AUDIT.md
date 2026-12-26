@@ -372,3 +372,8 @@ Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenc
 ## Checkpoint Python Intermediate — Python 3.12.7
 
 Pengguna melaporkan pemeriksaan sintaks seluruh blok Python Intermediate berhasil menggunakan Python 3.12.7. Catatan ini membuktikan pemeriksaan grammar melalui `compile()` berdasarkan laporan pengguna; bukan bukti eksekusi runtime. Intermediate tetap DRAFT sampai uji runtime Python 3.12.7 selesai. Python Advance menunggu Intermediate FINAL.
+
+
+## Penutupan checkpoint Intermediate — 2026-12-26
+
+Pengguna telah memasang Python 3.12.7 dan melaporkan pemeriksaan sintaks berhasil. Uji runtime Python 3.12.7 tidak dilanjutkan atas keputusan pengguna. Dengan demikian, Intermediate tetap **DRAFT**: penyusunan materi dan audit statis selesai, tetapi verifikasi runtime khusus Python 3.12.7 belum dikonfirmasi. Python Advance tetap menunggu keputusan untuk memulai setelah status Intermediate disepakati. Tidak ada perubahan aplikasi, database, CI/CD, atau deployment.
