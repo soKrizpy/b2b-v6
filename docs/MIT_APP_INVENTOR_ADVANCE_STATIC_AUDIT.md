@@ -134,3 +134,10 @@ No Supabase/database reads or writes were performed in this audit pass. No modul
 
 - Topics 6, 10, 11, and 12 received a further official-contract review. Pagination now handles timeout/stale/empty-last-page behavior; sensor availability is independent and azimuth wrap-around is covered; Bluetooth device selection is explicitly paired-only with permission/Clock lifecycle handling; LocationChanged uses its actual three-parameter signature and checks HasAccuracy/HasLongitudeLatitude instead of treating zero values as missing.
 - Runtime matrix ADV-RT-06, ADV-RT-10, ADV-RT-11, and ADV-RT-12 include these cases. All runtime/device cases remain **Belum diuji**.
+
+
+## 13. Release readiness vs student runtime pilot (2026-12-26)
+
+The static audit and Block Recipes review are the pre-pilot quality gate. AI2 Companion and physical Android execution remain unverified and must be recorded honestly; however, completing every device test for all 16 projects before students can begin is not a blanket prerequisite. Under supervised learning, students test incrementally in AI2 Companion and tutors record evidence in the Runtime Test Matrix. Device-dependent topics must be used only with compatible devices, permissions, privacy guidance, and a safe fallback. APK build/install/execution is a separate milestone and must be recorded separately from Companion results.
+
+This staged approach does not waive Bits2Bytes integration, CI/Playwright, data authorization, publication, enrollment, assignment, or student-release gates.
