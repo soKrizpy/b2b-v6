@@ -270,8 +270,8 @@ Apa kegunaan utama format JSON?
 ### Soal 2
 Fungsi apa yang menulis objek Python ke file JSON?
 - A. `json.read()`
-- B. `json.load()`
-- C. `json.dump()`
+- B. `json.dump()`
+- C. `json.load()`
 - D. `json.open()`
 
 **Kunci: C.** `json.dump()` menulis data Python ke file yang sudah dibuka untuk penulisan.
@@ -279,8 +279,8 @@ Fungsi apa yang menulis objek Python ke file JSON?
 ### Soal 3
 Apa hasil umum dari `json.load(file)` ketika file berisi JSON object?
 - A. Selalu menghasilkan string biasa.
-- B. Menghasilkan dictionary Python.
-- C. Menghasilkan nama file.
+- B. Menghasilkan nama file.
+- C. Menghasilkan dictionary Python.
 - D. Menghasilkan fungsi baru.
 
 **Kunci: B.** JSON object dibaca sebagai dictionary Python, sehingga key dapat digunakan untuk mengakses nilainya.
@@ -296,9 +296,9 @@ Exception apa yang perlu ditangani jika isi file bukan JSON yang valid?
 
 ### Soal 5
 Mengapa program perlu memeriksa key sebelum mengakses `data["level"]`?
-- A. Agar file otomatis berubah menjadi CSV.
+- A. Agar program dapat menghindari akses key yang tidak tersedia.
 - B. Agar semua angka menjadi string.
-- C. Agar program dapat menghindari akses key yang tidak tersedia.
+- C. Agar file otomatis berubah menjadi CSV.
 - D. Agar JSON tidak perlu dibaca.
 
 **Kunci: C.** Memeriksa keberadaan key membantu mencegah `KeyError` saat data tidak lengkap.
@@ -611,8 +611,8 @@ Tambahkan kolom `status` pada ringkasan untuk menghitung berapa peserta memperol
 
 ### Soal 1
 Apa bentuk data yang cocok disimpan dalam CSV?
-- A. Tabel dengan baris dan kolom.
-- B. Kumpulan instruksi untuk menjalankan Python.
+- A. Kumpulan instruksi untuk menjalankan Python.
+- B. Tabel dengan baris dan kolom.
 - C. Gambar dengan lapisan transparan.
 - D. Rekaman suara.
 
@@ -630,26 +630,26 @@ Apa yang dilakukan `csv.DictReader()`?
 ### Soal 3
 Mengapa nilai skor dari CSV perlu dikonversi sebelum dijumlahkan?
 - A. Karena semua CSV hanya berisi angka negatif.
-- B. Karena nilai yang dibaca umumnya berupa teks.
-- C. Karena DictReader selalu menghasilkan tuple.
-- D. Karena file CSV tidak dapat menyimpan angka.
+- B. Karena DictReader selalu menghasilkan tuple.
+- C. Karena file CSV tidak dapat menyimpan angka.
+- D. Karena nilai yang dibaca umumnya berupa teks.
 
 **Kunci: B.** Data dari CSV dibaca sebagai teks. Konversi ke integer diperlukan agar skor dapat dihitung secara numerik.
 
 ### Soal 4
 Apa fungsi `writeheader()` pada DictWriter?
-- A. Menghapus semua baris data.
+- A. Menulis baris nama kolom ke file.
 - B. Mengurutkan record menurut nama.
 - C. Mengubah setiap nilai menjadi integer.
-- D. Menulis baris nama kolom ke file.
+- D. Menghapus semua baris data.
 
 **Kunci: D.** writeheader() menulis header sesuai daftar fieldnames yang diberikan.
 
 ### Soal 5
 Mengapa skor perlu diperiksa berada pada rentang 0 sampai 100?
 - A. Agar nama peserta menjadi unik.
-- B. Agar file CSV selalu memiliki dua kolom.
-- C. Agar nilai yang tidak sesuai aturan tidak ikut dihitung.
+- B. Agar nilai yang tidak sesuai aturan tidak ikut dihitung.
+- C. Agar file CSV selalu memiliki dua kolom.
 - D. Agar program tidak perlu membaca header.
 
 **Kunci: C.** Validasi rentang mencegah nilai yang tidak masuk akal atau di luar aturan kuis ikut masuk ke ringkasan.
@@ -669,5 +669,5 @@ Mengapa skor perlu diperiksa berada pada rentang 0 sampai 100?
 - Kunci Topik 11: A-B-C-D-A.
 - Kunci Topik 12: B-C-D-A-B.
 - Distribusi kunci Batch 06: A=3, B=3, C=2, D=2; pola merupakan bagian rotasi modul.
-- Runtime: belum diuji pada saat draft dibuat. Jangan mengklaim runtime PASS sampai kedua proyek dijalankan dan hasilnya dicatat.
+- Runtime Python 3.13.5: proyek JSON lulus empat skenario (simpan/baca valid, JSON rusak, tipe JSON salah, key wajib hilang); proyek CSV lulus tujuh skenario (file hilang, data valid, header salah, nama kosong, skor teks, skor di luar rentang, tanpa record). Pengujian memakai folder sementara terpisah. Ini bukan bukti bahwa semua snippet atau semua jalur telah diuji.
 - Audit editorial, seluruh snippet, seluruh jalur input, dan kompatibilitas lintas versi Python masih terbuka.
