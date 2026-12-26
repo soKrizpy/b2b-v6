@@ -274,7 +274,7 @@ Fungsi apa yang menulis objek Python ke file JSON?
 - C. `json.load()`
 - D. `json.open()`
 
-**Kunci: C.** `json.dump()` menulis data Python ke file yang sudah dibuka untuk penulisan.
+**Kunci: B.** `json.dump()` menulis data Python ke file yang sudah dibuka untuk penulisan.
 
 ### Soal 3
 Apa hasil umum dari `json.load(file)` ketika file berisi JSON object?
@@ -283,7 +283,7 @@ Apa hasil umum dari `json.load(file)` ketika file berisi JSON object?
 - C. Menghasilkan dictionary Python.
 - D. Menghasilkan fungsi baru.
 
-**Kunci: B.** JSON object dibaca sebagai dictionary Python, sehingga key dapat digunakan untuk mengakses nilainya.
+**Kunci: C.** JSON object dibaca sebagai dictionary Python, sehingga key dapat digunakan untuk mengakses nilainya.
 
 ### Soal 4
 Exception apa yang perlu ditangani jika isi file bukan JSON yang valid?
@@ -301,7 +301,7 @@ Mengapa program perlu memeriksa key sebelum mengakses `data["level"]`?
 - C. Agar file otomatis berubah menjadi CSV.
 - D. Agar JSON tidak perlu dibaca.
 
-**Kunci: C.** Memeriksa keberadaan key membantu mencegah `KeyError` saat data tidak lengkap.
+**Kunci: A.** Memeriksa keberadaan key membantu mencegah `KeyError` saat data tidak lengkap.
 
 ---
 
@@ -616,7 +616,7 @@ Apa bentuk data yang cocok disimpan dalam CSV?
 - C. Gambar dengan lapisan transparan.
 - D. Rekaman suara.
 
-**Kunci: A.** CSV dirancang untuk menyimpan data tabular, yaitu data yang tersusun dalam baris dan kolom.
+**Kunci: B.** CSV dirancang untuk menyimpan data tabular, yaitu data yang tersusun dalam baris dan kolom.
 
 ### Soal 2
 Apa yang dilakukan `csv.DictReader()`?
@@ -634,7 +634,7 @@ Mengapa nilai skor dari CSV perlu dikonversi sebelum dijumlahkan?
 - C. Karena file CSV tidak dapat menyimpan angka.
 - D. Karena nilai yang dibaca umumnya berupa teks.
 
-**Kunci: B.** Data dari CSV dibaca sebagai teks. Konversi ke integer diperlukan agar skor dapat dihitung secara numerik.
+**Kunci: D.** Data dari CSV dibaca sebagai teks. Konversi ke integer diperlukan agar skor dapat dihitung secara numerik.
 
 ### Soal 4
 Apa fungsi `writeheader()` pada DictWriter?
@@ -643,7 +643,7 @@ Apa fungsi `writeheader()` pada DictWriter?
 - C. Mengubah setiap nilai menjadi integer.
 - D. Menghapus semua baris data.
 
-**Kunci: D.** writeheader() menulis header sesuai daftar fieldnames yang diberikan.
+**Kunci: A.** writeheader() menulis header sesuai daftar fieldnames yang diberikan.
 
 ### Soal 5
 Mengapa skor perlu diperiksa berada pada rentang 0 sampai 100?
@@ -652,7 +652,7 @@ Mengapa skor perlu diperiksa berada pada rentang 0 sampai 100?
 - C. Agar file CSV selalu memiliki dua kolom.
 - D. Agar program tidak perlu membaca header.
 
-**Kunci: C.** Validasi rentang mencegah nilai yang tidak masuk akal atau di luar aturan kuis ikut masuk ke ringkasan.
+**Kunci: B.** Validasi rentang mencegah nilai yang tidak masuk akal atau di luar aturan kuis ikut masuk ke ringkasan.
 
 ---
 
@@ -668,6 +668,6 @@ Mengapa skor perlu diperiksa berada pada rentang 0 sampai 100?
 - Formal Quiz: 10 soal.
 - Kunci Topik 11: A-B-C-D-A.
 - Kunci Topik 12: B-C-D-A-B.
-- Distribusi kunci Batch 06: A=3, B=3, C=2, D=2; pola merupakan bagian rotasi modul.
+- Kunci setiap soal telah dicocokkan dengan opsi jawaban yang benar, bukan hanya posisi huruf.
 - Runtime Python 3.13.5: proyek JSON lulus empat skenario (simpan/baca valid, JSON rusak, tipe JSON salah, key wajib hilang); proyek CSV lulus tujuh skenario (file hilang, data valid, header salah, nama kosong, skor teks, skor di luar rentang, tanpa record). Pengujian memakai folder sementara terpisah. Ini bukan bukti bahwa semua snippet atau semua jalur telah diuji.
 - Audit editorial, seluruh snippet, seluruh jalur input, dan kompatibilitas lintas versi Python masih terbuka.
