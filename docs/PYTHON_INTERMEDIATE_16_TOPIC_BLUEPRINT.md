@@ -149,7 +149,7 @@ Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tah
 - Struktur Batch 08: 24 learning nodes; dua Project Brief empat field; dua proyek utama; dua Bonus Mission; dua Cek Pemahaman A/B; dua Refleksi; 10 Formal Quiz.
 - Rotasi kunci: Topik 15 C-D-A-B-C; Topik 16 D-A-B-C-D.
 - Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih: katalog kosong, penambahan dua buku, ID duplikat, peminjaman dan penolakan peminjaman ulang, pengembalian, simpan/muat ulang, serta JSON rusak.
-- Catatan runtime pada tahap authoring ini telah diperbarui oleh Bagian 17: seluruh 128 blok telah dieksekusi pada Python 3.13.5 dan 69/69 blok Output direkonsiliasi manual. Verifikasi Python 3.12 tetap BLOCKED.
+- Catatan runtime pada tahap authoring ini telah diperbarui oleh Bagian 17: seluruh 128 blok telah dieksekusi pada Python 3.13.5. Review manual contoh kode/output telah dilakukan, tetapi rekonsiliasi menyeluruh setiap blok Output belum dilakukan. Verifikasi Python 3.12 tetap BLOCKED.
 - Python Advance tetap menunggu Python Intermediate dinyatakan FINAL.
 
 
@@ -160,7 +160,7 @@ Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tah
 - Rotasi kunci global diperiksa ulang dan dikoreksi pada Batch 04, 06, dan 07. Distribusi akhir: A=20, B=20, C=20, D=20.
 - Final Boss 20 soal tersedia; distribusi kunci A/B/C/D masing-masing 5.
 - Hasil dan gate yang belum selesai dicatat di `docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md`.
-- Catatan status awal ini superseded oleh Bagian 17: audit editorial/semantik, runtime 128/128, dan rekonsiliasi output 69/69 telah selesai; verifikasi Python 3.12 masih BLOCKED.
+- Catatan status awal ini superseded oleh Bagian 17: audit editorial/semantik, runtime 128/128 telah selesai; rekonsiliasi output menyeluruh dan verifikasi Python 3.12 masih BLOCKED.
 - Python Advance tetap ditunda sampai Intermediate FINAL.
 
 
