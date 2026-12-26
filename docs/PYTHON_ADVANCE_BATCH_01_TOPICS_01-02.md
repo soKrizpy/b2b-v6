@@ -435,5 +435,5 @@ B. Type hints mendokumentasikan tipe yang diharapkan, tetapi validasi runtime te
 - 2 Project Brief dengan empat field.
 - 2 proyek utama dan 2 Bonus Mission.
 - 2 Cek Pemahaman A/B dan 2 refleksi.
-- 10 Formal Quiz; distribusi kunci batch ini sementara: A=3, B=4, C=2, D=1. Distribusi final harus diseimbangkan secara global pada 80 soal.
+- 10 Formal Quiz; distribusi kunci batch ini sementara: A=2, B=3, C=3, D=2. Distribusi final harus diseimbangkan secara global pada 80 soal.
 - Status: draft; belum dilakukan runtime execution pada Python 3.12.
