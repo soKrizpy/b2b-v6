@@ -193,16 +193,16 @@ Buat Kartu Klub Imajinasi dengan nama klub rekaan, moto, dan tiga kegiatan. Guna
 ## Formal Quiz — 5 soal
 **1. Apa yang dimaksud program komputer?**
 - A. Kumpulan instruksi untuk komputer
-- B. Gambar yang selalu bergerak
-- C. Nama sebuah keyboard
-- D. Kabel penghubung komputer
+- B. Kumpulan gambar yang disimpan sebagai satu berkas
+- C. Perintah untuk mengubah tampilan layar
+- D. Alat untuk mengetik instruksi
 **Kunci A.** Program berisi instruksi yang dijalankan komputer; pilihan lain bukan pengertian program.
 
 **2. Apa fungsi print()?**
-- A. Menghapus semua kode
+- A. Menyimpan teks ke dalam variabel
 - B. Menampilkan informasi ke layar
-- C. Mematikan komputer
-- D. Mengubah warna layar
+- C. Memeriksa tipe data
+- D. Mengulang instruksi beberapa kali
 **Kunci B.** print() menampilkan nilai atau teks, bukan menghapus kode atau mengatur perangkat.
 
 **3. Apa urutan teks yang muncul dari dua perintah print() berikut?**
@@ -225,8 +225,8 @@ print("Ceria")
 
 **5. Mengapa teks pada print() diapit tanda kutip?**
 - A. Agar Python mengenalinya sebagai teks
-- B. Agar komputer berbicara
-- C. Agar program berjalan lebih cepat
+- B. Agar Python menampilkan teks sebagai baris baru
+- C. Agar Python mengenali teks sebagai perintah
 - D. Agar baris menjadi komentar
 **Kunci A.** Tanda kutip menandai data teks. Tanpanya, Python dapat menganggap kata sebagai nama variabel.
 
