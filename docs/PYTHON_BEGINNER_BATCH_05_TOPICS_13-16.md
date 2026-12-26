@@ -599,7 +599,7 @@ Pengujian batas membantu menemukan kesalahan seperti memakai `>` ketika seharusn
 ## Project Brief
 - **title:** Tim Detektif Kode
 - **description:** Latihan memperbaiki program penghitung total belanja yang memiliki kesalahan, kemudian menguji hasilnya dengan beberapa data.
-- **instructions:** Periksa fungsi penghitung total. Pastikan harga dikalikan jumlah barang. Perbaiki nama atau operasi yang keliru jika ada. Uji setidaknya tiga pasangan harga dan jumlah, termasuk jumlah nol.
+- **instructions:** Periksa fungsi penghitung total. Pastikan operasi yang digunakan adalah perkalian harga dengan jumlah barang. Uji setidaknya tiga pasangan harga dan jumlah, termasuk jumlah nol.
 - **referenceUrl:** ""
 
 ## Proyek utama — Tim Detektif Kode
