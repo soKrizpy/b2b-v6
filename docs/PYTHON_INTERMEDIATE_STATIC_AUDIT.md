@@ -1,6 +1,6 @@
 # Python Intermediate — Audit Struktural dan Asesmen
 
-**Status:** Audit struktural dan rotasi kunci lulus; audit editorial/teknis/runtime menyeluruh masih terbuka.  
+**Status:** Audit struktural, editorial, dan semantik lulus; audit teknis/runtime menyeluruh masih terbuka.  
 **Tanggal pemeriksaan:** 2026-12-26  
 **Branch:** `preview`  
 **Baseline kurikulum:** Python 3.12+, standard library saja.
@@ -164,12 +164,12 @@ Status tahap ini: **PASS untuk review editorial dan semantik Topik 13–16 serta
 
 ## 11. Pekerjaan yang masih wajib sebelum status FINAL
 
-- [ ] Audit editorial baris demi baris untuk 16 topik: ketepatan konsep, urutan belajar, bahasa SMP, dan konsistensi istilah.
-- [ ] Review semantic answer-key seluruh 80 Formal Quiz, termasuk penjelasan dan kualitas distractor; rotasi posisi sudah lulus, tetapi itu tidak otomatis membuktikan semua kunci benar.
-- [ ] Periksa ulang contoh kode, label source/output, dan kesesuaian output pada seluruh batch.
+- [x] Audit editorial baris demi baris untuk 16 topik: ketepatan konsep, urutan belajar, bahasa SMP, dan konsistensi istilah.
+- [x] Review semantik seluruh 80 kunci Formal Quiz dan penjelasannya; seluruh kunci cocok dengan opsi yang benar dan rotasi global.
+- [x] Pemeriksaan manual contoh kode, label source/output, dan konsistensi output pada seluruh batch. Eksekusi runtime untuk setiap snippet tetap belum dilakukan.
 - [ ] Lengkapi pengujian runtime yang belum tercatat, khususnya proyek Topik 01 dan snippet penting lain yang belum diuji.
 - [ ] Uji skenario batas/negatif yang relevan pada setiap proyek utama.
-- [ ] Review editorial Final Boss dan pastikan cakupan seimbang dengan seluruh materi.
+- [x] Review editorial Final Boss dan kesesuaian cakupan dengan seluruh materi.
 - [ ] Perbarui README, AI_HANDOFF, blueprint, dan audit standar setelah semua gate selesai.
 
 ## 12. Batas scope
