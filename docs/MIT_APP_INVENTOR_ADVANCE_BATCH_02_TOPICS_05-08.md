@@ -373,7 +373,7 @@
 2. Mengapa setiap perubahan perlu changeId unik?  
    A. Untuk membedakan entri dan mencegah pengiriman ganda dianggap perubahan baru.  
    B. Untuk memperindah UI.  
-   C. Agar tidak ada konflik sama sekali; meskipun hasil baca dan validasi belum selesai.
+   C. Agar tidak ada konflik sama sekali.
    D. Agar koneksi Bluetooth aktif.  
    **Kunci: A.** Pembahasan: ID perubahan membantu mengenali entri yang sama ketika proses sinkronisasi diulang.
 3. CloudDB.AppendValueToList berguna pada contoh ini karena…  
@@ -417,7 +417,7 @@
     "options": [
       "Untuk membedakan entri dan mencegah pengiriman ganda dianggap perubahan baru.",
       "Untuk memperindah UI.",
-      "Agar tidak ada konflik sama sekali; meskipun hasil baca dan validasi belum selesai.",
+      "Agar tidak ada konflik sama sekali.",
       "Agar koneksi Bluetooth aktif."
     ],
     "answer_index": 0,
