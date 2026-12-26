@@ -35,6 +35,27 @@
 - B. Karena semua gambar selalu disimpan di TinyDB.
 - Feedback benar: Tepat. Aplikasi harus mengikuti jenis referensi yang diberikan sistem.
 - Feedback salah: Belum tepat. Selection dapat berupa content URI, bukan selalu alamat file biasa.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Mengapa FilePicker.Selection tidak boleh selalu diperlakukan sebagai path filesystem?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Karena nilainya dapat berupa content URI yang memiliki aturan akses berbeda."
+    },
+    {
+      "id": "B",
+      "label": "Karena semua gambar selalu disimpan di TinyDB."
+    }
+  ],
+  "correctOption": "A",
+  "correctFeedback": "Tepat. Aplikasi harus mengikuti jenis referensi yang diberikan sistem.",
+  "incorrectFeedback": "Belum tepat. Selection dapat berupa content URI, bukan selalu alamat file biasa."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -69,6 +90,68 @@
    D. memberi status referensi tidak tersedia dan meminta pengguna memilih ulang.  
    **Kunci: D.** Pembahasan: Jangan menebak lokasi file; berikan jalur pemulihan yang aman.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Event Camera.AfterPicture memberikan…",
+    "options": [
+      "nomor versi aplikasi.",
+      "alamat email pengguna.",
+      "path gambar yang dapat digunakan untuk menampilkan hasil foto.",
+      "daftar Bluetooth."
+    ],
+    "answer_index": 2,
+    "explanation": "Dokumentasi Camera menyebut argumen image pada AfterPicture adalah path file hasil pengambilan."
+  },
+  {
+    "question": "Apa yang perlu dilakukan ketika pengguna membatalkan pemilihan gambar?",
+    "options": [
+      "Membuat record kosong.",
+      "Menangani pembatalan tanpa menyimpan data media yang tidak ada.",
+      "Menghapus semua jurnal.",
+      "Menutup TinyDB."
+    ],
+    "answer_index": 1,
+    "explanation": "Pembatalan bukan hasil pemilihan; aplikasi tidak boleh membuat catatan seolah media tersedia."
+  },
+  {
+    "question": "Mengapa metadata foto sebaiknya dipisahkan dari referensi file?",
+    "options": [
+      "Agar aplikasi tidak perlu gambar.",
+      "Agar semua foto menjadi teks.",
+      "Agar izin kamera selalu diterima.",
+      "Agar judul dan catatan tetap dapat ditampilkan meskipun referensi media tidak tersedia."
+    ],
+    "answer_index": 3,
+    "explanation": "Data catatan dan akses ke file adalah dua hal berbeda."
+  },
+  {
+    "question": "ImagePicker digunakan untuk…",
+    "options": [
+      "memilih gambar melalui galeri perangkat.",
+      "menghubungkan sensor lokasi.",
+      "mengirim pesan Bluetooth.",
+      "menguji API."
+    ],
+    "answer_index": 0,
+    "explanation": "ImagePicker menampilkan pemilih gambar dan menyediakan Selection."
+  },
+  {
+    "question": "Jika gambar tidak dapat dibuka kembali setelah aplikasi dimulai ulang, tindakan yang tepat adalah…",
+    "options": [
+      "mengarang path baru.",
+      "menghapus semua metadata.",
+      "menganggap gambar pasti rusak.",
+      "memberi status referensi tidak tersedia dan meminta pengguna memilih ulang."
+    ],
+    "answer_index": 3,
+    "explanation": "Jangan menebak lokasi file; berikan jalur pemulihan yang aman."
+  }
+]
+```
 ---
 ## Topik 10 — Sensor Gabungan dan Kalibrasi Interaksi
 
@@ -103,6 +186,27 @@
 - B. Menetapkan nilai acuan agar perubahan dapat dibandingkan secara relatif. **Benar.**
 - Feedback benar: Tepat. Kalibrasi memberi titik awal untuk membaca perubahan relatif pada perangkat itu.
 - Feedback salah: Belum tepat. Kalibrasi tidak membuat semua perangkat identik; ia menetapkan acuan lokal.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Apa tujuan kalibrasi?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Menghapus izin perangkat."
+    },
+    {
+      "id": "B",
+      "label": "Menetapkan nilai acuan agar perubahan dapat dibandingkan secara relatif."
+    }
+  ],
+  "correctOption": "B",
+  "correctFeedback": "Tepat. Kalibrasi memberi titik awal untuk membaca perubahan relatif pada perangkat itu.",
+  "incorrectFeedback": "Belum tepat. Kalibrasi tidak membuat semua perangkat identik; ia menetapkan acuan lokal."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -137,6 +241,68 @@
    D. Kode untuk mengaktifkan GPS.  
    **Kunci: A.** Pembahasan: Acuan awal membuat pembacaan perubahan lebih bermakna untuk perangkat yang sedang diuji.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa langkah pertama sebelum memakai sensor?",
+    "options": [
+      "Memeriksa apakah sensor tersedia dan mengaktifkannya sesuai kebutuhan.",
+      "Menyimpan semua nilai ke CloudDB.",
+      "Menghapus aplikasi.",
+      "Meminta izin kamera."
+    ],
+    "answer_index": 0,
+    "explanation": "Perangkat tidak selalu memiliki semua sensor; cek Available sebelum mengandalkannya."
+  },
+  {
+    "question": "Mengapa ambang perubahan digunakan?",
+    "options": [
+      "Untuk membuat sensor selalu aktif.",
+      "Untuk mengabaikan semua gerakan besar.",
+      "Untuk mengurangi pembaruan akibat perubahan kecil/noise.",
+      "Untuk mengubah nilai menjadi lokasi."
+    ],
+    "answer_index": 2,
+    "explanation": "Ambang membantu UI lebih stabil ketika nilai sensor sedikit berfluktuasi."
+  },
+  {
+    "question": "Saat pengguna menekan Berhenti, aplikasi sebaiknya…",
+    "options": [
+      "menghapus sensor dari proyek.",
+      "menonaktifkan event sensor dengan Enabled false.",
+      "menyimpan semua nilai sebagai password.",
+      "membuka Screen baru."
+    ],
+    "answer_index": 1,
+    "explanation": "Properti Enabled mengontrol apakah sensor menghasilkan event."
+  },
+  {
+    "question": "Mengapa hasil sensor harus diuji pada perangkat fisik?",
+    "options": [
+      "Karena editor tidak memiliki tombol.",
+      "Karena semua sensor memiliki nilai tetap.",
+      "Karena TinyDB tidak tersedia.",
+      "Karena ketersediaan dan respons sensor bergantung pada perangkat nyata."
+    ],
+    "answer_index": 3,
+    "explanation": "Emulator tidak selalu meniru sensor dan tiap perangkat memiliki karakteristik berbeda."
+  },
+  {
+    "question": "Apa arti nilai kalibrasi?",
+    "options": [
+      "Nilai acuan awal untuk membandingkan perubahan berikutnya.",
+      "Nilai yang selalu sama di semua HP.",
+      "Bukti bahwa sensor tidak membutuhkan uji.",
+      "Kode untuk mengaktifkan GPS."
+    ],
+    "answer_index": 0,
+    "explanation": "Acuan awal membuat pembacaan perubahan lebih bermakna untuk perangkat yang sedang diuji."
+  }
+]
+```
 ---
 ## Topik 11 — Komunikasi Bluetooth dengan Perangkat Eksternal
 
@@ -171,6 +337,27 @@
 - B. Tidak. BluetoothClient memakai Bluetooth Classic SPP; BLE memerlukan extension terpisah. **Benar.**
 - Feedback benar: Tepat. Jangan menyamakan Bluetooth Classic SPP dengan Bluetooth Low Energy.
 - Feedback salah: Belum tepat. Komponen bawaan ini memakai SPP; BLE berada di luar cakupan tanpa extension.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Apakah BluetoothClient bawaan MIT App Inventor digunakan untuk BLE?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Ya, otomatis mendukung semua protokol BLE."
+    },
+    {
+      "id": "B",
+      "label": "Tidak. BluetoothClient memakai Bluetooth Classic SPP; BLE memerlukan extension terpisah."
+    }
+  ],
+  "correctOption": "B",
+  "correctFeedback": "Tepat. Jangan menyamakan Bluetooth Classic SPP dengan Bluetooth Low Energy.",
+  "incorrectFeedback": "Belum tepat. Komponen bawaan ini memakai SPP; BLE berada di luar cakupan tanpa extension."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -205,6 +392,68 @@
    D. ukuran icon.  
    **Kunci: C.** Pembahasan: Kedua sisi perlu menyepakati cara menandai akhir pesan.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "BluetoothClient bawaan memakai protokol…",
+    "options": [
+      "Wi-Fi Direct.",
+      "NFC.",
+      "Bluetooth Classic Serial Port Profile (SPP).",
+      "Bluetooth Low Energy secara otomatis."
+    ],
+    "answer_index": 2,
+    "explanation": "Dokumentasi komponen menyatakan BluetoothClient menggunakan SPP."
+  },
+  {
+    "question": "Sebelum mengirim pesan, aplikasi harus…",
+    "options": [
+      "memastikan IsConnected true.",
+      "menghapus daftar perangkat.",
+      "menutup Screen.",
+      "mematikan Bluetooth."
+    ],
+    "answer_index": 0,
+    "explanation": "Perintah hanya dapat dikirim ketika koneksi aktif."
+  },
+  {
+    "question": "Apa kegunaan BytesAvailableToReceive?",
+    "options": [
+      "Menghitung jumlah Screen.",
+      "Menentukan warna tombol.",
+      "Memasangkan perangkat otomatis.",
+      "Memeriksa jumlah byte yang tersedia sebelum membaca stream."
+    ],
+    "answer_index": 3,
+    "explanation": "Pemeriksaan ini mencegah pembacaan ketika belum ada data yang tersedia."
+  },
+  {
+    "question": "Pada Android 12+, apa yang perlu diperhatikan?",
+    "options": [
+      "Semua izin Bluetooth otomatis diberikan.",
+      "Izin BLUETOOTH_CONNECT/SCAN perlu ditangani sesuai event permission.",
+      "BluetoothClient berubah menjadi BLE.",
+      "Clock tidak dapat digunakan."
+    ],
+    "answer_index": 1,
+    "explanation": "Dokumentasi menyebut permission connect/scan dapat memicu PermissionDenied jika belum diberikan."
+  },
+  {
+    "question": "Jika pesan yang diterima terpotong, pemeriksaan yang tepat adalah…",
+    "options": [
+      "warna UI.",
+      "nama aplikasi.",
+      "delimiter dan format pesan pada kedua perangkat.",
+      "ukuran icon."
+    ],
+    "answer_index": 2,
+    "explanation": "Kedua sisi perlu menyepakati cara menandai akhir pesan."
+  }
+]
+```
 ---
 ## Topik 12 — Aplikasi Berbasis Lokasi dengan Privasi
 
@@ -239,6 +488,27 @@
 - B. Setelah pengguna memilih Mulai dan memahami tujuan penggunaan lokasi. **Benar.**
 - Feedback benar: Betul. Lokasi hanya dipakai saat diperlukan dan diketahui pengguna.
 - Feedback salah: Belum tepat. Penggunaan lokasi perlu transparan, terbatas, dan dapat dihentikan pengguna.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Kapan aplikasi sebaiknya mengaktifkan LocationSensor?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Sejak awal tanpa memberi tahu pengguna."
+    },
+    {
+      "id": "B",
+      "label": "Setelah pengguna memilih Mulai dan memahami tujuan penggunaan lokasi."
+    }
+  ],
+  "correctOption": "B",
+  "correctFeedback": "Betul. Lokasi hanya dipakai saat diperlukan dan diketahui pengguna.",
+  "incorrectFeedback": "Belum tepat. Penggunaan lokasi perlu transparan, terbatas, dan dapat dihentikan pengguna."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -273,6 +543,68 @@
    D. menyimpan koordinat sebagai alamat.  
    **Kunci: B.** Pembahasan: Dokumentasi menyatakan 0.0 dapat berarti akurasi tidak diketahui.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Mengapa LocationChanged perlu ditunggu?",
+    "options": [
+      "Karena lokasi selalu tersedia saat aplikasi dibuka.",
+      "Karena provider mungkin memerlukan waktu sebelum memberi data.",
+      "Karena TinyDB harus dihapus.",
+      "Karena semua perangkat tidak memiliki GPS."
+    ],
+    "answer_index": 1,
+    "explanation": "Dokumentasi menyebut informasi lokasi mungkin belum tersedia segera saat aplikasi dimulai."
+  },
+  {
+    "question": "Apa arti Accuracy?",
+    "options": [
+      "Radius perkiraan ketidakpastian lokasi dalam meter.",
+      "Jumlah aplikasi yang dibuka.",
+      "Jarak ke internet.",
+      "Ukuran layar."
+    ],
+    "answer_index": 0,
+    "explanation": "Nilai Accuracy menggambarkan radius perkiraan di sekitar posisi yang dideteksi."
+  },
+  {
+    "question": "Jika izin lokasi ditolak, aplikasi sebaiknya…",
+    "options": [
+      "mengaktifkan sensor diam-diam.",
+      "menyimpan koordinat lama sebagai baru.",
+      "menampilkan penjelasan dan menyediakan mode simulasi bila sesuai.",
+      "meminta alamat rumah."
+    ],
+    "answer_index": 2,
+    "explanation": "Aplikasi harus menghormati keputusan pengguna dan tetap memberi alternatif aman."
+  },
+  {
+    "question": "Mengapa koordinat tidak disimpan otomatis dalam proyek latihan?",
+    "options": [
+      "Karena koordinat tidak punya angka.",
+      "Karena semua lokasi selalu salah.",
+      "Karena TinyDB tidak bisa menyimpan teks.",
+      "Karena pengumpulan lokasi harus dibatasi sesuai tujuan dan persetujuan."
+    ],
+    "answer_index": 3,
+    "explanation": "Data lokasi dapat sensitif; latihan tidak memerlukan riwayat lokasi nyata."
+  },
+  {
+    "question": "Jika Accuracy bernilai 0, tindakan yang tepat adalah…",
+    "options": [
+      "menyatakan lokasi sangat presisi.",
+      "menandai bahwa akurasi belum diketahui dan tidak membuat klaim berlebihan.",
+      "mengubahnya menjadi 1 meter.",
+      "menyimpan koordinat sebagai alamat."
+    ],
+    "answer_index": 1,
+    "explanation": "Dokumentasi menyatakan 0.0 dapat berarti akurasi tidak diketahui."
+  }
+]
+```
 ---
 ## Kunci dan audit batch
 Kunci formal Quiz: **A=5, B=5, C=5, D=5** (20 soal). Setiap soal memiliki empat opsi, satu jawaban benar, dan pembahasan.
