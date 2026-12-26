@@ -51,9 +51,9 @@ Ikuti `docs/CURRICULUM_MASTER_RULES.md` dan `docs/LESSON_ENGINE_CONTRACT.md`:
 | 4 | Evolusi Data Lokal dan Migrasi Versi | Menyimpan versi skema, mendeteksi data lama, dan memigrasikan data TinyDB secara aman | Aplikasi Portofolio Offline |
 | 5 | Alur Asinkron dan Pengelolaan Beberapa Proses | Mengatur beberapa permintaan/event yang selesai tidak berurutan; menghindari hasil usang | Dashboard Informasi Multi-Sumber |
 | 6 | Klien API Lanjutan: Validasi Respons dan Pagination | Mengambil data bertahap, memvalidasi struktur respons, dan mengelola batas permintaan | Penjelajah Dataset Publik |
-| 7 | Sinkronisasi Offline dan Penyelesaian Konflik | Mengelola antrean TinyDB, sinkronisasi CloudDB saat online, deduplikasi changeId saat retry, dan konflik antarperangkat dengan data fiktif | Aplikasi Catatan Tim Simulasi |
+| 7 | Sinkronisasi Offline dan Penyelesaian Konflik | Mengelola antrean TinyDB, sinkronisasi CloudDB saat online, deduplikasi changeId saat retry, dan konflik berdasarkan baseRevision | Aplikasi Catatan Tim Simulasi |
 | 8 | Pertukaran JSON dan Validasi Berkas | Menggunakan File.ReadFrom/GotText dan Web.JsonTextDecodeWithDictionaries untuk membaca JSON, memvalidasi struktur, dan mengekspor cadangan | Pengelola Portofolio Berkas |
-| 9 | Alur Media: Ambil, Kelola, dan Simpan Referensi Berkas | Mengelola foto Camera/ImagePicker dan lampiran FilePicker, membedakan path dari content URI, serta menjaga metadata ketika akses berkas tidak tersedia | Jurnal Dokumentasi Kegiatan |
+| 9 | Alur Media: Ambil, Kelola, dan Simpan Referensi Berkas | Mengelola foto Camera/ImagePicker dan lampiran PDF FilePicker, membedakan path dari content URI, serta menjaga metadata ketika akses berkas tidak tersedia | Jurnal Dokumentasi Kegiatan |
 | 10 | Sensor Gabungan dan Kalibrasi Interaksi | Menggabungkan AccelerometerSensor dan OrientationSensor, memeriksa ketersediaan, kalibrasi, ambang, dan penyaringan nilai | Aplikasi Kompas Gerak Eksperimen |
 | 11 | Komunikasi Bluetooth dengan Perangkat Eksternal | Membuat koneksi Bluetooth yang eksplisit, memeriksa status, mengirim/menerima pesan sederhana | Panel Kendali Perangkat Simulasi |
 | 12 | Aplikasi Berbasis Lokasi dengan Privasi | Menggunakan lokasi secara sadar izin, mengurangi presisi data, dan memberi kontrol pengguna | Jurnal Lokasi Fiktif / Pencatat Titik Kegiatan |
