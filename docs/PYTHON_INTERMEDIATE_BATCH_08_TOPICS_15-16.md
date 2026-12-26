@@ -626,6 +626,7 @@ if __name__ == "__main__":
 Jalankan `python main.py` dari folder proyek. File `katalog.json` akan dibuat di folder tersebut saat pengguna menyimpan katalog.
 Contoh sesi:
 ```text
+ 
 1. Lihat katalog
 2. Tambah buku
 3. Pinjam buku
@@ -635,12 +636,31 @@ Pilih menu: 2
 ID buku: 1
 Judul buku: Petualangan Sains
 Buku berhasil ditambahkan.
+
+1. Lihat katalog
+2. Tambah buku
+3. Pinjam buku
+4. Kembalikan buku
+5. Simpan dan keluar
 Pilih menu: 3
 ID buku yang dipinjam: 1
 Peminjaman berhasil.
+
+1. Lihat katalog
+2. Tambah buku
+3. Pinjam buku
+4. Kembalikan buku
+5. Simpan dan keluar
 Pilih menu: 1
+
 === Katalog Perpustakaan ===
 1. Petualangan Sains — Sedang dipinjam
+
+1. Lihat katalog
+2. Tambah buku
+3. Pinjam buku
+4. Kembalikan buku
+5. Simpan dan keluar
 Pilih menu: 5
 Data tersimpan. Sampai jumpa!
 ```
