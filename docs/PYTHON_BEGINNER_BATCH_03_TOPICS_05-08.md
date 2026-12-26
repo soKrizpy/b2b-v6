@@ -625,12 +625,12 @@ Tambahkan kategori khusus "Lencana Istimewa" untuk 20 bintang atau lebih. Letakk
 - D. Mengubah angka menjadi teks
 **Kunci A.** elif memungkinkan Python memeriksa kondisi alternatif jika kondisi sebelumnya False.
 
-**4. Jika kondisi if bernilai False dan ada else, blok mana yang berjalan?**
+**4. Pada struktur sederhana `if ... else` tanpa `elif`, blok mana yang berjalan jika kondisi `if` bernilai False?**
 - A. Blok if
 - B. Semua blok sekaligus
 - C. Tidak ada blok
 - D. Blok else
-**Kunci D.** else berjalan ketika kondisi if sebelumnya tidak terpenuhi.
+**Kunci D.** Dalam struktur sederhana `if ... else`, blok else berjalan ketika kondisi if bernilai False.
 
 **5. Mengapa indentasi penting?**
 - A. Untuk memperbesar huruf
