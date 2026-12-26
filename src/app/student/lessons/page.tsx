@@ -34,7 +34,7 @@ export default async function StudentLessonsPage() {
     <main className="page student-lessons-page quest-map-page">
       <header className="quest-map-header">
         <div>
-          <p className="mpin-eyebrow">QUEST MAP · SCRATCH BEGINNER</p>
+          <p className="mpin-eyebrow">{quest.module?.title ? `QUEST MAP · ${quest.module.title.toUpperCase()}` : "QUEST MAP · MODUL BELAJAR"}</p>
           <h1>Petualangan Coding</h1>
           <p>Yuk, pilih satu misi dan buat sesuatu yang keren hari ini!</p>
         </div>

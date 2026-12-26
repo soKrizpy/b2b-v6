@@ -1,6 +1,6 @@
 # MIT App Inventor Intermediate — Final Boss (20 Soal)
 
-**Status:** Draft editorial pada branch `preview`; belum diimpor ke database dan belum tersedia untuk siswa.  
+**Status:** Diimpor ke Supabase sebagai Final Boss assessment ID 8 (module 37) pada 2026-12-26; 20 soal. Modul tetap nonaktif dan soal belum tersedia untuk siswa.
 **Target:** Siswa SMP kelas 7–9; prasyarat MIT App Inventor Beginner atau kemampuan setara.  
 **Cakupan:** Integrasi kompetensi Topik 1–16.
 

@@ -1,3 +1,32 @@
+## 2026-12-26 — MIT App Inventor Intermediate runtime content imported as draft
+
+- Owner explicitly authorized creating the Intermediate module/topic IDs in the existing Supabase project. Created module **37**, topics **264–279**, and Final Boss assessment **8**.
+- Imported 16 complete topic payloads: 192 learning nodes, 16 Project Briefs, 16 A/B checks, 16 reflections, 16 Bonus Missions, and 80 Formal Quiz questions with explanations.
+- Imported 20 Final Boss questions. Verified answer distributions: Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5.
+- Verification: 16 populated topics, all 16 remain draft, zero published; module remains `is_active=false`. No enrollment, assignment, or student access release.
+- This authorization is limited to importing these curriculum records; it does not authorize module activation, publication, or other database/schema/security changes.
+
+---
+
+## 2026-12-26 — MIT App Inventor Intermediate activation preparation
+
+- Confirmed the authored Intermediate curriculum is complete but has no verified runtime module/topic records. Existing Admin App Inventor listing, Staff Topic Preview, enrollment-based Student Quest Map/workspace, five-question Quiz, and 20-question module Final Boss are already module-driven and can consume the established App Inventor content contract.
+- Generalized remaining user-facing Scratch Beginner labels in generic Student Quest Map, Tutor reports, dashboard completion, and Final Boss feedback. Added module-generic dashboard tests.
+- Added docs/MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md as the import/data handoff and activation checklist.
+- This is application presentation + documentation only. No module ID guessed; no database/Supabase rows/schema, publication, activation, enrollment, assignment, schedule, student release/progress, Auth/MPIN, CI/CD, Vercel, merge, or Production changes.
+
+---
+
+## 2026-12-26 — Playwright E2E is mandatory on Preview pushes and gated before main PRs
+
+- Removed changed-file detection from the Preview E2E job: every push to `preview` now runs the full Playwright suite, including documentation/workflow-only pushes and tree-identical sync commits.
+- Added a pull-request gate for PRs from `preview` to `main`. It requires a successful `e2e` job and a successful `Run Playwright E2E` step for the exact PR head SHA.
+- Authenticated E2E remains on trusted Preview push events only. PR code does not receive Supabase, MPIN, or E2E account secrets; the PR gate only reads GitHub Actions run/job metadata.
+- The isolated Preview deployment and exact `/api/deployment-info` SHA check remain mandatory. SKIPPED, missing, failed, or cancelled E2E cannot satisfy the gate.
+- This workflow change does not modify secrets, Supabase, Auth/MPIN behavior, deployment configuration, or Production.
+
+---
+
 ## 2026-12-25 — Final MPIN policy is immutable unless owner explicitly revises it
 
 - The current MPIN rules are final. No agent/developer may change, reinterpret, weaken, expand, replace, or introduce MPIN rules or behavior, or revive superseded v5 plans.
@@ -1279,3 +1308,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Agent pengembang utama tetap bertanggung jawab atas domain teknis yang dikecualikan: backend di luar integrasi konten yang disetujui, database/Supabase, Auth/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, dan integrasi lintas-layer sensitif. Ini tidak memberi ChatGPT otoritas untuk mengubah domain tersebut.
 - Seluruh catatan terdahulu yang menempatkan GAS atau Claude sebagai pemilik/otoritas aktif dinyatakan superseded. Nama mereka boleh tetap muncul pada entri historis sebagai atribusi pekerjaan masa lalu saja, bukan otoritas yang masih berlaku.
 - Freeze MPIN, batas tanpa mutasi database, dan keharusan persetujuan terpisah untuk merge/deploy/Production tetap berlaku.
+
+
+## 2026-12-26 — Intermediate: Tutor report module metadata handoff
+- Audit read-only menemukan jalur operasional penyimpanan laporan Tutor masih mengisi `module_name: "Scratch Beginner"` secara hardcoded di `src/app/api/tutor/reports/[meetingId]/[studentId]/route.ts`.
+- Untuk mendukung kurikulum lintas-modul dengan metadata yang benar, pemilik backend perlu menurunkan nama modul dari relasi topic → module yang sudah diverifikasi di server; jangan percaya nilai modul dari klien.
+- ChatGPT tidak mengubah API/backend atau melakukan penulisan data laporan. Temuan dicatat sebagai handoff wajib sebelum Intermediate dinyatakan siap operasional.
+- UI empty state Tutor Reports di Preview menggunakan istilah netral “modul yang aktif”. Tidak ada perubahan database, Supabase, Auth/MPIN, enrollment, assignment, publication, atau student release.

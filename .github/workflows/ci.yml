@@ -42,7 +42,7 @@ jobs:
   e2e:
     if: github.event_name == 'push' && github.ref == 'refs/heads/preview'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 35
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
@@ -67,40 +67,15 @@ jobs:
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      - name: Detect application changes
-        id: changes
-        shell: bash
-        env:
-          BEFORE_SHA: ${{ github.event.before }}
-        run: |
-          set -euo pipefail
-          if [[ "${BEFORE_SHA}" =~ ^0+$ ]]; then
-            changed_files="$(git diff-tree --no-commit-id --name-only -r "${GITHUB_SHA}")"
-          else
-            changed_files="$(git diff --name-only "${BEFORE_SHA}" "${GITHUB_SHA}")"
-          fi
-          non_documentation_files="$(echo "${changed_files}" | grep -Ev '^(docs/|README[.]md$|AGENTS[.]md$|[.]github/|.*[.]md$)' || true)"
-          if [[ -n "${non_documentation_files}" ]]; then
-            echo "app_changed=true" >> "$GITHUB_OUTPUT"
-            echo "Application-affecting files changed:"
-            echo "$non_documentation_files"
-          else
-            echo "app_changed=false" >> "$GITHUB_OUTPUT"
-            echo "Documentation/workflow-only push; Preview E2E is not required."
-          fi
       - name: Set up Node.js
-        if: steps.changes.outputs.app_changed == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 22
       - name: Install dependencies
-        if: steps.changes.outputs.app_changed == 'true'
         run: npm install --no-audit --no-fund
       - name: Install Playwright Chromium
-        if: steps.changes.outputs.app_changed == 'true'
         run: npx playwright install --with-deps chromium
       - name: Require isolated Preview target for E2E
-        if: steps.changes.outputs.app_changed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -110,7 +85,6 @@ jobs:
           fi
           node -e 'const u = new URL(process.env.E2E_BASE_URL); if (!u.hostname.endsWith(".vercel.app") || u.hostname === "bits2bytes.vercel.app") { console.error("E2E_BASE_URL must be a Vercel Preview URL, never Production."); process.exit(1); }'
       - name: Wait until Preview serves this exact commit
-        if: steps.changes.outputs.app_changed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -128,7 +102,6 @@ jobs:
           echo "::error::Preview alias did not serve commit $GITHUB_SHA within 10 minutes. E2E was not started."
           exit 1
       - name: Run Playwright E2E
-        if: steps.changes.outputs.app_changed == 'true'
         run: npm run test:e2e
       - name: Upload Playwright report and responsive screenshots
         if: always()
@@ -140,6 +113,56 @@ jobs:
             test-results/
           if-no-files-found: ignore
           retention-days: 7
+
+  e2e-pr-gate:
+    if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    permissions:
+      actions: read
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_HEAD_REF: ${{ github.head_ref }}
+    steps:
+      - name: Require Preview as the PR source
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "$PR_HEAD_REF" != "preview" ]; then
+            echo "::error::PRs into main must come from the preview branch."
+            exit 1
+          fi
+      - name: Require a successful Playwright run for this exact commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in $(seq 1 120); do
+            runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${PR_HEAD_SHA}&event=push&per_page=100")"
+            run_id="$(jq -r --arg sha "$PR_HEAD_SHA" '[.workflow_runs[] | select(.head_sha == $sha and .head_branch == "preview" and .event == "push")] | sort_by(.created_at) | last | .id // empty' <<< "$runs")"
+            if [ -n "$run_id" ]; then
+              run="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}")"
+              status="$(jq -r '.status' <<< "$run")"
+              if [ "$status" = "completed" ]; then
+                jobs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/jobs?per_page=100")"
+                e2e_result="$(jq -r '[.jobs[] | select(.name == "e2e")][0].conclusion // "missing" ' <<< "$jobs")"
+                playwright_result="$(jq -r '[.jobs[] | select(.name == "e2e") | .steps[] | select(.name == "Run Playwright E2E")][0].conclusion // "missing"' <<< "$jobs")"
+                if [ "$e2e_result" = "success" ] && [ "$playwright_result" = "success" ]; then
+                  echo "Playwright passed for exact Preview commit $PR_HEAD_SHA (run $run_id)."
+                  exit 0
+                fi
+                echo "::error::Preview E2E is not a valid PASS for $PR_HEAD_SHA (job=$e2e_result, Playwright step=$playwright_result; run=$run_id)."
+                exit 1
+              fi
+              echo "Waiting for Preview E2E run $run_id to complete (attempt $attempt/120; status=$status)."
+            else
+              echo "Waiting for a Preview push run for $PR_HEAD_SHA (attempt $attempt/120)."
+            fi
+            sleep 15
+          done
+          echo "::error::No completed successful Playwright run found for exact Preview commit $PR_HEAD_SHA within 30 minutes."
+          exit 1
 
   migration-smoke:
     runs-on: ubuntu-latest

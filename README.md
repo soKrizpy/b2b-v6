@@ -8,6 +8,9 @@ Scratch Beginner (module 29), Scratch Intermediate (module 32), and Scratch Adva
 
 > **Current curriculum authority:** [docs/CURRICULUM_AUTHORITY.md](docs/CURRICULUM_AUTHORITY.md). The only active curriculum is **Scratch Beginner — 16 Topik** (Supabase module ID 29), with exactly 16 topics / 16 learning meetings. Do not use the obsolete 12-meeting JSON or old curriculum drafts.
 
+### MIT App Inventor Intermediate — activation readiness
+
+The full curriculum is now imported into the existing Supabase project as draft: module **37**, topic IDs **264–279**, and Final Boss assessment **8**. It contains 192 learning nodes, 80 Formal Quiz questions, and 20 Final Boss questions. The module remains inactive, all 16 topics remain draft, and no student access has been released. See [activation readiness and runtime verification](docs/MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md). Activation, publication, enrollment, assignment, and student release remain separate owner-approved actions.
 ## Project and infrastructure
 
 - Repository: `soKrizpy/b2b-v6`.
@@ -69,6 +72,7 @@ Dokumen otoritatif: [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.m
 - Student Workspace must display Scratch Beginner topic numbers as 1–16 (`order_index + 1`); keep database order unchanged. Show workflow-stage completion separately from current slide position and topic/module evaluation progress.
 
 - Read [Testing and E2E Policy](docs/v6/TESTING_AND_E2E_POLICY.md) for behavior changes.
+- Playwright runs on every `preview` push; PRs from `preview` to `main` require a successful E2E run for the exact PR head SHA. PR code never receives E2E secrets.
 - Inspect the current Preview branch and exact commit before modifying files.
 - Prefer one coherent Preview change over repeated builds/deploys. Report actual CI/deployment results; never infer success.
 - Update README, AI handoff, and the curriculum authority when relevant.

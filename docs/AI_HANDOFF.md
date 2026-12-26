@@ -1,5 +1,20 @@
 # AI Handoff — Current State (2026-12-16)
 
+## CI / Playwright gate update — 2026-12-26
+
+- Every push to `preview` runs Playwright; no changed-file filter can skip the job.
+- PRs from `preview` to `main` must find a successful Playwright step for the exact PR head SHA through `e2e-pr-gate`.
+- E2E credentials remain limited to the trusted `push` workflow on `preview`; the PR gate only reads Actions metadata and never checks out or executes PR code.
+- The E2E run still requires an isolated Preview URL serving the exact tested commit. A skipped Playwright step is not a pass.
+
+## MIT App Inventor Intermediate activation preparation — 2026-12-26
+
+- Imported the complete Intermediate curriculum into the existing Supabase project `enfqoofluceqrlcjemfu`: module **37**, topics **264–279**, all retained as draft and module `is_active=false`.
+- Imported 16 × 12 = **192 learning nodes**, 16 Project Briefs, 16 A/B checks, 16 reflections, 16 Bonus Missions, **80 Formal Quiz questions** (with explanations), and Final Boss assessment **8** with 20 questions.
+- Verified quiz answer-key distributions: Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Database verification returned 16 populated topics, 16 draft, 0 published, module inactive.
+- Import was limited to curriculum content rows. No topic publication, module activation, enrollment, assignment, student release, schema change, or manual deployment was performed.
+- Remaining activation-readiness work: Admin preview audit, Tutor Reports API hardcode fix (currently reports `Scratch Beginner` rather than resolving the verified topic→module relation; backend owner must handle this), exact-SHA CI/Playwright verification, and an explicit owner decision before activation/publication/student access.
+- Source and runtime mapping: [MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md](MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md).
 ## Read first
 
 1. `AGENTS.md`
@@ -811,3 +826,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Agent pengembang utama tetap memegang backend di luar integrasi konten yang disetujui, database/Supabase dan mutasinya, Auth/authorization/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, serta integrasi lintas-layer sensitif. Ini adalah batas tanggung jawab teknis, bukan otoritas kurikulum/UI/UX.
 - Pencabutan otoritas GAS/Claude tidak mengubah freeze MPIN, larangan mutasi database, atau syarat persetujuan terpisah untuk merge/deploy/Production.
 - Catatan lama yang menyebut Claude atau GAS sebagai pemilik/otoritas aktif tidak berlaku. Penyebutan nama pada catatan historis hanya merupakan atribusi pekerjaan masa lalu, bukan pemberian otoritas saat ini.
+
+
+## 2026-12-26 — MIT App Inventor Intermediate activation handoff
+
+- Runtime content sudah diimpor ke Supabase: module **37**, topics **264–279**, Final Boss assessment **8**. Seluruh 16 topik tetap draft; module `is_active=false`; belum ada publication, assignment, enrollment, atau student release.
+- Data terverifikasi: 192 learning nodes, 80 Formal Quiz questions dengan explanations, 16 formative checks, 16 reflections, 16 Bonus Missions, dan 20 Final Boss questions.
+- Student Lesson Workspace menerima `formativeCheck` per topik; fallback Scratch hanya untuk module ID Scratch Beginner. Quiz mengambil lima soal dari `lesson_content`; Final Boss mengambil assessment dari modul enrollment terpilih.
+- Admin → Materi & Proyek membaca modul MIT App Inventor berdasarkan judul dan menampilkan topik read-only. Admin Preview audit untuk module 37 masih perlu dilakukan.
+- Handoff backend yang masih terbuka: `src/app/api/tutor/reports/[meetingId]/[studentId]/route.ts` masih menyimpan `module_name: "Scratch Beginner"` secara tetap. Backend owner harus mengambil nama modul dari relasi topik→modul terverifikasi, bukan input klien. ChatGPT tidak mengubah API/backend.
+- Preview UI-only: empty state Tutor Reports digeneralisasi menjadi “modul yang aktif”.
+- Module activation, topic publication, assignment, enrollment, student release, merge, dan Production deployment tetap memerlukan otorisasi spesifik. Verifikasi CI/E2E exact Preview SHA sebelum menyatakan siap.

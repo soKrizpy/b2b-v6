@@ -28,9 +28,16 @@
 - **Final Boss:** 20 questions covering the 16 topics; keep the difficulty appropriate for Scratch Beginner.
 - The existing database content for module 29 is authoritative. Read the 16 topic records and their stored lesson content/quizzes from Supabase when working on this curriculum.
 
+## MIT App Inventor Intermediate — activation preparation (2026-12-26)
+
+- Editorial authoring/static audit remains complete: 16 topics, 192 nodes, 80 formal Quiz questions, and 20 Final Boss questions.
+- App-level readiness is documented in [MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md](MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md). Existing Admin, Staff Preview, Student enrollment/Quest Map, topic workspace, Quiz, and module Final Boss paths are module-driven and can consume the same content contract once valid runtime records exist.
+- UI copy that incorrectly named Scratch Beginner in generic Student Quest Map, Tutor reports, dashboard completion, and Final Boss feedback has been generalized for cross-curriculum use.
+- No Intermediate module/topic IDs are verified. No runtime records, publication, module activation, enrollment, assignment, schedule, release, student progress, Supabase/database, Auth/MPIN, manual deployment, merge, or Production changes are included. The Git integration automatically queued a Preview deployment for the Preview commit.
+
 ## Rules for all agents
 
-1. Scratch Beginner module 29 remains the only active default student curriculum. Work on another curriculum only when the owner explicitly approves it; MIT App Inventor Intermediate authoring is owner-approved and its current scope is editorial curriculum documents only.
+1. Scratch Beginner module 29 remains the only active default student curriculum. MIT App Inventor Intermediate authoring is owner-approved, and the owner's 2026-12-26 request additionally approves preparation of its internal application-side curriculum integration and presentation. This does not authorize database/Supabase mutations, runtime module/topic creation, publication, activation, enrollment, assignment, topic release, deployment, or student access.
 2. Do not create, import, seed, publish, assign, or describe another module as active without the relevant explicit approval and verified runtime state. Admin editorial visibility, where separately approved, does not imply student access.
 3. Do not use the obsolete `scratch-beginner-12-pertemuan.json` as a source. It is an outdated 12-topic/12-meeting artifact and must not be restored or imported.
 4. Do not reconstruct, renumber, or overwrite the verified 16 topics from old drafts. Preserve existing topic IDs, order, `engine_topic_id` mappings, lesson content, quiz keys, Final Boss, and student progress unless the owner explicitly approves a specific change.

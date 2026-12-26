@@ -1,6 +1,6 @@
 # MIT App Inventor Intermediate — Batch 3 (Topik 9–12)
 
-**Status:** Draft editorial pada branch `preview`; belum diimpor ke database dan belum tersedia untuk siswa.
+**Status:** Diimpor ke Supabase sebagai draft pada 2026-12-26 (module 37; topic IDs 264–279). Belum dipublikasikan dan belum tersedia untuk siswa. Pengujian editor/Companion/perangkat tetap belum dilakukan.
 **Target:** Siswa SMP kelas 7–9; prasyarat Beginner atau kemampuan setara.
 **Cakupan:** 4 topik, 48 learning nodes, 4 Project Brief, 4 produk utama, 4 Bonus Mission, 4 Cek Pemahaman, 4 Refleksi, dan 20 Quiz Formal.
 
