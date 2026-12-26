@@ -350,3 +350,15 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Authoring materi inti Beginner telah mencapai **16/16 topik**. Cakupan akhir mencakup list, fungsi, pengujian/debugging, dan capstone teks yang mengintegrasikan konsep yang telah diajarkan.
 - Setiap topik memiliki 12 node, brief empat field, proyek utama, bonus, Cek A/B, Refleksi, dan lima Formal Quiz. Total target: 192 nodes dan 80 Formal Quiz.
 - Belum final-audited; Final Boss 20 soal belum dibuat; kode belum dieksekusi dengan interpreter. Jangan menandai runtime PASS.
+
+
+
+## Python curriculum — editorial status (2026-12-26)
+
+- Owner-approved learner bands: Beginner kelas 4–6 SD; Intermediate kelas 7–9 SMP; Advance SMA.
+- Python Beginner has completed editorial authoring: 16 topics, 192 learning nodes, 16 four-field Project Briefs, 16 main projects, 16 optional Bonus Missions, 16 A/B formative checks, and 16 reflections after the check.
+- Formal Quiz: 80 questions with four options and explanations; answer keys A/B/C/D = 20/20/20/20.
+- Final Boss: 20 questions with four options and explanations; answer keys A/B/C/D = 5/5/5/5.
+- The structural and initial static audit is recorded in [PYTHON_BEGINNER_STATIC_AUDIT.md](PYTHON_BEGINNER_STATIC_AUDIT.md). Required counts and answer-key distributions pass. Full runtime execution with Python 3.12+ remains outstanding.
+- Do not start Python Intermediate until the Beginner editorial/technical/runtime audit is completed and relevant findings are resolved.
+- This is documentation-only authoring. It does not create module/topic IDs or runtime records and does not activate, publish, enroll, assign, or release content to students. It does not authorize editor/runtime development, app integration, database/Supabase operations, deployment, or merge.
