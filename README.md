@@ -748,3 +748,12 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Rotasi kunci Formal Quiz: Topik 07 A-B-C-D-A; Topik 08 B-C-D-A-B.
 - Kalkulator biaya diuji pada Python 3.13.5 untuk kasus default, biaya tambahan, peserta nol, dan format ringkasan. Proyek agenda modular diuji: main.py, helper dijalankan langsung, dan import guard. Ini bukan klaim bahwa seluruh listing dan jalur sudah diuji.
 - Batch 04 masih draft; audit editorial dan teknis penuh masih diperlukan. Dokumentasi kurikulum saja di preview; tidak ada integrasi runtime, DB, aktivasi, deployment, atau merge.
+
+### Python Intermediate — Batch 05 (Topik 09–10)
+
+- [Batch 05 — Topik 09–10](docs/PYTHON_INTERMEDIATE_BATCH_05_TOPICS_09-10.md) ditambahkan: Menangani Kesalahan dengan Exception dan Membaca dan Menulis File Teks.
+- Progress authoring Intermediate: **10/16 topik (62,5%)**. Batch berisi 24 learning nodes, dua Project Brief empat field, dua proyek utama, dua Bonus Mission, dua Cek Pemahaman A/B, dua Refleksi, dan 10 Formal Quiz.
+- Rotasi kunci: Topik 09 A-B-C-D-A; Topik 10 B-C-D-A-B.
+- Dua proyek utama diuji dengan Python 3.13.5 pada enam skenario Topik 09 dan empat skenario Topik 10. Seluruh skenario terpilih selesai tanpa crash dan hasil validasi/penyimpanan sesuai harapan.
+- Batch 05 masih draft; semua snippet praktik/bonus dan seluruh variasi jalur belum diuji. Audit editorial/struktural/teknis modul Intermediate tetap berjalan.
+- Dokumentasi kurikulum saja di branch preview; tidak ada integrasi editor/runtime, DB, IDs, aktivasi/publikasi, deployment, atau merge.
