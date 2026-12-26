@@ -257,46 +257,46 @@ Tambahkan attribute `jenis_misi` pada setiap robot, misalnya "pemetaan" atau "pe
 
 ### Soal 1
 Apa fungsi utama class?
-- C. Menyimpan semua program ke file teks.
-- D. Mengulang instruksi tanpa batas.
 - A. Menjadi rancangan untuk membuat object.
 - B. Mengubah angka menjadi string.
+- C. Menyimpan semua program ke file teks.
+- D. Mengulang instruksi tanpa batas.
 
 **Kunci: A.** Class mendefinisikan bentuk data dan perilaku yang dapat dimiliki object.
 
 ### Soal 2
 Apa yang biasanya dilakukan method `__init__()`?
-- C. Menghapus class setelah digunakan.
-- D. Menjalankan semua file Python di folder.
 - A. Mengubah object menjadi list.
 - B. Menyiapkan attribute ketika object dibuat.
+- C. Menghapus class setelah digunakan.
+- D. Menjalankan semua file Python di folder.
 
 **Kunci: B.** `__init__()` dipanggil ketika object dibuat dan umum digunakan untuk menyiapkan attribute awal.
 
 ### Soal 3
 Apa arti `self.nama = nama` di dalam `__init__()`?
-- C. Menyimpan nilai parameter ke attribute object.
-- D. Menghapus parameter nama.
 - A. Membuat class baru bernama nama.
 - B. Menampilkan nama ke layar.
+- C. Menyimpan nilai parameter ke attribute object.
+- D. Menghapus parameter nama.
 
 **Kunci: C.** `self.nama` adalah attribute milik object, sedangkan `nama` di sisi kanan adalah nilai parameter.
 
 ### Soal 4
 Jika dua object dibuat dari class yang sama, bagaimana nilai attribute-nya?
-- C. Selalu harus sama.
-- D. Dapat berbeda sesuai nilai yang diberikan saat masing-masing dibuat.
 - A. Object kedua menghapus object pertama.
 - B. Semua attribute berubah menjadi string.
+- C. Selalu harus sama.
+- D. Dapat berbeda sesuai nilai yang diberikan saat masing-masing dibuat.
 
 **Kunci: D.** Setiap object menyimpan nilai attribute masing-masing.
 
 ### Soal 5
 Apa yang perlu diperiksa ketika muncul `AttributeError` saat membaca `robot.warna`?
-- C. Apakah file CSV memiliki header.
-- D. Apakah perulangan menggunakan range.
 - A. Apakah attribute warna dibuat dan ejaannya benar.
 - B. Apakah JSON memiliki tanda koma.
+- C. Apakah file CSV memiliki header.
+- D. Apakah perulangan menggunakan range.
 
 **Kunci: A.** AttributeError dapat terjadi jika attribute belum dibuat atau nama yang digunakan tidak cocok.
 
@@ -604,46 +604,46 @@ Tambahkan method `total_energi()` pada Tim untuk menghitung jumlah energi seluru
 
 ### Soal 1
 Apa yang dimaksud method?
-- C. File yang menyimpan seluruh object.
-- D. Nilai yang selalu berupa angka.
 - A. Nama folder tempat program berjalan.
 - B. Fungsi yang didefinisikan di dalam class.
+- C. File yang menyimpan seluruh object.
+- D. Nilai yang selalu berupa angka.
 
 **Kunci: B.** Method adalah fungsi milik class yang dapat dipanggil melalui object.
 
 ### Soal 2
 Mengapa method instance biasanya memiliki parameter `self`?
-- C. Agar method dapat mengakses object yang sedang memanggilnya.
-- D. Agar method selalu mengembalikan angka.
 - A. Agar semua object memakai attribute yang sama.
 - B. Agar program otomatis membuat file.
+- C. Agar method dapat mengakses object yang sedang memanggilnya.
+- D. Agar method selalu mengembalikan angka.
 
 **Kunci: C.** `self` merujuk pada object saat ini sehingga method dapat membaca atau mengubah attribute object tersebut.
 
 ### Soal 3
 Apa yang terjadi jika method mengurangi `self.energi` sebesar biaya yang valid?
-- C. Semua object dari class itu pasti berubah.
-- D. Attribute energi object tersebut berubah.
 - A. Class terhapus dari memori.
 - B. File Python berubah menjadi JSON.
+- C. Semua object dari class itu pasti berubah.
+- D. Attribute energi object tersebut berubah.
 
 **Kunci: D.** Perubahan pada `self.energi` mengubah attribute milik object yang sedang menjalankan method.
 
 ### Soal 4
 Apa contoh komposisi sederhana?
-- C. Sebuah angka dikalikan dua.
-- D. Sebuah string diubah menjadi huruf besar.
 - A. Object Tim menyimpan beberapa object Anggota.
 - B. Program mencetak satu baris teks.
+- C. Sebuah angka dikalikan dua.
+- D. Sebuah string diubah menjadi huruf besar.
 
 **Kunci: A.** Komposisi menggambarkan object yang memiliki atau menyimpan object lain sebagai bagian dari strukturnya.
 
 ### Soal 5
 Mengapa method `tambah_anggota()` memeriksa `isinstance(orang, Anggota)`?
-- C. Agar nama tim selalu menjadi angka.
-- D. Agar energi semua anggota menjadi nol.
 - A. Agar list anggota otomatis terurut.
 - B. Agar hanya object dengan tipe yang sesuai yang diterima.
+- C. Agar nama tim selalu menjadi angka.
+- D. Agar energi semua anggota menjadi nol.
 
 **Kunci: B.** Pemeriksaan tipe memastikan data yang ditambahkan benar-benar object Anggota.
 
