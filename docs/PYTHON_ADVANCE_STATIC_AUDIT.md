@@ -2,7 +2,7 @@
 
 **Tanggal authoring:** 2026-12-26  
 **Sasaran:** SMA · **Branch:** `preview`  
-**Status:** AUTHORING COMPLETE · STRUCTURAL CHECK COMPLETE · FINAL QA OPEN.
+**Status:** AUTHORING COMPLETE · STRUCTURAL + ASSESSMENT REVIEW COMPLETE · CODE QA OPEN.
 
 ## 1. Dokumen
 
@@ -33,8 +33,8 @@ Setiap topik memiliki 12 nodes sesuai pola Python: misi, konsep, sintaks, telusu
 
 - Formal Quiz: 80 kunci dihitung dari seluruh batch; A/B/C/D = **20/20/20/20**.
 - Final Boss: 20 kunci; A/B/C/D = **5/5/5/5**.
-- Posisi opsi yang disesuaikan tetap disusun A/B/C/D berurutan.
-- Hitungan ini membuktikan distribusi label kunci, bukan dengan sendirinya membuktikan semantik setiap jawaban. Review semantik masih harus dilakukan.
+- Opsi seluruh soal disusun berurutan A/B/C/D; satu urutan opsi yang tidak konsisten pada Batch 08 Topik 15 telah diperbaiki.
+- Review semantik atas 80 Formal Quiz dan 20 Final Boss telah dilakukan; kunci dan alasan jawaban konsisten dengan konsep yang diuji.
 
 ## 4. Perbaikan dan catatan yang sudah dilakukan
 
@@ -47,11 +47,10 @@ Setiap topik memiliki 12 nodes sesuai pola Python: misi, konsep, sintaks, telusu
 
 ## 5. QA yang masih terbuka
 
-1. Review editorial menyeluruh untuk kesesuaian jenjang SMA, progresi konsep, konsistensi istilah, dan keterbacaan.
-2. Verifikasi semantik seluruh 80 Formal Quiz dan 20 Final Boss setelah reposisi opsi.
-3. Static syntax/import check seluruh blok Python pada Python 3.12+.
-4. Runtime execution proyek dan skenario batas pada interpreter yang sesuai.
-5. Rekonsiliasi output contoh yang masih bergantung pada waktu, platform, atau metadata sistem.
+1. Final pass editorial lintas 16 topik untuk konsistensi istilah, progresi konsep, dan keterbacaan.
+2. Static syntax/import check seluruh blok Python pada Python 3.12+.
+3. Runtime execution proyek dan skenario batas pada interpreter yang sesuai.
+4. Rekonsiliasi output contoh yang masih bergantung pada waktu, platform, atau metadata sistem.
 
 Belum ada klaim bahwa kode Advance telah lulus static syntax check atau runtime execution. Penghitungan struktur dan distribusi kunci bukan pengganti pengujian kode.
 
@@ -65,6 +64,6 @@ Belum ada klaim bahwa kode Advance telah lulus static syntax check atau runtime 
 
 ## 7. Kesimpulan
 
-**Authoring Python Advance selesai 16/16 topik, 192/192 learning nodes, 80/80 Formal Quiz, dan 20/20 Final Boss. Pemeriksaan struktur dan distribusi kunci selesai. Status kurikulum belum FINAL karena review editorial/semantik dan pemeriksaan kode belum selesai.**
+**Authoring Python Advance selesai 16/16 topik, 192/192 learning nodes, 80/80 Formal Quiz, dan 20/20 Final Boss. Pemeriksaan struktur, distribusi kunci, dan review semantik asesmen selesai. Status kurikulum belum FINAL karena final pass editorial lintas topik serta pemeriksaan sintaks/runtime kode masih terbuka.**
 
 Catatan runtime yang belum diverifikasi merupakan batas QA yang transparan; sesuai keputusan pemilik proyek, pengujian runtime tambahan tidak boleh otomatis dijadikan blocker deployment ke `main` tanpa kegagalan kompatibilitas nyata atau kebijakan rilis yang mensyaratkannya.
