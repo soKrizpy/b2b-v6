@@ -890,3 +890,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Topic 7 records now carry both `baseRevision` and `revision`; conflicts are detected when distinct changes to one record share the same base revision. The CloudDB log is deduplicated by `changeId` on read to tolerate retry after an app closes before UpdateDone.
 - Topic 14 adds a practical TalkBack focus/announcement check when an Android device is available. The lesson does not claim universal screen-reader support from App Inventor components.
 - Runtime matrix ADV-RT-07 and ADV-RT-14 were expanded. These remain untested; no integration/database/activation/publishing work was performed.
+
+
+## 2026-12-26 — MIT App Inventor Advance component-contract follow-up
+
+- Topic 6 pagination now separates the displayed page from the requested page, ignores stale URLs, handles `Web.TimedOut`, and preserves the last valid page when the next page is empty or a request fails.
+- Topic 8 uses the current `Web.JsonObjectEncode` method for JSON export (not the obsolete/mismatched `JsonTextEncode` label), confirms successful writes through `File.AfterFileSaved`, and documents `Screen.ErrorOccurred` for forwarded decode/encode/write errors.
+- Topic 10 handles AccelerometerSensor and OrientationSensor availability independently and uses circular azimuth differences across 0°/360°.
+- Topic 11 explicitly states that `BluetoothClient.AddressesAndNames` lists paired devices only, documents Android 12+ CONNECT/SCAN permission handling, and enables/disables Clock polling with the connection lifecycle.
+- Topic 12 corrects `LocationSensor.LocationChanged` to its official three-parameter signature (`latitude`, `longitude`, `altitude`), checks `HasLongitudeLatitude` and `HasAccuracy`, and does not treat coordinates `(0,0)` as an invalid sentinel.
+- Updated the related Block Recipes, Runtime Test Matrix, and Static Audit. Revalidated 80 Formal Quiz questions (A/B/C/D = 20/20/20/20) and 20 Final Boss questions (A/B/C/D = 5/5/5/5); no correct option is longest. No stale references to `JsonTextEncode`, the four-argument LocationChanged signature, or the old zero-accuracy wording remain in the reviewed curriculum files.
+- All runtime/device tests remain **Belum diuji**. This is documentation-only work on `preview`; no MIT App Inventor project execution, app integration, database, activation, publication, enrollment, assignment, merge, or Production deployment was performed.
