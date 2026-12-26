@@ -921,7 +921,7 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - **Code presentation invariant:** Python is text-based, never Scratch-style colorful blocks. Show plain, copyable Python text in `python` fences; keep labels and terminal output outside code in separate `text` fences. Do not color-code Python lines by Scratch block category.
 - Code must be checked for syntax and expected output. Report static review separately from actual execution with a stated Python version. Do not claim runtime PASS without execution evidence.
 - Do not build or change an editor, IDE, terminal, interpreter/runtime in the app, code execution, sandbox, or integration. Do not touch application source, database/Supabase, Auth/MPIN, secrets, CI/CD, infrastructure, activation/publication/enrollment/assignment/student access, merge, or deployment.
-- Next step: blueprint Python Beginner first. Target learner age/grade and Python baseline are not explicit yet; make reasoned proposals in the blueprint and seek owner confirmation if these choices materially affect scope. Then complete Beginner before starting Intermediate, followed by Advance.
+- **Historical handoff at initial request (superseded):** next step was to create the Beginner blueprint and confirm learner bands/baseline. Those decisions are now recorded and Beginner authoring is complete. Follow the latest `Python Beginner — authoring and structural audit update` below; do not start Intermediate until the remaining editorial audit is closed.
 
 
 ### Python Beginner blueprint completed — 2026-12-26
@@ -929,7 +929,7 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Approved learner bands: Beginner grades 4–6 SD; Intermediate grades 7–9 SMP; Advance SMA.
 - Beginner blueprint: `docs/PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md` (16 topics, prerequisite progression, learner outcomes, project direction, scope boundaries).
 - Teaching baseline proposed: Python 3.12+, no third-party packages in Beginner.
-- Next task: author the complete Beginner curriculum using the 12-node Python adaptation and existing Bits2Bytes assessment contracts. Do not start Intermediate until Beginner authoring and audits are complete.
+- **Historical handoff when blueprint was first completed (superseded):** the next task was to author Beginner. Beginner is now 16/16 topics complete; follow the latest static audit and output-reconciliation status below before starting Intermediate.
 - Blueprint is not full curriculum content. No code has yet been runtime-tested. Continue documentation-only on `preview`; no editor/runtime, application source, integration, DB/Supabase, IDs, activation/publication, deployment, or merge.
 
 
