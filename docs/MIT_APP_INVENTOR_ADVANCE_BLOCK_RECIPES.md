@@ -30,7 +30,8 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 
 - Screen1.Initialize: baca list tugas dari TinyDB1.GetValue("tugas", create empty list); panggil RenderTugas.
 - Button_Simpan.Click: bentuk Dictionary dengan key id, judul, penanggungJawab, prioritas, tenggat, status.
-- ID latihan: gabungkan teks “T-” dengan Clock1.SystemTime(); sebelum simpan, periksa seluruh list apakah ID sudah ada.
+- Screen1.Initialize: set global idCounter ke TinyDB1.GetValue("idCounter", 0).
+- Button_Simpan.Click: validasi field lebih dulu → jika valid, set global idCounter = idCounter + 1 → bentuk ID dengan menggabungkan "T-" dan idCounter → periksa ID belum ada → TinyDB1.StoreValue("idCounter", idCounter) → tambahkan record ke list → TinyDB1.StoreValue("tugas", list). Jika aplikasi berhenti setelah counter disimpan tetapi sebelum record ditulis, nomor yang terlewat tidak masalah; jangan pernah menurunkan counter.
 - Prosedur `ValidasiTugas(record)`: periksa judul tidak kosong, PIC tidak kosong, prioritas termasuk pilihan Spinner, tenggat sudah dipilih, dan ID belum ada. Simpan hasil validasi pada global boolean serta alasan yang spesifik.
 - Jika valid: add item record ke list → TinyDB1.StoreValue("tugas", list) → RenderTugas. Jika tidak: Notifier1.ShowAlert dengan alasan; jangan simpan.
 - Perubahan status tugas juga harus lewat prosedur yang memeriksa invariant sebelum TinyDB1.StoreValue("tugas", list).
@@ -67,12 +68,12 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 ## 7. Sinkronisasi — Catatan Tim Simulasi
 **Komponen:** TinyDB1, CloudDB1, Button_SimpanLokal, Button_Sinkronkan, ListView_Konflik.
 
-- Saat menyimpan lokal: bentuk Dictionary changeId, recordId, revision, deviceAlias, textValue, createdAtDemo → tambahkan ke queue → TinyDB1.StoreValue("syncQueue", queue).
+- Saat menyimpan lokal: bentuk Dictionary changeId, recordId, baseRevision, revision, deviceAlias, textValue, createdAtDemo → ambil baseRevision dari versi record yang sedang dilihat, set revision = baseRevision + 1 → tambahkan ke queue → TinyDB1.StoreValue("syncQueue", queue).
 - Button_Sinkronkan.Click: baca queue dari TinyDB1.GetValue("syncQueue", create empty list) → periksa CloudDB1.CloudConnected(). Jika false, pertahankan antrean dan tampilkan status offline.
 - Jika online: kirim satu entri antrean melalui `CloudDB1.AppendValueToList("advance_training_log", entry)`. Tangani CloudDB1.UpdateDone(tag, operation); jika tag/operasi cocok dan berhasil, hapus entri terkait dari queue lalu simpan sisa queue dengan TinyDB1.StoreValue("syncQueue", remainingQueue). Pada CloudDB1.CloudDBError(message), pertahankan antrean dan tampilkan opsi coba lagi.
 - Minta log bersama menggunakan CloudDB1.GetValue("advance_training_log", create empty list); tangani GotValue(tag,value).
 - Buat daftar changeId yang sudah diproses; saat membaca log, abaikan entri dengan changeId yang sudah pernah tampil. Deduplikasi ini penting karena aplikasi dapat mengirim ulang entri ketika hasil UpdateDone belum diterima sebelum aplikasi tertutup.
-- Kelompokkan log unik berdasarkan recordId. Jika ada dua perubahan berbeda pada revisi yang sama, tampilkan keduanya sebagai konflik; jangan memilih pemenang diam-diam. Pengguna memilih versi atau membuat revisi baru.
+- Kelompokkan log unik berdasarkan recordId. Jika dua changeId berbeda memiliki baseRevision yang sama untuk recordId yang sama, tampilkan keduanya sebagai konflik (keduanya dibuat dari versi dasar yang sama); jangan memilih pemenang diam-diam. Pengguna memilih versi atau membuat revisi baru dari versi hasil pilihan.
 - Setelah UpdateDone diterima, simpan antrean lokal yang tersisa. Jika aplikasi tertutup sebelum konfirmasi, entri boleh dikirim ulang; changeId membuat pembaca log dapat mengenali duplikat.
 - CloudDB1.DataChanged(tag,value) memicu refresh log. Gunakan namespace latihan, alias perangkat fiktif, dan data tanpa informasi pribadi.
 
