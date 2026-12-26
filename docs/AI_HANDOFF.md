@@ -1091,7 +1091,7 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Struktur: 24 nodes; 2 Project Brief empat field; 2 proyek utama; 2 Bonus Mission; 2 Cek A/B; 2 Refleksi; 10 Formal Quiz.
 - Kunci: Topik 15 C-D-A-B-C; Topik 16 D-A-B-C-D.
 - Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih (katalog kosong, tambah buku, ID duplikat, pinjam/tolak pinjam ulang, kembali, simpan/muat ulang, JSON rusak). Tidak mengklaim seluruh jalur atau seluruh snippet telah diuji.
-- Langkah berikut: audit akhir semua 16 topik, koreksi struktur/kunci quiz global bila perlu, validasi 80 Formal Quiz dan distribusi A/B/C/D 20 masing-masing, buat Final Boss 20 soal dengan distribusi 5 per huruf, audit editorial/teknis/runtime, lalu baru tutup FINAL.
+- Langkah berikut: audit akhir semua 16 topik, koreksi struktur/kunci quiz global bila perlu, validasi 80 Formal Quiz dan distribusi A/B/C/D 20 masing-masing, review Final Boss 20 soal (distribusi 5 per huruf sudah lulus), audit editorial/teknis/runtime, lalu baru tutup FINAL.
 - Scope tetap kurikulum/materi/dokumentasi. Jangan menyentuh editor/runtime aplikasi, integrasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge. Python Advance menunggu Intermediate FINAL.
 
 
