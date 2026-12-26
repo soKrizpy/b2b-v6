@@ -22,6 +22,15 @@ Dokumen ini adalah aturan lintas-agent untuk Claude, ChatGPT, Kiro, Antigravity,
 - Jangan mengganti E2E dengan test komponen/unit bila yang perlu dibuktikan adalah alur antarlayar, autentikasi, API, atau persistensi.
 - Gunakan akun/data uji dan environment yang memang disediakan. Jangan membuat atau mengubah data produksi untuk keperluan test.
 
+## Trigger Playwright dan gerbang PR ke main
+
+- Job `e2e` berjalan pada **setiap push ke branch `preview`**, termasuk perubahan dokumentasi/workflow dan push yang tree-nya tidak berubah. Tidak ada filter perubahan file yang boleh menandai E2E tidak diperlukan.
+- Job E2E hanya berjalan pada event push tepercaya ke `preview`, bukan pada kode `pull_request`. Kredensial Supabase, MPIN, dan akun E2E tidak boleh diekspos ke kode PR.
+- Untuk PR dari `preview` menuju `main`, job `e2e-pr-gate` mencari run push dari workflow yang sama dengan **head SHA PR yang persis sama**. Gate hanya PASS jika job `e2e` dan langkah `Run Playwright E2E` keduanya memiliki conclusion `success`.
+- E2E yang tidak ditemukan, gagal, dibatalkan, atau memiliki langkah Playwright `skipped` membuat gate gagal. Gate menunggu maksimal 30 menit; tidak ada fallback yang menganggap SKIPPED sebagai PASS.
+- E2E tetap wajib memverifikasi `E2E_BASE_URL` sebagai deployment Preview terisolasi dan menunggu `/api/deployment-info` melaporkan SHA yang sedang diuji. Production tidak boleh menjadi target.
+- PR gate tidak menjalankan kode PR dan tidak menerima secret E2E; ia hanya membaca metadata workflow run melalui token GitHub dengan izin `actions: read`.
+
 ## Gerbang verifikasi sebelum selesai
 
 Jalankan pemeriksaan yang sesuai dengan perubahan. Untuk perubahan aplikasi normal, periksa setidaknya:

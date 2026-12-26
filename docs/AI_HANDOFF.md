@@ -1,5 +1,12 @@
 # AI Handoff — Current State (2026-12-16)
 
+## CI / Playwright gate update — 2026-12-26
+
+- Every push to `preview` runs Playwright; no changed-file filter can skip the job.
+- PRs from `preview` to `main` must find a successful Playwright step for the exact PR head SHA through `e2e-pr-gate`.
+- E2E credentials remain limited to the trusted `push` workflow on `preview`; the PR gate only reads Actions metadata and never checks out or executes PR code.
+- The E2E run still requires an isolated Preview URL serving the exact tested commit. A skipped Playwright step is not a pass.
+
 ## Read first
 
 1. `AGENTS.md`

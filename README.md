@@ -69,6 +69,7 @@ Dokumen otoritatif: [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.m
 - Student Workspace must display Scratch Beginner topic numbers as 1–16 (`order_index + 1`); keep database order unchanged. Show workflow-stage completion separately from current slide position and topic/module evaluation progress.
 
 - Read [Testing and E2E Policy](docs/v6/TESTING_AND_E2E_POLICY.md) for behavior changes.
+- Playwright runs on every `preview` push; PRs from `preview` to `main` require a successful E2E run for the exact PR head SHA. PR code never receives E2E secrets.
 - Inspect the current Preview branch and exact commit before modifying files.
 - Prefer one coherent Preview change over repeated builds/deploys. Report actual CI/deployment results; never infer success.
 - Update README, AI handoff, and the curriculum authority when relevant.

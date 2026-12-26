@@ -1,3 +1,13 @@
+## 2026-12-26 — Playwright E2E is mandatory on Preview pushes and gated before main PRs
+
+- Removed changed-file detection from the Preview E2E job: every push to `preview` now runs the full Playwright suite, including documentation/workflow-only pushes and tree-identical sync commits.
+- Added a pull-request gate for PRs from `preview` to `main`. It requires a successful `e2e` job and a successful `Run Playwright E2E` step for the exact PR head SHA.
+- Authenticated E2E remains on trusted Preview push events only. PR code does not receive Supabase, MPIN, or E2E account secrets; the PR gate only reads GitHub Actions run/job metadata.
+- The isolated Preview deployment and exact `/api/deployment-info` SHA check remain mandatory. SKIPPED, missing, failed, or cancelled E2E cannot satisfy the gate.
+- This workflow change does not modify secrets, Supabase, Auth/MPIN behavior, deployment configuration, or Production.
+
+---
+
 ## 2026-12-25 — Final MPIN policy is immutable unless owner explicitly revises it
 
 - The current MPIN rules are final. No agent/developer may change, reinterpret, weaken, expand, replace, or introduce MPIN rules or behavior, or revive superseded v5 plans.
