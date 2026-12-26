@@ -13,7 +13,7 @@ Baca setiap pertanyaan dengan teliti, lalu pilih satu jawaban paling tepat. Bebe
 ### Soal 1 — Algoritma
 Sebuah program harus menghitung jumlah biaya untuk beberapa tiket. Apa langkah terbaik sebelum menulis kode?
 
-- A. Tentukan input, proses, dan output terlebih dahulu.
+- A. Tentukan input, proses, dan output.
 - B. Pilih warna tampilan program.
 - C. Tulis semua perintah secara acak.
 - D. Buat nama file sebanyak mungkin.
@@ -134,7 +134,7 @@ if __name__ == "__main__":
 - A. Agar fungsi tidak dapat dipanggil.
 - B. Agar file otomatis berubah menjadi package.
 - C. Agar semua import dibatalkan.
-- D. Agar demo berjalan saat file dijalankan langsung, bukan saat hanya diimpor.
+- D. Hanya saat file dijalankan langsung.
 
 **Kunci: D.** Kondisi tersebut membedakan file yang dijalankan sebagai program utama dari file yang sedang diimpor sebagai modul.
 
@@ -174,14 +174,14 @@ Apa yang dihasilkan `csv.DictReader()` untuk setiap baris data?
 - A. Integer
 - B. Tuple tanpa nama kolom
 - C. Satu string panjang
-- D. Dictionary dengan nama header sebagai key
+- D. Dictionary memakai header sebagai key
 
 **Kunci: D.** DictReader menggunakan nama kolom pada header sebagai key untuk setiap record.
 
 ### Soal 13 — Class dan Object
 Apa hubungan class dan object dalam Python?
 
-- A. Class adalah rancangan; object adalah instance yang dibuat dari rancangan itu.
+- A. Class menjadi rancangan untuk membuat object.
 - B. Object selalu menjadi nama lain untuk file.
 - C. Class hanya dapat menyimpan angka.
 - D. Object tidak dapat memiliki attribute.
@@ -214,7 +214,7 @@ Apa arti refactoring dalam pengembangan program?
 - A. Menambahkan fitur tanpa memeriksa dampaknya.
 - B. Menghapus seluruh test.
 - C. Mengubah output agar terlihat berbeda.
-- D. Merapikan struktur kode sambil mempertahankan perilakunya.
+- D. Merapikan kode tanpa mengubah hasilnya.
 
 **Kunci: D.** Refactoring memperbaiki susunan internal agar kode lebih mudah dibaca dan dirawat, tanpa mengubah perilaku yang diharapkan.
 
@@ -232,7 +232,7 @@ Sebuah fungsi menerima skor kuis dari 0 sampai 100. Pemeriksaan mana yang tepat 
 Mengapa aplikasi katalog menyimpan data ke file JSON?
 
 - A. Agar semua menu berjalan tanpa kode.
-- B. Agar data dapat dimuat kembali setelah program ditutup.
+- B. Agar data tersedia lagi setelah program ditutup.
 - C. Agar object Python tidak lagi diperlukan.
 - D. Agar file otomatis terlindungi dari semua kerusakan.
 
@@ -243,7 +243,7 @@ Saat file JSON tidak valid, tindakan apa yang paling aman?
 
 - A. Menganggap semua data pasti benar.
 - B. Menimpa file lama dengan data kosong tanpa pemberitahuan.
-- C. Menampilkan pesan yang jelas dan menjaga file lama agar tidak tertimpa diam-diam.
+- C. Berikan pesan jelas dan jangan timpa file lama.
 - D. Menghapus seluruh folder proyek.
 
 **Kunci: C.** Data yang tidak dapat dibaca harus ditangani dengan aman agar informasi lama tidak hilang tanpa disadari.
@@ -254,7 +254,7 @@ Dalam aplikasi perpustakaan, buku yang sudah dipinjam tidak boleh dipinjam lagi.
 - A. Hanya pada teks judul menu.
 - B. Pada nama file JSON.
 - C. Di komentar yang tidak dijalankan.
-- D. Pada method peminjaman yang memeriksa status buku sebelum mengubahnya.
+- D. Pada method, sebelum status buku diubah.
 
 **Kunci: D.** Aturan bisnis sebaiknya dijaga oleh method yang melakukan peminjaman sehingga semua pemanggil mengikuti pemeriksaan yang sama.
 
