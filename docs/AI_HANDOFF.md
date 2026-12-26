@@ -937,14 +937,13 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Batch 01 Topik 01–02 ditulis di `docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md`.
 - Progress: 2/16 topik. Setiap topik memiliki 12 nodes, project brief, main project, bonus, Cek A/B, Reflection, dan 5 Formal Quiz.
 - Belum ada interpreter execution; jangan tandai runtime PASS. Lakukan pemeriksaan struktur, editorial, dan eksekusi kode setelah batch materi lengkap.
-- Lanjutkan Topik 03–16, lalu Final Boss 20 soal dan audit Beginner. Intermediate menunggu Beginner selesai.
+- Catatan progres awal Batch 01 telah superseded: seluruh Topik 01–16, Final Boss, dan runtime execution 115 listing kini selesai. Ikuti status dan langkah berikut pada bagian `Python Beginner — authoring and structural audit update` di bawah.
 
 
 ### Python Beginner authoring — Batch 02 complete
 
 - Topik 03–04 tersedia di `docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md`.
-- Progress 4/16 topik. Topik 03 membahas variabel dan assignment; Topik 04 membahas input(), output, dan konversi int().
-- Kode belum dieksekusi. Lanjutkan Topik 05–16; setelah semua materi lengkap, lakukan audit struktural, editorial, teknis, dan runtime dengan versi Python tercatat.
+- Catatan progres awal Batch 02 telah superseded. Topik 03–04 sudah menjadi bagian dari 16 topik Beginner yang selesai; seluruh 115 listing Python telah dieksekusi pada Python 3.13.5. Rekonsiliasi output dan review editorial akhir masih berjalan.
 
 
 ### Python Beginner authoring — Batch 03 complete
