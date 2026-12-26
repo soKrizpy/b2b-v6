@@ -1,0 +1,174 @@
+# Audit Standar Kurikulum Python — Bits2Bytes v6
+
+**Tanggal:** 2026-12-26  
+**Status:** Tahap 1 — audit standar selesai; belum memulai authoring topik Python.  
+**Branch acuan:** `preview` (tree identik dengan `main` saat audit).  
+**Batas:** dokumentasi kurikulum saja. Tidak ada editor, IDE, terminal produk, Python runtime aplikasi, interpreter, sandbox, code execution service, integrasi, database/Supabase, Auth, infrastruktur, aktivasi, publikasi, deployment, atau perubahan konten modul yang dikerjakan.
+
+## 1. Mandat dan status
+
+Atas instruksi pemilik pada 2026-12-26, ChatGPT mempersiapkan tiga kurikulum editorial yang terpisah:
+- Python Beginner
+- Python Intermediate
+- Python Advance
+
+Persetujuan ini mencakup perancangan, penulisan, audit, dan dokumentasi materi. Ini **bukan** persetujuan membuat runtime module/topic records, module ID, integrasi aplikasi, editor Python, atau akses siswa. Sampai ada otorisasi terpisah, ketiga kurikulum berstatus **draft editorial dalam repository** dan bukan modul aktif.
+
+## 2. Sumber repository yang diperiksa
+
+Audit dilakukan secara read-only pada branch `main` dan `preview`, termasuk:
+- `AGENTS.md`, `README.md`
+- `docs/AI_AGENT_RESPONSIBILITIES.md`, `docs/AI_HANDOFF.md`, `docs/DECISION_LOG.md`
+- `docs/CURRICULUM_MASTER_RULES.md`, `docs/CURRICULUM_AUTHORITY.md`
+- `docs/CURRICULUM_CONTENT_REVISION_SPEC.md`, `docs/LESSON_ENGINE_CONTRACT.md`
+- Blueprint dan audit MIT App Inventor Beginner, Intermediate, dan Advance
+- Blueprint Scratch Intermediate dan Advance
+- `src/lib/lesson-engine/student.ts`, `quiz.ts`, `reflection.ts`, `final-boss.ts`, `storage.ts`, serta `src/lib/constants/curriculum.ts`
+- `docs/v6/TESTING_AND_E2E_POLICY.md`
+
+Branch `main` berada pada `ea9e670c3601148a5e539bd4bd485ad20c688706`; `preview` berada pada `9a99520941d38a178ac91aa87a27a9a43751d0cd`. Keduanya memiliki tree yang sama saat audit.
+
+Catatan: data konten aktif Scratch Beginner disimpan sebagai runtime data Supabase dan tidak dibaca atau diubah dalam audit ini. Dokumen otoritas repository menyatakan modul 29 sebagai referensi aktif dengan 16 topik, 12 learning nodes/topik, 5 formal Quiz/topik, dan Final Boss 20 soal. Tidak ada asumsi bahwa dokumen lama atau snapshot backup menggantikan data runtime otoritatif.
+
+## 3. Standar Bits2Bytes yang diwarisi
+
+| Elemen | Standar |
+|---|---|
+| Struktur | 16 topik = 16 pertemuan per modul |
+| Learning nodes | 12 node authored per topik; bukan enam workflow stages |
+| Project Brief | Tepat empat field: `title`, `description`, `instructions`, `referenceUrl` |
+| Proyek | Satu proyek utama yang dapat diselesaikan dan diuji per topik |
+| Bonus | Satu Bonus Mission opsional; bukan syarat menyelesaikan proyek utama |
+| Cek Pemahaman | Satu soal formatif A/B, tepat dua opsi, satu kunci, feedback benar/salah yang menjelaskan alasan |
+| Refleksi | Satu refleksi setelah Cek Pemahaman; tiga prompt standar |
+| Formal Quiz | Lima soal/topik; empat opsi string; satu kunci; penjelasan |
+| Final Boss | 20 soal integratif per modul |
+| Distribusi kunci | Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5 |
+| Bahasa | Indonesia jelas, hangat, konkret, ringkas, sesuai usia/jenjang yang ditetapkan |
+| Kualitas | Editorial, struktural/payload, teknis, dan runtime harus dilaporkan terpisah |
+
+Enam workflow stages Lesson Engine (Brief, Materi, Praktik, Cek, Tantangan, Kirim Tugas) adalah alur aplikasi, bukan pengganti 12 learning nodes. Python cukup menulis konten yang cocok dengan kerangka yang sudah ada; tidak membuat lesson engine atau stage baru.
+
+## 4. Adaptasi 12 learning nodes untuk Python
+
+Urutan App Inventor tidak boleh disalin mentah karena Python adalah bahasa teks, bukan pemrograman berbasis Designer/Blocks. Gunakan urutan pedagogis Python berikut:
+
+1. **Misi Proyek** — hasil program yang akan dibuat dan kegunaannya.
+2. **Kenali Konsep** — ide utama dengan contoh konkret.
+3. **Kenali Sintaks** — kata kunci, fungsi, operator, atau struktur Python yang diperlukan.
+4. **Baca dan Telusuri Kode** — contoh pendek, penjelasan baris demi baris, serta prediksi output.
+5. **Rancang Solusi** — tentukan input, proses, output, dan langkah algoritma.
+6. **Praktik 1** — tulis bagian pertama program.
+7. **Praktik 2** — tambahkan logika/fitur berikutnya.
+8. **Praktik 3** — hubungkan fitur dan tangani variasi input.
+9. **Rangkai Program Lengkap** — satu program utuh yang konsisten dengan node praktik.
+10. **Uji Program** — skenario input-output, kondisi normal, batas, dan kasus gagal yang relevan.
+11. **Debugging** — gejala, penyebab, cara membaca pesan kesalahan, dan perbaikan.
+12. **Rangkuman dan Siap Kirim** — cek kriteria keberhasilan, jelaskan solusi, dan siapkan hasil tugas.
+
+Node 10 adalah aktivitas pembelajaran dan spesifikasi uji program. Node ini **tidak** mengharuskan pembangunan atau integrasi editor/runtime Python di Bits2Bytes. Materi boleh menyebut penggunaan Python pada lingkungan belajar yang tersedia secara terpisah tanpa memilih, membangun, atau mengintegrasikan IDE tertentu.
+
+## 5. Kontrak materi dan kode Python
+
+Setiap contoh kode wajib:
+- Berupa kode Python yang valid untuk versi Python yang dinyatakan dalam blueprint.
+- Memiliki indentasi konsisten dan nama variabel yang bermakna.
+- Menjelaskan input, proses, dan output.
+- Menyertakan output yang benar bila deterministik.
+- Menyebutkan asumsi atau variasi output bila hasil tidak deterministik.
+- Tidak mengandalkan library eksternal sebelum library tersebut diajarkan.
+- Tidak menyajikan pseudocode sebagai kode Python yang siap dijalankan.
+- Memastikan potongan lanjutan jelas menyebut bagian program yang harus dipertahankan; node 9 tetap menyajikan program lengkap.
+
+Setiap proyek utama harus berisi tujuan, fitur, Project Brief, langkah pengerjaan, kode lengkap/bertahap, contoh input-output, test cases, kriteria keberhasilan, diagnosis kesalahan, dan satu arah pengembangan opsional. Gunakan data fiktif; jangan meminta data pribadi anak, token, password, API key, atau secret.
+
+Contoh kode dapat diuji dengan interpreter Python standar dalam proses QA editorial yang terpisah. Hal tersebut bukan pembuatan runtime produk. Catat versi Python dan hasil eksekusi; jika hanya ditinjau tanpa dieksekusi, tandai **Belum diuji runtime**.
+
+## 6. Kontrak asesmen dan payload yang diperiksa
+
+### Cek Pemahaman
+`lesson_content.formativeCheck` menggunakan:
+- `question`
+- `options`: tepat dua objek dengan `id` A dan B serta `label`
+- `correctOption`: A atau B
+- `correctFeedback`
+- `incorrectFeedback`
+
+### Formal Quiz
+`lesson_content.quiz` berisi tepat lima objek per topik:
+- `question`
+- `options`: empat string
+- `answer_index`: integer 0–3
+- `explanation`
+
+### Refleksi
+Satu refleksi setelah Cek Pemahaman, menggunakan tiga prompt standar:
+1. Apa hal baru yang kamu pelajari hari ini?
+2. Bagian mana yang paling kamu suka?
+3. Bagian mana yang masih terasa sulit?
+
+### Final Boss
+Dokumen editorial menyimpan 20 soal integratif. Kunci jawaban harus seimbang A/B/C/D masing-masing lima. Bentuk penyimpanan runtime Final Boss yang dipakai aplikasi saat ini berbeda dari payload formal Quiz; jangan mengubah kontrak aplikasi atau database dalam pekerjaan editorial ini.
+
+### Kualitas soal
+- Tepat satu jawaban benar.
+- Distraktor masuk akal dan tidak ambigu.
+- Menguji pemahaman serta penerapan, bukan hafalan istilah saja.
+- Kunci seimbang dan tidak membentuk pola mudah ditebak.
+- Jawaban benar tidak selalu menjadi opsi terpanjang atau paling rinci.
+- Penjelasan menerangkan alasan dan miskonsepsi utama.
+
+## 7. Pembedaan tingkat Python
+
+Pembedaan harus didasarkan pada kompleksitas masalah, kemandirian, struktur solusi, dan kualitas rekayasa—bukan sekadar banyaknya sintaks.
+
+| Tingkat | Fokus kompetensi | Bentuk hasil |
+|---|---|---|
+| Beginner | Membaca dan menulis program sederhana; variabel, input/output, kondisi, loop, string/list dasar, fungsi dasar, debugging awal | Program berbasis teks sederhana dengan satu alur utama |
+| Intermediate | Mengelola struktur data, fungsi dan modul, file, exception, algoritma dasar, OOP dasar, dan beberapa fitur yang saling terhubung | Aplikasi berbasis teks/data yang terstruktur dan memiliki beberapa fitur |
+| Advance | Desain sistem, OOP lebih matang, iterator/generator/decorator sesuai kebutuhan, type hints, testing, kompleksitas, async/API, arsitektur, optimasi | Aplikasi terintegrasi yang dirancang, diuji, dan dijelaskan secara mandiri |
+
+Aturan antartingkat:
+- Konsep yang sudah dikuasai boleh dipakai sebagai prasyarat, tetapi jangan mengulang seluruh pelajarannya.
+- Topik Intermediate harus menambah struktur data/abstraksi/persistensi/rekayasa dibanding Beginner.
+- Topik Advance harus menambah desain, reliabilitas, pengujian, kinerja, dan integrasi dibanding Intermediate.
+- Jangan memasukkan topik lanjutan hanya untuk mengejar istilah populer; pastikan ada tujuan belajar dan proyek yang realistis.
+
+## 8. Keputusan yang perlu dikunci pada blueprint
+
+Informasi berikut belum ditentukan eksplisit oleh instruksi pemilik dan harus ditetapkan secara transparan dalam blueprint sebelum authoring penuh:
+- Sasaran usia/kelas untuk tiap tingkat.
+- Versi minimum Python yang digunakan sebagai baseline.
+- Batas penggunaan standard library dan library eksternal per tingkat.
+- Apakah topik Advance tentang API/asynchronous memerlukan endpoint publik tertentu; bila ya, verifikasi ketersediaan, privasi, dan fallback sebelum materi ditulis.
+
+Jangan mengarang target usia atau menjadikan akses ke layanan pihak ketiga sebagai prasyarat tersembunyi. Usulkan pilihan yang masuk akal beserta alasannya untuk persetujuan pemilik bila keputusan tersebut memengaruhi cakupan secara material.
+
+## 9. Audit mutu dan status pengujian
+
+Setiap modul harus melewati empat audit terpisah:
+1. **Editorial:** bahasa, usia, urutan, kedalaman, kejelasan, duplikasi, dan relevansi proyek.
+2. **Struktural:** 16 topik, 192 node, 16 brief/proyek/bonus/check/refleksi, 80 Quiz, 20 Final Boss, serta distribusi kunci.
+3. **Teknis:** sintaks, API standard library/library yang digunakan, asumsi versi, tipe data, algoritma, error handling, keamanan data, dan ketepatan output.
+4. **Runtime kode:** jalankan contoh dan proyek dengan versi Python yang dinyatakan; catat perintah, input, output aktual, dan hasil. Jangan menyebut pemeriksaan statis sebagai runtime PASS.
+
+Status harus jujur: **PASS**, **FAIL**, **SKIPPED**, **BLOCKED**, **N/A**, atau **Belum diuji** dengan alasan/bukti. Pengujian ini hanya memverifikasi materi Python, bukan editor atau runtime Bits2Bytes.
+
+## 10. Batas perubahan
+
+- Authoring selanjutnya hanya di dokumentasi kurikulum pada branch `preview`.
+- Jangan mengubah modul Scratch/App Inventor yang sudah ada.
+- Jangan mengubah source aplikasi, editor, IDE, terminal, runtime/interpreter produk, code execution, sandbox, API, backend, database/Supabase, Auth/MPIN, secrets, CI/CD, Vercel, atau infrastruktur.
+- Jangan membuat module ID/topic ID, row, migration, seed, enrollment, assignment, publication, atau student release.
+- Jangan deploy atau merge ke `main` tanpa persetujuan terpisah.
+- Jika di masa depan ada kebutuhan integrasi yang tidak dapat dipenuhi oleh kontrak yang sudah ada, dokumentasikan sebagai blocker dan minta persetujuan; jangan membuat workaround.
+
+## 11. Hasil Tahap 1
+
+- Standar Bits2Bytes dan kontrak Lesson Engine untuk materi telah ditinjau.
+- Adaptasi 12 learning nodes untuk Python ditetapkan sebagai usulan kerja editorial.
+- Kontrak asesmen dan bentuk payload terdokumentasi.
+- Batas tiga tingkat dan empat lapis QA ditetapkan.
+- Belum ada topik Python yang diauthor, belum ada kode Python yang diuji, dan belum ada proyek/soal yang dibuat.
+
+**Tahap berikutnya:** siapkan blueprint Python Beginner terlebih dahulu, termasuk sasaran usia/kelas, baseline Python, prasyarat, 16 topik, dan peta kompetensi. Lanjutkan authoring Beginner setelah blueprint tersebut konsisten dengan standar ini. Setelah Beginner selesai diaudit, baru mulai Intermediate, lalu Advance.
