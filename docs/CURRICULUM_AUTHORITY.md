@@ -326,3 +326,7 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Cakupan per topik mengikuti 12 learning nodes Python, empat-field Project Brief, proyek, bonus opsional, Cek A/B, Refleksi setelah Cek, dan lima soal Formal Quiz.
 - Status authoring: 2/16 topik. Belum ada klaim lulus runtime; audit struktural, editorial, teknis, dan eksekusi kode masih harus diselesaikan.
 - Lanjutkan Topik 03–16 sebelum memulai Python Intermediate.
+
+
+- Batch 02 Python Beginner Topik 03–04 tersedia di [PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md](PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md).
+- Progress authoring Beginner: 4/16 topik. Materi belum final-audited dan seluruh kode masih **Belum diuji runtime**.
