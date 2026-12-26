@@ -69,3 +69,9 @@ Dokumentasi Beginner/Intermediate memiliki bagian yang tidak seragam mengenai st
 ## 7. Batas pekerjaan
 
 Audit ini hanya mengizinkan keputusan editorial untuk blueprint Advance. Tidak ada perubahan database/Supabase, module/topic/assessment IDs, enrollment, assignment, publication, student access, Auth/MPIN, secrets, infrastruktur, merge ke main, atau Production deployment.
+
+## 8. Catatan teknis lanjutan
+
+- DataFile didukung untuk CSV/JSON tetapi parsing bersifat asinkron dan dokumentasi komponen tidak mencantumkan completion event. Karena itu, Topik 8 memakai jalur File.ReadFrom → File.GotText → Web.JsonTextDecodeWithDictionaries yang memiliki event selesai eksplisit.
+- BluetoothClient.AddressesAndNames menggabungkan alamat dan nama perangkat; recipe Topik 11 memisahkan alamat sebelum Connect.
+- Semua nama event/property dalam [Block Recipes](MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) tetap harus dirakit dan diverifikasi di editor; audit referensi tidak membuktikan runtime perangkat.
