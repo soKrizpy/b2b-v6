@@ -1137,3 +1137,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Batas bukti: belum dilakukan perbandingan otomatis karakter-per-karakter terhadap seluruh blok Output; jalur input-edge tambahan masih perlu direview.
 - Interpreter Python 3.12 tidak tersedia, sehingga kompatibilitas lintas versi belum terverifikasi langsung. Jangan menyebut modul FINAL sebelum gate ini dan review output ditutup.
 - Rincian per batch dan batas interpretasi: docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md.
+
+
+### Python Intermediate — handoff QA terbaru (2026-12-26)
+
+- Authoring 16/16 topik selesai; audit struktur, editorial, dan semantik PASS untuk 192 learning nodes, 80 Formal Quiz (A/B/C/D = 20/20/20/20), dan Final Boss 20 soal (5/5/5/5).
+- Seluruh 128 fenced Python code blocks dari Batch 01–08 telah dieksekusi pada Python 3.13.5 tanpa exception; snippet kontekstual dijalankan sebagai rangkaian sesuai dependensinya.
+- Seluruh 69 blok Output eksplisit telah direkonsiliasi secara manual: 69/69 sesuai dengan perilaku/hasil aktual. Ini bukan automated character-by-character diff.
+- Skenario runtime terpilih pada seluruh 16 proyek utama, termasuk kasus batas relevan yang tercantum di tabel uji, telah dijalankan. File I/O memakai direktori sementara.
+- **Satu gate utama yang masih BLOCKED:** verifikasi langsung Python 3.12, karena interpreter tersebut tidak tersedia. Python 3.13.5 adalah satu-satunya runtime yang tersedia; jangan klaim kompatibilitas Python 3.12.
+- Status tetap **DRAFT, belum FINAL**. Jangan mulai Python Advance sampai gate Python 3.12 ditutup atau pemilik menyetujui perubahan baseline secara eksplisit.
+- Scope hanya kurikulum, materi, dan dokumentasi pada `preview`. Tidak ada perubahan editor/runtime produk, aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment/student release, CI/CD, deployment, atau merge.
