@@ -135,10 +135,10 @@ B. Asyncio dengan coroutine dan await.
 
 ## Formal Quiz
 1. Apa karakter pekerjaan I/O-bound?  
-   D. Banyak menunggu operasi input/output.  
+   A. Tidak pernah menunggu.  
    B. Hanya melakukan perhitungan matematika.  
    C. Selalu membutuhkan GPU.  
-   A. Tidak pernah menunggu.  
+   D. Banyak menunggu operasi input/output.  
    **Kunci: D.** Waktu banyak dihabiskan menunggu sumber daya I/O.
 
 2. Apa peran `await`?  
