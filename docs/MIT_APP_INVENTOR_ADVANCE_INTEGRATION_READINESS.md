@@ -121,7 +121,7 @@ Student topic access requires the module to be active, the topic to be published
 
 This task did not create Advance module/topic/assessment rows, publish topics, activate a module, enroll/assign students, or create student release events. Before a future runtime import, use a separate explicit owner-approved database operation and verify actual IDs returned by the database. Do not guess or reserve IDs in code.
 
-## 5. Test plan before activation
+## 5. Test plan — release gate and student pilot
 
 ### Bits2Bytes web/runtime
 1. Admin authenticated: module and all 16 topics appear read-only; each preview renders Brief, 12 nodes, A/B check, Reflection, Bonus Mission, five Quiz questions, and review summary.
@@ -132,20 +132,36 @@ This task did not create Advance module/topic/assessment rows, publish topics, a
 6. Final Boss: exactly 20 questions, balanced keys, existing module unlock and attempt flow.
 7. Run required Playwright role flows on the exact Preview SHA once runtime data and permitted test fixtures exist. Do not mark authenticated tests PASS when blocked/skipped.
 
-### MIT App Inventor platform
-Assemble each project in the current editor and test in AI2 Companion. Physical-device checks are mandatory for Bluetooth, location, sensors, media/file behavior, CloudDB, and Android permissions. Build/install APK separately. Record editor version, device model, Android version, steps, expected result, actual result, and defects.
+### MIT App Inventor platform — student pilot
+- Before pilot: complete the editorial, structural/payload, and static component-contract audits for all 16 topics and Block Recipes. Resolve known critical/high technical defects; document device, permission, network, and fallback requirements in the relevant lessons.
+- During learning: students assemble projects in the MIT App Inventor Editor and test iteratively with AI2 Companion on available Android devices. Tutors record actual outcomes in the Runtime Test Matrix. This is an intentional supervised validation phase, not a reason to block every topic until all devices and projects have been tested in advance.
+- Physical-device checks are required for device-dependent features (Bluetooth Classic SPP, location, sensors, camera/media/file access, CloudDB connectivity, and Android permissions) before the corresponding activity is treated as validated. A device that lacks a feature is recorded as NOT APPLICABLE/BLOCKED with the limitation and alternative, not as PASS.
+- Build/install/run the APK at the designated project milestone. Record APK results separately from Companion results because the runtime environments may differ.
+- For every executed case, record editor version, Companion version, device model, Android/API version, network, permissions, steps, expected result, actual result, tester, evidence, and defects.
 
 ## 6. Current readiness decision
 
 - **Editorial content:** Ready.
 - **Structured assessment payloads:** Ready; included in each batch document.
+- **Static technical and Block Recipes audit:** Complete for the documented scope; this is not a claim of execution in the editor or on a device.
+- **Curriculum pilot readiness:** The absence of advance AI2 Companion/Android execution does not by itself block a supervised student pilot, provided the pre-release static gates in the Runtime Test Matrix pass and device-dependent activities are only used with the required device, permissions, safety guidance, and fallback.
+- **MIT App Inventor projects / AI2 Companion / Android / APK:** Not yet runtime-validated. Student/tutor pilot testing is the planned validation stage; APK build/install is a separate milestone.
 - **Lesson Engine contract:** Source-level compatible, pending actual runtime integration.
 - **Admin/Staff visual preview:** Not runtime-tested with Advance records.
 - **Student/Tutor authenticated flows:** Not tested with Advance runtime data.
-- **MIT App Inventor projects / AI2 Companion / Android / APK:** Belum diuji.
-- **Database module creation, activation, publication, enrollment, and student release:** Not performed; separate explicit approval required.
+- **Database module creation, activation, publication, enrollment, and student release:** Not performed; separate explicit approval required. These are distinct from editorial readiness and student pilot runtime validation.
 
 ## 7. Supporting implementation/test documents
 
 - [Block Recipes](MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md): event-by-event assembly sequences for all 16 projects.
 - [Runtime Test Matrix](MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md): 16 project/device test cases plus 9 Bits2Bytes role-flow cases. All remain **Belum diuji**.
+
+
+## 8. Readiness interpretation — 2026-12-26
+
+The Advance curriculum uses a staged quality gate:
+1. **Before pilot/release:** finish editorial, structure, assessment-payload, static component-contract, privacy, permission, and fallback reviews. No known critical/high defect may be left unresolved.
+2. **During supervised student learning:** use AI2 Companion and available Android devices to validate each project progressively. Record evidence in the Runtime Test Matrix and revise the relevant lesson/recipe when needed.
+3. **At the APK milestone:** build, install, and test APK separately; Companion results do not substitute for APK results.
+
+Therefore, “AI2 Companion/Android belum diuji” is an explicit runtime-validation status, not automatically a curriculum authoring blocker. It must never be represented as PASS. Bits2Bytes integration, CI/Playwright, runtime database records, publication, enrollment, assignment, and student release remain independent gates governed by their own approval requirements.
