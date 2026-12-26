@@ -1,11 +1,23 @@
 # Python Beginner — Blueprint 16 Topik
 
-**Status:** Blueprint kurikulum; belum authoring materi lengkap.  
+**Status:** Blueprint disetujui; authoring 16 topik telah selesai di lima dokumen batch. Audit editorial akhir masih berlangsung; lihat `PYTHON_BEGINNER_STATIC_AUDIT.md`.  
 **Tanggal:** 2026-12-26  
 **Sasaran:** Kelas 4–6 SD.  
 **Prasyarat:** Mampu membaca instruksi sederhana, menggunakan keyboard, dan melakukan operasi hitung dasar. Tidak perlu pengalaman pemrograman.  
 **Baseline teknis materi:** Python 3.12 atau lebih baru; contoh Beginner menggunakan sintaks yang kompatibel dengan Python 3.12 dan standard library saja (tanpa instalasi package eksternal).  
 **Ruang lingkup:** Kurikulum dan materi. Bukan editor, IDE, terminal produk, interpreter/runtime aplikasi, sandbox, atau integrasi eksekusi kode Bits2Bytes.
+
+## 2A. Standar tampilan kode Python
+
+Python adalah bahasa pemrograman berbasis teks. Semua materi Beginner, Intermediate, dan Advance harus mempertahankan bentuk kode sebagai teks Python biasa, bukan balok visual seperti Scratch.
+
+- Tampilkan kode dalam blok teks `python` yang dapat disalin dan dijalankan.
+- Jangan menerapkan warna kategori balok Scratch pada setiap baris, kata kunci, variabel, atau fungsi.
+- Pisahkan label penjelas (misalnya **Contoh Program**, **Output**, atau **Hasil**) dari kode; label bukan bagian kode.
+- Pisahkan kode dan hasil terminal ke blok berbeda: `python` untuk kode, `text` untuk output.
+- Pertahankan sintaks Python asli, indentasi, dan tanda baca. Jangan menyulap kode menjadi pseudocode atau balok visual.
+- Gunakan penjelasan baris demi baris di luar blok kode bila diperlukan; jangan menyisipkan label non-kode ke dalam program.
+
 
 ## 1. Profil lulusan
 
