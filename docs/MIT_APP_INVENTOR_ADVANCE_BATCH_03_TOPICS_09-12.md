@@ -78,7 +78,7 @@
    D. Agar judul dan catatan tetap dapat ditampilkan meskipun referensi media tidak tersedia.  
    **Kunci: D.** Pembahasan: Data catatan dan akses ke file adalah dua hal berbeda.
 4. ImagePicker digunakan untuk…  
-   A. memilih gambar melalui galeri perangkat.  
+   A. Memilih gambar.  
    B. menghubungkan sensor lokasi.
    C. mengirim pesan Bluetooth.  
    D. menguji API.  
@@ -132,7 +132,7 @@
   {
     "question": "ImagePicker digunakan untuk…",
     "options": [
-      "memilih gambar melalui galeri perangkat.",
+      "Memilih gambar.",
       "menghubungkan sensor lokasi.",
       "mengirim pesan Bluetooth.",
       "menguji API."
