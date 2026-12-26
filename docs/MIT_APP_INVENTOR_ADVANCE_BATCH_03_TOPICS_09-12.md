@@ -155,7 +155,7 @@
 2. **Kenali Konsep** — BluetoothClient bawaan memakai Bluetooth Classic Serial Port Profile (SPP). Bluetooth Low Energy (BLE) bukan komponen bawaan ini.
 3. **Kenali Komponen** — BluetoothClient1, ListPicker_Perangkat, Button_Hubungkan, Button_Putus, Button_ON, Button_OFF, Clock1, Label_Status.
 4. **Rancang Tampilan** — Tampilkan perangkat terpasang, status koneksi, dan status pesan; tombol kirim nonaktif saat belum terhubung.
-5. **Lihat Contoh Blocks** — ListPicker.BeforePicking → Elements=BluetoothClient1.AddressesAndNames; AfterPicking → pilih alamat dari item; Connect(address) → periksa hasil dan IsConnected.
+5. **Lihat Contoh Blocks** — ListPicker.BeforePicking → Elements=BluetoothClient1.AddressesAndNames; AfterPicking → pisahkan alamat Bluetooth dari teks gabungan alamat+nama (bagian sebelum spasi pertama); Connect(address) → periksa hasil dan IsConnected.
 6. **Praktik 1** — Periksa Available dan Enabled. Tampilkan pesan jika Bluetooth tidak tersedia atau belum aktif.
 7. **Praktik 2** — Tangani PermissionDenied dan minta izin melalui alur yang didukung Screen; jangan mengasumsikan izin selalu diberikan.
 8. **Praktik 3** — Saat terhubung, kirim teks “ON\n” atau “OFF\n”. Atur delimiter byte sesuai protokol perangkat; Clock memeriksa BytesAvailableToReceive sebelum ReceiveText.
