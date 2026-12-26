@@ -347,6 +347,7 @@ Ubah tema menjadi tiga kata lain. Pastikan pemisah tag tetap berupa tanda hubung
 ~~~python
 judul = "Klub  Robot Mini"
 judul = " ".join(judul.split())
+judul = judul.replace("Robot", "Robo")
 tema = "sains kreatif"
 
 print(judul)
@@ -356,12 +357,12 @@ print(tema.endswith("kreatif"))
 
 Output:
 ~~~text
-Klub Robot Mini
+Klub Robo Mini
 True
 True
 ~~~
 
-replace() menghasilkan string baru dengan bagian yang diganti. startswith() dan endswith() menghasilkan Boolean.
+replace() menghasilkan string baru dengan mengganti bagian teks yang cocok. Karena string bersifat immutable, simpan hasilnya kembali ke variabel jika ingin memakai teks yang sudah diperbarui. startswith() dan endswith() menghasilkan Boolean.
 
 ### 9. Rangkai Program Lengkap
 ~~~python
