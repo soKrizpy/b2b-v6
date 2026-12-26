@@ -272,7 +272,7 @@ Jumlah sesi (1-8): 5
 Data diterima.
 Usia: 13
 Jumlah sesi: 5
-Total jam kegiatan: 5
+Jumlah sesi terdaftar: 5
 Terima kasih telah menggunakan pemeriksa.
 ```
 
@@ -284,7 +284,7 @@ Terima kasih telah menggunakan pemeriksa.
 | 19 | belum diminta | Ditolak pada pemeriksaan usia |
 | abc | belum diminta | Pesan bilangan bulat |
 | 13 | 0 | Ditolak pada pemeriksaan sesi |
-| 13 | kosong | Pesan bilangan bulat |
+| 13 | kosong | Pesan input tidak boleh kosong |
 
 **Catatan:** contoh menghitung satu jam per sesi hanya untuk latihan; ubah aturan tersebut bila kegiatan menggunakan durasi lain.
 
@@ -707,16 +707,14 @@ Ubah tampilan arsip agar setiap baris diberi nomor urut ketika dibaca. Nomor han
 
 **Mode file apa yang digunakan untuk menambahkan teks di akhir file tanpa mengganti isi sebelumnya?**
 
-A. `"r"`  
-B. `"w"`  
-C. `"a"`  
-D. `"x"`
+- **A:** `"a"`
+- **B:** `"w"`
 
-**Jawaban benar:** C.
+**Jawaban benar:** A.
 
 **Feedback benar:** Benar! Mode append menambahkan isi baru setelah data yang sudah ada.
 
-**Feedback salah:** Ingat perbedaannya: read untuk membaca, write untuk mengganti isi, dan append untuk menambahkan di akhir.
+**Feedback salah:** Mode `"w"` mengganti isi lama, sedangkan mode `"a"` menambahkan teks di akhir file.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
