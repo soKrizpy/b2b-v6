@@ -215,8 +215,8 @@
 
 ### Project Brief
 - `title`: Pengelola Portofolio Berkas
-- `description`: Aplikasi membaca data portofolio contoh dari aset JSON/CSV dan membuat cadangan JSON lokal.
-- `instructions`: Sertakan file contoh `portofolio.json` di Media proyek. Baca dengan File/Web.ReadFile("//portofolio.json"), validasi nama kolom/field dan tipe nilai, lalu simpan record valid ke TinyDB. Ekspor data menggunakan Web.JsonTextEncode dan File.SaveFile ke ruang aplikasi.
+- `description`: Aplikasi membaca data portofolio contoh dari aset JSON dan membuat cadangan JSON lokal; ekspor CSV menjadi misi bonus.
+- `instructions`: Sertakan file contoh `portofolio.json` di Media proyek. Baca dengan File.ReadFrom("//portofolio.json"), validasi nama kolom/field dan tipe nilai, lalu simpan record valid ke TinyDB. Ekspor data menggunakan Web.JsonTextEncode dan File.SaveFile ke ruang aplikasi.
 - `referenceUrl`: https://ai2.appinventor.mit.edu/reference/components/storage.html
 
 ### 12 Learning Nodes
@@ -243,18 +243,18 @@
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
-1. Apa fungsi DataFile?  
-   A. Menghubungkan Bluetooth.  
-   B. Membaca dan mengurai dataset CSV/JSON.  
+1. Apa fungsi File.ReadFrom pada proyek ini?  
+   A. Mengirim pesan Bluetooth.  
+   B. Membaca isi berkas dan memicu event GotText saat teks tersedia.  
    C. Mengambil foto.  
    D. Membuat Screen baru.  
-   **Kunci: B.** Pembahasan: DataFile menyediakan pembacaan data file dan hasilnya dalam bentuk baris/kolom.
-2. Mengapa parsing DataFile harus diperlakukan sebagai proses asinkron?  
-   A. Karena aplikasi langsung menghapus file.  
-   B. Karena JSON tidak punya struktur.  
-   C. Karena hasil dapat belum tersedia saat perintah mulai dijalankan.  
+   **Kunci: B.** Pembahasan: File.ReadFrom membaca isi berkas; hasil teks diterima melalui event GotText.
+2. Mengapa aplikasi memproses teks berkas di File.GotText?  
+   A. Karena event tersebut menandakan sensor tersedia.  
+   B. Karena event tersebut menghapus file setelah dibaca.  
+   C. Karena isi teks baru tersedia untuk diproses setelah operasi baca selesai.  
    D. Karena TinyDB hanya menyimpan angka.  
-   **Kunci: C.** Pembahasan: Dokumentasi menyebut SourceFile diparsing secara asinkron; baca hasil setelah tersedia.
+   **Kunci: C.** Pembahasan: Hasil File.ReadFrom dikirim melalui GotText; decode dilakukan setelah teks diterima.
 3. Tujuan ValidasiRecord adalah…  
    A. memeriksa field wajib dan tipe sebelum data dipakai/disimpan.  
    B. mengganti semua field dengan teks kosong.  
