@@ -1,6 +1,6 @@
 # Python Intermediate — Materi Lengkap, Batch 04 (Topik 07–08)
 
-**Status:** Draft; audit editorial, struktural, teknis, dan runtime belum ditutup.
+**Status:** Draft; review editorial dan semantik Topik 07–08 lulus. Pemeriksaan teknis/runtime menyeluruh masih terbuka.
 **Sasaran:** SMP kelas 7–9. **Baseline:** Python 3.12+, standard library saja.
 
 ---
@@ -506,4 +506,4 @@ print(ceil(2.1))
 
 ---
 
-**Catatan audit awal Batch 04:** Materi dua topik telah ditulis. Hitung node, brief, asesmen, distraktor, seluruh snippet, dan runtime belum diaudit penuh. Jangan tandai batch FINAL atau nyatakan semua kode telah diuji sebelum audit.
+**Catatan audit Batch 04:** Review editorial dan semantik 10 soal Formal Quiz lulus. Pemeriksaan runtime tambahan mencakup skenario terpilih fungsi dan impor modul; seluruh snippet praktik/bonus dan semua jalur belum dijalankan. Batch tetap DRAFT.
