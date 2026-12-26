@@ -21,14 +21,14 @@
 4. **Rancang Tampilan** — Pisahkan tombol Ambil Foto, Pilih Foto, dan Pilih Lampiran; tampilkan pratinjau foto, status lampiran, dan ringkasan catatan.
 5. **Lihat Contoh Blocks** — Button_Ambil.Click → Camera1.TakePicture; Camera1.AfterPicture(image) → set Image_Foto.Picture ke image. ImagePicker1.AfterPicking → set Image_Foto.Picture ke ImagePicker1.Selection. FilePicker1.AfterPicking → simpan Selection pada variabel sesi dan tampilkan status “Lampiran dipilih”; jangan menganggap URI sebagai path atau langsung memasangnya ke Image.Picture.
 6. **Praktik 1** — Ambil satu foto uji dan tampilkan hasilnya. Jangan menyimpan alamat atau metadata lokasi foto.
-7. **Praktik 2** — Pilih gambar dari galeri melalui ImagePicker; bandingkan alur event dengan Camera. Catat batas maksimum penyimpanan ImagePicker yang didokumentasikan.
+7. **Praktik 2** — Pilih gambar dari galeri melalui ImagePicker; bandingkan alur event dengan Camera. ImagePicker hanya mempertahankan maksimum 10 gambar pilihan; pilihan baru dapat menghapus gambar terlama, jadi jangan menganggapnya sebagai arsip permanen.
 8. **Praktik 3** — Simpan judul, catatan, tanggal latihan, dan referensi foto sebagai metadata lokal. Simpan FilePicker.Selection hanya untuk sesi berjalan kecuali aksesnya terbukti tetap tersedia; setelah aplikasi dibuka ulang, minta pengguna memilih lampiran kembali jika akses tidak tersedia.
 9. **Rangkai Blocks Lengkap** — Validasi judul/catatan → ambil/pilih foto → pratinjau → pilih lampiran PDF secara terpisah → simpan metadata yang aman → render jurnal. Jangan menyalin content URI menjadi path buatan.
-10. **Uji di Android** — Uji batal memilih gambar, izin kamera ditolak, gambar terpilih, aplikasi ditutup/dibuka, dan gambar tidak tersedia.
+10. **Uji di Android** — Uji batal memilih foto/lampiran, izin kamera ditolak, foto terpilih, FilePicker mengembalikan content URI, aplikasi ditutup/dibuka, dan akses lampiran/foto tidak tersedia.
 11. **Cari dan Perbaiki** — Jika FilePicker menghasilkan content URI, jangan memperlakukannya sebagai path filesystem. Tampilkan status lampiran dan minta pemilihan ulang bila akses tidak lagi tersedia.
 12. **Rangkuman dan Siap Kirim** — Jelaskan perbedaan path Camera/ImagePicker dan content URI FilePicker, metadata yang disimpan, serta batas persistensi akses lampiran.
 
-**Pengujian:** (a) foto kamera tampil; (b) gambar galeri tampil; (c) pembatalan tidak membuat record kosong; (d) referensi hilang ditangani dengan pesan.  
+**Pengujian:** (a) foto kamera tampil; (b) ImagePicker menampilkan foto pilihan; (c) FilePicker memilih PDF dan menampilkan status tanpa menganggap URI sebagai path; (d) pembatalan tidak membuat record kosong; (e) akses yang hilang ditangani dengan pemilihan ulang.  
 **Bonus Mission:** Tambahkan kategori media dan tombol hapus metadata lokal; jangan menghapus berkas milik pengguna dari perangkat.  
 **Cek Pemahaman (A/B):** Mengapa FilePicker.Selection tidak boleh selalu diperlakukan sebagai path filesystem?  
 - A. Karena nilainya dapat berupa content URI yang memiliki aturan akses berbeda. **Benar.**
