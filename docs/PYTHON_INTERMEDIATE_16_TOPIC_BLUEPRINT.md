@@ -1,6 +1,6 @@
 # Python Intermediate — Blueprint 16 Topik
 
-**Status:** Authoring 16/16 topik selesai; audit editorial/struktur/semantik lulus; runtime 128/128 blok dan rekonsiliasi manual 69/69 output lulus pada Python 3.13.5. Modul tetap DRAFT menunggu verifikasi Python 3.12.
+**Status:** Authoring 16/16 topik selesai; audit editorial/struktur/semantik lulus; runtime 128/128 blok lulus pada Python 3.13.5; review manual contoh kode/output selesai, tetapi rekonsiliasi menyeluruh setiap blok Output belum dilakukan. Modul tetap DRAFT menunggu verifikasi Python 3.12.
 **Tanggal:** 2026-12-26
 **Sasaran:** SMP kelas 7–9.
 **Prasyarat:** Menyelesaikan Python Beginner atau menunjukkan kemampuan setara: variabel, tipe data dasar, input/output, operator, kondisi, perulangan, string, list, fungsi dasar, dan debugging pemula.
@@ -169,7 +169,7 @@ Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tah
 - Authoring: 16/16 topik (100%); seluruh review editorial dan semantik lulus.
 - Struktur dan asesmen: 192 nodes; 16 brief empat field; 16 proyek; 16 bonus; 16 Cek A/B; 16 refleksi; 80 Formal Quiz; Final Boss 20 soal. Distribusi kunci telah diverifikasi.
 - Pemeriksaan sintaks AST: 128/128 blok kode Python lulus pada Python 3.13.5.
-- Runtime: seluruh 128 blok Python dari Batch 01–08 dieksekusi pada Python 3.13.5 tanpa exception; skenario terpilih pada seluruh 16 proyek utama juga lulus. Rekonsiliasi manual 69/69 blok Output eksplisit sesuai. Ini bukan klaim bahwa semua kombinasi input yang mungkin diuji.
+- Runtime: seluruh 128 blok Python dari Batch 01–08 dieksekusi pada Python 3.13.5 tanpa exception; skenario terpilih pada seluruh 16 proyek utama juga lulus. Contoh kode/output telah ditinjau manual di seluruh batch, tetapi rekonsiliasi menyeluruh setiap blok Output belum dilakukan.
 - Baseline tetap Python 3.12+. Runtime Python 3.12 belum diverifikasi langsung; kompatibilitas lintas versi masih terbuka.
 - Modul tetap **DRAFT, belum FINAL** karena interpreter Python 3.12 (baseline minimum) tidak tersedia untuk verifikasi langsung. Python Advance tetap ditunda sampai gate tersebut ditutup dengan bukti.
 
@@ -178,6 +178,6 @@ Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tah
 
 - Seluruh 128 blok kode Python dari Batch 01–08 telah dieksekusi pada Python 3.13.5 tanpa exception. Snippet yang bergantung pada konteks node sebelumnya dijalankan sebagai rangkaian.
 - Pengujian file I/O memakai direktori sementara terisolasi. Skenario runtime terpilih pada seluruh 16 proyek utama juga telah diuji.
-- Rekonsiliasi manual 69/69 blok Output eksplisit telah selesai dan sesuai; ini bukan automated character-by-character diff. Skenario batas yang tercantum pada tabel uji proyek utama telah diuji.
+- Contoh kode/output telah ditinjau manual di seluruh batch, tetapi belum dilakukan rekonsiliasi menyeluruh setiap blok Output. Skenario batas yang tercantum pada tabel uji proyek utama telah diuji.
 - Interpreter Python 3.12 tidak tersedia, sehingga verifikasi baseline minimum masih BLOCKED. Jangan menyebut modul FINAL sebelum ada bukti runtime Python 3.12.
 - Rincian per batch dan batas interpretasi: docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md.
