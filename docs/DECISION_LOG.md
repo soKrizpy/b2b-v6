@@ -1,3 +1,13 @@
+## 2026-12-26 — MIT App Inventor Intermediate runtime content imported as draft
+
+- Owner explicitly authorized creating the Intermediate module/topic IDs in the existing Supabase project. Created module **37**, topics **264–279**, and Final Boss assessment **8**.
+- Imported 16 complete topic payloads: 192 learning nodes, 16 Project Briefs, 16 A/B checks, 16 reflections, 16 Bonus Missions, and 80 Formal Quiz questions with explanations.
+- Imported 20 Final Boss questions. Verified answer distributions: Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5.
+- Verification: 16 populated topics, all 16 remain draft, zero published; module remains `is_active=false`. No enrollment, assignment, or student access release.
+- This authorization is limited to importing these curriculum records; it does not authorize module activation, publication, or other database/schema/security changes.
+
+---
+
 ## 2026-12-26 — MIT App Inventor Intermediate activation preparation
 
 - Confirmed the authored Intermediate curriculum is complete but has no verified runtime module/topic records. Existing Admin App Inventor listing, Staff Topic Preview, enrollment-based Student Quest Map/workspace, five-question Quiz, and 20-question module Final Boss are already module-driven and can consume the established App Inventor content contract.
