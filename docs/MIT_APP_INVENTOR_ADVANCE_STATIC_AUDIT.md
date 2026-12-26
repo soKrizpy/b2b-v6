@@ -112,3 +112,11 @@ No Supabase/database reads or writes were performed in this audit pass. No modul
 
 - Rechecked all 16 recipes against current official MIT App Inventor component references. Corrected component instance names and explicit method/event usage for Clock.SystemTime, TinyDB GetValue/StoreValue/ClearTag, CloudDB CloudConnected/AppendValueToList/UpdateDone/CloudDBError, File ReadFrom/GotText/SaveFile/AfterFileSaved, BluetoothClient BytesAvailableToReceive/ReceiveText, and Screen PermissionDenied.
 - CloudDB sync now explicitly retains the local queue on errors and removes an entry only after the matching update completes. File recipes distinguish packaged assets (
+
+## 10. Deep implementation review — follow-up corrections (2026-12-26)
+
+- **Topic 5 asynchronous requests:** replaced an uncorrelatable local request counter with a unique request URL token. Each Web.GotText compares its returned `url` with the panel's active URL before updating the UI. Formal Quiz prose and runtime payload were updated together; the balanced answer distribution is preserved.
+- **Topic 7 CloudDB retry behavior:** clarified that CloudDB is online-only and TinyDB owns the offline queue. Log readers deduplicate by `changeId`, because a device may retry an append if it closes before receiving `UpdateDone`. Conflict resolution remains explicit; CloudDB append atomicity does not imply exactly-once delivery.
+- **Topic 9 media references:** added a distinct FilePicker PDF attachment path to the project. FilePicker.Selection may be a content URI; it is not passed to File.ReadFrom or Image.Picture as a filesystem path. ImagePicker retains at most 10 picked images, deleting older ones when the limit is exceeded, so it is not presented as a permanent archive.
+- **Topic 13 timer behavior:** renamed the focus to Performance, Timers, and App Efficiency. The lesson sets `TimerEnabled=false` initially and `TimerAlwaysFires=false`; it no longer assumes Screen exposes OnPause/OnResume blocks. The background behavior must still be confirmed on the target Companion and APK.
+- These are editorial/technical source corrections only. No module runtime integration, database, activation, publication, enrollment, assignment, application source, main merge, or Production deployment was performed. All 16 device test cases remain **Belum diuji**.
