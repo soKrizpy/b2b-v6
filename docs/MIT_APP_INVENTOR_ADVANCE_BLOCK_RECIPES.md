@@ -1,0 +1,172 @@
+# MIT App Inventor Advance — Block Recipes (Topik 1–16)
+
+Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap** pada empat batch. Susunan di bawah adalah urutan blok untuk dirakit di MIT App Inventor Designer/Blocks, bukan kode Java/Kotlin. Nama komponen mengikuti batch. Setiap recipe tetap **Belum diuji** sampai dirakit di editor dan dijalankan di perangkat.
+
+## 1. Arsitektur aplikasi — Inventaris Laboratorium Mini
+**Komponen:** Screen1, ScreenDetail, ListView_Alat, TinyDB1, Label_Nama, Label_Kategori, Label_Stok.
+
+- Screen1.Initialize: `set global records to TinyDB1.GetValue("barang", create empty list)` → panggil `BangunDaftar`.
+- `BangunDaftar`: set global labels dan global ids menjadi empty list → for each record in global records → add items `get value for key "nama" in record` ke labels dan `get value for key "id" in record` ke ids → set ListView_Alat.Elements ke labels.
+- ListView_Alat.AfterPicking: set global selectedId ke `select list item(global ids, ListView_Alat.SelectionIndex)` → `open another screen with start value("ScreenDetail", global selectedId)`.
+- ScreenDetail.Initialize: set global selectedId ke `get start value` → set global foundRecord kosong → for each record in TinyDB1.GetValue("barang", empty list), if `get value for key "id" in record = global selectedId`, set foundRecord → if record ditemukan, isi tiga Label; selain itu tampilkan “Data alat tidak ditemukan”.
+- Button_Kembali.Click: `close screen`.
+- Catatan: ScreenDetail tidak memanggil prosedur Screen1. Data dikirim lewat StartValue dan penyimpanan yang memang dibagi antar-Screen.
+
+## 2. State machine — Alur Peminjaman Alat
+**Komponen:** Label_Status, Button_Pinjam, Button_Kembalikan, Button_Selesaikan, Label_Pesan, TinyDB1.
+
+- Inisialisasi global status dari TinyDB atau nilai awal “Tersedia”; panggil `PerbaruiTampilan`.
+- Buat prosedur `ProsesAksi(aksi)`. Susun if/else:
+  - jika status = “Tersedia” dan aksi = “Pinjam” → status baru “Dipinjam”;
+  - jika status = “Dipinjam” dan aksi = “Kembalikan” → status baru “MenungguPemeriksaan”;
+  - jika status = “MenungguPemeriksaan” dan aksi = “Selesaikan” → status baru “Tersedia”;
+  - selain itu → tampilkan alasan dan jangan ubah status.
+- Jika transisi sah: StoreValue status → panggil PerbaruiTampilan → tampilkan pesan berhasil.
+- Setiap Button.Click hanya memanggil ProsesAksi dengan teks aksi yang sesuai. Tidak ada event tombol yang mengubah global status secara langsung.
+- PerbaruiTampilan: set Label_Status → atur Button.Enabled sesuai status. Status “Tersedia” hanya mengaktifkan Pinjam; “Dipinjam” hanya Kembalikan; “MenungguPemeriksaan” hanya Selesaikan.
+
+## 3. Model data — Pengelola Proyek Tim
+**Komponen:** TextBox_Judul, TextBox_PIC, Spinner_Prioritas, DatePicker_Tenggat, ListView_Tugas, TinyDB1.
+
+- Screen.Initialize: baca list tugas dari TinyDB atau create empty list; panggil RenderTugas.
+- Button_Simpan.Click: bentuk Dictionary dengan key id, judul, penanggungJawab, prioritas, tenggat, status.
+- ID latihan: gabungkan teks “T-” dengan Clock.SystemTime; sebelum simpan, periksa seluruh list apakah ID sudah ada.
+- Prosedur `ValidasiTugas(record)`: periksa judul tidak kosong, PIC tidak kosong, prioritas termasuk pilihan Spinner, tenggat sudah dipilih, dan ID belum ada. Simpan hasil validasi pada global boolean serta alasan yang spesifik.
+- Jika valid: add item record ke list → TinyDB.StoreValue("tugas", list) → RenderTugas. Jika tidak: Notifier.ShowAlert dengan alasan; jangan simpan.
+- Perubahan status tugas juga harus lewat prosedur yang memeriksa invariant sebelum StoreValue.
+
+## 4. Migrasi lokal — Portofolio Offline
+**Komponen:** TinyDB1, ListView_Karya, Label_Versi.
+
+- Screen.Initialize: set global versi ke TinyDB.GetValue("schemaVersion", 1).
+- Jika versi = 1: baca tag `portofolioV1`; buat global hasilV2 sebagai empty list; for each record lama → buat Dictionary baru (judul, catatan, kategori default “Belum dikategorikan”, tanggal default empty text) → add ke hasilV2.
+- Verifikasi: jumlah record lama = jumlah record baru dan semua record baru memiliki field wajib. Jika gagal, tampilkan pesan dan jangan mengubah tag sumber/versi.
+- Jika lolos: TinyDB.StoreValue("portofolioV2", hasilV2) → baca ulang tag baru → verifikasi jumlah dan field → baru StoreValue("schemaVersion", 2).
+- Jika versi = 2, muat data V2. Jika versi lebih tinggi/tidak dikenal, hentikan migrasi dan tampilkan pesan aman.
+- Jangan memakai TinyDB.ClearAll; tag V1 dipertahankan sampai pemulihan tidak lagi diperlukan.
+
+## 5. Asinkron — Dashboard Multi-Sumber
+**Komponen:** WebRingkas, WebDetail, Button_Muat, Label_StatusRingkas, Label_StatusDetail.
+
+- Button_Muat.Click: jika request panel sedang aktif, abaikan klik ganda; jika tidak, set status “Memuat” untuk kedua panel dan panggil WebRingkas.Get serta WebDetail.Get.
+- Gunakan dua komponen Web berbeda agar event GotText dapat dipetakan ke panelnya.
+- WebRingkas.GotText(url,responseCode,responseType,responseContent): periksa responseCode sukses → decode JSON → validasi tipe/field → update panel ringkas. Jika gagal, update status panel ringkas saja.
+- WebDetail.GotText: pola sama untuk panel detail. Selesaikan status busy panel terkait di jalur sukses maupun gagal.
+- Untuk reload berturut-turut, tambahkan token unik pada query request dan cocokkan URL yang kembali dengan URL aktif, atau nonaktifkan tombol sampai respons selesai. Jangan memakai counter lokal yang tidak dapat dikaitkan ke respons.
+- Jangan mengurai responseContent ketika responseCode bukan sukses.
+
+## 6. Pagination API — Penjelajah Dataset Publik
+**Komponen:** WebData, ListView_Hasil, Button_Sebelumnya, Button_Berikutnya, Label_Halaman.
+
+- Global page=1, limit=5. `MuatHalaman(page)`: susun URL JSONPlaceholder `https://jsonplaceholder.typicode.com/posts?_page=` + page + `&_limit=5`; panggil WebData.Get.
+- WebData.GotText: jika responseCode bukan 200, tampilkan error dan pertahankan ListView lama. Jika sukses, set global decoded ke WebData.JsonTextDecodeWithDictionaries(responseContent).
+- Periksa `is a list?` sebelum membaca. Jika bukan List, tampilkan “Format respons tidak sesuai”. Jika List valid, kosongkan global labels → for each item, ambil key "title" dari Dictionary → add ke labels → set ListView.Elements.
+- Berikutnya: set page=page+1 → MuatHalaman(page). Sebelumnya: hanya jika page>1, kurangi satu lalu MuatHalaman.
+- Tombol/nomor halaman diperbarui setelah respons valid, bukan sebelum request selesai.
+
+## 7. Sinkronisasi — Catatan Tim Simulasi
+**Komponen:** TinyDB1, CloudDB1, Button_SimpanLokal, Button_Sinkronkan, ListView_Konflik.
+
+- Saat menyimpan lokal: bentuk Dictionary changeId, recordId, revision, deviceAlias, textValue, createdAtDemo → tambahkan ke antrean TinyDB.
+- Button_Sinkronkan.Click: periksa CloudDB1.CloudConnected. Jika false, pertahankan antrean dan tampilkan status offline.
+- Jika online: kirim satu entri antrean melalui `CloudDB1.AppendValueToList("advance_training_log", entry)`. Tunggu UpdateDone; hanya tandai terkirim setelah operasi berhasil.
+- Minta log bersama menggunakan CloudDB1.GetValue("advance_training_log", create empty list); tangani GotValue(tag,value).
+- Kelompokkan log berdasarkan recordId. Jika ada dua perubahan berbeda pada revisi yang sama, tampilkan keduanya sebagai konflik; jangan memilih pemenang diam-diam. Pengguna memilih versi atau membuat revisi baru.
+- CloudDB1.DataChanged(tag,value) memicu refresh log. Gunakan namespace latihan, alias perangkat fiktif, dan data tanpa informasi pribadi.
+
+## 8. JSON berkas — Pengelola Portofolio
+**Komponen:** File1, Web1, TinyDB1, ListView_Portofolio.
+
+- Button_Impor.Click → File1.ReadFrom("//portofolio.json").
+- File1.GotText(text) → Web1.JsonTextDecodeWithDictionaries(text) → periksa hasil berupa List.
+- For each Dictionary: ambil id, judul, kategori, tahun; periksa field wajib, tipe nilai, dan ID unik. Record tidak valid dihitung dan dilewati dengan alasan; record valid ditambahkan ke list baru.
+- Setelah loop selesai, simpan list valid ke TinyDB dan panggil RenderPortofolio.
+- Button_Ekspor.Click: baca list dari TinyDB → Web1.JsonTextEncode(list) → File1.SaveFile(text,"portofolio-backup.json"). File1.AfterFileSaved(fileName) menampilkan status selesai.
+- Untuk ekspor CSV bonus: susun header dan rows sebagai list-of-lists → gunakan `list to csv table` → File.SaveFile.
+- Jangan menganggap FilePicker.Selection sebagai path biasa; content URI memiliki aturan akses tersendiri.
+
+## 9. Media — Jurnal Dokumentasi Kegiatan
+**Komponen:** Camera1, ImagePicker1, Image_Foto, TinyDB1.
+
+- Button_Ambil.Click → Camera1.TakePicture.
+- Camera1.AfterPicture(image) → set Image_Foto.Picture ke image; set global imageReference ke image.
+- ImagePicker1.AfterPicking → jika Selection tidak kosong, set Image_Foto.Picture dan global imageReference ke ImagePicker1.Selection.
+- Button_Simpan.Click: validasi judul/catatan; simpan metadata dan sumber media (camera/gallery) ke TinyDB. Jangan menulis ulang path/URI menjadi alamat buatan.
+- Saat membuka jurnal lama, coba tampilkan referensi; jika tidak tersedia, tampilkan status “Pilih ulang foto”. Metadata teks tetap bisa dibaca.
+- Jangan simpan lokasi foto atau metadata sensitif.
+
+## 10. Sensor — Kompas Gerak Eksperimen
+**Komponen:** AccelerometerSensor1, OrientationSensor1, Label_X/Y/Arah, Button_Kalibrasi, Button_Mulai/Berhenti.
+
+- Screen.Initialize: tampilkan Available kedua sensor; jangan mengaktifkan fitur jika salah satu sensor tidak tersedia.
+- Button_Mulai.Click: set Enabled true pada sensor yang tersedia; set global sesiAktif true.
+- OrientationSensor1.OrientationChanged(azimuth,pitch,roll): jika sesi aktif, simpan nilai dan update indikator arah/kemiringan.
+- AccelerometerSensor1.AccelerationChanged(xAccel,yAccel,zAccel): simpan nilai untuk pembacaan gerak; bandingkan terhadap ambang dan jangan memperbarui UI untuk noise kecil.
+- Button_Kalibrasi.Click: simpan pitch/roll saat ini sebagai nilai acuan; tampilkan selisih berikutnya.
+- Button_Berhenti.Click: set sesiAktif false dan Enabled false pada kedua sensor.
+- Tampilkan bahwa hasil relatif dan bukan alat ukur presisi.
+
+## 11. Bluetooth — Panel Kendali Perangkat
+**Komponen:** BluetoothClient1, ListPicker_Perangkat, Button_Hubungkan, Button_Putus, Button_ON/OFF, Clock1.
+
+- Screen.Initialize: tampilkan BluetoothClient1.Available dan Enabled.
+- ListPicker_Perangkat.BeforePicking: set Elements ke BluetoothClient1.AddressesAndNames.
+- ListPicker_Perangkat.AfterPicking: gunakan `split at first " "` pada Selection; ambil bagian alamat sebelum spasi; panggil Connect(address). Periksa nilai balik dan IsConnected.
+- Tangani izin Bluetooth connect/scan melalui permission flow Android yang berlaku; jika ditolak, tampilkan status dan jangan lanjut.
+- Button_ON/OFF.Click: jika IsConnected, panggil SendText("ON\n") atau SendText("OFF\n"); jika tidak, tampilkan “Hubungkan perangkat dulu”.
+- Atur DelimiterByte ke 10 jika protokol perangkat menggunakan newline. Clock.Timer: jika IsConnected dan BytesAvailableToReceive > 0, panggil ReceiveText(-1) lalu tampilkan balasan.
+- Button_Putus.Click: Disconnect dan nonaktifkan tombol kirim.
+- Hanya gunakan perangkat Bluetooth Classic SPP yang disediakan; BLE tidak didukung oleh BluetoothClient bawaan.
+
+## 12. Lokasi — Pencatat Titik Kegiatan
+**Komponen:** LocationSensor1, Button_Mulai/Berhenti, Label_Status/Akurasi/Koordinat.
+
+- Status sesi awal false. Button_Mulai.Click: jelaskan tujuan, minta persetujuan, lalu set Enabled true dan sesi aktif.
+- LocationSensor1.LocationChanged(latitude,longitude,altitude,speed): hanya jika sesi aktif dan HasLongitudeLatitude true, tampilkan koordinat sementara.
+- Baca Accuracy; jika nilainya 0, tandai akurasi belum diketahui. Jangan menganggap 0,0 sebagai posisi yang valid.
+- Tangani permission ditolak dan StatusChanged provider. Jika provider belum tersedia, tampilkan “Menunggu lokasi”.
+- Button_Berhenti.Click: sesi false, Enabled false, dan hapus tampilan koordinat sementara.
+- Jangan menyimpan lokasi otomatis; mode demo memakai koordinat fiktif yang diberi label simulasi.
+
+## 13. Performa — Dashboard Efisien
+**Komponen:** Clock1, ListView_Tugas, Label_Ringkasan, Button_Mulai/Berhenti.
+
+- Button_Mulai.Click: jika tidak aktif, set sesiAktif true dan Clock1.TimerEnabled true.
+- Clock1.Timer: jika sesi aktif, lakukan satu pekerjaan terjadwal yang diperlukan; hindari memuat seluruh list jika hanya satu ringkasan berubah.
+- Event perubahan data memanggil prosedur PerbaruiRingkasan terarah.
+- Button_Berhenti.Click: set sesiAktif false dan Clock1.TimerEnabled false.
+- Tambahkan penghitung diagnostik event untuk membandingkan frekuensi sebelum/sesudah optimasi.
+
+## 14. Aksesibilitas — Aplikasi Informasi Inklusif
+**Komponen:** Label_Judul, Button_Bahasa, Button_Simpan, Label_Status, TinyDB1.
+
+- Buat Dictionary kamusID dan kamusEN dengan key yang sama untuk semua teks UI.
+- Prosedur AturBahasa(kode): untuk setiap key yang dipakai, ambil teks dari Dictionary bahasa terpilih lalu set Text komponen terkait.
+- Screen.Initialize: baca bahasa pilihan dari TinyDB (default id) → AturBahasa.
+- Button_Bahasa.Click: ubah kode bahasa → simpan preferensi → AturBahasa.
+- Set status dengan teks/label, bukan warna saja. Uji teks panjang, ukuran font, dan layar kecil.
+
+## 15. Pengujian dan rilis — Paket Uji
+**Komponen:** halaman diagnostik, TinyDB tag khusus data uji, dokumen test matrix.
+
+- Buat prosedur ResetDataUji yang memanggil TinyDB.ClearTag hanya untuk tag latihan yang sudah ditentukan; minta konfirmasi sebelum reset.
+- Halaman diagnostik menampilkan versi aplikasi/identitas build yang ditetapkan pada Project Properties, status komponen, dan hasil test terakhir.
+- Setiap test case memiliki ID, prasyarat, langkah, hasil harapan, hasil aktual, status, perangkat, dan versi Android.
+- Uji Companion dan APK secara terpisah; catat defect dengan langkah reproduksi dan hasil harapan/aktual.
+- Periksa App Name, Package Name, Version Name, Version Code, ikon, dan permission pada Project Properties sebelum build. Jangan mengunggah APK ke publik.
+
+## 16. Capstone — Aplikasi Solusi Pilihan Siswa
+**Komponen:** dipilih berdasarkan kebutuhan produk, bukan daftar wajib.
+
+- Sebelum Blocks: tulis problem statement, pengguna sasaran fiktif, kriteria sukses, diagram Screen, skema data, dan state machine.
+- Buat kerangka Screen dan alur navigasi; setiap Screen memiliki tanggung jawab yang jelas.
+- Implementasikan validasi model data dan penyimpanan lokal; uji data setelah restart.
+- Pilih tepat satu fitur lanjutan utama yang relevan (Web API publik, CloudDB latihan, Bluetooth SPP, sensor, media, atau lokasi simulasi). Sertakan fallback.
+- Lengkapi test matrix: jalur utama, input tidak valid, kegagalan fitur lanjutan, restart, dan ukuran layar.
+- Presentasikan alasan pemilihan fitur, keterbatasan, hasil uji aktual, dan tiga prioritas perbaikan.
+
+## Catatan validasi
+
+- Recipe ini menyebut komponen dan pola event berdasarkan dokumentasi resmi MIT yang dirujuk dalam Blueprint Audit.
+- Recipe belum dirakit atau dieksekusi di App Inventor Editor. Nama event/property yang dapat berbeda pada versi editor harus diperiksa saat praktik.
+- Khusus CloudDB, Bluetooth, LocationSensor, Camera/File, dan sensor fisik: pengujian wajib pada perangkat/akun latihan yang disediakan dan menggunakan data fiktif.
