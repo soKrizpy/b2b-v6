@@ -882,3 +882,11 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Topic 13: focus renamed to timers/performance. Set TimerEnabled false initially and TimerAlwaysFires false; do not teach Screen OnPause/OnResume blocks as standard events.
 - Runtime test matrix ADV-RT-07/09/13 expanded to cover retry deduplication, FilePicker URI/ImagePicker retention, and background timer behavior. All cases remain **Belum diuji**.
 - Documentation-only work on `preview`; no runtime integration, database, activation, publication, enrollment, assignment, main merge, or Production deployment.
+
+
+## MIT App Inventor Advance — follow-up pedagogy pass (2026-12-26)
+
+- Topic 3 Block Recipe now uses a monotonic TinyDB-backed ID counter, matching the lesson node; removed the unused Clock component.
+- Topic 7 records now carry both `baseRevision` and `revision`; conflicts are detected when distinct changes to one record share the same base revision. The CloudDB log is deduplicated by `changeId` on read to tolerate retry after an app closes before UpdateDone.
+- Topic 14 adds a practical TalkBack focus/announcement check when an Android device is available. The lesson does not claim universal screen-reader support from App Inventor components.
+- Runtime matrix ADV-RT-07 and ADV-RT-14 were expanded. These remain untested; no integration/database/activation/publishing work was performed.
