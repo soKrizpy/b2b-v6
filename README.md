@@ -777,3 +777,14 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Runtime Python 3.13.5: kedua proyek utama dijalankan. Topik 13 memeriksa pembuatan object valid dan penolakan nama kosong/energi di luar rentang. Topik 14 memeriksa tim kosong, penambahan object, penolakan tipe salah, energi cukup/tidak cukup, dan daftar akhir.
 - Pengujian terbatas pada proyek utama dan skenario tersebut; snippet praktik/bonus belum seluruhnya diuji. Batch 07 masih draft dan audit menyeluruh Intermediate tetap terbuka.
 - Tetap kurikulum/dokumentasi saja di branch preview; tidak ada editor/runtime aplikasi, integrasi, DB, IDs, aktivasi/publikasi, deployment, atau merge.
+
+
+### Python Intermediate — Batch 08 (Topik 15–16)
+
+- [Batch 08 — Topik 15–16](docs/PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md) ditambahkan: Pengujian, Debugging, dan Refactoring; Capstone Pengelola Perpustakaan Mini.
+- Authoring materi Intermediate mencapai **16/16 topik (100%)**. Ini bukan penutupan FINAL: audit akhir seluruh materi dan asesmen serta Final Boss 20 soal masih terbuka.
+- Struktur Batch 08: 24 learning nodes, dua Project Brief empat field, dua proyek utama, dua Bonus Mission, dua Cek Pemahaman A/B, dua Refleksi, dan 10 Formal Quiz.
+- Rotasi kunci: Topik 15 C-D-A-B-C; Topik 16 D-A-B-C-D.
+- Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih mencakup katalog kosong, tambah buku, ID duplikat, pinjam/tolak pinjam ulang, kembali, simpan/muat ulang, dan JSON rusak.
+- Pengujian capstone belum mencakup seluruh jalur menu atau seluruh variasi data rusak. Audit editorial/struktural/teknis/runt ime seluruh modul masih diperlukan.
+- Tetap kurikulum/dokumentasi saja di branch preview; tidak ada editor/runtime aplikasi, integrasi, DB, IDs, aktivasi/publikasi, deployment, atau merge.
