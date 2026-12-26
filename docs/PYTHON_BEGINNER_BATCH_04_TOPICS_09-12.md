@@ -408,10 +408,10 @@ Buat daftar nomor genap dari 2 sampai 20 menggunakan `range()` dengan tiga argum
 
 ## Formal Quiz — 5 soal
 **1. Kapan for sering digunakan?**
-- A. Saat mengunjungi item dalam sebuah urutan
+- A. Saat mengambil item satu per satu dari sebuah urutan
 - B. Saat mengulang selama kondisi bernilai True
 - C. Saat memilih satu tindakan berdasarkan kondisi
-- D. Saat mengunjungi item satu per satu dalam urutan
+- D. Saat membandingkan dua nilai
 **Kunci A.** for mengambil item satu per satu dan menjalankan blok untuk setiap item.
 
 **2. Apa hasil dari `range(4)`?**
