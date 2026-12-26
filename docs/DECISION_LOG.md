@@ -1,3 +1,9 @@
+## 2026-12-26 — Python Beginner input validation hardening
+
+- Topic 08 changed integer-text validation from `isdigit()` to `isdecimal()` before `int()`. The latter rejects digit-like characters such as superscript `²` that `isdigit()` accepts but `int()` cannot convert.
+- Verified valid levels 1–5, out-of-range 0/6, words, empty input, negative and decimal text, superscript digits, and Arabic-Indic decimal digits on Python 3.13.5. Every accepted value converted successfully; invalid/out-of-range input followed the intended message path.
+- No new runtime feature, package, database, or app integration was added. Curriculum/documentation only on `preview`.
+
 ## 2026-12-26 — Python Beginner editorial prerequisite correction
 
 - Review of Topic 14 found `str(total)` in the main project even though explicit string conversion had not yet been taught. The project was simplified: `hitung_total()` returns a number and `tampilkan_hasil()` prints the name and number as separate arguments.
