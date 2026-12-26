@@ -43,23 +43,13 @@ const request = (body: unknown = {}) => new Request("https://preview.example.tes
   body: JSON.stringify(body),
 });
 
-function setupModuleSave(moduleTitle: string | null) {
-  const moduleQuery = {
-    eq: vi.fn(),
-    maybeSingle: vi.fn().mockResolvedValue({
-      data: moduleTitle ? { title: moduleTitle } : null,
-      error: null,
-    }),
-  };
-  moduleQuery.eq.mockReturnValue(moduleQuery);
-  const reportMaybeSingle = vi.fn().mockResolvedValue({ data: { id: "report-1" }, error: null });
-  const reportSelect = vi.fn(() => ({ maybeSingle: reportMaybeSingle }));
-  const insert = vi.fn(() => ({ select: reportSelect }));
-  const from = vi.fn((table: string) => table === "modules"
-    ? { select: vi.fn(() => moduleQuery) }
-    : { insert });
+function setupReportSave() {
+  const maybeSingle = vi.fn().mockResolvedValue({ data: { id: "report-1" }, error: null });
+  const select = vi.fn(() => ({ maybeSingle }));
+  const insert = vi.fn(() => ({ select }));
+  const from = vi.fn(() => ({ insert }));
   mocks.createSupabaseAdminClient.mockReturnValue({ from });
-  return { from, insert, moduleQuery };
+  return { from, insert };
 }
 
 describe("PUT tutor report route module metadata", () => {
@@ -71,13 +61,13 @@ describe("PUT tutor report route module metadata", () => {
   });
 
   it.each([
-    ["Scratch Beginner", 29],
-    ["MIT App Inventor Intermediate — 16 Topik", 37],
-  ])("stores the verified module title for %s", async (moduleTitle, moduleId) => {
-    const { insert, from } = setupModuleSave(moduleTitle);
+    ["Scratch Beginner", 29, 29],
+    ["MIT App Inventor Intermediate — 16 Topik", 37, 264],
+  ] as const)("stores the verified module title for %s", async (moduleTitle, moduleId, topicId) => {
+    const { insert, from } = setupReportSave();
     mocks.getTutorReportDetail.mockResolvedValue({
       meeting: { id: 101, date: "2026-12-26T09:00:00.000Z" },
-      topic: { id: 264, title: "Topik Uji", moduleId },
+      topic: { id: topicId, title: "Topik Uji", moduleId },
       module: { id: moduleId, title: moduleTitle },
       report: null,
     });
@@ -85,19 +75,19 @@ describe("PUT tutor report route module metadata", () => {
     const response = await PUT(request({ taughtContent: "Materi", strengths: "Baik" }), context);
 
     expect(response.status).toBe(200);
-    expect(from).toHaveBeenCalledWith("modules");
+    expect(from).toHaveBeenCalledWith("session_reports");
     expect(insert).toHaveBeenCalledWith(expect.objectContaining({
-      topic_id: 264,
+      topic_id: topicId,
       module_name: moduleTitle,
     }));
   });
 
-  it("fails closed when the module metadata cannot be verified", async () => {
-    const { insert } = setupModuleSave(null);
+  it("fails closed when verified module metadata is missing", async () => {
+    const { insert } = setupReportSave();
     mocks.getTutorReportDetail.mockResolvedValue({
       meeting: { id: 101, date: "2026-12-26T09:00:00.000Z" },
       topic: { id: 264, title: "Topik Uji", moduleId: 37 },
-      module: { id: 37, title: "MIT App Inventor Intermediate — 16 Topik" },
+      module: { id: 37, title: "" },
       report: null,
     });
 
