@@ -165,3 +165,17 @@ Review lanjutan memeriksa urutan konsep, keterbacaan untuk kelas 4–6 SD, instr
 Temuan di atas bersifat pedagogis/minor, bukan bukti bahwa kode salah. Sesuai arahan pemilik, **materi Topik 09–16 yang sudah ada tidak diubah secara retroaktif**. Prinsip pratinjau dengan penjelasan singkat diterapkan pada materi Python yang ditulis berikutnya; lihat entri keputusan di `docs/DECISION_LOG.md`.
 
 Review editorial keseluruhan Python Beginner masih berlangsung untuk memastikan semua 16 topik, proyek, latihan, dan asesmen konsisten serta ramah bagi sasaran kelas 4–6 SD.
+
+
+## 10. Review editorial lanjutan — Topik 01–08
+
+Review editorial Topik 01–08 memeriksa kejelasan bahasa untuk kelas 4–6 SD, urutan pengenalan konsep, keterhubungan antara learning nodes dan proyek, instruksi praktik, serta penjelasan error/input.
+
+- **Topik 01–02:** pengenalan instruksi, `print()`, komentar, nilai, dan tipe data disampaikan bertahap. Contoh teks, angka, Boolean, dan pemeriksaan `type()` konsisten dengan penjelasannya. Pengingat penggunaan data rekaan dan larangan memasukkan data pribadi sudah jelas.
+- **Topik 03–04:** variabel dan assignment dijelaskan sebelum digunakan untuk menyimpan/memperbarui nilai. Input dijelaskan sebagai string, konversi `int()` diberi contoh, dan risiko `ValueError` diterangkan bersama langkah penanganannya.
+- **Topik 05–06:** operator aritmetika, perbandingan, dan logika diperkenalkan melalui angka kecil serta contoh kondisi yang konkret. Perbedaan `/`, `//`, `%`, `=`, dan `==` dijelaskan pada konteks penggunaannya.
+- **Topik 07–08:** percabangan bergerak dari `if` sederhana ke `if/elif/else`, keputusan bertingkat, validasi input, dan pemeriksaan rentang. Topik 08 menjelaskan `isdecimal()` sebelum konversi dan membedakan validasi format dari validasi rentang.
+
+Pada pemeriksaan ini tidak ditemukan temuan editorial yang mengharuskan perubahan materi lama. Tidak ada revisi isi Topik 01–08 yang dilakukan. Temuan pratinjau konsep pada Topik 09–16 dicatat terpisah pada Bagian 9 dan tidak diterapkan secara retroaktif, sesuai arahan pemilik.
+
+Dengan demikian, **review editorial putaran pertama telah menjangkau Topik 01–16**. Audit Beginner tetap terbuka untuk pemeriksaan akhir konsistensi lintas topik, asesmen, dan penutupan seluruh temuan sebelum Intermediate dimulai.
