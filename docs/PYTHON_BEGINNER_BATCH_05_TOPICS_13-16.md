@@ -215,7 +215,7 @@ Tambahkan dua barang lagi. Gunakan `if len(bekal) >= 5:` untuk menampilkan pesan
 - A. Menyimpan hanya satu angka
 - B. Menutup perulangan
 - C. Menyimpan beberapa item dalam satu urutan
-- D. Mengubah semua teks menjadi huruf besar
+- D. Mengurutkan item secara otomatis
 **Kunci C.** List mengelompokkan beberapa item sehingga dapat dibaca dan dikelola bersama.
 
 **2. Apa hasil dari `buah[0]` jika `buah = ["apel", "jeruk"]`?**
@@ -409,31 +409,31 @@ Buat fungsi `hitung_selisih(nilai_pertama, nilai_kedua)` yang mengembalikan nila
 
 ## Formal Quiz — 5 soal
 **1. Kata kunci untuk mendefinisikan fungsi adalah...**
-- A. loop
-- B. print
-- C. return
+- A. if
+- B. for
+- C. while
 - D. def
 **Kunci D.** def memperkenalkan definisi fungsi beserta nama dan blok instruksinya.
 
 **2. Apa yang dilakukan pemanggilan `sapa()` setelah fungsi sapa didefinisikan?**
-- A. Menghapus fungsi
+- A. Menyiapkan fungsi agar bisa dipanggil nanti tanpa menjalankannya
 - B. Menjalankan isi fungsi
-- C. Mengubah nama fungsi
-- D. Menutup Python
+- C. Mengirim nilai ke parameter fungsi
+- D. Mengembalikan nilai dari fungsi tanpa menjalankan isi fungsi
 **Kunci B.** Pemanggilan fungsi membuat instruksi di dalam fungsi dijalankan.
 
 **3. Dalam `def sapa(nama):`, apa peran nama?**
 - A. Parameter yang menerima nilai
-- B. Output yang selalu dicetak
-- C. Nama package
-- D. Perintah untuk berhenti
+- B. Argumen yang dikirim saat fungsi dipanggil
+- C. Parameter yang menerima nilai saat fungsi dipanggil
+- D. Teks yang otomatis ditampilkan ke layar
 **Kunci A.** Parameter adalah variabel pada definisi fungsi yang menerima argumen saat fungsi dipanggil.
 
 **4. Apa perbedaan utama print() dan return?**
-- A. Keduanya selalu menghapus nilai
-- B. print() membuat list
+- A. print() dan return selalu menampilkan hasil dengan cara yang sama
+- B. print() mengembalikan nilai yang dapat disimpan, sedangkan return hanya menampilkan teks
 - C. print() menampilkan; return mengirim nilai kembali
-- D. return hanya mengubah huruf
+- D. return menghentikan seluruh program, sedangkan print() menghentikan fungsi
 **Kunci C.** print() ditujukan untuk menampilkan informasi, sedangkan return memberi hasil kepada pemanggil fungsi.
 
 **5. Apa hasil dari fungsi berikut jika dipanggil dengan `jumlah(4, 3)`?**
@@ -650,9 +650,9 @@ Buat fungsi `cek_kelulusan(nilai)` yang mengembalikan True jika nilai minimal 75
 
 ## Formal Quiz — 5 soal
 **1. Apa tujuan debugging?**
-- A. Menghias tampilan kode
-- B. Menghapus semua variabel
-- C. Membuat program lebih panjang
+- A. Mengubah nama variabel agar terlihat rapi
+- B. Menjalankan program tanpa memeriksa hasilnya
+- C. Mengganti semua perintah dengan komentar
 - D. Menemukan dan memperbaiki kesalahan
 **Kunci D.** Debugging membantu kita mencari penyebab masalah dan memperbaikinya.
 
@@ -953,9 +953,9 @@ Tambahkan pilihan keempat untuk menghitung jumlah misi menggunakan `len(daftar_m
 
 **2. Mengapa aplikasi menggunakan fungsi?**
 - A. Agar bagian program dapat dipisah dan dipanggil saat diperlukan
-- B. Agar semua input dihapus
-- C. Agar loop tidak dapat berhenti
-- D. Agar list berubah menjadi string
+- B. Agar menu dapat mengulang tanpa perlu kondisi
+- C. Agar data otomatis tersimpan ke file
+- D. Agar setiap bagian program memiliki tugas yang jelas
 **Kunci A.** Fungsi membantu membagi program menjadi bagian yang memiliki tugas jelas.
 
 **3. Mengapa pilihan menu dibandingkan dengan `"1"` dan bukan `1` pada contoh?**
