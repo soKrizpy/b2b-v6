@@ -209,28 +209,28 @@
 ---
 ## Topik 8 — Pertukaran JSON dan Validasi Berkas
 
-**Tujuan:** Membaca dataset JSON/CSV melalui DataFile, memvalidasi skema, dan menyimpan ekspor JSON di penyimpanan aplikasi.  
-**Prasyarat:** Dictionary/List, JSON, TinyDB, File, validasi data.  
+**Tujuan:** Membaca berkas JSON melalui File.ReadFrom, memvalidasi skema hasil decode, dan menyimpan ekspor JSON di penyimpanan aplikasi.  
+**Prasyarat:** Dictionary/List, JSON, TinyDB, File, Web, validasi data.  
 **Hasil belajar:** Pengelola portofolio yang dapat mengimpor dataset contoh, memeriksa field, dan mengekspor cadangan.
 
 ### Project Brief
 - `title`: Pengelola Portofolio Berkas
 - `description`: Aplikasi membaca data portofolio contoh dari aset JSON/CSV dan membuat cadangan JSON lokal.
-- `instructions`: Sertakan file contoh `portofolio.json` di Media proyek. Baca dengan DataFile.ReadFile("//portofolio.json"), validasi nama kolom/field dan tipe nilai, lalu simpan record valid ke TinyDB. Ekspor data menggunakan Web.JsonTextEncode dan File.SaveFile ke ruang aplikasi.
+- `instructions`: Sertakan file contoh `portofolio.json` di Media proyek. Baca dengan File/Web.ReadFile("//portofolio.json"), validasi nama kolom/field dan tipe nilai, lalu simpan record valid ke TinyDB. Ekspor data menggunakan Web.JsonTextEncode dan File.SaveFile ke ruang aplikasi.
 - `referenceUrl`: https://ai2.appinventor.mit.edu/reference/components/storage.html
 
 ### 12 Learning Nodes
 1. **Misi Proyek** — Impor dataset latihan dan ekspor cadangan yang bisa dibaca kembali.
 2. **Kenali Konsep** — JSON menyimpan objek dan array; CSV menyimpan baris/kolom. Validasi skema memastikan field yang dibutuhkan tersedia dan bertipe sesuai.
-3. **Kenali Komponen** — DataFile1, File1, TinyDB1, Button_Impor, Button_Ekspor, ListView_Portofolio, Label_Status.
+3. **Kenali Komponen** — File1, Web1, TinyDB1, Button_Impor, Button_Ekspor, ListView_Portofolio, Label_Status.
 4. **Rancang Tampilan** — Tampilkan jumlah record valid, jumlah record ditolak, dan status proses; jangan menampilkan data mentah panjang di satu Label.
-5. **Lihat Contoh Blocks** — Button_Impor.Click → DataFile1.ReadFile("//portofolio.json"); setelah pembacaan selesai, gunakan properti Rows/Columns/ColumnNames sesuai format file yang dipilih dan dokumentasi komponen.
+5. **Lihat Contoh Blocks** — Button_Impor.Click → File1.ReadFrom("//portofolio.json"); File1.GotText(text) → Web1.JsonTextDecodeWithDictionaries(text) → periksa tipe hasil sebelum membaca record.
 6. **Praktik 1** — Siapkan JSON contoh dengan tiga objek yang memiliki id, judul, kategori, dan tahun. Pastikan satu file valid dapat dibaca sebagai aset.
 7. **Praktik 2** — Buat prosedur ValidasiRecord untuk memeriksa field wajib, tipe, dan tahun dalam rentang yang masuk akal. Record tidak valid dihitung dan dilewati dengan alasan.
 8. **Praktik 3** — Simpan daftar record valid ke TinyDB. Buat prosedur EksporCadangan yang mengubah Dictionary/List menjadi JSON dengan Web.JsonTextEncode lalu File.SaveFile("portofolio-backup.json").
-9. **Rangkai Blocks Lengkap** — Muat file aset → tunggu proses DataFile selesai sesuai perilaku komponen → validasi setiap baris/record → simpan hanya record valid → ekspor JSON → tampilkan status AfterFileSaved/GotText untuk operasi File yang sesuai.
+9. **Rangkai Blocks Lengkap** — Muat file aset melalui File.ReadFrom → tangani File.GotText → decode JSON dengan Web.JsonTextDecodeWithDictionaries → validasi setiap record → simpan hanya record valid → ekspor JSON melalui File.SaveFile → tangani File.AfterFileSaved.
 10. **Uji di Android** — Uji file valid, file dengan field hilang, file kosong, ekspor, dan pembacaan ulang cadangan. Jangan menganggap FilePicker.Selection dapat langsung dipakai sebagai path; itu dapat berupa content URI.
-11. **Cari dan Perbaiki** — Jika hasil impor kosong, periksa format file, nama aset, struktur baris/kolom, dan apakah UI membaca properti sebelum parsing selesai.
+11. **Cari dan Perbaiki** — Jika hasil impor kosong, periksa format JSON, nama aset, struktur List/Dictionary, dan apakah File.GotText sudah terjadi sebelum decode.
 12. **Rangkuman dan Siap Kirim** — Sertakan skema JSON, jumlah record diterima/ditolak, lokasi penyimpanan privat aplikasi, dan bukti ekspor selesai.
 
 **Pengujian:** (a) tiga record valid masuk; (b) record tanpa id ditolak; (c) file kosong memberi pesan; (d) ekspor memicu AfterFileSaved dan menghasilkan JSON yang valid.  
