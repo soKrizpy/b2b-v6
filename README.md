@@ -773,7 +773,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 
 - [Batch 07 — Topik 13–14](docs/PYTHON_INTERMEDIATE_BATCH_07_TOPICS_13-14.md) ditambahkan: OOP Dasar (Class dan Object), serta Method dan Hubungan Antarobjek.
 - Progress authoring Intermediate: **14/16 topik (87,5%)**. Struktur batch: 24 learning nodes, dua Project Brief empat field, dua proyek utama, dua Bonus Mission, dua Cek Pemahaman A/B, dua Refleksi, dan 10 Formal Quiz.
-- Rotasi kunci: Topik 13 C-D-A-B-C; Topik 14 D-A-B-C-D.
+- Rotasi kunci: Topik 13 A-B-C-D-A; Topik 14 B-C-D-A-B.
 - Runtime Python 3.13.5: kedua proyek utama dijalankan. Topik 13 memeriksa pembuatan object valid dan penolakan nama kosong/energi di luar rentang. Topik 14 memeriksa tim kosong, penambahan object, penolakan tipe salah, energi cukup/tidak cukup, dan daftar akhir.
 - Pengujian terbatas pada proyek utama dan skenario tersebut; snippet praktik/bonus belum seluruhnya diuji. Batch 07 masih draft dan audit menyeluruh Intermediate tetap terbuka.
 - Tetap kurikulum/dokumentasi saja di branch preview; tidak ada editor/runtime aplikasi, integrasi, DB, IDs, aktivasi/publikasi, deployment, atau merge.
