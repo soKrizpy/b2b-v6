@@ -930,3 +930,11 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Teaching baseline proposed: Python 3.12+, no third-party packages in Beginner.
 - Next task: author the complete Beginner curriculum using the 12-node Python adaptation and existing Bits2Bytes assessment contracts. Do not start Intermediate until Beginner authoring and audits are complete.
 - Blueprint is not full curriculum content. No code has yet been runtime-tested. Continue documentation-only on `preview`; no editor/runtime, application source, integration, DB/Supabase, IDs, activation/publication, deployment, or merge.
+
+
+### Python Beginner authoring — progress update
+
+- Batch 01 Topik 01–02 ditulis di `docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md`.
+- Progress: 2/16 topik. Setiap topik memiliki 12 nodes, project brief, main project, bonus, Cek A/B, Reflection, dan 5 Formal Quiz.
+- Belum ada interpreter execution; jangan tandai runtime PASS. Lakukan pemeriksaan struktur, editorial, dan eksekusi kode setelah batch materi lengkap.
+- Lanjutkan Topik 03–16, lalu Final Boss 20 soal dan audit Beginner. Intermediate menunggu Beginner selesai.
