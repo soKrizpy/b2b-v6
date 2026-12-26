@@ -154,7 +154,7 @@ Pastikan default digunakan ketika biaya tambahan tidak diberikan.
 - Keyword tidak dikenal: periksa ejaan nama parameter.
 - Hasil None: pastikan fungsi menggunakan return jika hasil akan dihitung lagi.
 - Variabel tidak dikenal: periksa apakah variabel dibuat di dalam atau di luar fungsi.
-- Hindari mengubah objek list/dictionary yang digunakan sebagai nilai default.
+- Hindari memakai list/dictionary yang akan diubah sebagai nilai default: nilai default fungsi dibuat sekali saat fungsi didefinisikan dan dapat dipakai bersama oleh beberapa pemanggilan.
 
 ### 12. Rangkuman dan Siap Kirim
 - [ ] Aku memahami perbedaan parameter dan argumen.
