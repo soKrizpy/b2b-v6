@@ -284,3 +284,17 @@ Batch 07 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_07_TOPICS_13-14.md`.
 - Hasil runtime terbatas pada proyek utama dan skenario yang disebut. Seluruh snippet praktik/bonus, seluruh jalur, dan kompatibilitas lintas versi belum diklaim.
 - Batch 07 masih draft; audit editorial dan teknis menyeluruh Intermediate tetap terbuka. Progress authoring menjadi 14/16 topik (87,5%).
 - Tidak ada perubahan aplikasi, editor/runtime, database, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
+
+
+## 20. Python Intermediate Batch 08 — Topik 15–16 (2026-12-26)
+
+Batch 08 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md`.
+
+- Topik 15: Pengujian, Debugging, dan Refactoring — `unittest`, assertion, test normal/batas, pembacaan kegagalan, refactoring.
+- Topik 16: Capstone Pengelola Perpustakaan Mini — struktur data, class/object, method, modul, exception, pathlib, JSON, dan aplikasi teks.
+- Pemeriksaan struktur: 2 topik; 24 learning nodes; 2 Project Brief empat field; 2 proyek utama; 2 Bonus Mission; 2 Cek Pemahaman A/B; 2 Refleksi; 10 Formal Quiz.
+- Rotasi kunci: Topik 15 C-D-A-B-C; Topik 16 D-A-B-C-D.
+- Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih: katalog awal kosong, dua buku, ID duplikat ditolak, peminjaman dan pinjam ulang ditolak, pengembalian, simpan/muat ulang, dan JSON rusak ditolak tanpa menimpa file.
+- Pengujian tidak membuktikan seluruh jalur menu, seluruh variasi data rusak, seluruh snippet praktik/bonus, atau kompatibilitas lintas versi.
+- Authoring materi mencapai 16/16 topik (100%), tetapi modul masih DRAFT sampai audit akhir seluruh topik, 80 Formal Quiz, distribusi kunci A/B/C/D 20 masing-masing, Final Boss 20 soal (5 per huruf), serta audit editorial/teknis/runtime selesai.
+- Tidak ada perubahan aplikasi, editor/runtime, database, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
