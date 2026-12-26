@@ -75,7 +75,7 @@
    A. Agar aplikasi tidak perlu gambar.
    B. Agar semua foto menjadi teks.  
    C. Agar izin kamera selalu diterima.  
-   D. Agar judul dan catatan tetap dapat ditampilkan meskipun referensi media tidak tersedia.  
+   D. Metadata tetap tampil.  
    **Kunci: D.** Pembahasan: Data catatan dan akses ke file adalah dua hal berbeda.
 4. ImagePicker digunakan untuk…  
    A. Memilih gambar.  
@@ -124,7 +124,7 @@
       "Agar aplikasi tidak perlu gambar.",
       "Agar semua foto menjadi teks.",
       "Agar izin kamera selalu diterima.",
-      "Agar judul dan catatan tetap dapat ditampilkan meskipun referensi media tidak tersedia."
+      "Metadata tetap tampil."
     ],
     "answer_index": 3,
     "explanation": "Data catatan dan akses ke file adalah dua hal berbeda."
@@ -379,11 +379,11 @@
    A. Menghitung jumlah Screen.  
    B. Menentukan warna tombol.  
    C. Memasangkan perangkat otomatis.
-   D. Memeriksa jumlah byte yang tersedia sebelum membaca stream.  
+   D. Cek byte sebelum membaca.  
    **Kunci: D.** Pembahasan: Pemeriksaan ini mencegah pembacaan ketika belum ada data yang tersedia.
 4. Pada Android 12+, apa yang perlu diperhatikan?  
    A. Semua izin Bluetooth otomatis diberikan.
-   B. Izin BLUETOOTH_CONNECT/SCAN perlu ditangani sesuai event permission.  
+   B. Tangani izin CONNECT/SCAN.  
    C. BluetoothClient berubah menjadi BLE.  
    D. Clock tidak dapat digunakan.  
    **Kunci: B.** Pembahasan: Dokumentasi menyebut permission connect/scan dapat memicu PermissionDenied jika belum diberikan.
@@ -428,7 +428,7 @@
       "Menghitung jumlah Screen.",
       "Menentukan warna tombol.",
       "Memasangkan perangkat otomatis.",
-      "Memeriksa jumlah byte yang tersedia sebelum membaca stream."
+      "Cek byte sebelum membaca."
     ],
     "answer_index": 3,
     "explanation": "Pemeriksaan ini mencegah pembacaan ketika belum ada data yang tersedia."
@@ -437,7 +437,7 @@
     "question": "Pada Android 12+, apa yang perlu diperhatikan?",
     "options": [
       "Semua izin Bluetooth otomatis diberikan.",
-      "Izin BLUETOOTH_CONNECT/SCAN perlu ditangani sesuai event permission.",
+      "Tangani izin CONNECT/SCAN.",
       "BluetoothClient berubah menjadi BLE.",
       "Clock tidak dapat digunakan."
     ],
