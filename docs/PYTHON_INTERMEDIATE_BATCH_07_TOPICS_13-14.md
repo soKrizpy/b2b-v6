@@ -659,7 +659,8 @@ Mengapa method `tambah_anggota()` memeriksa `isinstance(orang, Anggota)`?
 - Cek Pemahaman: 2, masing-masing dua opsi A/B.
 - Refleksi: 2, masing-masing tiga prompt standar.
 - Formal Quiz: 10 soal.
-- Kunci Topik 13: C-D-A-B-C.
-- Kunci Topik 14: D-A-B-C-D.
+- Kunci Topik 13: A-B-C-D-A.
+- Kunci Topik 14: B-C-D-A-B.
+- Posisi kunci diselaraskan dengan rotasi global blueprint; jawaban benar tetap pada opsi yang sama setelah label diperbarui.
 - Runtime Python 3.13.5: kedua proyek utama dijalankan dari script lengkap. Topik 13 output valid dan penolakan nama kosong/energi di luar rentang diverifikasi; Topik 14 kondisi tim kosong, penambahan dua object, penolakan input bertipe salah, energi cukup/tidak cukup, dan daftar akhir diverifikasi. Pengujian terbatas pada proyek utama dan skenario tersebut; snippet praktik/bonus belum seluruhnya diuji.
 - Audit editorial, seluruh snippet, seluruh jalur, dan kompatibilitas lintas versi Python masih terbuka.
