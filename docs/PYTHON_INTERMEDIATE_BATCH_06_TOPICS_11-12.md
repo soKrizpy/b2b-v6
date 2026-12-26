@@ -1,6 +1,6 @@
 # Python Intermediate — Materi Lengkap, Batch 06 (Topik 11–12)
 
-**Status:** Draft; audit editorial, struktural, teknis, dan runtime belum ditutup.
+**Status:** Draft; review editorial dan semantik Topik 11–12 lulus. Pemeriksaan teknis/runtime menyeluruh masih terbuka.
 **Sasaran:** SMP kelas 7–9. **Baseline:** Python 3.12+, standard library saja.
 
 ---
@@ -673,4 +673,4 @@ Mengapa skor perlu diperiksa berada pada rentang 0 sampai 100?
 - Posisi kunci telah diselaraskan dengan rotasi global blueprint; jawaban benar tetap pada opsi yang sama setelah label diperbarui.
 - Kunci setiap soal telah dicocokkan dengan opsi jawaban yang benar, bukan hanya posisi huruf.
 - Runtime Python 3.13.5: proyek JSON lulus empat skenario (simpan/baca valid, JSON rusak, tipe JSON salah, key wajib hilang); proyek CSV lulus tujuh skenario (file hilang, data valid, header salah, nama kosong, skor teks, skor di luar rentang, tanpa record). Pengujian memakai folder sementara terpisah. Ini bukan bukti bahwa semua snippet atau semua jalur telah diuji.
-- Audit editorial, seluruh snippet, seluruh jalur input, dan kompatibilitas lintas versi Python masih terbuka.
+- Review editorial dan semantik 10 soal Formal Quiz lulus. Belum semua snippet/jalur input diuji dan kompatibilitas lintas versi Python belum diverifikasi.
