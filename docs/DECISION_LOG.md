@@ -1405,3 +1405,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Kedua topik memuat 12 nodes, Project Brief, proyek utama, Bonus Mission, Cek Pemahaman A/B, Refleksi, dan masing-masing lima Formal Quiz beserta alasan jawaban.
 - Authoring progress: 2/16. Kode belum dieksekusi dengan interpreter; runtime status tetap **Belum diuji**.
 - Perubahan hanya dokumentasi kurikulum di branch `preview`; tidak ada perubahan aplikasi, database, integrasi, aktivasi, deployment, atau merge.
+
+
+## 2026-12-26 — Python Beginner authoring Batch 02
+
+- Menulis materi Topik 03–04: variabel/assignment dan input/output beserta konversi int().
+- File: `docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md`.
+- Progress authoring Beginner: 4/16. Runtime execution belum dilakukan; status kode tetap **Belum diuji**.
+- Tetap dokumentasi kurikulum saja pada `preview`; tidak ada perubahan editor/runtime produk, integrasi, database, aktivasi, deployment, atau merge.
