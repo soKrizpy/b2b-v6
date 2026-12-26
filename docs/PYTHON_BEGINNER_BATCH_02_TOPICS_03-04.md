@@ -206,7 +206,7 @@ Tambahkan variabel level dengan nilai teks "Penjelajah Pemula". Tampilkan level 
 - D. 2jumlahbintang
 **Kunci C.** Garis bawah dapat memisahkan kata. Spasi dan tanda hubung tidak digunakan dalam nama variabel Python, dan nama tidak boleh diawali angka.
 
-**3. Apa output kode berikut?**
+**3. Apa nilai yang ditampilkan setelah variabel poin diperbarui?**
 ~~~python
 poin = 1
 poin = 4
