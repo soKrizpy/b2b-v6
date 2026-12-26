@@ -30,7 +30,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 
 - Screen.Initialize: baca list tugas dari TinyDB atau create empty list; panggil RenderTugas.
 - Button_Simpan.Click: bentuk Dictionary dengan key id, judul, penanggungJawab, prioritas, tenggat, status.
-- ID latihan: gabungkan teks “T-” dengan Clock.SystemTime; sebelum simpan, periksa seluruh list apakah ID sudah ada.
+- ID latihan: gabungkan teks “T-” dengan Clock.SystemTime(); sebelum simpan, periksa seluruh list apakah ID sudah ada.
 - Prosedur `ValidasiTugas(record)`: periksa judul tidak kosong, PIC tidak kosong, prioritas termasuk pilihan Spinner, tenggat sudah dipilih, dan ID belum ada. Simpan hasil validasi pada global boolean serta alasan yang spesifik.
 - Jika valid: add item record ke list → TinyDB.StoreValue("tugas", list) → RenderTugas. Jika tidak: Notifier.ShowAlert dengan alasan; jangan simpan.
 - Perubahan status tugas juga harus lewat prosedur yang memeriksa invariant sebelum StoreValue.
