@@ -260,48 +260,48 @@ Tambahkan key `tema` dengan nilai `"gelap"` atau `"terang"`. Saat membaca file, 
 
 ### Soal 1
 Apa kegunaan utama format JSON?
-- A. Menyimpan data terstruktur dalam bentuk teks.
-- B. Menjalankan perulangan secara otomatis.
-- C. Mengubah program menjadi gambar.
-- D. Menghapus seluruh file sementara.
+- C. Menyimpan data terstruktur dalam bentuk teks.
+- D. Menjalankan perulangan secara otomatis.
+- A. Mengubah program menjadi gambar.
+- B. Menghapus seluruh file sementara.
 
-**Kunci: A.** JSON menyimpan data terstruktur dalam format teks yang dapat dibaca dan diproses oleh berbagai bahasa pemrograman.
+**Kunci: C.** JSON menyimpan data terstruktur dalam format teks yang dapat dibaca dan diproses oleh berbagai bahasa pemrograman.
 
 ### Soal 2
 Fungsi apa yang menulis objek Python ke file JSON?
-- A. `json.read()`
-- B. `json.dump()`
-- C. `json.load()`
-- D. `json.open()`
+- C. `json.read()`
+- D. `json.dump()`
+- A. `json.load()`
+- B. `json.open()`
 
-**Kunci: B.** `json.dump()` menulis data Python ke file yang sudah dibuka untuk penulisan.
+**Kunci: D.** `json.dump()` menulis data Python ke file yang sudah dibuka untuk penulisan.
 
 ### Soal 3
 Apa hasil umum dari `json.load(file)` ketika file berisi JSON object?
-- A. Selalu menghasilkan string biasa.
-- B. Menghasilkan nama file.
-- C. Menghasilkan dictionary Python.
-- D. Menghasilkan fungsi baru.
+- C. Selalu menghasilkan string biasa.
+- D. Menghasilkan nama file.
+- A. Menghasilkan dictionary Python.
+- B. Menghasilkan fungsi baru.
 
-**Kunci: C.** JSON object dibaca sebagai dictionary Python, sehingga key dapat digunakan untuk mengakses nilainya.
+**Kunci: A.** JSON object dibaca sebagai dictionary Python, sehingga key dapat digunakan untuk mengakses nilainya.
 
 ### Soal 4
 Exception apa yang perlu ditangani jika isi file bukan JSON yang valid?
-- A. `IndexError`
-- B. `ZeroDivisionError`
-- C. `NameError`
-- D. `json.JSONDecodeError`
+- C. `IndexError`
+- D. `ZeroDivisionError`
+- A. `NameError`
+- B. `json.JSONDecodeError`
 
-**Kunci: D.** `json.JSONDecodeError` muncul ketika teks file tidak mengikuti aturan sintaks JSON.
+**Kunci: B.** `json.JSONDecodeError` muncul ketika teks file tidak mengikuti aturan sintaks JSON.
 
 ### Soal 5
 Mengapa program perlu memeriksa key sebelum mengakses `data["level"]`?
-- A. Agar program dapat menghindari akses key yang tidak tersedia.
-- B. Agar semua angka menjadi string.
-- C. Agar file otomatis berubah menjadi CSV.
-- D. Agar JSON tidak perlu dibaca.
+- C. Agar program dapat menghindari akses key yang tidak tersedia.
+- D. Agar semua angka menjadi string.
+- A. Agar file otomatis berubah menjadi CSV.
+- B. Agar JSON tidak perlu dibaca.
 
-**Kunci: A.** Memeriksa keberadaan key membantu mencegah `KeyError` saat data tidak lengkap.
+**Kunci: C.** Memeriksa keberadaan key membantu mencegah `KeyError` saat data tidak lengkap.
 
 ---
 
@@ -611,48 +611,48 @@ Tambahkan kolom `status` pada ringkasan untuk menghitung berapa peserta memperol
 
 ### Soal 1
 Apa bentuk data yang cocok disimpan dalam CSV?
-- A. Kumpulan instruksi untuk menjalankan Python.
-- B. Tabel dengan baris dan kolom.
-- C. Gambar dengan lapisan transparan.
-- D. Rekaman suara.
+- C. Kumpulan instruksi untuk menjalankan Python.
+- D. Tabel dengan baris dan kolom.
+- A. Gambar dengan lapisan transparan.
+- B. Rekaman suara.
 
-**Kunci: B.** CSV dirancang untuk menyimpan data tabular, yaitu data yang tersusun dalam baris dan kolom.
+**Kunci: D.** CSV dirancang untuk menyimpan data tabular, yaitu data yang tersusun dalam baris dan kolom.
 
 ### Soal 2
 Apa yang dilakukan `csv.DictReader()`?
-- A. Menghapus seluruh header CSV.
-- B. Mengubah file menjadi gambar.
-- C. Membaca setiap baris sebagai dictionary berdasarkan nama kolom.
-- D. Mengurutkan file berdasarkan angka secara otomatis.
+- C. Menghapus seluruh header CSV.
+- D. Mengubah file menjadi gambar.
+- A. Membaca setiap baris sebagai dictionary berdasarkan nama kolom.
+- B. Mengurutkan file berdasarkan angka secara otomatis.
 
-**Kunci: C.** DictReader menggunakan header sebagai key dictionary untuk setiap record.
+**Kunci: A.** DictReader menggunakan header sebagai key dictionary untuk setiap record.
 
 ### Soal 3
 Mengapa nilai skor dari CSV perlu dikonversi sebelum dijumlahkan?
-- A. Karena semua CSV hanya berisi angka negatif.
-- B. Karena DictReader selalu menghasilkan tuple.
-- C. Karena file CSV tidak dapat menyimpan angka.
-- D. Karena nilai yang dibaca umumnya berupa teks.
+- C. Karena semua CSV hanya berisi angka negatif.
+- D. Karena DictReader selalu menghasilkan tuple.
+- A. Karena file CSV tidak dapat menyimpan angka.
+- B. Karena nilai yang dibaca umumnya berupa teks.
 
-**Kunci: D.** Data dari CSV dibaca sebagai teks. Konversi ke integer diperlukan agar skor dapat dihitung secara numerik.
+**Kunci: B.** Data dari CSV dibaca sebagai teks. Konversi ke integer diperlukan agar skor dapat dihitung secara numerik.
 
 ### Soal 4
 Apa fungsi `writeheader()` pada DictWriter?
-- A. Menulis baris nama kolom ke file.
-- B. Mengurutkan record menurut nama.
-- C. Mengubah setiap nilai menjadi integer.
-- D. Menghapus semua baris data.
+- C. Menulis baris nama kolom ke file.
+- D. Mengurutkan record menurut nama.
+- A. Mengubah setiap nilai menjadi integer.
+- B. Menghapus semua baris data.
 
-**Kunci: A.** writeheader() menulis header sesuai daftar fieldnames yang diberikan.
+**Kunci: C.** writeheader() menulis header sesuai daftar fieldnames yang diberikan.
 
 ### Soal 5
 Mengapa skor perlu diperiksa berada pada rentang 0 sampai 100?
-- A. Agar nama peserta menjadi unik.
-- B. Agar nilai yang tidak sesuai aturan tidak ikut dihitung.
-- C. Agar file CSV selalu memiliki dua kolom.
-- D. Agar program tidak perlu membaca header.
+- C. Agar nama peserta menjadi unik.
+- D. Agar nilai yang tidak sesuai aturan tidak ikut dihitung.
+- A. Agar file CSV selalu memiliki dua kolom.
+- B. Agar program tidak perlu membaca header.
 
-**Kunci: B.** Validasi rentang mencegah nilai yang tidak masuk akal atau di luar aturan kuis ikut masuk ke ringkasan.
+**Kunci: D.** Validasi rentang mencegah nilai yang tidak masuk akal atau di luar aturan kuis ikut masuk ke ringkasan.
 
 ---
 
