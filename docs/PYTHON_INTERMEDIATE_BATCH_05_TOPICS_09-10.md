@@ -317,13 +317,13 @@ B. Agar program dapat merespons input yang tidak dapat diubah menjadi integer ta
 ### Soal 1
 Apa fungsi utama blok `try`?
 
-A. Menandai instruksi yang mungkin memunculkan exception.
+A. Menandai kode yang perlu diawasi dari kemungkinan exception.
 B. Mengulang instruksi sampai tidak ada kesalahan.
-C. Mengubah teks menjadi bilangan bulat otomatis.
+C. Mengubah teks menjadi bilangan bulat secara otomatis.
 D. Menghentikan semua pesan dari interpreter.
 
 **Kunci:** A.  
-**Penjelasan:** `try` menandai operasi yang ingin kita awasi karena dapat menimbulkan exception.
+**Penjelasan:** `try` membungkus operasi yang mungkin menimbulkan exception agar kita dapat menangani jenis kesalahan yang diperkirakan.
 
 ### Soal 2
 Apa yang terjadi jika `int("tujuh")` dijalankan?
@@ -350,388 +350,36 @@ D. Saat blok `try` selesai tanpa exception.
 ### Soal 4
 Apa kegunaan `finally`?
 
-A. Menangani kesalahan konversi saja.
+A. Menangani kesalahan konversi yang terjadi saja.
 B. Menjalankan langkah akhir pada kedua keadaan.
-C. Mengulang blok `try` sampai berhasil.
-D. Mengubah exception menjadi angka.
+C. Mengulang blok `try` sampai program berhasil berjalan.
+D. Mengubah exception menjadi angka baru.
 
 **Kunci:** B.  
-**Penjelasan:** `finally` cocok untuk langkah akhir yang tetap perlu dilakukan pada kedua keadaan.
+**Penjelasan:** `finally` cocok untuk langkah akhir yang tetap perlu dilakukan baik terjadi exception maupun tidak.
 
 ### Soal 5
 Mengapa `except ValueError` lebih tepat daripada `except:` kosong untuk input angka?
 
-A. Karena memperbaiki semua input secara otomatis.
-B. Karena membuat konversi selalu berhasil.
-C. Karena menangani konversi gagal secara terarah.
-D. Karena menghapus kebutuhan validasi.
+A. Memperbaiki seluruh input secara otomatis.
+B. Memastikan semua konversi selalu berhasil.
+C. Menangani konversi gagal secara terarah.
+D. Menghapus keharusan memeriksa nilai input.
 
 **Kunci:** C.  
 **Penjelasan:** Penanganan spesifik menjaga program tetap informatif. Kesalahan lain tetap terlihat sehingga dapat diperbaiki.
 
 ---
 
-# Topik 10 — Membaca dan Menulis File Teks
-
-## Gambaran topik
-
-Variabel hanya menyimpan data selama program berjalan. File teks membantu program menyimpan catatan sehingga dapat dibaca lagi pada sesi berikutnya. Siswa belajar membaca dan menulis file lokal dengan aman menggunakan `with open()`, encoding UTF-8, dan `pathlib`.
-
-**Tujuan belajar**
-- Menjelaskan perbedaan data di memori dan data yang disimpan di file.
-- Membuka file dengan mode baca dan tulis.
-- Menggunakan `with open(..., encoding="utf-8")`.
-- Memahami bahwa mode `"w"` mengganti isi file dan mode `"a"` menambahkan isi.
-- Menggunakan `pathlib.Path` untuk mengelola lokasi file.
-- Menangani file yang belum ada dengan pesan yang jelas.
-
-## Project Brief
-
-- **title:** Arsip Catatan Klub
-- **description:** Buat aplikasi teks sederhana untuk menyimpan catatan kegiatan klub fiktif ke sebuah file teks lokal. Pengguna dapat menambahkan catatan dan melihat kembali isi arsip.
-- **instructions:** Gunakan `pathlib.Path` untuk menentukan file di folder proyek, `with open()` dengan encoding UTF-8 untuk membaca dan menulis, serta mode append agar catatan lama tidak tertimpa. Tangani file yang belum tersedia. Uji penambahan beberapa catatan dan pembacaan arsip.
-- **referenceUrl:** 
-
-## 12 Learning Nodes
-
-### 1. Misi Proyek
-Klub sains fiktif ingin menyimpan ide kegiatan. Jika catatan hanya berada di variabel, catatan itu hilang saat program selesai.
-
-**Misi:** buat Arsip Catatan Klub agar catatan dapat disimpan di file dan dibaca lagi nanti.
-
-### 2. Kenali Konsep
-File adalah tempat penyimpanan data di perangkat. Berbeda dari variabel, isi file tetap ada setelah program ditutup, selama file tidak dihapus atau ditimpa.
-
-File teks menyimpan karakter yang dapat dibaca manusia. Contohnya `.txt`. Python menyediakan fungsi `open()` untuk membuka file.
-
-Gunakan folder proyek latihan khusus. Jangan menyimpan latihan dengan menimpa dokumen pribadi.
-
-### 3. Kenali Sintaks
-Bentuk dasar membuka dan membaca file:
-
-```python
-with open("catatan.txt", "r", encoding="utf-8") as file:
-    isi = file.read()
-
-print(isi)
-```
-
-Mode `"r"` berarti membaca. `with` mengelola file dan menutupnya secara otomatis setelah blok selesai. Encoding UTF-8 mendukung berbagai karakter, termasuk huruf beraksen.
-
-### 4. Baca dan Telusuri Kode
-Untuk menambahkan isi di akhir file, gunakan mode `"a"` (append).
-
-```python
-with open("catatan.txt", "a", encoding="utf-8") as file:
-    file.write("Rapat klub: Jumat.\n")
-```
-
-Karakter `\n` membuat baris baru setelah catatan. Mode `"a"` menambahkan teks, bukan mengganti isi lama.
-
-**Perbedaan penting**
-- `"r"`: membaca file yang sudah ada.
-- `"w"`: menulis dari awal dan mengganti isi lama jika file sudah ada.
-- `"a"`: menambahkan isi di akhir file.
-
-### 5. Rancang Solusi
-Rancang aplikasi dengan tiga langkah:
-1. Tentukan nama file arsip di folder proyek.
-2. Sediakan pilihan untuk menambahkan catatan atau melihat arsip.
-3. Jika file belum ada saat dibaca, beri tahu pengguna bahwa arsip masih kosong atau belum dibuat.
-
-Gunakan `Path` agar lokasi file lebih jelas. Batasi latihan pada satu file di folder proyek yang telah disiapkan.
-
-### 6. Praktik 1 — Menulis File
-Contoh ini membuat file atau mengganti isinya. Jalankan hanya di folder latihan khusus.
-
-```python
-with open("latihan_catatan.txt", "w", encoding="utf-8") as file:
-    file.write("Ide pertama: membuat poster klub.\n")
-    file.write("Ide kedua: mengadakan kuis sains.\n")
-```
-
-**Tantangan:** buka file tersebut menggunakan aplikasi teks. Pastikan ada dua baris.
-
-### 7. Praktik 2 — Membaca File
-Setelah file dibuat, baca seluruh isinya dengan `read()`.
-
-```python
-with open("latihan_catatan.txt", "r", encoding="utf-8") as file:
-    isi = file.read()
-
-print("Isi arsip:")
-print(isi)
-```
-
-**Tantangan:** ubah nama file menjadi nama yang belum ada. Amati exception yang muncul, lalu pelajari cara menanganinya pada praktik berikutnya.
-
-### 8. Praktik 3 — Menggunakan pathlib
-`Path` membantu membuat dan memeriksa lokasi file tanpa menyusun pemisah folder secara manual.
-
-```python
-from pathlib import Path
-
-folder_latihan = Path("arsip_klub")
-folder_latihan.mkdir(exist_ok=True)
-
-file_arsip = folder_latihan / "catatan.txt"
-
-print("Lokasi file:", file_arsip)
-print("File sudah ada:", file_arsip.exists())
-```
-
-`mkdir(exist_ok=True)` membuat folder jika belum tersedia. Operator `/` pada objek Path menggabungkan bagian lokasi.
-
-### 9. Rangkai Program Lengkap
-Program berikut menyimpan catatan ke file dan menampilkan arsip. Jika file belum ada, program memberi pesan yang ramah.
-
-```python
-from pathlib import Path
-
-folder = Path("arsip_klub")
-folder.mkdir(exist_ok=True)
-file_arsip = folder / "catatan.txt"
-
-
-def tambah_catatan():
-    catatan = input("Tulis catatan klub: ").strip()
-
-    if not catatan:
-        print("Catatan tidak boleh kosong.")
-        return
-
-    with file_arsip.open("a", encoding="utf-8") as file:
-        file.write(catatan + "\n")
-
-    print("Catatan berhasil disimpan.")
-
-
-def lihat_arsip():
-    try:
-        with file_arsip.open("r", encoding="utf-8") as file:
-            isi = file.read()
-    except FileNotFoundError:
-        print("Arsip belum tersedia. Tambahkan catatan terlebih dahulu.")
-    else:
-        if isi.strip():
-            print("\n=== Arsip Catatan Klub ===")
-            print(isi)
-        else:
-            print("Arsip masih kosong.")
-
-
-print("=== Arsip Catatan Klub ===")
-print("1. Tambah catatan")
-print("2. Lihat arsip")
-pilihan = input("Pilih menu: ").strip()
-
-if pilihan == "1":
-    tambah_catatan()
-elif pilihan == "2":
-    lihat_arsip()
-else:
-    print("Pilihan tidak tersedia.")
-```
-
-**Contoh sesi menambah catatan**
-```text
-=== Arsip Catatan Klub ===
-1. Tambah catatan
-2. Lihat arsip
-Pilih menu: 1
-Tulis catatan klub: Membuat model tata surya.
-Catatan berhasil disimpan.
-```
-
-**Contoh sesi melihat arsip**
-```text
-=== Arsip Catatan Klub ===
-1. Tambah catatan
-2. Lihat arsip
-Pilih menu: 2
-
-=== Arsip Catatan Klub ===
-Membuat model tata surya.
-```
-
-### 10. Uji Program
-Gunakan folder latihan baru agar hasil uji tidak bercampur dengan file lain.
-- Pilih lihat arsip sebelum file dibuat: muncul pesan arsip belum tersedia.
-- Tambahkan satu catatan: file dibuat.
-- Tambahkan catatan kedua: catatan pertama tetap ada.
-- Lihat arsip: kedua catatan tampil.
-- Masukkan catatan kosong: file tidak berubah.
-- Gunakan karakter seperti `é` atau `→`: teks tersimpan dan terbaca dengan benar menggunakan UTF-8.
-
-**Kriteria berhasil:** file tersimpan di folder latihan, catatan lama tidak tertimpa saat menambah, dan file yang belum ada ditangani.
-
-### 11. Debugging
-Perhatikan potongan kode:
-
-```python
-with open("catatan.txt", "w", encoding="utf-8") as file:
-    file.write("Catatan baru")
-```
-
-Jika file sebelumnya berisi banyak catatan, mode `"w"` akan mengganti isi lama. Untuk menambahkan catatan di akhir, gunakan mode `"a"`.
-
-Masalah lain: membuka file dengan mode `"r"` saat file belum ada menimbulkan `FileNotFoundError`. Tangani exception itu dengan pesan yang membantu, atau periksa keberadaan file menggunakan `Path.exists()`.
-
-### 12. Rangkuman dan Siap Kirim
-- `open()` membuka file.
-- `"r"` membaca, `"w"` mengganti isi, dan `"a"` menambahkan isi.
-- `with` memastikan file ditutup setelah blok selesai.
-- Gunakan `encoding="utf-8"` untuk teks.
-- `pathlib.Path` membantu mengelola lokasi dan memeriksa file.
-- `FileNotFoundError` dapat ditangani ketika file yang dibaca belum tersedia.
-
-**Siap kirim:** aplikasi dapat menambahkan beberapa catatan, membaca arsip, dan memberi pesan yang jelas jika arsip belum dibuat.
-
-## Proyek Utama — Arsip Catatan Klub
-
-**Kode lengkap**
-```python
-from pathlib import Path
-
-folder = Path("arsip_klub")
-folder.mkdir(exist_ok=True)
-file_arsip = folder / "catatan.txt"
-
-
-def tambah_catatan():
-    catatan = input("Catatan baru: ").strip()
-
-    if not catatan:
-        print("Catatan tidak boleh kosong.")
-        return
-
-    with file_arsip.open("a", encoding="utf-8") as file:
-        file.write(catatan + "\n")
-
-    print("Catatan disimpan.")
-
-
-def tampilkan_catatan():
-    try:
-        with file_arsip.open("r", encoding="utf-8") as file:
-            catatan = file.read()
-    except FileNotFoundError:
-        print("Belum ada arsip. Tambahkan catatan pertama.")
-        return
-
-    if not catatan.strip():
-        print("Arsip masih kosong.")
-    else:
-        print("\n--- Catatan Klub ---")
-        print(catatan)
-
-
-while True:
-    print("\n=== Menu Arsip Klub ===")
-    print("1. Tambah catatan")
-    print("2. Lihat catatan")
-    print("3. Keluar")
-    pilihan = input("Pilih: ").strip()
-
-    if pilihan == "1":
-        tambah_catatan()
-    elif pilihan == "2":
-        tampilkan_catatan()
-    elif pilihan == "3":
-        print("Sampai jumpa!")
-        break
-    else:
-        print("Pilih 1, 2, atau 3.")
-```
-
-**Contoh sesi**
-```text
-=== Menu Arsip Klub ===
-1. Tambah catatan
-2. Lihat catatan
-3. Keluar
-Pilih: 1
-Catatan baru: Latihan presentasi proyek.
-Catatan disimpan.
-
-=== Menu Arsip Klub ===
-1. Tambah catatan
-2. Lihat catatan
-3. Keluar
-Pilih: 1
-Catatan baru: Menyiapkan poster kegiatan.
-Catatan disimpan.
-
-=== Menu Arsip Klub ===
-1. Tambah catatan
-2. Lihat catatan
-3. Keluar
-Pilih: 2
-
---- Catatan Klub ---
-Latihan presentasi proyek.
-Menyiapkan poster kegiatan.
-
-=== Menu Arsip Klub ===
-1. Tambah catatan
-2. Lihat catatan
-3. Keluar
-Pilih: 3
-Sampai jumpa!
-```
-
-**Skenario uji**
-| Langkah | Tindakan | Hasil yang diharapkan |
-|---|---|---|
-| 1 | Lihat arsip sebelum ada file | Pesan belum ada arsip |
-| 2 | Tambah catatan pertama | File dibuat dan catatan tersimpan |
-| 3 | Tambah catatan kedua | Catatan pertama tetap ada |
-| 4 | Lihat catatan | Kedua catatan tampil |
-| 5 | Tambah input kosong | Catatan ditolak |
-| 6 | Pilih menu selain 1–3 | Pesan pilihan tidak tersedia |
-| 7 | Keluar | Program berhenti dengan baik |
-
-**Troubleshooting**
-- Jika file tidak terlihat, periksa folder kerja tempat program dijalankan; file berada di folder `arsip_klub` relatif terhadap folder kerja.
-- Jika arsip belum tersedia, tambahkan catatan terlebih dahulu.
-- Jika isi lama hilang, periksa apakah mode `"w"` digunakan; untuk menambah gunakan `"a"`.
-- Jangan menguji dengan file pribadi atau file penting.
-
-## Bonus Mission — Arsip dengan Nomor Catatan
-
-Ubah tampilan arsip agar setiap baris diberi nomor urut ketika dibaca. Nomor hanya untuk tampilan; jangan mengubah format file yang sudah tersimpan.
-
-**Petunjuk:** gunakan `splitlines()` untuk memisahkan baris, lalu `enumerate(..., start=1)` untuk memberi nomor. `enumerate` adalah pratinjau alat bawaan Python untuk memperoleh nomor dan isi item saat menelusuri data.
-
-## Cek Pemahaman
-
-**Mode file apa yang digunakan untuk menambahkan teks di akhir file tanpa mengganti isi sebelumnya?**
-
-A. Mengubah file teks menjadi kode Python.
-B. Mengelola file dan menutupnya setelah blok selesai.
-C. Menghapus file setelah dibaca.
-D. Menyimpan variabel ke file secara otomatis.
-
-**Jawaban benar:** C.
-
-**Feedback benar:** Benar! Mode append menambahkan isi baru setelah data yang sudah ada.
-
-**Feedback salah:** Ingat perbedaannya: read untuk membaca, write untuk mengganti isi, dan append untuk menambahkan di akhir.
-
-## Refleksi
-1. Apa hal baru yang kamu pelajari hari ini?
-2. Bagian mana yang paling kamu suka?
-3. Bagian mana yang masih terasa sulit?
-
-## Formal Quiz
+# Topik 10 — Formal Quiz
 
 ### Soal 1
 Apa kegunaan `with open(...)`?
 
-A. Membaca isi file yang sudah tersedia.
-B. Menghapus isi lama sebelum menulis.
-C. Memeriksa file tanpa membukanya.
-D. Menambahkan teks di akhir file.
+A. Mengubah seluruh isi file teks menjadi program Python.
+B. Mengelola file dan menutupnya setelah blok selesai.
+C. Menghapus file setelah selesai dibaca.
+D. Menyimpan semua variabel ke dalam file.
 
 **Kunci:** B.  
 **Penjelasan:** Context manager pada `with` membantu memastikan file ditutup setelah blok selesai, termasuk ketika terjadi exception.
@@ -739,10 +387,10 @@ D. Menambahkan teks di akhir file.
 ### Soal 2
 Apa arti mode `"a"` saat membuka file?
 
-A. `FileNotFoundError`.
-B. `ZeroDivisionError`.
-C. `IndexError`.
-D. `NameError`.
+A. Membaca isi file yang sudah tersedia.
+B. Menghapus isi lama sebelum menulis.
+C. Memeriksa file tanpa membukanya.
+D. Menambahkan teks di akhir file.
 
 **Kunci:** D.  
 **Penjelasan:** Append menambahkan data di akhir dan mempertahankan isi yang sudah ada.
@@ -750,10 +398,10 @@ D. `NameError`.
 ### Soal 3
 Exception apa yang biasanya muncul ketika file yang dibuka untuk dibaca tidak ditemukan?
 
-A. Agar file dapat berubah menjadi gambar.
-B. Agar angka otomatis diubah menjadi teks.
-C. Agar teks memakai pengkodean karakter UTF-8.
-D. Agar file hanya dibuka aplikasi tertentu.
+A. `FileNotFoundError`.
+B. `ZeroDivisionError`.
+C. `IndexError`.
+D. `NameError`.
 
 **Kunci:** A.  
 **Penjelasan:** Python memberi `FileNotFoundError` ketika lokasi file yang diminta tidak ditemukan.
@@ -761,10 +409,10 @@ D. Agar file hanya dibuka aplikasi tertentu.
 ### Soal 4
 Mengapa kita menulis `encoding="utf-8"` saat membuka file teks?
 
-A. File hanya dapat dibaca satu kali.
-B. Isi sebelumnya diganti oleh penulisan baru.
-C. Python membuat salinan cadangan otomatis.
-D. Isi file otomatis diubah menjadi JSON.
+A. Agar file dapat dibuka sebagai gambar.
+B. Agar angka otomatis berubah menjadi teks.
+C. Agar teks memakai pengkodean karakter UTF-8.
+D. Agar file hanya dapat dibuka oleh satu aplikasi tertentu.
 
 **Kunci:** C.  
 **Penjelasan:** UTF-8 mendukung banyak karakter dan membantu menjaga teks tetap terbaca dengan benar.
@@ -772,12 +420,13 @@ D. Isi file otomatis diubah menjadi JSON.
 ### Soal 5
 Apa risiko menggunakan mode `"w"` pada file yang sudah berisi catatan?
 
-
+A. File hanya dapat dibaca satu kali.
+B. Isi sebelumnya diganti oleh penulisan baru.
+C. Python membuat salinan cadangan otomatis.
+D. Isi file otomatis berubah menjadi angka.
 
 **Kunci:** B.  
 **Penjelasan:** Mode write memulai penulisan dari awal dan mengosongkan isi lama file yang sudah ada. Gunakan append jika ingin menambahkan.
-
----
 
 ## Catatan QA Batch 05
 
