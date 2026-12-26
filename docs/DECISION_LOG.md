@@ -1323,3 +1323,13 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Missing module metadata fails closed. Existing same-origin, Tutor authentication, meeting ownership, attendee, active-module, and student-enrollment checks are preserved.
 - Tests cover Scratch Beginner, MIT App Inventor Intermediate, missing module metadata, and cross-origin rejection.
 - This exception does not authorize Auth/security, MPIN, Supabase/schema/data mutations, secrets, CI/CD, merge, or Production deployment. Implementation is confined to `preview`.
+
+## 2026-12-26 — MIT App Inventor Advance editorial authoring and integration preparation
+
+- Owner requested full preparation of MIT App Inventor Advance using Beginner/Intermediate as the primary standards. ChatGPT completed the 16-topic blueprint, blueprint audit, four content batches, Formal Quiz payloads, Final Boss, static audit, and Lesson Engine integration-readiness documentation.
+- Structure: 16 topics / 192 learning nodes; 16 Project Briefs, main projects, Bonus Missions, A/B checks and Reflection placements; 80 formal Quiz questions with explanations; 20 Final Boss questions.
+- Formal Quiz answer keys: A/B/C/D = 20/20/20/20. Final Boss answer keys: A/B/C/D = 5/5/5/5. Structured `formativeCheck` and `quiz` payloads are included in the batch documents.
+- Read-only source inspection found existing module-driven Admin, Student Workspace, Formal Quiz, Reflection, and Final Boss paths. The formative check must use exactly two option objects `{id,label}`; Formal Quiz uses `answer_index` 0–3; Final Boss uses `correct_option` A/B/C/D. No new Lesson Engine or schema is needed based on the inspected contract.
+- Technical boundaries documented: BluetoothClient uses Bluetooth Classic SPP, CloudDB exercises use fictional data only, FilePicker may return content URI, DataFile was not used for the main import flow because no completion event is documented, and location/media/sensor features require physical-device tests.
+- No Supabase/database operations, Advance module/topic/assessment IDs, activation, publication, enrollment, assignment, student release, Auth/MPIN, secrets, infrastructure, CI/CD, merge to main, or Production deployment were performed.
+- Runtime testing in MIT App Inventor Editor, AI2 Companion, Android, APK, and authenticated Bits2Bytes Advance pages remains **Belum diuji**. Older documentation's Intermediate runtime status is inconsistent and requires read-only reconciliation before any future import.
