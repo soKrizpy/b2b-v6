@@ -53,7 +53,7 @@
     }
   ],
   "correctOption": "A",
-  "correctFeedback": "Tepat. Token permintaan membantu aplikasi mengenali respons mana yang masih relevan.",
+  "correctFeedback": "Tepat. URL aktif membantu aplikasi mengenali respons mana yang masih relevan.",
   "incorrectFeedback": "Belum tepat. Respons dapat datang terlambat; aplikasi harus mengabaikan hasil yang sudah tidak sesuai."
 }
 ```
@@ -79,11 +79,11 @@
    D. Tampilkan gagal; abaikan body.  
    **Kunci: D.** Pembahasan: Kode HTTP perlu diperiksa sebelum data dipakai.
 4. Mengapa URL request disimpan sebagai token aktif?  
-   A. Membuat semua respons selesai bersamaan.  
-   B. Mencocokkan respons dengan request.  
+   A. Mencocokkan respons dengan request.  
+   B. Membuat semua respons selesai bersamaan.  
    C. Menghitung jumlah tombol.  
    D. Menghapus event GotText.  
-   **Kunci: B.** Pembahasan: URL yang diterima pada GotText dapat dicocokkan dengan URL aktif untuk mengabaikan respons usang.
+   **Kunci: A.** Pembahasan: URL yang diterima pada GotText dapat dicocokkan dengan URL aktif untuk mengabaikan respons usang.
 5. Jika WebRingkas gagal tetapi WebDetail berhasil, dashboard yang baik…  
    A. menyembunyikan semua panel.  
    B. menampilkan kedua panel sebagai sukses.
@@ -133,12 +133,12 @@
   {
     "question": "Mengapa URL request disimpan sebagai token aktif?",
     "options": [
-      "Membuat semua respons selesai bersamaan.",
       "Mencocokkan respons dengan request.",
+      "Membuat semua respons selesai bersamaan.",
       "Menghitung jumlah tombol.",
       "Menghapus event GotText."
     ],
-    "answer_index": 1,
+    "answer_index": 0,
     "explanation": "URL yang diterima pada GotText dapat dicocokkan dengan URL aktif untuk mengabaikan respons usang."
   },
   {
