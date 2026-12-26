@@ -297,3 +297,5 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Source-level inspection confirms existing Admin/Staff/Student Lesson Engine, Formal Quiz, reflection, and Final Boss contracts can consume the documented shape without a new lesson engine. Actual authenticated runtime preview and Android/App Inventor tests remain **Belum diuji**.
 - No Advance module/topic/assessment IDs or database records were created; no activation, publication, enrollment, assignment, student release, merge, or Production deployment occurred. These actions require separate explicit approval.
 - Older Beginner/Intermediate documents have inconsistent statements about Intermediate runtime status. Do not infer status from the conflicting prose; verify read-only before a future runtime operation.
+
+- Additional preparation: [Block Recipes](MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) and [Runtime Test Matrix](MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md). All Editor/Companion/Android/APK and authenticated runtime cases remain **Belum diuji**.
