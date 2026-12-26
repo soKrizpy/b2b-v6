@@ -209,7 +209,7 @@ Catatan pengujian:
 - Topik 03 dan 04 menjalankan tuple, unpacking, set unik, operasi himpunan, dan dua contoh program utama.
 - Topik 05 dan 06 menjalankan akses/perubahan dictionary, nested dictionary, pencarian dan pembaruan record, serta contoh papan skor.
 - Hasil di atas membuktikan eksekusi tanpa exception untuk 51 blok tersebut. Perbandingan otomatis karakter-per-karakter terhadap semua blok Output belum dilakukan.
-- **Eksekusi runtime:** 128/128 blok Python pada Batch 01–08 sudah dijalankan atau dijalankan sebagai rangkaian konteks pada Python 3.13.5 tanpa exception. Pemeriksaan kesesuaian output dengan seluruh blok Output secara otomatis belum dilakukan; beberapa jalur input/file tambahan masih perlu penguatan.
+- Untuk Batch 01–03, 51/51 blok telah dieksekusi tanpa exception. Rekap seluruh delapan batch dan 128 blok tersedia pada Bagian 15.
 
 ## 14. Ketersediaan interpreter lintas versi
 
