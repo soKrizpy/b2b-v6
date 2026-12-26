@@ -36,20 +36,20 @@ Setiap topik memiliki 12 node sesuai pola Python: misi, konsep, sintaks, telusur
 ## 3. Distribusi kunci dan audit asesmen
 
 - Final Boss: distribusi kunci A/B/C/D = 5/5/5/5.
-- Formal Quiz: hitungan sementara dari kunci per batch = A/B/C/D 21/24/19/16. **Belum memenuhi target 20/20/20/20.**
-- Tahap QA wajib: seimbangkan posisi kunci dengan mengubah urutan opsi (bukan mengganti kebenaran konsep), lalu hitung ulang seluruh 80 soal.
-- Verifikasi semantik setiap kunci dan penjelasan harus dilakukan setelah reposisi opsi.
+- Formal Quiz: hitungan setelah reposisi opsi diverifikasi dari 80 kunci = A/B/C/D 20/20/20/20.
+- Reposisi dilakukan dengan menukar posisi opsi pada tiga soal tanpa mengubah kebenaran konsep; label opsi tetap A/B/C/D berurutan.
+- Verifikasi semantik menyeluruh setiap kunci dan penjelasan masih perlu dilakukan sebagai bagian review final.
 - Periksa panjang opsi agar kunci benar tidak sistematis menjadi opsi terpanjang.
 
 ## 4. QA yang masih harus diselesaikan
 
-1. Pemeriksaan struktural lintas 8 batch: jumlah node, brief empat field, proyek, bonus, cek A/B, refleksi, dan lima quiz/topik.
-2. Rekonsiliasi distribusi kunci Formal Quiz menjadi 20/20/20/20.
-3. Verifikasi semantik semua 80 Formal Quiz dan 20 Final Boss setelah posisi kunci ditetapkan.
-4. Pemeriksaan editorial SMA: progresi konsep, konsistensi istilah, instruksi, dan keterbacaan.
-5. Static syntax/import check untuk semua blok Python pada Python 3.12+.
-6. Runtime execution proyek dan skenario batas. Belum ada klaim runtime PASS.
-7. Rekonsiliasi contoh output; angka berbasis waktu atau metadata sistem harus diberi label ilustratif.
+1. Pemeriksaan struktural otomatis lintas 8 batch selesai: 16 topik, 192 nodes, 16 brief, 64 field brief (4/topik), 16 proyek, 16 bonus, 16 cek, 16 refleksi, 80 Formal Quiz.
+2. Distribusi kunci Formal Quiz terhitung A/B/C/D = 20/20/20/20.
+3. Verifikasi semantik semua 80 Formal Quiz dan 20 Final Boss masih perlu dilakukan sebagai review final independen.
+4. Pemeriksaan editorial SMA: progresi konsep, konsistensi istilah, instruksi, dan keterbacaan masih perlu dituntaskan.
+5. Static syntax/import check untuk semua blok Python pada Python 3.12+ belum dilakukan.
+6. Runtime execution proyek dan skenario batas belum dilakukan. Tidak ada klaim runtime PASS.
+7. Rekonsiliasi contoh output: ukuran file Topik 11 telah dikoreksi berdasarkan isi UTF-8 contoh; contoh waktu/timestamp tetap ilustratif.
 
 ## 5. Catatan teknis/editorial yang perlu diperhatikan
 
@@ -66,3 +66,10 @@ Setiap topik memiliki 12 node sesuai pola Python: misi, konsep, sintaks, telusur
 Pekerjaan hanya kurikulum dan dokumentasi. Tidak membuat module/topic ID, runtime records, editor, IDE, terminal produk, interpreter/runtime aplikasi, sandbox, code-execution service, integrasi, database/Supabase, Auth/MPIN, aktivasi, publikasi, enrollment, assignment, student access, CI/CD, deployment, atau merge.
 
 **Kesimpulan:** authoring Python Advance 16/16 topik dan Final Boss 20/20 selesai. Status QA masih terbuka, terutama distribusi kunci Formal Quiz, review semantik, dan verifikasi kode. Jangan menyatakan kurikulum FINAL sebelum seluruh QA selesai.
+
+
+## 7. Checkpoint struktur dan distribusi asesmen
+
+Pemeriksaan struktur melalui seluruh delapan dokumen batch memastikan 16 topik, 192 learning nodes, 16 Project Brief dengan 4 field masing-masing, 16 proyek utama, 16 Bonus Mission, 16 Cek Pemahaman, 16 Refleksi, dan 80 Formal Quiz. Penghitungan kunci pada seluruh 80 Formal Quiz setelah reposisi opsi: A/B/C/D = 20/20/20/20. Final Boss memiliki 20 soal dengan distribusi 5/5/5/5. Pemeriksaan ini menghitung struktur dan label kunci; belum menggantikan verifikasi semantik/editorial setiap soal.
+
+Topik 11 ukuran file output diperbaiki menjadi 19, 15, dan 11 byte untuk isi UTF-8 yang dituliskan oleh contoh. Capstone Topik 16 diperketat agar loader JSON memeriksa tipe field dan nilai status sebelum membentuk objek. Perubahan kode contoh ini belum dieksekusi pada interpreter.
