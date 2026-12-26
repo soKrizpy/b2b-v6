@@ -173,7 +173,7 @@ Use Playwright for Bits2Bytes web UI behavior only when a relevant runtime page 
 ## 10. Change authority and safety
 
 - Work on the existing `preview` branch unless the owner explicitly directs otherwise. Do not create additional branches.
-- Curriculum design, authoring, editorial/technical audit, and curriculum documentation are within ChatGPT/GAS responsibility.
+- Curriculum design, authoring, editorial/technical audit, and curriculum documentation are within ChatGPT responsibility.
 - Internal Bits2Bytes application-level curriculum read/query and presentation integration is allowed only within the owner's explicit approval and the existing system contracts.
 - Supabase/database mutations, schema/tables/columns/rows, SQL, migrations, RPCs, triggers, RLS/policies, Storage, seeds, backup/restore, enrollment, assignments, student progress, and assessment runtime writes are not authorized by this rulebook. Stop and obtain separate explicit operation-specific authorization before any such operation.
 - Auth/security, sessions, credentials, roles/permissions, tokens, MPIN, secrets/environment, Vercel/infrastructure, and CI/CD are outside curriculum authority. MPIN must remain unchanged absent explicit operation-specific written authorization.
