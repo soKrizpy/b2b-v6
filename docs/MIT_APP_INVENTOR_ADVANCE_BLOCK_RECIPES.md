@@ -39,7 +39,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 **Komponen:** TinyDB1, ListView_Karya, Label_Versi.
 
 - Screen1.Initialize: set global versi ke TinyDB1.GetValue("schemaVersion", 1).
-- Jika versi = 1: baca tag `portofolioV1`; buat global hasilV2 sebagai empty list; for each record lama → buat Dictionary baru (judul, catatan, kategori default “Belum dikategorikan”, tanggal default empty text) → add ke hasilV2.
+- Jika versi = 1: baca data dengan TinyDB1.GetValue("portofolioV1", create empty list); buat global hasilV2 sebagai empty list; for each record lama → buat Dictionary baru (judul, catatan, kategori default “Belum dikategorikan”, tanggal default empty text) → add ke hasilV2.
 - Verifikasi: jumlah record lama = jumlah record baru dan semua record baru memiliki field wajib. Jika gagal, tampilkan pesan dan jangan mengubah tag sumber/versi.
 - Jika lolos: TinyDB1.StoreValue("portofolioV2", hasilV2) → baca ulang tag baru → verifikasi jumlah dan field → baru TinyDB1.StoreValue("schemaVersion", 2).
 - Jika versi = 2, muat data V2 dari TinyDB1.GetValue("portofolioV2", create empty list). Jika versi lebih tinggi/tidak dikenal, hentikan migrasi dan tampilkan pesan aman.
@@ -69,7 +69,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 
 - Saat menyimpan lokal: bentuk Dictionary changeId, recordId, revision, deviceAlias, textValue, createdAtDemo → tambahkan ke queue → TinyDB1.StoreValue("syncQueue", queue).
 - Button_Sinkronkan.Click: baca queue dari TinyDB1.GetValue("syncQueue", create empty list) → periksa CloudDB1.CloudConnected(). Jika false, pertahankan antrean dan tampilkan status offline.
-- Jika online: kirim satu entri antrean melalui `CloudDB1.AppendValueToList("advance_training_log", entry)`. Tangani CloudDB1.UpdateDone(tag, operation); hanya tandai terkirim setelah operasi berhasil. Pada CloudDB1.CloudDBError(message), pertahankan antrean dan tampilkan opsi coba lagi.
+- Jika online: kirim satu entri antrean melalui `CloudDB1.AppendValueToList("advance_training_log", entry)`. Tangani CloudDB1.UpdateDone(tag, operation); jika tag/operasi cocok dan berhasil, hapus entri terkait dari queue lalu simpan sisa queue dengan TinyDB1.StoreValue("syncQueue", remainingQueue). Pada CloudDB1.CloudDBError(message), pertahankan antrean dan tampilkan opsi coba lagi.
 - Minta log bersama menggunakan CloudDB1.GetValue("advance_training_log", create empty list); tangani GotValue(tag,value).
 - Kelompokkan log berdasarkan recordId. Jika ada dua perubahan berbeda pada revisi yang sama, tampilkan keduanya sebagai konflik; jangan memilih pemenang diam-diam. Pengguna memilih versi atau membuat revisi baru.
 - CloudDB1.DataChanged(tag,value) memicu refresh log. Gunakan namespace latihan, alias perangkat fiktif, dan data tanpa informasi pribadi.
@@ -82,7 +82,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - For each Dictionary: ambil id, judul, kategori, tahun; periksa field wajib, tipe nilai, dan ID unik. Record tidak valid dihitung dan dilewati dengan alasan; record valid ditambahkan ke list baru.
 - Setelah loop selesai, simpan list valid dengan TinyDB1.StoreValue("portofolio", validList) dan panggil RenderPortofolio.
 - Button_Ekspor.Click: baca list dari TinyDB1.GetValue("portofolio", create empty list) → Web1.JsonTextEncode(list) → File1.SaveFile(text,"portofolio-backup.json"). File1.AfterFileSaved(fileName) menampilkan status selesai.
-- Untuk ekspor CSV bonus: susun header dan rows sebagai list-of-lists → gunakan `list to csv table` → File1.SaveFile.
+- Untuk ekspor CSV bonus: susun header dan rows sebagai list-of-lists → gunakan `list to csv table` → File1.SaveFile(csvText, "portofolio-export.csv").
 - Jangan menganggap FilePicker.Selection sebagai path biasa; content URI memiliki aturan akses tersendiri.
 
 ## 9. Media — Jurnal Dokumentasi Kegiatan
@@ -91,14 +91,14 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Button_Ambil.Click → Camera1.TakePicture.
 - Camera1.AfterPicture(image) → set Image_Foto.Picture ke image; set global imageReference ke image.
 - ImagePicker1.AfterPicking → jika Selection tidak kosong, set Image_Foto.Picture dan global imageReference ke ImagePicker1.Selection.
-- Button_Simpan.Click: validasi judul/catatan; simpan metadata dan sumber media (camera/gallery) dengan TinyDB1.StoreValue. Jangan menulis ulang path/URI menjadi alamat buatan.
+- Button_Simpan.Click: validasi judul/catatan → tambahkan record ke global journalRecords → TinyDB1.StoreValue("jurnal", journalRecords), termasuk metadata dan sumber media (camera/gallery). Jangan menulis ulang path/URI menjadi alamat buatan.
 - Saat membuka jurnal lama, baca metadata dari TinyDB1.GetValue lalu coba tampilkan referensi; jika tidak tersedia, tampilkan status “Pilih ulang foto”. Metadata teks tetap bisa dibaca.
 - Jangan simpan lokasi foto atau metadata sensitif.
 
 ## 10. Sensor — Kompas Gerak Eksperimen
 **Komponen:** AccelerometerSensor1, OrientationSensor1, Label_X/Y/Arah, Button_Kalibrasi, Button_Mulai/Berhenti.
 
-- Screen.Initialize: tampilkan Available kedua sensor; jangan mengaktifkan fitur jika salah satu sensor tidak tersedia.
+- Screen1.Initialize: tampilkan AccelerometerSensor1.Available dan OrientationSensor1.Available; jangan mengaktifkan fitur jika salah satu sensor tidak tersedia.
 - Button_Mulai.Click: set Enabled true pada sensor yang tersedia; set global sesiAktif true.
 - OrientationSensor1.OrientationChanged(azimuth,pitch,roll): jika sesi aktif, simpan nilai dan update indikator arah/kemiringan.
 - AccelerometerSensor1.AccelerationChanged(xAccel,yAccel,zAccel): simpan nilai untuk pembacaan gerak; bandingkan terhadap ambang dan jangan memperbarui UI untuk noise kecil.
@@ -109,7 +109,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 ## 11. Bluetooth — Panel Kendali Perangkat
 **Komponen:** BluetoothClient1, ListPicker_Perangkat, Button_Hubungkan, Button_Putus, Button_ON/OFF, Clock1.
 
-- Screen.Initialize: tampilkan BluetoothClient1.Available dan Enabled.
+- Screen1.Initialize: tampilkan BluetoothClient1.Available dan BluetoothClient1.Enabled.
 - ListPicker_Perangkat.BeforePicking: set Elements ke BluetoothClient1.AddressesAndNames.
 - ListPicker_Perangkat.AfterPicking: gunakan `split at first " "` pada Selection; ambil bagian alamat sebelum spasi; panggil Connect(address). Periksa nilai balik dan IsConnected.
 - Pada Android 12+, BluetoothClient1.AddressesAndNames/Connect dapat memicu Screen1.PermissionDenied(component,functionName,permissionName). Tampilkan alasan; jangan lanjut sampai izin diberikan. Jika izin ditolak, biarkan pengguna membatalkan.
