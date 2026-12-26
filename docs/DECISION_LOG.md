@@ -1486,4 +1486,4 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Setiap pratinjau wajib disertai penjelasan singkat, konkret, dan ramah anak tepat saat pertama digunakan; jangan membiarkan sintaks atau istilah baru menjadi prasyarat tersembunyi.
 - Pratinjau tidak boleh menggantikan pembahasan utama pada topik yang memang menjadwalkan konsep tersebut.
 - Keputusan ini berlaku ke depan dan **tidak mewajibkan revisi retroaktif** terhadap materi Python Beginner yang sudah ditulis. Konten lama dibiarkan sebagaimana adanya kecuali pemilik meminta revisi khusus.
-- Contoh konsep yang dapat diberi penjelasan singkat saat diperlukan: operator penugasan ringkas, langkah negatif pada `range()`, escape sequence seperti `\\n`, atau penggunaan variabel/list yang didefinisikan di luar fungsi.
+- Contoh konsep yang dapat diberi penjelasan singkat saat diperlukan: operator penugasan ringkas, langkah negatif pada `range()`, escape sequence seperti `\n`, atau penggunaan variabel/list yang didefinisikan di luar fungsi.
