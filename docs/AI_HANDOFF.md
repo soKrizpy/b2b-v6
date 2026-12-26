@@ -967,7 +967,7 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Batch 05 Topik 13–16: `docs/PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md`.
 - Materi inti Beginner lengkap secara editorial awal: 16 topik × 12 nodes, 16 Project Brief, proyek utama, Bonus Mission, Cek A/B, Refleksi, dan 80 Formal Quiz.
 - Capstone menggunakan list, fungsi, kondisi, while, string, dan input teks. Tidak menggunakan package eksternal atau fitur aplikasi khusus Bits2Bytes.
-- Next: buat Final Boss 20 soal dengan distribusi kunci A/B/C/D masing-masing 5; audit global 80 Formal Quiz agar distribusinya masing-masing 20 dan opsi benar tidak selalu paling panjang; cek semua jawaban/penjelasan; audit node/brief/refleksi/payload; review bahasa usia 4–6 SD, privasi, dan batas kurikulum; jalankan semua code listing deterministik serta sesi input interaktif pada Python 3.12+ dan catat bukti. Jangan klaim runtime PASS sebelum benar-benar dijalankan.
+- Final Boss 20 soal sudah dibuat; distribusi kunci Formal Quiz dan Final Boss sudah lulus audit. Audit struktural 16 topik/192 nodes/80 quiz sudah lulus. Runtime QA parsial pada Python 3.13.5: 16/16 proyek utama, 12 kelompok skenario interaktif tambahan, dan 14 listing deterministik Final Boss lulus. Berikutnya, jalankan seluruh listing praktik dan Formal Quiz yang belum diuji, bandingkan output terdokumentasi, lalu selesaikan review editorial mendalam. Jangan klaim full runtime PASS sebelum seluruh listing relevan diuji.
 - Belum ada deploy/merge atau perubahan aplikasi, editor/runtime, integrasi, database, aktivasi/publikasi, enrollment/assignment, atau akses siswa.
 
 
