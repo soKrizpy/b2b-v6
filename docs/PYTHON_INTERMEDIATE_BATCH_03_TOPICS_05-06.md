@@ -1,6 +1,6 @@
 # Python Intermediate — Materi Lengkap, Batch 03 (Topik 05–06)
 
-**Status:** Draft materi; audit editorial, struktural, dan runtime batch masih perlu dituntaskan.
+**Status:** Draft; review editorial dan semantik Topik 05–06 lulus. Pemeriksaan teknis/runtime menyeluruh masih terbuka.
 **Sasaran:** SMP kelas 7–9. **Baseline:** Python 3.12+, standard library saja.
 **Prasyarat:** Python Beginner atau kompetensi setara, serta Topik 01–04 Intermediate.
 **Batas:** Kurikulum dan materi; tidak membuat atau mengintegrasikan editor/runtime Bits2Bytes.
@@ -703,4 +703,4 @@ for data in daftar:
 
 ---
 
-**Catatan audit awal Batch 03:** Struktur materi telah ditulis untuk dua topik. Pemeriksaan menyeluruh terhadap jumlah node, field brief, asesmen, distraktor, seluruh snippet, dan runtime belum ditutup. Jangan menandai batch ini FINAL atau menyatakan semua kode telah diuji sebelum audit dilakukan.
+**Catatan audit Batch 03:** Review editorial dan semantik 10 soal Formal Quiz lulus. Pemeriksaan runtime tambahan telah mencakup skenario terpilih dictionary dan struktur bersarang; seluruh snippet praktik/bonus serta semua jalur input belum dijalankan. Batch tetap DRAFT.
