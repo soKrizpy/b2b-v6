@@ -45,6 +45,7 @@ The full curriculum is now imported into the existing Supabase project as draft:
 - **Authoring complete:** 16/16 topics, 192/192 learning nodes, 16 Project Briefs, 16 main projects, 16 optional Bonus Missions, 16 Cek Pemahaman A/B, and 16 post-check Reflections.
 - **Formal Quiz:** 80/80 questions (five per topic), four options and an explanation each; answer keys A/B/C/D = 20/20/20/20. Correct options are not the longest in any question.
 - **Final Boss:** 20/20 integrative questions; answer keys A/B/C/D = 5/5/5/5. Correct options are not the longest in any question.
+- **Block Recipes:** 16 project assembly guides received a follow-up cross-check against official MIT component contracts. They remain untested in the editor/Companion/Android/APK.
 - **Audience/prerequisite:** SMA or learners who completed MIT App Inventor Intermediate / equivalent readiness.
 - **Status:** editorial/documentation draft on `preview`. No Advance module/topic/assessment runtime records, integration, activation, publication, enrollment, assignment, or student access have been created. MIT App Inventor Editor, AI2 Companion, Android-device, and APK execution remain unverified. See [blueprint](docs/MIT_APP_INVENTOR_ADVANCE_16_TOPIC_BLUEPRINT.md), [four topic batches](docs/MIT_APP_INVENTOR_ADVANCE_BATCH_01_TOPICS_01-04.md), [Final Boss](docs/MIT_APP_INVENTOR_ADVANCE_FINAL_BOSS_20.md), and [static audit](docs/MIT_APP_INVENTOR_ADVANCE_STATIC_AUDIT.md).
 
