@@ -1388,3 +1388,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Python will use the Bits2Bytes 16-topic/12-node rhythm and assessment standards, with the 12 nodes adapted for text-based programming. Python examples must be valid, have explained outputs, and be distinguished between static review and actual interpreter execution.
 - No Python topics, projects, questions, runtime records, module IDs, or code tests have been created at this stage. See `docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md`.
 - Work proceeds in order: Beginner, Intermediate, Advance. No existing curriculum or runtime data is to be modified.
+
+
+## 2026-12-26 — Python curriculum learner bands and Beginner blueprint
+
+- Owner approved learner bands: Python Beginner for grades 4–6 elementary school, Python Intermediate for grades 7–9 junior high school, and Python Advance for senior high school.
+- Completed the Python Beginner 16-topic blueprint at `docs/PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md`.
+- Proposed Python 3.12+ as the teaching baseline; Beginner examples use built-ins/standard library only and avoid third-party package installation.
+- The 16-topic progression covers first program, values/types, variables, input/output, arithmetic, comparisons/logic, decisions, nested decisions/input validation, while, for/range, loop control, strings, lists, functions, testing/debugging, and an integrated text-app capstone.
+- This is curriculum design only. Full lesson authoring and interpreter execution tests have not yet been performed; no editor/runtime/integration/database/activation/publication/deployment changes were made.
