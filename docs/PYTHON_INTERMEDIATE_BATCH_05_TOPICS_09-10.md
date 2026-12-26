@@ -137,13 +137,15 @@ def baca_rentang(label, minimum, maksimum):
 
     try:
         angka = int(teks)
-        if angka < minimum or angka > maksimum:
-            raise ValueError(
-                f"Nilai harus antara {minimum} dan {maksimum}."
-            )
-        return angka
-    except ValueError as kesalahan:
-        raise ValueError(str(kesalahan))
+    except ValueError:
+        raise ValueError("Masukkan bilangan bulat.")
+
+    if angka < minimum or angka > maksimum:
+        raise ValueError(
+            f"Nilai harus antara {minimum} dan {maksimum}."
+        )
+
+    return angka
 
 
 print("=== Pemeriksa Data Pendaftaran ===")
@@ -233,6 +235,8 @@ def baca_bilangan(label, minimum, maksimum):
     try:
         nilai = int(teks)
     except ValueError:
+        if not teks.strip():
+            raise ValueError("Input tidak boleh kosong.")
         raise ValueError("Masukkan bilangan bulat.")
 
     if not minimum <= nilai <= maksimum:
@@ -497,7 +501,7 @@ def tambah_catatan():
         return
 
     with file_arsip.open("a", encoding="utf-8") as file:
-        file.write(catatan + "\\n")
+        file.write(catatan + "\n")
 
     print("Catatan berhasil disimpan.")
 
@@ -510,7 +514,7 @@ def lihat_arsip():
         print("Arsip belum tersedia. Tambahkan catatan terlebih dahulu.")
     else:
         if isi.strip():
-            print("\\n=== Arsip Catatan Klub ===")
+            print("\n=== Arsip Catatan Klub ===")
             print(isi)
         else:
             print("Arsip masih kosong.")
@@ -602,7 +606,7 @@ def tambah_catatan():
         return
 
     with file_arsip.open("a", encoding="utf-8") as file:
-        file.write(catatan + "\\n")
+        file.write(catatan + "\n")
 
     print("Catatan disimpan.")
 
@@ -618,12 +622,12 @@ def tampilkan_catatan():
     if not catatan.strip():
         print("Arsip masih kosong.")
     else:
-        print("\\n--- Catatan Klub ---")
+        print("\n--- Catatan Klub ---")
         print(catatan)
 
 
 while True:
-    print("\\n=== Menu Arsip Klub ===")
+    print("\n=== Menu Arsip Klub ===")
     print("1. Tambah catatan")
     print("2. Lihat catatan")
     print("3. Keluar")
@@ -791,4 +795,8 @@ D. Isi file berubah menjadi JSON.
 - Kunci Topik 09: A-B-C-D-A.
 - Kunci Topik 10: B-C-D-A-B.
 - Distribusi kunci Batch 05: A=3, B=3, C=2, D=2; pola ini merupakan bagian dari rotasi 4 topik untuk distribusi total modul.
-- Runtime: belum diuji pada saat dokumen dibuat. Jangan menyebut proyek telah lulus runtime sebelum pengujian benar-benar dilakukan.
+- Runtime diuji dengan Python 3.13.5 pada dua proyek utama.
+- Topik 09: enam skenario input (valid, batas bawah/atas di luar rentang, teks, sesi nol, dan input kosong) selesai tanpa crash; pesan validasi sesuai.
+- Topik 10: empat skenario (file belum ada, tambah dua catatan lalu baca, input kosong, pilihan menu tidak dikenal) selesai tanpa crash; catatan lama tetap ada setelah append.
+- Pengujian menggunakan folder sementara terpisah untuk setiap skenario; tidak menyentuh file pribadi.
+- Belum diuji: semua snippet praktik/bonus, seluruh kemungkinan jalur input, serta kompatibilitas pada versi Python selain 3.13.5.
