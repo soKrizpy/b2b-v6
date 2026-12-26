@@ -669,7 +669,7 @@ Gunakan continue untuk menampilkan hanya nomor kotak ganjil dari 1 sampai 8. Lew
 # Topik 12 — Mengolah Teks dengan String
 
 ## Hasil belajar
-Siswa menyimpan dan menggabungkan teks, menggunakan `len()`, mengakses karakter dengan indeks, mengambil bagian teks sederhana, serta memakai metode dasar seperti `lower()`, `upper()`, dan `strip()`.
+Siswa menyimpan dan menggabungkan teks, mengubah angka menjadi teks dengan `str()` bila diperlukan, menggunakan `len()`, mengakses karakter dengan indeks, mengambil bagian teks sederhana, serta memakai metode dasar seperti `lower()`, `upper()`, dan `strip()`.
 
 ## 12 learning nodes
 
@@ -691,7 +691,7 @@ Output:
 Halo, Luna
 4
 ```
-Operator `+` menggabungkan teks. `len()` menghitung jumlah karakter.
+Operator `+` menggabungkan teks. `len()` menghitung jumlah karakter. Jika ingin menggabungkan angka dengan teks memakai `+`, ubah angkanya menjadi teks dengan `str()`. Contoh: `"Poin: " + str(5)` menghasilkan `"Poin: 5"`.
 
 ### 4. Baca dan Telusuri Kode
 ```python
