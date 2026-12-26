@@ -155,6 +155,7 @@ Hasil:
 - Topik 13–14: class/object, constructor, attribute, method, validasi, hubungan antarobject, dan komposisi diperiksa.
 - Topik 15–16: unittest, kasus batas, refactoring, integrasi modul, JSON, OOP, serta aturan katalog/peminjaman diperiksa.
 - Seluruh 20 kunci Formal Quiz Topik 13–16 diperiksa secara semantik; 20/20 benar dan sesuai rotasi global.
+- Topik 15 semula belum memberi penjelasan pada lima soal Formal Quiz. Penjelasan alasan untuk seluruh lima kunci telah ditambahkan agar konsisten dengan standar asesmen.
 - Seluruh 20 soal Final Boss diperiksa terhadap materi Topik 01–16. Kunci A/B/C/D = 5/5/5/5 benar; penjelasan sesuai dengan konsep dan contoh kode.
 - Cek Pemahaman seluruh topik tetap dua opsi A/B; refleksi dan Project Brief mengikuti standar.
 - Ditemukan ketidaksesuaian pada Topik 16: Project Brief meminta pemisahan `perpustakaan.py` dan `main.py`, sedangkan contoh program sebelumnya menempatkan class dan menu dalam satu file. Node 9 diperbaiki menjadi dua file dengan import yang eksplisit.
