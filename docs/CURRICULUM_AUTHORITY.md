@@ -299,3 +299,14 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Older Beginner/Intermediate documents have inconsistent statements about Intermediate runtime status. Do not infer status from the conflicting prose; verify read-only before a future runtime operation.
 
 - Additional preparation: [Block Recipes](MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) and [Runtime Test Matrix](MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md). All Editor/Companion/Android/APK and authenticated runtime cases remain **Belum diuji**.
+
+
+## Python Beginner / Intermediate / Advance — editorial preparation approved (2026-12-26)
+
+- Pemilik meminta persiapan tiga kurikulum editorial yang terpisah: Python Beginner, Python Intermediate, dan Python Advance.
+- Ruang lingkup persetujuan: struktur, materi, contoh kode, praktik, proyek, evaluasi, audit editorial/teknis, dan dokumentasi.
+- Pekerjaan dimulai dari audit standar repository. Lihat [Python Curriculum Standard Audit](PYTHON_CURRICULUM_STANDARD_AUDIT.md).
+- Struktur yang direncanakan: 16 topik per modul, 12 learning nodes/topik, Project Brief empat field, proyek utama, Bonus Mission opsional, satu Cek Pemahaman A/B, satu Refleksi setelah Cek, lima formal Quiz/topik, dan Final Boss 20 soal.
+- Adaptasikan 12 nodes untuk pemrograman berbasis teks; jangan menyalin urutan Designer/Blocks MIT App Inventor atau materi Scratch.
+- Status ketiga Python curriculum adalah **editorial preparation only**. Tidak ada module ID, topic ID, runtime records, database mutation, integration, activation, publication, enrollment, assignment, student release, editor/runtime development, merge, atau Production deployment yang diotorisasi oleh keputusan ini.
+- ChatGPT melaksanakan authoring dan audit kurikulum. Pekerjaan berurutan: audit standar → Beginner → Intermediate → Advance → audit lintas modul. Modul lain dan data runtime yang ada harus tetap tidak berubah.
