@@ -1117,7 +1117,7 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Distribusi kunci: Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Seluruh 80 soal Formal Quiz memiliki penjelasan.
 - Pemeriksaan sintaks AST seluruh 128 fenced Python blocks lulus 128/128 pada Python 3.13.5.
 - Skenario runtime terpilih pada semua 16 proyek utama telah dijalankan. Jangan mengklaim seluruh snippet Praktik/Bonus atau semua jalur input sudah runtime-tested.
-- Masih terbuka: eksekusi snippet Praktik/Bonus dalam konteks topik yang benar, tambahan jalur input/file yang belum tercakup, dan verifikasi runtime Python 3.12 (baseline blueprint 3.12+; interpreter 3.12 belum tersedia).
+- Catatan lama tentang snippet Praktik/Bonus yang belum dijalankan telah superseded: 128/128 blok telah dieksekusi dan 69/69 output eksplisit direkonsiliasi manual (lihat handoff QA terbaru di bagian akhir).
 - Status tetap **DRAFT, belum FINAL**. Tutup semua gate di docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md sebelum mulai Python Advance.
 - Scope hanya kurikulum/materi/dokumentasi pada preview; jangan menyentuh editor/runtime aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
 
@@ -1125,7 +1125,7 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 ### Runtime audit Python Intermediate — tambahan 2026-12-26
 
 - Batch 01–03 (Topik 01–06): seluruh 51 blok Python dijalankan pada Python 3.13.5 dan selesai tanpa exception. Snippet kontekstual dijalankan dengan urutan/variabel pendahulunya.
-- Batch 04–08: 77 blok Python masih perlu diuji runtime. Pemeriksaan sintaks keseluruhan sebelumnya lulus 128/128.
+- Catatan ini superseded: Batch 04–08 sebanyak 77 blok juga telah dieksekusi; total Batch 01–08 adalah 128/128 pada Python 3.13.5.
 - Python 3.12/3.14/PyPy tidak tersedia pada environment ini; tidak mengklaim uji lintas versi.
 - Intermediate tetap DRAFT sampai semua runtime gate selesai; lihat docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md.
 
