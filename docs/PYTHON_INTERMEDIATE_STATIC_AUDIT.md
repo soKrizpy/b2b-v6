@@ -286,3 +286,15 @@ Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenc
 **Batas pemeriksaan:** ini adalah pemindaian statis berbasis pola untuk fitur 3.13 yang dikenal, bukan bukti runtime Python 3.12 dan bukan audit menyeluruh seluruh API standard library. Pemeriksaan grammar Python 3.12 dan eksekusi interpreter 3.12 belum dapat dilakukan pada environment ini. Python 3.12 tidak terpasang; `uv python install 3.12 --offline` gagal karena paket interpreter tidak tersedia dalam cache dan jaringan dinonaktifkan. Docker juga tidak tersedia.
 
 **Kesimpulan gate:** tidak ada indikasi statis yang ditemukan bahwa materi sengaja bergantung pada fitur Python 3.13, tetapi kompatibilitas Python 3.12 belum terbukti. Status Intermediate tetap **DRAFT** sampai seluruh kode diuji dengan interpreter Python 3.12 pada environment yang menyediakannya.
+
+## 24. Verifikasi sintaks pada Python 3.12.7 — laporan pengguna
+
+Pengguna melaporkan telah memasang Python 3.12.7 dan berhasil menjalankan skrip pemeriksaan sintaks untuk delapan dokumen Batch 01–08. Skrip menghitung target 128 fenced Python blocks, menjalankan `compile()` pada setiap blok, dan melaporkan tidak ada kesalahan sintaks.
+
+**Status bukti:** PASS berdasarkan hasil yang dilaporkan pengguna; output terminal lengkap tidak tersimpan di sesi ini sehingga jumlah blok dan hasil rinci belum diverifikasi ulang secara independen.
+
+**Yang dibuktikan:** grammar/sintaks seluruh blok yang terambil dapat dikompilasi oleh interpreter Python 3.12.7.
+
+**Yang belum dibuktikan:** eksekusi runtime seluruh 128 blok dan skenario proyek utama pada Python 3.12.7. Runtime 128/128 sebelumnya terbukti pada Python 3.13.5; hasil itu tidak boleh dilabeli sebagai runtime Python 3.12.
+
+**Status modul:** tetap DRAFT. Gate runtime Python 3.12.7 harus ditutup sebelum Intermediate dinyatakan FINAL. Tidak ada perubahan CI/CD, deployment, database, atau aplikasi.
