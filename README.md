@@ -633,10 +633,10 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 
 ### Python Beginner / Intermediate / Advance — persiapan editorial
 
-- Pemilik menginstruksikan persiapan tiga kurikulum Python yang terpisah pada 2026-12-26. Tahap pertama adalah audit standar Bits2Bytes; belum ada topik Python yang diauthor.
+- Pemilik menginstruksikan tiga kurikulum Python terpisah pada 2026-12-26. Audit standar selesai dan Python Beginner sudah diauthor 16/16 topik; Intermediate dan Advance belum dimulai.
 - Pekerjaan ini khusus kurikulum dan materi: tidak membangun atau mengubah editor, IDE, terminal produk, interpreter/runtime aplikasi, sandbox, code execution, integrasi, database, aktivasi, atau deployment.
 - Ketiga kurikulum akan memakai pola 16 topik, 12 learning nodes/topik, Project Brief empat field, proyek utama, bonus opsional, Cek Pemahaman A/B, Refleksi setelah Cek, 5 Formal Quiz/topik, dan Final Boss 20 soal.
-- Lihat [Audit Standar Kurikulum Python](docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md). Status saat ini: **Tahap 1 selesai; authoring belum dimulai**. Tidak ada module ID/runtime records atau akses siswa yang dibuat.
+- Lihat [Audit Standar Kurikulum Python](docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md) dan [Audit Python Beginner](docs/PYTHON_BEGINNER_STATIC_AUDIT.md). Status: **Beginner selesai authoring; audit editorial mendalam masih berlangsung**. Tidak ada module ID/runtime records atau akses siswa yang dibuat.
 
 
 ### Python Beginner — blueprint
@@ -644,14 +644,14 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Sasaran Python Beginner disetujui: kelas 4–6 SD. Python Intermediate: SMP kelas 7–9. Python Advance: SMA.
 - [Python Beginner 16-Topic Blueprint](docs/PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md) menetapkan kompetensi, prasyarat, batas materi, 16 topik, dan standar praktik.
 - Baseline materi yang diusulkan: Python 3.12+ dan built-in/standard library saja untuk Beginner; tidak membutuhkan package eksternal.
-- Status: blueprint Beginner selesai; authoring materi lengkap belum dimulai. Tidak ada editor/runtime/integrasi atau perubahan database.
+- **Status historis saat blueprint diselesaikan (sudah disupersede):** authoring belum dimulai pada tahap tersebut. Beginner kini telah selesai ditulis 16/16 topik dan sedang melalui audit akhir. Tidak ada editor/runtime/integrasi atau perubahan database.
 
 
 ### Python Beginner — authoring Batch 01
 
 - Materi lengkap Topik 01–02 telah ditulis: [Batch 01 — Topik 01–02](docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md).
 - Setiap topik memiliki 12 learning nodes, Project Brief empat field, proyek utama, Bonus Mission, Cek Pemahaman A/B, Refleksi, dan lima Formal Quiz.
-- Status: 2/16 topik diauthor. Kode belum diuji dengan interpreter; audit teknis/runtime masih tertunda.
+- **Snapshot historis saat Batch 01 dibuat (sudah disupersede):** 2/16 topik; runtime belum diuji pada tahap tersebut. Status terbaru dan bukti QA ada di `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
 
 
 ### Python Beginner — authoring Batch 02
@@ -687,8 +687,8 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - **Python Beginner authoring complete:** 16/16 topics, 192/192 learning nodes, 16 four-field Project Briefs, 16 main projects, 16 optional Bonus Missions, 16 Cek Pemahaman A/B, and 16 post-check Reflections.
 - **Formal Quiz:** 80/80 questions; four options and explanations; answer keys A/B/C/D = 20/20/20/20.
 - **Final Boss:** 20/20 questions; four options and explanations; answer keys A/B/C/D = 5/5/5/5.
-- **Static structural/editorial audit:** see [Python Beginner Static Audit](docs/PYTHON_BEGINNER_STATIC_AUDIT.md). All required counts and key distributions pass. Runtime execution of the curriculum code has not yet been completed.
+- **Static structural/editorial audit:** see [Python Beginner Static Audit](docs/PYTHON_BEGINNER_STATIC_AUDIT.md). All required counts and key distributions pass. Runtime execution is PASS on Python 3.13.5 for all 119 batch listings.
 - Source documents: [Blueprint](docs/PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md), [Batch 01](docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md), [Batch 02](docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md), [Batch 03](docs/PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md), [Batch 04](docs/PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md), [Batch 05](docs/PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md), and [Final Boss](docs/PYTHON_BEGINNER_FINAL_BOSS_20_QUESTIONS.md).
-- **Runtime execution:** PASS on Python 3.13.5 for all 119 Python listings across the five batch documents; intentional debugging examples produced the expected `SyntaxError`/`NameError`. Also passed 16/16 main-project checks, 12 additional interactive scenario groups, and 15 Final Boss code-listing checks. Line-by-line reconciliation of every documented output and deep editorial review remain open; see [audit](docs/PYTHON_BEGINNER_STATIC_AUDIT.md).
+- **Output reconciliation:** 69/69 explicit output blocks across the five batches were manually checked and matched the code; 50 other batch listings are interactive/practice/error-demonstration snippets without a paired fixed-output block, and their described behavior was checked. All 15 Final Boss code listings agree with the answer key. Deep editorial review remains open; see [audit](docs/PYTHON_BEGINNER_STATIC_AUDIT.md).
 - **Next quality gate:** reconcile every documented output and complete the deep editorial review. Do not start Intermediate until Beginner's remaining audit work is closed.
 - Scope remains curriculum documentation only. No Python editor/runtime, app integration, database/Supabase, activation/publication, enrollment/assignment/student release, deployment, or merge is included.
