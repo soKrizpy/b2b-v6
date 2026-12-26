@@ -81,7 +81,7 @@
 ### Project Brief
 - `title`: Alur Peminjaman Alat
 - `description`: Simulasi pengajuan, peminjaman, pengembalian, dan penyelesaian alat laboratorium.
-- `instructions`: Buat status terbatas: Tersedia, Dipinjam, MenungguPemeriksaan, dan Selesai. Setiap tombol hanya boleh memicu transisi yang sah. Tampilkan status dan alasan ketika aksi ditolak.
+- `instructions`: Buat status terbatas: Tersedia, Dipinjam, dan MenungguPemeriksaan. Setiap tombol hanya boleh memicu transisi yang sah. Tampilkan status dan alasan ketika aksi ditolak.
 - `referenceUrl`: https://appinventor.mit.edu/explore/ai2/support/blocks/procedures.html
 
 ### 12 Learning Nodes
