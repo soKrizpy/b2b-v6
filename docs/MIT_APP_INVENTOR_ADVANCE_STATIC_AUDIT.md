@@ -63,7 +63,7 @@ Corrections/constraints applied:
 1. Procedures are taught within each Screen's context; the curriculum does not claim a shared code-module system across Screens.
 2. BluetoothClient is explicitly Bluetooth Classic SPP. BLE is not presented as built-in functionality. Android 12+ connect/scan permission handling is included.
 3. CloudDB synchronization uses fictional training data and append-only change records. Conflicts retain both versions and require a visible choice; no real student data or Bits2Bytes backend is involved.
-4. DataFile was considered but not used for the main JSON import path because its documentation describes asynchronous parsing but lists no completion event. Topic 8 instead uses File.ReadFrom → File.GotText → Web.JsonTextDecodeWithDictionaries, whose event flow is explicit.
+4. DataFile was considered but not used for the main JSON import path because its documentation describes asynchronous parsing but lists no completion event. Topic 8 instead uses File.ReadFrom → File.GotText → Web.JsonTextDecodeWithDictionaries, whose event flow is explicit. JSON export uses the current Web.JsonObjectEncode method; File.AfterFileSaved confirms completion, while Screen.ErrorOccurred provides an error path.
 5. FilePicker.Selection may be a content URI; lessons do not assume it is a filesystem path.
 6. Camera.AfterPicture provides a file path; media metadata and media access are treated separately.
 7. AccelerometerSensor, OrientationSensor, Bluetooth, and LocationSensor availability/behavior vary by device. Device-specific tests are mandatory.
