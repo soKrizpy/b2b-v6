@@ -629,3 +629,11 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - AI2 Companion and Android device execution are validated progressively during supervised student learning. All 16 projects do not need completed device tests before a pilot can begin. Untested cases must remain explicitly untested, and device-dependent activities require compatible devices, permissions, safety/privacy guidance, and a documented fallback.
 - APK build/install/execution is a separate project milestone and must be recorded independently from AI2 Companion results.
 - This staged curriculum-validation approach does not waive Bits2Bytes integration, CI/Playwright, runtime data authorization, activation/publication, enrollment/assignment, or student-release gates. See [Advance Integration Readiness](docs/MIT_APP_INVENTOR_ADVANCE_INTEGRATION_READINESS.md) and [Runtime Test Matrix](docs/MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md).
+
+
+### Python Beginner / Intermediate / Advance — persiapan editorial
+
+- Pemilik menginstruksikan persiapan tiga kurikulum Python yang terpisah pada 2026-12-26. Tahap pertama adalah audit standar Bits2Bytes; belum ada topik Python yang diauthor.
+- Pekerjaan ini khusus kurikulum dan materi: tidak membangun atau mengubah editor, IDE, terminal produk, interpreter/runtime aplikasi, sandbox, code execution, integrasi, database, aktivasi, atau deployment.
+- Ketiga kurikulum akan memakai pola 16 topik, 12 learning nodes/topik, Project Brief empat field, proyek utama, bonus opsional, Cek Pemahaman A/B, Refleksi setelah Cek, 5 Formal Quiz/topik, dan Final Boss 20 soal.
+- Lihat [Audit Standar Kurikulum Python](docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md). Status saat ini: **Tahap 1 selesai; authoring belum dimulai**. Tidak ada module ID/runtime records atau akses siswa yang dibuat.
