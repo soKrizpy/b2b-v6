@@ -151,3 +151,17 @@ Pengujian ini hanya menjalankan contoh kurikulum pada interpreter Python terpisa
 **Authoring Python Beginner: 16/16 topik selesai.** Struktur inti, 80 Formal Quiz, dan Final Boss 20 soal telah memenuhi jumlah serta distribusi kunci yang ditetapkan. Seluruh 119 listing Python dari lima batch sudah dieksekusi/ditangani sesuai perilaku yang diharapkan pada Python 3.13.5. Runtime execution PASS; 69/69 output eksplisit telah direkonsiliasi dan 15 listing Final Boss cocok dengan kunci jawaban. Review editorial mendalam masih terbuka.
 
 Intermediate belum dimulai; sesuai urutan kerja, mulai Intermediate setelah audit Beginner dituntaskan dan temuan yang relevan diselesaikan.
+
+
+## 9. Review editorial lanjutan — Topik 09–16
+
+Review lanjutan memeriksa urutan konsep, keterbacaan untuk kelas 4–6 SD, instruksi praktik, dan konsistensi kode/output pada Topik 09–16. Tidak ditemukan ketidaksesuaian sintaks atau output yang mengharuskan koreksi runtime pada bagian yang ditinjau. Beberapa sintaks diperkenalkan sebagai pratinjau tanpa penjelasan eksplisit yang cukup:
+
+- Topik 09 memakai operator penugasan ringkas `+=` dan `-=`; pembaca pemula akan terbantu jika dijelaskan bahwa keduanya adalah bentuk singkat dari penambahan/pengurangan lalu penyimpanan kembali.
+- Topik 10 menampilkan `range(5, 2, -1)`; arti langkah negatif sebagai hitung mundur perlu dijelaskan saat contoh itu diperkenalkan.
+- Topik 14 menyebut nilai `None` pada troubleshooting tanpa pengantar makna sederhana bahwa fungsi tanpa nilai hasil eksplisit mengembalikan penanda “tidak ada nilai”.
+- Topik 16 memakai escape sequence `\\n` untuk memulai baris baru dan memakai list yang didefinisikan di luar fungsi; kedua perilaku tersebut layak diberi penjelasan singkat saat pertama muncul.
+
+Temuan di atas bersifat pedagogis/minor, bukan bukti bahwa kode salah. Sesuai arahan pemilik, **materi Topik 09–16 yang sudah ada tidak diubah secara retroaktif**. Prinsip pratinjau dengan penjelasan singkat diterapkan pada materi Python yang ditulis berikutnya; lihat entri keputusan di `docs/DECISION_LOG.md`.
+
+Review editorial keseluruhan Python Beginner masih berlangsung untuk memastikan semua 16 topik, proyek, latihan, dan asesmen konsisten serta ramah bagi sasaran kelas 4–6 SD.
