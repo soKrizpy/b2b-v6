@@ -256,7 +256,7 @@ Siswa mendefinisikan dan memanggil fungsi, mengirim nilai melalui parameter, men
 ## 12 learning nodes
 
 ### 1. Misi Proyek
-Buat **Kotak Peralatan Fungsi**. Program memiliki beberapa fungsi kecil untuk menyapa pemain, menghitung total poin, dan memberi label hasil.
+Buat **Kotak Peralatan Fungsi**. Program memiliki fungsi untuk menghitung total poin dan fungsi lain untuk menampilkan nama pemain beserta hasilnya.
 
 ### 2. Kenali Konsep
 Fungsi adalah bagian program yang diberi nama dan dapat dipanggil saat dibutuhkan. Fungsi membantu kita menghindari penulisan instruksi yang sama berkali-kali. Kita dapat mengirim informasi ke fungsi dan menerima hasilnya kembali.
