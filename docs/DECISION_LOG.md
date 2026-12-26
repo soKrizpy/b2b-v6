@@ -1259,3 +1259,14 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Scratch Beginner module 29 remains the pedagogical and Bits2Bytes Lesson Engine reference. Reuse its learning structure and quality standards, not Scratch-specific subject matter or project content.
 - This is a roadmap/documentation decision only. It creates no database records, IDs, enrollments, assignments, student progress, or runtime modules.
 - Full rules: docs/CURRICULUM_MASTER_RULES.md.
+
+
+## 2026-12-26 — Penegasan tanggung jawab utama ChatGPT/GAS
+
+- Pemilik menegaskan kembali bahwa ChatGPT/GAS mengambil alih tanggung jawab utama **KURIKULUM + UI/UX Bits2Bytes**. ChatGPT/GAS memimpin perencanaan, riset, authoring, audit, revisi, dokumentasi, dan pemeliharaan kurikulum; serta audit, desain, dan implementasi UI/UX/frontend presentational yang diizinkan.
+- ChatGPT/GAS juga bertanggung jawab atas integrasi internal kurikulum pada aplikasi Bits2Bytes dalam ruang lingkup yang sudah disetujui: application-level read/query paths, content-contract mapping, Admin presentation, dan wiring ke Lesson Engine serta alur asesmen/refleksi yang ada.
+- Peran ini adalah tanggung jawab pelaksana utama, bukan sekadar review atau pemberian rekomendasi. Pernyataan lama yang membatasi GAS hanya pada UI/UX atau menyerahkan kepemilikan kurikulum sepenuhnya kepada agent lain dinyatakan superseded.
+- Agent pengembang utama tetap memegang backend di luar integrasi konten yang disetujui, database/Supabase dan mutasi, Auth/authorization/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, dan integrasi lintas-layer sensitif.
+- Batas database, backend keamanan, Auth/MPIN, secrets, dan infrastruktur tidak berubah. Tidak ada izin baru untuk mutasi data, perubahan schema, MPIN, merge, deployment, atau Production.
+- Implementasi dilakukan pada branch `preview`; merge ke `main` atau deployment memerlukan persetujuan eksplisit terpisah.
+- README, AGENTS.md, AI Agent Responsibilities, dan AI Handoff harus dibaca sebagai satu rangkaian aturan; jika ada catatan historis yang bertentangan, keputusan pemilik 2026-12-25/26 dan aturan MPIN owner-only yang lebih ketat menjadi acuan.
