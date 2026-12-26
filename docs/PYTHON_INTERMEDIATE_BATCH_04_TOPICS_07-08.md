@@ -210,17 +210,17 @@ def luas(panjang, lebar=4):
 print(luas(5))
 ```
 - A. 9
-- B. 5
-- C. 20
+- B. 20
+- C. 5
 - D. 4
-**Kunci C.** Argumen lebar tidak diberikan sehingga nilai default 4 digunakan; 5 dikali 4 menghasilkan 20.
+**Kunci B.** Argumen lebar tidak diberikan sehingga nilai default 4 digunakan; 5 dikali 4 menghasilkan 20.
 
 **3. Apa perbedaan utama print() dan return dalam fungsi?**
 - A. Keduanya selalu mengembalikan angka
 - B. print() membuat parameter baru
-- C. return hanya dapat digunakan di luar fungsi
-- D. return mengirim nilai kembali, sedangkan print() menampilkan
-**Kunci D.** print() menampilkan informasi; return memberikan nilai kepada pemanggil.
+- C. return mengirim nilai kembali, sedangkan print() menampilkan
+- D. return hanya dapat digunakan di luar fungsi
+**Kunci C.** print() menampilkan informasi; return memberikan nilai kepada pemanggil.
 
 **4. Bagaimana cara mengirim argumen dengan menyebut nama parameternya?**
 - A. Menggunakan indeks list
@@ -478,10 +478,10 @@ from math import ceil
 print(ceil(2.1))
 ```
 - A: 2.1
-- B: 3
-- C: 2
+- B: 2
+- C: 3
 - D: 1
-**Kunci: B.** ceil() membulatkan ke bilangan bulat ke atas, sehingga 2.1 menjadi 3.
+**Kunci: C.** ceil() membulatkan ke bilangan bulat ke atas, sehingga 2.1 menjadi 3.
 
 **3. Mengapa nama file proyek sebaiknya tidak memakai nama seperti random.py?**
 - A: Karena semua file harus bernama main.py
@@ -491,11 +491,11 @@ print(ceil(2.1))
 **Kunci: D.** Nama file yang sama dapat membuat Python mengimpor file proyek, bukan modul standard library yang dimaksud.
 
 **4. Kapan blok if __name__ == "__main__": dijalankan?**
-- A: Setiap kali file diimpor
+- A: Ketika file dijalankan langsung sebagai program utama
 - B: Hanya ketika file dihapus
 - C: Saat komputer dinyalakan
-- D: Ketika file dijalankan langsung sebagai program utama
-**Kunci: D.** Saat file dijalankan langsung, __name__ bernilai __main__.
+- D: Setiap kali file diimpor
+**Kunci: A.** Saat file dijalankan langsung, __name__ bernilai __main__.
 
 **5. Apa yang perlu diperiksa ketika Python memberi ModuleNotFoundError untuk modul buatan sendiri?**
 - A: Warna layar terminal
