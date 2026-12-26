@@ -96,7 +96,7 @@ Python tetap bahasa pemrograman berbasis teks, bukan Scratch blocks.
 
 ## 8. Standar asesmen dan QA
 
-- Formal Quiz 80 soal: kunci A/B/C/D masing-masing tepat 20.
+- Formal Quiz 80 soal: kunci A/B/C/D masing-masing tepat 20. Gunakan rotasi posisi kunci per topik agar seimbang: Topik 1 A-B-C-D-A; Topik 2 B-C-D-A-B; Topik 3 C-D-A-B-C; Topik 4 D-A-B-C-D; ulangi pola setiap empat topik.
 - Final Boss 20 soal: kunci A/B/C/D masing-masing tepat 5.
 - Jawaban benar tidak boleh konsisten menjadi opsi terpanjang atau memiliki petunjuk gaya.
 - Distraktor harus masuk akal tetapi tidak ambigu atau menjadi jawaban benar kedua.
