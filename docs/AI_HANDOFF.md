@@ -1070,3 +1070,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Runtime Python 3.13.5: empat skenario proyek JSON dan tujuh skenario proyek CSV lulus. Batas pengujian: proyek utama pada skenario terpilih; seluruh snippet latihan/bonus dan semua jalur belum diuji.
 - Batch 06 masih draft. Lanjutkan Batch 07 Topik 13–14 (OOP dasar: class/object, method, komposisi) setelah mempertahankan batas QA yang jelas.
 - Scope tetap kurikulum/materi/dokumentasi. Jangan menyentuh editor/runtime aplikasi, integrasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge. Python Advance menunggu Intermediate final.
+
+
+### Python Intermediate — Batch 07 Topik 13–14 (2026-12-26)
+
+- File: `docs/PYTHON_INTERMEDIATE_BATCH_07_TOPICS_13-14.md`.
+- Topik 13 OOP Dasar: Class dan Object; Topik 14 Method dan Hubungan Antarobjek.
+- Progress authoring Intermediate: 14/16 topik (87,5%). Struktur: 24 nodes; 2 Project Brief empat field; 2 proyek utama; 2 Bonus Mission; 2 Cek A/B; 2 Refleksi; 10 Formal Quiz.
+- Kunci Formal Quiz: Topik 13 C-D-A-B-C; Topik 14 D-A-B-C-D.
+- Runtime Python 3.13.5: dua proyek utama dijalankan. Topik 13 validasi object dan attribute; Topik 14 komposisi object, validasi tipe, energi, dan daftar anggota diuji. Pengujian terbatas pada kasus yang tercatat.
+- Batch 07 masih draft. Lanjutkan Batch 08 Topik 15–16 sesuai blueprint; jangan menutup Intermediate sebelum audit akhir dan Final Boss.
+- Scope tetap kurikulum/materi/dokumentasi. Jangan menyentuh editor/runtime aplikasi, integrasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge. Python Advance menunggu Intermediate final.
