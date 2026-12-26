@@ -437,10 +437,10 @@ Tambahkan jumlah pertemuan (integer) dan apakah klub memiliki ruang latihan (Boo
 ## Formal Quiz — 5 soal
 **1. Tipe data untuk menyimpan teks adalah...**
 - A. int
-- B. str
+- B. bool
 - C. float
-- D. bool
-**Kunci B.** str digunakan untuk teks; tipe lain digunakan untuk bilangan bulat, desimal, dan Boolean.
+- D. str
+**Kunci D.** str digunakan untuk teks; tipe lain digunakan untuk bilangan bulat, desimal, dan Boolean.
 
 **2. Manakah contoh bilangan bulat?**
 - A. "7"
