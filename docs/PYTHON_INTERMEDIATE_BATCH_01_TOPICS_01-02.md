@@ -304,7 +304,7 @@ split() menghasilkan list, sedangkan join() bekerja pada string pemisah untuk me
 ### 5. Rancang Solusi
 Rencanakan kartu acara:
 1. Terima judul dan tema.
-2. Rapikan spasi ganda pada judul dengan replace().
+2. Rapikan spasi berlebih pada judul dengan split() dan join().
 3. Pisahkan tema menjadi kata dengan split().
 4. Ubah tema menjadi huruf kecil dan gabungkan dengan tanda hubung memakai join().
 5. Tampilkan kartu menggunakan f-string.
@@ -346,7 +346,7 @@ Ubah tema menjadi tiga kata lain. Pastikan pemisah tag tetap berupa tanda hubung
 ### 8. Praktik 3 — Ganti teks dan periksa awalan/akhiran
 ~~~python
 judul = "Klub  Robot Mini"
-judul = judul.replace("  ", " ")
+judul = " ".join(judul.split())
 tema = "sains kreatif"
 
 print(judul)
@@ -368,7 +368,7 @@ replace() menghasilkan string baru dengan bagian yang diganti. startswith() dan 
 judul = input("Judul acara rekaan: ").strip()
 tema = input("Tema acara: ").strip()
 
-judul = judul.replace("  ", " ")
+judul = " ".join(judul.split())
 tag = "-".join(tema.lower().split())
 
 print("\n=== KARTU ACARA ===")
@@ -381,7 +381,7 @@ if judul.startswith("Klub"):
 else:
     print("Kategori: Acara umum")
 
-if tema.endswith("sains"):
+if tema.lower().endswith("sains"):
     print("Catatan: Tema berakhir dengan kata sains.")
 ~~~
 
@@ -394,6 +394,7 @@ Judul: Klub Robot Mini
 Tema: Robot dan Sains
 Tag: #robot-dan-sains
 Kategori: Acara klub
+Catatan: Tema berakhir dengan kata sains.
 ~~~
 
 ### 10. Uji Program
@@ -425,7 +426,7 @@ Jelaskan perbedaan tugas split() dan join().
 ## Project Brief
 - **title:** Pembuat Kartu Acara
 - **description:** Program teks yang merapikan judul acara rekaan, mengolah tema menjadi tag, dan menampilkan kartu acara dinamis.
-- **instructions:** Terima judul dan tema rekaan. Rapikan teks dengan replace(), pisahkan tema dengan split(), gabungkan kata menjadi tag dengan join(), dan tampilkan nilai menggunakan f-string. Gunakan startswith() atau endswith() untuk menampilkan kategori tambahan.
+- **instructions:** Terima judul dan tema rekaan. Rapikan spasi judul dengan split() dan join(), pisahkan tema dengan split(), gabungkan kata menjadi tag dengan join(), dan tampilkan nilai menggunakan f-string. Gunakan startswith() atau endswith() untuk menampilkan kategori tambahan.
 - **referenceUrl:** ""
 
 ## Proyek utama — Pembuat Kartu Acara
@@ -434,7 +435,7 @@ Kode lengkap:
 judul = input("Judul acara rekaan: ").strip()
 tema = input("Tema acara: ").strip()
 
-judul = judul.replace("  ", " ")
+judul = " ".join(judul.split())
 tag = "-".join(tema.lower().split())
 
 print("\n=== KARTU ACARA ===")
@@ -447,7 +448,7 @@ if judul.startswith("Klub"):
 else:
     print("Kategori: Acara umum")
 
-if tema.endswith("sains"):
+if tema.lower().endswith("sains"):
     print("Catatan: Tema berakhir dengan kata sains.")
 ~~~
 
@@ -460,10 +461,11 @@ Judul: Klub Robot Mini
 Tema: Robot dan Sains
 Tag: #robot-dan-sains
 Kategori: Acara klub
+Catatan: Tema berakhir dengan kata sains.
 ~~~
 
 **Skenario uji:** judul berawalan Klub; judul biasa; tema berakhiran sains; tema lain; input kosong.
-**Kriteria keberhasilan:** f-string menampilkan nilai aktual, tag tersusun dengan pemisah yang tepat, judul dirapikan, dan kategori mengikuti hasil pemeriksaan string.
+**Kriteria keberhasilan:** f-string menampilkan nilai aktual, tag tersusun dengan pemisah yang tepat, judul dirapikan, dan kategori serta catatan mengikuti hasil pemeriksaan string.
 **Troubleshooting:** periksa awalan f, kurung kurawal, urutan split/join, kapitalisasi pada startswith/endswith, dan penugasan ulang hasil replace.
 
 ## Bonus Mission (opsional)
