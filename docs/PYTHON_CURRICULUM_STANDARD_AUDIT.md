@@ -189,3 +189,15 @@ Atas keputusan pemilik pada 2026-12-26, materi Python yang ditulis berikutnya bo
 Python Beginner dinyatakan **FINAL untuk kurikulum dan dokumentasi** setelah audit manual 80 Formal Quiz, 20 Final Boss, Capstone Topik 16, konsistensi lintas dokumen, struktur 16 topik/192 nodes, distribusi kunci, dan bukti runtime Python 3.13.5 ditutup. Tidak ada kunci salah atau jawaban benar kedua yang memerlukan perubahan substansi. Satu redaksi Topik 09 Formal Quiz Q3 diperjelas agar asumsi jumlah pemanggilan print pada setiap iterasi tertulis eksplisit.
 
 Tahap kurikulum berikutnya adalah Python Intermediate untuk kelas 7–9 SMP. Python Advance (SMA) menunggu Intermediate selesai. Batas kerja tetap kurikulum, materi, dan dokumentasi; bukan editor/runtime aplikasi, integrasi, database, aktivasi, publikasi, atau pelepasan akses siswa.
+
+
+## 13. Python Intermediate — blueprint and initial authoring (2026-12-26)
+
+Python Beginner has been closed as FINAL for curriculum and documentation. The next approved sequence is Python Intermediate for SMP grades 7–9, followed later by Python Advance for SMA.
+
+- Blueprint: `docs/PYTHON_INTERMEDIATE_16_TOPIC_BLUEPRINT.md` (16 topics).
+- Initial draft: `docs/PYTHON_INTERMEDIATE_BATCH_01_TOPICS_01-02.md` (2/16 topics).
+- Scope: Python 3.12+, standard library only, text-based code examples, no Bits2Bytes editor/runtime or application integration.
+- Planned progression includes tuples, sets, dictionaries, nested structures, advanced functions, modules, exceptions, text files, JSON, CSV, OOP basics, testing, and an integrated local-data capstone.
+- Intermediate remains in draft authoring. Editorial, structural, technical, and runtime audits are pending; do not mark the new batch final or runtime-tested until evidence is recorded.
+- No module/topic IDs, database records, activation, publication, enrollment, assignment, student release, deployment, or merge.
