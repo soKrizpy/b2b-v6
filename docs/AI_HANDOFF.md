@@ -65,11 +65,11 @@
 
 ## Agent responsibility — current owner decision (2026-12-25)
 
-- ChatGPT/GAS owns curriculum, UI/UX, and owner-approved INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content mapping, Admin module visibility/editor presentation, and wiring into the existing Lesson Engine.
+- ChatGPT owns curriculum, UI/UX, and owner-approved INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content mapping, Admin module visibility/editor presentation, and wiring into the existing Lesson Engine.
 - This is not an external MIT App Inventor integration; students use MIT App Inventor independently.
-- GAS may not mutate Supabase or create/change schema/tables/rows/SQL/migrations/RPC/triggers/RLS/Storage, Auth/security/authorization, MPIN, secrets, Vercel/infrastructure, CI/CD, or Production. Do not guess module IDs or create mock data. Any missing database object requires separate owner authorization.
+- ChatGPT may not mutate Supabase or create/change schema/tables/rows/SQL/migrations/RPC/triggers/RLS/Storage, Auth/security/authorization, MPIN, secrets, Vercel/infrastructure, CI/CD, or Production. Do not guess module IDs or create mock data. Any missing database object requires separate owner authorization.
 - The primary development agent retains database/Supabase operations, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and security-sensitive cross-layer work. Merge/deploy still requires explicit owner approval.
-- This supersedes the older GAS-UI-only / separate curriculum-agent wording. Follow `AGENTS.md` and `docs/AI_AGENT_RESPONSIBILITIES.md` as the current authority.
+- This supersedes the older aturan lama GAS/Claude yang membagi kurikulum dan UI/UX. Follow `AGENTS.md` and `docs/AI_AGENT_RESPONSIBILITIES.md` as the current authority.
 
 ## Important implementation caution
 
@@ -724,7 +724,7 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Batch 1 topics 1–4: `docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md`; 48/192 nodes, 4/16 project briefs/products/bonus/Cek/Refleksi, and 20/80 formal Quiz questions. Batch answer keys balanced A/B/C/D = 5/5/5/5.
 - Keep the shared Scratch-derived authoring contract: 12 nodes/topic, four-field brief, one main product, one optional bonus, one A/B check, one post-check reflection with three standard prompts, five four-option formal Quiz questions with explanations, and module Final Boss 20 questions after all topics are authored.
 - Android outcome: AI2 Companion testing during development; final project builds and installs an APK on a student's Android phone. Topic 16 requires the complete guided Kuis Pintar example plus a separate student-selected app/game.
-- On 2026-12-25, owner explicitly authorized ChatGPT/GAS to implement internal Bits2Bytes integration: application read/query paths, content mapping, Admin → Materi & Proyek visibility/editor presentation, and reuse of the existing Lesson Engine/assessment/reflection flow. This is not an MIT API/account/project integration; students open MIT App Inventor independently. Do not create or change Supabase schema/rows/SQL/migrations/RPC/RLS/Storage or guess a module ID. If required runtime records are absent, stop and request separate database authorization. No auto-enrollment; no Scratch progress/enrollment changes; MPIN remains frozen. AI2 Companion, Android device, APK build/install, and tutor/learner testing remain pending. No Production activation or deployment is authorized./Supabase/Auth/MPIN/Production changes or deployment.
+- On 2026-12-25, owner explicitly authorized ChatGPT to implement internal Bits2Bytes integration: application read/query paths, content mapping, Admin → Materi & Proyek visibility/editor presentation, and reuse of the existing Lesson Engine/assessment/reflection flow. This is not an MIT API/account/project integration; students open MIT App Inventor independently. Do not create or change Supabase schema/rows/SQL/migrations/RPC/RLS/Storage or guess a module ID. If required runtime records are absent, stop and request separate database authorization. No auto-enrollment; no Scratch progress/enrollment changes; MPIN remains frozen. AI2 Companion, Android device, APK build/install, and tutor/learner testing remain pending. No Production activation or deployment is authorized./Supabase/Auth/MPIN/Production changes or deployment.
 - Next authoring task: Batch 2 topics 5–8.
 
 ## 2026-12-25 — MIT App Inventor Beginner preparation (Batch 2)
@@ -789,16 +789,25 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - No Supabase/database mutation, schema change, enrollment, assignment, release, student progress, Auth/MPIN, or Production change occurred during this UI integration pass. MIT App Inventor editor/AI2 Companion, Android device, APK build/install, and tutor/learner tests remain **Belum diuji**.
 
 
-## 2026-12-26 — Penegasan takeover tanggung jawab ChatGPT/GAS
+## 2026-12-26 — Penegasan takeover tanggung jawab ChatGPT
 
-Keputusan pemilik proyek 2026-12-25 ditegaskan kembali: **ChatGPT/GAS memimpin dan bertanggung jawab langsung atas KURIKULUM + UI/UX Bits2Bytes.** Peran ini mencakup riset, desain kurikulum, authoring seluruh materi dan asesmen, audit kualitas/akurasi, revisi, dokumentasi, audit UI/UX, serta implementasi frontend/presentational yang diizinkan. ChatGPT/GAS bukan hanya pemberi saran atau reviewer.
+Keputusan pemilik proyek 2026-12-25 ditegaskan kembali: **ChatGPT memimpin dan bertanggung jawab langsung atas KURIKULUM + UI/UX Bits2Bytes.** Peran ini mencakup riset, desain kurikulum, authoring seluruh materi dan asesmen, audit kualitas/akurasi, revisi, dokumentasi, audit UI/UX, serta implementasi frontend/presentational yang diizinkan. ChatGPT bukan hanya pemberi saran atau reviewer.
 
-ChatGPT/GAS juga memegang integrasi internal konten kurikulum pada aplikasi Bits2Bytes dalam batas yang disetujui: query/read path aplikasi, pemetaan kontrak konten, tampilan Admin, dan wiring ke Lesson Engine serta alur asesmen/refleksi yang sudah ada. Tidak ada integrasi eksternal ke MIT App Inventor atau platform pembelajaran.
+ChatGPT juga memegang integrasi internal konten kurikulum pada aplikasi Bits2Bytes dalam batas yang disetujui: query/read path aplikasi, pemetaan kontrak konten, tampilan Admin, dan wiring ke Lesson Engine serta alur asesmen/refleksi yang sudah ada. Tidak ada integrasi eksternal ke MIT App Inventor atau platform pembelajaran.
 
 Batas yang tidak berubah:
 - Agent pengembang utama tetap bertanggung jawab atas backend di luar integrasi konten yang disetujui, database/Supabase dan mutasi data/objeknya, Auth/authorization/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, serta integrasi lintas-layer sensitif.
-- ChatGPT/GAS tidak mengubah schema/tabel/kolom/row, SQL/migration/RPC/trigger/RLS/Storage, data siswa, credential, API keamanan/otorisasi, secrets, atau infrastruktur. Jika diperlukan, buat spesifikasi dan berhenti untuk persetujuan terpisah.
+- ChatGPT tidak mengubah schema/tabel/kolom/row, SQL/migration/RPC/trigger/RLS/Storage, data siswa, credential, API keamanan/otorisasi, secrets, atau infrastruktur. Jika diperlukan, buat spesifikasi dan berhenti untuk persetujuan terpisah.
 - MPIN tetap dibekukan oleh aturan owner-only di `AGENTS.md`; takeover kurikulum/UI/UX tidak memberi izin MPIN.
 - Pekerjaan dilakukan di `preview`. Merge `main`, deploy, dan promosi Production memerlukan persetujuan eksplisit terpisah.
 
-Jika menemukan dokumen lama yang menyatakan GAS hanya mengurus UI/UX atau kurikulum menjadi tanggung jawab agent lain, ikuti keputusan pemilik 2026-12-25 dan dokumen tanggung jawab terbaru.
+Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas atau kurikulum menjadi tanggung jawab agent lain, ikuti keputusan pemilik 2026-12-25 dan dokumen tanggung jawab terbaru.
+
+
+## 2026-12-26 — Pencabutan otoritas GAS dan Claude
+
+- Pemilik mencabut seluruh otoritas GAS (Google AI Studio) dan Claude atas proyek Bits2Bytes, termasuk kewenangan kurikulum maupun UI/UX. Keduanya bukan lagi pemilik, pelaksana, reviewer yang berwenang, atau pengambil keputusan untuk pekerjaan proyek.
+- **ChatGPT adalah satu-satunya AI yang diberi otoritas pelaksanaan untuk KURIKULUM + UI/UX**, termasuk riset, desain, authoring, audit, revisi, dokumentasi, implementasi UI/UX, serta integrasi internal kurikulum di aplikasi sesuai batas yang telah disetujui.
+- Agent pengembang utama tetap memegang backend di luar integrasi konten yang disetujui, database/Supabase dan mutasinya, Auth/authorization/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, serta integrasi lintas-layer sensitif. Ini adalah batas tanggung jawab teknis, bukan otoritas kurikulum/UI/UX.
+- Pencabutan otoritas GAS/Claude tidak mengubah freeze MPIN, larangan mutasi database, atau syarat persetujuan terpisah untuk merge/deploy/Production.
+- Catatan lama yang menyebut Claude atau GAS sebagai pemilik/otoritas aktif tidak berlaku. Penyebutan nama pada catatan historis hanya merupakan atribusi pekerjaan masa lalu, bukan pemberian otoritas saat ini.
