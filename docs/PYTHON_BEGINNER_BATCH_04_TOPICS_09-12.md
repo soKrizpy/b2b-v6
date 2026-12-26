@@ -1,6 +1,6 @@
 # Python Beginner — Materi Lengkap, Batch 04 (Topik 09–12)
 
-**Status:** Authoring selesai; audit struktural lulus; audit runtime menyeluruh masih berlangsung.
+**Status:** Authoring selesai; audit struktural lulus; seluruh listing Python telah dieksekusi pada Python 3.13.5.
 **Sasaran:** Kelas 4–6 SD. **Baseline:** Python 3.12+, standard library saja.
 
 ---
