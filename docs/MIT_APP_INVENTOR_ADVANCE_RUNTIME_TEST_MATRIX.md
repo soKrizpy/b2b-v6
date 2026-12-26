@@ -1,7 +1,9 @@
 # MIT App Inventor Advance — Runtime Test Matrix
 
 **Status seluruh kasus:** Belum diuji.  
-**Tujuan:** Menjadi daftar uji wajib sebelum modul diintegrasikan dan diaktifkan. Jangan mengubah status menjadi PASS tanpa bukti aktual.
+**Tujuan:** Memisahkan gerbang kesiapan rilis kurikulum dari validasi runtime yang dilanjutkan bersama siswa. Jangan mengubah status menjadi PASS tanpa bukti aktual.
+
+**Prinsip pelaksanaan:** Pengujian AI2 Companion dan perangkat Android dapat dilakukan bertahap selama pilot/pembelajaran siswa; seluruh 16 proyek tidak harus selesai diuji pada perangkat sebelum kurikulum boleh memulai pilot. Namun, audit editorial, audit struktur/payload, dan pemeriksaan teknis statis wajib selesai sebelum rilis. Fitur berisiko/perangkat-spesifik wajib diberi label kebutuhan perangkat dan diuji pada perangkat yang mendukungnya sebelum aktivitas terkait digunakan.
 
 ## Data lingkungan yang wajib dicatat
 
@@ -61,3 +63,30 @@
 4. Hasil Companion dan APK dicatat terpisah.
 5. Seluruh data uji adalah data fiktif; tidak menggunakan data pribadi, lokasi rumah, password, token, atau kredensial.
 6. Aktivasi/publication hanya dilakukan setelah laporan pengujian ditinjau dan pemilik memberi persetujuan eksplisit.
+
+
+## D. Gerbang rilis vs validasi runtime selama pilot
+
+### D1. Wajib sebelum rilis kurikulum/pilot
+1. 16 topik, 192 learning nodes, seluruh Project Brief, Bonus Mission, Cek Pemahaman, Reflection, Formal Quiz, dan Final Boss lulus audit struktur serta konsistensi payload.
+2. Seluruh Block Recipes dan asumsi komponen telah melewati audit teknis statis; tidak ada kesalahan teknis yang diketahui dan belum dikoreksi.
+3. Instruksi praktik menyebutkan kebutuhan komponen, izin, koneksi, perangkat, fallback, dan batasan fitur secara jujur.
+4. Tidak ada blocker editorial atau teknis kritis/high yang belum ditangani.
+5. Gerbang integrasi Bits2Bytes, akses siswa, CI, dan Playwright tetap mengikuti otorisasi serta kebijakan pengujian proyek yang terpisah.
+
+### D2. Berjalan bersama siswa setelah pilot dimulai
+- Siswa membuka proyek melalui MIT App Inventor Editor dan menguji perubahan melalui AI2 Companion pada perangkat Android yang tersedia.
+- Tutor mencatat hasil aktual per kasus: PASS, FAIL, BLOCKED, atau NOT APPLICABLE; sertakan versi editor/Companion, model perangkat, Android/API, langkah, hasil, dan bukti.
+- Kasus sensor, lokasi, kamera/media/file, Bluetooth, izin Android, dan CloudDB diuji pada perangkat/kondisi yang benar-benar mendukungnya. Jangan menyatakan kompatibilitas universal.
+- Temuan yang menghalangi tujuan belajar atau berisiko merusak data/privasi harus menghentikan aktivitas terkait sampai ada perbaikan atau fallback yang aman.
+- Hasil uji siswa menjadi masukan revisi materi dan Block Recipes; jangan menandai kasus yang belum dijalankan sebagai PASS.
+
+### D3. APK sebagai tahap terpisah
+- Build, instalasi, dan eksekusi APK dilakukan saat proyek/topik memang mencapai tahap distribusi APK, bukan sebagai prasyarat untuk setiap topik.
+- Catat hasil APK terpisah dari AI2 Companion karena perilaku izin, penyimpanan, lifecycle, dan versi aplikasi dapat berbeda.
+- Companion PASS tidak otomatis berarti APK PASS, begitu pula sebaliknya.
+
+### D4. Interpretasi status
+- **Release-ready (kurikulum):** audit editorial/struktur/teknis statis dan kesiapan instruksi telah lulus; runtime siswa tetap berstatus belum diuji sampai ada bukti.
+- **Runtime-validated:** hanya kasus yang benar-benar dijalankan pada lingkungan yang tercatat boleh diberi PASS.
+- **Pilot-ready bukan berarti production/activation-ready:** integrasi Bits2Bytes, data runtime, publikasi, enrollment, assignment, student release, CI, dan Playwright tetap mengikuti gerbang dan otorisasi masing-masing.
