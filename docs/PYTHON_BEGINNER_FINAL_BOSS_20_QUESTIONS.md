@@ -279,7 +279,7 @@ print(hasil)
 
 - A. 5
 - B. 2
-- C. 10 sebagai teks yang diketik pengguna
+- C. 25
 - D. 10
 
 **Kunci: D.** Fungsi mengembalikan hasil 5 × 2, yaitu 10. Nilai itu disimpan di `hasil`, lalu ditampilkan.
