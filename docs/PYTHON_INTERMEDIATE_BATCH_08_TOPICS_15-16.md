@@ -557,7 +557,7 @@ class Perpustakaan:
 
 
 def tampilkan_katalog(rak):
-    print("\\n=== Katalog Perpustakaan ===")
+    print("\n=== Katalog Perpustakaan ===")
     if not rak.buku:
         print("Belum ada buku.")
         return
@@ -574,7 +574,7 @@ from perpustakaan import Buku, Perpustakaan, tampilkan_katalog
 
 def jalankan_menu(rak):
     while True:
-        print("\\n1. Lihat katalog")
+        print("\n1. Lihat katalog")
         print("2. Tambah buku")
         print("3. Pinjam buku")
         print("4. Kembalikan buku")
