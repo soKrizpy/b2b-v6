@@ -1117,7 +1117,7 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Distribusi kunci: Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Seluruh 80 soal Formal Quiz memiliki penjelasan.
 - Pemeriksaan sintaks AST seluruh 128 fenced Python blocks lulus 128/128 pada Python 3.13.5.
 - Skenario runtime terpilih pada semua 16 proyek utama telah dijalankan. Jangan mengklaim seluruh snippet Praktik/Bonus atau semua jalur input sudah runtime-tested.
-- Catatan lama tentang snippet Praktik/Bonus yang belum dijalankan telah superseded: 128/128 blok telah dieksekusi dan 69/69 output eksplisit direkonsiliasi manual (lihat handoff QA terbaru di bagian akhir).
+- Catatan lama tentang snippet Praktik/Bonus yang belum dijalankan telah superseded: 128/128 blok telah dieksekusi. Review manual contoh kode/output dilakukan di seluruh batch, tetapi rekonsiliasi output menyeluruh belum dilakukan.
 - Status tetap **DRAFT, belum FINAL**. Tutup semua gate di docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md sebelum mulai Python Advance.
 - Scope hanya kurikulum/materi/dokumentasi pada preview; jangan menyentuh editor/runtime aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
 
@@ -1143,7 +1143,7 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 
 - Authoring 16/16 topik selesai; audit struktur, editorial, dan semantik PASS untuk 192 learning nodes, 80 Formal Quiz (A/B/C/D = 20/20/20/20), dan Final Boss 20 soal (5/5/5/5).
 - Seluruh 128 fenced Python code blocks dari Batch 01–08 telah dieksekusi pada Python 3.13.5 tanpa exception; snippet kontekstual dijalankan sebagai rangkaian sesuai dependensinya.
-- Seluruh 69 blok Output eksplisit telah direkonsiliasi secara manual: 69/69 sesuai dengan perilaku/hasil aktual. Ini bukan automated character-by-character diff.
+- Contoh kode/output telah ditinjau manual di seluruh batch. Namun, belum ada rekonsiliasi menyeluruh yang menghitung setiap blok Output atau automated character-by-character diff.
 - Skenario runtime terpilih pada seluruh 16 proyek utama, termasuk kasus batas relevan yang tercantum di tabel uji, telah dijalankan. File I/O memakai direktori sementara.
 - **Satu gate utama yang masih BLOCKED:** verifikasi langsung Python 3.12, karena interpreter tersebut tidak tersedia. Python 3.13.5 adalah satu-satunya runtime yang tersedia; jangan klaim kompatibilitas Python 3.12.
 - Status tetap **DRAFT, belum FINAL**. Jangan mulai Python Advance sampai gate Python 3.12 ditutup atau pemilik menyetujui perubahan baseline secara eksplisit.
