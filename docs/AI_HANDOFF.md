@@ -969,3 +969,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Capstone menggunakan list, fungsi, kondisi, while, string, dan input teks. Tidak menggunakan package eksternal atau fitur aplikasi khusus Bits2Bytes.
 - Next: buat Final Boss 20 soal dengan distribusi kunci A/B/C/D masing-masing 5; audit global 80 Formal Quiz agar distribusinya masing-masing 20 dan opsi benar tidak selalu paling panjang; cek semua jawaban/penjelasan; audit node/brief/refleksi/payload; review bahasa usia 4–6 SD, privasi, dan batas kurikulum; jalankan semua code listing deterministik serta sesi input interaktif pada Python 3.12+ dan catat bukti. Jangan klaim runtime PASS sebelum benar-benar dijalankan.
 - Belum ada deploy/merge atau perubahan aplikasi, editor/runtime, integrasi, database, aktivasi/publikasi, enrollment/assignment, atau akses siswa.
+
+
+
+### Python Beginner — authoring and structural audit update (2026-12-26)
+
+- Beginner authoring is complete: 16/16 topics in five batch documents; 192 learning nodes; 16 Project Briefs, main projects, optional Bonus Missions, A/B checks, and reflections; 80 Formal Quiz questions.
+- Final Boss is complete: `docs/PYTHON_BEGINNER_FINAL_BOSS_20_QUESTIONS.md`, 20 questions with explanations and A/B/C/D keys balanced 5 each.
+- Structural audit: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`. All topic/node/brief/project/bonus/check/reflection/quiz counts pass. Formal Quiz keys pass A/B/C/D = 20 each after two B-to-D key-position corrections; Final Boss keys pass 5 each.
+- Runtime code execution has NOT been completed. Do not claim Python runtime PASS. Next: deep editorial review, validate syntax and expected output, then execute all relevant listings and interactive test cases on Python 3.12+ with recorded evidence.
+- Do not start Intermediate until Beginner's remaining audit work is closed.
+- Continue documentation-only on `preview`. No Python editor/IDE/terminal/runtime product, sandbox, application source, integration, database/Supabase, Auth/MPIN, secrets, CI/CD, IDs, activation/publication, enrollment/assignment/student release, deployment, or merge.
