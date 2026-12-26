@@ -1,6 +1,6 @@
 # Python Intermediate — Final Boss (20 Soal)
 
-**Status:** Draft asesmen akhir; menunggu review editorial dan verifikasi silang terhadap seluruh materi Intermediate.
+**Status:** Review editorial dan verifikasi silang lulus; asesmen tetap DRAFT sampai seluruh gate modul Intermediate ditutup.
 **Sasaran:** SMP kelas 7–9.
 **Baseline:** Python 3.12+; standard library saja.
 **Format:** 20 soal pilihan ganda A–D. Data dan nama pada soal bersifat fiktif.
@@ -134,7 +134,7 @@ if __name__ == "__main__":
 - A. Agar fungsi tidak dapat dipanggil.
 - B. Agar file otomatis berubah menjadi package.
 - C. Agar semua import dibatalkan.
-- D. Hanya saat file dijalankan langsung.
+- D. Agar demo hanya berjalan saat file dijalankan langsung.
 
 **Kunci: D.** Kondisi tersebut membedakan file yang dijalankan sebagai program utama dari file yang sedang diimpor sebagai modul.
 
@@ -282,4 +282,4 @@ Dalam aplikasi perpustakaan, buku yang sudah dipinjam tidak boleh dipinjam lagi.
 - Setiap soal memiliki empat opsi.
 - Distribusi kunci sudah disusun seimbang: 5 jawaban benar untuk setiap huruf.
 - Pembahasan menjelaskan alasan jawaban, bukan hanya menyatakan benar/salah.
-- Audit editorial akhir, kesesuaian seluruh soal terhadap materi final, dan pemeriksaan bahwa panjang opsi benar tidak menjadi pola masih terbuka.
+- Review editorial dan verifikasi silang seluruh soal terhadap materi Topik 01–16 telah lulus. Kunci seimbang, penjelasan sesuai, dan panjang opsi benar tidak menjadi pola yang konsisten.
