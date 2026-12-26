@@ -837,3 +837,76 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Handoff backend yang masih terbuka: `src/app/api/tutor/reports/[meetingId]/[studentId]/route.ts` masih menyimpan `module_name: "Scratch Beginner"` secara tetap. Backend owner harus mengambil nama modul dari relasi topik→modul terverifikasi, bukan input klien. ChatGPT tidak mengubah API/backend.
 - Preview UI-only: empty state Tutor Reports digeneralisasi menjadi “modul yang aktif”.
 - Module activation, topic publication, assignment, enrollment, student release, merge, dan Production deployment tetap memerlukan otorisasi spesifik. Verifikasi CI/E2E exact Preview SHA sebelum menyatakan siap.
+
+## Tutor Reports API — scoped owner takeover (2026-12-26)
+
+- Owner explicitly instructed ChatGPT to take responsibility for the narrow Tutor Reports API fix, overriding the general backend ownership boundary only for server-side module metadata resolution and regression tests.
+- `getTutorReportDetail` now returns the verified active module ID/title alongside the verified topic. The operational report-save route uses `detail.module.title` for `session_reports.module_name`; it no longer hardcodes Scratch Beginner or trusts client-supplied module names.
+- Missing module title fails closed before report persistence. Existing same-origin check, Tutor authentication, meeting ownership, attendee membership, active module, and enrollment checks remain unchanged.
+- Regression tests cover the canonical Scratch Beginner module title, MIT App Inventor Intermediate, missing module metadata, and cross-origin rejection.
+- Scope excludes Auth/security redesign, MPIN, database schema/data operations, secrets, CI/CD, merge, and Production deployment. All code changes are on `preview`; no merge or Production deploy was performed.
+
+## 2026-12-26 — MIT App Inventor Advance authoring handoff
+
+- Advance editorial authoring is complete in the following files: `MIT_APP_INVENTOR_ADVANCE_16_TOPIC_BLUEPRINT.md`, `MIT_APP_INVENTOR_ADVANCE_BLUEPRINT_AUDIT.md`, `MIT_APP_INVENTOR_ADVANCE_BATCH_01_TOPICS_01-04.md` through Batch 04, `MIT_APP_INVENTOR_ADVANCE_FINAL_BOSS_20.md`, `MIT_APP_INVENTOR_ADVANCE_STATIC_AUDIT.md`, and `MIT_APP_INVENTOR_ADVANCE_INTEGRATION_READINESS.md`.
+- Counts: 16 topics, 192 learning nodes, 16 briefs/projects/bonus missions/A-B checks/reflection placements, 80 formal Quiz questions with explanations, and 20 Final Boss questions. Formal Quiz keys 20/20/20/20; Final Boss keys 5/5/5/5.
+- Each batch now includes structured runtime payloads for `formativeCheck` and `quiz`; check options follow the exact existing parser contract (A/B object entries). Reflection uses the shared Student UI, not a new lesson_content field.
+- Read-only source review confirmed Admin module listing/read-only editor, Admin topic preview, Student Workspace, check parser, Formal Quiz server scoring, and Final Boss runtime contracts. No code integration or runtime row creation was performed.
+- Before any import/activation: resolve the contradictory older Beginner/Intermediate runtime-status documentation by read-only verification; obtain a separate explicit operation approval for any database rows, activation, publication, enrollment, assignment, or student release. Never guess IDs.
+- Runtime tests still outstanding: authenticated Admin/Tutor/Student Preview after permitted records exist; all 16 App Inventor Editor/AI2 Companion projects; physical Android tests for Bluetooth, location, sensors, media/file, CloudDB; APK build/install. Mark all **Belum diuji** until evidenced.
+- Work is on `preview` only. No `main` merge or Production deployment. No database/Supabase, Auth/MPIN, secrets, infrastructure, or CI/CD changes.
+
+- Added [Block Recipes](MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) for all 16 projects and [Runtime Test Matrix](MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md) covering 16 platform cases and 9 Bits2Bytes role-flow cases; all tests remain **Belum diuji**.
+- Post-audit answer-length check: the correct option is not the longest in 0/80 Formal Quiz questions and 0/20 Final Boss questions; balanced answer distributions remain intact.
+
+
+## MIT App Inventor Advance — editorial quality pass (2026-12-26)
+
+- Continued module-only work on `preview`: reviewed the 16-topic blueprint, four topic batches, Final Boss, static audit, and existing curriculum authoring rules. No application/runtime integration, database, enrollment, activation, publication, merge, or Production work was performed.
+- Reworked Formal Quiz and Final Boss answer wording to remove artificial distractor-padding fragments and keep the correct option shorter than every distractor without changing answer keys or explanations.
+- Revalidated all four batches: 16 topics, 192 learning nodes, 16 four-field Project Briefs, 16 Bonus Missions, 16 two-option A/B checks with correct/incorrect feedback, 16 post-check Reflection placements, and 80 Formal Quiz questions with explanations.
+- Formal Quiz keys remain A/B/C/D = 20/20/20/20; Final Boss keys remain 5/5/5/5. Static length check: correct answer is not the longest option in 0/80 Formal Quiz and 0/20 Final Boss questions.
+- Remaining work is editorial/technical content review only: inspect each project's block sequence and component assumptions, then refine age/level fit, wording, and consistency. Actual MIT App Inventor Editor, AI2 Companion, Android, and APK execution remain unverified and are not being claimed as passed.
+
+
+## Post-authoring Block Recipes contract pass (2026-12-26)
+
+- Rechecked all 16 recipes against current official MIT App Inventor component references. Corrected component instance names and explicit method/event usage for Clock.SystemTime, TinyDB GetValue/StoreValue/ClearTag, CloudDB CloudConnected/AppendValueToList/UpdateDone/CloudDBError, File ReadFrom/GotText/SaveFile/AfterFileSaved, BluetoothClient BytesAvailableToReceive/ReceiveText, and Screen PermissionDenied.
+- CloudDB sync now explicitly retains the local queue on errors and removes an entry only after the matching update completes. File recipes distinguish packaged assets (
+
+## MIT App Inventor Advance — deep implementation pass (2026-12-26)
+
+- Topic 5: removed the false assumption that a local request counter can be correlated with Web.GotText. Use unique active request URLs and compare the returned `url` before updating a panel.
+- Topic 7: CloudDB remains online-only; TinyDB is the offline queue. Deduplicate log reads by `changeId` to tolerate retry after app termination before UpdateDone.
+- Topic 9: project now uses Camera/ImagePicker for photos and FilePicker for PDF attachments. FilePicker Selection may be a content URI; it is not a normal filesystem path. ImagePicker keeps only the latest 10 selected images, so do not treat it as permanent media storage.
+- Topic 13: focus renamed to timers/performance. Set TimerEnabled false initially and TimerAlwaysFires false; do not teach Screen OnPause/OnResume blocks as standard events.
+- Runtime test matrix ADV-RT-07/09/13 expanded to cover retry deduplication, FilePicker URI/ImagePicker retention, and background timer behavior. All cases remain **Belum diuji**.
+- Documentation-only work on `preview`; no runtime integration, database, activation, publication, enrollment, assignment, main merge, or Production deployment.
+
+
+## MIT App Inventor Advance — follow-up pedagogy pass (2026-12-26)
+
+- Topic 3 Block Recipe now uses a monotonic TinyDB-backed ID counter, matching the lesson node; removed the unused Clock component.
+- Topic 7 records now carry both `baseRevision` and `revision`; conflicts are detected when distinct changes to one record share the same base revision. The CloudDB log is deduplicated by `changeId` on read to tolerate retry after an app closes before UpdateDone.
+- Topic 14 adds a practical TalkBack focus/announcement check when an Android device is available. The lesson does not claim universal screen-reader support from App Inventor components.
+- Runtime matrix ADV-RT-07 and ADV-RT-14 were expanded. These remain untested; no integration/database/activation/publishing work was performed.
+
+
+## 2026-12-26 — MIT App Inventor Advance component-contract follow-up
+
+- Topic 6 pagination now separates the displayed page from the requested page, ignores stale URLs, handles `Web.TimedOut`, and preserves the last valid page when the next page is empty or a request fails.
+- Topic 8 uses the current `Web.JsonObjectEncode` method for JSON export (not the obsolete/mismatched `JsonTextEncode` label), confirms successful writes through `File.AfterFileSaved`, and documents `Screen.ErrorOccurred` for forwarded decode/encode/write errors.
+- Topic 10 handles AccelerometerSensor and OrientationSensor availability independently and uses circular azimuth differences across 0°/360°.
+- Topic 11 explicitly states that `BluetoothClient.AddressesAndNames` lists paired devices only, documents Android 12+ CONNECT/SCAN permission handling, and enables/disables Clock polling with the connection lifecycle.
+- Topic 12 corrects `LocationSensor.LocationChanged` to its official three-parameter signature (`latitude`, `longitude`, `altitude`), checks `HasLongitudeLatitude` and `HasAccuracy`, and does not treat coordinates `(0,0)` as an invalid sentinel.
+- Updated the related Block Recipes, Runtime Test Matrix, and Static Audit. Revalidated 80 Formal Quiz questions (A/B/C/D = 20/20/20/20) and 20 Final Boss questions (A/B/C/D = 5/5/5/5); no correct option is longest. No stale references to `JsonTextEncode`, the four-argument LocationChanged signature, or the old zero-accuracy wording remain in the reviewed curriculum files.
+- All runtime/device tests remain **Belum diuji**. This is documentation-only work on `preview`; no MIT App Inventor project execution, app integration, database, activation, publication, enrollment, assignment, merge, or Production deployment was performed.
+
+
+## 2026-12-26 — MIT App Inventor Advance staged runtime validation
+
+- Curriculum pre-pilot gates: editorial, structural/payload, static technical/component-contract, privacy, permission, and fallback audits must be complete; known critical/high issues must be resolved.
+- AI2 Companion and Android tests are intended to run progressively during supervised student learning. Do not block the entire curriculum solely because every project has not yet been executed on a physical device; equally, never mark untested cases PASS.
+- Device-specific activities require compatible hardware/permissions and documented fallback. APK build/install/run is a separate milestone from Companion testing.
+- See README, docs/MIT_APP_INVENTOR_ADVANCE_INTEGRATION_READINESS.md, and docs/MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md for the current rule.
+- This clarification does not authorize Advance runtime data creation, activation/publication, enrollment/assignment/student release, Bits2Bytes integration, merge, or deployment.

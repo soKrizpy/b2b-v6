@@ -40,6 +40,17 @@ The full curriculum is now imported into the existing Supabase project as draft:
 - **Audience/prerequisite:** SMP kelas 7–9; Beginner completion or equivalent skills.
 - **Important boundary:** this is a completed documentation draft only. No verified Intermediate runtime module/topic records, publication, enrollment, assignment, student access, or App Inventor/Android runtime tests. Scratch Beginner module 29 remains the only active default student curriculum.
 
+### MIT App Inventor Advance — editorial curriculum status
+
+- **Authoring complete:** 16/16 topics, 192/192 learning nodes, 16 Project Briefs, 16 main projects, 16 optional Bonus Missions, 16 Cek Pemahaman A/B, and 16 post-check Reflections.
+- **Formal Quiz:** 80/80 questions (five per topic), four options and an explanation each; answer keys A/B/C/D = 20/20/20/20. Correct options are not the longest in any question.
+- **Final Boss:** 20/20 integrative questions; answer keys A/B/C/D = 5/5/5/5. Correct options are not the longest in any question.
+- **Block Recipes:** 16 project assembly guides received a follow-up cross-check against official MIT component contracts. They remain untested in the editor/Companion/Android/APK.
+- **Deep implementation pass:** Topic 3 uses a persistent local ID counter; Topic 5 correlates Web responses using active request URLs; Topic 7 deduplicates CloudDB retries by `changeId` and detects conflicts with `baseRevision`; Topic 9 includes FilePicker PDF references and ImagePicker retention limits; Topic 13 uses `TimerEnabled`/`TimerAlwaysFires` without assuming Screen lifecycle blocks; Topic 14 includes optional TalkBack checks without promising universal support. Runtime/device tests remain pending.
+- **Additional component-contract pass:** Topic 6 handles Web timeout/stale/empty-page cases; Topic 8 uses `Web.JsonObjectEncode` and explicit file error handling; Topic 10 supports partial sensor availability and azimuth wrap-around; Topic 11 clarifies paired-device selection, Android 12+ permissions, and Clock polling lifecycle; Topic 12 uses the exact three-argument `LocationChanged` event plus `HasLongitudeLatitude`/`HasAccuracy`. Runtime/device tests remain pending.
+- **Audience/prerequisite:** SMA or learners who completed MIT App Inventor Intermediate / equivalent readiness.
+- **Status:** editorial/documentation draft on `preview`. No Advance module/topic/assessment runtime records, integration, activation, publication, enrollment, assignment, or student access have been created. MIT App Inventor Editor, AI2 Companion, Android-device, and APK execution remain unverified. See [blueprint](docs/MIT_APP_INVENTOR_ADVANCE_16_TOPIC_BLUEPRINT.md), [four topic batches](docs/MIT_APP_INVENTOR_ADVANCE_BATCH_01_TOPICS_01-04.md), [Final Boss](docs/MIT_APP_INVENTOR_ADVANCE_FINAL_BOSS_20.md), and [static audit](docs/MIT_APP_INVENTOR_ADVANCE_STATIC_AUDIT.md).
+
 ## Formal Quiz consistency and versioning
 
 - Each formal Quiz has 5 questions, 4 options per question, and a maximum of 2 attempts. Server-side RPCs are the authority for feedback, answer keys, and scoring.
@@ -55,6 +66,8 @@ The full curriculum is now imported into the existing Supabase project as draft:
 ChatGPT juga berwenang mengerjakan **integrasi internal kurikulum di aplikasi Bits2Bytes**: application-level read/query paths, content-contract mapping, Admin module visibility/editor presentation, serta wiring ke Lesson Engine dan alur asesmen/refleksi yang sudah ada. Tidak diperlukan integrasi eksternal/API/akun/sinkronisasi dengan MIT App Inventor atau platform belajar lain.
 
 **Batas tanggung jawab yang tetap:** agent pengembang utama menangani backend di luar integrasi konten yang disetujui, database/Supabase dan seluruh mutasinya, Auth/authorization/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, serta integrasi lintas-layer yang sensitif terhadap keamanan. ChatGPT tidak boleh mengubah area tersebut. Tidak boleh membuat atau mengubah schema/table/column/row, SQL/migration/RPC/trigger/RLS/Storage, data siswa, credential, atau konfigurasi deployment. Jika kebutuhan kurikulum/UI memerlukan perubahan pada area itu, siapkan spesifikasi dan berhenti untuk meminta otorisasi terpisah.
+
+**Pengecualian owner terbatas — 26 Desember 2026:** ChatGPT secara khusus diotorisasi memperbaiki `Tutor Reports API` hanya agar `session_reports.module_name` berasal dari judul modul pada relasi topik→modul yang sudah diverifikasi server, beserta regression tests. Pengecualian ini tidak mencakup Auth/security/MPIN, operasi/schema/database, secrets, CI/CD, merge, atau Production deployment. Detailnya tercatat di [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md) dan [AI Handoff](docs/AI_HANDOFF.md).
 
 Semua pekerjaan proyek dilakukan di branch `preview`; merge ke `main`, deployment, dan promosi Production tetap memerlukan persetujuan eksplisit terpisah. MPIN tetap tunduk pada freeze owner-only yang tertulis di `AGENTS.md` dan tidak termasuk kewenangan takeover ini.
 
@@ -596,3 +609,23 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 
 
 - Final static-audit clarifications: procedure result uses its `result` output socket (not a separate `return` block); the accelerometer maze now specifies the wall sprites/assets and `CollidedWith` rollback behavior. See the [Intermediate Static Audit](docs/MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
+
+## 2026-12-26 — MIT App Inventor Advance editorial authoring complete
+
+- Added [MIT App Inventor Advance Blueprint](docs/MIT_APP_INVENTOR_ADVANCE_16_TOPIC_BLUEPRINT.md), [Blueprint Audit](docs/MIT_APP_INVENTOR_ADVANCE_BLUEPRINT_AUDIT.md), four content batches (Topics 1–16), [Final Boss 20](docs/MIT_APP_INVENTOR_ADVANCE_FINAL_BOSS_20.md), [Static Audit](docs/MIT_APP_INVENTOR_ADVANCE_STATIC_AUDIT.md), and [Integration Readiness](docs/MIT_APP_INVENTOR_ADVANCE_INTEGRATION_READINESS.md).
+- Structural totals: 16 topics, 192 learning nodes, 16 four-field Project Briefs/main projects/Bonus Missions/A-B checks/reflection placements, 80 formal Quiz questions with explanations, and 20 Final Boss questions.
+- Formal Quiz answer keys are balanced A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Each batch includes structured runtime payloads for formativeCheck and five-question quiz.
+- Static technical audit checked MIT components/blocks and current Lesson Engine source contracts. BluetoothClient is SPP (not BLE); CloudDB uses fictional training data; file/location/media/sensor/device behavior remains subject to real device tests.
+- **Runtime still unverified:** no Advance module/topic/assessment IDs, database rows, activation, publication, enrollment, assignment, or student release. App Inventor Editor, AI2 Companion, Android devices, and APK have not been tested.
+- A documentation inconsistency remains in older Beginner/Intermediate records about Intermediate runtime status; verify actual runtime state read-only before any future integration operation. No database mutation, merge to main, or Production deployment occurred.
+
+- Additional implementation prep: [Block Recipes](docs/MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) for all 16 projects and [Runtime Test Matrix](docs/MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md) (16 platform cases + 9 Bits2Bytes role-flow cases, all **Belum diuji**).
+- Post-audit answer-length check: correct answer is not the longest option in 0/80 Formal Quiz and 0/20 Final Boss questions; balanced key distributions remain unchanged.
+
+
+### MIT App Inventor Advance — staged runtime validation
+
+- Pre-pilot readiness is based on complete editorial, structural/payload, static component-contract, privacy, permission, and fallback audits; known critical/high issues must be resolved.
+- AI2 Companion and Android device execution are validated progressively during supervised student learning. All 16 projects do not need completed device tests before a pilot can begin. Untested cases must remain explicitly untested, and device-dependent activities require compatible devices, permissions, safety/privacy guidance, and a documented fallback.
+- APK build/install/execution is a separate project milestone and must be recorded independently from AI2 Companion results.
+- This staged curriculum-validation approach does not waive Bits2Bytes integration, CI/Playwright, runtime data authorization, activation/publication, enrollment/assignment, or student-release gates. See [Advance Integration Readiness](docs/MIT_APP_INVENTOR_ADVANCE_INTEGRATION_READINESS.md) and [Runtime Test Matrix](docs/MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md).

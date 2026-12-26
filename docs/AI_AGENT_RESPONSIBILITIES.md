@@ -67,3 +67,12 @@ Akses teknis bukan izin. Perubahan database, credentials/secrets, Auth/MPIN, inf
 - Jangan memasukkan secret atau data pribadi siswa ke prompt, laporan, screenshot, atau log.
 
 Otoritas GAS dan Claude telah dicabut oleh pemilik proyek pada 2026-12-26. ChatGPT menjadi satu-satunya pemilik pelaksana kurikulum dan UI/UX. Agent pengembang utama tetap bertanggung jawab atas backend/database/Auth/security/MPIN/secrets/infrastruktur/CI/CD sesuai batas yang ditetapkan; pencabutan otoritas GAS/Claude tidak memperluas kewenangan ChatGPT ke area tersebut.
+
+## Pengecualian owner terbatas — Tutor Reports API (2026-12-26)
+
+Pemilik proyek secara tertulis menginstruksikan ChatGPT untuk mengambil alih perbaikan metadata modul pada endpoint `src/app/api/tutor/reports/[meetingId]/[studentId]/route.ts`. Ini adalah pengecualian khusus terhadap batas backend umum di atas, hanya untuk:
+- Mengambil judul modul dari relasi topic → module yang sudah diverifikasi server melalui `getTutorReportDetail`.
+- Menyimpan judul tersebut ke field `session_reports.module_name` pada jalur operational yang sudah ada.
+- Menambahkan regression tests untuk Scratch Beginner, MIT App Inventor Intermediate, metadata hilang, dan penolakan cross-origin.
+
+Pengecualian ini **tidak** mengizinkan perubahan Auth/session, authorization/ownership, request-origin security, MPIN, schema/SQL/migration/RPC/RLS, operasi langsung Supabase, secrets/environment, CI/CD, atau deployment. Perubahan kode tetap hanya di `preview`; merge dan Production deploy memerlukan persetujuan terpisah.

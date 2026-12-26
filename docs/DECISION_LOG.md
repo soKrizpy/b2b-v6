@@ -1,3 +1,29 @@
+## 2026-12-26 — MIT App Inventor Advance deep editorial pass
+
+- Keep current scope limited to curriculum documents and static technical review; no integration or database work.
+- Topic 3 uses a TinyDB-backed monotonic ID counter. Topic 5 correlates asynchronous responses with the active request URL. Topic 7 uses TinyDB for offline queueing, CloudDB for online append, changeId deduplication, and baseRevision-based conflict detection. Topic 9 distinguishes Camera/ImagePicker paths from FilePicker content URIs and documents ImagePicker's 10-image retention limit. Topic 13 uses Clock.TimerEnabled and TimerAlwaysFires rather than nonexistent standard Screen lifecycle blocks. Topic 14 adds optional TalkBack testing while documenting support limitations.
+- Static recheck: 16 topics, 192 nodes, 16 briefs, 16 bonus missions, 16 formative checks, 16 reflection placements, 80 formal quiz questions and 20 Final Boss questions. Formal keys remain 20/20/20/20; Final Boss 5/5/5/5; correct answer is not longest in any of 100 questions; all formal quiz prose options match JSON payloads.
+- Runtime/device tests remain pending. No module runtime data, activation, publication, enrollment, assignment, main merge, or Production deployment was performed.
+
+---
+
+## Post-authoring Block Recipes contract pass (2026-12-26)
+
+- Rechecked all 16 recipes against current official MIT App Inventor component references. Corrected component instance names and explicit method/event usage for Clock.SystemTime, TinyDB GetValue/StoreValue/ClearTag, CloudDB CloudConnected/AppendValueToList/UpdateDone/CloudDBError, File ReadFrom/GotText/SaveFile/AfterFileSaved, BluetoothClient BytesAvailableToReceive/ReceiveText, and Screen PermissionDenied.
+- CloudDB sync now explicitly retains the local queue on errors and removes an entry only after the matching update completes. File recipes distinguish packaged assets (
+
+---
+
+## MIT App Inventor Advance — editorial quality pass (2026-12-26)
+
+- Continued module-only work on `preview`: reviewed the 16-topic blueprint, four topic batches, Final Boss, static audit, and existing curriculum authoring rules. No application/runtime integration, database, enrollment, activation, publication, merge, or Production work was performed.
+- Reworked Formal Quiz and Final Boss answer wording to remove artificial distractor-padding fragments and keep the correct option shorter than every distractor without changing answer keys or explanations.
+- Revalidated all four batches: 16 topics, 192 learning nodes, 16 four-field Project Briefs, 16 Bonus Missions, 16 two-option A/B checks with correct/incorrect feedback, 16 post-check Reflection placements, and 80 Formal Quiz questions with explanations.
+- Formal Quiz keys remain A/B/C/D = 20/20/20/20; Final Boss keys remain 5/5/5/5. Static length check: correct answer is not the longest option in 0/80 Formal Quiz and 0/20 Final Boss questions.
+- Remaining work is editorial/technical content review only: inspect each project's block sequence and component assumptions, then refine age/level fit, wording, and consistency. Actual MIT App Inventor Editor, AI2 Companion, Android, and APK execution remain unverified and are not being claimed as passed.
+
+---
+
 ## 2026-12-26 — MIT App Inventor Intermediate runtime content imported as draft
 
 - Owner explicitly authorized creating the Intermediate module/topic IDs in the existing Supabase project. Created module **37**, topics **264–279**, and Final Boss assessment **8**.
@@ -1315,3 +1341,40 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Untuk mendukung kurikulum lintas-modul dengan metadata yang benar, pemilik backend perlu menurunkan nama modul dari relasi topic → module yang sudah diverifikasi di server; jangan percaya nilai modul dari klien.
 - ChatGPT tidak mengubah API/backend atau melakukan penulisan data laporan. Temuan dicatat sebagai handoff wajib sebelum Intermediate dinyatakan siap operasional.
 - UI empty state Tutor Reports di Preview menggunakan istilah netral “modul yang aktif”. Tidak ada perubahan database, Supabase, Auth/MPIN, enrollment, assignment, publication, atau student release.
+
+## 2026-12-26 — Owner-authorized Tutor Reports API module metadata fix
+
+- Owner instructed ChatGPT to take over the Tutor Reports API fix through completion. This grants a narrow exception to the normal backend ownership boundary only for resolving the report module title from the already-verified server-side topic → module relation and adding regression tests.
+- `getTutorReportDetail` now returns the verified active module title. The operational `session_reports` save uses that title for `module_name`, rather than the former hardcoded `Scratch Beginner` value or any client-provided value.
+- Missing module metadata fails closed. Existing same-origin, Tutor authentication, meeting ownership, attendee, active-module, and student-enrollment checks are preserved.
+- Tests cover Scratch Beginner, MIT App Inventor Intermediate, missing module metadata, and cross-origin rejection.
+- This exception does not authorize Auth/security, MPIN, Supabase/schema/data mutations, secrets, CI/CD, merge, or Production deployment. Implementation is confined to `preview`.
+
+## 2026-12-26 — MIT App Inventor Advance editorial authoring and integration preparation
+
+- Owner requested full preparation of MIT App Inventor Advance using Beginner/Intermediate as the primary standards. ChatGPT completed the 16-topic blueprint, blueprint audit, four content batches, Formal Quiz payloads, Final Boss, static audit, and Lesson Engine integration-readiness documentation.
+- Structure: 16 topics / 192 learning nodes; 16 Project Briefs, main projects, Bonus Missions, A/B checks and Reflection placements; 80 formal Quiz questions with explanations; 20 Final Boss questions.
+- Formal Quiz answer keys: A/B/C/D = 20/20/20/20. Final Boss answer keys: A/B/C/D = 5/5/5/5. Structured `formativeCheck` and `quiz` payloads are included in the batch documents.
+- Read-only source inspection found existing module-driven Admin, Student Workspace, Formal Quiz, Reflection, and Final Boss paths. The formative check must use exactly two option objects `{id,label}`; Formal Quiz uses `answer_index` 0–3; Final Boss uses `correct_option` A/B/C/D. No new Lesson Engine or schema is needed based on the inspected contract.
+- Technical boundaries documented: BluetoothClient uses Bluetooth Classic SPP, CloudDB exercises use fictional data only, FilePicker may return content URI, DataFile was not used for the main import flow because no completion event is documented, and location/media/sensor features require physical-device tests.
+- No Supabase/database operations, Advance module/topic/assessment IDs, activation, publication, enrollment, assignment, student release, Auth/MPIN, secrets, infrastructure, CI/CD, merge to main, or Production deployment were performed.
+- Runtime testing in MIT App Inventor Editor, AI2 Companion, Android, APK, and authenticated Bits2Bytes Advance pages remains **Belum diuji**. Older documentation's Intermediate runtime status is inconsistent and requires read-only reconciliation before any future import.
+
+- Added detailed block assembly guidance for all 16 projects and a runtime matrix with 16 MIT App Inventor device cases plus 9 Bits2Bytes role-flow cases. All remain **Belum diuji**.
+- Final answer-length audit: correct option is not the longest in 0/80 Formal Quiz questions and 0/20 Final Boss questions; key distributions remain balanced.
+
+
+## 2026-12-26 — MIT App Inventor Advance component-contract corrections
+
+- The second technical audit found and corrected several component/API assumptions in the Advance documentation: pagination request lifecycle and timeout handling; current Web JSON encoding method; sensor partial availability and azimuth wrap-around; Bluetooth paired-device-only selection and permission/Clock lifecycle; and the exact three-argument LocationChanged event plus capability-based location/accuracy checks.
+- Related Block Recipes and Runtime Test Matrix were updated in the same pass. Assessment keys and content counts were revalidated without changing the answer distribution.
+- These are documentation-only corrections on `preview`. Device/runtime tests remain pending; no integration or database/activation/publication/release operation is authorized by this entry.
+
+
+## 2026-12-26 — MIT App Inventor Advance runtime validation during student pilot
+
+- Clarified that AI2 Companion and Android runtime validation can proceed incrementally with supervised student learning; all 16 projects do not need device execution completed before a curriculum pilot can begin.
+- Pre-pilot gates remain mandatory: complete editorial/structural/payload/static technical audits, resolve known critical/high issues, and document device/permission/privacy/fallback requirements.
+- Device-specific features must be tested on compatible devices before their activity is treated as validated. Runtime results require evidence and environment details; untested cases remain untested.
+- APK build/install/execution is a separate project milestone and is recorded separately from AI2 Companion.
+- This decision changes the curriculum validation sequence only. It does not authorize database mutations, module creation/activation, publication, enrollment, assignment, student release, Bits2Bytes integration, merge, or deployment.
