@@ -22,7 +22,7 @@ Read this file and `README.md` before every task. README is the project authorit
 - If an unrelated task touches MPIN or could affect student login/credentials, stop before making that change and report the conflict. Do not work around the restriction.
 - Preserve all existing student MPINs, hashes, encrypted envelopes, keys/backups, Auth identities, login behavior, and related data exactly as found. No deletion or cleanup.
 - This freeze applies to every agent, branch, environment, Preview, Production, and the shared Supabase project. Documentation may be updated to preserve this rule; MPIN implementation/configuration/data may not.
-- If the owner's request is ambiguous, ask one concise question and make no MPIN change.
+- If the owner's request is ambiguous, ask one concise question and make no MPIN change. A request to work on an unrelated feature is never permission to touch MPIN or reinterpret this policy.
 
 
 ## Mandatory AI agent responsibility boundaries
