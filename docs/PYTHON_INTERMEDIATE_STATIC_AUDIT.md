@@ -65,7 +65,7 @@ File: `PYTHON_INTERMEDIATE_FINAL_BOSS_20_QUESTIONS.md`
 - Kunci: A=5, B=5, C=5, D=5.
 - Setiap soal memiliki penjelasan.
 - Panjang opsi benar diperiksa secara sederhana; jawaban benar tidak selalu menjadi opsi terpanjang.
-- Review editorial mendalam dan verifikasi kesesuaian setiap soal terhadap materi tetap terbuka.
+- Review editorial dan verifikasi silang seluruh 20 soal terhadap materi Topik 01–16 telah dilakukan; seluruh kunci dan alasan jawaban sesuai.
 
 ## 5. Koreksi yang dilakukan selama audit
 
@@ -147,7 +147,22 @@ Seluruh skenario terpilih tersebut lulus.
 
 Status tahap ini: **PASS untuk review editorial dan semantik Topik 09–12**. Pengujian runtime masih merupakan sampel terarah, bukan klaim bahwa seluruh snippet dan seluruh jalur input telah diuji.
 
-## 10. Pekerjaan yang masih wajib sebelum status FINAL
+## 10. Audit editorial tahap 4 — Topik 13–16 dan Final Boss
+
+Pemeriksaan tahap keempat mencakup Batch 07, Batch 08, serta seluruh 20 soal Final Boss.
+
+Hasil:
+- Topik 13–14: class/object, constructor, attribute, method, validasi, hubungan antarobject, dan komposisi diperiksa.
+- Topik 15–16: unittest, kasus batas, refactoring, integrasi modul, JSON, OOP, serta aturan katalog/peminjaman diperiksa.
+- Seluruh 20 kunci Formal Quiz Topik 13–16 diperiksa secara semantik; 20/20 benar dan sesuai rotasi global.
+- Seluruh 20 soal Final Boss diperiksa terhadap materi Topik 01–16. Kunci A/B/C/D = 5/5/5/5 benar; penjelasan sesuai dengan konsep dan contoh kode.
+- Cek Pemahaman seluruh topik tetap dua opsi A/B; refleksi dan Project Brief mengikuti standar.
+- Ditemukan ketidaksesuaian pada Topik 16: Project Brief meminta pemisahan `perpustakaan.py` dan `main.py`, sedangkan contoh program sebelumnya menempatkan class dan menu dalam satu file. Node 9 diperbaiki menjadi dua file dengan import yang eksplisit.
+- Contoh dua modul hasil perbaikan dijalankan: tambah buku, pinjam, simpan, muat ulang, kembalikan, dan deteksi JSON rusak tanpa menimpa file. Skenario terpilih lain untuk Topik 13–15 juga lulus pada Python 3.13.5.
+
+Status tahap ini: **PASS untuk review editorial dan semantik Topik 13–16 serta Final Boss**. Pengujian runtime tetap terpilih; belum semua snippet praktik/bonus dijalankan.
+
+## 11. Pekerjaan yang masih wajib sebelum status FINAL
 
 - [ ] Audit editorial baris demi baris untuk 16 topik: ketepatan konsep, urutan belajar, bahasa SMP, dan konsistensi istilah.
 - [ ] Review semantic answer-key seluruh 80 Formal Quiz, termasuk penjelasan dan kualitas distractor; rotasi posisi sudah lulus, tetapi itu tidak otomatis membuktikan semua kunci benar.
@@ -157,8 +172,8 @@ Status tahap ini: **PASS untuk review editorial dan semantik Topik 09–12**. Pe
 - [ ] Review editorial Final Boss dan pastikan cakupan seimbang dengan seluruh materi.
 - [ ] Perbarui README, AI_HANDOFF, blueprint, dan audit standar setelah semua gate selesai.
 
-## 11. Batas scope
+## 12. Batas scope
 
 Pekerjaan ini hanya menyentuh kurikulum, materi, dan dokumentasi pada branch `preview`. Tidak ada perubahan editor/runtime aplikasi, layanan eksekusi, backend, database/Supabase, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
 
-**Kesimpulan saat ini:** Struktur 16 topik dan distribusi kunci 80 Formal Quiz telah lulus pemeriksaan. Python Intermediate belum boleh dinyatakan FINAL sampai seluruh gate pada bagian 7 ditutup dengan bukti.
+**Kesimpulan saat ini:** Struktur 16 topik, seluruh 80 kunci Formal Quiz, dan 20 soal Final Boss telah lulus audit editorial/semantik. Python Intermediate masih berstatus DRAFT sampai pemeriksaan teknis menyeluruh, cakupan snippet/output, dan kelengkapan runtime yang tersisa ditutup dengan bukti.
