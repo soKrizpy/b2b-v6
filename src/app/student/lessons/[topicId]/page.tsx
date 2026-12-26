@@ -25,6 +25,7 @@ export default async function StudentLessonPage({ params }: { params: Promise<{ 
     topic={workspace.topic}
     content={workspace.content as {
       learningPath: Array<{id?:string;type?:string;title?:string;content?:string;explanation?:string;code?:string;instructions?:string;options?:string[];xp?:number}>;
+      formativeCheck?: unknown;
       challenge: Array<{title?:string;instructions?:string;submission_type?:string;xp?:number}>;
       project?: { title?: string; description?: string; instructions?: string; referenceUrl?: string } | null;
       estimatedDurationMinutes: number | null;

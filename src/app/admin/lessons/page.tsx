@@ -17,7 +17,7 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
   const requestedTopicId = Number(params.topicId);
   const admin = createSupabaseAdminClient();
   const { data: moduleRows, error: moduleError } = await admin.from("modules")
-    .select("id,title,description,is_active").or(`id.in.(${SCRATCH_BEGINNER_MODULE_ID},${SCRATCH_INTERMEDIATE_MODULE_ID}),title.ilike."Scratch Advance%"`).order("id", { ascending: true });
+    .select("id,title,description,is_active").or(`id.in.(${SCRATCH_BEGINNER_MODULE_ID},${SCRATCH_INTERMEDIATE_MODULE_ID}),title.ilike."Scratch Advance%",title.ilike."MIT App Inventor%"`).order("id", { ascending: true });
   if (moduleError) throw new Error("Modul belum dapat dimuat.");
   const moduleList = (moduleRows ?? []).map((row) => ({
     id: Number(row.id), title: String(row.title ?? ""), description: String(row.description ?? ""),
@@ -48,6 +48,7 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
     <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · ADMIN</p><h1>Materi &amp; Proyek</h1><p>Kelola materi, proyek, dan informasi kurikulum tanpa mengubah progres siswa.</p></div></header>
     {sections.map(({ module, topics }) => {
       const hasRequestedTopic = topics.some((topic) => topic.id === requestedTopicId);
+      const readOnly = module.title.startsWith("MIT App Inventor");
       return (
         <details key={module.id} className="admin-lesson-module-card admin-lesson-module-collapsible" open={hasRequestedTopic}>
           <summary className="admin-lesson-module-summary">
@@ -59,10 +60,10 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
           </summary>
           <div className="admin-lesson-module-body">
             {module.description && <p>{module.description}</p>}
-            <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
+            {!readOnly && <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 12 }}>
               <ModuleDeleteButton moduleId={module.id} moduleTitle={module.title} />
-            </div>
-            <TopicEditor moduleTitle={module.title} topics={topics} initialSelectedId={Number.isSafeInteger(requestedTopicId) ? requestedTopicId : undefined} />
+            </div>}
+            <TopicEditor moduleTitle={module.title} topics={topics} initialSelectedId={Number.isSafeInteger(requestedTopicId) ? requestedTopicId : undefined} readOnly={readOnly} />
           </div>
         </details>
       );

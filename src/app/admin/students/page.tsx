@@ -9,6 +9,7 @@ import {
 import PerformanceProbe from "@/components/performance-probe";
 import { logPerf } from "@/lib/perf-log";
 import AdminStudentMpinReveal from "./admin-student-mpin-reveal";
+import AdminUsersTabs from "../users/admin-users-tabs";
 
 export const dynamic = "force-dynamic";
 
@@ -91,10 +92,12 @@ export default async function AdminStudentsPage({
             <h1>Kelola Siswa</h1>
             <p>Daftar siswa aktif (maksimal {ADMIN_STUDENTS_MAX_PAGE_SIZE} siswa per halaman). Admin dapat menampilkan MPIN lengkap untuk akun yang datanya masih dapat dipulihkan.</p>
           </div>
-          <div className="admin-operations-actions"><Link className="mpin-button" href="/admin/students/new">+ Tambah Siswa</Link><span className="admin-students-count">
+          <div className="admin-operations-actions"><Link className="mpin-button admin-students-add" href="/admin/students/new">+ Tambah Siswa</Link><span className="admin-students-count">
             {loadError ? "Data tidak tersedia" : `${total.toLocaleString("id-ID")} siswa · Hal ${page}/${totalPages}`}
           </span></div>
         </header>
+
+        <AdminUsersTabs active="students" />
 
         <form method="get" action="/admin/students" className="admin-tariff-form" style={{ marginBottom: 16 }}>
           <label htmlFor="student-search">Cari nama siswa</label>
@@ -117,23 +120,35 @@ export default async function AdminStudentsPage({
           </p>
         ) : (
           <>
-            <ul className="admin-students-list">
-              {students.map((student) => (
-                <li key={student.id} className="admin-student-row">
-                  <div className="admin-student-info">
-                    <strong>{student.displayName}</strong>
-                    {student.whatsapp ? <span>{student.whatsapp}</span> : null}
-                    {student.gradeLevel ? <small>Kelas {student.gradeLevel}</small> : null}
-                  </div>
-                  <div className="admin-operations-actions">
-                    <Link className="admin-student-action mpin-button mpin-button-secondary" href={"/admin/students/" + encodeURIComponent(student.id) + "/edit"}>Edit Data</Link>
-                    <Link className="admin-student-action mpin-button mpin-button-secondary" href={"/admin/students/" + encodeURIComponent(student.id) + "/topics"}>Buka Topik</Link>
-                    <AdminStudentMpinReveal studentId={student.id} />
-                    <Link className="admin-student-action mpin-button" href={"/admin/students/" + encodeURIComponent(student.id) + "/mpin"}>Kelola MPIN</Link>
-                  </div>
-                </li>
-              ))}
-            </ul>
+            <div className="admin-students-table" role="table" aria-label="Daftar siswa">
+              <div className="admin-students-table-head" role="row">
+                <span role="columnheader">Siswa</span>
+                <span role="columnheader">Kontak & kelas</span>
+                <span role="columnheader">MPIN</span>
+                <span role="columnheader">Aksi</span>
+              </div>
+              <ul className="admin-students-list" role="rowgroup">
+                {students.map((student) => (
+                  <li key={student.id} className="admin-student-row" role="row">
+                    <div className="admin-student-info" role="cell">
+                      <strong>{student.displayName}</strong>
+                    </div>
+                    <div className="admin-student-contact" role="cell">
+                      {student.whatsapp ? <span>{student.whatsapp}</span> : <span className="admin-student-muted">Nomor belum tersedia</span>}
+                      {student.gradeLevel ? <small>Kelas {student.gradeLevel}</small> : <small className="admin-student-muted">Kelas belum diatur</small>}
+                    </div>
+                    <div className="admin-student-mpin-cell" role="cell">
+                      <AdminStudentMpinReveal studentId={student.id} />
+                    </div>
+                    <div className="admin-student-actions" role="cell">
+                      <Link className="admin-student-action mpin-button mpin-button-secondary" href={"/admin/students/" + encodeURIComponent(student.id) + "/edit"}>Edit Data</Link>
+                      <Link className="admin-student-action mpin-button mpin-button-secondary" href={"/admin/students/" + encodeURIComponent(student.id) + "/topics"}>Buka Topik</Link>
+                      <Link className="admin-student-action mpin-button" href={"/admin/students/" + encodeURIComponent(student.id) + "/mpin"}>Kelola MPIN</Link>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
             {totalPages > 1 ? (
               <nav className="admin-operations-actions" aria-label="Paginasi daftar siswa" style={{ marginTop: 18, justifyContent: "space-between", alignItems: "center" }}>

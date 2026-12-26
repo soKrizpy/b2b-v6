@@ -1,5 +1,19 @@
 # Curriculum Authority — Bits2Bytes v6
 
+> **Mandatory master rulebook:** All future curriculum work must begin with [CURRICULUM_MASTER_RULES.md](CURRICULUM_MASTER_RULES.md). It defines the durable curriculum structure, assessment standards, quality audits, App Inventor Beginner/Intermediate/Advance roadmap, and the role of Scratch Beginner module 29 as the reference model.
+
+## MIT App Inventor roadmap — owner direction 2026-12-25
+
+- The owner plans three distinct curricula: **MIT App Inventor Beginner, Intermediate, and Advance**.
+- **Scratch Beginner (module 29)** is the reference for Bits2Bytes learning structure, Lesson Engine workflow, 12-node topic composition, Project Brief, Cek Pemahaman, Reflection, formal Quiz, Final Boss, and quality standards. Do not copy Scratch subject matter or projects into App Inventor.
+- MIT App Inventor Beginner has 16 runtime topics under module 36 for kelas 4–6 SD. The module is inactive and all topics remain draft; it is not available to students.
+- **MIT App Inventor Intermediate:** editorial authoring and static editorial/technical audit are complete in Git documentation: 16 topics, 192 learning nodes, 16 four-field Project Briefs, 16 main projects, 16 optional Bonus Missions, 16 A/B checks, 16 Reflections, 80 formal Quiz questions with explanations, and 20 Final Boss questions. Target: siswa SMP kelas 7–9; prerequisite: Beginner or equivalent skills. This is documentation-only: no verified Intermediate runtime module/topic records, publication, enrollment, assignment, student access, or runtime tests exist.
+- **MIT App Inventor Advance** remains planned. Its blueprint must define genuine progression beyond Intermediate rather than repeat its projects. 
+- Intermediate source documents: [Blueprint](MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md), [Batch 1](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_01_TOPICS_01-04.md), [Batch 2](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_02_TOPICS_05-08.md), [Batch 3](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md), [Batch 4](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_04_TOPICS_13-16.md), [Final Boss](MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md), and [Static Audit](MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
+- Read [Curriculum Master Rules](CURRICULUM_MASTER_RULES.md) before authoring or auditing any of these modules.
+- This roadmap does not create database records, module IDs, enrollments, assignments, progress, or runtime assessments. Verify runtime state before describing any module as active.
+
+
 **Status: SINGLE ACTIVE CURRICULUM.** This document is the only current curriculum authority for Student, Tutor, Admin, AI agents, and curriculum content work.
 
 ## Active module
@@ -16,8 +30,8 @@
 
 ## Rules for all agents
 
-1. Work only on Scratch Beginner module 29 unless the owner explicitly approves a different curriculum.
-2. Do not create, import, display, seed, or refer to another module as an active curriculum.
+1. Scratch Beginner module 29 remains the only active default student curriculum. Work on another curriculum only when the owner explicitly approves it; MIT App Inventor Intermediate authoring is owner-approved and its current scope is editorial curriculum documents only.
+2. Do not create, import, seed, publish, assign, or describe another module as active without the relevant explicit approval and verified runtime state. Admin editorial visibility, where separately approved, does not imply student access.
 3. Do not use the obsolete `scratch-beginner-12-pertemuan.json` as a source. It is an outdated 12-topic/12-meeting artifact and must not be restored or imported.
 4. Do not reconstruct, renumber, or overwrite the verified 16 topics from old drafts. Preserve existing topic IDs, order, `engine_topic_id` mappings, lesson content, quiz keys, Final Boss, and student progress unless the owner explicitly approves a specific change.
 5. Treat the database as runtime source of truth. Old source names/constants retained for application compatibility are not separate curricula and must not be used to create a second module.
@@ -74,3 +88,195 @@ For curriculum work, read this file first. README and AI_HANDOFF link here. Hist
 - The shared Supabase database is used by Preview and Production. Therefore no module/topic/assessment rows or migrations were applied, and no Supabase, Auth, student progress, schedule, certificate, or Production changes were made. Runtime activation still requires an approved data operation.
 
 - Shared Final Boss routing now resolves an assessment by the active enrolled module rather than hard-coding the Beginner assessment ID. The Final Boss gate remains closed unless the selected module has a configured assessment and all its topics are complete. This does not create an assessment record or enroll any student.
+
+## MIT App Inventor Beginner — preparation approved (2026-12-25)
+
+- Owner approved preparation of **MIT App Inventor Beginner — 16 Topik** for kelas 4, 5, and 6 SD.
+- This is an owner-approved curriculum and internal Bits2Bytes integration target. The owner separately authorized and completed the import of module 36 and its 16 draft topics. ChatGPT is authorized to implement application-side read/query paths, content mapping, Admin visibility/editor presentation, and reuse of the existing Lesson Engine. Module 36 remains inactive and unavailable to students until publication/release and explicit enrollment are separately authorized and completed. Scratch Beginner (module 29) remains the only active default student curriculum. Never guess an App Inventor module ID or create additional database rows.
+- Blueprint: [MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md](MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md).
+- Author in four batches: topics 1–4, 5–8, 9–12, and 13–16. Each topic must have 12 learning nodes, one four-field Project Brief, one main product, one optional Bonus Mission, one A/B Cek Pemahaman, one Refleksi after Cek using the three standard prompts, and five four-option formal Quiz questions with explanations.
+- Preserve the shared Lesson Engine stages and Student Lesson Workspace; do not create new progress, scoring, gate, or attempt behavior.
+- Every topic must yield at least one runnable Android app/game. Use MIT AI2 Companion for iterative phone testing. Topic 16 must guide students through a complete example project (Kuis Pintar) and then a student-selected independent app/game; the final target is building an APK and installing/running it on an Android phone.
+- Batch 1 (topics 1–4) is authored in [MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md](MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md): 48/192 nodes, 4/16 briefs/products/bonus/Cek/Refleksi, and 20/80 formal Quiz questions. Batch Quiz keys are A/B/C/D = 5/5/5/5.
+- No Supabase/database rows, module/topic IDs, enrollment, assignment, student progress, Quiz runtime, Final Boss runtime, schedules, certificates, Auth/MPIN, or Production settings were created or changed. On 2026-12-25 the owner separately authorized ChatGPT to implement the INTERNAL application-side integration (read/query paths, Admin visibility/editor presentation, and existing Lesson Engine wiring) without modifying Supabase objects/data or security layers.
+- Batch 1 still needs technical validation in MIT App Inventor/AI2 Companion, especially numeric input handling and division-by-zero behavior in the calculator. Do not claim the batch is runtime-validated or final.
+
+## 2026-12-25 — MIT App Inventor Beginner authoring progress (Batch 2)
+
+- Batch 2 topics 5–8 authored in [MIT_APP_INVENTOR_BEGINNER_BATCH_02_TOPICS_05-08.md](MIT_APP_INVENTOR_BEGINNER_BATCH_02_TOPICS_05-08.md).
+- Cumulative progress: 8/16 topics; 96/192 learning nodes (50%); 8/16 Project Briefs, main products, Bonus Missions, A/B checks, and Reflections; 40/80 formal Quiz questions.
+- Cumulative formal Quiz answer keys across Batches 1–2 are balanced A/B/C/D = 10/10/10/10.
+- Batch 1–2 are editorial drafts only. AI2 Companion/device validation remains pending, including numeric input, ListView behavior, and audio playback.
+- No runtime/database/Supabase rows, enrollments, assignments, student progress, Auth/MPIN, or Production changes.
+
+## 2026-12-25 — MIT App Inventor Beginner authoring progress (Batch 3)
+
+- Batch 3 topics 9–12 authored in [MIT_APP_INVENTOR_BEGINNER_BATCH_03_TOPICS_09-12.md](MIT_APP_INVENTOR_BEGINNER_BATCH_03_TOPICS_09-12.md).
+- Cumulative progress: 12/16 topics; 144/192 learning nodes (75%); 12/16 Project Briefs, main products, Bonus Missions, A/B checks, and Reflections; 60/80 formal Quiz questions.
+- Cumulative formal Quiz answer keys across Batches 1–3 are balanced A/B/C/D = 15/15/15/15.
+- AI2 Companion/device validation remains pending, including Canvas touch/drawing, Camera.AfterPicture path handling, TinyDB persistence, and ImageSprite collision/timer behavior.
+- No runtime/database/Supabase rows, enrollments, assignments, student progress, Auth/MPIN, or Production changes.
+
+## 2026-12-25 — MIT App Inventor Beginner authoring completed (editorial draft)
+
+- Four batches are authored: 16/16 topics and 192/192 learning nodes; every topic has a four-field Project Brief, one main product, one optional Bonus Mission, one A/B Cek Pemahaman, and one Refleksi.
+- Formal Quiz: 80/80 questions, five per topic, four options and explanations; answer keys balanced A/B/C/D = 20/20/20/20.
+- Final Boss: 20/20 integrative questions with explanations; answer keys balanced A/B/C/D = 5/5/5/5. See [MIT_APP_INVENTOR_BEGINNER_FINAL_BOSS_20.md](MIT_APP_INVENTOR_BEGINNER_FINAL_BOSS_20.md).
+- Batch 4 is documented in [MIT_APP_INVENTOR_BEGINNER_BATCH_04_TOPICS_13-16.md](MIT_APP_INVENTOR_BEGINNER_BATCH_04_TOPICS_13-16.md).
+- Editorial authoring and static technical audit are complete. Internal Bits2Bytes application integration is owner-authorized and is the next implementation task. Technical validation in MIT App Inventor/AI2 Companion, Android device testing, APK build/install verification, and tutor/learner review remain pending.
+- Scratch Beginner module 29 remains the only active default student curriculum. No module/topic IDs, database rows, enrollment, assignment, student progress, assessment runtime, Auth/MPIN, or Production changes were made.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit (Batch 1)
+
+- Static technical review of Topics 1–4 completed. Structure: 48/48 nodes, four briefs/products/bonus/Cek/Refleksi, 20/20 Quiz questions; correct-answer markers match declared keys and distribution remains A/B/C/D = 5/5/5/5.
+- Topic 4 calculator guidance corrected: NumbersOnly keyboard behavior clarified; empty inputs guarded before arithmetic; explicit numeric coercion and division-by-zero check added; tests expanded for blank/decimal/negative input.
+- Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
+- This is static documentation review only. AI2 Companion, physical Android, and APK build/install validation remain pending. Continue with Batch 2 only after reporting this gate; do not activate runtime or write database rows.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit (Batch 2)
+
+- Static technical review of Topics 5–8 completed. Clarified Kuis state (nomorSoal, jawabanBenar, TampilkanSoal), guessing-game empty/range/integer validation, ListView update flow and in-memory lifetime, and Sound/Player usage.
+- Structure: 48/48 nodes; four briefs/products/bonus/Cek/Refleksi; 20/20 Quiz questions with correct-key markers matching declared keys; A/B/C/D = 5/5/5/5.
+- Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
+- AI2 Companion, physical Android, and APK build/install validation remain pending. Continue with Batch 3 next; no runtime/database activation.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit (Batch 3)
+
+- Static technical review of Topics 9–12 completed. Confirmed Canvas.Dragged/DrawLine coordinate mapping, Camera.AfterPicture path usage, TinyDB StoreValue/GetValue, and ImageSprite.CollidedWith. Clarified AI2 Companion TinyDB sharing and made game sprite origins/bounds and Clock fall step explicit.
+- Structure: 48/48 nodes; four briefs/products/bonus/Cek/Refleksi; 20/20 Quiz questions with matching keys; A/B/C/D = 5/5/5/5.
+- Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
+- AI2 Companion, physical Android, and APK build/install validation remain pending. Continue with Batch 4 next; no runtime/database activation.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit (Batch 4)
+
+- Static technical review of Topics 13–16 completed. Clarified sprite origins/bounds, game movement steps, separate game/countdown Clock intervals, lives/score/time state, wall ImageSprite assets, collision rollback, final quiz answer state/visibility/scoring, and APK build instructions.
+- Structure: 48/48 nodes; four briefs/products/bonus/Cek/Refleksi; 20/20 Quiz questions with matching keys; A/B/C/D = 5/5/5/5.
+- Audit log: [MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md](MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md).
+- All four batches have now passed static documentation review. AI2 Companion, physical Android, and APK build/install validation remain pending; no runtime/database activation.
+
+
+## Multi-program curriculum roadmap — owner direction 2026-12-25
+
+Bits2Bytes is intended to support multiple curriculum programs, each with its own level/course path and modular content. The owner's planned roadmap includes:
+
+- **MIT App Inventor:** Beginner, Intermediate, Advance.
+- **Python:** Beginner, Intermediate, Advance.
+- **Roblox Studio:** Beginner, Intermediate, Advance.
+- **HTML/CSS / Web Development:** future program; level structure to be defined.
+- **Godot / Game Development:** future program; level structure to be defined.
+- Additional subjects/platforms may be added later; this list is not a limit.
+
+Use the conceptual hierarchy **Program → Level/Course → Module → Topic/Lesson → Learning Nodes and Assessments**. Keep each program/level's blueprint and topic batches modular. Not every program must have three levels; follow the owner's approved roadmap for that program.
+
+Scratch Beginner module 29 remains the reference implementation for Bits2Bytes lesson structure and quality. Its Scratch-specific content must not be copied into Python, Roblox, App Inventor, Web Development, or Godot curricula. See [CURRICULUM_MASTER_RULES.md](CURRICULUM_MASTER_RULES.md) for the full multi-program rules and level-progression requirements.
+
+This roadmap records future intent only. It does not create module records, IDs, topic data, enrollments, assignments, or runtime availability.
+
+
+## 2026-12-25 — MIT App Inventor Beginner database state (owner-authorized)
+
+- Supabase module **36** now exists as **MIT App Inventor Beginner — 16 Topik**, level=beginner, is_active=false.
+- Topic rows **248–263** were created in order 0–15. All 16 remain status=draft with published_at=null; no student-facing release occurred.
+- Runtime content imported: 192 learning nodes, 16 Project Briefs, 16 A/B formative checks, 16 bonus missions, and 80 formal Quiz items. Quiz key distribution verified 20/20/20/20.
+- Final Boss assessment **7** contains 20 questions; key distribution verified 5/5/5/5. Because the existing module_assessment_questions table has no explanation column, the 20 explanations are preserved as topics.lesson_content.finalBossExplanations on Topic 16. Runtime display of these explanations is not yet implemented.
+- No enrollment, assignment, release event, student progress, Scratch, MPIN, Auth, or schema changes were made. Scratch Beginner module 29 remains the only active default student curriculum.
+- Admin query source supports the MIT App Inventor% title prefix, but the served Preview deployment has not updated and still shows the previous three Scratch modules. No deployment or merge was performed. Actual App Inventor/AI2 Companion, Android-device, and APK tests remain **Belum diuji**.
+
+
+## 2026-12-25 — Owner clarification: assessment explanations
+
+- **Formal Quiz:** explanation for every question is mandatory.
+- **Final Boss:** explanation after each answer is optional; a clear result without per-question discussion is acceptable. The 20-question count, four options, one correct answer, and balanced key distribution remain required by the master rules.
+- This clarification applies across Bits2Bytes programs and levels. See [Curriculum Master Rules](CURRICULUM_MASTER_RULES.md).
+
+
+## 2026-12-25 — MIT App Inventor Admin read-only preview integration
+
+- Admin → Materi & Proyek source query includes modules whose titles begin with `MIT App Inventor`; module 36 and its 16 draft topics are eligible for display.
+- The App Inventor Admin topic panel is intentionally read-only: it shows topic/Project Brief details and links to the complete Staff Topic Preview. Module delete and topic save/delete controls are hidden for this program because those actions mutate database rows outside the current integration authorization.
+- Staff Topic Preview now understands the App Inventor content contract: Project Brief, ordered learningPath nodes, formativeCheck with A/B options and feedback, the three standard Reflection prompts after Cek, optional challenge, five formal Quiz questions with explanations (answer keys shown only to Admin), and review summary.
+- Existing Scratch/legacy preview behavior remains unchanged when a topic has no authored `formativeCheck`.
+- Source changes are committed on `preview`; exact-commit CI/E2E and a new Preview deployment are still pending. The currently served Preview page remains an older deployment.
+- No Supabase/database rows, schema, enrollment, assignment, release, student progress, Auth/MPIN, or Production data was changed in this integration pass. AI2 Companion, Android, APK, and tutor/learner validation remain **Belum diuji**.
+
+
+## MIT App Inventor Intermediate — preparation approved (2026-12-25)
+
+- Owner requested preparation of **MIT App Inventor Intermediate** for siswa SMP (kelas 7–9), building on Beginner or equivalent skills.
+- Blueprint: [MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md).
+- The initial blueprint defines 16 topics in four batches: multi-screen navigation and data passing; reusable procedures; Dictionary and TinyDB records; dynamic lists/search/filter/validation/state; public read-only Web API and JSON; loading/error/retry/offline cache; accelerometer; CSV import/export; modularity/accessibility/testing; and an integrated capstone.
+- This is curriculum planning only. No Intermediate module ID, topic IDs, database rows, assessment runtime, enrollment, assignment, publication, or student access has been created. Do not infer or reuse Beginner module 36 or topic IDs 248–263.
+- Batch authoring, formal Quiz, Final Boss, editorial audit, static technical audit, and runtime testing are not yet complete. Verify official component/block behavior as each batch is authored.
+- Keep Intermediate distinct from Beginner; use only fictitious sample data, public read-only APIs without secrets, and offline fallback. No database/runtime mutation, deployment, or release is authorized by this preparation request.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Batch 1 authoring
+
+- Batch 1 topics 1–4 authored in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_01_TOPICS_01-04.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_01_TOPICS_01-04.md): 48/48 learning nodes, four briefs/products/bonus/checks/reflections, and 20/20 formal Quiz questions.
+- Quiz key distribution verified A/B/C/D = 5/5/5/5. Topics cover multi-screen navigation and data passing, reusable procedures and result values, Dictionary records, and TinyDB local persistence/CRUD.
+- This is an editorial draft with structural checks; full static technical audit and actual MIT App Inventor/AI2 Companion/Android/APK tests remain pending.
+- No Intermediate module ID, topic IDs, runtime rows, enrollment, assignment, publication, or student access were created or changed. Beginner module 36 and topic IDs 248–263 are not to be reused for Intermediate.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Batch 2 authoring
+
+- Batch 2 topics 5–8 drafted in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_02_TOPICS_05-08.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_02_TOPICS_05-08.md): 48 learning nodes, four briefs/products/bonus/checks/reflections, and 20 formal Quiz questions.
+- Batch 2 Quiz keys verified A/B/C/D = 5/5/5/5. Topics cover dynamic ListView/detail, search/filter/sort, validated forms and duplicate prevention, and state synchronization across Screens.
+- Combined Batch 1–2 progress: 8/16 topics, 96/192 learning nodes, 40/80 formal Quiz questions. Full technical audit and actual editor/AI2 Companion/Android/APK testing remain pending.
+- Intermediate remains documentation-only. No module/topic runtime records, enrollment, assignment, publication, or student access were created or changed.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Quiz correction and Batch 3
+
+- A full key audit compared each marked correct option against the per-topic key summary. Batch 1's 20 marked answers were balanced A/B/C/D = 5/5/5/5; key summaries for Topics 2–4 were corrected to match the marked options.
+- Batch 2's marked answers initially were not balanced. Eight Quiz question option orders were adjusted while preserving the correct answer meaning; Batch 2 now has A/B/C/D = 5/5/5/5. All per-topic key summaries now match actual correct markers.
+- Batch 3 topics 9–12 authored in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md): 48 nodes, four Project Briefs/products/Bonus Missions/A-B checks/Reflections, and 20 formal Quiz questions with explanations. Keys verified against marked answers and summaries at A/B/C/D = 5/5/5/5.
+- Cumulative Intermediate authoring: 12/16 topics, 144/192 learning nodes, 60/80 formal Quiz questions. Cumulative key distribution A/B/C/D = 15/15/15/15.
+- Batch 3 topics cover public read-only Web API GET, JSON-to-Dictionary decoding, loading/error/timeout/retry, and TinyDB cache/offline behavior. Static technical audit and runtime validation remain pending.
+- Batch 4, Final Boss, complete editorial/static technical audits, App Inventor Editor, AI2 Companion, Android, and APK tests remain outstanding. Intermediate remains documentation-only; no module/topic runtime records, enrollment, assignment, publication, student access, database mutation, deployment, or Production change occurred.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Batch 4 authoring
+
+- Batch 4 topics 13–16 authored in [MIT_APP_INVENTOR_INTERMEDIATE_BATCH_04_TOPICS_13-16.md](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_04_TOPICS_13-16.md): 48 learning nodes, four Project Briefs/products/Bonus Missions/A-B checks/Reflections, and 20 formal Quiz questions with explanations.
+- Structural audit verified 4/4 topics, 48/48 nodes, and 4/4 of each required topic artifact. Actual marked Quiz answers match each topic key summary; Batch 4 distribution A/B/C/D = 5/5/5/5.
+- Cumulative authoring is now 16/16 topics, 192/192 learning nodes, 16/16 Project Briefs/products/Bonus Missions/A-B checks/Reflections, and 80/80 formal Quiz questions. Cumulative Quiz keys A/B/C/D = 20/20/20/20.
+- Batch 4 covers accelerometer interaction, CSV import/export, modularity/accessibility/testing, and the Aplikasi Katalog Aktivitas SMP capstone.
+- Final Boss (20 questions), complete editorial audit, static technical audit, and App Inventor Editor/AI2 Companion/Android/APK tests remain pending. No runtime behavior is claimed as tested.
+- Intermediate remains documentation-only. No module/topic IDs, runtime rows, Supabase/database changes, enrollment, assignment, publication, student access, deployment, or Production changes occurred.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate Final Boss authored
+
+- Authored [MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md](MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md): 20 integrative questions spanning Topics 1–16, each with four options and exactly one correct answer.
+- Static audit verified 20 numbered questions, 80 options, 20 correct-answer markers, 20 answer-key rows, and actual key distribution A/B/C/D = 5/5/5/5. Each key table entry corresponds to the marked correct option.
+- Optional post-answer discussions are included as editorial support, not as a required runtime/schema feature.
+- Cumulative Intermediate authoring is complete: 16/16 topics, 192/192 learning nodes, 80/80 formal Quiz questions, and 20/20 Final Boss questions. Formal Quiz key distribution = 20/20/20/20; Final Boss = 5/5/5/5.
+- Remaining: full editorial audit of all topic and assessment content, static technical/component audit, and actual App Inventor Editor/AI2 Companion/Android/APK validation. No runtime behavior is claimed as tested.
+- Documentation only. No Intermediate module/topic IDs, runtime rows, Supabase/database changes, enrollment, assignment, student access, publication, deployment, or Production changes.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate static audit checkpoint
+
+- Added [MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md](MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md) with cumulative structural audit, selected official MIT component-reference checks, corrections, and runtime matrix RT-01–RT-15.
+- Corrected Batch 4 CSV block names to the official `list to csv table` and `list from csv table`; clarified DataFile asynchronous parsing and lack of a completion event.
+- Selected technical reference checks cover ListView indexing, TinyDB and Companion sharing, Web GotText/responseCode/Timeout/JSON, AccelerometerSensor, File scopes/events, DataFile, and CSV conversion blocks.
+- Full editorial proofread, exhaustive block-by-block audit, App Inventor Editor/AI2 Companion/Android/APK testing remain pending. No runtime pass is claimed.
+- Authoring remains documentation-only. No Intermediate runtime IDs/rows, Supabase/database changes, enrollment, assignment, publication, student access, deployment, or Production changes.
+
+
+## 2026-12-25 — MIT App Inventor Intermediate editorial and static technical audit complete
+
+- Completed static editorial and technical review of all 16 Intermediate topics and their assessment material. Structural verification: 16/16 topics, 192/192 learning nodes, 16/16 Project Briefs/products/Bonus Missions/A-B checks/Reflections, 80/80 formal Quiz questions with explanations, and 20/20 Final Boss questions.
+- Every batch's 20 formal Quiz answers are balanced A/B/C/D = 5/5/5/5; cumulative Quiz distribution is 20/20/20/20. Final Boss distribution is 5/5/5/5. Marked correct options were checked against each per-topic key summary and the Final Boss key table.
+- Static corrections include Batch 4 key balance and Refleksi headings; CSV import now explicitly uses File.ReadFrom → File.GotText → list from csv table; empty Dictionary instructions use the official create empty dictionary block; Topic 15 has a buildable starter catalogue; Topic 16 screen names and CRUD flows are standardized.
+- Relevant component/block contracts were cross-checked against official MIT App Inventor documentation for Screen navigation, Dictionary/List blocks, ListView, TinyDB, Web, AccelerometerSensor, File, DataFile, and CSV. Details: [MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md](MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
+- Runtime remains **Belum diuji**: assembling all projects in App Inventor Editor, AI2 Companion tests, Android device behavior, APK build/install, and tutor/learner review remain outstanding. The static audit is not a runtime pass.
+- Intermediate remains documentation-only. No module/topic IDs or runtime rows, Supabase/database mutations, enrollment, assignment, publication, student access, deployment, or Production changes occurred.
+
+
+### Final static-audit clarifications
+
+- Procedure result pada Topik 2 Batch 1 memakai soket hasil (`result`) di blok prosedur; tidak ada blok `return` terpisah.
+- Topik 13 Batch 4 kini menyebut komponen, aset, dan event tabrakan ImageSprite secara eksplisit. Dinding menggunakan sprite persegi panjang tanpa rotasi; tabrakan mengembalikan bola ke koordinat sebelumnya.
+- Static review tetap tidak menggantikan perakitan dan pengujian proyek di editor/perangkat. Semua RT-01–RT-15 tetap **Belum diuji** sampai bukti aktual dicatat.

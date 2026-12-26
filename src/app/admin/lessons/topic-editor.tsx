@@ -9,7 +9,7 @@ type Topic = {
   project: { title: string; description: string; instructions: string; referenceUrl: string };
 };
 
-export default function TopicEditor({ moduleTitle, topics, initialSelectedId }: { moduleTitle: string; topics: Topic[]; initialSelectedId?: number }) {
+export default function TopicEditor({ moduleTitle, topics, initialSelectedId, readOnly = false }: { moduleTitle: string; topics: Topic[]; initialSelectedId?: number; readOnly?: boolean }) {
   const router = useRouter();
   const [topicList, setTopicList] = useState<Topic[]>(topics);
   const [selectedId, setSelectedId] = useState(() => topics.some((topic) => topic.id === initialSelectedId) ? initialSelectedId! : topics[0]?.id ?? 0);
@@ -98,11 +98,25 @@ export default function TopicEditor({ moduleTitle, topics, initialSelectedId }: 
       <div className="admin-topic-list-heading"><strong>Daftar topik</strong><span>{topicList.length} bagian</span></div>
       {topicList.map((topic) => <button key={topic.id} type="button" onClick={() => choose(topic.id)}
         aria-pressed={selectedId === topic.id} className={selectedId === topic.id ? "is-selected" : ""}>
-        <span className="admin-topic-number">{String(topic.orderIndex).padStart(2, "0")}</span>
+        <span className="admin-topic-number">{String(topic.orderIndex + 1).padStart(2, "0")}</span>
         <span className="admin-topic-title">{topic.title}</span>
       </button>)}
     </nav>
-    {selected && <form onSubmit={save} className="admin-topic-form">
+    {selected && readOnly && <section className="admin-topic-form admin-topic-readonly" aria-label="Detail topik read-only">
+      <div><p className="mpin-eyebrow">TOPIK {selected.orderIndex + 1} · {selected.engineTopicId}</p><h2>Detail topik</h2></div>
+      <p>{selected.description || "Belum ada deskripsi topik."}</p>
+      <div><h3>Project Brief</h3>
+        {selected.project.title ? <>
+          <p><strong>{selected.project.title}</strong></p>
+          {selected.project.description && <p>{selected.project.description}</p>}
+          {selected.project.instructions && <p>{selected.project.instructions}</p>}
+          {selected.project.referenceUrl && <p><a href={selected.project.referenceUrl} target="_blank" rel="noreferrer">Buka referensi proyek ↗</a></p>}
+        </> : <p>Belum ada Project Brief.</p>}
+      </div>
+      <Link href={"/admin/lessons/" + selected.id + "/preview"} className="admin-topic-preview-link">Pratinjau Materi Lengkap ↗</Link>
+      <p role="note">Modul ini ditampilkan dalam mode baca-saja. Penyuntingan konten dan tindakan hapus/arsip memerlukan otorisasi terpisah.</p>
+    </section>}
+    {selected && !readOnly && <form onSubmit={save} className="admin-topic-form">
       <div><p className="mpin-eyebrow">TOPIK {selected.orderIndex} · {selected.engineTopicId}</p><h2>Edit topik</h2></div>
       <Link href={"/admin/lessons/" + selected.id + "/preview"} className="admin-topic-preview-link">Pratinjau Topik ↗</Link>
       <label>Judul topik<input required maxLength={160} value={title} onChange={(e) => setTitle(e.target.value)} style={field} /></label>

@@ -3,8 +3,6 @@
 Read this file and `README.md` before every task. README is the project authority; this file defines the operational routine. This repository is `soKrizpy/b2b-v6`; do not apply old-repository assumptions without verification.
 
 
-## OWNER-ONLY MPIN CHANGE FREEZE — 2026-12-25 (HIGHEST PRIORITY)
-
 ## FINAL MPIN POLICY — IMMUTABLE UNLESS OWNER EXPLICITLY REVISES IT
 
 **The current MPIN rules are final. Do not change, reinterpret, weaken, expand, replace, or introduce new MPIN rules or behavior.** This applies to every AI agent, developer, branch, environment, and deployment.
@@ -13,8 +11,8 @@ Read this file and `README.md` before every task. README is the project authorit
 - Do not make unsolicited MPIN improvements, experiments, redesigns, migrations, security-model changes, UI changes, or configuration changes.
 - Do not alter these written MPIN rules or their priority/order as part of another task.
 - Only the owner may explicitly request a specific revision to the MPIN policy itself. Until such a request is given, preserve the rules verbatim and stop if a task conflicts with them.
-- A request to work on an unrelated feature is never permission to touch MPIN or reinterpret this policy.
 
+## OWNER-ONLY MPIN CHANGE FREEZE — 2026-12-25 (HIGHEST PRIORITY)
 
 **MPIN is strictly off-limits unless the owner gives a new, explicit, operation-specific written instruction.** This rule supersedes every older MPIN/v5 decision, implementation note, migration plan, rollout flag instruction, and historical approval anywhere in this repository.
 
@@ -24,12 +22,13 @@ Read this file and `README.md` before every task. README is the project authorit
 - If an unrelated task touches MPIN or could affect student login/credentials, stop before making that change and report the conflict. Do not work around the restriction.
 - Preserve all existing student MPINs, hashes, encrypted envelopes, keys/backups, Auth identities, login behavior, and related data exactly as found. No deletion or cleanup.
 - This freeze applies to every agent, branch, environment, Preview, Production, and the shared Supabase project. Documentation may be updated to preserve this rule; MPIN implementation/configuration/data may not.
-- If the owner's request is ambiguous, ask one concise question and make no MPIN change.
+- If the owner's request is ambiguous, ask one concise question and make no MPIN change. A request to work on an unrelated feature is never permission to touch MPIN or reinterpret this policy.
 
 
 ## Mandatory AI agent responsibility boundaries
 
-Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **GAS is UI/UX-only** and must not touch Supabase/database/schema/data/migrations, backend/API/server actions/middleware/data access, Auth/MPIN/session/token/security, environment variables/secrets, Vercel/infrastructure/CI secrets, deployment, or Git synchronization. The primary development agent owns system/backend/integration work; sensitive operations still require explicit owner approval. If a UI task reveals a backend/data-contract blocker, GAS must stop at the UI boundary and report it; no backend workaround or mock fallback is allowed. Only the owner may change this division in writing.
+Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **ChatGPT owns CURRICULUM + UI/UX and, following the owner's explicit written approval on 2026-12-25, INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content-contract mapping, Admin module visibility/editor presentation, and wiring authored content into the existing Lesson Engine. This permission does not require or authorize any external MIT App Inventor connection. The primary development agent continues to own database/Supabase objects and operations, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and cross-layer security/authorization. ChatGPT may read through existing application data contracts but must not mutate Supabase or create/change schema, tables, columns, rows, SQL, migrations, RPCs, triggers, RLS, Storage, seeds, backups, or student data. MPIN remains absolutely frozen under the owner-only rule above. No new module ID may be guessed. No deployment, merge, or GitHub sync without separate explicit authorization. If required data objects or security/authorization changes are missing, prepare a specification and stop at that boundary; never use mock/localStorage fallback. The owner may revise this division in writing.
+
 
 ## Before changing anything
 
@@ -72,12 +71,13 @@ The v5-era notes retained in `docs/` are historical source material. Current v6 
 Any AI may continue work, but must read repository docs rather than relying on chat memory. Keep `docs/AI_HANDOFF.md` factual and current. Record decisions in `docs/DECISION_LOG.md`. If two instructions conflict, stop and ask the project owner; do not silently choose a risky interpretation.
 
 ## Communication
-Use clear Indonesian for user-facing explanations. Be concise but specific. Do not ask the user to repeat facts already recorded. Ask one focused question only when a required decision is missing.
+Use clear Indonesian for user-facing explanations. Be concise but specific. Do not ask the user to repeat facts already recorded.
 
 
 ## Historical MPIN v5 implementation notes — superseded
 
 The following historical MPIN v5 implementation decisions are retained only for traceability. They are NOT authorization to change MPIN. The OWNER-ONLY MPIN CHANGE FREEZE above takes precedence. Do not act on these notes unless the owner gives a new, explicit, operation-specific written instruction.
+
 
 ## Mandatory E2E quality gate
 - Before every task, read `docs/v6/TESTING_AND_E2E_POLICY.md` in addition to the relevant feature docs.

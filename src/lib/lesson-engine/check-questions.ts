@@ -28,7 +28,39 @@ export const TOPIC_CHECK_QUESTIONS: TopicCheckQuestion[] = [
   { question: "Bagaimana cara yang baik memulai proyek akhir?", options: [{ id: "A", label: "Membuat versi dasar dulu, lalu menambah fitur satu per satu" }, { id: "B", label: "Menambahkan semua fitur sekaligus" }], correctOption: "A", correctFeedback: "Betul! Mulai dari versi sederhana yang berjalan, lalu kembangkan sedikit demi sedikit.", incorrectFeedback: "Belum tepat. Bangun versi dasar yang berjalan dulu, kemudian tambahkan fitur satu per satu." },
 ];
 
-export function getTopicCheckQuestion(topicOrderIndex: number): TopicCheckQuestion | null {
+function parseAuthoredTopicCheck(value: unknown): TopicCheckQuestion | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const input = value as Record<string, unknown>;
+  if (typeof input.question !== "string" || !input.question.trim()) return null;
+  if (!Array.isArray(input.options) || input.options.length !== 2) return null;
+  const options = input.options.map((option) => {
+    if (!option || typeof option !== "object" || Array.isArray(option)) return null;
+    const item = option as Record<string, unknown>;
+    if ((item.id !== "A" && item.id !== "B") || typeof item.label !== "string" || !item.label.trim()) return null;
+    return { id: item.id, label: item.label };
+  });
+  if (!options[0] || !options[1] || options[0].id !== "A" || options[1].id !== "B") return null;
+  if (input.correctOption !== "A" && input.correctOption !== "B") return null;
+  if (typeof input.correctFeedback !== "string" || !input.correctFeedback.trim()) return null;
+  if (typeof input.incorrectFeedback !== "string" || !input.incorrectFeedback.trim()) return null;
+  return {
+    question: input.question.trim(),
+    options: options as [CheckOption, CheckOption],
+    correctOption: input.correctOption,
+    correctFeedback: input.correctFeedback.trim(),
+    incorrectFeedback: input.incorrectFeedback.trim(),
+  };
+}
+
+/** Prefer module-authored checks; use the index-based legacy list only for Scratch Beginner. */
+export function getTopicCheckQuestion(
+  topicOrderIndex: number,
+  authoredCheck?: unknown,
+  allowLegacyScratchFallback = true,
+): TopicCheckQuestion | null {
+  const authored = parseAuthoredTopicCheck(authoredCheck);
+  if (authored) return authored;
+  if (!allowLegacyScratchFallback) return null;
   return Number.isInteger(topicOrderIndex) && topicOrderIndex >= 0
     ? TOPIC_CHECK_QUESTIONS[topicOrderIndex] ?? null
     : null;

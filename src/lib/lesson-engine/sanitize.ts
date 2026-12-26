@@ -11,9 +11,26 @@ export function removeLessonAnswerKeys(value: unknown): unknown {
   return output;
 }
 
+function sanitizeFormativeCheck(value: unknown) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  const input = value as Record<string, unknown>;
+  if (typeof input.question !== "string" || !Array.isArray(input.options)) return null;
+  return {
+    question: input.question,
+    options: input.options,
+    // The formative check is intentionally client-evaluated, like the existing Scratch check.
+    // Formal Quiz answer keys remain server-authoritative and are not returned here.
+    correctOption: input.correctOption,
+    correctFeedback: input.correctFeedback,
+    incorrectFeedback: input.incorrectFeedback,
+  };
+}
+
 export function sanitizeStudentLessonContent(content: Record<string, unknown>) {
+  const formativeCheck = sanitizeFormativeCheck(content.formativeCheck);
   return {
     learningPath: removeLessonAnswerKeys(content.learningPath ?? []),
+    ...(formativeCheck ? { formativeCheck } : {}),
     challenge: removeLessonAnswerKeys(content.challenge ?? []),
     project: removeLessonAnswerKeys(content.project ?? null),
     estimatedDurationMinutes: content.estimatedDurationMinutes ?? null,

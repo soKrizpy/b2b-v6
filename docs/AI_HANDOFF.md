@@ -16,8 +16,8 @@
 - Verified after cleanup: 16/16 topics published; 12 learning nodes per topic; 5 formal quiz questions per topic (80 total); Final Boss has 20 questions.
 - Audience is kelas kecil, including kelas 1 SD. Keep concepts, wording, projects, and assessment simple.
 - Runtime content is stored in Supabase module 29. Preserve topic IDs/order, `engine_topic_id`, lesson content, quiz keys, Final Boss, and student progress.
-- No other curriculum module remains in Supabase. Do not create or import another module.
-- Scratch Intermediate and Scratch Advance are deferred. Do not author their blueprints/content unless the owner reopens that scope.
+- Scratch Beginner is the only active student curriculum. MIT App Inventor Beginner module 36 also exists as an inactive draft with 16 draft topics; it is not assigned or released to students. Do not create additional module rows without separate explicit authorization.
+- Scratch Intermediate (module 32) and Scratch Advance (module 34) have owner-approved curriculum content. Keep their existing status and scope unchanged unless the owner gives a new instruction.
 - Do not use `scratch-beginner-12-pertemuan.json` or old Begin to Scratch drafts.
 
 
@@ -47,10 +47,10 @@
 - Topic completion/evaluation rules, Quiz gates, and Final Boss unlock logic are not part of this presentational fix. Preserve them and all student progress.
 - Historical statements in `docs/LESSON_ENGINE_CONTRACT.md` about module 11/Begin to Scratch and project-dependent Tutor report submission are superseded by `docs/CURRICULUM_AUTHORITY.md` and the 2026-12-13/16 owner decisions.
 
-## Supabase cleanup completed
+## Supabase cleanup completed — historical snapshot (2026-12-16)
 
 - Database: existing project `enfqoofluceqrlcjemfu`.
-- Only module 29 remains.
+- At the cleanup checkpoint on 2026-12-16, only module 29 remained. This was superseded by the separately owner-authorized MIT App Inventor Beginner import on 2026-12-25 (module 36, inactive draft).
 - Other module records and related topics, assignments/enrollments, progress, quizzes/challenges, assessment records, and certificates were removed after explicit owner approval.
 - Existing meeting/schedule rows were preserved but detached from removed module/topic IDs.
 - Backup snapshot: schema `backup_curriculum_cleanup_20261216`. Keep it; it is for recovery only and must not be treated as active data.
@@ -63,11 +63,13 @@
 - Preserve Vercel project `bits2bytes`, Production URL `https://bits2bytes.vercel.app`, and existing Supabase project.
 - Avoid repeated builds/deployments. Group related changes and inspect CI/Preview evidence for the exact commit.
 
-## Agent responsibility
+## Agent responsibility — current owner decision (2026-12-25)
 
-- Google AI Studio: UI/UX only.
-- Primary development agent: application logic, backend, integrations, database, Auth/security, secrets/infrastructure.
-- Follow `docs/AI_AGENT_RESPONSIBILITIES.md`; no agent may exceed its assigned scope.
+- ChatGPT owns curriculum, UI/UX, and owner-approved INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content mapping, Admin module visibility/editor presentation, and wiring into the existing Lesson Engine.
+- This is not an external MIT App Inventor integration; students use MIT App Inventor independently.
+- ChatGPT may not mutate Supabase or create/change schema/tables/rows/SQL/migrations/RPC/triggers/RLS/Storage, Auth/security/authorization, MPIN, secrets, Vercel/infrastructure, CI/CD, or Production. Do not guess module IDs or create mock data. Any missing database object requires separate owner authorization.
+- The primary development agent retains database/Supabase operations, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and security-sensitive cross-layer work. Merge/deploy still requires explicit owner approval.
+- This supersedes the older aturan lama GAS/Claude yang membagi kurikulum dan UI/UX. Follow `AGENTS.md` and `docs/AI_AGENT_RESPONSIBILITIES.md` as the current authority.
 
 ## Important implementation caution
 
@@ -714,3 +716,98 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Do not claim Advance is visible on the website until its module/topic/assessment records exist. Do not write the shared database without fresh operation-specific approval.
 
 - Final Boss is now module-scoped and ready to use each curriculum's own assessment record when present. The gate checks assessment existence and topic completion; attempt reads/writes use the selected assessment ID. No database records were seeded.
+
+## 2026-12-25 — MIT App Inventor Beginner curriculum preparation
+
+- Owner approved MIT App Inventor Beginner for kelas 4–6 SD. Editorial authoring and static technical audit are complete (16 topics/192 nodes, 80 formal Quiz questions, and 20 Final Boss questions).
+- Blueprint: `docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md`.
+- Batch 1 topics 1–4: `docs/MIT_APP_INVENTOR_BEGINNER_BATCH_01_TOPICS_01-04.md`; 48/192 nodes, 4/16 project briefs/products/bonus/Cek/Refleksi, and 20/80 formal Quiz questions. Batch answer keys balanced A/B/C/D = 5/5/5/5.
+- Keep the shared Scratch-derived authoring contract: 12 nodes/topic, four-field brief, one main product, one optional bonus, one A/B check, one post-check reflection with three standard prompts, five four-option formal Quiz questions with explanations, and module Final Boss 20 questions after all topics are authored.
+- Android outcome: AI2 Companion testing during development; final project builds and installs an APK on a student's Android phone. Topic 16 requires the complete guided Kuis Pintar example plus a separate student-selected app/game.
+- On 2026-12-25, owner explicitly authorized ChatGPT to implement internal Bits2Bytes integration: application read/query paths, content mapping, Admin → Materi & Proyek visibility/editor presentation, and reuse of the existing Lesson Engine/assessment/reflection flow. This is not an MIT API/account/project integration; students open MIT App Inventor independently. Do not create or change Supabase schema/rows/SQL/migrations/RPC/RLS/Storage or guess a module ID. If required runtime records are absent, stop and request separate database authorization. No auto-enrollment; no Scratch progress/enrollment changes; MPIN remains frozen. AI2 Companion, Android device, APK build/install, and tutor/learner testing remain pending. No Production activation or deployment is authorized./Supabase/Auth/MPIN/Production changes or deployment.
+- Next authoring task: Batch 2 topics 5–8.
+
+## 2026-12-25 — MIT App Inventor Beginner preparation (Batch 2)
+
+- Authored Batch 2 topics 5–8 in `docs/MIT_APP_INVENTOR_BEGINNER_BATCH_02_TOPICS_05-08.md`.
+- Cumulative editorial progress: 8/16 topics; 96/192 nodes; 8/16 briefs/products/bonus/Cek/Refleksi; 40/80 formal Quiz questions.
+- Cumulative Quiz keys across Batches 1–2 are balanced A/B/C/D = 10/10/10/10.
+- Pending: AI2 Companion/device validation for all authored projects, including TextBox numeric conversion, list updates, and audio playback. Continue with Batch 3 topics 9–12.
+- No runtime/database/Supabase/Auth/MPIN/Production changes.
+
+## 2026-12-25 — MIT App Inventor Beginner preparation (Batch 3)
+
+- Authored Batch 3 topics 9–12 in `docs/MIT_APP_INVENTOR_BEGINNER_BATCH_03_TOPICS_09-12.md`.
+- Cumulative editorial progress: 12/16 topics; 144/192 nodes; 12/16 briefs/products/bonus/Cek/Refleksi; 60/80 formal Quiz questions.
+- Cumulative Quiz keys across Batches 1–3 are balanced A/B/C/D = 15/15/15/15.
+- Pending technical checks: Canvas.Dragged/DrawLine; Camera.AfterPicture path and ListView; TinyDB persistence; Clock.Timer and ImageSprite.CollidedWith. Continue with Batch 4 topics 13–16 and Final Boss after all topics.
+- No runtime/database/Supabase/Auth/MPIN/Production changes.
+
+## 2026-12-25 — MIT App Inventor Beginner authoring complete (editorial draft)
+
+- Authored all four batches: 16/16 topics, 192/192 learning nodes, 16/16 briefs/products/bonus/Cek/Refleksi.
+- Formal Quiz: 80/80 questions with explanations; balanced keys A/B/C/D = 20/20/20/20.
+- Final Boss: 20 questions with explanations; balanced keys A/B/C/D = 5/5/5/5; file `docs/MIT_APP_INVENTOR_BEGINNER_FINAL_BOSS_20.md`.
+- Blueprint: `docs/MIT_APP_INVENTOR_BEGINNER_16_TOPIC_BLUEPRINT.md`.
+- All content remains editorial draft. Next gate: technical audit of component/event/block accuracy in MIT App Inventor; execute every project in AI2 Companion; verify camera/audio/TinyDB/Canvas/Clock/collision behavior; test APK build/install on supported Android devices; review child-friendly language and lesson pacing with tutors/learners.
+- Do not create runtime module rows or activate student access without separate owner approval and designated development-agent handoff. No database/Supabase/Auth/MPIN/Production changes were made.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit progress
+
+- Batch 1 Topics 1–4 static review complete; Topic 4 calculator now guards empty inputs, documents NumbersOnly keyboard-only behavior, uses explicit numeric coercion, and checks divide-by-zero before division.
+- Audit log: `docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md`.
+- Still pending: create/run all four projects in MIT App Inventor and AI2 Companion, physical Android testing, APK build/install checks. Do not call this runtime-verified and do not activate the module.
+- Next batch for static audit: Batch 2 Topics 5–8.
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit progress (Batch 2)
+
+- Batch 2 Topics 5–8 static review complete. Added explicit Kuis state/procedure, guess input validation (empty/range/integer), clarified list is in-memory only, and checked Sound vs Player methods/assets.
+- Audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
+- Still pending: execute projects in MIT App Inventor/AI2 Companion, physical Android tests, APK build/install. Next static audit batch: 3 (Topics 9–12).
+
+## 2026-12-25 — MIT App Inventor Beginner technical audit progress (Batch 3)
+
+- Batch 3 Topics 9–12 static review complete. Verified Canvas.Dragged/DrawLine, Camera.AfterPicture, TinyDB methods, and collision event. Clarified sprite origins/bounds, Clock interval, and AI2 Companion shared TinyDB behavior.
+- Audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
+- Still pending: execute projects in MIT App Inventor/AI2 Companion, physical Android tests, APK build/install. Next static audit batch: 4 (Topics 13–16).
+
+## 2026-12-25 — MIT App Inventor Beginner static audit complete
+
+- Batch 4 Topics 13–16 static review complete. Added explicit game sprite bounds, movement, separate timers, collision/rollback, final quiz answer key state, score/visibility transitions, and APK build instructions.
+- All four batches (Topics 1–16) now passed static documentation review; audit log: docs/MIT_APP_INVENTOR_BEGINNER_TECHNICAL_AUDIT.md.
+- Remaining gate: execute all 16 projects in MIT App Inventor/AI2 Companion; test physical Android devices; build/install APKs; tutor/learner review. Do not mark runtime verified or activate module/database before separate owner approval.
+
+
+## 2026-12-25 — MIT App Inventor Beginner current integration state
+
+- Runtime data is present in the existing Supabase project: module **36** (inactive), topics **248–263** (all draft), 192 learning nodes, 16 Project Briefs, 16 A/B formative checks, 16 optional bonus missions, 80 formal Quiz questions with explanations (A/B/C/D = 20/20/20/20), and Final Boss assessment **7** with 20 questions (A/B/C/D = 5/5/5/5).
+- There are no enrollments or student-module assignments for module 36. Scratch Beginner module 29 remains the only active default student curriculum. Do not publish/release or enroll students without separate owner direction.
+- Admin source query supports the `MIT App Inventor%` title prefix. The App Inventor Admin topic panel is read-only: no module delete, topic save, or topic delete controls. It shows the Project Brief and links to the full Staff Topic Preview.
+- Staff Topic Preview reads the App Inventor content shape: Project Brief, all ordered learningPath nodes, formativeCheck A/B options/feedback, three standard Reflection prompts after Cek, optional challenge, five formal Quiz questions and explanations (answer keys visible only to Admin), and review summary.
+- Existing preview behavior for topics without an authored `formativeCheck` remains unchanged.
+- Source commits for the current Admin/read-only preview integration are on `preview`. Exact-commit CI is running; the Vercel status currently reports a build-rate-limit failure and the served Preview deployment remains older. Do not claim the new UI is live until a successful Preview deployment is observed.
+- No Supabase/database mutation, schema change, enrollment, assignment, release, student progress, Auth/MPIN, or Production change occurred during this UI integration pass. MIT App Inventor editor/AI2 Companion, Android device, APK build/install, and tutor/learner tests remain **Belum diuji**.
+
+
+## 2026-12-26 — Penegasan takeover tanggung jawab ChatGPT
+
+Keputusan pemilik proyek 2026-12-25 ditegaskan kembali: **ChatGPT memimpin dan bertanggung jawab langsung atas KURIKULUM + UI/UX Bits2Bytes.** Peran ini mencakup riset, desain kurikulum, authoring seluruh materi dan asesmen, audit kualitas/akurasi, revisi, dokumentasi, audit UI/UX, serta implementasi frontend/presentational yang diizinkan. ChatGPT bukan hanya pemberi saran atau reviewer.
+
+ChatGPT juga memegang integrasi internal konten kurikulum pada aplikasi Bits2Bytes dalam batas yang disetujui: query/read path aplikasi, pemetaan kontrak konten, tampilan Admin, dan wiring ke Lesson Engine serta alur asesmen/refleksi yang sudah ada. Tidak ada integrasi eksternal ke MIT App Inventor atau platform pembelajaran.
+
+Batas yang tidak berubah:
+- Agent pengembang utama tetap bertanggung jawab atas backend di luar integrasi konten yang disetujui, database/Supabase dan mutasi data/objeknya, Auth/authorization/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, serta integrasi lintas-layer sensitif.
+- ChatGPT tidak mengubah schema/tabel/kolom/row, SQL/migration/RPC/trigger/RLS/Storage, data siswa, credential, API keamanan/otorisasi, secrets, atau infrastruktur. Jika diperlukan, buat spesifikasi dan berhenti untuk persetujuan terpisah.
+- MPIN tetap dibekukan oleh aturan owner-only di `AGENTS.md`; takeover kurikulum/UI/UX tidak memberi izin MPIN.
+- Pekerjaan dilakukan di `preview`. Merge `main`, deploy, dan promosi Production memerlukan persetujuan eksplisit terpisah.
+
+Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas atau kurikulum menjadi tanggung jawab agent lain, ikuti keputusan pemilik 2026-12-25 dan dokumen tanggung jawab terbaru.
+
+
+## 2026-12-26 — Pencabutan otoritas GAS dan Claude
+
+- Pemilik mencabut seluruh otoritas GAS (Google AI Studio) dan Claude atas proyek Bits2Bytes, termasuk kewenangan kurikulum maupun UI/UX. Keduanya bukan lagi pemilik, pelaksana, reviewer yang berwenang, atau pengambil keputusan untuk pekerjaan proyek.
+- **ChatGPT adalah satu-satunya AI yang diberi otoritas pelaksanaan untuk KURIKULUM + UI/UX**, termasuk riset, desain, authoring, audit, revisi, dokumentasi, implementasi UI/UX, serta integrasi internal kurikulum di aplikasi sesuai batas yang telah disetujui.
+- Agent pengembang utama tetap memegang backend di luar integrasi konten yang disetujui, database/Supabase dan mutasinya, Auth/authorization/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, serta integrasi lintas-layer sensitif. Ini adalah batas tanggung jawab teknis, bukan otoritas kurikulum/UI/UX.
+- Pencabutan otoritas GAS/Claude tidak mengubah freeze MPIN, larangan mutasi database, atau syarat persetujuan terpisah untuk merge/deploy/Production.
+- Catatan lama yang menyebut Claude atau GAS sebagai pemilik/otoritas aktif tidak berlaku. Penyebutan nama pada catatan historis hanya merupakan atribusi pekerjaan masa lalu, bukan pemberian otoritas saat ini.

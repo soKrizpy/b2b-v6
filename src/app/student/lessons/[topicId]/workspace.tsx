@@ -7,6 +7,7 @@ import { removeRepeatedLeadingParagraphs } from "@/lib/lesson-engine/presentatio
 import { formatJakartaDateTime } from "@/lib/date-format";
 import { MissionCelebration } from "@/components/ui/studio-illustrations";
 import { getTopicCheckQuestion } from "@/lib/lesson-engine/check-questions";
+import { SCRATCH_BEGINNER_MODULE_ID } from "@/lib/constants/curriculum";
 
 type StageKey = "brief" | "materials" | "practice" | "check" | "challenge" | "submission";
 type DisplayStageKey = StageKey | "reflection";
@@ -38,6 +39,7 @@ type Props = {
   topic: { id: number; module_id: number; module_title: string; title: string; description: string | null; order_index: number; engine_topic_id: string };
   content: {
     learningPath: Node[];
+    formativeCheck?: unknown;
     challenge: Challenge[];
     project?: { title?: string; description?: string; instructions?: string; referenceUrl?: string } | null;
     estimatedDurationMinutes: number | null;
@@ -168,7 +170,11 @@ export default function LessonWorkspace({
   quizUnlocked = false,
 }: Props) {
   const router = useRouter();
-  const checkQuestion = getTopicCheckQuestion(topic.order_index);
+  const checkQuestion = getTopicCheckQuestion(
+    topic.order_index,
+    content.formativeCheck,
+    topic.module_id === SCRATCH_BEGINNER_MODULE_ID,
+  );
   const lessonSteps = useMemo<LessonStep[]>(() => {
     const path = Array.isArray(content.learningPath) ? content.learningPath : [];
     const learningNodes = path;
