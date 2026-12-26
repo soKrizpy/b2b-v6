@@ -910,3 +910,292 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Device-specific activities require compatible hardware/permissions and documented fallback. APK build/install/run is a separate milestone from Companion testing.
 - See README, docs/MIT_APP_INVENTOR_ADVANCE_INTEGRATION_READINESS.md, and docs/MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md for the current rule.
 - This clarification does not authorize Advance runtime data creation, activation/publication, enrollment/assignment/student release, Bits2Bytes integration, merge, or deployment.
+
+
+## 2026-12-26 — Python curricula editorial preparation handoff
+
+- Owner requested Python Beginner, Python Intermediate, and Python Advance as three separate curriculum modules. Scope is curriculum/materials and documentation only, not a Python editor or code-execution product.
+- Stage 1 audit is complete: `docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md`.
+- Follow the 16-topic / 12-learning-node Bits2Bytes standard, four-field Project Brief, one runnable main project and optional bonus per topic, A/B formative check, reflection after check, five formal Quiz questions per topic, and 20-question Final Boss with balanced answer keys.
+- Use Python-specific learning nodes for text-based code: mission, concept, syntax, code tracing, solution planning, three incremental practices, complete program, test cases, debugging, and recap.
+- **Code presentation invariant:** Python is text-based, never Scratch-style colorful blocks. Show plain, copyable Python text in `python` fences; keep labels and terminal output outside code in separate `text` fences. Do not color-code Python lines by Scratch block category.
+- Code must be checked for syntax and expected output. Report static review separately from actual execution with a stated Python version. Do not claim runtime PASS without execution evidence.
+- Do not build or change an editor, IDE, terminal, interpreter/runtime in the app, code execution, sandbox, or integration. Do not touch application source, database/Supabase, Auth/MPIN, secrets, CI/CD, infrastructure, activation/publication/enrollment/assignment/student access, merge, or deployment.
+- **Historical handoff at initial request (superseded):** next step was to create the Beginner blueprint and confirm learner bands/baseline. Those decisions are now recorded and Beginner authoring is complete. Follow the latest `Python Beginner — authoring and structural audit update` below; do not start Intermediate until the remaining editorial audit is closed.
+
+
+### Python Beginner blueprint completed — 2026-12-26
+
+- Approved learner bands: Beginner grades 4–6 SD; Intermediate grades 7–9 SMP; Advance SMA.
+- Beginner blueprint: `docs/PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md` (16 topics, prerequisite progression, learner outcomes, project direction, scope boundaries).
+- Teaching baseline proposed: Python 3.12+, no third-party packages in Beginner.
+- **Historical handoff when blueprint was first completed (superseded):** the next task was to author Beginner. Beginner is now 16/16 topics complete; follow the latest static audit and output-reconciliation status below before starting Intermediate.
+- Blueprint is not full curriculum content. No code has yet been runtime-tested. Continue documentation-only on `preview`; no editor/runtime, application source, integration, DB/Supabase, IDs, activation/publication, deployment, or merge.
+
+
+### Python Beginner authoring — progress update
+
+- Batch 01 Topik 01–02 ditulis di `docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md`.
+- Progress: 2/16 topik. Setiap topik memiliki 12 nodes, project brief, main project, bonus, Cek A/B, Reflection, dan 5 Formal Quiz.
+- Belum ada interpreter execution; jangan tandai runtime PASS. Lakukan pemeriksaan struktur, editorial, dan eksekusi kode setelah batch materi lengkap.
+- Catatan progres awal Batch 01 telah superseded: seluruh Topik 01–16, Final Boss, dan runtime execution 119 listing kini selesai. Ikuti status dan langkah berikut pada bagian `Python Beginner — authoring and structural audit update` di bawah.
+
+
+### Python Beginner authoring — Batch 02 complete
+
+- Topik 03–04 tersedia di `docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md`.
+- Catatan progres awal Batch 02 telah superseded. Topik 03–04 sudah menjadi bagian dari 16 topik Beginner yang selesai; seluruh 119 listing Python telah dieksekusi pada Python 3.13.5. Rekonsiliasi output dan review editorial akhir masih berjalan.
+
+
+### Python Beginner authoring — Batch 03 complete
+
+- Topik 05–08 tersedia di `docs/PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md`.
+- Batch 03 mencakup Topik 05–08: operator hitung, comparison/Boolean logic, if/elif/else, nested decisions, dan input validation dengan isdigit(). Seluruh 16 topik kini selesai; lihat audit dan handoff Python Beginner terbaru di bagian bawah dokumen.
+
+
+### Python Beginner authoring — Batch 04 complete
+
+- Topik 09–12 tersedia di `docs/PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md`: while, for/range, break/continue, dan string.
+- Batch 04 mencakup Topik 09–12: while, for/range, break/continue, dan string. Seluruh 16 topik dan Final Boss kini selesai; seluruh 119 listing Python telah dieksekusi pada Python 3.13.5. Rekonsiliasi output menyeluruh dan review editorial akhir masih berjalan; lihat audit terbaru di `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+- Tetap kurikulum/dokumentasi saja pada `preview`; tidak ada editor/runtime, integrasi, database/Supabase, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deploy, atau merge.
+
+
+### Python Beginner authoring — 16/16 topik selesai
+
+- Batch 05 Topik 13–16: `docs/PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md`.
+- Materi inti Beginner lengkap secara editorial awal: 16 topik × 12 nodes, 16 Project Brief, proyek utama, Bonus Mission, Cek A/B, Refleksi, dan 80 Formal Quiz.
+- Capstone menggunakan list, fungsi, kondisi, while, string, dan input teks. Tidak menggunakan package eksternal atau fitur aplikasi khusus Bits2Bytes.
+- Final Boss 20 soal sudah dibuat; distribusi kunci Formal Quiz dan Final Boss sudah lulus audit. Audit struktural 16 topik/192 nodes/80 quiz lulus. Runtime execution pada Python 3.13.5 sudah memvalidasi seluruh 119 listing Python dari lima batch, seluruh 16 proyek utama, 12 kelompok skenario interaktif tambahan, dan 15 listing kode Final Boss. Berikutnya, selesaikan rekonsiliasi output baris demi baris dan review editorial mendalam.
+- Belum ada deploy/merge atau perubahan aplikasi, editor/runtime, integrasi, database, aktivasi/publikasi, enrollment/assignment, atau akses siswa.
+
+
+
+### Python Beginner — authoring and structural audit update (2026-12-26)
+
+- Beginner authoring is complete: 16/16 topics in five batch documents; 192 learning nodes; 16 Project Briefs, main projects, optional Bonus Missions, A/B checks, and reflections; 80 Formal Quiz questions.
+- Final Boss is complete: `docs/PYTHON_BEGINNER_FINAL_BOSS_20_QUESTIONS.md`, 20 questions with explanations and A/B/C/D keys balanced 5 each.
+- Structural audit: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`. All topic/node/brief/project/bonus/check/reflection/quiz counts pass. Formal Quiz keys pass A/B/C/D = 20 each after two B-to-D key-position corrections; Final Boss keys pass 5 each.
+- Runtime execution on Python 3.13.5 passed all 119 Python listings across the five batch documents; intentional debugging examples produced expected SyntaxError/NameError. Also passed 16/16 main projects, 12 additional interactive scenario groups, and 15 Final Boss code-listing checks. Manual reconciliation matched 69/69 explicit output blocks in the batch documents; the remaining 50 listings have no paired fixed-output block and their described behavior was checked. All 15 Final Boss code listings and all 80 Formal Quiz code-dependent answers/explanations passed consistency review. Editorial review corrected an unintroduced `str()` prerequisite in Topic 14: the project now uses `print()` with separate arguments, and Topic 12 explicitly teaches `str()` for string conversion. Topic 08 now validates integer text with `isdecimal()` before `int()` so accepted values are convertible. A first-pass distractor refinement revised 60 wrong options without changing the answer keys or balanced distribution. Deep editorial review of wording, age suitability, scaffolding, and practice instructions remains outstanding. See `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+- Do not start Intermediate until Beginner's remaining audit work is closed.
+- Continue documentation-only on `preview`. No Python editor/IDE/terminal/runtime product, sandbox, application source, integration, database/Supabase, Auth/MPIN, secrets, CI/CD, IDs, activation/publication, enrollment/assignment/student release, deployment, or merge.
+
+
+### Python Beginner — cross-document audit update (2026-12-26)
+
+- Cross-check of all five batches confirms 16 topics, 192 learning nodes, 16 four-field Project Briefs, 16 main projects, 16 Bonus Missions, 16 A/B checks with correct/incorrect feedback, 16 reflections with three prompts, and 80 Formal Quiz questions.
+- Formal Quiz keys remain A/B/C/D = 20/20/20/20; Final Boss is numbered 1–20 with A/B/C/D = 5/5/5/5.
+- First-pass editorial review has now covered Topics 01–16. The final cross-document assessment review and documentation reconciliation remain open; Beginner is not yet declared editorially final. Do not start Intermediate until that gate closes.
+- Owner-approved forward-preview rule is recorded in the decision log and aligned in the Python Beginner blueprint and curriculum standards. This applies to upcoming material only; no completed topic content was retroactively changed.
+- Documentation-only on preview; no app/runtime, database, deployment, or merge work.
+
+
+### Python Beginner — assessment wording clarification (2026-12-26)
+
+- Final cross-review clarified two potentially broad Formal Quiz stems: Topic 07 Q4 now explicitly says a simple `if ... else` without `elif`; Topic 09 Q2 asks why the `while` control variable must be updated. Correct options and answer positions are unchanged; the 80-question A/B/C/D distribution remains 20/20/20/20.
+- These are wording-only curriculum edits; no Python code/runtime behavior changed. See `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+
+
+### Python Beginner — final editorial closure (2026-12-26)
+
+- **Status: FINAL untuk kurikulum dan dokumentasi.** Audit penutupan telah menyelesaikan pemeriksaan manual 80 Formal Quiz, 20 Final Boss, dan integrasi Capstone Topik 13–16.
+- Semua 100 soal diperiksa untuk kejelasan stem, satu jawaban benar, konsistensi kunci dan penjelasan, kesesuaian materi, distraktor, serta petunjuk panjang opsi. Tidak ditemukan kunci salah atau jawaban benar kedua yang memerlukan perubahan substansi.
+- Topic 09 Formal Quiz Q3 diperjelas agar menyebut bahwa print dijalankan satu kali pada setiap putaran; kunci D (3 kali) tidak berubah.
+- Struktur tetap 16 topik, 192 nodes, 16 Project Briefs, 16 proyek, 16 Bonus Missions, 16 Cek A/B, 16 Refleksi, 80 Formal Quiz, dan 20 Final Boss. Distribusi kunci tetap seimbang.
+- Runtime evidence tetap: Python 3.13.5; 119 listing batch; 16 proyek utama; 12 kelompok skenario interaktif; 15 listing Final Boss; 69/69 output eksplisit direkonsiliasi.
+- **Next task:** mulai Python Intermediate untuk SMP kelas 7–9. Jangan mulai Python Advance sebelum Intermediate selesai.
+- Scope remains curriculum/materials/documentation only. No editor/runtime product, app integration, DB/Supabase, Auth/MPIN, IDs, activation/publication, enrollment/assignment/student release, CI/CD changes, deployment, or merge.
+
+
+### Python Intermediate — blueprint and Batch 01 started (2026-12-26)
+
+- Python Beginner is FINAL for curriculum/documentation; see its final closure section and static audit.
+- New Intermediate blueprint: `docs/PYTHON_INTERMEDIATE_16_TOPIC_BLUEPRINT.md`, target SMP grades 7–9, Python 3.12+, standard library only.
+- Batch 01 draft: `docs/PYTHON_INTERMEDIATE_BATCH_01_TOPICS_01-02.md` (algorithm decomposition; advanced string formatting and processing).
+- Intermediate authoring progress: 4/16 topics drafted across Batch 01 (Topics 01–02) and Batch 02 (Topics 03–04). Batch 02 has passed structural checks and both main projects were executed on Python 3.13.5; the batch is still a draft and has not completed full editorial/structural/runtime QA. Do not call the batch or module final.
+- Formal Quiz key positions follow a four-topic rotation to reach A/B/C/D = 20/20/20/20 across 80 questions. Keep this rotation consistent in future batches.
+- Python Advance remains deferred until Intermediate is complete.
+- Continue curriculum/materials/documentation only. No editor/runtime product, application source/integration, database/Supabase, Auth/MPIN, IDs, activation/publication, enrollment/assignment/student release, CI/CD changes, deployment, or merge.
+
+
+### Python Intermediate Batch 02 — Topics 03–04 (2026-12-26)
+
+- New file: `docs/PYTHON_INTERMEDIATE_BATCH_02_TOPICS_03-04.md`.
+- Topic 03: Tuple — ordered immutable data, indexing, unpacking, single-item tuple.
+- Topic 04: Set — unique values, membership, add/discard, union/intersection/difference, sorted display.
+- Structural check: 2 topics, 24 learning nodes, 2 four-field briefs, 2 projects, 2 bonus missions, 2 A/B checks, 2 reflections, and 10 Formal Quiz questions.
+- Quiz key rotation is preserved: Topic 03 C-D-A-B-C; Topic 04 D-A-B-C-D.
+- Both complete main projects and representative tuple/set operations executed successfully on Python 3.13.5. This is not a full test of every code listing or all possible paths.
+- Intermediate progress is 4/16 drafted; Batch 02 remains a draft pending full editorial, structural, and technical review. Python Advance remains deferred.
+
+
+### Python Intermediate — Batch 03 Topik 05–06 ditambahkan (2026-12-26)
+
+- File: `docs/PYTHON_INTERMEDIATE_BATCH_03_TOPICS_05-06.md`.
+- Topik 05 Dictionary dan Topik 06 Struktur Data Bersarang (list of dictionaries).
+- Progress authoring: 6/16 topik. Struktur batch lulus hitung awal: 24 nodes; dua brief empat field; dua proyek; dua bonus; dua Cek A/B; dua Refleksi; 10 quiz.
+- Rotasi kunci: Topik 05 A-B-C-D-A; Topik 06 B-C-D-A-B.
+- Kedua proyek utama dieksekusi dengan Python 3.13.5 dan output sesuai contoh. Ini bukan bukti bahwa seluruh listing, latihan, atau jalur input telah diuji.
+- Batch 03 masih draft dan membutuhkan audit editorial, teknis, distraktor, dan runtime lanjutan. Lanjutkan Batch 04 (Topik 07–08) setelah menyelesaikan pemeriksaan batch ini.
+- Otorisasi tetap kurikulum dan dokumentasi saja. Jangan menyentuh editor/runtime aplikasi, source aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
+
+
+### Python Intermediate — Batch 04 Topik 07–08 ditambahkan (2026-12-26)
+
+- File: `docs/PYTHON_INTERMEDIATE_BATCH_04_TOPICS_07-08.md`.
+- Topik 07 Fungsi Lebih Fleksibel dan Terstruktur; Topik 08 Memecah Program Menjadi Modul.
+- Progress authoring Intermediate: 8/16 topik. Hitung struktur awal: 24 nodes; 2 Project Brief empat field; 2 proyek; 2 Bonus Mission; 2 Cek A/B; 2 Refleksi; 10 quiz.
+- Kunci Formal Quiz sesuai rotasi: T07 A-B-C-D-A; T08 B-C-D-A-B.
+- Runtime Python 3.13.5: kalkulator biaya diuji untuk default, tambahan, nol peserta, dan ringkasan; proyek modular diuji melalui main.py, eksekusi helper langsung, dan import guard. Bukan runtime QA seluruh listing.
+- Batch 04 masih draft dan memerlukan audit editorial/teknis penuh. Lanjutkan batch berikutnya setelah pemeriksaan batch ini.
+- Scope tetap materi/dokumentasi; jangan menyentuh editor/runtime aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
+
+### Python Intermediate — Batch 05 Topik 09–10 (2026-12-26)
+
+- File: `docs/PYTHON_INTERMEDIATE_BATCH_05_TOPICS_09-10.md`.
+- Topik 09 Menangani Kesalahan dengan Exception; Topik 10 Membaca dan Menulis File Teks.
+- Progress authoring Intermediate: 10/16 topik (62,5%). Struktur awal terhitung: 24 learning nodes; dua Project Brief empat field; dua proyek utama; dua Bonus Mission; dua Cek A/B; dua Refleksi; 10 Formal Quiz.
+- Kunci Formal Quiz: Topik 09 A-B-C-D-A; Topik 10 B-C-D-A-B.
+- Runtime Python 3.13.5: proyek Topik 09 diuji dengan enam skenario (valid, usia di luar rentang, input teks, sesi nol, input kosong); proyek Topik 10 diuji dengan empat skenario (file belum ada, append dua catatan dan baca, input kosong, pilihan menu tidak dikenal). Semua skenario terpilih selesai tanpa crash.
+- Belum diuji: seluruh snippet praktik/bonus, semua variasi input, dan versi Python selain 3.13.5. Batch 05 masih draft, bukan final.
+- Lanjutkan Batch 06 Topik 11–12 setelah pemeriksaan Batch 05. Python Advance tetap menunggu Intermediate selesai.
+- Scope tetap kurikulum/materi/dokumentasi. Tidak ada editor/runtime aplikasi, integrasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
+
+
+### Python Intermediate — Batch 06 Topik 11–12 (2026-12-26)
+
+- File: `docs/PYTHON_INTERMEDIATE_BATCH_06_TOPICS_11-12.md`.
+- Topik 11 Menyimpan Data Terstruktur dengan JSON; Topik 12 Mengolah Data CSV.
+- Progress authoring Intermediate: 12/16 topik (75%). Struktur awal: 24 nodes; 2 Project Brief empat field; 2 proyek utama; 2 Bonus Mission; 2 Cek A/B; 2 Refleksi; 10 Formal Quiz.
+- Kunci Formal Quiz: Topik 11 A-B-C-D-A; Topik 12 B-C-D-A-B.
+- Runtime Python 3.13.5: empat skenario proyek JSON dan tujuh skenario proyek CSV lulus. Batas pengujian: proyek utama pada skenario terpilih; seluruh snippet latihan/bonus dan semua jalur belum diuji.
+- Batch 06 masih draft. Lanjutkan Batch 07 Topik 13–14 (OOP dasar: class/object, method, komposisi) setelah mempertahankan batas QA yang jelas.
+- Scope tetap kurikulum/materi/dokumentasi. Jangan menyentuh editor/runtime aplikasi, integrasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge. Python Advance menunggu Intermediate final.
+
+
+### Python Intermediate — Batch 07 Topik 13–14 (2026-12-26)
+
+- File: `docs/PYTHON_INTERMEDIATE_BATCH_07_TOPICS_13-14.md`.
+- Topik 13 OOP Dasar: Class dan Object; Topik 14 Method dan Hubungan Antarobjek.
+- Progress authoring Intermediate: 14/16 topik (87,5%). Struktur: 24 nodes; 2 Project Brief empat field; 2 proyek utama; 2 Bonus Mission; 2 Cek A/B; 2 Refleksi; 10 Formal Quiz.
+- Kunci Formal Quiz: Topik 13 A-B-C-D-A; Topik 14 B-C-D-A-B.
+- Runtime Python 3.13.5: dua proyek utama dijalankan. Topik 13 validasi object dan attribute; Topik 14 komposisi object, validasi tipe, energi, dan daftar anggota diuji. Pengujian terbatas pada kasus yang tercatat.
+- Batch 07 masih draft. Lanjutkan Batch 08 Topik 15–16 sesuai blueprint; jangan menutup Intermediate sebelum audit akhir dan Final Boss.
+- Scope tetap kurikulum/materi/dokumentasi. Jangan menyentuh editor/runtime aplikasi, integrasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge. Python Advance menunggu Intermediate final.
+
+
+### Python Intermediate — Batch 08 Topik 15–16 (2026-12-26)
+
+- File: `docs/PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md`.
+- Topik 15 Pengujian, Debugging, dan Refactoring; Topik 16 Capstone Pengelola Perpustakaan Mini.
+- Authoring materi 16/16 topik (100%), tetapi modul belum FINAL.
+- Struktur: 24 nodes; 2 Project Brief empat field; 2 proyek utama; 2 Bonus Mission; 2 Cek A/B; 2 Refleksi; 10 Formal Quiz.
+- Kunci: Topik 15 C-D-A-B-C; Topik 16 D-A-B-C-D.
+- Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih (katalog kosong, tambah buku, ID duplikat, pinjam/tolak pinjam ulang, kembali, simpan/muat ulang, JSON rusak). Tidak mengklaim seluruh jalur atau seluruh snippet telah diuji.
+- Langkah berikut: audit akhir semua 16 topik, koreksi struktur/kunci quiz global bila perlu, validasi 80 Formal Quiz dan distribusi A/B/C/D 20 masing-masing, review Final Boss 20 soal (distribusi 5 per huruf sudah lulus), audit editorial/teknis/runtime, lalu baru tutup FINAL.
+- Scope tetap kurikulum/materi/dokumentasi. Jangan menyentuh editor/runtime aplikasi, integrasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge. Python Advance menunggu Intermediate FINAL.
+
+
+### Status audit terbaru Python Intermediate (2026-12-26)
+
+- Seluruh 16 topik sudah ditulis; status authoring 16/16 bukan berarti FINAL.
+- Audit struktur PASS: 192 nodes; 16 Project Brief empat field; 16 proyek utama; 16 Bonus Mission; 16 Cek A/B; 16 Refleksi tiga prompt; 80 Formal Quiz.
+- Rotasi kunci global kini sesuai blueprint dan distribusi terverifikasi A/B/C/D = 20/20/20/20. Batch 04, 06, dan 07 diselaraskan; periksa audit jika melakukan perubahan lanjutan.
+- Final Boss 20 soal tersedia di `docs/PYTHON_INTERMEDIATE_FINAL_BOSS_20_QUESTIONS.md`; distribusi kunci 5/5/5/5.
+- Audit hasil dan pekerjaan terbuka: `docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md`.
+- Jangan menutup modul FINAL sebelum audit editorial semua topik, review semantik 80 kunci dan distraktor, pemeriksaan seluruh kode/output, dan runtime checks yang belum memiliki bukti diselesaikan.
+- Python Advance tetap menunggu Intermediate FINAL. Scope tetap materi/dokumentasi; jangan mengubah editor/runtime aplikasi, backend, database, Auth/MPIN, IDs, aktivasi/publikasi, CI/CD, deployment, atau merge.
+
+
+- Verifikasi tambahan Python 3.13.5: delapan proyek utama Batch 01–04 dijalankan ulang; semua exit code 0 dan output utama cocok dengan contoh. Topik 08 modular diuji dengan menjalankan main, helper, dan import-only (demo tidak berjalan saat import).
+- Pemeriksaan ulang struktur dan kunci: 16 topik, 192 nodes, 16 brief, 16 proyek, 16 bonus, 16 Cek A/B, 16 Refleksi, 80 quiz; distribusi quiz A/B/C/D = 20/20/20/20. Final Boss 20 soal dengan distribusi 5/5/5/5.
+
+
+### Handoff terbaru — Python Intermediate (2026-12-26)
+
+- Seluruh 16 topik telah ditulis. Review editorial dan semantik untuk 16 topik, 80 Formal Quiz, dan Final Boss 20 soal telah lulus.
+- Struktur lulus: 192 nodes; 16 Project Brief empat field; 16 proyek utama; 16 Bonus Mission; 16 Cek Pemahaman A/B; 16 Refleksi tiga prompt; 80 Formal Quiz; Final Boss 20 soal.
+- Distribusi kunci: Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Seluruh 80 soal Formal Quiz memiliki penjelasan.
+- Pemeriksaan sintaks AST seluruh 128 fenced Python blocks lulus 128/128 pada Python 3.13.5.
+- Skenario runtime terpilih pada semua 16 proyek utama telah dijalankan. Jangan mengklaim seluruh snippet Praktik/Bonus atau semua jalur input sudah runtime-tested.
+- Catatan lama tentang snippet Praktik/Bonus yang belum dijalankan telah superseded: 128/128 blok telah dieksekusi. Review manual contoh kode/output dilakukan di seluruh batch, tetapi rekonsiliasi output menyeluruh belum dilakukan.
+- Status tetap **DRAFT, belum FINAL**. Tutup semua gate di docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md sebelum mulai Python Advance.
+- Scope hanya kurikulum/materi/dokumentasi pada preview; jangan menyentuh editor/runtime aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
+
+
+### Runtime audit Python Intermediate — tambahan 2026-12-26
+
+- Batch 01–03 (Topik 01–06): seluruh 51 blok Python dijalankan pada Python 3.13.5 dan selesai tanpa exception. Snippet kontekstual dijalankan dengan urutan/variabel pendahulunya.
+- Catatan ini superseded: Batch 04–08 sebanyak 77 blok juga telah dieksekusi; total Batch 01–08 adalah 128/128 pada Python 3.13.5.
+- Python 3.12/3.14/PyPy tidak tersedia pada environment ini; tidak mengklaim uji lintas versi.
+- Intermediate tetap DRAFT sampai semua runtime gate selesai; lihat docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md.
+
+
+### Pembaruan runtime seluruh Python Intermediate — 2026-12-26
+
+- Seluruh 128 blok kode Python dari Batch 01–08 telah dieksekusi pada Python 3.13.5 tanpa exception. Snippet yang bergantung pada konteks node sebelumnya dijalankan sebagai rangkaian.
+- Pengujian file I/O memakai direktori sementara terisolasi. Skenario runtime terpilih pada seluruh 16 proyek utama juga telah diuji.
+- Batas bukti: belum dilakukan perbandingan otomatis karakter-per-karakter terhadap seluruh blok Output; jalur input-edge tambahan masih perlu direview.
+- Interpreter Python 3.12 tidak tersedia, sehingga kompatibilitas lintas versi belum terverifikasi langsung. Jangan menyebut modul FINAL sebelum gate ini dan review output ditutup.
+- Rincian per batch dan batas interpretasi: docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md.
+
+
+### Python Intermediate — handoff QA terbaru (2026-12-26)
+
+- Authoring 16/16 topik selesai; audit struktur, editorial, dan semantik PASS untuk 192 learning nodes, 80 Formal Quiz (A/B/C/D = 20/20/20/20), dan Final Boss 20 soal (5/5/5/5).
+- Seluruh 128 fenced Python code blocks dari Batch 01–08 telah dieksekusi pada Python 3.13.5 tanpa exception; snippet kontekstual dijalankan sebagai rangkaian sesuai dependensinya.
+- Contoh kode/output telah ditinjau manual di seluruh batch. Namun, belum ada rekonsiliasi menyeluruh yang menghitung setiap blok Output atau automated character-by-character diff.
+- Skenario runtime terpilih pada seluruh 16 proyek utama, termasuk kasus batas relevan yang tercantum di tabel uji, telah dijalankan. File I/O memakai direktori sementara.
+- **Satu gate utama yang masih BLOCKED:** verifikasi langsung Python 3.12, karena interpreter tersebut tidak tersedia. Python 3.13.5 adalah satu-satunya runtime yang tersedia; jangan klaim kompatibilitas Python 3.12.
+- Status tetap **DRAFT, belum FINAL**. Jangan mulai Python Advance sampai gate Python 3.12 ditutup atau pemilik menyetujui perubahan baseline secara eksplisit.
+- Scope hanya kurikulum, materi, dan dokumentasi pada `preview`. Tidak ada perubahan editor/runtime produk, aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment/student release, CI/CD, deployment, atau merge.
+
+
+## Python Intermediate — status audit terbaru (2026-12-26)
+
+- Rekonsiliasi manual sumber-ke-output untuk seluruh delapan batch (Topik 01–16) telah selesai. Output terminal, sesi interaktif, dan isi file hasil program diperiksa terhadap kode; pseudocode, perintah terminal, dan ringkasan test runner dipisahkan dari output program.
+- Ditemukan satu ketidaksesuaian transkrip pada capstone Topik 16: menu tidak ditampilkan ulang pada setiap iterasi dan jarak baris belum mencerminkan kode. Transkrip telah diperbaiki pada `docs/PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md` (commit `6388c01fd7237b0b588cd1629e3c9163a996a8b4`).
+- Tidak dilakukan automated character-by-character diff dan tidak dicantumkan angka total output yang cocok karena blok teks mencakup beberapa kategori berbeda. Jangan mengklaim semua kombinasi input atau semua jalur runtime telah diuji.
+- Runtime terverifikasi: Python 3.13.5; 128/128 blok Python telah dieksekusi tanpa exception dan skenario terpilih pada 16 proyek utama lulus.
+- Python 3.12 belum tersedia untuk uji langsung. Pemeriksaan interpreter terpasang melalui uv hanya menemukan Python 3.13.5; Docker juga tidak tersedia pada environment ini. Tidak menggunakan CI/CD untuk menutup keterbatasan tersebut.
+- **Status modul tetap DRAFT, belum FINAL.** Gate tersisa: verifikasi kompatibilitas Python 3.12 pada environment yang menyediakan interpreter tersebut. Python Advance belum dimulai.
+
+
+## Verifikasi statis kompatibilitas Python 3.12 — 2026-12-26
+
+Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenced Python blocks dipindai untuk fitur sintaks dan API yang diketahui baru tersedia pada Python 3.13. Pemeriksaan mencakup antara lain:
+- sintaks default parameter tipe pada generic function/class (PEP 696);
+- `copy.replace()`, `compression.zstd`, `dbm.sqlite3`, dan `PythonFinalizationError`;
+- `warnings.deprecated`, API typing baru `ReadOnly`/`TypeIs`/`NoDefault`, `math.fma()`, `asyncio.Queue.shutdown()`, `os.reload_environ()`, serta `pathlib.Path.info`.
+
+**Hasil:** tidak ditemukan penggunaan fitur-fitur tersebut pada 128 blok. Import yang terdeteksi adalah modul standard library yang tersedia sebelum atau pada Python 3.12 (`csv`, `json`, `math`, `pathlib`, `random`, `unittest`) serta modul lokal yang dibuat dalam proyek latihan (`agenda_tools`, `kalkulasi`, `perpustakaan`, `salam_tools`).
+
+**Batas pemeriksaan:** ini adalah pemindaian statis berbasis pola untuk fitur 3.13 yang dikenal, bukan bukti runtime Python 3.12 dan bukan audit menyeluruh seluruh API standard library. Pemeriksaan grammar Python 3.12 dan eksekusi interpreter 3.12 belum dapat dilakukan pada environment ini. Python 3.12 tidak terpasang; `uv python install 3.12 --offline` gagal karena paket interpreter tidak tersedia dalam cache dan jaringan dinonaktifkan. Docker juga tidak tersedia.
+
+**Kesimpulan gate:** tidak ada indikasi statis yang ditemukan bahwa materi sengaja bergantung pada fitur Python 3.13, tetapi kompatibilitas Python 3.12 belum terbukti. Status Intermediate tetap **DRAFT** sampai seluruh kode diuji dengan interpreter Python 3.12 pada environment yang menyediakannya.
+
+
+## Status penutupan Python Intermediate — 2026-12-26
+
+- Pengguna melaporkan Python 3.12.7 terpasang dan pemeriksaan sintaks `compile()` berhasil.
+- Runtime 128 blok sebelumnya diuji pada Python 3.13.5; jangan menyebutnya sebagai runtime Python 3.12.7.
+- Uji runtime Python 3.12.7 tidak dilanjutkan atas keputusan pengguna. Tidak perlu mendesak atau meminta pengujian tambahan.
+- Status: **DRAFT — materi dan audit statis selesai; verifikasi runtime Python 3.12.7 belum dikonfirmasi**.
+- Tetap dalam cakupan kurikulum/dokumentasi. Tidak ada perubahan aplikasi, database, Auth/MPIN, CI/CD, deployment, atau merge.
+
+
+## Python Advance — authoring dimulai (2026-12-26)
+
+- Blueprint SMA: `docs/PYTHON_ADVANCE_16_TOPIC_BLUEPRINT.md` (16 topik).
+- Delapan batch Topik 01–16 tersedia di `docs/PYTHON_ADVANCE_BATCH_01_TOPICS_01-02.md` hingga `docs/PYTHON_ADVANCE_BATCH_08_TOPICS_15-16.md`.
+- Progress saat checkpoint ini: 16/16 topik, 192/192 learning nodes, 80/80 Formal Quiz, dan 20/20 Final Boss sudah ditulis.
+- Tracker QA: `docs/PYTHON_ADVANCE_STATIC_AUDIT.md`. Authoring selesai; QA masih terbuka. Struktur 16 topik/192 nodes dan seluruh payload sudah dihitung; Formal Quiz keys A/B/C/D = 20/20/20/20; Final Boss 5/5/5/5. Lanjutkan review semantik/editorial, static syntax/import, dan runtime sebelum menyatakan FINAL.
+- Python harus tetap teks biasa, copyable; pisahkan code dan output. Baseline Python 3.12+, standard library only.
+- Cakupan tetap kurikulum/dokumentasi. Tidak ada module/topic IDs, runtime records, editor/runtime aplikasi, database, Auth/MPIN, aktivasi/publikasi, CI/CD, deployment, atau merge.
+
+
+### Python Advance — latest handoff (2026-12-27)
+
+- Authoring complete: 16/16 topics, 192 learning nodes, 16 four-field briefs, 16 main projects, 16 bonus missions, 16 A/B checks, 16 reflections, 80 Formal Quiz, and 20 Final Boss questions.
+- Verified Formal Quiz answer-key distribution A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Assessment semantics reviewed. Batch 08 Topic 15 first quiz option order was normalized to A/B/C/D without changing its correct answer.
+- Current audit: `docs/PYTHON_ADVANCE_STATIC_AUDIT.md`. Remaining non-runtime work: final editorial pass across all topics and static syntax/import verification. Runtime execution is not claimed; do not make optional runtime QA an automatic main-merge blocker absent a real compatibility failure or explicit release requirement.
+- Scope remains Python curriculum and documentation only. No app, editor/runtime product, DB/Supabase, Auth/MPIN, CI/CD configuration, or deployment changes.

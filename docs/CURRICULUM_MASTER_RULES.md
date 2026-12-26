@@ -202,7 +202,7 @@ Bits2Bytes is a multi-program learning platform, not a single-subject Scratch or
 |---|---|---|
 | Scratch | Beginner is the reference module; further levels are separate future curriculum decisions | Beginner reference exists |
 | MIT App Inventor | Beginner, Intermediate, Advance | Beginner blueprint drafted; Intermediate and Advance planned |
-| Python | Beginner, Intermediate, Advance | Planned |
+| Python | Beginner, Intermediate, Advance | Beginner editorially final; Intermediate blueprint and Batch 01 authoring started; Advance planned |
 | Roblox Studio | Beginner, Intermediate, Advance | Planned |
 | HTML/CSS / Web Development | Level structure to be defined in its own roadmap | Planned |
 | Godot / Game Development | Level structure to be defined in its own roadmap | Planned |

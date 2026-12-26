@@ -1,3 +1,33 @@
+## 2026-12-26 — Python Beginner Formal Quiz distractor refinement
+
+- First-pass editorial review revised 60 wrong options across the five Beginner batch documents. Irrelevant distractors were replaced with plausible misunderstandings of nearby Python concepts.
+- Answer keys were preserved; the 80-question distribution remains A/B/C/D = 20/20/20/20.
+- A semantic check caught and removed two distractors that could be interpreted as a second correct answer after revision.
+- Remaining editorial gate: child-facing wording, grade 4–6 suitability, scaffolding, and practice instruction clarity across all 16 topics.
+
+## 2026-12-26 — Python Beginner input validation hardening
+
+- Topic 08 changed integer-text validation from `isdigit()` to `isdecimal()` before `int()`. The latter rejects digit-like characters such as superscript `²` that `isdigit()` accepts but `int()` cannot convert.
+- Verified valid levels 1–5, out-of-range 0/6, words, empty input, negative and decimal text, superscript digits, and Arabic-Indic decimal digits on Python 3.13.5. Every accepted value converted successfully; invalid/out-of-range input followed the intended message path.
+- No new runtime feature, package, database, or app integration was added. Curriculum/documentation only on `preview`.
+
+## 2026-12-26 — Python Beginner editorial prerequisite correction
+
+- Review of Topic 14 found `str(total)` in the main project even though explicit string conversion had not yet been taught. The project was simplified: `hitung_total()` returns a number and `tampilkan_hasil()` prints the name and number as separate arguments.
+- Topic 12 now explicitly introduces `str()` conversion before referencing it in TypeError troubleshooting.
+- The revised Topic 14 project was executed on Python 3.13.5 and printed the expected result.
+- Remaining Beginner gate: deep editorial review of child-facing wording, grade 4–6 suitability, scaffolding, practice instructions, and distractor quality. Do not start Intermediate before this is closed.
+- Documentation-only changes on `preview`; no app, runtime, backend, database, integration, activation, deployment, or merge work.
+
+## 2026-12-26 — Python Beginner output reconciliation and quiz review
+
+- Manual reconciliation across the five batch documents matched all 69 explicit output blocks to the documented Python behavior. The other 50 of 119 listings are interactive/practice/error-demonstration snippets without a paired fixed-output block; their described behavior and test scenarios were checked.
+- All 15 code listings in the 20-question Final Boss were mapped to the answer key; code-dependent answers and explanations were consistent, including the intentional NameError debugging example.
+- All 80 Formal Quiz questions were reviewed for code/answer/explanation consistency. No incorrect key or code-dependent explanation was found in this pass. Existing balanced key distributions remain unchanged.
+- Audit record: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+- Remaining: deep editorial review of the full 16-topic learner experience, wording, age suitability, scaffolding, and distractor quality. Do not start Intermediate until Beginner audit is closed.
+- Documentation-only on `preview`; no app/runtime, database, integration, activation, deployment, or merge changes.
+
 ## 2026-12-26 — MIT App Inventor Advance deep editorial pass
 
 - Keep current scope limited to curriculum documents and static technical review; no integration or database work.
@@ -1378,3 +1408,82 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Device-specific features must be tested on compatible devices before their activity is treated as validated. Runtime results require evidence and environment details; untested cases remain untested.
 - APK build/install/execution is a separate project milestone and is recorded separately from AI2 Companion.
 - This decision changes the curriculum validation sequence only. It does not authorize database mutations, module creation/activation, publication, enrollment, assignment, student release, Bits2Bytes integration, merge, or deployment.
+
+
+## 2026-12-26 — Python Beginner, Intermediate, and Advance editorial preparation
+
+- Owner requested preparation of three distinct Python curricula: Beginner, Intermediate, and Advance.
+- Scope is curriculum/material authoring only: topic progression, learning content, code examples, practice, projects, assessments, audits, and documentation. Explicitly excluded: Python editor/IDE/terminal, application interpreter/runtime, code execution service, sandbox, integrations, application behavior, database/Supabase, activation/publication, enrollment/assignment, deployment, and merge.
+- Stage 1 read-only audit completed against AGENTS, README, curriculum authority/master rules, Lesson Engine contracts, App Inventor/Scratch curriculum blueprints, and current application content/assessment readers.
+- Python will use the Bits2Bytes 16-topic/12-node rhythm and assessment standards, with the 12 nodes adapted for text-based programming. Python examples must be valid, have explained outputs, and be distinguished between static review and actual interpreter execution.
+- No Python topics, projects, questions, runtime records, module IDs, or code tests have been created at this stage. See `docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md`.
+- Work proceeds in order: Beginner, Intermediate, Advance. No existing curriculum or runtime data is to be modified.
+
+
+## 2026-12-26 — Python curriculum learner bands and Beginner blueprint
+
+- Owner approved learner bands: Python Beginner for grades 4–6 elementary school, Python Intermediate for grades 7–9 junior high school, and Python Advance for senior high school.
+- Completed the Python Beginner 16-topic blueprint at `docs/PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md`.
+- Proposed Python 3.12+ as the teaching baseline; Beginner examples use built-ins/standard library only and avoid third-party package installation.
+- The 16-topic progression covers first program, values/types, variables, input/output, arithmetic, comparisons/logic, decisions, nested decisions/input validation, while, for/range, loop control, strings, lists, functions, testing/debugging, and an integrated text-app capstone.
+- This is curriculum design only. Full lesson authoring and interpreter execution tests have not yet been performed; no editor/runtime/integration/database/activation/publication/deployment changes were made.
+
+
+## 2026-12-26 — Python Beginner authoring Batch 01
+
+- Menulis materi lengkap Topik 01–02 di `docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md`.
+- Kedua topik memuat 12 nodes, Project Brief, proyek utama, Bonus Mission, Cek Pemahaman A/B, Refleksi, dan masing-masing lima Formal Quiz beserta alasan jawaban.
+- **Snapshot saat Batch 01 dibuat (historis, sudah disupersede):** authoring 2/16; runtime belum diuji. Status terbaru: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+- Perubahan hanya dokumentasi kurikulum di branch `preview`; tidak ada perubahan aplikasi, database, integrasi, aktivasi, deployment, atau merge.
+
+
+## 2026-12-26 — Python Beginner authoring Batch 02
+
+- Menulis materi Topik 03–04: variabel/assignment dan input/output beserta konversi int().
+- File: `docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md`.
+- **Snapshot saat Batch 02 dibuat (historis, sudah disupersede):** authoring 4/16; runtime belum diuji. Status terbaru: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+- Tetap dokumentasi kurikulum saja pada `preview`; tidak ada perubahan editor/runtime produk, integrasi, database, aktivasi, deployment, atau merge.
+
+
+## 2026-12-26 — Python Beginner authoring Batch 03
+
+- Menulis Topik 05–08: operasi aritmetika; perbandingan dan logika; if/elif/else; percabangan bertingkat dan validasi input.
+- File: `docs/PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md`.
+- **Snapshot saat Batch 03 dibuat (historis, sudah disupersede):** authoring 8/16; runtime belum diuji. Status terbaru: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+- Perubahan dokumentasi kurikulum di branch `preview` saja; tidak ada perubahan produk, integrasi, database, aktivasi, deployment, atau merge.
+
+
+## 2026-12-26 — Python Beginner authoring Batch 04
+
+- Menulis Topik 09–12: perulangan while; for dan range; pengendalian loop dengan break/continue; pengolahan string.
+- File: `docs/PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md`.
+- **Snapshot saat Batch 04 dibuat (historis, sudah disupersede):** authoring 12/16; topik 13–16, Final Boss, dan runtime QA saat itu belum selesai. Status terbaru: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`. Perubahan saat itu hanya dokumentasi kurikulum di `preview`; tidak ada editor/runtime produk, integrasi, database, aktivasi, deployment, atau merge.
+
+
+## 2026-12-26 — Python Beginner authoring Batch 05 selesai
+
+- Menulis Topik 13–16: list; fungsi dengan parameter/return; pengujian dan debugging; capstone Pengelola Misi Harian.
+- File: `docs/PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md`.
+- Authoring materi inti Beginner selesai **16/16 topik**. Setiap topik memiliki 12 learning nodes, Project Brief empat field, proyek utama, Bonus Mission, Cek A/B, Refleksi, dan lima Formal Quiz.
+- Berikutnya susun Final Boss 20 soal dan lakukan audit menyeluruh terhadap 16 topik/80 soal, distribusi kunci A/B/C/D, editorial kelas 4–6 SD, struktur payload, akurasi sintaks/output, privasi, dan eksekusi interpreter Python 3.12+.
+- Kode belum diuji runtime. Perubahan dokumentasi kurikulum di `preview` saja; tidak ada editor/runtime produk, integrasi, database, aktivasi, deployment, atau merge.
+
+
+
+## 2026-12-26 — Python Beginner Final Boss and structural audit
+
+- Created `docs/PYTHON_BEGINNER_FINAL_BOSS_20_QUESTIONS.md`: 20 integrative questions, four options and explanation per question, answer-key distribution A/B/C/D = 5/5/5/5.
+- Completed structural audit for all 16 topics: 192 learning nodes; 16 four-field Project Briefs; 16 main projects; 16 optional Bonus Missions; 16 A/B Cek Pemahaman; 16 Reflections; and 80 Formal Quiz questions.
+- Formal Quiz key distribution initially measured 20/22/20/18. Two B/D option-position corrections were made in Batch 01 and Batch 04. Recheck confirms A/B/C/D = 20/20/20/20.
+- Added `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`. Required structural counts and answer distributions pass. The document records editorial/technical static review and outstanding runtime QA.
+- Runtime execution was subsequently performed on Python 3.13.5 for all 119 Python listings across the five batch documents. Intentional debugging examples produced expected SyntaxError/NameError; 16/16 main projects, 12 additional interactive scenario groups, and 15 Final Boss code-listing checks passed. Line-by-line output reconciliation and deep editorial review remain outstanding. See `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+- Documentation-only changes on `preview`; no app/editor/runtime, integration, database/Supabase, IDs, activation/publication, enrollment/assignment, student release, deployment, or merge.
+
+
+## 2026-12-26 — Owner direction: concept previews in upcoming Python topics
+
+- Untuk materi Python yang ditulis mulai topik berikutnya, konsep yang baru akan diajarkan pada topik selanjutnya boleh diperkenalkan lebih awal sebagai pemanasan.
+- Setiap pratinjau wajib disertai penjelasan singkat, konkret, dan ramah anak tepat saat pertama digunakan; jangan membiarkan sintaks atau istilah baru menjadi prasyarat tersembunyi.
+- Pratinjau tidak boleh menggantikan pembahasan utama pada topik yang memang menjadwalkan konsep tersebut.
+- Keputusan ini berlaku ke depan dan **tidak mewajibkan revisi retroaktif** terhadap materi Python Beginner yang sudah ditulis. Konten lama dibiarkan sebagaimana adanya kecuali pemilik meminta revisi khusus.
+- Contoh konsep yang dapat diberi penjelasan singkat saat diperlukan: operator penugasan ringkas, langkah negatif pada `range()`, escape sequence seperti `\n`, atau penggunaan variabel/list yang didefinisikan di luar fungsi.
