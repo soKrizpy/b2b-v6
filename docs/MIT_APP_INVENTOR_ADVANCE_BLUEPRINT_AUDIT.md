@@ -75,3 +75,17 @@ Audit ini hanya mengizinkan keputusan editorial untuk blueprint Advance. Tidak a
 - DataFile didukung untuk CSV/JSON tetapi parsing bersifat asinkron dan dokumentasi komponen tidak mencantumkan completion event. Karena itu, Topik 8 memakai jalur File.ReadFrom → File.GotText → Web.JsonTextDecodeWithDictionaries yang memiliki event selesai eksplisit.
 - BluetoothClient.AddressesAndNames menggabungkan alamat dan nama perangkat; recipe Topik 11 memisahkan alamat sebelum Connect.
 - Semua nama event/property dalam [Block Recipes](MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) tetap harus dirakit dan diverifikasi di editor; audit referensi tidak membuktikan runtime perangkat.
+
+
+## 9. Status setelah authoring empat batch (2026-12-26)
+
+Audit pada bagian 1–8 adalah audit blueprint awal. Setelah audit tersebut, seluruh empat batch telah ditulis dan diperiksa sebagai satu modul lengkap:
+- 16/16 topik dan 192/192 learning nodes.
+- 16 Project Brief empat field, 16 proyek utama, 16 Bonus Missions.
+- 16 Cek Pemahaman A/B dengan kunci dan dua feedback; 16 Refleksi setelah Cek.
+- 80 Formal Quiz dengan lima soal/topik, empat opsi, pembahasan, dan kunci seimbang A/B/C/D = 20/20/20/20.
+- Final Boss 20 soal, kunci seimbang A/B/C/D = 5/5/5/5.
+- Audit panjang opsi: jawaban benar bukan opsi terpanjang pada 0/80 Formal Quiz dan 0/20 Final Boss. Pengecoh yang sebelumnya memiliki frasa tambahan tidak alami telah dibersihkan; redaksi jawaban benar dipadatkan tanpa mengubah kunci atau pembahasan.
+- Rincian lengkap ada di [Static Editorial and Technical Audit](MIT_APP_INVENTOR_ADVANCE_STATIC_AUDIT.md). Seluruh recipe dan fitur perangkat tetap **Belum diuji** di MIT App Inventor Editor/AI2 Companion/Android/APK.
+
+Status ini tetap dokumentasi/editorial di branch `preview`; tidak ada runtime integration, database, activation, publication, enrollment, atau student release.
