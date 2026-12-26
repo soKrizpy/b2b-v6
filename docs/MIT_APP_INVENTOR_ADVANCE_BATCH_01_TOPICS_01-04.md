@@ -62,7 +62,7 @@
 
 ### Formal Quiz — 5 soal
 1. Apa fungsi utama prosedur BangunDaftar?  
-   A. Mengemas langkah daftar agar berulang.  
+   A. Mengemas langkah daftar.  
    B. Membuka Screen baru secara otomatis.
    C. Menyimpan semua data ke internet.  
    D. Mengubah ID menjadi password.  
@@ -101,7 +101,7 @@
   {
     "question": "Apa fungsi utama prosedur BangunDaftar?",
     "options": [
-      "Mengemas langkah daftar agar berulang.",
+      "Mengemas langkah daftar.",
       "Membuka Screen baru secara otomatis.",
       "Menyimpan semua data ke internet.",
       "Mengubah ID menjadi password."
