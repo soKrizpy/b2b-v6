@@ -30,7 +30,7 @@ Konten tervalidasi secara statis: 16 topik, 192 learning nodes, 16 Project Brief
 
 Pemeriksaan source pada branch preview menunjukkan jalur aplikasi berikut sudah berbasis data modul/topik, bukan ID Scratch yang tetap:
 
-- Admin → Materi & Proyek mengambil modul dengan judul berawalan MIT App Inventor dan menampilkan topiknya read-only. Record module 37 dan 16 topiknya sekarang sudah tersedia; audit tampilan Admin Preview masih perlu dilakukan.
+- Admin → Materi & Proyek mengambil modul dengan judul berawalan MIT App Inventor dan menampilkan topiknya read-only. Record module 37 dan 16 topiknya tersedia; source-level audit untuk daftar Admin dan route preview lulus. Visual audit dengan sesi Admin nyata belum dapat dilakukan.
 - Staff Topic Preview sudah membaca project, learningPath, formativeCheck, challenge, quiz, dan review dari lesson_content.
 - Student enrollment dan Quest Map memilih modul berdasarkan enrollment aktif. Workspace mengambil module_id dari topic yang dibuka.
 - Formal Quiz memvalidasi lima soal per topik, empat opsi, answer_index 0–3, dan explanation; ini cocok dengan struktur Intermediate.
@@ -71,9 +71,9 @@ Kontrak berikut telah dipenuhi dengan pola schema module 36. Tidak ada schema ba
 
 ## 4. Langkah tersisa sebelum aktivasi
 
-1. Audit Admin → Materi & Proyek pada Preview untuk memastikan module 37 dan 16 topik tampil benar; periksa Staff Topic Preview, Quiz, Cek Pemahaman, Refleksi, Bonus Mission, dan Final Boss.
+1. Source-level audit Admin dan Staff Topic Preview selesai; visual audit memakai akun Admin/Tutor nyata dan pengujian interaktif Student masih tersisa. Tutor preview memang mensyaratkan topik published serta meeting milik Tutor, sehingga belum dapat dibuka untuk topik draft.
 2. Selesaikan handoff Tutor Reports API yang masih mengisi module_name Scratch Beginner secara tetap; backend owner harus menyelesaikannya dengan relasi topik→modul terverifikasi.
-3. Jalankan Typecheck, Unit, Production Build, dan Playwright E2E pada exact Preview SHA; deployment dan hasil CI untuk commit terakhir masih harus diverifikasi.
+3. Pada Preview SHA `e3236dc0acda4dced15900447999e6ab579b0e41`, Typecheck, Unit, Production Build, Migration Smoke, Playwright E2E, dan PR E2E Gate telah lulus; deployment Preview berstatus READY. Setiap commit baru tetap memerlukan CI/E2E exact-SHA.
 4. Lakukan review pemilik terhadap konten dan hasil runtime. Publikasi topik, is_active, Final Boss availability, enrollment, assignment, jadwal, dan release siswa adalah operasi data terpisah yang membutuhkan persetujuan eksplisit.
 5. Hanya setelah pemilik memberi instruksi aktivasi yang spesifik, lakukan perubahan status/publikasi dan assignment sesuai prosedur keamanan yang ada.
 
@@ -100,3 +100,36 @@ Audit source Preview menemukan satu ketergantungan backend yang belum boleh diub
 Perbaikan presentasi yang aman pada Preview: empty state daftar Laporan Tutor menggunakan istilah netral “modul yang aktif”, bukan Scratch Beginner.
 
 Sebelum Intermediate dinyatakan siap operasional, pemilik backend harus menyelesaikan dan menguji handoff tersebut. Runtime content sudah diimpor ke module 37; batasan ini hanya menyangkut ketepatan metadata Tutor Reports.
+
+
+## 7. Audit runtime dan alur preview — 2026-12-26
+
+### Validasi data Supabase
+
+Query agregat terbaru pada module 37 mengonfirmasi:
+
+- Module 37 tetap `is_active = false`.
+- 16/16 topik ada dan seluruhnya `draft`; 0 published.
+- 16/16 memiliki tepat 12 learning nodes.
+- 16/16 memiliki Project Brief dengan empat field wajib.
+- 16/16 memiliki Cek Pemahaman A/B dengan kunci dan kedua feedback.
+- 16/16 memiliki lima soal Formal Quiz.
+- 16/16 memiliki Bonus Mission.
+- 16/16 memiliki `review.learned` dan `review.keyConcepts`.
+- Final Boss assessment 8 memiliki 20 soal.
+
+### Pemeriksaan source Admin/Staff/Student
+
+- `src/app/admin/lessons/page.tsx` mengambil modul dengan filter `title.ilike."MIT App Inventor%"`; topik non-archived ditampilkan, dan modul MIT App Inventor memakai editor read-only. Dengan demikian module 37 akan masuk ke daftar Admin tanpa aktivasi.
+- `src/app/admin/lessons/[topicId]/preview/page.tsx` dapat memuat topik draft untuk pratinjau Admin.
+- `src/components/lesson-engine/staff-topic-preview.tsx` menampilkan Project Brief, seluruh learningPath, Cek Pemahaman dan feedback, tiga pertanyaan Refleksi, Bonus Mission, Formal Quiz beserta pembahasan untuk Admin, dan Rangkuman.
+- `src/app/tutor/lessons/[topicId]/preview/page.tsx` hanya menerima topik published dengan `published_at` dan meeting yang dimiliki Tutor. Karena Intermediate masih draft dan belum dijadwalkan, route Tutor preview memang belum dapat digunakan; ini bukan bug yang perlu diakali.
+- `src/app/student/lessons/[topicId]/workspace.tsx` menampilkan tiga prompt Refleksi setelah Cek Pemahaman dan menyimpan jawaban melalui endpoint refleksi. Pertanyaan runtime yang digunakan adalah: “Apa hal baru yang kamu pelajari hari ini?”, “Bagian mana yang paling kamu sukai?”, dan “Bagian mana yang masih terasa sulit?”. Prompt ini berasal dari UI bersama, bukan field refleksi per-topik di `lesson_content`.
+
+### Batas verifikasi visual
+
+Deployment Preview merespons HTTP 200 pada `/admin/lessons`, tetapi request tanpa sesi aplikasi Admin menampilkan halaman **Akses Ditolak**. Karena tidak ada sesi Admin/Tutor/Student yang tersedia dalam audit ini, tampilan setelah login dan interaksi real-user belum diverifikasi. Jangan menyebut source-level audit sebagai pengganti uji visual/E2E role nyata.
+
+### Status setelah audit
+
+Struktur data dan kompatibilitas source-level untuk Admin/Staff/Student telah diperiksa. Modul masih **belum siap diaktifkan** karena visual/role-based runtime audit belum dilakukan dan metadata Tutor Reports API masih hardcoded ke Scratch Beginner. Tidak ada status modul/topik yang diubah selama audit ini.
