@@ -1333,3 +1333,6 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Technical boundaries documented: BluetoothClient uses Bluetooth Classic SPP, CloudDB exercises use fictional data only, FilePicker may return content URI, DataFile was not used for the main import flow because no completion event is documented, and location/media/sensor features require physical-device tests.
 - No Supabase/database operations, Advance module/topic/assessment IDs, activation, publication, enrollment, assignment, student release, Auth/MPIN, secrets, infrastructure, CI/CD, merge to main, or Production deployment were performed.
 - Runtime testing in MIT App Inventor Editor, AI2 Companion, Android, APK, and authenticated Bits2Bytes Advance pages remains **Belum diuji**. Older documentation's Intermediate runtime status is inconsistent and requires read-only reconciliation before any future import.
+
+- Added detailed block assembly guidance for all 16 projects and a runtime matrix with 16 MIT App Inventor device cases plus 9 Bits2Bytes role-flow cases. All remain **Belum diuji**.
+- Final answer-length audit: correct option is not the longest in 0/80 Formal Quiz questions and 0/20 Final Boss questions; key distributions remain balanced.
