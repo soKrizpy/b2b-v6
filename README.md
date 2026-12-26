@@ -658,3 +658,9 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 
 - [Batch 02 — Topik 03–04](docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md) telah ditambahkan: variabel, assignment, pembaruan nilai, input/output, dan konversi input angka.
 - Progress authoring: 4/16 topik. Kode masih berstatus **Belum diuji runtime**; tidak ada perubahan aplikasi atau database.
+
+
+### Python Beginner — authoring Batch 03
+
+- [Batch 03 — Topik 05–08](docs/PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md) ditambahkan: operasi hitung, perbandingan/logika, percabangan, dan validasi input.
+- Progress authoring: 8/16 topik (50%). Seluruh kode masih **Belum diuji runtime**; audit final belum dilakukan.
