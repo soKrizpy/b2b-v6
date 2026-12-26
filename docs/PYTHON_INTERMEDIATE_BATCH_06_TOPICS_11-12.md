@@ -176,7 +176,9 @@ def baca_pengaturan():
 
 
 print("=== Penyimpan Konfigurasi Permainan ===")
-simpan_pengaturan(pengaturan_awal)
+if not file_konfigurasi.exists():
+    simpan_pengaturan(pengaturan_awal)
+
 hasil = baca_pengaturan()
 
 if hasil is not None:
