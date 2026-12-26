@@ -128,3 +128,9 @@ No Supabase/database reads or writes were performed in this audit pass. No modul
 - Topic 7 conflict records now include `baseRevision` and `revision`. A conflict is identified when distinct changeIds for the same record were created from the same baseRevision; this is clearer than comparing revision numbers alone.
 - Topic 14 now asks students to test focus order and control announcements with Android TalkBack where available. It explicitly avoids promising universal screen-reader support from App Inventor components.
 - Runtime matrix ADV-RT-07 and ADV-RT-14 now include these cases. All runtime/device cases remain **Belum diuji**.
+
+
+## 12. Additional official-contract pass — 2026-12-26
+
+- Topics 6, 10, 11, and 12 received a further official-contract review. Pagination now handles timeout/stale/empty-last-page behavior; sensor availability is independent and azimuth wrap-around is covered; Bluetooth device selection is explicitly paired-only with permission/Clock lifecycle handling; LocationChanged uses its actual three-parameter signature and checks HasAccuracy/HasLongitudeLatitude instead of treating zero values as missing.
+- Runtime matrix ADV-RT-06, ADV-RT-10, ADV-RT-11, and ADV-RT-12 include these cases. All runtime/device cases remain **Belum diuji**.
