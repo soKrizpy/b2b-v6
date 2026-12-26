@@ -35,6 +35,27 @@
 - B. Membuat semua data otomatis tersinkron.
 - Feedback benar: Tepat. Timer sebaiknya aktif hanya ketika ada pekerjaan yang memang dibutuhkan.
 - Feedback salah: Belum tepat. Timer yang terus berjalan dapat melakukan pekerjaan berulang walau pengguna tidak membutuhkannya.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Apa manfaat menonaktifkan Clock saat pembaruan berkala tidak diperlukan?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Mengurangi event dan pekerjaan yang tidak memberi manfaat."
+    },
+    {
+      "id": "B",
+      "label": "Membuat semua data otomatis tersinkron."
+    }
+  ],
+  "correctOption": "A",
+  "correctFeedback": "Tepat. Timer sebaiknya aktif hanya ketika ada pekerjaan yang memang dibutuhkan.",
+  "incorrectFeedback": "Belum tepat. Timer yang terus berjalan dapat melakukan pekerjaan berulang walau pengguna tidak membutuhkannya."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -69,6 +90,68 @@
    D. Tidak pernah.  
    **Kunci: B.** Pembahasan: Siklus hidup timer harus mengikuti kebutuhan fitur dan status aplikasi.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Mengapa Clock perlu dikendalikan?",
+    "options": [
+      "Agar aplikasi selalu online.",
+      "Karena Clock menghapus data.",
+      "Agar semua Screen menjadi satu.",
+      "Agar event berkala hanya berjalan ketika dibutuhkan."
+    ],
+    "answer_index": 3,
+    "explanation": "Timer yang aktif tanpa kebutuhan menambah pekerjaan dan dapat mengganggu respons aplikasi."
+  },
+  {
+    "question": "Jika satu item berubah, pilihan efisien adalah…",
+    "options": [
+      "memuat ulang semua data tanpa alasan.",
+      "menutup aplikasi.",
+      "memperbarui bagian yang terdampak jika memungkinkan.",
+      "menghapus seluruh TinyDB."
+    ],
+    "answer_index": 2,
+    "explanation": "Pembaruan terarah mengurangi pekerjaan yang tidak perlu."
+  },
+  {
+    "question": "Apa risiko dua timer menjalankan pekerjaan yang sama?",
+    "options": [
+      "Tidak ada risiko apa pun.",
+      "Semua event berhenti.",
+      "Ukuran layar berubah.",
+      "Pekerjaan berulang dapat terjadi dua kali dan membuat UI tidak stabil."
+    ],
+    "answer_index": 3,
+    "explanation": "Satu tugas berkala sebaiknya memiliki satu pengendali yang jelas."
+  },
+  {
+    "question": "Cara sederhana mengukur optimasi adalah…",
+    "options": [
+      "mencatat frekuensi event/pembaruan sebelum dan sesudah perubahan.",
+      "mengganti nama aplikasi.",
+      "mengubah warna latar.",
+      "menambah gambar."
+    ],
+    "answer_index": 0,
+    "explanation": "Pengukuran sebelum/sesudah memberi bukti bahwa perubahan mengurangi pekerjaan."
+  },
+  {
+    "question": "Kapan timer sebaiknya dinonaktifkan?",
+    "options": [
+      "Hanya saat baterai 100%.",
+      "Saat aplikasi tidak lagi membutuhkan pekerjaan berkala.",
+      "Setiap kali Label berubah.",
+      "Tidak pernah."
+    ],
+    "answer_index": 1,
+    "explanation": "Siklus hidup timer harus mengikuti kebutuhan fitur dan status aplikasi."
+  }
+]
+```
 ---
 ## Topik 14 — Aksesibilitas, Lokalisasi, dan Ketahanan Antarmuka
 
@@ -103,6 +186,27 @@
 - B. Agar informasi tetap dipahami melalui teks/label oleh pengguna dengan kebutuhan visual berbeda. **Benar.**
 - Feedback benar: Tepat. Label teks dan bentuk informasi tambahan membuat status tidak bergantung pada warna saja.
 - Feedback salah: Belum tepat. Warna sebaiknya menjadi petunjuk tambahan, bukan satu-satunya cara menyampaikan makna.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Mengapa status tidak boleh dibedakan hanya dengan warna?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Karena semua pengguna melihat warna dengan cara yang sama."
+    },
+    {
+      "id": "B",
+      "label": "Agar informasi tetap dipahami melalui teks/label oleh pengguna dengan kebutuhan visual berbeda."
+    }
+  ],
+  "correctOption": "B",
+  "correctFeedback": "Tepat. Label teks dan bentuk informasi tambahan membuat status tidak bergantung pada warna saja.",
+  "incorrectFeedback": "Belum tepat. Warna sebaiknya menjadi petunjuk tambahan, bukan satu-satunya cara menyampaikan makna."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -137,6 +241,68 @@
    D. Apakah APK otomatis terbit.  
    **Kunci: A.** Pembahasan: Pergantian bahasa harus konsisten dan tidak merusak layout.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa tujuan lokalisasi?",
+    "options": [
+      "Menyesuaikan bahasa dan format agar sesuai pengguna.",
+      "Menghapus semua Label.",
+      "Mengunci ukuran layar.",
+      "Mematikan aplikasi."
+    ],
+    "answer_index": 0,
+    "explanation": "Lokalisasi menyesuaikan bahasa dan representasi informasi untuk konteks pengguna."
+  },
+  {
+    "question": "Mengapa tombol perlu memiliki label yang jelas?",
+    "options": [
+      "Agar warnanya selalu hijau.",
+      "Agar pengguna memahami tindakan tanpa menebak ikon.",
+      "Agar tombol tidak memiliki event.",
+      "Agar aplikasi memakai lebih banyak memori."
+    ],
+    "answer_index": 1,
+    "explanation": "Label yang bermakna menjelaskan tujuan aksi."
+  },
+  {
+    "question": "Jika teks terpotong, langkah pertama yang tepat adalah…",
+    "options": [
+      "menghapus terjemahan.",
+      "mengecilkan semua font sampai sekecil mungkin.",
+      "memeriksa ukuran komponen, arrangement, dan panjang teks.",
+      "menghapus tombol."
+    ],
+    "answer_index": 2,
+    "explanation": "Masalah layout perlu diperiksa sebelum mengorbankan keterbacaan."
+  },
+  {
+    "question": "Mengapa status tidak boleh bergantung pada warna saja?",
+    "options": [
+      "Karena warna selalu salah.",
+      "Karena Label tidak tersedia.",
+      "Karena semua warna dilarang.",
+      "Karena teks/label memberi informasi yang tetap dapat dipahami tanpa membedakan warna."
+    ],
+    "answer_index": 3,
+    "explanation": "Aksesibilitas memerlukan lebih dari satu cara menyampaikan status."
+  },
+  {
+    "question": "Apa yang perlu diuji setelah bahasa diganti?",
+    "options": [
+      "Apakah semua komponen terkait ikut berubah dan teks tetap muat.",
+      "Apakah aplikasi kehilangan TinyDB.",
+      "Apakah sensor Bluetooth aktif.",
+      "Apakah APK otomatis terbit."
+    ],
+    "answer_index": 0,
+    "explanation": "Pergantian bahasa harus konsisten dan tidak merusak layout."
+  }
+]
+```
 ---
 ## Topik 15 — Strategi Pengujian, Diagnostik, dan Persiapan Rilis
 
@@ -171,6 +337,27 @@
 - B. Tidak. APK harus diuji terpisah pada perangkat target. **Benar.**
 - Feedback benar: Tepat. Lingkungan Companion dan APK terpasang dapat berbeda; catat hasil masing-masing.
 - Feedback salah: Belum tepat. Pengujian Companion penting, tetapi bukan pengganti uji APK.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Apakah test di AI2 Companion otomatis membuktikan APK akhir bekerja sama?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Ya, keduanya selalu identik tanpa perlu diuji."
+    },
+    {
+      "id": "B",
+      "label": "Tidak. APK harus diuji terpisah pada perangkat target."
+    }
+  ],
+  "correctOption": "B",
+  "correctFeedback": "Tepat. Lingkungan Companion dan APK terpasang dapat berbeda; catat hasil masing-masing.",
+  "incorrectFeedback": "Belum tepat. Pengujian Companion penting, tetapi bukan pengganti uji APK."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -205,6 +392,68 @@
    D. Membuat aplikasi otomatis dipublikasikan.  
    **Kunci: C.** Pembahasan: Regression testing memastikan perbaikan baru tidak menimbulkan masalah lama.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Test case yang baik mencakup…",
+    "options": [
+      "hanya nama aplikasi.",
+      "warna dan ikon.",
+      "prasyarat, langkah, hasil harapan, dan hasil aktual.",
+      "hanya screenshot."
+    ],
+    "answer_index": 2,
+    "explanation": "Rincian tersebut membuat pengujian dapat diulang dan dibandingkan."
+  },
+  {
+    "question": "Apa informasi penting pada laporan defect?",
+    "options": [
+      "Langkah reproduksi dan perbedaan hasil harapan/aktual.",
+      "Nama panggilan teman.",
+      "Password aplikasi.",
+      "Jumlah stiker."
+    ],
+    "answer_index": 0,
+    "explanation": "Defect harus dapat dipahami dan direproduksi oleh orang lain."
+  },
+  {
+    "question": "Mengapa APK harus diuji terpisah dari Companion?",
+    "options": [
+      "Companion tidak bisa menjalankan proyek.",
+      "APK selalu gagal.",
+      "APK tidak punya versi.",
+      "Lingkungan runtime dapat berbeda sehingga hasil Companion bukan bukti otomatis untuk APK."
+    ],
+    "answer_index": 3,
+    "explanation": "Build yang dipasang adalah artefak berbeda dan perlu diuji langsung."
+  },
+  {
+    "question": "Mengapa ResetDataUji tidak boleh memakai ClearAll tanpa pertimbangan?",
+    "options": [
+      "Karena ClearAll hanya menghapus warna.",
+      "Karena dapat menghapus data lain yang tidak dimaksudkan untuk dibersihkan.",
+      "Karena TinyDB tidak menyimpan data.",
+      "Karena tombol tidak dapat memanggil prosedur."
+    ],
+    "answer_index": 1,
+    "explanation": "Pembersihan harus dibatasi pada tag latihan agar tidak menghilangkan data pengguna."
+  },
+  {
+    "question": "Apa tujuan regression checklist?",
+    "options": [
+      "Mengganti semua test case.",
+      "Menghapus defect yang belum diperbaiki.",
+      "Memeriksa fitur lama setelah perubahan agar tidak rusak.",
+      "Membuat aplikasi otomatis dipublikasikan."
+    ],
+    "answer_index": 2,
+    "explanation": "Regression testing memastikan perbaikan baru tidak menimbulkan masalah lama."
+  }
+]
+```
 ---
 ## Topik 16 — Capstone: Rancang dan Bangun Aplikasi Terintegrasi
 
@@ -239,6 +488,27 @@
 - B. Fitur dipilih berdasarkan kebutuhan, terhubung konsisten, dan dibuktikan dengan pengujian. **Benar.**
 - Feedback benar: Tepat. Kualitas capstone ditentukan oleh kesesuaian solusi, konsistensi, dan bukti uji.
 - Feedback salah: Belum tepat. Banyak fitur tidak otomatis berarti aplikasi baik; tiap fitur harus punya alasan dan diuji.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Apa yang membuat capstone disebut aplikasi terintegrasi yang baik?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Memakai sebanyak mungkin komponen tanpa tujuan."
+    },
+    {
+      "id": "B",
+      "label": "Fitur dipilih berdasarkan kebutuhan, terhubung konsisten, dan dibuktikan dengan pengujian."
+    }
+  ],
+  "correctOption": "B",
+  "correctFeedback": "Tepat. Kualitas capstone ditentukan oleh kesesuaian solusi, konsistensi, dan bukti uji.",
+  "incorrectFeedback": "Belum tepat. Banyak fitur tidak otomatis berarti aplikasi baik; tiap fitur harus punya alasan dan diuji."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -273,6 +543,68 @@
    D. Mengabaikan hasil aktual.  
    **Kunci: B.** Pembahasan: Perbaikan perlu diverifikasi dan dipastikan tidak merusak fitur yang sudah lulus.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Langkah awal capstone adalah…",
+    "options": [
+      "menentukan masalah/pengguna dan hasil yang ingin dicapai.",
+      "menambahkan semua komponen yang tersedia.",
+      "membuat APK sebelum desain.",
+      "meminta data pribadi pengguna."
+    ],
+    "answer_index": 0,
+    "explanation": "Kebutuhan pengguna menentukan fitur dan struktur yang memang diperlukan."
+  },
+  {
+    "question": "Mengapa fitur lanjutan perlu fallback?",
+    "options": [
+      "Agar fitur tidak perlu diuji.",
+      "Agar aplikasi tetap dapat didemonstrasikan saat perangkat/jaringan tidak tersedia.",
+      "Agar semua data menjadi publik.",
+      "Agar aplikasi selalu memakai lokasi."
+    ],
+    "answer_index": 1,
+    "explanation": "Fallback menjaga pengalaman tetap bermakna ketika ketergantungan eksternal gagal."
+  },
+  {
+    "question": "Apa bukti yang paling kuat bahwa proyek selesai?",
+    "options": [
+      "Judul proyek yang menarik.",
+      "Banyaknya Screen.",
+      "Aplikasi berjalan sesuai kriteria dan test matrix memiliki hasil aktual.",
+      "Screenshot Designer saja."
+    ],
+    "answer_index": 2,
+    "explanation": "Hasil harus dibuktikan melalui perilaku aplikasi dan pengujian yang dapat diulang."
+  },
+  {
+    "question": "Mengapa model data dan state machine dirancang sebelum Blocks lengkap?",
+    "options": [
+      "Supaya tidak perlu validasi.",
+      "Agar semua fitur dibuat acak.",
+      "Agar tidak perlu menguji.",
+      "Agar alur dan aturan konsistensi jelas sebelum implementasi."
+    ],
+    "answer_index": 3,
+    "explanation": "Rancangan awal mengurangi perubahan besar akibat aturan data yang belum jelas."
+  },
+  {
+    "question": "Apa yang sebaiknya dilakukan setelah memperbaiki defect?",
+    "options": [
+      "Menghapus test case.",
+      "Menjalankan ulang test terkait dan regression checklist.",
+      "Langsung membagikan APK publik.",
+      "Mengabaikan hasil aktual."
+    ],
+    "answer_index": 1,
+    "explanation": "Perbaikan perlu diverifikasi dan dipastikan tidak merusak fitur yang sudah lulus."
+  }
+]
+```
 ---
 ## Kunci dan audit batch
 Kunci formal Quiz: **A=5, B=5, C=5, D=5** (20 soal). Setiap soal memiliki empat opsi, satu jawaban benar, dan pembahasan.
