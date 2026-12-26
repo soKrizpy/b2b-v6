@@ -100,3 +100,9 @@ Existing Beginner/Intermediate authority documents contain conflicting statement
 ## 8. Change boundaries
 
 No Supabase/database reads or writes were performed in this audit pass. No module/topic/assessment IDs, schema, migrations, enrollment, assignment, publication, student release, Auth/MPIN, secrets, infrastructure, CI/CD, merge to `main`, or Production deployment were changed.
+
+## 9. Block recipes and runtime matrix
+
+- Added [Block Recipes](MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) with event/block assembly sequences for all 16 projects.
+- Added [Runtime Test Matrix](MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md) with ADV-RT-01–ADV-RT-16 and Bits2Bytes role-flow cases. Every test remains **Belum diuji**.
+- A second answer-length audit was run after balancing: the correct option is not the longest option in **0/80 Formal Quiz questions** and **0/20 Final Boss questions**. Key positions remain balanced.
