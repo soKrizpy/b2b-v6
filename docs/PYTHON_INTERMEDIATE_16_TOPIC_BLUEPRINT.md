@@ -149,7 +149,7 @@ Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tah
 - Struktur Batch 08: 24 learning nodes; dua Project Brief empat field; dua proyek utama; dua Bonus Mission; dua Cek Pemahaman A/B; dua Refleksi; 10 Formal Quiz.
 - Rotasi kunci: Topik 15 C-D-A-B-C; Topik 16 D-A-B-C-D.
 - Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih: katalog kosong, penambahan dua buku, ID duplikat, peminjaman dan penolakan peminjaman ulang, pengembalian, simpan/muat ulang, serta JSON rusak.
-- Batch 08 masih draft. Audit akhir seluruh 16 topik, seluruh 80 Formal Quiz, seluruh snippet, dan Final Boss 20 soal masih harus diselesaikan sebelum status FINAL.
+- Batch 08 masih draft. Audit editorial seluruh 16 topik, review semantik 80 Formal Quiz, seluruh snippet/output, dan review Final Boss 20 soal masih harus diselesaikan sebelum status FINAL.
 - Python Advance tetap menunggu Python Intermediate dinyatakan FINAL.
 
 
