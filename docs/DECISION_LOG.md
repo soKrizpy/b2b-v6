@@ -1378,3 +1378,13 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Device-specific features must be tested on compatible devices before their activity is treated as validated. Runtime results require evidence and environment details; untested cases remain untested.
 - APK build/install/execution is a separate project milestone and is recorded separately from AI2 Companion.
 - This decision changes the curriculum validation sequence only. It does not authorize database mutations, module creation/activation, publication, enrollment, assignment, student release, Bits2Bytes integration, merge, or deployment.
+
+
+## 2026-12-26 — Python Beginner, Intermediate, and Advance editorial preparation
+
+- Owner requested preparation of three distinct Python curricula: Beginner, Intermediate, and Advance.
+- Scope is curriculum/material authoring only: topic progression, learning content, code examples, practice, projects, assessments, audits, and documentation. Explicitly excluded: Python editor/IDE/terminal, application interpreter/runtime, code execution service, sandbox, integrations, application behavior, database/Supabase, activation/publication, enrollment/assignment, deployment, and merge.
+- Stage 1 read-only audit completed against AGENTS, README, curriculum authority/master rules, Lesson Engine contracts, App Inventor/Scratch curriculum blueprints, and current application content/assessment readers.
+- Python will use the Bits2Bytes 16-topic/12-node rhythm and assessment standards, with the 12 nodes adapted for text-based programming. Python examples must be valid, have explained outputs, and be distinguished between static review and actual interpreter execution.
+- No Python topics, projects, questions, runtime records, module IDs, or code tests have been created at this stage. See `docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md`.
+- Work proceeds in order: Beginner, Intermediate, Advance. No existing curriculum or runtime data is to be modified.
