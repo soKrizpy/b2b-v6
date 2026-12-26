@@ -287,3 +287,13 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Procedure result pada Topik 2 Batch 1 memakai soket hasil (`result`) di blok prosedur; tidak ada blok `return` terpisah.
 - Topik 13 Batch 4 kini menyebut komponen, aset, dan event tabrakan ImageSprite secara eksplisit. Dinding menggunakan sprite persegi panjang tanpa rotasi; tabrakan mengembalikan bola ke koordinat sebelumnya.
 - Static review tetap tidak menggantikan perakitan dan pengujian proyek di editor/perangkat. Semua RT-01–RT-15 tetap **Belum diuji** sampai bukti aktual dicatat.
+
+## MIT App Inventor Advance — editorial authoring complete (2026-12-26)
+
+- Target: SMA or students who complete Intermediate / equivalent readiness.
+- Authored 16 progressive topics in [Blueprint](MIT_APP_INVENTOR_ADVANCE_16_TOPIC_BLUEPRINT.md), [Batch 1](MIT_APP_INVENTOR_ADVANCE_BATCH_01_TOPICS_01-04.md), [Batch 2](MIT_APP_INVENTOR_ADVANCE_BATCH_02_TOPICS_05-08.md), [Batch 3](MIT_APP_INVENTOR_ADVANCE_BATCH_03_TOPICS_09-12.md), [Batch 4](MIT_APP_INVENTOR_ADVANCE_BATCH_04_TOPICS_13-16.md), and [Final Boss](MIT_APP_INVENTOR_ADVANCE_FINAL_BOSS_20.md).
+- Static structural result: 192 learning nodes, 16 briefs/projects/bonus missions/A-B checks/reflection placements, 80 formal Quiz questions with explanations, 20 Final Boss questions. Formal Quiz keys A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5.
+- Audit artifacts: [Blueprint Audit](MIT_APP_INVENTOR_ADVANCE_BLUEPRINT_AUDIT.md), [Static Audit](MIT_APP_INVENTOR_ADVANCE_STATIC_AUDIT.md), [Integration Readiness](MIT_APP_INVENTOR_ADVANCE_INTEGRATION_READINESS.md).
+- Source-level inspection confirms existing Admin/Staff/Student Lesson Engine, Formal Quiz, reflection, and Final Boss contracts can consume the documented shape without a new lesson engine. Actual authenticated runtime preview and Android/App Inventor tests remain **Belum diuji**.
+- No Advance module/topic/assessment IDs or database records were created; no activation, publication, enrollment, assignment, student release, merge, or Production deployment occurred. These actions require separate explicit approval.
+- Older Beginner/Intermediate documents have inconsistent statements about Intermediate runtime status. Do not infer status from the conflicting prose; verify read-only before a future runtime operation.
