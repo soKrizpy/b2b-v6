@@ -2,7 +2,7 @@
 
 **Tanggal:** 2026-12-26  
 **Branch:** `preview`  
-**Status:** Authoring lengkap; audit struktural PASS; runtime execution PASS untuk seluruh 119 listing (Python 3.13.5); 69/69 output eksplisit dan 15 listing Final Boss telah direkonsiliasi; audit editorial mendalam masih berlangsung.
+**Status:** Authoring lengkap; audit struktural PASS; runtime execution PASS untuk seluruh 119 listing (Python 3.13.5); 69/69 output eksplisit dan 15 listing Final Boss telah direkonsiliasi; audit editorial dan asesmen telah ditutup; seluruh temuan relevan telah diselesaikan.
 
 ## 1. Ruang lingkup
 
@@ -150,7 +150,7 @@ Pengujian ini hanya menjalankan contoh kurikulum pada interpreter Python terpisa
 
 **Authoring Python Beginner: 16/16 topik selesai.** Struktur inti, 80 Formal Quiz, dan Final Boss 20 soal telah memenuhi jumlah serta distribusi kunci yang ditetapkan. Seluruh 119 listing Python dari lima batch sudah dieksekusi/ditangani sesuai perilaku yang diharapkan pada Python 3.13.5. Runtime execution PASS; 69/69 output eksplisit telah direkonsiliasi dan 15 listing Final Boss cocok dengan kunci jawaban. Review editorial mendalam masih terbuka.
 
-Intermediate belum dimulai; sesuai urutan kerja, mulai Intermediate setelah audit Beginner dituntaskan dan temuan yang relevan diselesaikan.
+Python Beginner dinyatakan FINAL secara editorial dan struktural. Python Intermediate dapat mulai disusun setelah penutupan ini.
 
 
 ## 9. Review editorial lanjutan — Topik 09–16
@@ -212,3 +212,15 @@ Dalam review semantik, dua pertanyaan ditemukan dapat dibuat lebih spesifik tanp
 - **Topik 09, soal 2:** stem diubah untuk menanyakan alasan nilai variabel pengendali perlu diperbarui di dalam `while`; opsi B tetap benar dan kini langsung menyatakan kondisi dapat berubah agar loop berhenti.
 
 Kedua revisi hanya memperjelas redaksi. Jumlah soal, empat opsi, penjelasan, dan posisi kunci tidak berubah. Distribusi Formal Quiz tetap A/B/C/D = 20/20/20/20. Tidak ada kode program atau hasil runtime yang berubah.
+
+## 13. Penutupan final editorial dan asesmen — 2026-12-26
+
+Pemeriksaan akhir manual mencakup seluruh **80 Formal Quiz** dan **20 Final Boss**: kejelasan stem, satu jawaban benar, kecocokan opsi dengan kunci, penjelasan, cakupan topik, distraktor yang masuk akal, dan potensi petunjuk dari panjang opsi. Tidak ditemukan kunci yang salah atau jawaban benar kedua yang mengharuskan perubahan substansi. Distribusi tetap Formal Quiz A/B/C/D = 20/20/20/20 dan Final Boss = 5/5/5/5.
+
+Satu redaksi Topik 09 Formal Quiz nomor 3 diperjelas: stem kini menyatakan eksplisit bahwa `print(angka)` dijalankan sekali pada setiap putaran, kondisi `angka <= 3`, nilai awal 1, dan kenaikan 1. Kunci D (3 kali) dan penjelasan tetap benar. Perubahan menghilangkan asumsi tersembunyi bahwa pesan dicetak pada setiap iterasi.
+
+Capstone Topik 16 diperiksa lintas tujuan belajar, 12 nodes, Project Brief, proyek utama, contoh sesi, skenario uji, debugging, Bonus Mission, Cek Pemahaman, dan Formal Quiz. List, fungsi, input string, validasi teks kosong, kondisi menu, dan loop keluar konsisten. Seluruh 16 proyek utama dan 12 kelompok skenario interaktif sebelumnya telah lulus runtime test pada Python 3.13.5.
+
+Dokumentasi status diselaraskan pada README, AI_HANDOFF, blueprint Beginner, standar kurikulum Python, dokumen Final Boss, dan audit ini. Tidak ada perubahan aplikasi, editor/runtime, database/Supabase, Auth/MPIN, module/topic IDs, aktivasi, publikasi, enrollment, assignment, akses siswa, deployment, atau merge.
+
+**Keputusan:** Python Beginner — 16/16 topik, 192/192 nodes, 80/80 Formal Quiz, dan 20/20 Final Boss — **FINAL untuk kurikulum dan dokumentasi**. Python Intermediate (kelas 7–9 SMP) menjadi tahap berikutnya.
