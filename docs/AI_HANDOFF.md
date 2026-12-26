@@ -1026,3 +1026,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Quiz key rotation is preserved: Topic 03 C-D-A-B-C; Topic 04 D-A-B-C-D.
 - Both complete main projects and representative tuple/set operations executed successfully on Python 3.13.5. This is not a full test of every code listing or all possible paths.
 - Intermediate progress is 4/16 drafted; Batch 02 remains a draft pending full editorial, structural, and technical review. Python Advance remains deferred.
+
+
+### Python Intermediate — Batch 03 Topik 05–06 ditambahkan (2026-12-26)
+
+- File: `docs/PYTHON_INTERMEDIATE_BATCH_03_TOPICS_05-06.md`.
+- Topik 05 Dictionary dan Topik 06 Struktur Data Bersarang (list of dictionaries).
+- Progress authoring: 6/16 topik. Struktur batch lulus hitung awal: 24 nodes; dua brief empat field; dua proyek; dua bonus; dua Cek A/B; dua Refleksi; 10 quiz.
+- Rotasi kunci: Topik 05 A-B-C-D-A; Topik 06 B-C-D-A-B.
+- Kedua proyek utama dieksekusi dengan Python 3.13.5 dan output sesuai contoh. Ini bukan bukti bahwa seluruh listing, latihan, atau jalur input telah diuji.
+- Batch 03 masih draft dan membutuhkan audit editorial, teknis, distraktor, dan runtime lanjutan. Lanjutkan Batch 04 (Topik 07–08) setelah menyelesaikan pemeriksaan batch ini.
+- Otorisasi tetap kurikulum dan dokumentasi saja. Jangan menyentuh editor/runtime aplikasi, source aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
