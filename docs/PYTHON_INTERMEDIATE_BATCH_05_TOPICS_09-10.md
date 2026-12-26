@@ -317,10 +317,10 @@ B. Agar program dapat merespons input yang tidak dapat diubah menjadi integer ta
 ### Soal 1
 Apa fungsi utama blok `try`?
 
-A. Menjalankan bagian kode yang mungkin menimbulkan exception.  
-B. Mengulang program dari awal.  
-C. Mengubah semua teks menjadi angka.  
-D. Menghapus pesan kesalahan dari Python.
+A. Menandai instruksi yang mungkin memunculkan exception.
+B. Mengulang instruksi sampai tidak ada kesalahan.
+C. Mengubah teks menjadi bilangan bulat otomatis.
+D. Menghentikan semua pesan dari interpreter.
 
 **Kunci:** A.  
 **Penjelasan:** `try` menandai operasi yang ingin kita awasi karena dapat menimbulkan exception.
@@ -328,9 +328,9 @@ D. Menghapus pesan kesalahan dari Python.
 ### Soal 2
 Apa yang terjadi jika `int("tujuh")` dijalankan?
 
-A. Menghasilkan angka 7.  
-B. Menghasilkan string kosong.  
-C. Menimbulkan `ValueError`.  
+A. Menghasilkan bilangan 7.
+B. Menghasilkan teks kosong.
+C. Menimbulkan `ValueError`.
 D. Menghasilkan nilai `None`.
 
 **Kunci:** C.  
@@ -339,10 +339,10 @@ D. Menghasilkan nilai `None`.
 ### Soal 3
 Kapan blok `else` pada struktur `try` dijalankan?
 
-A. Setiap kali program dimulai.  
-B. Hanya ketika terjadi exception.  
-C. Setelah program ditutup.  
-D. Ketika isi blok `try` selesai tanpa exception.
+A. Saat program pertama kali dijalankan.
+B. Ketika blok `try` mengalami exception.
+C. Setelah program dihentikan.
+D. Saat blok `try` selesai tanpa exception.
 
 **Kunci:** D.  
 **Penjelasan:** `else` digunakan untuk langkah yang hanya perlu dilakukan jika bagian `try` berhasil.
@@ -350,9 +350,9 @@ D. Ketika isi blok `try` selesai tanpa exception.
 ### Soal 4
 Apa kegunaan `finally`?
 
-A. Menangani hanya `ValueError`.  
-B. Menjalankan bagian penutup setelah proses try, baik terjadi exception maupun tidak.  
-C. Mengulang blok `try` sampai berhasil.  
+A. Menangani kesalahan konversi saja.
+B. Menjalankan langkah akhir pada kedua keadaan.
+C. Mengulang blok `try` sampai berhasil.
 D. Mengubah exception menjadi angka.
 
 **Kunci:** B.  
@@ -361,9 +361,9 @@ D. Mengubah exception menjadi angka.
 ### Soal 5
 Mengapa `except ValueError` lebih tepat daripada `except:` kosong untuk input angka?
 
-A. Karena otomatis memperbaiki semua input.  
-B. Karena membuat konversi selalu berhasil.  
-C. Karena menangani kesalahan konversi yang diperkirakan tanpa menutupi exception lain.  
+A. Karena memperbaiki semua input secara otomatis.
+B. Karena membuat konversi selalu berhasil.
+C. Karena menangani konversi gagal secara terarah.
 D. Karena menghapus kebutuhan validasi.
 
 **Kunci:** C.  
@@ -707,10 +707,10 @@ Ubah tampilan arsip agar setiap baris diberi nomor urut ketika dibaca. Nomor han
 
 **Mode file apa yang digunakan untuk menambahkan teks di akhir file tanpa mengganti isi sebelumnya?**
 
-A. `"r"`  
-B. `"w"`  
-C. `"a"`  
-D. `"x"`
+A. Mengubah file teks menjadi kode Python.
+B. Mengelola file dan menutupnya setelah blok selesai.
+C. Menghapus file setelah dibaca.
+D. Menyimpan variabel ke file secara otomatis.
 
 **Jawaban benar:** C.
 
@@ -728,10 +728,10 @@ D. `"x"`
 ### Soal 1
 Apa kegunaan `with open(...)`?
 
-A. Mengubah file teks menjadi program Python.  
-B. Mengelola pembukaan file dan menutupnya otomatis setelah blok selesai.  
-C. Menghapus file setelah dibaca.  
-D. Menyimpan semua variabel ke file.
+A. Membaca isi file yang sudah tersedia.
+B. Menghapus isi lama sebelum menulis.
+C. Memeriksa file tanpa membukanya.
+D. Menambahkan teks di akhir file.
 
 **Kunci:** B.  
 **Penjelasan:** Context manager pada `with` membantu memastikan file ditutup setelah blok selesai, termasuk ketika terjadi exception.
@@ -739,10 +739,10 @@ D. Menyimpan semua variabel ke file.
 ### Soal 2
 Apa arti mode `"a"` saat membuka file?
 
-A. Membaca isi file dari awal.  
-B. Menghapus file yang lama.  
-C. Membuka file hanya untuk pemeriksaan.  
-D. Menambahkan data di akhir file.
+A. `FileNotFoundError`.
+B. `ZeroDivisionError`.
+C. `IndexError`.
+D. `NameError`.
 
 **Kunci:** D.  
 **Penjelasan:** Append menambahkan data di akhir dan mempertahankan isi yang sudah ada.
@@ -750,10 +750,10 @@ D. Menambahkan data di akhir file.
 ### Soal 3
 Exception apa yang biasanya muncul ketika file yang dibuka untuk dibaca tidak ditemukan?
 
-A. `FileNotFoundError`.  
-B. `ZeroDivisionError`.  
-C. `IndexError`.  
-D. `NameError`.
+A. Agar file dapat berubah menjadi gambar.
+B. Agar angka otomatis diubah menjadi teks.
+C. Agar teks memakai pengkodean karakter UTF-8.
+D. Agar file hanya dibuka aplikasi tertentu.
 
 **Kunci:** A.  
 **Penjelasan:** Python memberi `FileNotFoundError` ketika lokasi file yang diminta tidak ditemukan.
@@ -761,10 +761,10 @@ D. `NameError`.
 ### Soal 4
 Mengapa kita menulis `encoding="utf-8"` saat membuka file teks?
 
-A. Agar file otomatis menjadi gambar.  
-B. Agar semua angka berubah menjadi teks.  
-C. Agar teks disimpan dan dibaca dengan pengkodean karakter UTF-8.  
-D. Agar file tidak bisa dibuka aplikasi lain.
+A. File hanya dapat dibaca satu kali.
+B. Isi sebelumnya diganti oleh penulisan baru.
+C. Python membuat salinan cadangan otomatis.
+D. Isi file otomatis diubah menjadi JSON.
 
 **Kunci:** C.  
 **Penjelasan:** UTF-8 mendukung banyak karakter dan membantu menjaga teks tetap terbaca dengan benar.
@@ -772,10 +772,7 @@ D. Agar file tidak bisa dibuka aplikasi lain.
 ### Soal 5
 Apa risiko menggunakan mode `"w"` pada file yang sudah berisi catatan?
 
-A. File hanya dapat dibaca satu kali.  
-B. Isi sebelumnya akan diganti oleh penulisan baru.  
-C. Python otomatis membuat salinan cadangan.  
-D. Isi file berubah menjadi JSON.
+
 
 **Kunci:** B.  
 **Penjelasan:** Mode write memulai penulisan dari awal dan mengosongkan isi lama file yang sudah ada. Gunakan append jika ingin menambahkan.
