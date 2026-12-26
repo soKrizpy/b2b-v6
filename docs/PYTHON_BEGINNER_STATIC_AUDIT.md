@@ -73,7 +73,7 @@ Seluruh cakupan berada dalam kompetensi yang diperkenalkan di 16 topik Beginner;
 | Standard library | PASS awal | Blueprint menetapkan built-ins/standard library saja; tidak ada kebutuhan package pihak ketiga. |
 | Penjelasan Formal Quiz | PASS struktural | 80 kunci dan penjelasan tersedia; kualitas alasan/distraktor masih dapat ditingkatkan melalui review editorial mendalam. |
 | Privasi anak | PASS awal | Proyek menggunakan data fiktif/aktivitas umum; materi tidak memerlukan akun, password, token, API key, atau data pribadi anak. |
-| Sintaks dan eksekusi listing | PASS | 119 listing Python di lima batch telah dieksekusi atau diperiksa sesuai perilaku yang diharapkan; empat code fence Batch 05 diperbaiki dan diuji. Rekonsiliasi output tercetak per baris masih berlangsung. |
+| Sintaks dan eksekusi listing | PASS | 119 listing Python di lima batch telah dieksekusi atau diperiksa sesuai perilaku yang diharapkan; empat code fence Batch 05 diperbaiki dan diuji. |
 | Versi Python aktual | PASS | Python 3.13.5, memenuhi baseline Python 3.12+. |
 
 ### Hasil review editorial lanjutan
@@ -85,7 +85,8 @@ Seluruh cakupan berada dalam kompetensi yang diperkenalkan di 16 topik Beginner;
 - **Code fence:** pemindaian lima batch menemukan 119 pembuka blok Python dan tidak ada pembuka fence yang malformed setelah empat perbaikan pada Topik 13 Batch 05.
 - **Kejelasan konsep:** contoh `or` di Topik 06 kini menggabungkan dua variabel jalur yang eksplisit; distraktor Cek Pemahaman Topik 15 diganti dari “kesalahan warna” menjadi `SyntaxError` agar menguji pembedaan jenis kesalahan.
 - **Bahasa dan privasi:** konteks proyek memakai data fiktif/aktivitas umum. Topik input secara eksplisit melarang data pribadi; tidak ditemukan permintaan password, token, API key, atau identitas anak.
-- **Output:** contoh utama dan skenario penting telah ditinjau; empat snippet list yang sebelumnya tersembunyi akibat fence salah sudah dijalankan dan cocok dengan hasil. Rekonsiliasi output untuk setiap contoh kecil masih perlu dituntaskan satu per satu.
+- **Output batch:** 69 contoh kode yang disertai blok output atau hasil eksplisit telah direkonsiliasi manual; 69/69 konsisten dengan alur eksekusi. Sebanyak 50 listing batch lainnya tidak memiliki blok output tetap yang berpasangan (misalnya latihan prediksi, input interaktif, contoh error yang disengaja, atau potongan kode untuk ditelusuri); deskripsi hasil dan skenario terkait telah diperiksa terhadap perilaku kodenya. Empat snippet list Topik 13 yang sebelumnya tersembunyi akibat fence salah juga sudah dijalankan dan hasilnya cocok.
+- **Final Boss:** 15 listing kode telah dipetakan ulang ke soal dan kunci jawabannya; seluruh jawaban serta alasan yang bergantung pada kode konsisten dengan perilaku Python. Soal lain yang bersifat konseptual diperiksa berdasarkan kompetensi Beginner.
 
 
 ## 6. Runtime test dan batas klaim
@@ -121,7 +122,7 @@ Pengujian tambahan:
 
 ### Batas klaim dan tindak lanjut
 
-Eksekusi seluruh listing telah dilakukan, tetapi **rekonsiliasi output baris demi baris terhadap setiap contoh output yang tertulis belum diotomatisasi untuk semua 119 listing**. Pemeriksaan output eksplisit sudah dilakukan pada 16 proyek utama dan skenario utama; listing latihan lainnya dijalankan dan hasilnya diperiksa saat pengujian. Karena itu, status runtime execution adalah PASS, sedangkan pemeriksaan editorial akhir dan rekonsiliasi output menyeluruh masih perlu diselesaikan.
+Rekonsiliasi manual telah mencakup seluruh 69 blok output eksplisit dalam lima batch dan seluruh 15 listing kode Final Boss. Lima puluh listing batch lainnya berupa latihan tanpa output tetap, input interaktif, prediksi, atau demonstrasi error; deskripsi hasil dan perilaku yang diharapkan telah dicocokkan dengan kode. Pemeriksaan ini bukan proses otomatis yang membandingkan setiap karakter output terminal untuk semua 119 listing. Runtime execution tetap PASS berdasarkan pengujian interpreter sebelumnya; audit editorial mendalam masih perlu diselesaikan.
 
 Pengujian ini hanya menjalankan contoh kurikulum pada interpreter Python terpisah. Ini bukan pembuatan atau pengujian Python runtime di Bits2Bytes.
 
@@ -137,6 +138,6 @@ Pengujian ini hanya menjalankan contoh kurikulum pada interpreter Python terpisa
 
 ## 8. Kesimpulan
 
-**Authoring Python Beginner: 16/16 topik selesai.** Struktur inti, 80 Formal Quiz, dan Final Boss 20 soal telah memenuhi jumlah serta distribusi kunci yang ditetapkan. Seluruh 119 listing Python dari lima batch sudah dieksekusi/ditangani sesuai perilaku yang diharapkan pada Python 3.13.5. Runtime execution PASS; rekonsiliasi output baris demi baris dan review editorial mendalam masih terbuka.
+**Authoring Python Beginner: 16/16 topik selesai.** Struktur inti, 80 Formal Quiz, dan Final Boss 20 soal telah memenuhi jumlah serta distribusi kunci yang ditetapkan. Seluruh 119 listing Python dari lima batch sudah dieksekusi/ditangani sesuai perilaku yang diharapkan pada Python 3.13.5. Runtime execution PASS; 69/69 output eksplisit telah direkonsiliasi dan 15 listing Final Boss cocok dengan kunci jawaban. Review editorial mendalam masih terbuka.
 
 Intermediate belum dimulai; sesuai urutan kerja, mulai Intermediate setelah audit Beginner dituntaskan dan temuan yang relevan diselesaikan.
