@@ -16,7 +16,7 @@
 
 2. Status alat saat ini “Dipinjam”. Pengguna menekan tombol Pinjam sekali lagi. Apa yang harus dilakukan aplikasi?  
    A. Menolak transisi, mempertahankan status, dan memberi alasan.  
-   B. Mengubah status menjadi “Dipinjam Lagi”; meskipun status saat ini belum mengizinkan aksi.
+   B. Mengubah status menjadi “Dipinjam Lagi”.
    C. Menghapus record alat.  
    D. Menutup aplikasi tanpa pesan.  
    **Kunci: A.** Pembahasan: Perubahan status hanya boleh dilakukan melalui transisi yang diizinkan.
@@ -39,7 +39,7 @@
    A. Mengosongkan semua Label.  
    B. Menggunakan token/counter request dan mengabaikan respons yang tidak lagi aktif.  
    C. Mematikan internet.  
-   D. Mengubah nama komponen Web; tanpa persetujuan pengguna dan pemeriksaan akurasi lokasi.
+   D. Mengubah nama komponen Web.
    **Kunci: B.** Pembahasan: Token membantu mengenali respons mana yang masih relevan.
 
 6. API mengembalikan responseCode 500 tetapi responseContent berisi teks mirip JSON. Apa keputusan yang benar?  
@@ -53,7 +53,7 @@
    A. Menyimpan kedua versi sebagai konflik dan meminta keputusan eksplisit.  
    B. Selalu memilih versi dengan teks lebih panjang.  
    C. Menghapus versi lokal.  
-   D. Menimpa versi yang datang lebih dulu tanpa pemberitahuan; meskipun konflik perubahan belum diselesaikan pengguna.
+   D. Menimpa versi yang datang lebih dulu tanpa pemberitahuan.
    **Kunci: A.** Pembahasan: Konflik harus terlihat agar pekerjaan salah satu perangkat tidak hilang diam-diam.
 
 8. Mengapa CloudDB.AppendValueToList sesuai untuk log perubahan bersama pada latihan?  
@@ -67,11 +67,11 @@
    A. UI menampilkan data kosong/lama karena hasil belum tersedia.  
    B. File berubah menjadi CSV.  
    C. Semua Screen tertutup.  
-   D. Bluetooth otomatis tersambung; tanpa memeriksa referensi media dan izin akses berkas.
+   D. Bluetooth otomatis tersambung.
    **Kunci: A.** Pembahasan: Hasil DataFile harus digunakan setelah proses pembacaan/parsing selesai.
 
 10. FilePicker mengembalikan Selection yang berbentuk content URI. Apa yang tidak boleh dilakukan?  
-   A. Menjelaskan bahwa pilihan file berasal dari sistem; tanpa mengecek ketersediaan sensor dan nilai acuan.
+   A. Menjelaskan bahwa pilihan file berasal dari sistem.
    B. Menangani hasil pemilihan sesuai dukungan komponen.  
    C. Menampilkan status jika file tidak dapat diakses.  
    D. Mengubah URI menjadi path filesystem dengan menebak formatnya.  
@@ -79,7 +79,7 @@
 
 11. Sensor tidak tersedia pada perangkat uji. Apa respons aplikasi yang paling baik?  
    A. Menyatakan hasil sensor presisi.  
-   B. Menampilkan angka acak seolah sensor bekerja; meskipun perangkat, izin, atau koneksi belum tersedia.
+   B. Menampilkan angka acak seolah sensor bekerja.
    C. Menampilkan status tidak tersedia dan menyediakan data demo jika sesuai.  
    D. Meminta izin yang tidak relevan.  
    **Kunci: C.** Pembahasan: Ketersediaan sensor berbeda antarperangkat; UI harus jujur dan menyediakan alternatif.
@@ -87,12 +87,12 @@
 12. Mengapa ambang sensor dan kalibrasi digunakan bersama?  
    A. Agar sensor tidak perlu diuji.  
    B. Kalibrasi menetapkan acuan, sedangkan ambang mengurangi respons terhadap perubahan kecil.  
-   C. Agar semua perangkat menghasilkan nilai identik; tanpa persetujuan pengguna dan pemeriksaan akurasi lokasi.
+   C. Agar semua perangkat menghasilkan nilai identik.
    D. Agar data sensor tersimpan di CloudDB.  
    **Kunci: B.** Pembahasan: Kedua teknik membantu pembacaan relatif lebih stabil, bukan menjamin presisi.
 
 13. Perangkat yang tersedia hanya mendukung Bluetooth Low Energy. Materi memakai BluetoothClient bawaan. Apa kesimpulan yang benar?  
-   A. BluetoothClient otomatis mengubah BLE menjadi SPP; tanpa mencatat langkah reproduksi dan hasil pengujian aktual.
+   A. BluetoothClient otomatis mengubah BLE menjadi SPP.
    B. Semua Bluetooth pasti kompatibel.  
    C. Menghapus izin Android akan memperbaiki koneksi.  
    D. Perlu perangkat SPP atau extension BLE yang diverifikasi; jangan mengklaim komponen bawaan mendukung BLE.  
@@ -101,12 +101,12 @@
 14. LocationSensor baru saja diaktifkan tetapi koordinat belum tersedia. Apa yang harus dilakukan?  
    A. Menunggu LocationChanged/provider dan menampilkan status belum tersedia.  
    B. Menampilkan alamat rumah dari data lama.  
-   C. Menyimpan nilai nol sebagai lokasi valid; tanpa memastikan teks tetap terbaca pada ukuran layar berbeda.
+   C. Menyimpan nilai nol sebagai lokasi valid.
    D. Mengisi koordinat dengan angka perkiraan.  
    **Kunci: A.** Pembahasan: Data lokasi mungkin memerlukan waktu; jangan mengganti data yang belum tersedia dengan tebakan.
 
 15. Clock tetap aktif setelah pengguna menekan Berhenti. Dampak yang paling mungkin adalah…  
-   A. aplikasi otomatis menjadi lebih hemat; tanpa mencatat langkah reproduksi dan hasil pengujian aktual.
+   A. aplikasi otomatis menjadi lebih hemat.
    B. event berkala tetap berjalan dan melakukan pekerjaan yang tidak diperlukan.  
    C. semua data berubah menjadi Dictionary.  
    D. APK terhapus.  
@@ -114,14 +114,14 @@
 
 16. Aplikasi tersedia dalam Bahasa Indonesia dan Inggris. Setelah bahasa diubah, beberapa pesan masih menggunakan bahasa lama. Akar masalah paling mungkin adalah…  
    A. sensor tidak tersedia.  
-   B. TinyDB tidak bisa menyimpan angka; tanpa menguji kesesuaian fitur dengan kebutuhan pengguna.
+   B. TinyDB tidak bisa menyimpan angka.
    C. prosedur AturBahasa tidak memperbarui seluruh komponen/pesan yang relevan.  
    D. Bluetooth tidak terhubung.  
    **Kunci: C.** Pembahasan: Lokalisasi harus mengubah semua teks yang terkait, bukan hanya judul.
 
 17. Mengapa aplikasi tidak boleh membedakan status hanya dengan warna?  
    A. Karena warna tidak pernah terlihat di layar.  
-   B. Karena semua pengguna harus memakai tema yang sama; tanpa memastikan data sumber sudah diverifikasi.
+   B. Karena semua pengguna harus memakai tema yang sama.
    C. Karena warna membuat APK gagal dibangun.  
    D. Karena label/teks membantu pengguna memahami status tanpa mengandalkan persepsi warna saja.  
    **Kunci: D.** Pembahasan: Informasi penting perlu disampaikan dengan label atau bentuk lain selain warna.
@@ -129,13 +129,13 @@
 18. Pengujian AI2 Companion lulus, tetapi APK hasil build belum pernah dipasang. Apa status yang tepat?  
    A. APK pasti lulus.  
    B. Companion lulus; APK masih belum diuji dan harus diperiksa terpisah.  
-   C. Pengujian perangkat tidak diperlukan; meskipun hasil proses belum diterima atau diverifikasi.
+   C. Pengujian perangkat tidak diperlukan.
    D. Rilis sudah selesai.  
    **Kunci: B.** Pembahasan: Lingkungan Companion dan APK terpasang dapat berbeda.
 
 19. Setelah defect diperbaiki, langkah berikutnya adalah…  
    A. menjalankan ulang test terkait dan regression checklist.  
-   B. menghapus test case yang gagal; tanpa memastikan dukungan perangkat dan koneksi tersedia.
+   B. menghapus test case yang gagal.
    C. langsung membagikan APK publik.  
    D. mengabaikan hasil aktual.  
    **Kunci: A.** Pembahasan: Perbaikan perlu diverifikasi dan tidak boleh merusak fitur yang sebelumnya lulus.
