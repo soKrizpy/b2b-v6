@@ -61,7 +61,7 @@ describe("PUT tutor report route module metadata", () => {
   });
 
   it.each([
-    ["Scratch Beginner", 29, 29],
+    ["Scratch Beginner — 16 Topik", 29, 29],
     ["MIT App Inventor Intermediate — 16 Topik", 37, 264],
   ] as const)("stores the verified module title for %s", async (moduleTitle, moduleId, topicId) => {
     const { insert, from } = setupReportSave();
