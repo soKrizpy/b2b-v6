@@ -274,7 +274,7 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
     fail("Unable to load tutor report.");
   }
   if (!student || !topic || (meeting.module_id && Number(meeting.module_id) !== Number(topic.module_id))) return null;
-  const { data: topicModule, error: topicModuleError } = await admin.from("modules").select("id")
+  const { data: topicModule, error: topicModuleError } = await admin.from("modules").select("id,title")
     .eq("id", topic.module_id).eq("is_active", true).maybeSingle();
   if (topicModuleError || !topicModule) return null;
   const { data: moduleAssignment, error: moduleAssignmentError } = await admin.from("student_modules").select("id")
@@ -295,7 +295,8 @@ export async function getTutorReportDetail(tutorId: string, meetingId: number, s
   return {
     meeting: { id: Number(meeting.id), title: String(meeting.title), date: String(meeting.meeting_date) },
     student: { id: studentId, name: String(student.full_name ?? "Siswa") },
-    topic: { id: Number(topic.id), title: String(topic.title), order: Number(topic.order_index) },
+    topic: { id: Number(topic.id), title: String(topic.title), order: Number(topic.order_index), moduleId: Number(topic.module_id) },
+    module: { id: Number(topicModule.id), title: String(topicModule.title ?? "") },
     report: report ?? null,
     submission: submission ?? null,
     projectHistory: (projectSubmissions ?? []).map((row) => ({
