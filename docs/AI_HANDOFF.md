@@ -1104,3 +1104,7 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Audit hasil dan pekerjaan terbuka: `docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md`.
 - Jangan menutup modul FINAL sebelum audit editorial semua topik, review semantik 80 kunci dan distraktor, pemeriksaan seluruh kode/output, dan runtime checks yang belum memiliki bukti diselesaikan.
 - Python Advance tetap menunggu Intermediate FINAL. Scope tetap materi/dokumentasi; jangan mengubah editor/runtime aplikasi, backend, database, Auth/MPIN, IDs, aktivasi/publikasi, CI/CD, deployment, atau merge.
+
+
+- Verifikasi tambahan Python 3.13.5: delapan proyek utama Batch 01–04 dijalankan ulang; semua exit code 0 dan output utama cocok dengan contoh. Topik 08 modular diuji dengan menjalankan main, helper, dan import-only (demo tidak berjalan saat import).
+- Pemeriksaan ulang struktur dan kunci: 16 topik, 192 nodes, 16 brief, 16 proyek, 16 bonus, 16 Cek A/B, 16 Refleksi, 80 quiz; distribusi quiz A/B/C/D = 20/20/20/20. Final Boss 20 soal dengan distribusi 5/5/5/5.
