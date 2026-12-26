@@ -1048,3 +1048,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Runtime Python 3.13.5: kalkulator biaya diuji untuk default, tambahan, nol peserta, dan ringkasan; proyek modular diuji melalui main.py, eksekusi helper langsung, dan import guard. Bukan runtime QA seluruh listing.
 - Batch 04 masih draft dan memerlukan audit editorial/teknis penuh. Lanjutkan batch berikutnya setelah pemeriksaan batch ini.
 - Scope tetap materi/dokumentasi; jangan menyentuh editor/runtime aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
+
+### Python Intermediate — Batch 05 Topik 09–10 (2026-12-26)
+
+- File: `docs/PYTHON_INTERMEDIATE_BATCH_05_TOPICS_09-10.md`.
+- Topik 09 Menangani Kesalahan dengan Exception; Topik 10 Membaca dan Menulis File Teks.
+- Progress authoring Intermediate: 10/16 topik (62,5%). Struktur awal terhitung: 24 learning nodes; dua Project Brief empat field; dua proyek utama; dua Bonus Mission; dua Cek A/B; dua Refleksi; 10 Formal Quiz.
+- Kunci Formal Quiz: Topik 09 A-B-C-D-A; Topik 10 B-C-D-A-B.
+- Runtime Python 3.13.5: proyek Topik 09 diuji dengan enam skenario (valid, usia di luar rentang, input teks, sesi nol, input kosong); proyek Topik 10 diuji dengan empat skenario (file belum ada, append dua catatan dan baca, input kosong, pilihan menu tidak dikenal). Semua skenario terpilih selesai tanpa crash.
+- Belum diuji: seluruh snippet praktik/bonus, semua variasi input, dan versi Python selain 3.13.5. Batch 05 masih draft, bukan final.
+- Lanjutkan Batch 06 Topik 11–12 setelah pemeriksaan Batch 05. Python Advance tetap menunggu Intermediate selesai.
+- Scope tetap kurikulum/materi/dokumentasi. Tidak ada editor/runtime aplikasi, integrasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
