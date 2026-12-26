@@ -158,6 +158,7 @@ Hasil:
 - Topik 15 semula belum memberi penjelasan pada lima soal Formal Quiz. Penjelasan alasan untuk seluruh lima kunci telah ditambahkan agar konsisten dengan standar asesmen.
 - Seluruh 20 soal Final Boss diperiksa terhadap materi Topik 01–16. Kunci A/B/C/D = 5/5/5/5 benar; penjelasan sesuai dengan konsep dan contoh kode.
 - Cek Pemahaman seluruh topik tetap dua opsi A/B; refleksi dan Project Brief mengikuti standar.
+- Pemeriksaan struktur pasca-perbaikan pada delapan file batch: 16/16 Cek Pemahaman memiliki tepat opsi A/B; 16 topik memiliki masing-masing lima Formal Quiz; urutan kunci sesuai blueprint dan distribusi tetap A/B/C/D = 20/20/20/20; seluruh 80 soal memiliki penjelasan.
 - Ditemukan ketidaksesuaian pada Topik 16: Project Brief meminta pemisahan `perpustakaan.py` dan `main.py`, sedangkan contoh program sebelumnya menempatkan class dan menu dalam satu file. Node 9 diperbaiki menjadi dua file dengan import yang eksplisit.
 - Contoh dua modul hasil perbaikan dijalankan: tambah buku, pinjam, simpan, muat ulang, kembalikan, dan deteksi JSON rusak tanpa menimpa file. Skenario terpilih lain untuk Topik 13–15 juga lulus pada Python 3.13.5.
 
