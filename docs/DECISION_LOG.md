@@ -1369,3 +1369,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - The second technical audit found and corrected several component/API assumptions in the Advance documentation: pagination request lifecycle and timeout handling; current Web JSON encoding method; sensor partial availability and azimuth wrap-around; Bluetooth paired-device-only selection and permission/Clock lifecycle; and the exact three-argument LocationChanged event plus capability-based location/accuracy checks.
 - Related Block Recipes and Runtime Test Matrix were updated in the same pass. Assessment keys and content counts were revalidated without changing the answer distribution.
 - These are documentation-only corrections on `preview`. Device/runtime tests remain pending; no integration or database/activation/publication/release operation is authorized by this entry.
+
+
+## 2026-12-26 — MIT App Inventor Advance runtime validation during student pilot
+
+- Clarified that AI2 Companion and Android runtime validation can proceed incrementally with supervised student learning; all 16 projects do not need device execution completed before a curriculum pilot can begin.
+- Pre-pilot gates remain mandatory: complete editorial/structural/payload/static technical audits, resolve known critical/high issues, and document device/permission/privacy/fallback requirements.
+- Device-specific features must be tested on compatible devices before their activity is treated as validated. Runtime results require evidence and environment details; untested cases remain untested.
+- APK build/install/execution is a separate project milestone and is recorded separately from AI2 Companion.
+- This decision changes the curriculum validation sequence only. It does not authorize database mutations, module creation/activation, publication, enrollment, assignment, student release, Bits2Bytes integration, merge, or deployment.
