@@ -816,7 +816,7 @@ else:
 **Troubleshooting:** periksa urutan validasi → konversi → rentang → syarat pemain. Pastikan setiap blok memiliki indentasi yang benar.
 
 ## Bonus Mission (opsional)
-Tambahkan pilihan jalur A atau B. Program menerima jalur jika pemain memiliki peta atau kompas. Gunakan or dan percabangan untuk memberi pesan berbeda bagi jalur yang dipilih. Validasi pilihan dengan membandingkan teks yang sudah diubah ke huruf besar menggunakan upper().
+Tambahkan pilihan jalur A atau B. Minta pemain memasukkan huruf A atau B. Bandingkan input secara langsung dengan "A" atau "B", lalu gunakan or dan percabangan untuk memberi pesan berbeda sesuai jalur yang dipilih. Untuk latihan ini, minta pemain memakai huruf kapital agar belum perlu menggunakan metode string yang dipelajari pada topik berikutnya.
 
 ## Cek Pemahaman
 **Pertanyaan:** Mengapa teks input perlu diperiksa dengan isdecimal() sebelum int() pada contoh ini?
