@@ -323,3 +323,12 @@ Batch 08 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md`.
 - Runtime proyek utama: skenario terpilih pada 16 proyek telah dijalankan pada Python 3.13.5. Eksekusi semua snippet Praktik/Bonus serta semua jalur input belum ditutup.
 - Baseline Python 3.12+; verifikasi interpreter 3.12 belum tersedia. Status Intermediate **DRAFT, belum FINAL**. Python Advance menunggu semua gate di docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md selesai.
 - Tidak ada perubahan aplikasi, editor/runtime produk, database, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
+
+
+### Pembaruan runtime seluruh Python Intermediate — 2026-12-26
+
+- Seluruh 128 blok kode Python dari Batch 01–08 telah dieksekusi pada Python 3.13.5 tanpa exception. Snippet yang bergantung pada konteks node sebelumnya dijalankan sebagai rangkaian.
+- Pengujian file I/O memakai direktori sementara terisolasi. Skenario runtime terpilih pada seluruh 16 proyek utama juga telah diuji.
+- Batas bukti: belum dilakukan perbandingan otomatis karakter-per-karakter terhadap seluruh blok Output; jalur input-edge tambahan masih perlu direview.
+- Interpreter Python 3.12 tidak tersedia, sehingga kompatibilitas lintas versi belum terverifikasi langsung. Jangan menyebut modul FINAL sebelum gate ini dan review output ditutup.
+- Rincian per batch dan batas interpretasi: docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md.
