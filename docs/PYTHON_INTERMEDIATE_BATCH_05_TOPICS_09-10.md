@@ -1,6 +1,6 @@
 # Python Intermediate — Batch 05 (Topik 09–10)
 
-**Status:** Draft materi; menunggu audit editorial, struktural, dan teknis penuh.  
+**Status:** Draft; review editorial dan semantik Topik 09–10 lulus. Pemeriksaan teknis/runtime menyeluruh masih terbuka.  
 **Sasaran:** SMP kelas 7–9.  
 **Baseline:** Python 3.12+; standard library saja.  
 **Catatan kode:** Semua contoh adalah teks Python biasa yang dapat disalin. Label dan output ditulis terpisah dari source code.
