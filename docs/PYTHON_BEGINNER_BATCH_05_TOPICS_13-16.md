@@ -469,11 +469,13 @@ Ada beberapa jenis kesalahan pemula:
 
 Contoh kesalahan sintaks:
 ```python
+skor = 12
 if skor >= 10
     print("Hebat!")
 ```
 Perbaikan: tambahkan titik dua setelah kondisi.
 ```python
+skor = 12
 if skor >= 10:
     print("Hebat!")
 ```
@@ -488,6 +490,8 @@ print(total)
 ```
 Program mencetak 8. Jika tujuan kita menghitung harga untuk tiga barang, operasi yang tepat adalah perkalian:
 ```python
+harga = 5
+jumlah = 3
 total = harga * jumlah
 print(total)
 ```
