@@ -194,9 +194,9 @@ Tambahkan variabel level dengan nilai teks "Penjelajah Pemula". Tampilkan level 
 ## Formal Quiz — 5 soal
 **1. Apa kegunaan variabel?**
 - A. Menyimpan nilai dengan sebuah nama
-- B. Menghapus semua instruksi
-- C. Mengganti bahasa komputer
-- D. Menghentikan program
+- B. Menampilkan nilai ke layar
+- C. Menentukan tindakan berdasarkan kondisi
+- D. Mengulang instruksi beberapa kali
 **Kunci A.** Variabel memberi nama pada nilai agar program dapat menggunakannya kembali.
 
 **2. Penulisan nama variabel yang paling sesuai adalah...**
@@ -226,10 +226,10 @@ print(poin)
 **Kunci D.** Teks perlu tanda kutip dan assignment menggunakan satu tanda sama dengan.
 
 **5. Mengapa nama variabel sebaiknya mudah dipahami?**
-- A. Agar layar menjadi lebih besar
-- B. Agar Python tidak perlu membaca kode
+- A. Agar nilai variabel otomatis bertambah
+- B. Agar program berjalan lebih cepat
 - C. Agar kita mudah mengetahui nilai yang disimpan
-- D. Agar semua angka berubah menjadi teks
+- D. Agar variabel tidak dapat diperbarui
 **Kunci C.** Nama yang jelas membantu pembuat program membaca dan memperbaiki kode.
 
 ---
@@ -405,10 +405,10 @@ Tambahkan satu pertanyaan tentang warna favorit. Simpan jawabannya dalam variabe
 
 ## Formal Quiz — 5 soal
 **1. Fungsi input() digunakan untuk...**
-- A. Menghapus variabel
+- A. Menampilkan nilai yang sudah disimpan
 - B. Menerima jawaban dari pengguna
-- C. Menghentikan komputer
-- D. Mengubah warna teks
+- C. Mengubah teks angka menjadi bilangan bulat
+- D. Memeriksa tipe data sebuah nilai
 **Kunci B.** input() menampilkan prompt dan menunggu pengguna memberikan jawaban.
 
 **2. Apa tipe data yang dikembalikan input() secara langsung?**
@@ -435,6 +435,6 @@ Tambahkan satu pertanyaan tentang warna favorit. Simpan jawabannya dalam variabe
 **5. Bagaimana cara menampilkan jawaban yang disimpan dalam variabel nama?**
 - A. input(nama)
 - B. print(nama)
-- C. int(nama)
+- C. print("nama")
 - D. type = nama
 **Kunci B.** print(nama) menampilkan nilai yang tersimpan dalam variabel nama.
