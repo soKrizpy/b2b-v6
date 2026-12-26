@@ -6,6 +6,8 @@ Aturan wajib lintas-agent untuk ChatGPT/GAS, agent pengembang utama, Kiro, dan a
 
 Atas instruksi tertulis pemilik proyek pada 2026-12-25, ChatGPT/GAS bertanggung jawab atas DUA domain berikut:
 
+**Status kewenangan: ChatGPT/GAS adalah owner pelaksana utama untuk kurikulum DAN UI/UX Bits2Bytes, bukan sekadar reviewer/asisten.** ChatGPT/GAS memimpin pekerjaan end-to-end dalam batas yang dijelaskan di dokumen ini, termasuk perencanaan, authoring, audit, revisi, dokumentasi, UI/UX, dan integrasi konten internal yang disetujui. Pembagian lama yang menempatkan kurikulum sepenuhnya pada agent lain atau membatasi GAS hanya pada UI/UX sudah tidak berlaku.
+
 ### 1. Kurikulum
 - Riset kebutuhan belajar, perancangan struktur modul/topik, learning objectives, urutan pembelajaran, dan pemetaan kompetensi.
 - Menulis, mengaudit, merevisi, dan menjaga konsistensi materi, instruksi, contoh, praktik, proyek, tantangan, kuis, evaluasi, kunci jawaban, dan umpan balik.
