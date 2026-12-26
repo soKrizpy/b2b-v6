@@ -607,3 +607,6 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Static technical audit checked MIT components/blocks and current Lesson Engine source contracts. BluetoothClient is SPP (not BLE); CloudDB uses fictional training data; file/location/media/sensor/device behavior remains subject to real device tests.
 - **Runtime still unverified:** no Advance module/topic/assessment IDs, database rows, activation, publication, enrollment, assignment, or student release. App Inventor Editor, AI2 Companion, Android devices, and APK have not been tested.
 - A documentation inconsistency remains in older Beginner/Intermediate records about Intermediate runtime status; verify actual runtime state read-only before any future integration operation. No database mutation, merge to main, or Production deployment occurred.
+
+- Additional implementation prep: [Block Recipes](docs/MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) for all 16 projects and [Runtime Test Matrix](docs/MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md) (16 platform cases + 9 Bits2Bytes role-flow cases, all **Belum diuji**).
+- Post-audit answer-length check: correct answer is not the longest option in 0/80 Formal Quiz and 0/20 Final Boss questions; balanced key distributions remain unchanged.
