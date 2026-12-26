@@ -870,3 +870,12 @@ Pengguna melaporkan pemeriksaan sintaks berhasil pada Python 3.12.7. Uji runtime
 - Delapan batch materi memuat 192 learning nodes, 16 proyek utama, Bonus Mission, Cek Pemahaman, refleksi, dan 80 Formal Quiz. [Final Boss 20 soal](docs/PYTHON_ADVANCE_FINAL_BOSS_20_QUESTIONS.md) juga telah ditulis.
 - Authoring complete: 16/16 topik, 192/192 learning nodes, 16 Project Brief empat field, 16 proyek utama, 16 Bonus Mission, 16 Cek A/B, 16 Refleksi, 80 Formal Quiz, dan Final Boss 20 soal. Distribusi kunci Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Pemeriksaan struktur selesai; review editorial/semantik dan syntax/runtime QA masih terbuka. Lihat [Python Advance Static Audit](docs/PYTHON_ADVANCE_STATIC_AUDIT.md).
 - Tetap kurikulum/dokumentasi saja pada `preview`; tidak ada module/topic ID, runtime records, aplikasi, database, integrasi, CI/CD, deployment, atau merge.
+
+## Live curriculum runtime status — 2026-12-27
+
+- Python Beginner (module 33): 16 published topics.
+- MIT App Inventor Beginner (module 36): 16 draft topics; module inactive.
+- MIT App Inventor Intermediate (module 37): 16 published topics; module active.
+- MIT App Inventor Advance (module 38), Python Intermediate (module 39), and Python Advance (module 40): Supabase module rows created; topic/content import remains outstanding; modules inactive.
+- Admin → Materi & Proyek now includes Python-prefixed modules in addition to the existing MIT App Inventor and Scratch curricula. These Admin visibility changes do not publish content or grant student access.
+
