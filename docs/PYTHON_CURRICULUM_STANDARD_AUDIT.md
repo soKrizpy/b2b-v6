@@ -320,7 +320,7 @@ Batch 08 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md`.
 - Struktur: PASS untuk 16 topik/192 nodes, 16 Project Brief empat field, 16 proyek utama, 16 Bonus Mission, 16 Cek A/B, 16 Refleksi, 80 Quiz, dan Final Boss 20.
 - Kunci Formal Quiz seimbang A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Penjelasan tersedia untuk seluruh 80 Formal Quiz dan 20 Final Boss.
 - Pemeriksaan sintaks AST seluruh 128 fenced Python code blocks: 128/128 lulus pada Python 3.13.5.
-- Runtime proyek utama: skenario terpilih pada 16 proyek telah dijalankan pada Python 3.13.5. Eksekusi semua snippet Praktik/Bonus serta semua jalur input belum ditutup.
+- Catatan status awal ini superseded oleh Bagian 23: seluruh 128 blok Python telah dieksekusi pada Python 3.13.5. Tidak diklaim semua kombinasi input telah diuji.
 - Baseline Python 3.12+; verifikasi interpreter 3.12 belum tersedia. Status Intermediate **DRAFT, belum FINAL**. Python Advance menunggu semua gate di docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md selesai.
 - Tidak ada perubahan aplikasi, editor/runtime produk, database, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
 
