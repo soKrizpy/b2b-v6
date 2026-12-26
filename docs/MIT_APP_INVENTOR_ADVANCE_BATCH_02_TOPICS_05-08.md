@@ -36,6 +36,27 @@
 - B. Karena setiap respons otomatis menghapus komponen Web.
 - Feedback benar: Tepat. Token permintaan membantu aplikasi mengenali respons mana yang masih relevan.
 - Feedback salah: Belum tepat. Respons dapat datang terlambat; aplikasi harus mengabaikan hasil yang sudah tidak sesuai.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Mengapa respons lama perlu diperiksa sebelum memperbarui tampilan?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Karena event jaringan bisa selesai tidak sesuai urutan permintaan."
+    },
+    {
+      "id": "B",
+      "label": "Karena setiap respons otomatis menghapus komponen Web."
+    }
+  ],
+  "correctOption": "A",
+  "correctFeedback": "Tepat. Token permintaan membantu aplikasi mengenali respons mana yang masih relevan.",
+  "incorrectFeedback": "Belum tepat. Respons dapat datang terlambat; aplikasi harus mengabaikan hasil yang sudah tidak sesuai."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -70,6 +91,68 @@
    D. menghapus aplikasi.  
    **Kunci: C.** Pembahasan: Status setiap sumber harus independen agar satu kegagalan tidak merusak sumber lain.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa arti proses asinkron?",
+    "options": [
+      "Proses dapat selesai kemudian dan memberi hasil melalui event/callback.",
+      "Aplikasi tidak pernah menerima event.",
+      "Semua proses pasti selesai bersamaan.",
+      "Aplikasi hanya bekerja offline."
+    ],
+    "answer_index": 0,
+    "explanation": "Web.Get mengirim permintaan; hasilnya diterima melalui GotText saat tersedia."
+  },
+  {
+    "question": "Dua permintaan dikirim berurutan, tetapi respons kedua tiba lebih dulu. Apa yang harus dilakukan?",
+    "options": [
+      "Menganggap respons pertama pasti benar.",
+      "Memproses masing-masing pada panelnya dan memeriksa token/identitas permintaan.",
+      "Menutup aplikasi.",
+      "Menghapus semua status."
+    ],
+    "answer_index": 1,
+    "explanation": "Urutan selesai tidak harus sama dengan urutan mulai; identitas permintaan mencegah data tertukar."
+  },
+  {
+    "question": "Jika responseCode menunjukkan kegagalan, aplikasi sebaiknya…",
+    "options": [
+      "tetap mengurai body sebagai data sukses.",
+      "menampilkan angka acak.",
+      "mengubah panel lain.",
+      "menampilkan status gagal dan tidak memproses body sebagai hasil sukses."
+    ],
+    "answer_index": 3,
+    "explanation": "Kode HTTP perlu diperiksa sebelum data dipakai."
+  },
+  {
+    "question": "Tujuan requestCounter adalah…",
+    "options": [
+      "mengenali apakah respons masih berasal dari permintaan terbaru.",
+      "menghitung jumlah tombol.",
+      "mempercepat internet.",
+      "menghapus event GotText."
+    ],
+    "answer_index": 0,
+    "explanation": "Token sederhana membantu membedakan respons baru dan respons lama."
+  },
+  {
+    "question": "Jika WebRingkas gagal tetapi WebDetail berhasil, dashboard yang baik…",
+    "options": [
+      "menyembunyikan semua panel.",
+      "menampilkan kedua panel sebagai sukses.",
+      "mempertahankan hasil WebDetail dan memberi status gagal pada WebRingkas.",
+      "menghapus aplikasi."
+    ],
+    "answer_index": 2,
+    "explanation": "Status setiap sumber harus independen agar satu kegagalan tidak merusak sumber lain."
+  }
+]
+```
 ---
 ## Topik 6 — Klien API Lanjutan: Validasi Respons dan Pagination
 
@@ -104,6 +187,27 @@
 - B. Respons berhasil dan hasil decode benar-benar berupa List. **Benar.**
 - Feedback benar: Betul. Memeriksa kode respons dan tipe data mencegah aplikasi mengakses struktur yang tidak sesuai.
 - Feedback salah: Belum tepat. JSON bisa berupa Dictionary, List, atau bentuk lain; pastikan tipe sebelum mengakses.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Sebelum mengambil item pertama dari hasil JSON, apa yang perlu dipastikan?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Warna ListView sudah benar."
+    },
+    {
+      "id": "B",
+      "label": "Respons berhasil dan hasil decode benar-benar berupa List."
+    }
+  ],
+  "correctOption": "B",
+  "correctFeedback": "Betul. Memeriksa kode respons dan tipe data mencegah aplikasi mengakses struktur yang tidak sesuai.",
+  "incorrectFeedback": "Belum tepat. JSON bisa berupa Dictionary, List, atau bentuk lain; pastikan tipe sebelum mengakses."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -138,6 +242,68 @@
    D. menyimpan respons ke password.  
    **Kunci: C.** Pembahasan: Validasi tipe mencegah blok mengambil elemen dari struktur yang salah.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Mengapa pagination berguna?",
+    "options": [
+      "Membagi data menjadi bagian yang lebih kecil untuk ditelusuri.",
+      "Menghapus data dari server.",
+      "Mengubah JSON menjadi gambar.",
+      "Menonaktifkan koneksi."
+    ],
+    "answer_index": 0,
+    "explanation": "Halaman kecil membuat pemuatan dan navigasi dataset lebih terkontrol."
+  },
+  {
+    "question": "Apa pemeriksaan sebelum membaca item dari respons JSON?",
+    "options": [
+      "Menambah Screen.",
+      "Menghapus responseCode.",
+      "Memastikan respons sukses dan tipe hasil sesuai, misalnya List.",
+      "Menjalankan Clock tanpa henti."
+    ],
+    "answer_index": 2,
+    "explanation": "Akses data harus mengikuti tipe hasil decode dan kondisi respons."
+  },
+  {
+    "question": "Saat respons halaman baru gagal, pilihan yang paling aman adalah…",
+    "options": [
+      "mengosongkan semua data.",
+      "mempertahankan hasil terakhir dan menampilkan status gagal.",
+      "menampilkan data acak.",
+      "mengubah nomor halaman menjadi nol."
+    ],
+    "answer_index": 1,
+    "explanation": "Data yang masih valid sebaiknya tidak dihapus karena satu request gagal."
+  },
+  {
+    "question": "Tombol Sebelumnya pada halaman pertama seharusnya…",
+    "options": [
+      "mengirim halaman nol.",
+      "menutup aplikasi.",
+      "membuka halaman terakhir.",
+      "nonaktif atau tetap menjaga nomor halaman minimal satu."
+    ],
+    "answer_index": 3,
+    "explanation": "Nomor halaman harus berada dalam rentang yang didukung."
+  },
+  {
+    "question": "Jika respons JSON ternyata Dictionary, bukan List, aplikasi harus…",
+    "options": [
+      "memperlakukannya sebagai List.",
+      "mengambil indeks pertama secara paksa.",
+      "menangani bentuk tersebut sebagai respons tidak sesuai kontrak.",
+      "menyimpan respons ke password."
+    ],
+    "answer_index": 2,
+    "explanation": "Validasi tipe mencegah blok mengambil elemen dari struktur yang salah."
+  }
+]
+```
 ---
 ## Topik 7 — Sinkronisasi Offline dan Penyelesaian Konflik
 
@@ -172,6 +338,27 @@
 - B. Menyimpan kedua versi dan meminta pengguna memilih penyelesaian. **Benar.**
 - Feedback benar: Tepat. Konflik perlu terlihat agar tidak ada perubahan yang hilang diam-diam.
 - Feedback salah: Belum tepat. Menimpa tanpa persetujuan dapat menghilangkan pekerjaan perangkat lain.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Dua perangkat mengubah record yang sama sebelum sinkronisasi. Apa respons paling aman?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Menimpa versi pertama tanpa memberi tahu."
+    },
+    {
+      "id": "B",
+      "label": "Menyimpan kedua versi dan meminta pengguna memilih penyelesaian."
+    }
+  ],
+  "correctOption": "B",
+  "correctFeedback": "Tepat. Konflik perlu terlihat agar tidak ada perubahan yang hilang diam-diam.",
+  "incorrectFeedback": "Belum tepat. Menimpa tanpa persetujuan dapat menghilangkan pekerjaan perangkat lain."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -206,6 +393,68 @@
    D. Bergantung pada layanan daring; data latihan tidak boleh berisi informasi pribadi.  
    **Kunci: D.** Pembahasan: CloudDB menggunakan server daring sehingga ketersediaan dan privasi perlu dipertimbangkan.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Fungsi antrean offline adalah…",
+    "options": [
+      "menghapus semua perubahan.",
+      "mengganti CloudDB.",
+      "menahan perubahan lokal sampai dapat disinkronkan.",
+      "mematikan TinyDB."
+    ],
+    "answer_index": 2,
+    "explanation": "Antrean lokal menjaga perubahan ketika koneksi belum tersedia."
+  },
+  {
+    "question": "Mengapa setiap perubahan perlu changeId unik?",
+    "options": [
+      "Untuk membedakan entri dan mencegah pengiriman ganda dianggap perubahan baru.",
+      "Untuk memperindah UI.",
+      "Agar tidak ada konflik sama sekali.",
+      "Agar koneksi Bluetooth aktif."
+    ],
+    "answer_index": 0,
+    "explanation": "ID perubahan membantu mengenali entri yang sama ketika proses sinkronisasi diulang."
+  },
+  {
+    "question": "CloudDB.AppendValueToList berguna pada contoh ini karena…",
+    "options": [
+      "menghapus daftar setelah ditulis.",
+      "membuat semua record privat.",
+      "mengubah data menjadi CSV.",
+      "menambahkan entri ke daftar bersama secara atomik."
+    ],
+    "answer_index": 3,
+    "explanation": "Dokumentasi CloudDB menjelaskan operasi append list atomik untuk penambahan bersamaan."
+  },
+  {
+    "question": "Jika dua versi record bertabrakan, aplikasi sebaiknya…",
+    "options": [
+      "memilih versi yang lebih panjang.",
+      "menyimpan kedua versi dan meminta keputusan yang terlihat.",
+      "menghapus versi lokal.",
+      "menutup CloudDB."
+    ],
+    "answer_index": 1,
+    "explanation": "Pilihan eksplisit mencegah kehilangan data karena penimpaan diam-diam."
+  },
+  {
+    "question": "Apa batasan penting CloudDB untuk latihan ini?",
+    "options": [
+      "Tidak bisa menyimpan nilai.",
+      "Hanya bekerja tanpa jaringan.",
+      "Menggantikan semua permission Android.",
+      "Bergantung pada layanan daring; data latihan tidak boleh berisi informasi pribadi."
+    ],
+    "answer_index": 3,
+    "explanation": "CloudDB menggunakan server daring sehingga ketersediaan dan privasi perlu dipertimbangkan."
+  }
+]
+```
 ---
 ## Topik 8 — Pertukaran JSON dan Validasi Berkas
 
@@ -240,6 +489,27 @@
 - B. Agar semua file otomatis menjadi gambar.
 - Feedback benar: Tepat. Validasi menjaga data yang dipakai aplikasi tetap sesuai kontrak.
 - Feedback salah: Belum tepat. Data yang hilang atau salah tipe dapat menyebabkan pencarian, tampilan, dan ekspor gagal.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Mengapa record perlu divalidasi sebelum disimpan?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Agar data yang tidak sesuai skema tidak merusak proses berikutnya."
+    },
+    {
+      "id": "B",
+      "label": "Agar semua file otomatis menjadi gambar."
+    }
+  ],
+  "correctOption": "A",
+  "correctFeedback": "Tepat. Validasi menjaga data yang dipakai aplikasi tetap sesuai kontrak.",
+  "incorrectFeedback": "Belum tepat. Data yang hilang atau salah tipe dapat menyebabkan pencarian, tampilan, dan ekspor gagal."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -274,6 +544,68 @@
    D. Karena semua URI adalah password.  
    **Kunci: B.** Pembahasan: Komponen FilePicker mendokumentasikan Selection yang dapat berupa content URI.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa fungsi File.ReadFrom pada proyek ini?",
+    "options": [
+      "Mengirim pesan Bluetooth.",
+      "Membaca isi berkas dan memicu event GotText saat teks tersedia.",
+      "Mengambil foto.",
+      "Membuat Screen baru."
+    ],
+    "answer_index": 1,
+    "explanation": "File.ReadFrom membaca isi berkas; hasil teks diterima melalui event GotText."
+  },
+  {
+    "question": "Mengapa aplikasi memproses teks berkas di File.GotText?",
+    "options": [
+      "Karena event tersebut menandakan sensor tersedia.",
+      "Karena event tersebut menghapus file setelah dibaca.",
+      "Karena isi teks baru tersedia untuk diproses setelah operasi baca selesai.",
+      "Karena TinyDB hanya menyimpan angka."
+    ],
+    "answer_index": 2,
+    "explanation": "Hasil File.ReadFrom dikirim melalui GotText; decode dilakukan setelah teks diterima."
+  },
+  {
+    "question": "Tujuan ValidasiRecord adalah…",
+    "options": [
+      "memeriksa field wajib dan tipe sebelum data dipakai/disimpan.",
+      "mengganti semua field dengan teks kosong.",
+      "menambah ukuran gambar.",
+      "mengubah status Bluetooth."
+    ],
+    "answer_index": 0,
+    "explanation": "Validasi mencegah record tidak sesuai skema masuk ke data aplikasi."
+  },
+  {
+    "question": "File.SaveFile pada contoh menyimpan cadangan ke…",
+    "options": [
+      "server Bits2Bytes.",
+      "Google Drive otomatis.",
+      "folder unduhan publik tanpa izin.",
+      "ruang data aplikasi bila nama file tidak diawali slash."
+    ],
+    "answer_index": 3,
+    "explanation": "Dokumentasi File menyebut nama tanpa slash ditulis ke direktori data privat aplikasi."
+  },
+  {
+    "question": "Mengapa FilePicker.Selection tidak boleh selalu dianggap sebagai path biasa?",
+    "options": [
+      "Karena nilainya selalu angka.",
+      "Karena nilainya dapat berupa content URI.",
+      "Karena FilePicker tidak memilih berkas.",
+      "Karena semua URI adalah password."
+    ],
+    "answer_index": 1,
+    "explanation": "Komponen FilePicker mendokumentasikan Selection yang dapat berupa content URI."
+  }
+]
+```
 ---
 ## Kunci dan audit batch
 Kunci formal Quiz: **A=5, B=5, C=5, D=5** (20 soal). Setiap soal memiliki empat opsi, satu jawaban benar, dan pembahasan.
