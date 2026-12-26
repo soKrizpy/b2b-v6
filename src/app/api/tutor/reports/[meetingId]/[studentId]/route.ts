@@ -60,13 +60,18 @@ export async function PUT(request: Request, context: { params: Promise<{ meeting
     const existing = detail.report as { id: string; version: number } | null;
     const now = new Date().toISOString();
     const operational = isOperationalLessonEngineEnabled();
+    const { data: module, error: moduleError } = await admin.from("modules").select("title")
+      .eq("id", detail.topic.moduleId).eq("is_active", true).maybeSingle();
+    if (moduleError || !module?.title || module.title !== detail.module.title) {
+      return json(503, { error: "Metadata modul laporan belum dapat diverifikasi." });
+    }
     const payload = operational ? {
       student_id: studentId,
       tutor_id: user.id,
       meeting_id: meetingId,
       session_date: detail.meeting.date.slice(0, 10),
       topic: detail.topic.title,
-      module_name: "Scratch Beginner",
+      module_name: module.title,
       topic_id: detail.topic.id,
       activities: values.taughtContent,
       achievements: values.strengths,
