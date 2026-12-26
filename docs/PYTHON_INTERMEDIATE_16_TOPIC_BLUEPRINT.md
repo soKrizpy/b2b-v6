@@ -135,7 +135,7 @@ Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tah
 
 - Batch 07: Topik 13–14, OOP Dasar: Class dan Object; Method dan Hubungan Antarobjek.
 - Progress authoring: 14/16 topik (87,5%). Struktur batch: 24 learning nodes, dua Project Brief empat field, dua proyek utama, dua Bonus Mission, dua Cek Pemahaman A/B, dua Refleksi, dan 10 Formal Quiz.
-- Kunci Formal Quiz: Topik 13 C-D-A-B-C; Topik 14 D-A-B-C-D.
+- Kunci Formal Quiz: Topik 13 A-B-C-D-A; Topik 14 B-C-D-A-B.
 - Runtime Python 3.13.5: kedua proyek utama dijalankan; validasi object/attribute Topik 13 dan relasi object, validasi tipe, energi, serta daftar anggota Topik 14 diperiksa. Hanya skenario yang disebut yang diuji.
 - Batch 07 masih draft; audit editorial dan teknis menyeluruh modul Intermediate tetap terbuka.
 - Batch 08 berikutnya: Topik 15–16 sesuai blueprint, kemudian audit akhir dan Final Boss.
