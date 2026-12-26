@@ -788,3 +788,12 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih mencakup katalog kosong, tambah buku, ID duplikat, pinjam/tolak pinjam ulang, kembali, simpan/muat ulang, dan JSON rusak.
 - Pengujian capstone belum mencakup seluruh jalur menu atau seluruh variasi data rusak. Audit editorial/struktural/teknis/runtime seluruh modul masih diperlukan.
 - Tetap kurikulum/dokumentasi saja di branch preview; tidak ada editor/runtime aplikasi, integrasi, DB, IDs, aktivasi/publikasi, deployment, atau merge.
+
+
+### Status audit struktural Python Intermediate (2026-12-26)
+
+- Audit struktur 16 topik lulus: 192 learning nodes; 16 Project Brief (masing-masing empat field); 16 proyek utama; 16 Bonus Mission; 16 Cek Pemahaman dua opsi A/B; 16 Refleksi tiga prompt; dan 80 Formal Quiz.
+- Rotasi kunci global telah dikoreksi dan diverifikasi: A=20, B=20, C=20, D=20. Perubahan label opsi dilakukan pada Batch 04, 06, dan 07 agar sesuai rotasi blueprint.
+- [Final Boss 20 soal](docs/PYTHON_INTERMEDIATE_FINAL_BOSS_20_QUESTIONS.md) sudah dibuat; distribusi kunci A/B/C/D = 5 masing-masing.
+- [Audit struktural dan asesmen](docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md) mencatat hasil serta pekerjaan yang masih terbuka.
+- Status tetap **DRAFT, belum FINAL**. Audit editorial baris demi baris, verifikasi semantik semua kunci, pemeriksaan seluruh snippet/output, dan pengujian runtime yang belum tercatat masih harus dituntaskan. Python Advance menunggu Intermediate FINAL.
