@@ -266,25 +266,25 @@ Apa nilai variabel tinggi?
 **Kunci D.** Unpacking memasangkan item pertama ke lebar dan item kedua ke tinggi.
 
 **3. Mengapa tuple cocok untuk pasangan koordinat yang ingin dijaga tetap?**
-- A. Tuple mengurutkan angka secara otomatis
-- B. Item tuple tidak dapat diganti setelah tuple dibuat
+- A. Item tuple tidak dapat diganti setelah tuple dibuat
+- B. Tuple mengurutkan angka secara otomatis
 - C. Tuple selalu berisi tepat dua angka
 - D. Tuple dapat menyimpan data tanpa batas
-**Kunci B.** Tuple mempertahankan urutan dan tidak mendukung perubahan item berdasarkan indeks.
+**Kunci A.** Tuple mempertahankan urutan dan tidak mendukung perubahan item berdasarkan indeks.
 
 **4. Bentuk tuple yang benar untuk menyimpan satu item teks adalah...**
 - A. ("Bintang")
-- B. ["Bintang"]
-- C. {"Bintang"}
-- D. ("Bintang",)
-**Kunci D.** Koma setelah item menandai bahwa nilai tersebut adalah tuple satu item.
+- B. ("Bintang",)
+- C. ["Bintang"]
+- D. {"Bintang"}
+**Kunci B.** Koma setelah item menandai bahwa nilai tersebut adalah tuple satu item.
 
 **5. Apa yang terjadi jika tiga item tuple dibongkar ke dalam dua variabel?**
-- A. Python memberi ValueError karena jumlah variabel tidak cocok
-- B. Python menghapus item ketiga
-- C. Python menggabungkan dua item pertama
+- A. Python menghapus item ketiga
+- B. Python menggabungkan dua item pertama
+- C. Python memberi ValueError karena jumlah variabel tidak cocok
 - D. Python otomatis membuat variabel ketiga
-**Kunci A.** Unpacking membutuhkan jumlah target yang cocok dengan jumlah item, kecuali memakai pola khusus yang belum menjadi fokus materi ini.
+**Kunci C.** Unpacking membutuhkan jumlah target yang cocok dengan jumlah item, kecuali memakai pola khusus yang belum menjadi fokus materi ini.
 
 ---
 
@@ -515,10 +515,9 @@ Tambahkan kelompok C. Tampilkan minat yang disukai ketiga kelompok sekaligus den
 ## Cek Pemahaman
 **Pertanyaan:** Operasi set yang menghasilkan item yang muncul pada kedua set adalah...
 - **A:** union()
-- **B:** difference()
-- **C:** intersection()
+- **B:** intersection()
 
-**Kunci: C.** **Feedback benar:** Benar! intersection() mencari item yang sama-sama terdapat pada set yang dibandingkan. **Feedback salah:** union() menggabungkan item unik, sedangkan difference() mencari item yang hanya ada di sisi kiri.
+**Kunci: B.** **Feedback benar:** Benar! intersection() mencari item yang sama-sama terdapat pada set yang dibandingkan. **Feedback salah:** union() menggabungkan item unik, sedangkan difference() mencari item yang hanya ada di sisi kiri.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -543,17 +542,17 @@ Tambahkan kelompok C. Tampilkan minat yang disukai ketiga kelompok sekaligus den
 
 **3. Apa hasil dari A.intersection(B)?**
 - A. Semua item dari A dan B tanpa duplikasi
-- B. Item yang hanya ada di A
-- C. Item yang ada di A dan juga di B
+- B. Item yang ada di A dan juga di B
+- C. Item yang hanya ada di A
 - D. Item yang tidak ada pada keduanya
-**Kunci C.** intersection() menghasilkan irisan, yaitu item yang menjadi anggota kedua set.
+**Kunci B.** intersection() menghasilkan irisan, yaitu item yang menjadi anggota kedua set.
 
 **4. Mengapa sorted(minat) dapat membantu saat menampilkan isi set?**
 - A. Mengubah set asli menjadi tuple
-- B. Menghasilkan list dengan urutan terurut untuk tampilan
-- C. Menghapus semua item yang sama
+- B. Menghapus semua item yang sama
+- C. Menghasilkan list dengan urutan terurut untuk tampilan
 - D. Menambahkan item baru ke set
-**Kunci B.** sorted() menghasilkan list baru yang terurut, sehingga tampilan lebih konsisten.
+**Kunci C.** sorted() menghasilkan list baru yang terurut, sehingga tampilan lebih konsisten.
 
 **5. Bentuk yang benar untuk membuat set kosong adalah...**
 - A. {}
