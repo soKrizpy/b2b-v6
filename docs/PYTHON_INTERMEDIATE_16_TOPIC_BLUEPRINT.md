@@ -1,0 +1,111 @@
+# Python Intermediate — Blueprint 16 Topik
+
+**Status:** Blueprint awal disusun; authoring materi dimulai bertahap di branch preview.
+**Tanggal:** 2026-12-26
+**Sasaran:** SMP kelas 7–9.
+**Prasyarat:** Menyelesaikan Python Beginner atau menunjukkan kemampuan setara: variabel, tipe data dasar, input/output, operator, kondisi, perulangan, string, list, fungsi dasar, dan debugging pemula.
+**Baseline:** Python 3.12+; standard library saja. Tidak membutuhkan package pihak ketiga, akun, koneksi internet, API key, atau layanan eksternal.
+**Ruang lingkup:** Kurikulum dan materi. Bukan editor, IDE, terminal produk, interpreter/runtime aplikasi, sandbox, integrasi, database, atau layanan eksekusi kode Bits2Bytes.
+
+## 1. Profil lulusan
+
+Setelah menyelesaikan Python Intermediate, siswa diharapkan mampu:
+1. Memecah masalah yang lebih besar menjadi langkah dan struktur data yang tepat.
+2. Memilih tuple, set, dictionary, dan struktur data bersarang sesuai kebutuhan.
+3. Menulis fungsi yang lebih terstruktur dengan parameter default/keyword dan nilai balik yang jelas.
+4. Membagi program menjadi modul yang dapat digunakan kembali.
+5. Menangani kesalahan input, operasi, dan file secara terencana.
+6. Membaca dan menulis file teks serta data terstruktur JSON/CSV.
+7. Memahami class, object, atribut, method, dan hubungan sederhana ant objek.
+8. Menguji, menelusuri, dan merapikan program secara sistematis.
+9. Membuat aplikasi teks yang mengelola data secara konsisten dan menyimpan data lokal.
+
+## 2. Batas cakupan
+
+**Termasuk:** algoritma dan dekomposisi masalah; f-string dan pemrosesan string lanjutan; tuple dan unpacking; set dan operasi himpunan; dictionary; list/dictionary bersarang; fungsi dengan default dan keyword arguments; scope sederhana; modul dan import; exception handling (try, except, else, finally, raise terbatas); file teks dengan with dan pathlib; JSON; CSV; OOP dasar (class, object, __init__, atribut, method, komposisi); unit testing dasar dengan unittest; refactoring dan pengujian batas.
+
+**Belum menjadi target penguasaan:** inheritance kompleks, polymorphism mendalam, decorator, generator, async, concurrency, metaclass, ORM, database server, API/web framework, GUI, machine learning, deployment, autentikasi, enkripsi produksi, dan package pihak ketiga. Topik tersebut dapat dipertimbangkan untuk Advance bila relevan.
+
+## 3. Peta 16 topik
+
+| No. | Topik | Kompetensi inti | Proyek utama |
+|---:|---|---|---|
+| 1 | Merancang Algoritma dan Memecah Masalah | Menentukan input, proses, output; membuat pseudocode; menelusuri langkah dan kasus batas. | Perencana Turnamen Mini |
+| 2 | Mengolah Teks dan Membuat Format Dinamis | Menggunakan f-string, split(), join(), replace(), startswith(), dan endswith() sesuai kebutuhan. | Pembuat Kartu Acara |
+| 3 | Tuple: Data Berurutan yang Tetap | Membuat tuple, mengakses item, unpacking, dan memahami kapan data tidak perlu diubah. | Peta Koordinat Jelajah |
+| 4 | Set: Mengelola Data Unik | Menghapus duplikasi dan memakai union, intersection, difference, serta membership. | Pencocok Minat Klub |
+| 5 | Dictionary: Data dengan Pasangan Kunci dan Nilai | Membuat, membaca, memperbarui, menghapus, dan menelusuri key-value. | Katalog Peralatan |
+| 6 | Struktur Data Bersarang | Mengelola list of dictionaries, menelusuri record, mencari, dan memperbarui data. | Papan Skor Liga Mini |
+| 7 | Fungsi Lebih Fleksibel dan Terstruktur | Memakai default arguments, keyword arguments, return yang konsisten, dan scope sederhana. | Kalkulator Biaya Kegiatan |
+| 8 | Memecah Program Menjadi Modul | Menggunakan import, membuat modul sendiri, dan memisahkan logika dari antarmuka teks. | Aplikasi Agenda Modular |
+| 9 | Menangani Kesalahan dengan Exception | Memakai try/except/else/finally secara tepat, menangani exception spesifik, dan menaikkan ValueError terbatas untuk input tidak valid. | Pemeriksa Data Pendaftaran |
+| 10 | Membaca dan Menulis File Teks | Menggunakan with open(), encoding UTF-8, dan pathlib untuk file lokal. | Arsip Catatan Klub |
+| 11 | Menyimpan Data Terstruktur dengan JSON | Mengubah list/dictionary ke JSON dan membacanya kembali; memeriksa bentuk data dasar. | Penyimpan Konfigurasi Permainan |
+| 12 | Mengolah Data CSV | Membaca/menulis tabel dengan csv.reader, DictReader, writer, atau DictWriter. | Rekap Hasil Kuis |
+| 13 | OOP Dasar: Class dan Object | Membuat class, instance, __init__, dan atribut untuk mewakili objek. | Kartu Karakter Permainan |
+| 14 | Method dan Hubungan Antarobjek | Menulis instance method, mengelola state, dan memakai komposisi sederhana tanpa inheritance kompleks. | Inventaris Peralatan Klub |
+| 15 | Pengujian, Debugging, dan Refactoring | Menulis test sederhana dengan unittest, menguji batas, membaca kegagalan, dan merapikan kode tanpa mengubah perilaku. | Laboratorium Uji Program |
+| 16 | Capstone: Pengelola Perpustakaan Mini | Mengintegrasikan struktur data, fungsi/modul, exception, file JSON, OOP, dan pengujian. | Aplikasi teks katalog dan peminjaman buku fiktif. |
+
+## 4. Alur prasyarat dan progresi
+
+- Topik 1–2 memperkuat cara merancang solusi dan mengolah teks yang akan dipakai pada proyek lebih besar.
+- Topik 3–6 memperluas pilihan struktur data dari list menjadi tuple, set, dictionary, dan record bersarang.
+- Topik 7–8 mengembangkan fungsi Beginner menjadi program modular yang lebih mudah dirawat.
+- Topik 9–12 membangun ketahanan program dan persistensi data lokal melalui exception, file teks, JSON, dan CSV.
+- Topik 13–14 memperkenalkan pemodelan objek dan hubungan antarobjek.
+- Topik 15 mengajarkan pengujian otomatis dasar dan refactoring sebelum proyek integratif.
+- Topik 16 menggabungkan kompetensi yang telah diajarkan; tidak boleh bergantung pada fitur Advance.
+
+Konsep dari topik mendatang boleh diperkenalkan sebagai pratinjau kecil bila disertai penjelasan singkat, konkret, dan ramah siswa saat pertama digunakan. Pratinjau tidak boleh menjadi prasyarat tersembunyi atau menggantikan pengajaran penuh pada topik yang dijadwalkan.
+
+## 5. Format setiap topik
+
+Setiap topik mengikuti kontrak kurikulum Bits2Bytes:
+- 12 learning nodes dengan urutan adaptasi Python: Misi Proyek; Kenali Konsep; Kenali Sintaks; Baca dan Telusuri Kode; Rancang Solusi; Praktik 1; Praktik 2; Praktik 3; Rangkai Program Lengkap; Uji Program; Debugging; Rangkuman dan Siap Kirim.
+- Project Brief tepat empat field: title, description, instructions, referenceUrl.
+- Satu proyek utama yang runnable dan satu Bonus Mission opsional.
+- Satu Cek Pemahaman A/B dengan satu jawaban benar dan feedback benar/salah.
+- Satu Refleksi setelah Cek Pemahaman dengan tiga prompt standar.
+- Lima Formal Quiz per topik, masing-masing empat opsi, satu jawaban benar, dan penjelasan.
+- Satu Final Boss 20 soal untuk keseluruhan modul.
+
+## 6. Standar penulisan dan proyek untuk SMP
+
+- Gunakan bahasa Indonesia yang jelas, hangat, dan menghargai kemampuan remaja; tidak kekanak-kanakan dan tidak terlalu akademis.
+- Jelaskan istilah teknis dalam bahasa sederhana saat pertama digunakan.
+- Praktik dan pemecahan masalah lebih dominan daripada uraian teori panjang.
+- Setiap node praktik memiliki satu tujuan utama, langkah bernomor, dan hasil yang dapat diamati.
+- Gunakan konteks dekat dengan siswa SMP: klub, turnamen, koleksi, perpustakaan, kegiatan sekolah fiktif, dan simulasi data.
+- Gunakan data fiktif. Jangan meminta nama lengkap, alamat, nomor telepon, lokasi, kredensial, password, token, atau informasi pribadi siswa.
+- File latihan harus berada pada folder proyek lokal yang dibuat khusus; jangan menyuruh siswa mengubah atau menghapus file pribadi.
+- Tangani file hilang, data rusak, input kosong, format salah, dan pilihan tidak dikenal dengan pesan yang membantu.
+- Tidak ada ketergantungan pada internet, akun, API, atau package pihak ketiga.
+- Setiap proyek memuat contoh input/output atau sesi penggunaan, skenario uji normal dan batas, kriteria keberhasilan, dan troubleshooting.
+
+## 7. Standar kode Python
+
+Python tetap bahasa pemrograman berbasis teks, bukan Scratch blocks.
+- Gunakan blok python biasa yang dapat disalin dan dijalankan.
+- Jangan memberi warna kategori pada keyword, variabel, fungsi, atau baris kode seperti balok Scratch.
+- Pisahkan label seperti Contoh Program, Output, dan Hasil dari blok kode.
+- Pisahkan source code dan output terminal.
+- Pertahankan sintaks Python asli, indentasi, dan tanda baca.
+- Contoh menggunakan Python 3.12+ dan standard library saja.
+- Kode proyek harus runnable pada lingkungan Python terpisah; jangan mengasumsikan adanya editor/runtime Bits2Bytes.
+
+## 8. Standar asesmen dan QA
+
+- Formal Quiz 80 soal: kunci A/B/C/D masing-masing tepat 20.
+- Final Boss 20 soal: kunci A/B/C/D masing-masing tepat 5.
+- Jawaban benar tidak boleh konsisten menjadi opsi terpanjang atau memiliki petunjuk gaya.
+- Distraktor harus masuk akal tetapi tidak ambigu atau menjadi jawaban benar kedua.
+- Audit empat lapis: editorial, struktural/payload, teknis statis, dan runtime.
+- Catat versi interpreter dan bukti pengujian. Jangan mengklaim runtime PASS bila belum benar-benar dijalankan.
+- Static review tidak membuktikan semua jalur runtime. Kasus yang belum dijalankan harus diberi status Belum diuji.
+
+## 9. Batas otorisasi
+
+Pekerjaan ini hanya kurikulum, materi, contoh kode, proyek, asesmen, audit, dan dokumentasi. Tidak termasuk editor/IDE/terminal produk, Python runtime/interpreter aplikasi, sandbox, layanan eksekusi kode, source aplikasi, integrasi fitur, database/Supabase, schema/migration/seed, module/topic IDs, enrollment, assignment, progress, assessment runtime writes, Auth/MPIN, secrets/environment, CI/CD, Vercel, infrastruktur, deployment, merge, atau student release.
+
+Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tahap aktif berikutnya; Python Advance menunggu Intermediate selesai.
