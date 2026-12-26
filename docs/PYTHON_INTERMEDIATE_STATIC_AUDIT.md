@@ -1,6 +1,6 @@
 # Python Intermediate — Audit Struktural dan Asesmen
 
-**Status:** Audit struktural, editorial, dan semantik lulus; audit teknis/runtime menyeluruh masih terbuka.  
+**Status:** Audit struktural, editorial, semantik, dan pemeriksaan sintaks seluruh blok kode lulus; eksekusi runtime untuk seluruh snippet dan verifikasi lintas versi masih terbuka.  
 **Tanggal pemeriksaan:** 2026-12-26  
 **Branch:** `preview`  
 **Baseline kurikulum:** Python 3.12+, standard library saja.
@@ -95,6 +95,15 @@ Batas pengujian:
 - Belum ada verifikasi kompatibilitas runtime pada setiap versi Python yang didukung.
 - Batch 01: kedua proyek utama dijalankan pada audit ini; proyek interaktif diuji dengan satu sesi input contoh.
 
+### Pemeriksaan sintaks seluruh blok kode — PASS
+
+Pada pemeriksaan ulang delapan file batch di branch `preview`, ditemukan **128 fenced code blocks berlabel Python**. Seluruh 128 blok diperiksa dengan parser AST Python 3.13.5:
+
+- 128/128 berhasil diparse.
+- 0 syntax error.
+- Pemeriksaan ini hanya membuktikan sintaks valid; tidak otomatis membuktikan snippet berjalan sendiri, output benar, atau jalur interaktif/file berhasil.
+- Sebagian snippet memang berupa potongan lanjutan yang memakai variabel/class dari node sebelumnya, membutuhkan file contoh, atau mengimpor modul yang dibuat pada bagian lain. Karena itu, pengujian runtime harus dilakukan dalam konteks topik/proyek yang tepat, bukan menganggap setiap potongan sebagai program mandiri.
+
 ## 7. Audit editorial tahap 1 — Topik 01–04
 
 Pemeriksaan editorial dan semantik tahap pertama mencakup Batch 01 dan Batch 02, yaitu seluruh 24 learning nodes serta 20 soal Formal Quiz.
@@ -170,7 +179,7 @@ Status tahap ini: **PASS untuk review editorial dan semantik Topik 13–16 serta
 - [x] Review semantik seluruh 80 kunci Formal Quiz dan penjelasannya; seluruh kunci cocok dengan opsi yang benar dan rotasi global.
 - [x] Pemeriksaan manual contoh kode, label source/output, dan konsistensi output pada seluruh batch. Eksekusi runtime untuk setiap snippet tetap belum dilakukan.
 - [x] Jalankan skenario runtime terpilih pada seluruh 16 proyek utama, termasuk kasus batas/negatif yang relevan untuk setiap proyek.
-- [ ] Jalankan dan validasi seluruh snippet praktik serta Bonus Mission, juga jalur input yang belum tercakup.
+- [ ] Jalankan dan validasi seluruh snippet praktik serta Bonus Mission dalam konteks topik yang benar; pemeriksaan sintaks 128/128 sudah lulus, tetapi runtime setiap snippet belum ditutup.
 - [ ] Verifikasi kompatibilitas pada seluruh versi Python yang didukung; saat ini bukti runtime langsung menggunakan Python 3.13.5.
 - [x] Review editorial Final Boss dan kesesuaian cakupan dengan seluruh materi.
 - [ ] Perbarui README, AI_HANDOFF, blueprint, dan audit standar setelah semua gate selesai.
