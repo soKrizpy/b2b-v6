@@ -318,9 +318,9 @@ B. Agar program dapat merespons input yang tidak dapat diubah menjadi integer ta
 Apa fungsi utama blok `try`?
 
 A. Menandai kode yang perlu diawasi dari kemungkinan exception.
-B. Mengulang instruksi sampai tidak ada kesalahan.
-C. Mengubah teks menjadi bilangan bulat secara otomatis.
-D. Menghentikan semua pesan dari interpreter.
+B. Menjalankan ulang instruksi sampai program tidak menemukan kesalahan.
+C. Mengubah semua masukan teks menjadi bilangan bulat secara otomatis.
+D. Menghentikan seluruh pesan kesalahan dari interpreter Python.
 
 **Kunci:** A.  
 **Penjelasan:** `try` membungkus operasi yang mungkin menimbulkan exception agar kita dapat menangani jenis kesalahan yang diperkirakan.
@@ -339,9 +339,9 @@ D. Menghasilkan nilai `None`.
 ### Soal 3
 Kapan blok `else` pada struktur `try` dijalankan?
 
-A. Saat program pertama kali dijalankan.
-B. Ketika blok `try` mengalami exception.
-C. Setelah program dihentikan.
+A. Saat program pertama kali dijalankan oleh interpreter Python.
+B. Ketika blok `try` mengalami exception yang berhasil ditangani.
+C. Setelah seluruh program selesai dijalankan.
 D. Saat blok `try` selesai tanpa exception.
 
 **Kunci:** D.  
@@ -412,7 +412,7 @@ Mengapa kita menulis `encoding="utf-8"` saat membuka file teks?
 A. Agar file dapat dibuka sebagai gambar.
 B. Agar angka otomatis berubah menjadi teks.
 C. Agar teks memakai pengkodean karakter UTF-8.
-D. Agar file hanya dapat dibuka oleh satu aplikasi tertentu.
+D. Agar file hanya dapat dibuka pada perangkat dan aplikasi tertentu.
 
 **Kunci:** C.  
 **Penjelasan:** UTF-8 mendukung banyak karakter dan membantu menjaga teks tetap terbaca dengan benar.
@@ -421,7 +421,7 @@ D. Agar file hanya dapat dibuka oleh satu aplikasi tertentu.
 Apa risiko menggunakan mode `"w"` pada file yang sudah berisi catatan?
 
 A. File hanya dapat dibaca satu kali.
-B. Isi sebelumnya diganti oleh penulisan baru.
+B. Isi lama diganti oleh tulisan baru.
 C. Python membuat salinan cadangan otomatis.
 D. Isi file otomatis berubah menjadi angka.
 
