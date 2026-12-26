@@ -652,3 +652,9 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Materi lengkap Topik 01–02 telah ditulis: [Batch 01 — Topik 01–02](docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md).
 - Setiap topik memiliki 12 learning nodes, Project Brief empat field, proyek utama, Bonus Mission, Cek Pemahaman A/B, Refleksi, dan lima Formal Quiz.
 - Status: 2/16 topik diauthor. Kode belum diuji dengan interpreter; audit teknis/runtime masih tertunda.
+
+
+### Python Beginner — authoring Batch 02
+
+- [Batch 02 — Topik 03–04](docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md) telah ditambahkan: variabel, assignment, pembaruan nilai, input/output, dan konversi input angka.
+- Progress authoring: 4/16 topik. Kode masih berstatus **Belum diuji runtime**; tidak ada perubahan aplikasi atau database.
