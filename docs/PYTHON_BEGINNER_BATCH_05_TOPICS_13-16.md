@@ -375,24 +375,22 @@ Output: `Raka memiliki 15 poin`. Fungsi pertama menghitung dan mengembalikan has
 def hitung_total(poin_awal, bonus):
     return poin_awal + bonus
 
-def buat_pesan(nama, total):
-    pesan = nama + " mengumpulkan " + str(total) + " poin."
-    return pesan
+def tampilkan_hasil(nama, total):
+    print(nama, "mengumpulkan", total, "poin.")
 
 poin_luna = hitung_total(10, 5)
-pesan_luna = buat_pesan("Luna", poin_luna)
 
 print("=== HASIL PETUALANG ===")
-print(pesan_luna)
+tampilkan_hasil("Luna", poin_luna)
 ```
 Output:
 ```text
 === HASIL PETUALANG ===
 Luna mengumpulkan 15 poin.
 ```
-**Skenario uji:** panggil fungsi dengan poin 0, bonus 0, dan nilai lain. Pastikan pesan menampilkan total yang benar.
-**Kriteria keberhasilan:** fungsi dapat dipanggil; parameter menerima nilai; return menghasilkan total; hasil dapat digunakan oleh fungsi atau print berikutnya.
-**Troubleshooting:** jika hasil tidak bisa disimpan, pastikan fungsi memakai return, bukan hanya print.
+**Skenario uji:** panggil `hitung_total()` dengan poin 0, bonus 0, dan nilai lain. Gunakan hasil yang dikembalikan sebagai argumen untuk `tampilkan_hasil()`. Pastikan total yang ditampilkan benar.
+**Kriteria keberhasilan:** fungsi dapat dipanggil; parameter menerima nilai; `return` menghasilkan total; hasil dapat disimpan dan dikirim ke fungsi lain.
+**Troubleshooting:** jika hasil tidak bisa disimpan, pastikan fungsi memakai `return`, bukan hanya `print()`.
 
 ## Bonus Mission (opsional)
 Buat fungsi `hitung_selisih(nilai_pertama, nilai_kedua)` yang mengembalikan nilai pertama dikurangi nilai kedua. Uji dengan pasangan 10 dan 3, lalu 3 dan 10.
