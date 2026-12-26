@@ -486,11 +486,11 @@ Tambahkan baris tag kedua yang memakai garis bawah sebagai pemisah. Bandingkan h
 ## Formal Quiz — 5 soal
 
 **1. Apa fungsi f-string?**
-- A. Menyisipkan nilai variabel ke dalam teks dengan format yang mudah dibaca
-- B. Menghapus seluruh variabel dari program
+- A. Menghapus seluruh variabel dari program
+- B. Menyisipkan nilai variabel ke dalam teks dengan format yang mudah dibaca
 - C. Mengubah semua angka menjadi bilangan bulat
 - D. Mengulang teks tanpa batas
-**Kunci A.** f-string mengevaluasi ekspresi di dalam kurung kurawal sehingga nilai variabel dapat tampil di dalam teks.
+**Kunci B.** f-string mengevaluasi ekspresi di dalam kurung kurawal sehingga nilai variabel dapat tampil di dalam teks.
 
 **2. Apa hasil dari "apel jeruk".split()?**
 - A. "apel-jeruk"
