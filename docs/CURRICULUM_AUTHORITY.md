@@ -341,3 +341,12 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Materi tersedia di [PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md](PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md): perulangan while, for/range, pengendalian loop dengan break/continue, dan string.
 - Progress authoring Beginner: **12/16 topik**. Batch ini mengikuti 12-node Python, empat-field Project Brief, proyek utama, bonus opsional, Cek A/B, Refleksi, dan lima Formal Quiz per topik.
 - Status masih draft; kode belum dieksekusi dengan interpreter dan distribusi kunci 80 Formal Quiz belum diaudit lintas batch. Tidak ada runtime record atau perubahan integrasi.
+
+
+### Python Beginner — authoring lengkap 16 topik
+
+- Batch 04 Topik 09–12: [PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md](PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md).
+- Batch 05 Topik 13–16: [PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md](PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md).
+- Authoring materi inti Beginner telah mencapai **16/16 topik**. Cakupan akhir mencakup list, fungsi, pengujian/debugging, dan capstone teks yang mengintegrasikan konsep yang telah diajarkan.
+- Setiap topik memiliki 12 node, brief empat field, proyek utama, bonus, Cek A/B, Refleksi, dan lima Formal Quiz. Total target: 192 nodes dan 80 Formal Quiz.
+- Belum final-audited; Final Boss 20 soal belum dibuat; kode belum dieksekusi dengan interpreter. Jangan menandai runtime PASS.
