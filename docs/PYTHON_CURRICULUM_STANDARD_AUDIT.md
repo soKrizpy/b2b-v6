@@ -229,3 +229,17 @@ Batch 03 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_03_TOPICS_05-06.md`.
 - Runtime yang dikonfirmasi terbatas pada dua proyek utama. Seluruh snippet praktik, semua variasi input, dan seluruh jalur batas belum diuji; jangan menyatakan runtime QA batch lengkap.
 - Batch 03 masih draft. Audit editorial, distraktor, teknis seluruh snippet, dan runtime yang lebih luas masih perlu dilakukan. Progress authoring Intermediate menjadi 6/16 topik.
 - Tidak ada perubahan aplikasi, editor/runtime, database, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
+
+
+## 16. Python Intermediate Batch 04 — Topik 07–08 (2026-12-26)
+
+Batch 04 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_04_TOPICS_07-08.md`.
+
+- Topik 07: Fungsi Lebih Fleksibel dan Terstruktur — parameter default, keyword arguments, return, dan scope sederhana.
+- Topik 08: Memecah Program Menjadi Modul — standard library, modul buatan sendiri, import, dan blok `if __name__ == "__main__":`.
+- Pemeriksaan struktur awal: 2 topik; 24 learning nodes; 2 Project Brief; 2 proyek utama; 2 Bonus Mission; 2 Cek Pemahaman A/B; 2 Refleksi; 10 Formal Quiz.
+- Project Brief memakai empat field standar. Rotasi kunci Formal Quiz: Topik 07 A-B-C-D-A; Topik 08 B-C-D-A-B.
+- Runtime Python 3.13.5: kalkulator biaya diuji untuk kasus default, biaya tambahan, peserta nol, dan output ringkasan. Aplikasi agenda modular diuji dengan menjalankan main.py, menjalankan agenda_tools.py langsung, serta memastikan import tidak menjalankan demo helper.
+- Pengujian runtime tersebut terbatas pada skenario yang disebut; tidak membuktikan semua listing, seluruh jalur, atau seluruh kasus batas.
+- Batch 04 masih draft. Audit editorial, distraktor, teknis seluruh snippet, dan QA lebih luas masih terbuka. Progress authoring Intermediate menjadi 8/16 topik.
+- Tidak ada perubahan aplikasi, editor/runtime, database, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
