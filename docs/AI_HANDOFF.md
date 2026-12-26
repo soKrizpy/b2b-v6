@@ -938,3 +938,10 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Progress: 2/16 topik. Setiap topik memiliki 12 nodes, project brief, main project, bonus, Cek A/B, Reflection, dan 5 Formal Quiz.
 - Belum ada interpreter execution; jangan tandai runtime PASS. Lakukan pemeriksaan struktur, editorial, dan eksekusi kode setelah batch materi lengkap.
 - Lanjutkan Topik 03–16, lalu Final Boss 20 soal dan audit Beginner. Intermediate menunggu Beginner selesai.
+
+
+### Python Beginner authoring — Batch 02 complete
+
+- Topik 03–04 tersedia di `docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md`.
+- Progress 4/16 topik. Topik 03 membahas variabel dan assignment; Topik 04 membahas input(), output, dan konversi int().
+- Kode belum dieksekusi. Lanjutkan Topik 05–16; setelah semua materi lengkap, lakukan audit struktural, editorial, teknis, dan runtime dengan versi Python tercatat.
