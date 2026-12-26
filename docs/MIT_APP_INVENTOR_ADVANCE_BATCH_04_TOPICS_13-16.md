@@ -163,7 +163,7 @@
 ### Project Brief
 - `title`: Aplikasi Informasi Inklusif
 - `description`: Aplikasi informasi kegiatan yang mudah dibaca dan digunakan oleh lebih banyak pengguna.
-- `instructions`: Buat dua pilihan bahasa, gunakan label yang menjelaskan tujuan tombol, pastikan teks tidak hanya dibedakan dengan warna, dan uji ukuran teks/layar. Format angka/tanggal ditampilkan secara konsisten.
+- `instructions`: Buat dua pilihan bahasa, gunakan teks terlihat yang menjelaskan tujuan setiap kontrol (hindari tombol ikon tanpa label), pastikan teks tidak hanya dibedakan dengan warna, dan uji ukuran teks/layar. Uji urutan fokus serta pembacaan kontrol dengan TalkBack pada perangkat Android jika tersedia; catat keterbatasan komponen, jangan menjanjikan dukungan screen reader universal. Format angka/tanggal ditampilkan secara konsisten.
 - `referenceUrl`: https://ai2.appinventor.mit.edu/reference/components/userinterface.html
 
 ### 12 Learning Nodes
@@ -176,11 +176,11 @@
 7. **Praktik 2** — Pastikan tombol punya teks yang menjelaskan aksi; pesan status memakai kata, bukan hanya warna atau ikon.
 8. **Praktik 3** — Uji ukuran teks, layar kecil, teks panjang, dan pergantian bahasa. Tangani label yang terpotong dengan pengaturan ukuran/arrangement yang sesuai.
 9. **Rangkai Blocks Lengkap** — Simpan preferensi bahasa lokal; saat Screen dibuka, muat bahasa dan panggil AturBahasa; setiap perubahan bahasa memperbarui seluruh komponen terkait.
-10. **Uji di Android** — Uji dua bahasa, ukuran teks berbeda, layar kecil, pesan panjang, dan navigasi tanpa bergantung pada warna.
+10. **Uji di Android** — Uji dua bahasa, ukuran teks berbeda, layar kecil, pesan panjang, navigasi tanpa bergantung pada warna, serta urutan fokus dan label kontrol dengan TalkBack jika tersedia.
 11. **Cari dan Perbaiki** — Jika teks terpotong, periksa Width/Height, sizing, alignment, dan panjang terjemahan; jangan sekadar mengecilkan semua font.
 12. **Rangkuman dan Siap Kirim** — Sertakan checklist aksesibilitas, screenshot dua bahasa, dan hasil uji ukuran layar.
 
-**Pengujian:** (a) seluruh teks berubah ketika bahasa diganti; (b) status dapat dipahami tanpa warna; (c) teks panjang tidak tertutup; (d) tombol memiliki label bermakna.  
+**Pengujian:** (a) seluruh teks berubah ketika bahasa diganti; (b) status dapat dipahami tanpa warna; (c) teks panjang tidak tertutup; (d) tombol memiliki label bermakna; (e) urutan fokus dan pembacaan kontrol diperiksa dengan TalkBack bila perangkat mendukung.  
 **Bonus Mission:** Tambahkan opsi ringkas/padat untuk pengguna yang ingin melihat lebih banyak informasi sekaligus.  
 **Cek Pemahaman (A/B):** Mengapa status tidak boleh dibedakan hanya dengan warna?  
 - A. Karena semua pengguna melihat warna dengan cara yang sama.
