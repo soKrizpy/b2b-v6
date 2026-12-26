@@ -993,3 +993,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 
 - Final cross-review clarified two potentially broad Formal Quiz stems: Topic 07 Q4 now explicitly says a simple `if ... else` without `elif`; Topic 09 Q2 asks why the `while` control variable must be updated. Correct options and answer positions are unchanged; the 80-question A/B/C/D distribution remains 20/20/20/20.
 - These are wording-only curriculum edits; no Python code/runtime behavior changed. See `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+
+
+### Python Beginner — final editorial closure (2026-12-26)
+
+- **Status: FINAL untuk kurikulum dan dokumentasi.** Audit penutupan telah menyelesaikan pemeriksaan manual 80 Formal Quiz, 20 Final Boss, dan integrasi Capstone Topik 13–16.
+- Semua 100 soal diperiksa untuk kejelasan stem, satu jawaban benar, konsistensi kunci dan penjelasan, kesesuaian materi, distraktor, serta petunjuk panjang opsi. Tidak ditemukan kunci salah atau jawaban benar kedua yang memerlukan perubahan substansi.
+- Topic 09 Formal Quiz Q3 diperjelas agar menyebut bahwa print dijalankan satu kali pada setiap putaran; kunci D (3 kali) tidak berubah.
+- Struktur tetap 16 topik, 192 nodes, 16 Project Briefs, 16 proyek, 16 Bonus Missions, 16 Cek A/B, 16 Refleksi, 80 Formal Quiz, dan 20 Final Boss. Distribusi kunci tetap seimbang.
+- Runtime evidence tetap: Python 3.13.5; 119 listing batch; 16 proyek utama; 12 kelompok skenario interaktif; 15 listing Final Boss; 69/69 output eksplisit direkonsiliasi.
+- **Next task:** mulai Python Intermediate untuk SMP kelas 7–9. Jangan mulai Python Advance sebelum Intermediate selesai.
+- Scope remains curriculum/materials/documentation only. No editor/runtime product, app integration, DB/Supabase, Auth/MPIN, IDs, activation/publication, enrollment/assignment/student release, CI/CD changes, deployment, or merge.
