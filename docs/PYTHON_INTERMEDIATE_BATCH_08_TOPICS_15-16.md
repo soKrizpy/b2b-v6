@@ -727,11 +727,11 @@ Mengapa ID buku perlu dibuat unik?
 ### Soal 3
 Apa yang sebaiknya dilakukan ketika file JSON rusak?
 - A. Menganggap semua buku tersedia.
-- B. Menimpa file dengan katalog kosong tanpa pemberitahuan.
-- C. Menampilkan pesan kesalahan dan menjaga file lama agar tidak tertimpa diam-diam.
+- B. Menampilkan pesan kesalahan dan menjaga file lama agar tidak tertimpa diam-diam.
+- C. Menimpa file dengan katalog kosong tanpa pemberitahuan.
 - D. Menghapus seluruh folder proyek.
 
-**Kunci: C.** Data yang rusak perlu ditangani dengan aman; jangan mengganti data lama secara diam-diam.
+**Kunci: B.** Data yang rusak perlu ditangani dengan aman; jangan mengganti data lama secara diam-diam.
 
 ### Soal 4
 Apa manfaat memisahkan logika katalog dan menu ke dua modul?
