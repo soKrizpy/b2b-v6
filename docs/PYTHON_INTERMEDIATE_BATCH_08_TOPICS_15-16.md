@@ -1,6 +1,6 @@
 # Python Intermediate — Materi Lengkap, Batch 08 (Topik 15–16)
 
-**Status:** Draft; menunggu audit akhir seluruh modul Intermediate.
+**Status:** Draft; review editorial dan semantik Topik 15–16 lulus. Pemeriksaan teknis/runtime menyeluruh masih terbuka.
 **Sasaran:** SMP kelas 7–9. **Baseline:** Python 3.12+, standard library saja.
 
 ---
@@ -776,4 +776,4 @@ Kapan buku boleh dipinjam menurut aturan proyek?
 - Kunci Topik 16: D-A-B-C-D.
 - Seluruh kunci Formal Quiz Batch 08 telah diperiksa terhadap opsi yang benar.
 - Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Proyek Capstone diuji pada skenario terpilih: katalog awal kosong, tambah dua buku, tolak ID duplikat, pinjam/tolak pinjam ulang, kembalikan, simpan/muat ulang, dan tolak JSON rusak. Pengujian belum mencakup seluruh jalur menu atau seluruh bentuk data rusak.
-- Audit editorial dan teknis menyeluruh modul Intermediate masih terbuka.
+- Review editorial dan semantik Batch 08 serta Final Boss lulus. Eksekusi seluruh snippet, seluruh jalur input, dan kompatibilitas lintas versi masih perlu dilengkapi.
