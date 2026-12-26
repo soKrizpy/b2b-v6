@@ -307,3 +307,8 @@ Batch 08 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md`.
 - Final Boss 20 soal dibuat dengan distribusi kunci A/B/C/D = 5/5/5/5.
 - Lihat `docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md` untuk bukti struktur dan daftar gate tersisa.
 - Status modul tetap DRAFT: audit editorial, review semantik kunci/distraktor, pemeriksaan seluruh snippet/output, dan runtime tests yang belum tercatat masih terbuka.
+
+
+- Pemeriksaan ulang 16 bagian topik setelah koreksi: struktur lengkap 192 nodes, 16 Project Brief empat field, 16 proyek utama, 16 Bonus Mission, 16 Cek A/B, 16 Refleksi tiga prompt, dan 80 Formal Quiz.
+- Delapan proyek utama Batch 01–04 dijalankan pada Python 3.13.5; semuanya exit code 0 dan output utama cocok dengan contoh. Topik 08 juga menjalani uji pemisahan modul dan import-only.
+- Final Boss 20 soal: empat opsi per soal, 20 kunci, distribusi A/B/C/D = 5 masing-masing. Audit editorial dan review semantik masih terbuka.
