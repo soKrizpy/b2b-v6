@@ -140,3 +140,14 @@ Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tah
 - Batch 07 masih draft; audit editorial dan teknis menyeluruh modul Intermediate tetap terbuka.
 - Batch 08 berikutnya: Topik 15–16 sesuai blueprint, kemudian audit akhir dan Final Boss.
 - Python Advance tetap menunggu Python Intermediate final.
+
+
+## 15. Status authoring diperbarui — Batch 08 (2026-12-26)
+
+- Batch 08: Topik 15 Pengujian, Debugging, dan Refactoring; Topik 16 Capstone: Pengelola Perpustakaan Mini.
+- Authoring materi mencapai 16/16 topik (100%). Ini status seluruh materi awal sudah ditulis, bukan status modul FINAL.
+- Struktur Batch 08: 24 learning nodes; dua Project Brief empat field; dua proyek utama; dua Bonus Mission; dua Cek Pemahaman A/B; dua Refleksi; 10 Formal Quiz.
+- Rotasi kunci: Topik 15 C-D-A-B-C; Topik 16 D-A-B-C-D.
+- Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih: katalog kosong, penambahan dua buku, ID duplikat, peminjaman dan penolakan peminjaman ulang, pengembalian, simpan/muat ulang, serta JSON rusak.
+- Batch 08 masih draft. Audit akhir seluruh 16 topik, seluruh 80 Formal Quiz, seluruh snippet, dan Final Boss 20 soal masih harus diselesaikan sebelum status FINAL.
+- Python Advance tetap menunggu Python Intermediate dinyatakan FINAL.
