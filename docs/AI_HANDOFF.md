@@ -1004,3 +1004,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Runtime evidence tetap: Python 3.13.5; 119 listing batch; 16 proyek utama; 12 kelompok skenario interaktif; 15 listing Final Boss; 69/69 output eksplisit direkonsiliasi.
 - **Next task:** mulai Python Intermediate untuk SMP kelas 7–9. Jangan mulai Python Advance sebelum Intermediate selesai.
 - Scope remains curriculum/materials/documentation only. No editor/runtime product, app integration, DB/Supabase, Auth/MPIN, IDs, activation/publication, enrollment/assignment/student release, CI/CD changes, deployment, or merge.
+
+
+### Python Intermediate — blueprint and Batch 01 started (2026-12-26)
+
+- Python Beginner is FINAL for curriculum/documentation; see its final closure section and static audit.
+- New Intermediate blueprint: `docs/PYTHON_INTERMEDIATE_16_TOPIC_BLUEPRINT.md`, target SMP grades 7–9, Python 3.12+, standard library only.
+- Batch 01 draft: `docs/PYTHON_INTERMEDIATE_BATCH_01_TOPICS_01-02.md` (algorithm decomposition; advanced string formatting and processing).
+- Intermediate authoring progress: 2/16 topics drafted. These topics have not yet completed editorial/structural/runtime QA. Do not call them final or runtime-tested.
+- Formal Quiz key positions follow a four-topic rotation to reach A/B/C/D = 20/20/20/20 across 80 questions. Keep this rotation consistent in future batches.
+- Python Advance remains deferred until Intermediate is complete.
+- Continue curriculum/materials/documentation only. No editor/runtime product, application source/integration, database/Supabase, Auth/MPIN, IDs, activation/publication, enrollment/assignment/student release, CI/CD changes, deployment, or merge.
