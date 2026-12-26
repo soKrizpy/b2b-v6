@@ -669,15 +669,14 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 ### Python Beginner — authoring Batch 04
 
 - [Batch 04 — Topik 09–12](docs/PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md) telah ditulis: while, for/range, break/continue, dan pengolahan string.
-- Progress authoring: **12/16 topik (75%)**. Topik 13–16 dan Final Boss 20 soal masih menunggu.
-- Materi masih draft; audit struktural/editorial/teknis dan eksekusi interpreter belum dilakukan. Tidak ada editor/runtime, integrasi, database, aktivasi, deploy, atau merge.
+- **Snapshot historis saat Batch 04 dibuat (sudah disupersede):** authoring 12/16; Topik 13–16, Final Boss, dan runtime QA saat itu belum selesai. Status terkini ada di `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
 
 
 ### Python Beginner — authoring Batch 05 selesai
 
 - [Batch 05 — Topik 13–16](docs/PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md) telah ditambahkan: List, Fungsi, Pengujian/Debugging, dan Capstone Aplikasi Teks Interaktif.
 - **Authoring 16/16 topik (100%) selesai.** Setiap topik ditulis dengan 12 learning nodes, Project Brief empat field, proyek utama, Bonus Mission, Cek Pemahaman A/B, Refleksi, dan 5 Formal Quiz.
-- Tahap berikutnya: susun Final Boss 20 soal, lalu audit keseluruhan 16 topik, 80 Formal Quiz, distribusi kunci, mutu editorial, payload, akurasi kode/output, privasi, dan eksekusi interpreter. Status runtime tetap **Belum diuji**.
+- Final Boss dan audit struktural selesai; 119 listing Python telah dieksekusi/diperiksa pada Python 3.13.5. Tahap tersisa: rekonsiliasi output baris demi baris dan review editorial mendalam. Lihat `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
 - Tidak ada editor/runtime, integrasi, database, aktivasi, deploy, atau merge.
 
 
