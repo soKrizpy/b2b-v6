@@ -796,7 +796,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Rotasi kunci global telah dikoreksi dan diverifikasi: A=20, B=20, C=20, D=20. Perubahan label opsi dilakukan pada Batch 04, 06, dan 07 agar sesuai rotasi blueprint.
 - [Final Boss 20 soal](docs/PYTHON_INTERMEDIATE_FINAL_BOSS_20_QUESTIONS.md) sudah dibuat; distribusi kunci A/B/C/D = 5 masing-masing.
 - [Audit struktural dan asesmen](docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md) mencatat hasil serta pekerjaan yang masih terbuka.
-- Status tetap **DRAFT, belum FINAL**. Audit editorial dan semantik telah lulus; pemeriksaan sintaks 128/128 blok Python juga lulus. Eksekusi runtime semua snippet Praktik/Bonus dan verifikasi Python 3.12 masih terbuka. Python Advance menunggu Intermediate FINAL.
+- Status tetap **DRAFT, belum FINAL**. Audit editorial/semantik lulus; 128/128 blok Python telah dieksekusi dan 69/69 blok Output eksplisit direkonsiliasi manual pada Python 3.13.5. Verifikasi baseline minimum Python 3.12 masih BLOCKED karena interpreter tidak tersedia. Python Advance menunggu Intermediate FINAL.
 
 
 - Tambahan runtime audit pada Python 3.13.5: delapan proyek utama Batch 01–04 dijalankan ulang dan semuanya exit code 0 dengan output utama sesuai contoh. Proyek modular Topik 08 juga diuji dengan menjalankan `main.py`, menjalankan helper langsung, dan mengimpor helper tanpa menjalankan demo saat import.
@@ -808,7 +808,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Authoring 16/16 topik selesai; struktur 192 learning nodes, 16 Project Brief empat field, 16 proyek utama, 16 Bonus Mission, 16 Cek Pemahaman A/B, 16 Refleksi, 80 Formal Quiz, dan Final Boss 20 soal telah diverifikasi.
 - Review editorial/semantik 16 topik, 80 kunci Formal Quiz, dan 20 soal Final Boss lulus. Distribusi kunci Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5.
 - Pemeriksaan sintaks AST seluruh 128 blok kode Python: 128/128 lulus pada Python 3.13.5.
-- Skenario runtime terpilih pada 16 proyek utama lulus. Belum diklaim bahwa seluruh potongan Praktik/Bonus dan seluruh jalur input sudah dijalankan.
+- Skenario runtime terpilih pada 16 proyek utama lulus; seluruh 128 blok Python pada Batch 01–08 juga telah dieksekusi tanpa exception. Seluruh 69 blok Output eksplisit cocok berdasarkan rekonsiliasi manual. Tidak diklaim semua kombinasi input yang mungkin telah diuji.
 - Baseline dokumen Python 3.12+; interpreter 3.12 belum tersedia untuk verifikasi langsung. Kompatibilitas lintas versi tetap terbuka.
 - Status: **DRAFT, belum FINAL**. Python Advance (SMA) tetap menunggu Intermediate FINAL. Lihat [audit teknis](docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md).
 - Hanya kurikulum/materi/dokumentasi di branch preview; tidak ada editor/runtime aplikasi, backend, database, IDs, aktivasi/publikasi, deployment, atau merge.
@@ -817,7 +817,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 ### Runtime audit Python Intermediate — tambahan 2026-12-26
 
 - Batch 01–03 (Topik 01–06): seluruh 51 blok Python dijalankan pada Python 3.13.5 dan selesai tanpa exception. Snippet kontekstual dijalankan dengan urutan/variabel pendahulunya.
-- Batch 04–08: 77 blok Python masih perlu diuji runtime. Pemeriksaan sintaks keseluruhan sebelumnya lulus 128/128.
+- Batch 04–08: 77 blok Python telah dieksekusi pada Python 3.13.5; total Batch 01–08 menjadi 128/128.
 - Python 3.12/3.14/PyPy tidak tersedia pada environment ini; tidak mengklaim uji lintas versi.
 - Intermediate tetap DRAFT sampai semua runtime gate selesai; lihat docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md.
 
@@ -826,6 +826,6 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 
 - Seluruh 128 blok kode Python dari Batch 01–08 telah dieksekusi pada Python 3.13.5 tanpa exception. Snippet yang bergantung pada konteks node sebelumnya dijalankan sebagai rangkaian.
 - Pengujian file I/O memakai direktori sementara terisolasi. Skenario runtime terpilih pada seluruh 16 proyek utama juga telah diuji.
-- Batas bukti: belum dilakukan perbandingan otomatis karakter-per-karakter terhadap seluruh blok Output; jalur input-edge tambahan masih perlu direview.
-- Interpreter Python 3.12 tidak tersedia, sehingga kompatibilitas lintas versi belum terverifikasi langsung. Jangan menyebut modul FINAL sebelum gate ini dan review output ditutup.
+- Rekonsiliasi manual seluruh 69 blok Output eksplisit: 69/69 sesuai. Ini bukan automated character-by-character diff. Skenario input-edge yang tercantum pada tabel uji proyek utama telah dijalankan.
+- Interpreter Python 3.12 tidak tersedia, sehingga verifikasi baseline minimum Python 3.12 masih BLOCKED. Modul tetap DRAFT; Python Advance belum dimulai.
 - Rincian per batch dan batas interpretasi: docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md.
