@@ -61,36 +61,98 @@
 ### Formal Quiz — 5 soal
 1. Event Camera.AfterPicture memberikan…  
    A. nomor versi aplikasi.  
-   B. alamat email pengguna.  
+   B. alamat email pengguna; tanpa memeriksa data, izin, dan hasil proses.
    C. path gambar yang dapat digunakan untuk menampilkan hasil foto.  
    D. daftar Bluetooth.  
    **Kunci: C.** Pembahasan: Dokumentasi Camera menyebut argumen image pada AfterPicture adalah path file hasil pengambilan.
 2. Apa yang perlu dilakukan ketika pengguna membatalkan pemilihan gambar?  
    A. Membuat record kosong.  
    B. Menangani pembatalan tanpa menyimpan data media yang tidak ada.  
-   C. Menghapus semua jurnal.  
+   C. Menghapus semua jurnal; tanpa memeriksa data, izin, dan hasil proses.
    D. Menutup TinyDB.  
    **Kunci: B.** Pembahasan: Pembatalan bukan hasil pemilihan; aplikasi tidak boleh membuat catatan seolah media tersedia.
 3. Mengapa metadata foto sebaiknya dipisahkan dari referensi file?  
-   A. Agar aplikasi tidak perlu gambar.  
+   A. Agar aplikasi tidak perlu gambar; tanpa mempertimbangkan kebutuhan serta persetujuan pengguna.
    B. Agar semua foto menjadi teks.  
    C. Agar izin kamera selalu diterima.  
    D. Agar judul dan catatan tetap dapat ditampilkan meskipun referensi media tidak tersedia.  
    **Kunci: D.** Pembahasan: Data catatan dan akses ke file adalah dua hal berbeda.
 4. ImagePicker digunakan untuk…  
    A. memilih gambar melalui galeri perangkat.  
-   B. menghubungkan sensor lokasi.  
+   B. menghubungkan sensor lokasi; tanpa memeriksa format data.
    C. mengirim pesan Bluetooth.  
    D. menguji API.  
    **Kunci: A.** Pembahasan: ImagePicker menampilkan pemilih gambar dan menyediakan Selection.
 5. Jika gambar tidak dapat dibuka kembali setelah aplikasi dimulai ulang, tindakan yang tepat adalah…  
    A. mengarang path baru.  
    B. menghapus semua metadata.  
-   C. menganggap gambar pasti rusak.  
+   C. menganggap gambar pasti rusak; meskipun aturan aplikasi belum mengizinkan tindakan itu.
    D. memberi status referensi tidak tersedia dan meminta pengguna memilih ulang.  
    **Kunci: D.** Pembahasan: Jangan menebak lokasi file; berikan jalur pemulihan yang aman.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Event Camera.AfterPicture memberikan…",
+    "options": [
+      "nomor versi aplikasi.",
+      "alamat email pengguna; tanpa memeriksa data, izin, dan hasil proses.",
+      "path gambar yang dapat digunakan untuk menampilkan hasil foto.",
+      "daftar Bluetooth."
+    ],
+    "answer_index": 2,
+    "explanation": "Dokumentasi Camera menyebut argumen image pada AfterPicture adalah path file hasil pengambilan."
+  },
+  {
+    "question": "Apa yang perlu dilakukan ketika pengguna membatalkan pemilihan gambar?",
+    "options": [
+      "Membuat record kosong.",
+      "Menangani pembatalan tanpa menyimpan data media yang tidak ada.",
+      "Menghapus semua jurnal; tanpa memeriksa data, izin, dan hasil proses.",
+      "Menutup TinyDB."
+    ],
+    "answer_index": 1,
+    "explanation": "Pembatalan bukan hasil pemilihan; aplikasi tidak boleh membuat catatan seolah media tersedia."
+  },
+  {
+    "question": "Mengapa metadata foto sebaiknya dipisahkan dari referensi file?",
+    "options": [
+      "Agar aplikasi tidak perlu gambar; tanpa mempertimbangkan kebutuhan serta persetujuan pengguna.",
+      "Agar semua foto menjadi teks.",
+      "Agar izin kamera selalu diterima.",
+      "Agar judul dan catatan tetap dapat ditampilkan meskipun referensi media tidak tersedia."
+    ],
+    "answer_index": 3,
+    "explanation": "Data catatan dan akses ke file adalah dua hal berbeda."
+  },
+  {
+    "question": "ImagePicker digunakan untuk…",
+    "options": [
+      "memilih gambar melalui galeri perangkat.",
+      "menghubungkan sensor lokasi; tanpa memeriksa format data.",
+      "mengirim pesan Bluetooth.",
+      "menguji API."
+    ],
+    "answer_index": 0,
+    "explanation": "ImagePicker menampilkan pemilih gambar dan menyediakan Selection."
+  },
+  {
+    "question": "Jika gambar tidak dapat dibuka kembali setelah aplikasi dimulai ulang, tindakan yang tepat adalah…",
+    "options": [
+      "mengarang path baru.",
+      "menghapus semua metadata.",
+      "menganggap gambar pasti rusak; meskipun aturan aplikasi belum mengizinkan tindakan itu.",
+      "memberi status referensi tidak tersedia dan meminta pengguna memilih ulang."
+    ],
+    "answer_index": 3,
+    "explanation": "Jangan menebak lokasi file; berikan jalur pemulihan yang aman."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
@@ -212,36 +274,98 @@
 ### Formal Quiz — 5 soal
 1. Apa langkah pertama sebelum memakai sensor?  
    A. Memeriksa apakah sensor tersedia dan mengaktifkannya sesuai kebutuhan.  
-   B. Menyimpan semua nilai ke CloudDB.  
+   B. Menyimpan semua nilai ke CloudDB; tanpa memeriksa data, izin, dan hasil proses.
    C. Menghapus aplikasi.  
    D. Meminta izin kamera.  
    **Kunci: A.** Pembahasan: Perangkat tidak selalu memiliki semua sensor; cek Available sebelum mengandalkannya.
 2. Mengapa ambang perubahan digunakan?  
    A. Untuk membuat sensor selalu aktif.  
-   B. Untuk mengabaikan semua gerakan besar.  
+   B. Untuk mengabaikan semua gerakan besar; tanpa memeriksa format data.
    C. Untuk mengurangi pembaruan akibat perubahan kecil/noise.  
    D. Untuk mengubah nilai menjadi lokasi.  
    **Kunci: C.** Pembahasan: Ambang membantu UI lebih stabil ketika nilai sensor sedikit berfluktuasi.
 3. Saat pengguna menekan Berhenti, aplikasi sebaiknya…  
    A. menghapus sensor dari proyek.  
    B. menonaktifkan event sensor dengan Enabled false.  
-   C. menyimpan semua nilai sebagai password.  
+   C. menyimpan semua nilai sebagai password; tanpa memeriksa format data.
    D. membuka Screen baru.  
    **Kunci: B.** Pembahasan: Properti Enabled mengontrol apakah sensor menghasilkan event.
 4. Mengapa hasil sensor harus diuji pada perangkat fisik?  
    A. Karena editor tidak memiliki tombol.  
-   B. Karena semua sensor memiliki nilai tetap.  
+   B. Karena semua sensor memiliki nilai tetap; tanpa memeriksa data, izin, dan hasil proses.
    C. Karena TinyDB tidak tersedia.  
    D. Karena ketersediaan dan respons sensor bergantung pada perangkat nyata.  
    **Kunci: D.** Pembahasan: Emulator tidak selalu meniru sensor dan tiap perangkat memiliki karakteristik berbeda.
 5. Apa arti nilai kalibrasi?  
    A. Nilai acuan awal untuk membandingkan perubahan berikutnya.  
    B. Nilai yang selalu sama di semua HP.  
-   C. Bukti bahwa sensor tidak membutuhkan uji.  
+   C. Bukti bahwa sensor tidak membutuhkan uji; tanpa memeriksa format data.
    D. Kode untuk mengaktifkan GPS.  
    **Kunci: A.** Pembahasan: Acuan awal membuat pembacaan perubahan lebih bermakna untuk perangkat yang sedang diuji.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa langkah pertama sebelum memakai sensor?",
+    "options": [
+      "Memeriksa apakah sensor tersedia dan mengaktifkannya sesuai kebutuhan.",
+      "Menyimpan semua nilai ke CloudDB; tanpa memeriksa data, izin, dan hasil proses.",
+      "Menghapus aplikasi.",
+      "Meminta izin kamera."
+    ],
+    "answer_index": 0,
+    "explanation": "Perangkat tidak selalu memiliki semua sensor; cek Available sebelum mengandalkannya."
+  },
+  {
+    "question": "Mengapa ambang perubahan digunakan?",
+    "options": [
+      "Untuk membuat sensor selalu aktif.",
+      "Untuk mengabaikan semua gerakan besar; tanpa memeriksa format data.",
+      "Untuk mengurangi pembaruan akibat perubahan kecil/noise.",
+      "Untuk mengubah nilai menjadi lokasi."
+    ],
+    "answer_index": 2,
+    "explanation": "Ambang membantu UI lebih stabil ketika nilai sensor sedikit berfluktuasi."
+  },
+  {
+    "question": "Saat pengguna menekan Berhenti, aplikasi sebaiknya…",
+    "options": [
+      "menghapus sensor dari proyek.",
+      "menonaktifkan event sensor dengan Enabled false.",
+      "menyimpan semua nilai sebagai password; tanpa memeriksa format data.",
+      "membuka Screen baru."
+    ],
+    "answer_index": 1,
+    "explanation": "Properti Enabled mengontrol apakah sensor menghasilkan event."
+  },
+  {
+    "question": "Mengapa hasil sensor harus diuji pada perangkat fisik?",
+    "options": [
+      "Karena editor tidak memiliki tombol.",
+      "Karena semua sensor memiliki nilai tetap; tanpa memeriksa data, izin, dan hasil proses.",
+      "Karena TinyDB tidak tersedia.",
+      "Karena ketersediaan dan respons sensor bergantung pada perangkat nyata."
+    ],
+    "answer_index": 3,
+    "explanation": "Emulator tidak selalu meniru sensor dan tiap perangkat memiliki karakteristik berbeda."
+  },
+  {
+    "question": "Apa arti nilai kalibrasi?",
+    "options": [
+      "Nilai acuan awal untuk membandingkan perubahan berikutnya.",
+      "Nilai yang selalu sama di semua HP.",
+      "Bukti bahwa sensor tidak membutuhkan uji; tanpa memeriksa format data.",
+      "Kode untuk mengaktifkan GPS."
+    ],
+    "answer_index": 0,
+    "explanation": "Acuan awal membuat pembacaan perubahan lebih bermakna untuk perangkat yang sedang diuji."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
@@ -365,34 +489,96 @@
    A. Wi-Fi Direct.  
    B. NFC.  
    C. Bluetooth Classic Serial Port Profile (SPP).  
-   D. Bluetooth Low Energy secara otomatis.  
+   D. Bluetooth Low Energy secara otomatis; tanpa memeriksa format data.
    **Kunci: C.** Pembahasan: Dokumentasi komponen menyatakan BluetoothClient menggunakan SPP.
 2. Sebelum mengirim pesan, aplikasi harus…  
    A. memastikan IsConnected true.  
-   B. menghapus daftar perangkat.  
+   B. menghapus daftar perangkat; tanpa memeriksa format data.
    C. menutup Screen.  
    D. mematikan Bluetooth.  
    **Kunci: A.** Pembahasan: Perintah hanya dapat dikirim ketika koneksi aktif.
 3. Apa kegunaan BytesAvailableToReceive?  
    A. Menghitung jumlah Screen.  
    B. Menentukan warna tombol.  
-   C. Memasangkan perangkat otomatis.  
+   C. Memasangkan perangkat otomatis; tanpa menguji hasil di perangkat.
    D. Memeriksa jumlah byte yang tersedia sebelum membaca stream.  
    **Kunci: D.** Pembahasan: Pemeriksaan ini mencegah pembacaan ketika belum ada data yang tersedia.
 4. Pada Android 12+, apa yang perlu diperhatikan?  
-   A. Semua izin Bluetooth otomatis diberikan.  
+   A. Semua izin Bluetooth otomatis diberikan; tanpa menguji hasil di perangkat.
    B. Izin BLUETOOTH_CONNECT/SCAN perlu ditangani sesuai event permission.  
    C. BluetoothClient berubah menjadi BLE.  
    D. Clock tidak dapat digunakan.  
    **Kunci: B.** Pembahasan: Dokumentasi menyebut permission connect/scan dapat memicu PermissionDenied jika belum diberikan.
 5. Jika pesan yang diterima terpotong, pemeriksaan yang tepat adalah…  
    A. warna UI.  
-   B. nama aplikasi.  
+   B. nama aplikasi; tanpa memeriksa data, izin, dan hasil proses.
    C. delimiter dan format pesan pada kedua perangkat.  
    D. ukuran icon.  
    **Kunci: C.** Pembahasan: Kedua sisi perlu menyepakati cara menandai akhir pesan.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "BluetoothClient bawaan memakai protokol…",
+    "options": [
+      "Wi-Fi Direct.",
+      "NFC.",
+      "Bluetooth Classic Serial Port Profile (SPP).",
+      "Bluetooth Low Energy secara otomatis; tanpa memeriksa format data."
+    ],
+    "answer_index": 2,
+    "explanation": "Dokumentasi komponen menyatakan BluetoothClient menggunakan SPP."
+  },
+  {
+    "question": "Sebelum mengirim pesan, aplikasi harus…",
+    "options": [
+      "memastikan IsConnected true.",
+      "menghapus daftar perangkat; tanpa memeriksa format data.",
+      "menutup Screen.",
+      "mematikan Bluetooth."
+    ],
+    "answer_index": 0,
+    "explanation": "Perintah hanya dapat dikirim ketika koneksi aktif."
+  },
+  {
+    "question": "Apa kegunaan BytesAvailableToReceive?",
+    "options": [
+      "Menghitung jumlah Screen.",
+      "Menentukan warna tombol.",
+      "Memasangkan perangkat otomatis; tanpa menguji hasil di perangkat.",
+      "Memeriksa jumlah byte yang tersedia sebelum membaca stream."
+    ],
+    "answer_index": 3,
+    "explanation": "Pemeriksaan ini mencegah pembacaan ketika belum ada data yang tersedia."
+  },
+  {
+    "question": "Pada Android 12+, apa yang perlu diperhatikan?",
+    "options": [
+      "Semua izin Bluetooth otomatis diberikan; tanpa menguji hasil di perangkat.",
+      "Izin BLUETOOTH_CONNECT/SCAN perlu ditangani sesuai event permission.",
+      "BluetoothClient berubah menjadi BLE.",
+      "Clock tidak dapat digunakan."
+    ],
+    "answer_index": 1,
+    "explanation": "Dokumentasi menyebut permission connect/scan dapat memicu PermissionDenied jika belum diberikan."
+  },
+  {
+    "question": "Jika pesan yang diterima terpotong, pemeriksaan yang tepat adalah…",
+    "options": [
+      "warna UI.",
+      "nama aplikasi; tanpa memeriksa data, izin, dan hasil proses.",
+      "delimiter dan format pesan pada kedua perangkat.",
+      "ukuran icon."
+    ],
+    "answer_index": 2,
+    "explanation": "Kedua sisi perlu menyepakati cara menandai akhir pesan."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
@@ -513,37 +699,99 @@
 
 ### Formal Quiz — 5 soal
 1. Mengapa LocationChanged perlu ditunggu?  
-   A. Karena lokasi selalu tersedia saat aplikasi dibuka.  
+   A. Karena lokasi selalu tersedia saat aplikasi dibuka; tanpa memeriksa format data.
    B. Karena provider mungkin memerlukan waktu sebelum memberi data.  
    C. Karena TinyDB harus dihapus.  
    D. Karena semua perangkat tidak memiliki GPS.  
    **Kunci: B.** Pembahasan: Dokumentasi menyebut informasi lokasi mungkin belum tersedia segera saat aplikasi dimulai.
 2. Apa arti Accuracy?  
    A. Radius perkiraan ketidakpastian lokasi dalam meter.  
-   B. Jumlah aplikasi yang dibuka.  
+   B. Jumlah aplikasi yang dibuka; tanpa memeriksa format data.
    C. Jarak ke internet.  
    D. Ukuran layar.  
    **Kunci: A.** Pembahasan: Nilai Accuracy menggambarkan radius perkiraan di sekitar posisi yang dideteksi.
 3. Jika izin lokasi ditolak, aplikasi sebaiknya…  
    A. mengaktifkan sensor diam-diam.  
-   B. menyimpan koordinat lama sebagai baru.  
+   B. menyimpan koordinat lama sebagai baru; tanpa memeriksa status dan data.
    C. menampilkan penjelasan dan menyediakan mode simulasi bila sesuai.  
    D. meminta alamat rumah.  
    **Kunci: C.** Pembahasan: Aplikasi harus menghormati keputusan pengguna dan tetap memberi alternatif aman.
 4. Mengapa koordinat tidak disimpan otomatis dalam proyek latihan?  
    A. Karena koordinat tidak punya angka.  
    B. Karena semua lokasi selalu salah.  
-   C. Karena TinyDB tidak bisa menyimpan teks.  
+   C. Karena TinyDB tidak bisa menyimpan teks; tanpa memeriksa data, izin, dan hasil proses.
    D. Karena pengumpulan lokasi harus dibatasi sesuai tujuan dan persetujuan.  
    **Kunci: D.** Pembahasan: Data lokasi dapat sensitif; latihan tidak memerlukan riwayat lokasi nyata.
 5. Jika Accuracy bernilai 0, tindakan yang tepat adalah…  
    A. menyatakan lokasi sangat presisi.  
    B. menandai bahwa akurasi belum diketahui dan tidak membuat klaim berlebihan.  
    C. mengubahnya menjadi 1 meter.  
-   D. menyimpan koordinat sebagai alamat.  
+   D. menyimpan koordinat sebagai alamat; tanpa memeriksa data, izin, dan hasil proses.
    **Kunci: B.** Pembahasan: Dokumentasi menyatakan 0.0 dapat berarti akurasi tidak diketahui.
 
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Mengapa LocationChanged perlu ditunggu?",
+    "options": [
+      "Karena lokasi selalu tersedia saat aplikasi dibuka; tanpa memeriksa format data.",
+      "Karena provider mungkin memerlukan waktu sebelum memberi data.",
+      "Karena TinyDB harus dihapus.",
+      "Karena semua perangkat tidak memiliki GPS."
+    ],
+    "answer_index": 1,
+    "explanation": "Dokumentasi menyebut informasi lokasi mungkin belum tersedia segera saat aplikasi dimulai."
+  },
+  {
+    "question": "Apa arti Accuracy?",
+    "options": [
+      "Radius perkiraan ketidakpastian lokasi dalam meter.",
+      "Jumlah aplikasi yang dibuka; tanpa memeriksa format data.",
+      "Jarak ke internet.",
+      "Ukuran layar."
+    ],
+    "answer_index": 0,
+    "explanation": "Nilai Accuracy menggambarkan radius perkiraan di sekitar posisi yang dideteksi."
+  },
+  {
+    "question": "Jika izin lokasi ditolak, aplikasi sebaiknya…",
+    "options": [
+      "mengaktifkan sensor diam-diam.",
+      "menyimpan koordinat lama sebagai baru; tanpa memeriksa status dan data.",
+      "menampilkan penjelasan dan menyediakan mode simulasi bila sesuai.",
+      "meminta alamat rumah."
+    ],
+    "answer_index": 2,
+    "explanation": "Aplikasi harus menghormati keputusan pengguna dan tetap memberi alternatif aman."
+  },
+  {
+    "question": "Mengapa koordinat tidak disimpan otomatis dalam proyek latihan?",
+    "options": [
+      "Karena koordinat tidak punya angka.",
+      "Karena semua lokasi selalu salah.",
+      "Karena TinyDB tidak bisa menyimpan teks; tanpa memeriksa data, izin, dan hasil proses.",
+      "Karena pengumpulan lokasi harus dibatasi sesuai tujuan dan persetujuan."
+    ],
+    "answer_index": 3,
+    "explanation": "Data lokasi dapat sensitif; latihan tidak memerlukan riwayat lokasi nyata."
+  },
+  {
+    "question": "Jika Accuracy bernilai 0, tindakan yang tepat adalah…",
+    "options": [
+      "menyatakan lokasi sangat presisi.",
+      "menandai bahwa akurasi belum diketahui dan tidak membuat klaim berlebihan.",
+      "mengubahnya menjadi 1 meter.",
+      "menyimpan koordinat sebagai alamat; tanpa memeriksa data, izin, dan hasil proses."
+    ],
+    "answer_index": 1,
+    "explanation": "Dokumentasi menyatakan 0.0 dapat berarti akurasi tidak diketahui."
+  }
+]
+```
 **Payload runtime `quiz` (5 soal):**
 
 ```json
