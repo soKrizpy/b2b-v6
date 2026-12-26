@@ -1037,3 +1037,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Kedua proyek utama dieksekusi dengan Python 3.13.5 dan output sesuai contoh. Ini bukan bukti bahwa seluruh listing, latihan, atau jalur input telah diuji.
 - Batch 03 masih draft dan membutuhkan audit editorial, teknis, distraktor, dan runtime lanjutan. Lanjutkan Batch 04 (Topik 07–08) setelah menyelesaikan pemeriksaan batch ini.
 - Otorisasi tetap kurikulum dan dokumentasi saja. Jangan menyentuh editor/runtime aplikasi, source aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
+
+
+### Python Intermediate — Batch 04 Topik 07–08 ditambahkan (2026-12-26)
+
+- File: `docs/PYTHON_INTERMEDIATE_BATCH_04_TOPICS_07-08.md`.
+- Topik 07 Fungsi Lebih Fleksibel dan Terstruktur; Topik 08 Memecah Program Menjadi Modul.
+- Progress authoring Intermediate: 8/16 topik. Hitung struktur awal: 24 nodes; 2 Project Brief empat field; 2 proyek; 2 Bonus Mission; 2 Cek A/B; 2 Refleksi; 10 quiz.
+- Kunci Formal Quiz sesuai rotasi: T07 A-B-C-D-A; T08 B-C-D-A-B.
+- Runtime Python 3.13.5: kalkulator biaya diuji untuk default, tambahan, nol peserta, dan ringkasan; proyek modular diuji melalui main.py, eksekusi helper langsung, dan import guard. Bukan runtime QA seluruh listing.
+- Batch 04 masih draft dan memerlukan audit editorial/teknis penuh. Lanjutkan batch berikutnya setelah pemeriksaan batch ini.
+- Scope tetap materi/dokumentasi; jangan menyentuh editor/runtime aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
