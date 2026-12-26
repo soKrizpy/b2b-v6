@@ -40,6 +40,14 @@ The full curriculum is now imported into the existing Supabase project as draft:
 - **Audience/prerequisite:** SMP kelas 7–9; Beginner completion or equivalent skills.
 - **Important boundary:** this is a completed documentation draft only. No verified Intermediate runtime module/topic records, publication, enrollment, assignment, student access, or App Inventor/Android runtime tests. Scratch Beginner module 29 remains the only active default student curriculum.
 
+### MIT App Inventor Advance — editorial curriculum status
+
+- **Authoring complete:** 16/16 topics, 192/192 learning nodes, 16 Project Briefs, 16 main projects, 16 optional Bonus Missions, 16 Cek Pemahaman A/B, and 16 post-check Reflections.
+- **Formal Quiz:** 80/80 questions (five per topic), four options and an explanation each; answer keys A/B/C/D = 20/20/20/20. Correct options are not the longest in any question.
+- **Final Boss:** 20/20 integrative questions; answer keys A/B/C/D = 5/5/5/5. Correct options are not the longest in any question.
+- **Audience/prerequisite:** SMA or learners who completed MIT App Inventor Intermediate / equivalent readiness.
+- **Status:** editorial/documentation draft on `preview`. No Advance module/topic/assessment runtime records, integration, activation, publication, enrollment, assignment, or student access have been created. MIT App Inventor Editor, AI2 Companion, Android-device, and APK execution remain unverified. See [blueprint](docs/MIT_APP_INVENTOR_ADVANCE_16_TOPIC_BLUEPRINT.md), [four topic batches](docs/MIT_APP_INVENTOR_ADVANCE_BATCH_01_TOPICS_01-04.md), [Final Boss](docs/MIT_APP_INVENTOR_ADVANCE_FINAL_BOSS_20.md), and [static audit](docs/MIT_APP_INVENTOR_ADVANCE_STATIC_AUDIT.md).
+
 ## Formal Quiz consistency and versioning
 
 - Each formal Quiz has 5 questions, 4 options per question, and a maximum of 2 attempts. Server-side RPCs are the authority for feedback, answer keys, and scoring.
