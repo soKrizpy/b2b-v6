@@ -13,7 +13,7 @@ describe("student dashboard module-generic next step", () => {
   it("offers the Final Boss when every published topic in the selected module is complete", () => {
     const summary = summarizeStudentDashboard(makeTopics(16, 16), 16);
     const next = getStudentNextStep(summary);
-    expect(next.href).toBe("/student/lessons");
+    expect(next.href).toBe("/student/lessons/final-boss");
     expect(next.title).toBe("Tantangan Terakhir: Final Boss");
     expect(next.description).toContain("Seluruh 16 topik modul ini");
     expect(next.description).not.toContain("Scratch Beginner");
