@@ -468,7 +468,7 @@
 ### Project Brief
 - `title`: Pengelola Portofolio Berkas
 - `description`: Aplikasi membaca data portofolio contoh dari aset JSON dan membuat cadangan JSON lokal; ekspor CSV menjadi misi bonus.
-- `instructions`: Sertakan file contoh `portofolio.json` di Media proyek. Baca dengan File.ReadFrom("//portofolio.json"), validasi nama kolom/field dan tipe nilai, lalu simpan record valid ke TinyDB. Ekspor data menggunakan Web.JsonTextEncode dan File.SaveFile ke ruang aplikasi.
+- `instructions`: Sertakan file contoh `portofolio.json` di Media proyek. Baca dengan File.ReadFrom("//portofolio.json"), validasi nama kolom/field dan tipe nilai, lalu simpan record valid ke TinyDB. Ekspor data menggunakan Web.JsonObjectEncode dan File.SaveFile ke ruang aplikasi.
 - `referenceUrl`: https://ai2.appinventor.mit.edu/reference/components/storage.html
 
 ### 12 Learning Nodes
@@ -479,10 +479,10 @@
 5. **Lihat Contoh Blocks** — Button_Impor.Click → File1.ReadFrom("//portofolio.json"); File1.GotText(text) → Web1.JsonTextDecodeWithDictionaries(text) → periksa tipe hasil sebelum membaca record.
 6. **Praktik 1** — Siapkan JSON contoh dengan tiga objek yang memiliki id, judul, kategori, dan tahun. Pastikan satu file valid dapat dibaca sebagai aset.
 7. **Praktik 2** — Buat prosedur ValidasiRecord untuk memeriksa field wajib, tipe, dan tahun dalam rentang yang masuk akal. Record tidak valid dihitung dan dilewati dengan alasan.
-8. **Praktik 3** — Simpan daftar record valid ke TinyDB. Buat prosedur EksporCadangan yang mengubah Dictionary/List menjadi JSON dengan Web.JsonTextEncode lalu File.SaveFile("portofolio-backup.json").
-9. **Rangkai Blocks Lengkap** — Muat file aset melalui File.ReadFrom → tangani File.GotText → decode JSON dengan Web.JsonTextDecodeWithDictionaries → validasi setiap record → simpan hanya record valid → ekspor JSON melalui File.SaveFile → tangani File.AfterFileSaved.
+8. **Praktik 3** — Simpan daftar record valid ke TinyDB. Buat prosedur EksporCadangan yang mengubah Dictionary/List menjadi JSON dengan Web.JsonObjectEncode lalu File.SaveFile("portofolio-backup.json"). Tangani Screen.ErrorOccurred untuk kesalahan pemrosesan/penyimpanan dan jangan tampilkan status sukses sebelum AfterFileSaved.
+9. **Rangkai Blocks Lengkap** — Muat file aset melalui File.ReadFrom → tangani File.GotText → decode JSON dengan Web.JsonTextDecodeWithDictionaries → validasi setiap record → simpan hanya record valid → ekspor JSON melalui Web.JsonObjectEncode dan File.SaveFile → tangani File.AfterFileSaved. Screen.ErrorOccurred menampilkan pesan gagal untuk error decode/penyimpanan yang diteruskan oleh komponen.
 10. **Uji di Android** — Uji file valid, file dengan field hilang, file kosong, ekspor, dan pembacaan ulang cadangan. Jangan menganggap FilePicker.Selection dapat langsung dipakai sebagai path; itu dapat berupa content URI.
-11. **Cari dan Perbaiki** — Jika hasil impor kosong, periksa format JSON, nama aset, struktur List/Dictionary, dan apakah File.GotText sudah terjadi sebelum decode.
+11. **Cari dan Perbaiki** — Jika hasil impor kosong, periksa format JSON, nama aset, struktur List/Dictionary, dan apakah File.GotText sudah terjadi sebelum decode. Jika decode atau simpan gagal, periksa pesan Screen.ErrorOccurred; jangan menganggap ekspor berhasil sebelum AfterFileSaved.
 12. **Rangkuman dan Siap Kirim** — Sertakan skema JSON, jumlah record diterima/ditolak, lokasi penyimpanan privat aplikasi, dan bukti ekspor selesai.
 
 **Pengujian:** (a) tiga record valid masuk; (b) record tanpa id ditolak; (c) file kosong memberi pesan; (d) ekspor memicu AfterFileSaved dan menghasilkan JSON yang valid.  
