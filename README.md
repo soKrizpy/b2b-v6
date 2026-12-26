@@ -857,3 +857,8 @@ Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenc
 ### Checkpoint Python Intermediate — Python 3.12.7
 
 Pengguna melaporkan pemeriksaan sintaks kode Batch 01–08 berhasil dijalankan pada Python 3.12.7. Pemeriksaan `compile()` bukan uji runtime. Python Intermediate masih DRAFT sampai skenario runtime pada Python 3.12.7 diverifikasi; Python Advance belum dimulai.
+
+
+### Penutupan checkpoint Python Intermediate — 2026-12-26
+
+Pengguna melaporkan pemeriksaan sintaks berhasil pada Python 3.12.7. Uji runtime Python 3.12.7 tidak dilanjutkan. Status Intermediate tetap **DRAFT** (materi dan audit statis selesai; verifikasi runtime Python 3.12.7 belum dikonfirmasi). Runtime 128 blok pada Python 3.13.5 tidak boleh dianggap sebagai bukti runtime Python 3.12.7.
