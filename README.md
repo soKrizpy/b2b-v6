@@ -633,7 +633,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 
 ### Python Beginner / Intermediate / Advance — persiapan editorial
 
-- Pemilik menginstruksikan tiga kurikulum Python terpisah pada 2026-12-26. Audit standar selesai dan Python Beginner sudah diauthor 16/16 topik; Intermediate dan Advance belum dimulai.
+- Pemilik menginstruksikan tiga kurikulum Python terpisah pada 2026-12-26. Audit standar selesai; Python Beginner FINAL secara editorial dan struktural; blueprint Intermediate dan authoring Batch 01 Topik 01–02 telah dimulai; Advance belum dimulai.
 - Pekerjaan ini khusus kurikulum dan materi: tidak membangun atau mengubah editor, IDE, terminal produk, interpreter/runtime aplikasi, sandbox, code execution, integrasi, database, aktivasi, atau deployment.
 - Ketiga kurikulum akan memakai pola 16 topik, 12 learning nodes/topik, Project Brief empat field, proyek utama, bonus opsional, Cek Pemahaman A/B, Refleksi setelah Cek, 5 Formal Quiz/topik, dan Final Boss 20 soal.
 - Lihat [Audit Standar Kurikulum Python](docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md) dan [Audit Python Beginner](docs/PYTHON_BEGINNER_STATIC_AUDIT.md). Status: **Python Beginner FINAL secara editorial dan struktural**. Seluruh 16 topik, 192 learning nodes, 80 Formal Quiz, dan 20 Final Boss telah ditinjau; lihat audit final. Tidak ada module ID/runtime records atau akses siswa yang dibuat.
@@ -719,3 +719,13 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Python Intermediate (SMP kelas 7–9) adalah tahap kurikulum berikutnya. Python Advance (SMA) tetap menunggu Intermediate.
 - Pekerjaan ini hanya kurikulum/dokumentasi. Tidak ada runtime aplikasi, database, module/topic IDs, aktivasi, publikasi, assignment, akses siswa, deployment, atau merge. Branch preview tetap terpisah dari main.
 - Rincian dan batas validasi: [Python Beginner Static Audit](docs/PYTHON_BEGINNER_STATIC_AUDIT.md).
+
+
+### Python Intermediate — blueprint and authoring start (2026-12-26)
+
+- **Sasaran:** SMP kelas 7–9; prasyarat Python Beginner atau kompetensi setara.
+- **Blueprint:** [Python Intermediate 16 Topic Blueprint](docs/PYTHON_INTERMEDIATE_16_TOPIC_BLUEPRINT.md) — 16 topik dari algoritma/pemecahan masalah, struktur data, fungsi dan modul, exception, file teks, JSON/CSV, OOP dasar, testing/refactoring, hingga capstone.
+- **Batch 01:** [Topik 01–02](docs/PYTHON_INTERMEDIATE_BATCH_01_TOPICS_01-02.md) — Merancang Algoritma dan Memecah Masalah; Mengolah Teks dan Membuat Format Dinamis.
+- Status saat ini: blueprint selesai dan dua topik pertama ditulis sebagai draft. Audit editorial, struktur, dan runtime masih harus dilakukan pada batch Intermediate.
+- Baseline Python 3.12+, standard library saja. Kode tetap teks Python biasa, bukan blok Scratch. Tidak ada editor/runtime produk, integrasi, database, module/topic IDs, aktivasi/publikasi, enrollment/assignment, akses siswa, deployment, atau merge.
+- Python Advance (SMA) tetap menunggu Python Intermediate selesai.
