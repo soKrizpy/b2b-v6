@@ -60,9 +60,7 @@ export async function PUT(request: Request, context: { params: Promise<{ meeting
     const existing = detail.report as { id: string; version: number } | null;
     const now = new Date().toISOString();
     const operational = isOperationalLessonEngineEnabled();
-    const { data: module, error: moduleError } = await admin.from("modules").select("title")
-      .eq("id", detail.topic.moduleId).eq("is_active", true).maybeSingle();
-    if (moduleError || !module?.title || module.title !== detail.module.title) {
+    if (operational && !detail.module.title.trim()) {
       return json(503, { error: "Metadata modul laporan belum dapat diverifikasi." });
     }
     const payload = operational ? {
@@ -71,7 +69,7 @@ export async function PUT(request: Request, context: { params: Promise<{ meeting
       meeting_id: meetingId,
       session_date: detail.meeting.date.slice(0, 10),
       topic: detail.topic.title,
-      module_name: module.title,
+      module_name: detail.module.title,
       topic_id: detail.topic.id,
       activities: values.taughtContent,
       achievements: values.strengths,
