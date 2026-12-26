@@ -149,7 +149,7 @@ Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tah
 - Struktur Batch 08: 24 learning nodes; dua Project Brief empat field; dua proyek utama; dua Bonus Mission; dua Cek Pemahaman A/B; dua Refleksi; 10 Formal Quiz.
 - Rotasi kunci: Topik 15 C-D-A-B-C; Topik 16 D-A-B-C-D.
 - Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih: katalog kosong, penambahan dua buku, ID duplikat, peminjaman dan penolakan peminjaman ulang, pengembalian, simpan/muat ulang, serta JSON rusak.
-- Batch 08 masih draft. Audit editorial seluruh 16 topik, review semantik 80 Formal Quiz, seluruh snippet/output, dan review Final Boss 20 soal masih harus diselesaikan sebelum status FINAL.
+- Batch 08 dan seluruh modul tetap DRAFT. Review editorial/semantik 16 topik, 80 Formal Quiz, dan Final Boss 20 soal telah lulus; pemeriksaan sintaks AST 128/128 blok Python juga lulus pada Python 3.13.5. Eksekusi runtime semua snippet Praktik/Bonus serta verifikasi Python 3.12 masih terbuka.
 - Python Advance tetap menunggu Python Intermediate dinyatakan FINAL.
 
 
@@ -162,3 +162,13 @@ Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tah
 - Hasil dan gate yang belum selesai dicatat di `docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md`.
 - Modul tetap DRAFT. Audit editorial, review semantik kunci/distraktor, pemeriksaan seluruh snippet dan output, serta runtime checks yang belum tercatat harus selesai sebelum FINAL.
 - Python Advance tetap ditunda sampai Intermediate FINAL.
+
+
+## 17. Status audit terkini — 2026-12-26
+
+- Authoring: 16/16 topik (100%); seluruh review editorial dan semantik lulus.
+- Struktur dan asesmen: 192 nodes; 16 brief empat field; 16 proyek; 16 bonus; 16 Cek A/B; 16 refleksi; 80 Formal Quiz; Final Boss 20 soal. Distribusi kunci telah diverifikasi.
+- Pemeriksaan sintaks AST: 128/128 blok kode Python lulus pada Python 3.13.5.
+- Runtime: skenario terpilih pada seluruh 16 proyek utama lulus. Eksekusi setiap snippet Praktik/Bonus dan seluruh jalur input belum dinyatakan selesai.
+- Baseline tetap Python 3.12+. Runtime Python 3.12 belum diverifikasi langsung; kompatibilitas lintas versi masih terbuka.
+- Modul tetap **DRAFT, belum FINAL** sampai seluruh gate pada docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md ditutup. Python Advance tetap ditunda.
