@@ -79,7 +79,7 @@
    **Kunci: D.** Pembahasan: Satu tugas berkala sebaiknya memiliki satu pengendali yang jelas.
 4. Cara sederhana mengukur optimasi adalah…  
    A. mencatat frekuensi event/pembaruan sebelum dan sesudah perubahan.  
-   B. mengganti nama aplikasi; meskipun hasil baca dan validasi belum selesai.
+   B. mengganti nama aplikasi.
    C. mengubah warna latar.  
    D. menambah gambar.  
    **Kunci: A.** Pembahasan: Pengukuran sebelum/sesudah memberi bukti bahwa perubahan mengurangi pekerjaan.
@@ -133,7 +133,7 @@
     "question": "Cara sederhana mengukur optimasi adalah…",
     "options": [
       "mencatat frekuensi event/pembaruan sebelum dan sesudah perubahan.",
-      "mengganti nama aplikasi; meskipun hasil baca dan validasi belum selesai.",
+      "mengganti nama aplikasi.",
       "mengubah warna latar.",
       "menambah gambar."
     ],
@@ -231,7 +231,7 @@
    **Kunci: C.** Pembahasan: Masalah layout perlu diperiksa sebelum mengorbankan keterbacaan.
 4. Mengapa status tidak boleh bergantung pada warna saja?  
    A. Karena warna selalu salah.  
-   B. Karena Label tidak tersedia; tanpa mencatat hasil pengujian dan memastikan alur pemulihan berjalan.
+   B. Karena Label tidak tersedia.
    C. Karena semua warna dilarang.  
    D. Karena teks/label memberi informasi yang tetap dapat dipahami tanpa membedakan warna.  
    **Kunci: D.** Pembahasan: Aksesibilitas memerlukan lebih dari satu cara menyampaikan status.
@@ -285,7 +285,7 @@
     "question": "Mengapa status tidak boleh bergantung pada warna saja?",
     "options": [
       "Karena warna selalu salah.",
-      "Karena Label tidak tersedia; tanpa mencatat hasil pengujian dan memastikan alur pemulihan berjalan.",
+      "Karena Label tidak tersedia.",
       "Karena semua warna dilarang.",
       "Karena teks/label memberi informasi yang tetap dapat dipahami tanpa membedakan warna."
     ],
