@@ -786,5 +786,5 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Struktur Batch 08: 24 learning nodes, dua Project Brief empat field, dua proyek utama, dua Bonus Mission, dua Cek Pemahaman A/B, dua Refleksi, dan 10 Formal Quiz.
 - Rotasi kunci: Topik 15 C-D-A-B-C; Topik 16 D-A-B-C-D.
 - Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih mencakup katalog kosong, tambah buku, ID duplikat, pinjam/tolak pinjam ulang, kembali, simpan/muat ulang, dan JSON rusak.
-- Pengujian capstone belum mencakup seluruh jalur menu atau seluruh variasi data rusak. Audit editorial/struktural/teknis/runt ime seluruh modul masih diperlukan.
+- Pengujian capstone belum mencakup seluruh jalur menu atau seluruh variasi data rusak. Audit editorial/struktural/teknis/runtime seluruh modul masih diperlukan.
 - Tetap kurikulum/dokumentasi saja di branch preview; tidak ada editor/runtime aplikasi, integrasi, DB, IDs, aktivasi/publikasi, deployment, atau merge.
