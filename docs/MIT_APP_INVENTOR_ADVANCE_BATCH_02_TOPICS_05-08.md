@@ -40,11 +40,11 @@
 
 ### Formal Quiz — 5 soal
 1. Apa arti proses asinkron?  
-   A. Semua proses pasti selesai bersamaan.  
+   A. Proses dapat selesai kemudian dan memberi hasil melalui event/callback.  
    B. Aplikasi tidak pernah menerima event.  
-   C. Proses dapat selesai kemudian dan memberi hasil melalui event/callback.  
+   C. Semua proses pasti selesai bersamaan.  
    D. Aplikasi hanya bekerja offline.  
-   **Kunci: C.** Pembahasan: Web.Get mengirim permintaan; hasilnya diterima melalui GotText saat tersedia.
+   **Kunci: A.** Pembahasan: Web.Get mengirim permintaan; hasilnya diterima melalui GotText saat tersedia.
 2. Dua permintaan dikirim berurutan, tetapi respons kedua tiba lebih dulu. Apa yang harus dilakukan?  
    A. Menganggap respons pertama pasti benar.  
    B. Memproses masing-masing pada panelnya dan memeriksa token/identitas permintaan.  
@@ -202,9 +202,9 @@
 5. Apa batasan penting CloudDB untuk latihan ini?  
    A. Tidak bisa menyimpan nilai.  
    B. Hanya bekerja tanpa jaringan.  
-   C. Bergantung pada layanan daring; data latihan tidak boleh berisi informasi pribadi.  
-   D. Menggantikan semua permission Android.  
-   **Kunci: C.** Pembahasan: CloudDB menggunakan server daring sehingga ketersediaan dan privasi perlu dipertimbangkan.
+   C. Menggantikan semua permission Android.  
+   D. Bergantung pada layanan daring; data latihan tidak boleh berisi informasi pribadi.  
+   **Kunci: D.** Pembahasan: CloudDB menggunakan server daring sehingga ketersediaan dan privasi perlu dipertimbangkan.
 
 ---
 ## Topik 8 — Pertukaran JSON dan Validasi Berkas
