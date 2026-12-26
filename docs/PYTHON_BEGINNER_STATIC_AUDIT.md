@@ -78,17 +78,25 @@ Seluruh cakupan berada dalam kompetensi yang diperkenalkan di 16 topik Beginner;
 
 ## 6. Runtime test dan batas klaim
 
-**Runtime status: BELUM DIUJI.** Audit struktur dokumen dan pembacaan kode tidak sama dengan menjalankan kode. Belum ada bukti eksekusi untuk seluruh contoh, proyek utama, kasus input interaktif, atau hasil output yang diklaim dalam materi. Jangan menyebut materi runtime-tested atau runtime PASS sampai semua listing relevan benar-benar dijalankan dan hasilnya dicatat.
+**Runtime status: PARTIAL PASS.** Interpreter yang tersedia saat pengujian adalah **Python 3.13.5**, memenuhi baseline materi Python 3.12+. Pengujian dilakukan dengan standard library dan input simulasi; tidak ada package eksternal.
 
-Rencana runtime QA berikutnya:
-1. Catat versi interpreter yang dipakai (baseline minimal Python 3.12).
-2. Ekstrak seluruh code listing Python dari lima batch.
-3. Jalankan listing deterministik dan bandingkan output aktual dengan output dalam materi.
-4. Jalankan program interaktif dengan input uji yang sudah ditentukan, termasuk input kosong, angka di batas, pilihan tidak dikenal, dan kondisi keluar.
-5. Catat file/topik, listing, input, output aktual, dan status tiap uji.
-6. Perbaiki temuan dan ulangi pengujian yang terdampak.
+Hasil eksekusi yang sudah dilakukan:
+- **16/16 skrip proyek utama** dari Topik 1–16 berhasil dikompilasi dan dijalankan.
+- **12 kelompok skenario interaktif tambahan** berhasil: formulir dengan angka nol; gerbang misi untuk batas 1 dan 5, angka 0 dan 6, teks nonangka, dan input kosong; capstone untuk lihat daftar, tambah dan lihat misi, input kosong/spasi, pilihan tidak dikenal, dan keluar.
+- **14 listing kode Final Boss yang deterministik** berhasil dikompilasi dan dijalankan. Listing debugging pada soal 17 menghasilkan `NameError` yang memang diharapkan oleh soal.
+- **Topik 15 debugging**: dua contoh sintaks rusak menghasilkan `SyntaxError` sesuai materi; contoh salah nama menghasilkan `NameError`; contoh bug logika pada nilai batas berhasil direproduksi; versi perbaikan dan empat kasus hitung proyek lulus.
+- Tidak ditemukan kegagalan eksekusi pada proyek utama dan skenario yang telah diuji.
 
-Pengujian tersebut hanya menguji materi Python pada interpreter terpisah. Ini bukan pembuatan atau pengujian Python runtime di Bits2Bytes.
+**Batas pengujian:** belum semua listing latihan/praktik dari kelima batch dan semua listing yang disisipkan dalam Formal Quiz dijalankan satu per satu. Karena itu, hasil ini tidak boleh disebut full runtime PASS atau sertifikasi seluruh kode kurikulum.
+
+Pengujian lanjutan yang masih diperlukan:
+1. Ekstrak seluruh listing Python dari lima batch dan Formal Quiz, lalu klasifikasikan listing normal, listing interaktif, dan listing error yang memang sengaja dibuat untuk latihan debugging.
+2. Jalankan setiap listing normal secara terisolasi; jalankan listing yang saling bergantung dalam urutan dan konteks yang benar.
+3. Jalankan semua skenario input interaktif, termasuk input kosong, spasi, nonangka, angka batas, pilihan tidak dikenal, dan kondisi keluar.
+4. Bandingkan output aktual dengan output yang tertulis di materi.
+5. Catat setiap temuan, perbaiki materi, lalu ulangi tes terdampak.
+
+Pengujian ini hanya menjalankan contoh kurikulum pada interpreter Python terpisah. Ini bukan pembuatan atau pengujian Python runtime di Bits2Bytes.
 
 ## 7. Daftar sumber materi
 
