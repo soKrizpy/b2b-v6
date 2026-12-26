@@ -1403,7 +1403,7 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 
 - Menulis materi lengkap Topik 01–02 di `docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md`.
 - Kedua topik memuat 12 nodes, Project Brief, proyek utama, Bonus Mission, Cek Pemahaman A/B, Refleksi, dan masing-masing lima Formal Quiz beserta alasan jawaban.
-- Authoring progress: 2/16. Kode belum dieksekusi dengan interpreter; runtime status tetap **Belum diuji**.
+- **Snapshot saat Batch 01 dibuat (historis, sudah disupersede):** authoring 2/16; runtime belum diuji. Status terbaru: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
 - Perubahan hanya dokumentasi kurikulum di branch `preview`; tidak ada perubahan aplikasi, database, integrasi, aktivasi, deployment, atau merge.
 
 
@@ -1411,7 +1411,7 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 
 - Menulis materi Topik 03–04: variabel/assignment dan input/output beserta konversi int().
 - File: `docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md`.
-- Progress authoring Beginner: 4/16. Runtime execution belum dilakukan; status kode tetap **Belum diuji**.
+- **Snapshot saat Batch 02 dibuat (historis, sudah disupersede):** authoring 4/16; runtime belum diuji. Status terbaru: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
 - Tetap dokumentasi kurikulum saja pada `preview`; tidak ada perubahan editor/runtime produk, integrasi, database, aktivasi, deployment, atau merge.
 
 
@@ -1419,7 +1419,7 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 
 - Menulis Topik 05–08: operasi aritmetika; perbandingan dan logika; if/elif/else; percabangan bertingkat dan validasi input.
 - File: `docs/PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md`.
-- Progress authoring: 8/16 topik. Kode belum dieksekusi dengan interpreter; runtime status **Belum diuji**.
+- **Snapshot saat Batch 03 dibuat (historis, sudah disupersede):** authoring 8/16; runtime belum diuji. Status terbaru: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
 - Perubahan dokumentasi kurikulum di branch `preview` saja; tidak ada perubahan produk, integrasi, database, aktivasi, deployment, atau merge.
 
 
@@ -1427,8 +1427,7 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 
 - Menulis Topik 09–12: perulangan while; for dan range; pengendalian loop dengan break/continue; pengolahan string.
 - File: `docs/PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md`.
-- Progress authoring Beginner: **12/16 topik (75%)**. Masih tersisa Topik 13–16, Final Boss 20 soal, lalu audit struktural, editorial, teknis, privasi, dan eksekusi kode.
-- Semua kode tetap **Belum diuji runtime**. Perubahan hanya dokumentasi kurikulum di `preview`; tidak ada editor/runtime produk, integrasi, database, aktivasi, deployment, atau merge.
+- **Snapshot saat Batch 04 dibuat (historis, sudah disupersede):** authoring 12/16; topik 13–16, Final Boss, dan runtime QA saat itu belum selesai. Status terbaru: `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`. Perubahan saat itu hanya dokumentasi kurikulum di `preview`; tidak ada editor/runtime produk, integrasi, database, aktivasi, deployment, atau merge.
 
 
 ## 2026-12-26 — Python Beginner authoring Batch 05 selesai
