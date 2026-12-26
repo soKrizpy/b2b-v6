@@ -1,6 +1,6 @@
 # Python Beginner — Final Boss (20 Soal)
 
-**Status:** Draft asesmen integratif untuk audit editorial dan struktural.  
+**Status:** Final — audit editorial, struktural, kunci, penjelasan, dan eksekusi listing selesai.  
 **Sasaran:** Kelas 4–6 SD.  
 **Baseline:** Python 3.12+; konsep hanya dari Topik 1–16.  
 **Aturan:** 20 soal, masing-masing empat opsi, tepat satu jawaban benar. Distribusi kunci A/B/C/D masing-masing lima soal.
