@@ -1093,3 +1093,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih (katalog kosong, tambah buku, ID duplikat, pinjam/tolak pinjam ulang, kembali, simpan/muat ulang, JSON rusak). Tidak mengklaim seluruh jalur atau seluruh snippet telah diuji.
 - Langkah berikut: audit akhir semua 16 topik, koreksi struktur/kunci quiz global bila perlu, validasi 80 Formal Quiz dan distribusi A/B/C/D 20 masing-masing, buat Final Boss 20 soal dengan distribusi 5 per huruf, audit editorial/teknis/runtime, lalu baru tutup FINAL.
 - Scope tetap kurikulum/materi/dokumentasi. Jangan menyentuh editor/runtime aplikasi, integrasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge. Python Advance menunggu Intermediate FINAL.
+
+
+### Status audit terbaru Python Intermediate (2026-12-26)
+
+- Seluruh 16 topik sudah ditulis; status authoring 16/16 bukan berarti FINAL.
+- Audit struktur PASS: 192 nodes; 16 Project Brief empat field; 16 proyek utama; 16 Bonus Mission; 16 Cek A/B; 16 Refleksi tiga prompt; 80 Formal Quiz.
+- Rotasi kunci global kini sesuai blueprint dan distribusi terverifikasi A/B/C/D = 20/20/20/20. Batch 04, 06, dan 07 diselaraskan; periksa audit jika melakukan perubahan lanjutan.
+- Final Boss 20 soal tersedia di `docs/PYTHON_INTERMEDIATE_FINAL_BOSS_20_QUESTIONS.md`; distribusi kunci 5/5/5/5.
+- Audit hasil dan pekerjaan terbuka: `docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md`.
+- Jangan menutup modul FINAL sebelum audit editorial semua topik, review semantik 80 kunci dan distraktor, pemeriksaan seluruh kode/output, dan runtime checks yang belum memiliki bukti diselesaikan.
+- Python Advance tetap menunggu Intermediate FINAL. Scope tetap materi/dokumentasi; jangan mengubah editor/runtime aplikasi, backend, database, Auth/MPIN, IDs, aktivasi/publikasi, CI/CD, deployment, atau merge.
