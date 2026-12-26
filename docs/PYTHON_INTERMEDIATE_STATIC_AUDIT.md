@@ -126,7 +126,28 @@ Hasil:
 
 Status tahap ini: **PASS untuk review editorial dan semantik Topik 05–08**. Runtime tetap berupa skenario terpilih; belum berarti semua snippet dan seluruh jalur input telah dijalankan.
 
-## 9. Pekerjaan yang masih wajib sebelum status FINAL
+## 9. Audit editorial tahap 3 — Topik 09–12
+
+Pemeriksaan editorial dan semantik tahap ketiga mencakup Batch 05 dan Batch 06, yaitu seluruh 24 learning nodes serta 20 soal Formal Quiz.
+
+Temuan dan perbaikan:
+- Topik 09: contoh output proyek menampilkan label yang berbeda dari kode. Output diselaraskan menjadi "Jumlah sesi terdaftar". Skenario input kosong pada tabel uji juga diperjelas sesuai pesan aktual program.
+- Topik 10: Cek Pemahaman semula memiliki empat opsi. Diperbaiki menjadi tepat dua opsi A/B sesuai standar modul; jawaban benar tetap menguji mode append.
+- Topik 11: alur awal proyek semula selalu menulis konfigurasi default setiap kali program dijalankan, sehingga dapat menimpa pengaturan lama. Kini konfigurasi awal hanya dibuat jika file belum ada; pengaturan tersimpan dibaca kembali tanpa ditimpa.
+- Topik 12: struktur CSV, validasi header/nama/skor, konversi angka, ringkasan, dan output DictWriter diperiksa.
+- Seluruh 20 kunci Formal Quiz Topik 09–12 diperiksa secara semantik; 20/20 benar dan sesuai rotasi global.
+- Cek Pemahaman pada kedua topik Batch 06 sudah tepat dua opsi A/B. Refleksi dan Project Brief mengikuti format standar.
+
+Verifikasi Python 3.13.5 tambahan:
+- Topik 09: input valid, batas usia di luar rentang, teks, kosong, dan sesi di luar rentang.
+- Topik 10: arsip belum ada, append beberapa catatan, input kosong, pembacaan ulang, dan keluar.
+- Topik 11: konfigurasi awal, perubahan nilai yang bertahan pada pembacaan berikutnya, serta deteksi JSON rusak.
+- Topik 12: file hilang, data valid, header salah, nama kosong, skor nonangka, skor di luar rentang, dan file tanpa record.
+Seluruh skenario terpilih tersebut lulus.
+
+Status tahap ini: **PASS untuk review editorial dan semantik Topik 09–12**. Pengujian runtime masih merupakan sampel terarah, bukan klaim bahwa seluruh snippet dan seluruh jalur input telah diuji.
+
+## 10. Pekerjaan yang masih wajib sebelum status FINAL
 
 - [ ] Audit editorial baris demi baris untuk 16 topik: ketepatan konsep, urutan belajar, bahasa SMP, dan konsistensi istilah.
 - [ ] Review semantic answer-key seluruh 80 Formal Quiz, termasuk penjelasan dan kualitas distractor; rotasi posisi sudah lulus, tetapi itu tidak otomatis membuktikan semua kunci benar.
@@ -136,7 +157,7 @@ Status tahap ini: **PASS untuk review editorial dan semantik Topik 05–08**. Ru
 - [ ] Review editorial Final Boss dan pastikan cakupan seimbang dengan seluruh materi.
 - [ ] Perbarui README, AI_HANDOFF, blueprint, dan audit standar setelah semua gate selesai.
 
-## 10. Batas scope
+## 11. Batas scope
 
 Pekerjaan ini hanya menyentuh kurikulum, materi, dan dokumentasi pada branch `preview`. Tidak ada perubahan editor/runtime aplikasi, layanan eksekusi, backend, database/Supabase, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
 
