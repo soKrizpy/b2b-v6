@@ -910,3 +910,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Device-specific activities require compatible hardware/permissions and documented fallback. APK build/install/run is a separate milestone from Companion testing.
 - See README, docs/MIT_APP_INVENTOR_ADVANCE_INTEGRATION_READINESS.md, and docs/MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md for the current rule.
 - This clarification does not authorize Advance runtime data creation, activation/publication, enrollment/assignment/student release, Bits2Bytes integration, merge, or deployment.
+
+
+## 2026-12-26 — Python curricula editorial preparation handoff
+
+- Owner requested Python Beginner, Python Intermediate, and Python Advance as three separate curriculum modules. Scope is curriculum/materials and documentation only, not a Python editor or code-execution product.
+- Stage 1 audit is complete: `docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md`.
+- Follow the 16-topic / 12-learning-node Bits2Bytes standard, four-field Project Brief, one runnable main project and optional bonus per topic, A/B formative check, reflection after check, five formal Quiz questions per topic, and 20-question Final Boss with balanced answer keys.
+- Use Python-specific learning nodes for text-based code: mission, concept, syntax, code tracing, solution planning, three incremental practices, complete program, test cases, debugging, and recap.
+- Code must be checked for syntax and expected output. Report static review separately from actual execution with a stated Python version. Do not claim runtime PASS without execution evidence.
+- Do not build or change an editor, IDE, terminal, interpreter/runtime in the app, code execution, sandbox, or integration. Do not touch application source, database/Supabase, Auth/MPIN, secrets, CI/CD, infrastructure, activation/publication/enrollment/assignment/student access, merge, or deployment.
+- Next step: blueprint Python Beginner first. Target learner age/grade and Python baseline are not explicit yet; make reasoned proposals in the blueprint and seek owner confirmation if these choices materially affect scope. Then complete Beginner before starting Intermediate, followed by Advance.
