@@ -340,7 +340,7 @@ This roadmap records future intent only. It does not create module records, IDs,
 
 - Materi tersedia di [PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md](PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md): perulangan while, for/range, pengendalian loop dengan break/continue, dan string.
 - Progress authoring Beginner: **12/16 topik**. Batch ini mengikuti 12-node Python, empat-field Project Brief, proyek utama, bonus opsional, Cek A/B, Refleksi, dan lima Formal Quiz per topik.
-- Status masih draft; kode belum dieksekusi dengan interpreter dan distribusi kunci 80 Formal Quiz belum diaudit lintas batch. Tidak ada runtime record atau perubahan integrasi.
+- **Status historis saat Batch 04 ditulis (sudah disupersede):** pada tahap itu kode belum dieksekusi dan distribusi Formal Quiz belum diaudit. Status terbaru: lihat `PYTHON_BEGINNER_STATIC_AUDIT.md` — 16 topik selesai, 119 listing dieksekusi/diperiksa, distribusi quiz lulus.
 
 
 ### Python Beginner — authoring lengkap 16 topik
@@ -349,7 +349,7 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Batch 05 Topik 13–16: [PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md](PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md).
 - Authoring materi inti Beginner telah mencapai **16/16 topik**. Cakupan akhir mencakup list, fungsi, pengujian/debugging, dan capstone teks yang mengintegrasikan konsep yang telah diajarkan.
 - Setiap topik memiliki 12 node, brief empat field, proyek utama, bonus, Cek A/B, Refleksi, dan lima Formal Quiz. Total target: 192 nodes dan 80 Formal Quiz.
-- Belum final-audited; Final Boss 20 soal belum dibuat; kode belum dieksekusi dengan interpreter. Jangan menandai runtime PASS.
+- **Status historis sebelum Final Boss dan runtime QA (sudah disupersede):** Final Boss dan eksekusi kode saat itu belum selesai. Status terbaru: Final Boss 20 soal selesai dan runtime execution PASS pada Python 3.13.5; rekonsiliasi output dan editorial akhir masih terbuka.
 
 
 
