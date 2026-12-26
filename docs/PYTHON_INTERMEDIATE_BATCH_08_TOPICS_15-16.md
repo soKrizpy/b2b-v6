@@ -713,7 +713,7 @@ Apa peran file JSON pada capstone?
 - C. Menguji setiap fungsi secara otomatis.
 - D. Menyimpan data katalog agar dapat dimuat kembali.
 
-**Kunci: D.**
+**Kunci: D.** JSON menyimpan data terstruktur ke file sehingga katalog dapat dibaca pada sesi berikutnya.
 
 ### Soal 2
 Mengapa ID buku perlu dibuat unik?
@@ -722,7 +722,7 @@ Mengapa ID buku perlu dibuat unik?
 - C. Agar file JSON selalu berisi satu record.
 - D. Agar status buku tidak perlu disimpan.
 
-**Kunci: A.**
+**Kunci: A.** ID unik menjadi penanda setiap record buku.
 
 ### Soal 3
 Apa yang sebaiknya dilakukan ketika file JSON rusak?
@@ -731,7 +731,7 @@ Apa yang sebaiknya dilakukan ketika file JSON rusak?
 - C. Menampilkan pesan kesalahan dan menjaga file lama agar tidak tertimpa diam-diam.
 - D. Menghapus seluruh folder proyek.
 
-**Kunci: C.**
+**Kunci: C.** Data yang rusak perlu ditangani dengan aman; jangan mengganti data lama secara diam-diam.
 
 ### Soal 4
 Apa manfaat memisahkan logika katalog dan menu ke dua modul?
@@ -740,7 +740,7 @@ Apa manfaat memisahkan logika katalog dan menu ke dua modul?
 - C. Membuat kode lebih mudah dipahami, diuji, dan dirawat.
 - D. Membuat JSON berubah menjadi CSV.
 
-**Kunci: C.**
+**Kunci: C.** Pemisahan modul memberi tanggung jawab yang lebih jelas pada setiap file.
 
 ### Soal 5
 Kapan buku boleh dipinjam menurut aturan proyek?
@@ -749,7 +749,9 @@ Kapan buku boleh dipinjam menurut aturan proyek?
 - C. Saat file JSON tidak dapat dibaca.
 - D. Saat buku ditemukan dan statusnya tersedia.
 
-**Kunci: D.**
+**Kunci: D.** Buku harus ada di katalog dan masih tersedia agar dapat dipinjam.
+
+---
 
 ## Catatan QA Batch 08
 
@@ -762,52 +764,6 @@ Kapan buku boleh dipinjam menurut aturan proyek?
 - Refleksi: 2, masing-masing tiga prompt standar.
 - Formal Quiz: 10 soal.
 - Kunci Topik 15: C-D-A-B-C.
-- Kunci Topik 16: D-A-B-C-D.
-- Runtime: belum dinyatakan PASS. Jalankan test proyek utama dan capstone pada interpreter yang versinya dicatat; catat pula keterbatasan skenario.
-- Audit editorial, seluruh snippet, seluruh jalur, dan kompatibilitas lintas versi Python masih terbuka.
-### Soal 1
-Apa fungsi unit test?
-- A. Mengubah program Python menjadi aplikasi ponsel.
-- B. Menghapus semua file yang tidak digunakan.
-- C. Memeriksa bagian kecil program dengan hasil yang diharapkan.
-- D. Mengganti interpreter Python secara otomatis.
-
-**Kunci: C.**
-
-### Soal 2
-Method test pada unittest umumnya harus diawali dengan nama apa agar ditemukan otomatis?
-- A. run_
-- B. check_
-- C. verify_
-- D. test_
-
-**Kunci: D.**
-
-### Soal 3
-Apa kegunaan `assertRaises(ValueError)`?
-- A. Memeriksa bahwa potongan kode memunculkan ValueError.
-- B. Memastikan fungsi selalu mengembalikan ValueError sebagai teks.
-- C. Menghapus ValueError dari program.
-- D. Mengubah ValueError menjadi angka nol.
-
-**Kunci: A.**
-
-### Soal 4
-Sebuah test menunjukkan hasil aktual 12, padahal hasil yang diharapkan 15. Apa arti FAIL tersebut?
-- A. Semua test lain pasti salah.
-- B. Hasil fungsi tidak sesuai dengan nilai yang diharapkan test.
-- C. Python tidak dapat menjalankan fungsi.
-- D. File test otomatis terhapus.
-
-**Kunci: B.**
-
-### Soal 5
-Apa tindakan yang tepat setelah refactoring?
-- A. Menghapus semua test lama.
-- B. Menganggap kode pasti benar karena terlihat lebih rapi.
-- C. Menjalankan kembali test untuk memastikan perilaku tetap sama.
-- D. Mengubah semua hasil yang diharapkan agar test lulus.
-
-**Kunci: C.**
-
----
+- Kunci Topik 16: D-A-C-C-D.
+- Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Proyek Capstone diuji pada skenario terpilih: katalog awal kosong, tambah dua buku, tolak ID duplikat, pinjam/tolak pinjam ulang, kembalikan, simpan/muat ulang, dan tolak JSON rusak. Pengujian belum mencakup seluruh jalur menu atau seluruh bentuk data rusak.
+- Audit editorial dan teknis menyeluruh modul Intermediate masih terbuka.
