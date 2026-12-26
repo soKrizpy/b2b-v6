@@ -53,7 +53,7 @@ Ikuti `docs/CURRICULUM_MASTER_RULES.md` dan `docs/LESSON_ENGINE_CONTRACT.md`:
 | 6 | Klien API Lanjutan: Validasi Respons dan Pagination | Mengambil data bertahap, memvalidasi struktur respons, dan mengelola batas permintaan | Penjelajah Dataset Publik |
 | 7 | Sinkronisasi Offline dan Penyelesaian Konflik | Mengelola antrean perubahan lokal, versi data, konflik, dan sinkronisasi antarperangkat menggunakan CloudDB dengan data fiktif | Aplikasi Catatan Tim Simulasi |
 | 8 | Pertukaran JSON dan Validasi Berkas | Menggunakan File.ReadFrom/GotText dan Web.JsonTextDecodeWithDictionaries untuk membaca JSON, memvalidasi struktur, dan mengekspor cadangan | Pengelola Portofolio Berkas |
-| 9 | Alur Media: Ambil, Kelola, dan Bagikan Berkas | Mengelola hasil Camera dan pilihan FilePicker, membedakan path/URI, serta berbagi berkas hanya setelah tindakan pengguna | Jurnal Dokumentasi Kegiatan |
+| 9 | Alur Media: Ambil, Kelola, dan Simpan Referensi Berkas | Mengelola hasil Camera dan pilihan ImagePicker, membedakan referensi media, serta menjaga metadata ketika berkas tidak tersedia | Jurnal Dokumentasi Kegiatan |
 | 10 | Sensor Gabungan dan Kalibrasi Interaksi | Menggabungkan AccelerometerSensor dan OrientationSensor, memeriksa ketersediaan, kalibrasi, ambang, dan penyaringan nilai | Aplikasi Kompas Gerak Eksperimen |
 | 11 | Komunikasi Bluetooth dengan Perangkat Eksternal | Membuat koneksi Bluetooth yang eksplisit, memeriksa status, mengirim/menerima pesan sederhana | Panel Kendali Perangkat Simulasi |
 | 12 | Aplikasi Berbasis Lokasi dengan Privasi | Menggunakan lokasi secara sadar izin, mengurangi presisi data, dan memberi kontrol pengguna | Jurnal Lokasi Fiktif / Pencatat Titik Kegiatan |
@@ -82,7 +82,7 @@ Siswa mengoptimalkan event/sumber daya, memperbaiki aksesibilitas/lokalisasi, me
 - Jangan memakai API key, password, token, kredensial produksi, atau secret dalam Blocks, TinyDB, file proyek, maupun materi.
 - Web API hanya publik/read-only atau endpoint simulasi yang aman; tidak mengirim data pribadi siswa.
 - CloudDB dapat dipakai hanya untuk demonstrasi sinkronisasi dua perangkat dengan data contoh/fiktif dan namespace proyek latihan. Jelaskan bahwa CloudDB memakai layanan Redis daring; tidak boleh menyimpan data pribadi atau menganggap layanan selalu tersedia. Jangan menghubungkan proyek siswa ke backend Bits2Bytes atau database produksi.
-- File/media dikelola melalui komponen resmi seperti Camera, FilePicker, File, atau Sharing hanya setelah API dan alur spesifiknya diverifikasi. FilePicker.Selection dapat berupa content URI; jangan menganggapnya selalu path filesystem. Jelaskan izin dan batas Android target secara hati-hati.
+- File/media dikelola melalui komponen resmi seperti Camera, ImagePicker, File, atau Sharing hanya setelah API dan alur spesifiknya diverifikasi. FilePicker.Selection dapat berupa content URI; jangan menganggapnya selalu path filesystem. Jelaskan izin dan batas Android target secara hati-hati.
 - BluetoothClient bawaan menggunakan Bluetooth Classic Serial Port Profile (SPP), bukan Bluetooth Low Energy. Uji hanya dengan perangkat SPP milik sekolah/tutor yang disediakan dan diizinkan; Android 12+ memerlukan penanganan izin koneksi/pemindaian. Jangan meminta siswa memasangkan perangkat pribadi tanpa pengawasan.
 - Lokasi menggunakan data simulasi atau lokasi demonstrasi; jangan merekam lintasan nyata atau lokasi rumah siswa.
 - Sensor tidak boleh diposisikan sebagai alat ukur medis, keselamatan, atau ilmiah presisi.
