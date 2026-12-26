@@ -588,12 +588,12 @@ Tambahkan method `total_energi()` pada Tim untuk menghitung jumlah energi seluru
 
 ## Cek Pemahaman
 **Jika object Tim menyimpan beberapa object Anggota di dalam list, hubungan ini merupakan contoh apa?**
-- **A:** Pewarisan file
-- **B:** Perulangan bersarang
+- **A:** Pewarisan
+- **B:** Komposisi
 
 **Kunci: B.**  
-**Feedback benar:** Object Tim menyimpan dan mengelola object Anggota sebagai bagian dari datanya. Hubungan ini disebut komposisi.  
-**Feedback salah:** Perhatikan bahwa pertanyaannya tentang hubungan antarobject, bukan cara mengulang data.
+**Feedback benar:** Tepat! Object Tim menyimpan dan mengelola object Anggota. Hubungan ini disebut komposisi.  
+**Feedback salah:** Perhatikan bahwa satu object menyimpan object lain sebagai bagian dari datanya. Hubungan ini disebut komposisi.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -605,47 +605,47 @@ Tambahkan method `total_energi()` pada Tim untuk menghitung jumlah energi seluru
 ### Soal 1
 Apa yang dimaksud method?
 - A. File yang menyimpan seluruh object.
-- B. Fungsi yang didefinisikan di dalam class.
-- C. Nilai yang selalu berupa angka.
-- D. Nama folder tempat program berjalan.
+- B. Nilai yang selalu berupa angka.
+- C. Nama folder tempat program berjalan.
+- D. Fungsi yang didefinisikan di dalam class.
 
-**Kunci: B.** Method adalah fungsi milik class yang dapat dipanggil melalui object.
+**Kunci: D.** Method adalah fungsi milik class yang dapat dipanggil melalui object.
 
 ### Soal 2
 Mengapa method instance biasanya memiliki parameter `self`?
-- A. Agar program otomatis membuat file.
+- A. Agar method dapat mengakses object yang sedang memanggilnya.
 - B. Agar method selalu mengembalikan angka.
 - C. Agar semua object memakai attribute yang sama.
-- D. Agar method dapat mengakses object yang sedang memanggilnya.
+- D. Agar program otomatis membuat file.
 
-**Kunci: D.** `self` merujuk pada object saat ini sehingga method dapat membaca atau mengubah attribute object tersebut.
+**Kunci: A.** `self` merujuk pada object saat ini sehingga method dapat membaca atau mengubah attribute object tersebut.
 
 ### Soal 3
 Apa yang terjadi jika method mengurangi `self.energi` sebesar biaya yang valid?
-- A. Attribute energi object tersebut berubah.
-- B. Semua object dari class itu pasti berubah.
+- A. Semua object dari class itu pasti berubah.
+- B. Attribute energi object tersebut berubah.
 - C. Class terhapus dari memori.
 - D. File Python berubah menjadi JSON.
 
-**Kunci: A.** Perubahan pada `self.energi` mengubah attribute milik object yang sedang menjalankan method.
+**Kunci: B.** Perubahan pada `self.energi` mengubah attribute milik object yang sedang menjalankan method.
 
 ### Soal 4
 Apa contoh komposisi sederhana?
 - A. Sebuah angka dikalikan dua.
 - B. Sebuah string diubah menjadi huruf besar.
-- C. Object Tim menyimpan beberapa object Anggota.
-- D. Program mencetak satu baris teks.
+- C. Program mencetak satu baris teks.
+- D. Object Tim menyimpan beberapa object Anggota.
 
-**Kunci: C.** Komposisi menggambarkan object yang memiliki atau menyimpan object lain sebagai bagian dari strukturnya.
+**Kunci: D.** Komposisi menggambarkan object yang memiliki atau menyimpan object lain sebagai bagian dari strukturnya.
 
 ### Soal 5
 Mengapa method `tambah_anggota()` memeriksa `isinstance(orang, Anggota)`?
 - A. Agar nama tim selalu menjadi angka.
-- B. Agar hanya object dengan tipe yang sesuai yang diterima.
-- C. Agar energi semua anggota menjadi nol.
-- D. Agar list anggota otomatis terurut.
+- B. Agar energi semua anggota menjadi nol.
+- C. Agar list anggota otomatis terurut.
+- D. Agar hanya object dengan tipe yang sesuai yang diterima.
 
-**Kunci: B.** Pemeriksaan tipe memastikan data yang ditambahkan benar-benar object Anggota.
+**Kunci: D.** Pemeriksaan tipe memastikan data yang ditambahkan benar-benar object Anggota.
 
 ---
 
@@ -660,6 +660,6 @@ Mengapa method `tambah_anggota()` memeriksa `isinstance(orang, Anggota)`?
 - Refleksi: 2, masing-masing tiga prompt standar.
 - Formal Quiz: 10 soal.
 - Kunci Topik 13: C-D-A-B-C.
-- Kunci Topik 14: B-D-A-C-B (perlu diselaraskan dengan rotasi blueprint D-A-B-C-D sebelum final).
-- Runtime: belum dinyatakan PASS. Catat versi interpreter dan skenario setelah proyek utama benar-benar dijalankan.
+- Kunci Topik 14: D-A-B-C-D.
+- Runtime Python 3.13.5: kedua proyek utama dijalankan dari script lengkap. Topik 13 output valid dan penolakan nama kosong/energi di luar rentang diverifikasi; Topik 14 kondisi tim kosong, penambahan dua object, penolakan input bertipe salah, energi cukup/tidak cukup, dan daftar akhir diverifikasi. Pengujian terbatas pada proyek utama dan skenario tersebut; snippet praktik/bonus belum seluruhnya diuji.
 - Audit editorial, seluruh snippet, seluruh jalur, dan kompatibilitas lintas versi Python masih terbuka.
