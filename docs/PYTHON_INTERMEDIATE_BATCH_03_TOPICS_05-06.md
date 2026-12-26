@@ -316,10 +316,10 @@ stok = {"pensil": 4}
 stok["pensil"] = 7
 ~~~
 - A. Dictionary memiliki dua key "pensil"
-- B. Value pensil tetap 4
-- C. Value pensil diperbarui menjadi 7
+- B. Value pensil diperbarui menjadi 7
+- C. Value pensil tetap 4
 - D. Key pensil dihapus
-**Kunci C.** Assignment ke key yang sudah ada mengganti value sebelumnya.
+**Kunci B.** Assignment ke key yang sudah ada mengganti value sebelumnya.
 
 **3. Apa hasil dari kode berikut?**
 ~~~python
@@ -327,10 +327,10 @@ jadwal = {"Selasa": "Robotik"}
 print(jadwal.get("Kamis", "Kosong"))
 ~~~
 - A. KeyError
-- B. Kosong
-- C. Kamis
+- B. Kamis
+- C. Kosong
 - D. Robotik
-**Kunci B.** get() mengembalikan nilai cadangan ketika key tidak ditemukan.
+**Kunci C.** get() mengembalikan nilai cadangan ketika key tidak ditemukan.
 
 **4. Metode apa yang tepat untuk menelusuri key dan value sekaligus?**
 - A. values()
@@ -340,11 +340,11 @@ print(jadwal.get("Kamis", "Kosong"))
 **Kunci D.** items() memberikan pasangan key dan value untuk setiap entri.
 
 **5. Mengapa kode sebaiknya memeriksa keberadaan key sebelum menghapusnya dengan del?**
-- A. Agar value otomatis diurutkan
-- B. Agar dictionary berubah menjadi list
-- C. Agar penghapusan key yang tidak ada tidak menimbulkan KeyError
+- A. Agar penghapusan key yang tidak ada tidak menimbulkan KeyError
+- B. Agar value otomatis diurutkan
+- C. Agar dictionary berubah menjadi list
 - D. Agar semua key menjadi angka
-**Kunci C.** del pada key yang tidak tersedia menimbulkan KeyError; pemeriksaan keanggotaan mencegahnya.
+**Kunci A.** del pada key yang tidak tersedia menimbulkan KeyError; pemeriksaan keanggotaan mencegahnya.
 
 ---
 
@@ -645,10 +645,6 @@ Tambahkan ringkasan jumlah seluruh poin liga. Gunakan variabel total_poin yang d
 
 ## Cek Pemahaman
 **Pertanyaan:** Jika data berisi banyak tim dan setiap tim memiliki nama serta poin, struktur mana yang paling sesuai?
-- **A:** Satu tuple berisi semua nama tanpa label
-- **B:** Satu string panjang yang digabung dengan tanda koma
-
-**Kunci yang benar:** Tidak ada dari opsi di atas. **Catatan editorial:** soal A/B harus memiliki tepat satu jawaban benar; gunakan versi final berikut.
 - **A:** List yang berisi dictionary untuk setiap tim
 - **B:** Satu dictionary yang menyimpan semua nama sebagai satu teks
 
@@ -685,18 +681,18 @@ for data in daftar:
 **Kunci C.** Setiap putaran mengambil satu record, lalu membaca value dengan key nama.
 
 **3. Bagaimana cara memperbarui poin pada record yang sedang ditelusuri?**
-- A. data_tim["poin"] += 2
-- B. data_tim.append("poin", 2)
-- C. data_tim[2] = "poin"
-- D. data_tim("poin") = 2
-**Kunci A.** Key poin menunjuk pada angka yang dapat ditambah dua.
+- A. data_tim.append("poin", 2)
+- B. data_tim[2] = "poin"
+- C. data_tim("poin") = 2
+- D. data_tim["poin"] += 2
+**Kunci D.** Key poin menunjuk pada angka yang dapat ditambah dua.
 
 **4. Mengapa program perlu memeriksa apakah list berisi data sebelum mengambil item pertama?**
-- A. Agar list otomatis terurut
-- B. Agar semua dictionary memiliki key baru
-- C. Agar item pertama berubah menjadi dictionary
-- D. Agar tidak terjadi IndexError pada list kosong
-**Kunci D.** List kosong tidak memiliki item pada indeks 0.
+- A. Agar tidak terjadi IndexError pada list kosong
+- B. Agar list otomatis terurut
+- C. Agar semua dictionary memiliki key baru
+- D. Agar item pertama berubah menjadi dictionary
+**Kunci A.** List kosong tidak memiliki item pada indeks 0.
 
 **5. Apa hasil yang tepat jika dua tim memiliki poin tertinggi yang sama?**
 - A. Program harus menghapus salah satu tim
