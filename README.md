@@ -730,3 +730,12 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Status saat ini: blueprint selesai dan empat topik pertama ditulis sebagai draft (4/16). Batch 01 dan 02 telah menjalani pemeriksaan struktur; Batch 02 juga menjalani eksekusi proyek utama pada Python 3.13.5. Audit editorial/runtime menyeluruh modul Intermediate masih berjalan.
 - Baseline Python 3.12+, standard library saja. Kode tetap teks Python biasa, bukan blok Scratch. Tidak ada editor/runtime produk, integrasi, database, module/topic IDs, aktivasi/publikasi, enrollment/assignment, akses siswa, deployment, atau merge.
 - Python Advance (SMA) tetap menunggu Python Intermediate selesai.
+
+
+### Python Intermediate — Batch 03 (Topik 05–06)
+
+- [Batch 03 — Topik 05–06](docs/PYTHON_INTERMEDIATE_BATCH_03_TOPICS_05-06.md) ditambahkan: Dictionary (key/value, operasi data, pencarian key) dan Struktur Data Bersarang (list of dictionaries, pencarian serta pembaruan record).
+- Progress authoring Intermediate: **6/16 topik**. Struktur Batch 03 terverifikasi: 24 learning nodes, dua Project Brief empat field, dua proyek utama, dua Bonus Mission, dua Cek A/B, dua Refleksi, dan 10 Formal Quiz.
+- Posisi kunci Batch 03 mengikuti rotasi: Topik 05 A-B-C-D-A; Topik 06 B-C-D-A-B.
+- Dua proyek utama dijalankan pada Python 3.13.5 dan output sesuai contoh. Snippet lain serta seluruh variasi jalur belum diklaim runtime-tested. Batch tetap draft; audit penuh masih berjalan.
+- Tetap dokumentasi kurikulum saja di branch preview; tidak ada integrasi editor/runtime, perubahan database, aktivasi/publikasi, deployment, atau merge.
