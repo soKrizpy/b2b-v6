@@ -727,7 +727,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - **Blueprint:** [Python Intermediate 16 Topic Blueprint](docs/PYTHON_INTERMEDIATE_16_TOPIC_BLUEPRINT.md) — 16 topik dari algoritma/pemecahan masalah, struktur data, fungsi dan modul, exception, file teks, JSON/CSV, OOP dasar, testing/refactoring, hingga capstone.
 - **Batch 01:** [Topik 01–02](docs/PYTHON_INTERMEDIATE_BATCH_01_TOPICS_01-02.md) — Merancang Algoritma dan Memecah Masalah; Mengolah Teks dan Membuat Format Dinamis.
 - **Batch 02:** [Topik 03–04](docs/PYTHON_INTERMEDIATE_BATCH_02_TOPICS_03-04.md) — Tuple: Data Berurutan yang Tetap; Set: Mengelola Data Unik.
-- Status authoring: 16/16 topik selesai ditulis. Review editorial dan semantik seluruh 16 topik, 80 Formal Quiz, serta Final Boss 20 soal telah lulus. Pemeriksaan sintaks AST pada 128 blok Python lulus 128/128 di Python 3.13.5. Skenario runtime terpilih pada 16 proyek utama telah dijalankan; eksekusi semua snippet Praktik/Bonus dan verifikasi runtime Python 3.12 masih terbuka.
+- Catatan status awal ini superseded oleh bagian `Python Intermediate — status audit terbaru` di bawah: 128/128 blok telah dieksekusi pada Python 3.13.5. Verifikasi Python 3.12 masih BLOCKED; rekonsiliasi output menyeluruh belum dilakukan.
 - Baseline Python 3.12+, standard library saja. Kode tetap teks Python biasa, bukan blok Scratch. Tidak ada editor/runtime produk, integrasi, database, module/topic IDs, aktivasi/publikasi, enrollment/assignment, akses siswa, deployment, atau merge.
 - Python Advance (SMA) tetap menunggu Python Intermediate selesai.
 
@@ -755,7 +755,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Progress authoring Intermediate: **10/16 topik (62,5%)**. Batch berisi 24 learning nodes, dua Project Brief empat field, dua proyek utama, dua Bonus Mission, dua Cek Pemahaman A/B, dua Refleksi, dan 10 Formal Quiz.
 - Rotasi kunci: Topik 09 A-B-C-D-A; Topik 10 B-C-D-A-B.
 - Dua proyek utama diuji dengan Python 3.13.5 pada enam skenario Topik 09 dan empat skenario Topik 10. Seluruh skenario terpilih selesai tanpa crash dan hasil validasi/penyimpanan sesuai harapan.
-- Batch 05 masih draft; semua snippet praktik/bonus dan seluruh variasi jalur belum diuji. Audit editorial/struktural/teknis modul Intermediate tetap berjalan.
+- Catatan saat Batch 05 pertama ditulis; superseded oleh audit terbaru di bawah yang mencatat 128/128 blok runtime telah dieksekusi. Tidak berarti semua kombinasi input telah diuji.
 - Dokumentasi kurikulum saja di branch preview; tidak ada integrasi editor/runtime, DB, IDs, aktivasi/publikasi, deployment, atau merge.
 
 
@@ -765,7 +765,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Progress authoring Intermediate: **12/16 topik (75%)**. Struktur batch: 24 learning nodes, dua Project Brief empat field, dua proyek utama, dua Bonus Mission, dua Cek Pemahaman A/B, dua Refleksi, dan 10 Formal Quiz.
 - Rotasi kunci: Topik 11 A-B-C-D-A; Topik 12 B-C-D-A-B.
 - Runtime Python 3.13.5: proyek JSON diuji pada empat skenario (simpan/baca valid, JSON rusak, tipe data salah, key hilang); proyek CSV diuji pada tujuh skenario (file hilang, data valid, header salah, nama kosong, skor teks, skor di luar rentang, tanpa record). Pengujian menggunakan folder sementara.
-- Batch 06 masih draft; seluruh snippet praktik/bonus dan semua variasi jalur belum diuji. Audit editorial/teknis menyeluruh Intermediate masih berjalan.
+- Catatan saat Batch 06 pertama ditulis; superseded oleh audit terbaru di bawah yang mencatat 128/128 blok runtime telah dieksekusi. Tidak berarti semua kombinasi input telah diuji.
 - Tetap kurikulum/dokumentasi saja di branch preview; tidak ada editor/runtime aplikasi, integrasi, DB, IDs, aktivasi/publikasi, deployment, atau merge.
 
 
