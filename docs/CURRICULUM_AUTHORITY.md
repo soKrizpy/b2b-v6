@@ -317,14 +317,14 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Sasaran peserta dikonfirmasi pemilik: kelas 4–6 SD. Jenjang lintas modul: Intermediate SMP kelas 7–9; Advance SMA.
 - Blueprint Beginner 16 topik: [PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md](PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md).
 - Baseline teknis blueprint: Python 3.12+ dengan built-in/standard library saja pada tingkat Beginner. Ini adalah standar materi, bukan spesifikasi runtime/editor Bits2Bytes.
-- Status: blueprint selesai; authoring penuh dan pengujian kode belum dilakukan.
+- **Snapshot historis saat blueprint diselesaikan (sudah disupersede):** authoring penuh dan pengujian kode belum dilakukan pada tahap itu. Beginner kini 16/16 topik selesai dan seluruh 119 listing batch telah dieksekusi pada Python 3.13.5.
 
 
 ### Python Beginner — authoring progress
 
 - Materi Topik 01–02 telah ditulis dalam [Batch 01](PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md).
 - Cakupan per topik mengikuti 12 learning nodes Python, empat-field Project Brief, proyek, bonus opsional, Cek A/B, Refleksi setelah Cek, dan lima soal Formal Quiz.
-- Status authoring: 2/16 topik. Belum ada klaim lulus runtime; audit struktural, editorial, teknis, dan eksekusi kode masih harus diselesaikan.
+- **Snapshot historis saat Batch 01 dibuat (sudah disupersede):** authoring 2/16 dan runtime belum diuji. Status terkini ada di `PYTHON_BEGINNER_STATIC_AUDIT.md`.
 - Lanjutkan Topik 03–16 sebelum memulai Python Intermediate.
 
 
@@ -359,6 +359,6 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Python Beginner has completed editorial authoring: 16 topics, 192 learning nodes, 16 four-field Project Briefs, 16 main projects, 16 optional Bonus Missions, 16 A/B formative checks, and 16 reflections after the check.
 - Formal Quiz: 80 questions with four options and explanations; answer keys A/B/C/D = 20/20/20/20.
 - Final Boss: 20 questions with four options and explanations; answer keys A/B/C/D = 5/5/5/5.
-- The structural and static audit is recorded in [PYTHON_BEGINNER_STATIC_AUDIT.md](PYTHON_BEGINNER_STATIC_AUDIT.md). Required counts and answer-key distributions pass. Runtime execution on Python 3.13.5 passed all 119 listings across the five batch documents, including expected debugging errors; 16/16 main projects, 12 additional interactive scenario groups, and 15 Final Boss code-listing checks also passed. Line-by-line output reconciliation and deep editorial review remain outstanding.
+- The structural and static audit is recorded in [PYTHON_BEGINNER_STATIC_AUDIT.md](PYTHON_BEGINNER_STATIC_AUDIT.md). Required counts and answer-key distributions pass. Runtime execution on Python 3.13.5 passed all 119 listings across the five batch documents, including expected debugging errors; 16/16 main projects, 12 additional interactive scenario groups, and 15 Final Boss code-listing checks also passed. Manual reconciliation matched 69/69 explicit batch output blocks; the other 50 batch listings have no paired fixed-output block and their described behavior was checked. All 15 Final Boss code listings agree with their answer keys. Deep editorial review remains outstanding.
 - Do not start Python Intermediate until the Beginner editorial/technical/runtime audit is completed and relevant findings are resolved.
 - This is documentation-only authoring. It does not create module/topic IDs or runtime records and does not activate, publish, enroll, assign, or release content to students. It does not authorize editor/runtime development, app integration, database/Supabase operations, deployment, or merge.
