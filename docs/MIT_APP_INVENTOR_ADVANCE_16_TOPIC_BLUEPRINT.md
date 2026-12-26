@@ -131,7 +131,17 @@ Blueprint hanya boleh dinyatakan lulus setelah:
 
 Dokumen ini bukan runtime module. Tidak ada module ID, topic ID, engine ID, assessment ID, enrollment, assignment, publication, atau student release yang boleh ditebak atau dibuat dari blueprint. Integrasi aplikasi hanya boleh disiapkan setelah kontrak konten dan kemampuan reader/editor yang ada diperiksa. Runtime MIT App Inventor/AI2 Companion/Android/APK harus ditandai **Belum diuji** sampai benar-benar dijalankan dan hasilnya dicatat.
 
-## 10. Referensi teknis resmi yang diverifikasi untuk blueprint\n\n- Procedure Blocks: https://appinventor.mit.edu/explore/ai2/support/blocks/procedures.html — prosedur bernama, argumen, dan nilai balik tersedia; tetap perhatikan bahwa prosedur berada pada konteks Screen.\n- Dictionary Blocks: https://ai2a.appinventor.mit.edu/reference/blocks/dictionaries.html — Dictionary mendukung nilai teks, angka, boolean, list, dan dictionary lain.\n- Web APIs with JSON: https://ai2a.appinventor.mit.edu/reference/other/json-web-apis.html — Web.Get, GotText, responseCode, responseContent, dan JsonTextDecodeWithDictionaries tersedia.\n- Connectivity: https://ai2a.appinventor.mit.edu/reference/components/connectivity.html — BluetoothClient memakai SPP; BLE memerlukan extension terpisah. Android 12+ memiliki permission Bluetooth yang perlu ditangani.\n- Storage: https://ai2a.appinventor.mit.edu/reference/components/storage.html — CloudDB memakai Redis daring, DataFile membaca CSV/JSON, dan File memiliki scope penyimpanan.\n- Media: https://ai2a.appinventor.mit.edu/reference/components/media.html — Camera mengembalikan path melalui AfterPicture; FilePicker.Selection dapat berupa content URI.\n- Sensors: https://ai2a.appinventor.mit.edu/reference/components/sensors.html — sensor dapat tidak tersedia pada perangkat; LocationSensor menunggu provider/event dan harus diuji pada perangkat fisik.\n\n## 11. Sumber standar internal
+## 10. Referensi teknis resmi yang diverifikasi untuk blueprint
+
+- Procedure Blocks: https://appinventor.mit.edu/explore/ai2/support/blocks/procedures.html — prosedur bernama, argumen, dan nilai balik tersedia; tetap perhatikan bahwa prosedur berada pada konteks Screen.
+- Dictionary Blocks: https://ai2a.appinventor.mit.edu/reference/blocks/dictionaries.html — Dictionary mendukung nilai teks, angka, boolean, list, dan dictionary lain.
+- Web APIs with JSON: https://ai2a.appinventor.mit.edu/reference/other/json-web-apis.html — Web.Get, GotText, responseCode, responseContent, dan JsonTextDecodeWithDictionaries tersedia.
+- Connectivity: https://ai2.appinventor.mit.edu/reference/components/connectivity.html — BluetoothClient memakai SPP; BLE memerlukan extension terpisah. Android 12+ memiliki permission Bluetooth yang perlu ditangani.
+- Storage: https://ai2.appinventor.mit.edu/reference/components/storage.html — CloudDB memakai Redis daring, DataFile membaca CSV/JSON, dan File memiliki scope penyimpanan.
+- Media: https://ai2.appinventor.mit.edu/reference/components/media.html — Camera mengembalikan path melalui AfterPicture; FilePicker.Selection dapat berupa content URI.
+- Sensors: https://ai2.appinventor.mit.edu/reference/components/sensors.html — sensor dapat tidak tersedia pada perangkat; LocationSensor menunggu provider/event dan harus diuji pada perangkat fisik.
+
+## 11. Sumber standar internal
 
 - `docs/CURRICULUM_MASTER_RULES.md`
 - `docs/CURRICULUM_AUTHORITY.md`
