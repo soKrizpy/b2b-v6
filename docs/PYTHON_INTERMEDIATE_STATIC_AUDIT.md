@@ -169,8 +169,9 @@ Status tahap ini: **PASS untuk review editorial dan semantik Topik 13–16 serta
 - [x] Audit editorial baris demi baris untuk 16 topik: ketepatan konsep, urutan belajar, bahasa SMP, dan konsistensi istilah.
 - [x] Review semantik seluruh 80 kunci Formal Quiz dan penjelasannya; seluruh kunci cocok dengan opsi yang benar dan rotasi global.
 - [x] Pemeriksaan manual contoh kode, label source/output, dan konsistensi output pada seluruh batch. Eksekusi runtime untuk setiap snippet tetap belum dilakukan.
-- [ ] Lengkapi pengujian runtime yang belum tercatat, khususnya proyek Topik 01 dan snippet penting lain yang belum diuji.
-- [ ] Uji skenario batas/negatif yang relevan pada setiap proyek utama.
+- [x] Jalankan skenario runtime terpilih pada seluruh 16 proyek utama, termasuk kasus batas/negatif yang relevan untuk setiap proyek.
+- [ ] Jalankan dan validasi seluruh snippet praktik serta Bonus Mission, juga jalur input yang belum tercakup.
+- [ ] Verifikasi kompatibilitas pada seluruh versi Python yang didukung; saat ini bukti runtime langsung menggunakan Python 3.13.5.
 - [x] Review editorial Final Boss dan kesesuaian cakupan dengan seluruh materi.
 - [ ] Perbarui README, AI_HANDOFF, blueprint, dan audit standar setelah semua gate selesai.
 
