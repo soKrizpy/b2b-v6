@@ -1011,7 +1011,18 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Python Beginner is FINAL for curriculum/documentation; see its final closure section and static audit.
 - New Intermediate blueprint: `docs/PYTHON_INTERMEDIATE_16_TOPIC_BLUEPRINT.md`, target SMP grades 7–9, Python 3.12+, standard library only.
 - Batch 01 draft: `docs/PYTHON_INTERMEDIATE_BATCH_01_TOPICS_01-02.md` (algorithm decomposition; advanced string formatting and processing).
-- Intermediate authoring progress: 2/16 topics drafted. These topics have not yet completed editorial/structural/runtime QA. Do not call them final or runtime-tested.
+- Intermediate authoring progress: 4/16 topics drafted across Batch 01 (Topics 01–02) and Batch 02 (Topics 03–04). Batch 02 has passed structural checks and both main projects were executed on Python 3.13.5; the batch is still a draft and has not completed full editorial/structural/runtime QA. Do not call the batch or module final.
 - Formal Quiz key positions follow a four-topic rotation to reach A/B/C/D = 20/20/20/20 across 80 questions. Keep this rotation consistent in future batches.
 - Python Advance remains deferred until Intermediate is complete.
 - Continue curriculum/materials/documentation only. No editor/runtime product, application source/integration, database/Supabase, Auth/MPIN, IDs, activation/publication, enrollment/assignment/student release, CI/CD changes, deployment, or merge.
+
+
+### Python Intermediate Batch 02 — Topics 03–04 (2026-12-26)
+
+- New file: `docs/PYTHON_INTERMEDIATE_BATCH_02_TOPICS_03-04.md`.
+- Topic 03: Tuple — ordered immutable data, indexing, unpacking, single-item tuple.
+- Topic 04: Set — unique values, membership, add/discard, union/intersection/difference, sorted display.
+- Structural check: 2 topics, 24 learning nodes, 2 four-field briefs, 2 projects, 2 bonus missions, 2 A/B checks, 2 reflections, and 10 Formal Quiz questions.
+- Quiz key rotation is preserved: Topic 03 C-D-A-B-C; Topic 04 D-A-B-C-D.
+- Both complete main projects and representative tuple/set operations executed successfully on Python 3.13.5. This is not a full test of every code listing or all possible paths.
+- Intermediate progress is 4/16 drafted; Batch 02 remains a draft pending full editorial, structural, and technical review. Python Advance remains deferred.
