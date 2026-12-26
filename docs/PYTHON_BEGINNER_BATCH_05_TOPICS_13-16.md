@@ -425,7 +425,7 @@ Buat fungsi `hitung_selisih(nilai_pertama, nilai_kedua)` yang mengembalikan nila
 **3. Dalam `def sapa(nama):`, apa peran nama?**
 - A. Parameter yang menerima nilai
 - B. Argumen yang dikirim saat fungsi dipanggil
-- C. Parameter yang menerima nilai saat fungsi dipanggil
+- C. Nama fungsi yang dipanggil dari bagian program lain
 - D. Teks yang otomatis ditampilkan ke layar
 **Kunci A.** Parameter adalah variabel pada definisi fungsi yang menerima argumen saat fungsi dipanggil.
 
@@ -955,7 +955,7 @@ Tambahkan pilihan keempat untuk menghitung jumlah misi menggunakan `len(daftar_m
 - A. Agar bagian program dapat dipisah dan dipanggil saat diperlukan
 - B. Agar menu dapat mengulang tanpa perlu kondisi
 - C. Agar data otomatis tersimpan ke file
-- D. Agar setiap bagian program memiliki tugas yang jelas
+- D. Agar setiap fungsi berjalan otomatis tanpa dipanggil
 **Kunci A.** Fungsi membantu membagi program menjadi bagian yang memiliki tugas jelas.
 
 **3. Mengapa pilihan menu dibandingkan dengan `"1"` dan bukan `1` pada contoh?**
