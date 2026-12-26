@@ -621,3 +621,11 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 
 - Additional implementation prep: [Block Recipes](docs/MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) for all 16 projects and [Runtime Test Matrix](docs/MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md) (16 platform cases + 9 Bits2Bytes role-flow cases, all **Belum diuji**).
 - Post-audit answer-length check: correct answer is not the longest option in 0/80 Formal Quiz and 0/20 Final Boss questions; balanced key distributions remain unchanged.
+
+
+### MIT App Inventor Advance — staged runtime validation
+
+- Pre-pilot readiness is based on complete editorial, structural/payload, static component-contract, privacy, permission, and fallback audits; known critical/high issues must be resolved.
+- AI2 Companion and Android device execution are validated progressively during supervised student learning. All 16 projects do not need completed device tests before a pilot can begin. Untested cases must remain explicitly untested, and device-dependent activities require compatible devices, permissions, safety/privacy guidance, and a documented fallback.
+- APK build/install/execution is a separate project milestone and must be recorded independently from AI2 Companion results.
+- This staged curriculum-validation approach does not waive Bits2Bytes integration, CI/Playwright, runtime data authorization, activation/publication, enrollment/assignment, or student-release gates. See [Advance Integration Readiness](docs/MIT_APP_INVENTOR_ADVANCE_INTEGRATION_READINESS.md) and [Runtime Test Matrix](docs/MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md).
