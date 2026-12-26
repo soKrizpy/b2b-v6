@@ -1199,3 +1199,13 @@ Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenc
 - Verified Formal Quiz answer-key distribution A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Assessment semantics reviewed. Batch 08 Topic 15 first quiz option order was normalized to A/B/C/D without changing its correct answer.
 - Current audit: `docs/PYTHON_ADVANCE_STATIC_AUDIT.md`. Remaining non-runtime work: final editorial pass across all topics and static syntax/import verification. Runtime execution is not claimed; do not make optional runtime QA an automatic main-merge blocker absent a real compatibility failure or explicit release requirement.
 - Scope remains Python curriculum and documentation only. No app, editor/runtime product, DB/Supabase, Auth/MPIN, CI/CD configuration, or deployment changes.
+
+## 2026-12-27 — Curriculum runtime IDs and Admin visibility reconciliation
+
+- Owner explicitly requested direct Supabase creation of the MIT App Inventor Advance module ID and completion/visibility of the curricula being worked on.
+- Supabase generated module IDs: MIT App Inventor Advance **38**, Python Intermediate **39**, Python Advance **40**. All three module rows are inactive and currently have zero topic rows; do not describe them as runtime-complete or student-ready.
+- Live database state: Python Beginner module 33 has 16 published topics; MIT App Inventor Beginner module 36 has 16 draft topics and is inactive; MIT App Inventor Intermediate module 37 has 16 published topics and is active. This live state supersedes older documentation snapshots that disagree about module 37.
+- Updated `src/app/admin/lessons/page.tsx` on `preview` to include module titles matching `Python%` in Admin → Materi & Proyek. The existing `MIT App Inventor%` filter already includes module 38 after its row was created.
+- No student enrollment, assignment, schedule, topic release, student progress, MPIN/Auth, CI/CD, Vercel setting, deployment, or merge was changed by this task.
+- Remaining: import topic/content/assessment runtime records for module IDs 38–40 from canonical docs, verify module 36/37 assessment payloads and readiness, run exact-SHA CI/Playwright, and obtain separate release approval before student publication/access.
+
