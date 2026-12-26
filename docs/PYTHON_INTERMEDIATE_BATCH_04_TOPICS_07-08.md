@@ -196,10 +196,10 @@ Tambahkan parameter default biaya_diskon=0. Kurangi diskon dari total dan pastik
 ## Formal Quiz — 5 soal
 
 **1. Apa yang terjadi jika parameter default tidak diberi argumen saat fungsi dipanggil?**
-- C. Nilai default digunakan
-- D. Python selalu memberi TypeError
 - A. Fungsi tidak dijalankan
 - B. Parameter dihapus
+- C. Nilai default digunakan
+- D. Python selalu memberi TypeError
 **Kunci C.** Nilai default dipakai ketika argumen untuk parameter tersebut tidak diberikan.
 
 **2. Apa hasil dari kode berikut?**
@@ -209,31 +209,31 @@ def luas(panjang, lebar=4):
 
 print(luas(5))
 ```
-- C. 9
-- D. 20
 - A. 5
 - B. 4
+- C. 9
+- D. 20
 **Kunci D.** Argumen lebar tidak diberikan sehingga nilai default 4 digunakan; 5 dikali 4 menghasilkan 20.
 
 **3. Apa perbedaan utama print() dan return dalam fungsi?**
-- C. Keduanya selalu mengembalikan angka
-- D. print() membuat parameter baru
 - A. return mengirim nilai kembali, sedangkan print() menampilkan
 - B. return hanya dapat digunakan di luar fungsi
+- C. Keduanya selalu mengembalikan angka
+- D. print() membuat parameter baru
 **Kunci A.** print() menampilkan informasi; return memberikan nilai kepada pemanggil.
 
 **4. Bagaimana cara mengirim argumen dengan menyebut nama parameternya?**
-- C. Menggunakan indeks list
-- D. Menggunakan kurung kurawal
 - A. Menggunakan nama file
 - B. Menggunakan keyword argument
+- C. Menggunakan indeks list
+- D. Menggunakan kurung kurawal
 **Kunci B.** Keyword argument menyebut nama parameter saat nilai dikirim.
 
 **5. Di mana variabel lokal dibuat?**
-- C. Di dalam fungsi tempat variabel tersebut ditetapkan
-- D. Hanya di dalam dictionary
 - A. Selalu di awal program
 - B. Hanya di dalam perulangan
+- C. Di dalam fungsi tempat variabel tersebut ditetapkan
+- D. Hanya di dalam dictionary
 **Kunci C.** Variabel lokal dibuat di dalam fungsi dan digunakan pada ruang lingkup fungsi tersebut.
 
 ---
@@ -466,10 +466,10 @@ Buat modul ketiga agenda_format.py yang berisi fungsi untuk membuat judul agenda
 ## Formal Quiz — 5 soal
 
 **1. Apa yang disebut modul Python?**
-- C: Hanya sebuah variabel angka
-- D: File Python yang berisi kode dan dapat digunakan dari file lain
 - A: Perintah untuk menghapus folder
 - B: Jenis perulangan khusus
+- C: Hanya sebuah variabel angka
+- D: File Python yang berisi kode dan dapat digunakan dari file lain
 **Kunci: D.** Modul adalah file yang dapat diimpor untuk menggunakan kode di dalamnya.
 
 **2. Apa hasil dari kode berikut?**
@@ -477,31 +477,31 @@ Buat modul ketiga agenda_format.py yang berisi fungsi untuk membuat judul agenda
 from math import ceil
 print(ceil(2.1))
 ```
-- C: 2.1
-- D: 2
 - A: 3
 - B: 1
+- C: 2.1
+- D: 2
 **Kunci: A.** ceil() membulatkan ke bilangan bulat ke atas, sehingga 2.1 menjadi 3.
 
 **3. Mengapa nama file proyek sebaiknya tidak memakai nama seperti random.py?**
-- C: Karena semua file harus bernama main.py
-- D: Karena Python tidak dapat membaca huruf acak
 - A: Karena file tersebut otomatis menjadi folder
 - B: Karena nama tersebut dapat bertabrakan dengan modul standard library
+- C: Karena semua file harus bernama main.py
+- D: Karena Python tidak dapat membaca huruf acak
 **Kunci: B.** Nama file yang sama dapat membuat Python mengimpor file proyek, bukan modul standard library yang dimaksud.
 
 **4. Kapan blok if __name__ == "__main__": dijalankan?**
-- C: Ketika file dijalankan langsung sebagai program utama
-- D: Hanya ketika file dihapus
 - A: Saat komputer dinyalakan
 - B: Setiap kali file diimpor
+- C: Ketika file dijalankan langsung sebagai program utama
+- D: Hanya ketika file dihapus
 **Kunci: C.** Saat file dijalankan langsung, __name__ bernilai __main__.
 
 **5. Apa yang perlu diperiksa ketika Python memberi ModuleNotFoundError untuk modul buatan sendiri?**
-- C: Warna layar terminal
-- D: Nama file, lokasi file, dan folder tempat program dijalankan
 - A: Jumlah komentar dalam file
 - B: Nama variabel angka
+- C: Warna layar terminal
+- D: Nama file, lokasi file, dan folder tempat program dijalankan
 **Kunci: D. Python harus dapat menemukan file modul pada lokasi pencarian yang sesuai.
 
 ---
