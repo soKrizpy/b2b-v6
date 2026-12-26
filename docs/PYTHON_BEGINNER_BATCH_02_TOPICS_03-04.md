@@ -19,7 +19,7 @@ Buat **Kartu Profil Petualang**. Program menyimpan nama panggilan rekaan, nama h
 Variabel adalah nama untuk menyimpan sebuah nilai. Bayangkan kotak berlabel: label membantu kita menemukan isi kotak. Di Python, kita dapat memberi nilai pada variabel dan menggunakannya kembali. Nilai variabel juga dapat diperbarui.
 
 ### 3. Kenali Sintaks
-Tanda sama dengan pada assignment berarti “simpan nilai di sebelah kanan ke nama di sebelah kiri”.
+Tanda sama dengan (`=`) digunakan untuk menyimpan nilai di sebelah kanan ke variabel di sebelah kiri. Cara menyimpan nilai ini disebut assignment.
 
 ~~~python
 nama = "Bintang"
@@ -95,7 +95,7 @@ Awal: 3
 Sekarang: 6
 ~~~
 
-Assignment kedua mengganti nilai yang tersimpan pada variabel yang sama.
+Perintah penyimpanan kedua mengganti nilai yang tersimpan pada variabel yang sama.
 
 ### 9. Rangkai Program Lengkap
 ~~~python
@@ -249,11 +249,11 @@ Input adalah data yang diberikan kepada program. Output adalah hasil yang ditamp
 
 ### 3. Kenali Sintaks
 ~~~python
-nama = input("Siapa nama panggilanmu? ")
+nama = input("Nama panggilan rekaan: ")
 print("Halo,", nama)
 ~~~
 
-Jika jawaban yang diketik adalah Awan, output:
+Jika jawaban rekaan yang diketik adalah Awan, output:
 ~~~text
 Siapa nama panggilanmu? Awan
 Halo, Awan
