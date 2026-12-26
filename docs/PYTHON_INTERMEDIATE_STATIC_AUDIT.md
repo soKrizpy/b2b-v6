@@ -272,3 +272,17 @@ Karena itu, jumlah fenced block berlabel `text` tidak boleh langsung dianggap se
 - Contoh `unittest` menyederhanakan detail durasi; materi sudah menyatakan bahwa jumlah test dan durasi dapat berbeda. Status akhir `OK` adalah indikator utama.
 
 **Status gate:** setelah review Batch 01–03, rekonsiliasi manual sumber-ke-output untuk seluruh delapan batch telah dituntaskan. Pemeriksaan mencakup output literal, transkrip interaktif, dan isi file yang dicontohkan; pseudocode, perintah terminal, serta ringkasan test runner diklasifikasikan terpisah agar tidak salah dihitung sebagai output program. Satu ketidaksesuaian transkrip capstone Batch 08 telah diperbaiki. Belum ada automated character-by-character diff dan tidak dicantumkan angka total output yang cocok karena blok teks memiliki beberapa fungsi berbeda. Intermediate tetap DRAFT sampai gate kompatibilitas Python 3.12 ditutup.
+
+
+## Verifikasi statis kompatibilitas Python 3.12 — 2026-12-26
+
+Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenced Python blocks dipindai untuk fitur sintaks dan API yang diketahui baru tersedia pada Python 3.13. Pemeriksaan mencakup antara lain:
+- sintaks default parameter tipe pada generic function/class (PEP 696);
+- `copy.replace()`, `compression.zstd`, `dbm.sqlite3`, dan `PythonFinalizationError`;
+- `warnings.deprecated`, API typing baru `ReadOnly`/`TypeIs`/`NoDefault`, `math.fma()`, `asyncio.Queue.shutdown()`, `os.reload_environ()`, serta `pathlib.Path.info`.
+
+**Hasil:** tidak ditemukan penggunaan fitur-fitur tersebut pada 128 blok. Import yang terdeteksi adalah modul standard library yang tersedia sebelum atau pada Python 3.12 (`csv`, `json`, `math`, `pathlib`, `random`, `unittest`) serta modul lokal yang dibuat dalam proyek latihan (`agenda_tools`, `kalkulasi`, `perpustakaan`, `salam_tools`).
+
+**Batas pemeriksaan:** ini adalah pemindaian statis berbasis pola untuk fitur 3.13 yang dikenal, bukan bukti runtime Python 3.12 dan bukan audit menyeluruh seluruh API standard library. Pemeriksaan grammar Python 3.12 dan eksekusi interpreter 3.12 belum dapat dilakukan pada environment ini. Python 3.12 tidak terpasang; `uv python install 3.12 --offline` gagal karena paket interpreter tidak tersedia dalam cache dan jaringan dinonaktifkan. Docker juga tidak tersedia.
+
+**Kesimpulan gate:** tidak ada indikasi statis yang ditemukan bahwa materi sengaja bergantung pada fitur Python 3.13, tetapi kompatibilitas Python 3.12 belum terbukti. Status Intermediate tetap **DRAFT** sampai seluruh kode diuji dengan interpreter Python 3.12 pada environment yang menyediakannya.
