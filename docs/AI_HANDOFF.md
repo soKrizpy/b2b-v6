@@ -873,3 +873,12 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 
 - Rechecked all 16 recipes against current official MIT App Inventor component references. Corrected component instance names and explicit method/event usage for Clock.SystemTime, TinyDB GetValue/StoreValue/ClearTag, CloudDB CloudConnected/AppendValueToList/UpdateDone/CloudDBError, File ReadFrom/GotText/SaveFile/AfterFileSaved, BluetoothClient BytesAvailableToReceive/ReceiveText, and Screen PermissionDenied.
 - CloudDB sync now explicitly retains the local queue on errors and removes an entry only after the matching update completes. File recipes distinguish packaged assets (
+
+## MIT App Inventor Advance — deep implementation pass (2026-12-26)
+
+- Topic 5: removed the false assumption that a local request counter can be correlated with Web.GotText. Use unique active request URLs and compare the returned `url` before updating a panel.
+- Topic 7: CloudDB remains online-only; TinyDB is the offline queue. Deduplicate log reads by `changeId` to tolerate retry after app termination before UpdateDone.
+- Topic 9: project now uses Camera/ImagePicker for photos and FilePicker for PDF attachments. FilePicker Selection may be a content URI; it is not a normal filesystem path. ImagePicker keeps only the latest 10 selected images, so do not treat it as permanent media storage.
+- Topic 13: focus renamed to timers/performance. Set TimerEnabled false initially and TimerAlwaysFires false; do not teach Screen OnPause/OnResume blocks as standard events.
+- Runtime test matrix ADV-RT-07/09/13 expanded to cover retry deduplication, FilePicker URI/ImagePicker retention, and background timer behavior. All cases remain **Belum diuji**.
+- Documentation-only work on `preview`; no runtime integration, database, activation, publication, enrollment, assignment, main merge, or Production deployment.
