@@ -178,11 +178,11 @@ Pemeriksaan selesai.
 ```text
 === Pemeriksa Data Pendaftaran ===
 Usia (10-18): dua belas
-Data belum dapat diterima: invalid literal for int() with base 10: 'dua belas'
+Data belum dapat diterima: Masukkan bilangan bulat.
 Pemeriksaan selesai.
 ```
 
-Catatan: versi berikutnya dapat memperhalus pesan konversi agar tidak menampilkan detail teknis Python kepada pengguna.
+Pesan dibuat singkat agar pengguna tahu cara memperbaiki input tanpa harus memahami traceback Python.
 
 ### 10. Uji Program
 Uji fungsi dengan data berikut:
@@ -258,7 +258,7 @@ else:
     print("\nData diterima.")
     print("Usia:", usia)
     print("Jumlah sesi:", sesi)
-    print("Total jam kegiatan:", sesi * 1)
+    print("Jumlah sesi terdaftar:", sesi)
 finally:
     print("Terima kasih telah menggunakan pemeriksa.")
 ```
