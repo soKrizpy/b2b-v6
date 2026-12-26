@@ -1148,3 +1148,13 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - **Satu gate utama yang masih BLOCKED:** verifikasi langsung Python 3.12, karena interpreter tersebut tidak tersedia. Python 3.13.5 adalah satu-satunya runtime yang tersedia; jangan klaim kompatibilitas Python 3.12.
 - Status tetap **DRAFT, belum FINAL**. Jangan mulai Python Advance sampai gate Python 3.12 ditutup atau pemilik menyetujui perubahan baseline secara eksplisit.
 - Scope hanya kurikulum, materi, dan dokumentasi pada `preview`. Tidak ada perubahan editor/runtime produk, aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment/student release, CI/CD, deployment, atau merge.
+
+
+## Python Intermediate — status audit terbaru (2026-12-26)
+
+- Rekonsiliasi manual sumber-ke-output untuk seluruh delapan batch (Topik 01–16) telah selesai. Output terminal, sesi interaktif, dan isi file hasil program diperiksa terhadap kode; pseudocode, perintah terminal, dan ringkasan test runner dipisahkan dari output program.
+- Ditemukan satu ketidaksesuaian transkrip pada capstone Topik 16: menu tidak ditampilkan ulang pada setiap iterasi dan jarak baris belum mencerminkan kode. Transkrip telah diperbaiki pada `docs/PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md` (commit `6388c01fd7237b0b588cd1629e3c9163a996a8b4`).
+- Tidak dilakukan automated character-by-character diff dan tidak dicantumkan angka total output yang cocok karena blok teks mencakup beberapa kategori berbeda. Jangan mengklaim semua kombinasi input atau semua jalur runtime telah diuji.
+- Runtime terverifikasi: Python 3.13.5; 128/128 blok Python telah dieksekusi tanpa exception dan skenario terpilih pada 16 proyek utama lulus.
+- Python 3.12 belum tersedia untuk uji langsung. Pemeriksaan interpreter terpasang melalui uv hanya menemukan Python 3.13.5; Docker juga tidak tersedia pada environment ini. Tidak menggunakan CI/CD untuk menutup keterbatasan tersebut.
+- **Status modul tetap DRAFT, belum FINAL.** Gate tersisa: verifikasi kompatibilitas Python 3.12 pada environment yang menyediakan interpreter tersebut. Python Advance belum dimulai.
