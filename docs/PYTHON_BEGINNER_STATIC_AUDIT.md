@@ -2,7 +2,7 @@
 
 **Tanggal:** 2026-12-26  
 **Branch:** `preview`  
-**Status:** Authoring lengkap; audit struktural PASS; audit editorial/teknis statis awal PASS dengan catatan; runtime kode BELUM DIUJI.
+**Status:** Authoring lengkap; audit struktural PASS; audit editorial/teknis statis awal PASS dengan catatan; runtime QA PARTIAL PASS (Python 3.13.5), belum menyeluruh.
 
 ## 1. Ruang lingkup
 
