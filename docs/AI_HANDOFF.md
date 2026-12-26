@@ -1186,8 +1186,8 @@ Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenc
 ## Python Advance — authoring dimulai (2026-12-26)
 
 - Blueprint SMA: `docs/PYTHON_ADVANCE_16_TOPIC_BLUEPRINT.md` (16 topik).
-- Batch 01 Topik 01–02: `docs/PYTHON_ADVANCE_BATCH_01_TOPICS_01-02.md`.
-- Progress saat checkpoint ini: 2/16 topik, 24/192 learning nodes, 10/80 Formal Quiz. Final Boss belum ditulis.
+- Batch 01 Topik 01–02: `docs/PYTHON_ADVANCE_BATCH_01_TOPICS_01-02.md`; Batch 02 Topik 03–04: `docs/PYTHON_ADVANCE_BATCH_02_TOPICS_03-04.md`.
+- Progress saat checkpoint ini: 4/16 topik, 48/192 learning nodes, 20/80 Formal Quiz. Final Boss belum ditulis.
 - Tracker QA: `docs/PYTHON_ADVANCE_STATIC_AUDIT.md`. Jangan menyatakan Advance selesai/FINAL sebelum semua batch, asesmen, Final Boss, dan audit selesai.
 - Python harus tetap teks biasa, copyable; pisahkan code dan output. Baseline Python 3.12+, standard library only.
 - Cakupan tetap kurikulum/dokumentasi. Tidak ada module/topic IDs, runtime records, editor/runtime aplikasi, database, Auth/MPIN, aktivasi/publikasi, CI/CD, deployment, atau merge.
