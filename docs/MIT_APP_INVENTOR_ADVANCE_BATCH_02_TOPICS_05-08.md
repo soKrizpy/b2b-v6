@@ -371,7 +371,7 @@
    D. mematikan TinyDB.  
    **Kunci: C.** Pembahasan: Antrean lokal menjaga perubahan ketika koneksi belum tersedia.
 2. Mengapa setiap perubahan perlu changeId unik?  
-   A. Untuk membedakan entri dan mencegah pengiriman ganda dianggap perubahan baru.  
+   A. Menandai perubahan secara unik.  
    B. Untuk memperindah UI.  
    C. Agar tidak ada konflik sama sekali.
    D. Agar koneksi Bluetooth aktif.  
@@ -415,7 +415,7 @@
   {
     "question": "Mengapa setiap perubahan perlu changeId unik?",
     "options": [
-      "Untuk membedakan entri dan mencegah pengiriman ganda dianggap perubahan baru.",
+      "Menandai perubahan secara unik.",
       "Untuk memperindah UI.",
       "Agar tidak ada konflik sama sekali.",
       "Agar koneksi Bluetooth aktif."
