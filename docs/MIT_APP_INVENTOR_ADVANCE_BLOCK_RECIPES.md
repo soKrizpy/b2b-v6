@@ -13,7 +13,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Catatan: ScreenDetail tidak memanggil prosedur Screen1. Data dikirim lewat StartValue dan penyimpanan yang memang dibagi antar-Screen.
 
 ## 2. State machine — Alur Peminjaman Alat
-**Komponen:** Label_Status, Button_Pinjam, Button_Kembalikan, Button_Selesaikan, Label_Pesan, TinyDB1.
+**Komponen:** Label_Status, Button_Pinjam, Button_Kembalikan, Button_Selesaikan, Label_Pesan, TinyDB1, Notifier1.
 
 - Inisialisasi global status dari TinyDB atau nilai awal “Tersedia”; panggil `PerbaruiTampilan`.
 - Buat prosedur `ProsesAksi(aksi)`. Susun if/else:
@@ -26,22 +26,22 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - PerbaruiTampilan: set Label_Status → atur Button.Enabled sesuai status. Status “Tersedia” hanya mengaktifkan Pinjam; “Dipinjam” hanya Kembalikan; “MenungguPemeriksaan” hanya Selesaikan.
 
 ## 3. Model data — Pengelola Proyek Tim
-**Komponen:** TextBox_Judul, TextBox_PIC, Spinner_Prioritas, DatePicker_Tenggat, ListView_Tugas, TinyDB1.
+**Komponen:** TextBox_Judul, TextBox_PIC, Spinner_Prioritas, DatePicker_Tenggat, ListView_Tugas, TinyDB1, Clock1, Notifier1.
 
 - Screen.Initialize: baca list tugas dari TinyDB atau create empty list; panggil RenderTugas.
 - Button_Simpan.Click: bentuk Dictionary dengan key id, judul, penanggungJawab, prioritas, tenggat, status.
-- ID latihan: gabungkan teks “T-” dengan Clock.SystemTime(); sebelum simpan, periksa seluruh list apakah ID sudah ada.
+- ID latihan: gabungkan teks “T-” dengan Clock1.SystemTime(); sebelum simpan, periksa seluruh list apakah ID sudah ada.
 - Prosedur `ValidasiTugas(record)`: periksa judul tidak kosong, PIC tidak kosong, prioritas termasuk pilihan Spinner, tenggat sudah dipilih, dan ID belum ada. Simpan hasil validasi pada global boolean serta alasan yang spesifik.
-- Jika valid: add item record ke list → TinyDB.StoreValue("tugas", list) → RenderTugas. Jika tidak: Notifier.ShowAlert dengan alasan; jangan simpan.
+- Jika valid: add item record ke list → TinyDB1.StoreValue("tugas", list) → RenderTugas. Jika tidak: Notifier1.ShowAlert dengan alasan; jangan simpan.
 - Perubahan status tugas juga harus lewat prosedur yang memeriksa invariant sebelum StoreValue.
 
 ## 4. Migrasi lokal — Portofolio Offline
 **Komponen:** TinyDB1, ListView_Karya, Label_Versi.
 
-- Screen.Initialize: set global versi ke TinyDB.GetValue("schemaVersion", 1).
+- Screen.Initialize: set global versi ke TinyDB1.GetValue("schemaVersion", 1).
 - Jika versi = 1: baca tag `portofolioV1`; buat global hasilV2 sebagai empty list; for each record lama → buat Dictionary baru (judul, catatan, kategori default “Belum dikategorikan”, tanggal default empty text) → add ke hasilV2.
 - Verifikasi: jumlah record lama = jumlah record baru dan semua record baru memiliki field wajib. Jika gagal, tampilkan pesan dan jangan mengubah tag sumber/versi.
-- Jika lolos: TinyDB.StoreValue("portofolioV2", hasilV2) → baca ulang tag baru → verifikasi jumlah dan field → baru StoreValue("schemaVersion", 2).
+- Jika lolos: TinyDB1.StoreValue("portofolioV2", hasilV2) → baca ulang tag baru → verifikasi jumlah dan field → baru StoreValue("schemaVersion", 2).
 - Jika versi = 2, muat data V2. Jika versi lebih tinggi/tidak dikenal, hentikan migrasi dan tampilkan pesan aman.
 - Jangan memakai TinyDB.ClearAll; tag V1 dipertahankan sampai pemulihan tidak lagi diperlukan.
 
@@ -68,8 +68,8 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 **Komponen:** TinyDB1, CloudDB1, Button_SimpanLokal, Button_Sinkronkan, ListView_Konflik.
 
 - Saat menyimpan lokal: bentuk Dictionary changeId, recordId, revision, deviceAlias, textValue, createdAtDemo → tambahkan ke antrean TinyDB.
-- Button_Sinkronkan.Click: periksa CloudDB1.CloudConnected. Jika false, pertahankan antrean dan tampilkan status offline.
-- Jika online: kirim satu entri antrean melalui `CloudDB1.AppendValueToList("advance_training_log", entry)`. Tunggu UpdateDone; hanya tandai terkirim setelah operasi berhasil.
+- Button_Sinkronkan.Click: periksa CloudDB1.CloudConnected(). Jika false, pertahankan antrean dan tampilkan status offline.
+- Jika online: kirim satu entri antrean melalui `CloudDB1.AppendValueToList("advance_training_log", entry)`. Tangani CloudDB1.UpdateDone(tag, operation); hanya tandai terkirim setelah operasi berhasil. Pada CloudDB1.CloudDBError(message), pertahankan antrean dan tampilkan opsi coba lagi.
 - Minta log bersama menggunakan CloudDB1.GetValue("advance_training_log", create empty list); tangani GotValue(tag,value).
 - Kelompokkan log berdasarkan recordId. Jika ada dua perubahan berbeda pada revisi yang sama, tampilkan keduanya sebagai konflik; jangan memilih pemenang diam-diam. Pengguna memilih versi atau membuat revisi baru.
 - CloudDB1.DataChanged(tag,value) memicu refresh log. Gunakan namespace latihan, alias perangkat fiktif, dan data tanpa informasi pribadi.
@@ -114,7 +114,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - ListPicker_Perangkat.AfterPicking: gunakan `split at first " "` pada Selection; ambil bagian alamat sebelum spasi; panggil Connect(address). Periksa nilai balik dan IsConnected.
 - Tangani izin Bluetooth connect/scan melalui permission flow Android yang berlaku; jika ditolak, tampilkan status dan jangan lanjut.
 - Button_ON/OFF.Click: jika IsConnected, panggil SendText("ON\n") atau SendText("OFF\n"); jika tidak, tampilkan “Hubungkan perangkat dulu”.
-- Atur DelimiterByte ke 10 jika protokol perangkat menggunakan newline. Clock.Timer: jika IsConnected dan BytesAvailableToReceive > 0, panggil ReceiveText(-1) lalu tampilkan balasan.
+- Atur DelimiterByte ke 10 jika protokol perangkat menggunakan newline. Clock1.Timer: jika BluetoothClient1.IsConnected dan BluetoothClient1.BytesAvailableToReceive() > 0, panggil BluetoothClient1.ReceiveText(-1) lalu tampilkan balasan.
 - Button_Putus.Click: Disconnect dan nonaktifkan tombol kirim.
 - Hanya gunakan perangkat Bluetooth Classic SPP yang disediakan; BLE tidak didukung oleh BluetoothClient bawaan.
 
@@ -142,14 +142,14 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 
 - Buat Dictionary kamusID dan kamusEN dengan key yang sama untuk semua teks UI.
 - Prosedur AturBahasa(kode): untuk setiap key yang dipakai, ambil teks dari Dictionary bahasa terpilih lalu set Text komponen terkait.
-- Screen.Initialize: baca bahasa pilihan dari TinyDB (default id) → AturBahasa.
-- Button_Bahasa.Click: ubah kode bahasa → simpan preferensi → AturBahasa.
+- Screen.Initialize: baca bahasa pilihan dari TinyDB1.GetValue("bahasa", "id") → AturBahasa.
+- Button_Bahasa.Click: ubah kode bahasa → TinyDB1.StoreValue("bahasa", kode bahasa) → AturBahasa.
 - Set status dengan teks/label, bukan warna saja. Uji teks panjang, ukuran font, dan layar kecil.
 
 ## 15. Pengujian dan rilis — Paket Uji
 **Komponen:** halaman diagnostik, TinyDB tag khusus data uji, dokumen test matrix.
 
-- Buat prosedur ResetDataUji yang memanggil TinyDB.ClearTag hanya untuk tag latihan yang sudah ditentukan; minta konfirmasi sebelum reset.
+- Buat prosedur ResetDataUji yang memanggil TinyDB1.ClearTag hanya untuk tag latihan yang sudah ditentukan; minta konfirmasi sebelum reset.
 - Halaman diagnostik menampilkan versi aplikasi/identitas build yang ditetapkan pada Project Properties, status komponen, dan hasil test terakhir.
 - Setiap test case memiliki ID, prasyarat, langkah, hasil harapan, hasil aktual, status, perangkat, dan versi Android.
 - Uji Companion dan APK secara terpisah; catat defect dengan langkah reproduksi dan hasil harapan/aktual.
