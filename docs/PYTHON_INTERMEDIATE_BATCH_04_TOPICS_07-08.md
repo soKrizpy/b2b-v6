@@ -184,11 +184,9 @@ Tambahkan parameter default biaya_diskon=0. Kurangi diskon dari total dan pastik
 
 ## Cek Pemahaman
 **Pertanyaan:** Apa kegunaan return pada sebuah fungsi?
-- **A:** Menghentikan seluruh program secara paksa
-- **B:** Mengubah nama semua parameter
-- **C:** Mengirim nilai hasil fungsi kembali kepada pemanggil
-- **D:** Menampilkan teks langsung ke layar tanpa print()
-**Kunci: C.** **Feedback benar:** Tepat! Nilai return dapat disimpan atau dipakai dalam perhitungan lain. **Feedback salah:** print() menampilkan informasi; return mengirim nilai hasil fungsi.
+- **A:** Mengirim nilai hasil fungsi kembali kepada pemanggil
+- **B:** Menampilkan teks langsung ke layar
+**Kunci: A.** **Feedback benar:** Tepat! Nilai return dapat disimpan atau dipakai dalam perhitungan lain. **Feedback salah:** print() menampilkan informasi; return mengirim nilai hasil fungsi.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -198,11 +196,11 @@ Tambahkan parameter default biaya_diskon=0. Kurangi diskon dari total dan pastik
 ## Formal Quiz — 5 soal
 
 **1. Apa yang terjadi jika parameter default tidak diberi argumen saat fungsi dipanggil?**
-- A. Python selalu memberi TypeError
-- B. Fungsi tidak dijalankan
-- C. Parameter dihapus
-- D. Nilai default digunakan
-**Kunci D.** Nilai default dipakai ketika argumen untuk parameter tersebut tidak diberikan.
+- A. Nilai default digunakan
+- B. Python selalu memberi TypeError
+- C. Fungsi tidak dijalankan
+- D. Parameter dihapus
+**Kunci A.** Nilai default dipakai ketika argumen untuk parameter tersebut tidak diberikan.
 
 **2. Apa hasil dari kode berikut?**
 ```python
@@ -211,32 +209,32 @@ def luas(panjang, lebar=4):
 
 print(luas(5))
 ```
-- A. 20
-- B. 9
-- C. 5
+- A. 9
+- B. 5
+- C. 20
 - D. 4
-**Kunci A.** Argumen lebar tidak diberikan sehingga nilai default 4 digunakan; 5 dikali 4 menghasilkan 20.
+**Kunci C.** Argumen lebar tidak diberikan sehingga nilai default 4 digunakan; 5 dikali 4 menghasilkan 20.
 
 **3. Apa perbedaan utama print() dan return dalam fungsi?**
-- A. return mengirim nilai kembali, sedangkan print() menampilkan
-- B. Keduanya selalu mengembalikan angka
-- C. print() membuat parameter baru
-- D. return hanya dapat digunakan di luar fungsi
-**Kunci A.** print() menampilkan informasi; return memberikan nilai kepada pemanggil.
+- A. Keduanya selalu mengembalikan angka
+- B. print() membuat parameter baru
+- C. return hanya dapat digunakan di luar fungsi
+- D. return mengirim nilai kembali, sedangkan print() menampilkan
+**Kunci D.** print() menampilkan informasi; return memberikan nilai kepada pemanggil.
 
 **4. Bagaimana cara mengirim argumen dengan menyebut nama parameternya?**
 - A. Menggunakan indeks list
-- B. Menggunakan keyword argument
-- C. Menggunakan kurung kurawal
-- D. Menggunakan nama file
-**Kunci B.** Keyword argument menyebut nama parameter saat nilai dikirim.
+- B. Menggunakan kurung kurawal
+- C. Menggunakan nama file
+- D. Menggunakan keyword argument
+**Kunci D.** Keyword argument menyebut nama parameter saat nilai dikirim.
 
 **5. Di mana variabel lokal dibuat?**
-- A. Hanya di dalam dictionary
-- B. Selalu di awal program
-- C. Di dalam fungsi tempat variabel tersebut ditetapkan
+- A. Di dalam fungsi tempat variabel tersebut ditetapkan
+- B. Hanya di dalam dictionary
+- C. Selalu di awal program
 - D. Hanya di dalam perulangan
-**Kunci C.** Variabel lokal dibuat di dalam fungsi dan digunakan pada ruang lingkup fungsi tersebut.
+**Kunci A.** Variabel lokal dibuat di dalam fungsi dan digunakan pada ruang lingkup fungsi tersebut.
 
 ---
 
@@ -457,10 +455,8 @@ Buat modul ketiga agenda_format.py yang berisi fungsi untuk membuat judul agenda
 ## Cek Pemahaman
 **Pertanyaan:** Apa manfaat utama memisahkan fungsi ke dalam modul sendiri?
 - **A:** Membuat semua kode berjalan lebih lambat
-- **B:** Menghilangkan kebutuhan nama fungsi
-- **C:** Mengubah Python menjadi bahasa visual
-- **D:** Membuat kode lebih terorganisasi dan dapat digunakan ulang
-**Kunci: D.** **Feedback benar:** Tepat! Modul membantu memisahkan tanggung jawab dan memakai kembali fungsi. **Feedback salah:** Modul bukan pengubah bahasa atau penghapus fungsi; modul membantu mengatur kode.
+- **B:** Membuat kode lebih terorganisasi dan dapat digunakan ulang
+**Kunci: B.** **Feedback benar:** Tepat! Modul membantu memisahkan tanggung jawab dan memakai kembali fungsi. **Feedback salah:** Modul bukan pengubah bahasa atau penghapus fungsi; modul membantu mengatur kode.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -470,11 +466,11 @@ Buat modul ketiga agenda_format.py yang berisi fungsi untuk membuat judul agenda
 ## Formal Quiz — 5 soal
 
 **1. Apa yang disebut modul Python?**
-- A: File Python yang berisi kode dan dapat digunakan dari file lain
-- B: Hanya sebuah variabel angka
+- A: Hanya sebuah variabel angka
+- B: File Python yang berisi kode dan dapat digunakan dari file lain
 - C: Perintah untuk menghapus folder
 - D: Jenis perulangan khusus
-**Kunci: A.** Modul adalah file yang dapat diimpor untuk menggunakan kode di dalamnya.
+**Kunci: B.** Modul adalah file yang dapat diimpor untuk menggunakan kode di dalamnya.
 
 **2. Apa hasil dari kode berikut?**
 ```python
@@ -482,31 +478,31 @@ from math import ceil
 print(ceil(2.1))
 ```
 - A: 2.1
-- B: 2
-- C: 3
+- B: 3
+- C: 2
 - D: 1
-**Kunci: C.** ceil() membulatkan ke bilangan bulat ke atas, sehingga 2.1 menjadi 3.
+**Kunci: B.** ceil() membulatkan ke bilangan bulat ke atas, sehingga 2.1 menjadi 3.
 
 **3. Mengapa nama file proyek sebaiknya tidak memakai nama seperti random.py?**
 - A: Karena semua file harus bernama main.py
-- B: Karena nama tersebut dapat bertabrakan dengan modul standard library
-- C: Karena Python tidak dapat membaca huruf acak
-- D: Karena file tersebut otomatis menjadi folder
-**Kunci: B.** Nama file yang sama dapat membuat Python mengimpor file proyek, bukan modul standard library yang dimaksud.
+- B: Karena Python tidak dapat membaca huruf acak
+- C: Karena file tersebut otomatis menjadi folder
+- D: Karena nama tersebut dapat bertabrakan dengan modul standard library
+**Kunci: D.** Nama file yang sama dapat membuat Python mengimpor file proyek, bukan modul standard library yang dimaksud.
 
 **4. Kapan blok if __name__ == "__main__": dijalankan?**
 - A: Setiap kali file diimpor
 - B: Hanya ketika file dihapus
-- C: Ketika file dijalankan langsung sebagai program utama
-- D: Saat komputer dinyalakan
-**Kunci: C.** Saat file dijalankan langsung, __name__ bernilai __main__.
+- C: Saat komputer dinyalakan
+- D: Ketika file dijalankan langsung sebagai program utama
+**Kunci: D.** Saat file dijalankan langsung, __name__ bernilai __main__.
 
 **5. Apa yang perlu diperiksa ketika Python memberi ModuleNotFoundError untuk modul buatan sendiri?**
 - A: Warna layar terminal
-- B: Jumlah komentar dalam file
-- C: Nama variabel angka
-- D: Nama file, lokasi file, dan folder tempat program dijalankan
-**Kunci: D.** Python harus dapat menemukan file modul pada lokasi pencarian yang sesuai.
+- B: Nama file, lokasi file, dan folder tempat program dijalankan
+- C: Jumlah komentar dalam file
+- D: Nama variabel angka
+**Kunci: B. Python harus dapat menemukan file modul pada lokasi pencarian yang sesuai.
 
 ---
 
