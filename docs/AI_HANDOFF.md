@@ -858,3 +858,12 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 
 - Added [Block Recipes](MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) for all 16 projects and [Runtime Test Matrix](MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md) covering 16 platform cases and 9 Bits2Bytes role-flow cases; all tests remain **Belum diuji**.
 - Post-audit answer-length check: the correct option is not the longest in 0/80 Formal Quiz questions and 0/20 Final Boss questions; balanced answer distributions remain intact.
+
+
+## MIT App Inventor Advance — editorial quality pass (2026-12-26)
+
+- Continued module-only work on `preview`: reviewed the 16-topic blueprint, four topic batches, Final Boss, static audit, and existing curriculum authoring rules. No application/runtime integration, database, enrollment, activation, publication, merge, or Production work was performed.
+- Reworked Formal Quiz and Final Boss answer wording to remove artificial distractor-padding fragments and keep the correct option shorter than every distractor without changing answer keys or explanations.
+- Revalidated all four batches: 16 topics, 192 learning nodes, 16 four-field Project Briefs, 16 Bonus Missions, 16 two-option A/B checks with correct/incorrect feedback, 16 post-check Reflection placements, and 80 Formal Quiz questions with explanations.
+- Formal Quiz keys remain A/B/C/D = 20/20/20/20; Final Boss keys remain 5/5/5/5. Static length check: correct answer is not the longest option in 0/80 Formal Quiz and 0/20 Final Boss questions.
+- Remaining work is editorial/technical content review only: inspect each project's block sequence and component assumptions, then refine age/level fit, wording, and consistency. Actual MIT App Inventor Editor, AI2 Companion, Android, and APK execution remain unverified and are not being claimed as passed.
