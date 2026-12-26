@@ -626,7 +626,7 @@ if __name__ == "__main__":
 Jalankan `python main.py` dari folder proyek. File `katalog.json` akan dibuat di folder tersebut saat pengguna menyimpan katalog.
 Contoh sesi:
 ```text
- 
+
 1. Lihat katalog
 2. Tambah buku
 3. Pinjam buku
