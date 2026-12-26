@@ -1,0 +1,110 @@
+# Python Intermediate — Audit Struktural dan Asesmen
+
+**Status:** Audit struktural dan rotasi kunci lulus; audit editorial/teknis/runtime menyeluruh masih terbuka.  
+**Tanggal pemeriksaan:** 2026-12-26  
+**Branch:** `preview`  
+**Baseline kurikulum:** Python 3.12+, standard library saja.
+
+## 1. Cakupan dokumen
+
+- `PYTHON_INTERMEDIATE_BATCH_01_TOPICS_01-02.md`
+- `PYTHON_INTERMEDIATE_BATCH_02_TOPICS_03-04.md`
+- `PYTHON_INTERMEDIATE_BATCH_03_TOPICS_05-06.md`
+- `PYTHON_INTERMEDIATE_BATCH_04_TOPICS_07-08.md`
+- `PYTHON_INTERMEDIATE_BATCH_05_TOPICS_09-10.md`
+- `PYTHON_INTERMEDIATE_BATCH_06_TOPICS_11-12.md`
+- `PYTHON_INTERMEDIATE_BATCH_07_TOPICS_13-14.md`
+- `PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md`
+- `PYTHON_INTERMEDIATE_FINAL_BOSS_20_QUESTIONS.md`
+
+## 2. Audit struktur — PASS
+
+Pemeriksaan struktur dilakukan pada seluruh 16 bagian topik.
+
+| Elemen | Target | Hasil |
+|---|---:|---:|
+| Topik | 16 | 16 |
+| Learning nodes | 12/topik; 192 total | 192 |
+| Project Brief | 1/topik | 16 |
+| Field Project Brief | 4/brief | 4 pada seluruh brief |
+| Proyek utama | 1/topik | 16 |
+| Bonus Mission | 1/topik | 16 |
+| Cek Pemahaman | 1/topik | 16 |
+| Opsi Cek Pemahaman | A/B saja | 2 opsi pada setiap topik |
+| Refleksi | 1/topik | 16 |
+| Prompt refleksi | 3/topik | 3 pada setiap topik |
+| Formal Quiz | 5/topik; 80 total | 80 |
+
+## 3. Audit rotasi kunci Formal Quiz — PASS
+
+Blueprint menetapkan rotasi global berdasarkan nomor topik, bukan rotasi yang diulang dari awal pada setiap batch:
+
+| Nomor topik | Urutan kunci |
+|---|---|
+| 01, 05, 09, 13 | A-B-C-D-A |
+| 02, 06, 10, 14 | B-C-D-A-B |
+| 03, 07, 11, 15 | C-D-A-B-C |
+| 04, 08, 12, 16 | D-A-B-C-D |
+
+Pemeriksaan awal menemukan beberapa batch mengikuti rotasi lokal batch. Label opsi dan kunci pada Batch 04, 06, dan 07 telah diselaraskan dengan rotasi global; isi opsi dan penjelasan dipertahankan. Satu kunci terakhir Topik 08 juga dikoreksi setelah pemeriksaan ulang.
+
+Distribusi final setelah koreksi:
+
+- A = 20
+- B = 20
+- C = 20
+- D = 20
+- Total = 80
+
+## 4. Final Boss — pemeriksaan struktur PASS
+
+File: `PYTHON_INTERMEDIATE_FINAL_BOSS_20_QUESTIONS.md`
+
+- 20 soal pilihan ganda.
+- Empat opsi pada setiap soal.
+- Kunci: A=5, B=5, C=5, D=5.
+- Setiap soal memiliki penjelasan.
+- Panjang opsi benar diperiksa secara sederhana; jawaban benar tidak selalu menjadi opsi terpanjang.
+- Review editorial mendalam dan verifikasi kesesuaian setiap soal terhadap materi tetap terbuka.
+
+## 5. Koreksi yang dilakukan selama audit
+
+1. Batch 06: memperbaiki kunci yang tidak sesuai dengan jawaban benar pada soal JSON dan CSV, lalu menata posisi opsi agar mengikuti rotasi global.
+2. Batch 04: menyelaraskan kunci Topik 07–08 dengan rotasi global; satu kunci Topik 08 yang tidak ikut berubah karena format penulisan berbeda dikoreksi terpisah.
+3. Batch 07: menyelaraskan kunci Topik 13–14 dengan rotasi global.
+4. Batch 08: catatan QA diperbarui agar mencerminkan urutan kunci Topik 16 yang benar.
+5. Final Boss: dibuat 20 soal dan diperiksa distribusi kunci serta panjang opsi secara sederhana.
+
+## 6. Status runtime dan teknis
+
+Runtime yang telah tercatat pada materi batch menggunakan Python 3.13.5 dan mencakup skenario proyek utama terpilih:
+
+- Batch 02: proyek tuple dan set; skenario utama dan operasi perwakilan.
+- Batch 03: proyek dictionary dan struktur bersarang; skenario utama dan operasi perwakilan.
+- Batch 04: kalkulator fungsi dan aplikasi agenda modular; skenario utama.
+- Batch 05: proyek exception dan file teks; enam skenario Topik 09 dan empat skenario Topik 10.
+- Batch 06: proyek JSON empat skenario dan CSV tujuh skenario.
+- Batch 07: proyek class/object dan hubungan antarobjek; skenario utama terpilih.
+- Batch 08: delapan unit test Topik 15 lulus; capstone diuji pada skenario terpilih.
+
+Batas pengujian:
+- Tidak semua snippet praktik dan Bonus Mission dijalankan.
+- Tidak semua jalur input atau semua variasi file rusak diuji.
+- Belum ada verifikasi kompatibilitas runtime pada setiap versi Python yang didukung.
+- Batch 01 masih membutuhkan catatan pengujian runtime yang dapat diverifikasi.
+
+## 7. Pekerjaan yang masih wajib sebelum status FINAL
+
+- [ ] Audit editorial baris demi baris untuk 16 topik: ketepatan konsep, urutan belajar, bahasa SMP, dan konsistensi istilah.
+- [ ] Review semantic answer-key seluruh 80 Formal Quiz, termasuk penjelasan dan kualitas distractor; rotasi posisi sudah lulus, tetapi itu tidak otomatis membuktikan semua kunci benar.
+- [ ] Periksa ulang contoh kode, label source/output, dan kesesuaian output pada seluruh batch.
+- [ ] Lengkapi pengujian runtime yang belum tercatat, khususnya proyek Topik 01 dan snippet penting lain yang belum diuji.
+- [ ] Uji skenario batas/negatif yang relevan pada setiap proyek utama.
+- [ ] Review editorial Final Boss dan pastikan cakupan seimbang dengan seluruh materi.
+- [ ] Perbarui README, AI_HANDOFF, blueprint, dan audit standar setelah semua gate selesai.
+
+## 8. Batas scope
+
+Pekerjaan ini hanya menyentuh kurikulum, materi, dan dokumentasi pada branch `preview`. Tidak ada perubahan editor/runtime aplikasi, layanan eksekusi, backend, database/Supabase, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
+
+**Kesimpulan saat ini:** Struktur 16 topik dan distribusi kunci 80 Formal Quiz telah lulus pemeriksaan. Python Intermediate belum boleh dinyatakan FINAL sampai seluruh gate pada bagian 7 ditutup dengan bukti.
