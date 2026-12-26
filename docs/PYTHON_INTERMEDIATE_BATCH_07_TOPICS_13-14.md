@@ -266,21 +266,21 @@ Apa fungsi utama class?
 
 ### Soal 2
 Apa yang biasanya dilakukan method `__init__()`?
-- A. Menyiapkan attribute ketika object dibuat.
-- B. Menghapus class setelah digunakan.
-- C. Menjalankan semua file Python di folder.
-- D. Mengubah object menjadi list.
+- A. Menghapus class setelah digunakan.
+- B. Menjalankan semua file Python di folder.
+- C. Mengubah object menjadi list.
+- D. Menyiapkan attribute ketika object dibuat.
 
-**Kunci: A.** `__init__()` dipanggil ketika object dibuat dan umum digunakan untuk menyiapkan attribute awal.
+**Kunci: D.** `__init__()` dipanggil ketika object dibuat dan umum digunakan untuk menyiapkan attribute awal.
 
 ### Soal 3
 Apa arti `self.nama = nama` di dalam `__init__()`?
-- A. Menghapus parameter nama.
-- B. Membuat class baru bernama nama.
-- C. Menampilkan nama ke layar.
-- D. Menyimpan nilai parameter ke attribute object.
+- A. Menyimpan nilai parameter ke attribute object.
+- B. Menghapus parameter nama.
+- C. Membuat class baru bernama nama.
+- D. Menampilkan nama ke layar.
 
-**Kunci: D.** `self.nama` adalah attribute milik object, sedangkan `nama` di sisi kanan adalah nilai parameter.
+**Kunci: A.** `self.nama` adalah attribute milik object, sedangkan `nama` di sisi kanan adalah nilai parameter.
 
 ### Soal 4
 Jika dua object dibuat dari class yang sama, bagaimana nilai attribute-nya?
@@ -633,10 +633,10 @@ Apa yang terjadi jika method mengurangi `self.energi` sebesar biaya yang valid?
 Apa contoh komposisi sederhana?
 - A. Sebuah angka dikalikan dua.
 - B. Sebuah string diubah menjadi huruf besar.
-- C. Program mencetak satu baris teks.
-- D. Object Tim menyimpan beberapa object Anggota.
+- C. Object Tim menyimpan beberapa object Anggota.
+- D. Program mencetak satu baris teks.
 
-**Kunci: D.** Komposisi menggambarkan object yang memiliki atau menyimpan object lain sebagai bagian dari strukturnya.
+**Kunci: C.** Komposisi menggambarkan object yang memiliki atau menyimpan object lain sebagai bagian dari strukturnya.
 
 ### Soal 5
 Mengapa method `tambah_anggota()` memeriksa `isinstance(orang, Anggota)`?
