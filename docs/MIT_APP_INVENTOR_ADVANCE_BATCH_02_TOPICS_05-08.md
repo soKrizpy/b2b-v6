@@ -316,7 +316,7 @@
 ### Project Brief
 - `title`: Catatan Tim Simulasi
 - `description`: Dua perangkat latihan berbagi perubahan catatan menggunakan CloudDB dengan data fiktif.
-- `instructions`: Simpan perubahan saat offline ke antrean TinyDB. Saat terhubung, kirim entri perubahan ke CloudDB menggunakan AppendValueToList pada tag khusus latihan. Gunakan ID perubahan unik. Jika dua perangkat mengubah catatan yang sama, simpan kedua versi sebagai konflik dan minta pengguna memilih; jangan menimpa diam-diam.
+- `instructions`: Simpan perubahan saat offline ke antrean TinyDB. Saat terhubung, kirim entri perubahan ke CloudDB menggunakan AppendValueToList pada tag khusus latihan. Gunakan changeId unik serta baseRevision dan revision. Jika dua perangkat mengubah catatan dari baseRevision yang sama, simpan kedua versi sebagai konflik dan minta pengguna memilih; jangan menimpa diam-diam.
 - `referenceUrl`: https://ai2.appinventor.mit.edu/reference/components/storage.html
 
 ### 12 Learning Nodes
@@ -325,12 +325,12 @@
 3. **Kenali Komponen** — TinyDB1, CloudDB1, Button_SimpanLokal, Button_Sinkronkan, ListView_Konflik, Label_Koneksi, Label_Status.
 4. **Rancang Tampilan** — Pisahkan catatan lokal, status sinkronisasi, dan daftar konflik. Gunakan alias perangkat A/B, bukan nama asli siswa.
 5. **Lihat Contoh Blocks** — CloudDB1.AppendValueToList("advance_training_log", perubahan); CloudDB1.DataChanged memicu proses baca/perbandingan log.
-6. **Praktik 1** — Buat record perubahan: changeId, recordId, revision, deviceAlias, textValue, createdAtDemo. Gunakan ID unik yang dibuat dari alias dan penghitung lokal.
+6. **Praktik 1** — Buat record perubahan: changeId, recordId, baseRevision, revision, deviceAlias, textValue, createdAtDemo. Buat changeId unik dari alias dan penghitung lokal; revision = baseRevision + 1.
 7. **Praktik 2** — Saat offline, tambahkan perubahan ke TinyDB antreanLokal. Jangan menghapus antrean hanya karena tombol sinkron ditekan.
 8. **Praktik 3** — Saat CloudDB.CloudConnected true, kirim setiap perubahan dengan AppendValueToList. Setelah perubahan tercatat dan terverifikasi pada log bersama, tandai sebagai terkirim.
-9. **Rangkai Blocks Lengkap** — Ambil log bersama; deduplikasi berdasarkan changeId agar retry tidak menampilkan entri ganda; kelompokkan berdasarkan recordId; jika ada perubahan bersaing pada revisi sama, buat konflik dan minta pilihan eksplisit.
+9. **Rangkai Blocks Lengkap** — Ambil log bersama; deduplikasi berdasarkan changeId agar retry tidak menampilkan entri ganda; kelompokkan berdasarkan recordId; jika dua changeId memiliki baseRevision sama, buat konflik dan minta pilihan eksplisit.
 10. **Uji di Android** — Gunakan dua perangkat latihan atau dua sesi yang disediakan tutor. Putuskan jaringan pada satu perangkat, ubah record, lalu sambungkan kembali.
-11. **Cari dan Perbaiki** — Jika perubahan hilang atau ganda, periksa kapan antrean dihapus dan apakah changeId dideduplikasi. Jika dua perubahan saling menimpa, jangan memakai StoreValue tunggal sebagai log bersama.
+11. **Cari dan Perbaiki** — Jika perubahan hilang atau ganda, periksa kapan antrean dihapus dan apakah changeId dideduplikasi. Jika dua perangkat mengirim perubahan dari baseRevision yang sama, pertahankan keduanya sebagai konflik; jangan memakai StoreValue tunggal sebagai log bersama.
 12. **Rangkuman dan Siap Kirim** — Tunjukkan antrean lokal, log bersama yang dideduplikasi, satu contoh konflik, dan keputusan pengguna. Jelaskan CloudDB membutuhkan jaringan dan bukan penyimpanan privat.
    
 **Pengujian:** (a) satu perangkat mengirim satu perubahan; (b) dua perangkat menambah entri log bersamaan tanpa kehilangan entri; (c) dua versi record sama muncul sebagai konflik dan keduanya tetap terlihat; (d) jaringan gagal, antrean lokal tetap ada.  
