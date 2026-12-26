@@ -945,3 +945,10 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Topik 03–04 tersedia di `docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md`.
 - Progress 4/16 topik. Topik 03 membahas variabel dan assignment; Topik 04 membahas input(), output, dan konversi int().
 - Kode belum dieksekusi. Lanjutkan Topik 05–16; setelah semua materi lengkap, lakukan audit struktural, editorial, teknis, dan runtime dengan versi Python tercatat.
+
+
+### Python Beginner authoring — Batch 03 complete
+
+- Topik 05–08 tersedia di `docs/PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md`.
+- Progress 8/16 topik. Cakupan batch: operator hitung, comparison/Boolean logic, if/elif/else, nested decisions, dan input validation dengan isdigit().
+- Kode belum dieksekusi. Lanjutkan Topik 09–16, Final Boss 20 soal, lalu audit semua materi Beginner sebelum Intermediate dimulai.
