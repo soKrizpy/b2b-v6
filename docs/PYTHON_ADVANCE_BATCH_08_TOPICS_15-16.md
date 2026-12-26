@@ -299,6 +299,10 @@ def muat(path: Path) -> list[Proyek]:
             raise ValueError("Record proyek harus berupa object")
         if not {"kode", "judul", "status"} <= item.keys():
             raise ValueError("Field proyek tidak lengkap")
+        if not all(isinstance(item[kunci], str) for kunci in ("kode", "judul", "status")):
+            raise ValueError("Field proyek harus berupa teks")
+        if item["status"] not in {"rencana", "berjalan", "selesai"}:
+            raise ValueError("Status proyek tidak dikenal")
         hasil.append(Proyek(**item))
     return hasil
 ```
