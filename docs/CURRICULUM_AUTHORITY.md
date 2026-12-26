@@ -28,6 +28,13 @@
 - **Final Boss:** 20 questions covering the 16 topics; keep the difficulty appropriate for Scratch Beginner.
 - The existing database content for module 29 is authoritative. Read the 16 topic records and their stored lesson content/quizzes from Supabase when working on this curriculum.
 
+## MIT App Inventor Intermediate — activation preparation (2026-12-26)
+
+- Editorial authoring/static audit remains complete: 16 topics, 192 nodes, 80 formal Quiz questions, and 20 Final Boss questions.
+- App-level readiness is documented in [MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md](MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md). Existing Admin, Staff Preview, Student enrollment/Quest Map, topic workspace, Quiz, and module Final Boss paths are module-driven and can consume the same content contract once valid runtime records exist.
+- UI copy that incorrectly named Scratch Beginner in generic Student Quest Map, Tutor reports, dashboard completion, and Final Boss feedback has been generalized for cross-curriculum use.
+- No Intermediate module/topic IDs are verified. No runtime records, publication, module activation, enrollment, assignment, schedule, release, student progress, Supabase/database, Auth/MPIN, deploy, merge, or Production changes are included.
+
 ## Rules for all agents
 
 1. Scratch Beginner module 29 remains the only active default student curriculum. Work on another curriculum only when the owner explicitly approves it; MIT App Inventor Intermediate authoring is owner-approved and its current scope is editorial curriculum documents only.

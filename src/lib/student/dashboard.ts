@@ -1,5 +1,3 @@
-import { SCRATCH_BEGINNER_TOTAL_TOPICS } from "@/lib/constants/curriculum";
-
 export type StudentDashboardTopic = {
   id: number;
   title: string;
@@ -113,20 +111,17 @@ export function getStudentNextStep(summary: StudentDashboardSummary): StudentNex
     return {
       eyebrow: "LANGKAH BERIKUTNYA · TOPIK BARU",
       title: `Mulai Topik Baru: ${next.title}`,
-      description: "Pulau baru sudah terbuka untukmu. Yuk baca misi awalnya dan mulai berkarya!",
+      description: "Topik baru sudah terbuka untukmu. Yuk baca misi awalnya dan mulai berkarya!",
       actionLabel: "Buka Topik Baru",
       href: `/student/lessons/${next.id}`,
     };
   }
 
-  if (
-    summary.totalTopics >= SCRATCH_BEGINNER_TOTAL_TOPICS &&
-    summary.completedTopics >= SCRATCH_BEGINNER_TOTAL_TOPICS
-  ) {
+  if (summary.totalTopics > 0 && summary.completedTopics >= summary.totalTopics) {
     return {
       eyebrow: "LANGKAH BERIKUTNYA · FINAL BOSS",
       title: "Tantangan Terakhir: Final Boss",
-      description: "Hebat! Seluruh 16 topik Scratch Beginner sudah selesai. Saatnya menaklukkan Final Boss!",
+      description: `Hebat! Seluruh ${summary.totalTopics} topik modul ini sudah selesai. Saatnya menaklukkan Final Boss!`,
       actionLabel: "Buka Final Boss",
       href: "/student/lessons/final-boss",
     };

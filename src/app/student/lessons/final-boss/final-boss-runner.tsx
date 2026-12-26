@@ -16,12 +16,12 @@ type Result = {
 
 function motivationCopy(score: number) {
   if (score >= 85) {
-    return "Luar biasa! Kamu berhasil menaklukkan Final Boss Scratch Beginner dengan gemilang!";
+    return "Luar biasa! Kamu berhasil menaklukkan Final Boss modul ini dengan gemilang!";
   }
   if (score >= 65) {
-    return "Bagus sekali! Kamu sudah menguasai banyak konsep Scratch. Teruslah berkarya!";
+    return "Bagus sekali! Kamu sudah menguasai banyak konsep dari modul ini. Teruslah berkarya!";
   }
-  return "Hebat sudah berani menyelesaikan tantangan terakhir! Kamu bisa meninjau kembali pulau-pulau materi kapan saja.";
+  return "Hebat sudah berani menyelesaikan tantangan terakhir! Kamu bisa meninjau kembali topik-topik modul ini kapan saja.";
 }
 
 export default function FinalBossRunner({

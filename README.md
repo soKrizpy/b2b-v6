@@ -8,6 +8,10 @@ Scratch Beginner (module 29), Scratch Intermediate (module 32), and Scratch Adva
 
 > **Current curriculum authority:** [docs/CURRICULUM_AUTHORITY.md](docs/CURRICULUM_AUTHORITY.md). The only active curriculum is **Scratch Beginner — 16 Topik** (Supabase module ID 29), with exactly 16 topics / 16 learning meetings. Do not use the obsolete 12-meeting JSON or old curriculum drafts.
 
+### MIT App Inventor Intermediate — activation readiness
+
+Editorial content is complete, but Intermediate is not yet a runtime module and is not available to students. The application-side Admin/Staff Preview and Student Lesson Engine paths are module-driven; see [activation readiness and data handoff](docs/MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md) for the required runtime content contract and activation sequence. No module ID is assumed, and no database import, publication, enrollment, assignment, or student release is implied by the documentation.
+
 ## Project and infrastructure
 
 - Repository: `soKrizpy/b2b-v6`.

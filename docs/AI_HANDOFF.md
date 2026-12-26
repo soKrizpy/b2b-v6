@@ -7,6 +7,14 @@
 - E2E credentials remain limited to the trusted `push` workflow on `preview`; the PR gate only reads Actions metadata and never checks out or executes PR code.
 - The E2E run still requires an isolated Preview URL serving the exact tested commit. A skipped Playwright step is not a pass.
 
+## MIT App Inventor Intermediate activation preparation — 2026-12-26
+
+- Prepared app-side generic curriculum presentation for Intermediate: Student Quest Map title, dashboard completion logic/copy, Tutor report copy, and Final Boss feedback no longer hardcode Scratch Beginner.
+- Added src/lib/student/dashboard.test.ts for 16-topic module-generic Final Boss readiness and incomplete-topic behavior.
+- Added [MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md](MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md) with source documents, current application support, exact content contract, and the database-owner handoff sequence.
+- No runtime module ID/topic IDs are verified. No DB/Supabase mutations, module activation, publication, enrollment, assignment, student release, deploy, merge, Auth/MPIN, or Production changes were made.
+- Before claiming the module is ready for student activation, the database owner must import it as draft using the existing module 36 schema/import process and return the exact module/topic IDs; then run Admin preview audit and exact-SHA CI/E2E. Activation/publication/student access remain separate owner-approved operations.
+
 ## Read first
 
 1. `AGENTS.md`

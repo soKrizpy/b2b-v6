@@ -1,3 +1,12 @@
+## 2026-12-26 — MIT App Inventor Intermediate activation preparation
+
+- Confirmed the authored Intermediate curriculum is complete but has no verified runtime module/topic records. Existing Admin App Inventor listing, Staff Topic Preview, enrollment-based Student Quest Map/workspace, five-question Quiz, and 20-question module Final Boss are already module-driven and can consume the established App Inventor content contract.
+- Generalized remaining user-facing Scratch Beginner labels in generic Student Quest Map, Tutor reports, dashboard completion, and Final Boss feedback. Added module-generic dashboard tests.
+- Added docs/MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md as the import/data handoff and activation checklist.
+- This is application presentation + documentation only. No module ID guessed; no database/Supabase rows/schema, publication, activation, enrollment, assignment, schedule, student release/progress, Auth/MPIN, CI/CD, Vercel, merge, or Production changes.
+
+---
+
 ## 2026-12-26 — Playwright E2E is mandatory on Preview pushes and gated before main PRs
 
 - Removed changed-file detection from the Preview E2E job: every push to `preview` now runs the full Playwright suite, including documentation/workflow-only pushes and tree-identical sync commits.
