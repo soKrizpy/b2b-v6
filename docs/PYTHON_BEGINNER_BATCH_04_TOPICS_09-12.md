@@ -416,10 +416,10 @@ Buat daftar nomor genap dari 2 sampai 20 menggunakan `range()` dengan tiga argum
 
 **2. Apa hasil dari `range(4)`?**
 - A. 1, 2, 3, 4
-- B. 0, 1, 2, 3
+- B. 4 saja
 - C. 0, 1, 2, 3, 4
-- D. 4 saja
-**Kunci B.** Satu argumen range menentukan batas akhir; urutan dimulai dari 0 dan berhenti sebelum 4.
+- D. 0, 1, 2, 3
+**Kunci D.** Satu argumen range menentukan batas akhir; urutan dimulai dari 0 dan berhenti sebelum 4.
 
 **3. Apa hasil dari `range(2, 5)`?**
 - A. 2, 3, 4, 5
