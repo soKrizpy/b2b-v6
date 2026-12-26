@@ -151,3 +151,14 @@ Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tah
 - Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih: katalog kosong, penambahan dua buku, ID duplikat, peminjaman dan penolakan peminjaman ulang, pengembalian, simpan/muat ulang, serta JSON rusak.
 - Batch 08 masih draft. Audit akhir seluruh 16 topik, seluruh 80 Formal Quiz, seluruh snippet, dan Final Boss 20 soal masih harus diselesaikan sebelum status FINAL.
 - Python Advance tetap menunggu Python Intermediate dinyatakan FINAL.
+
+
+## 16. Status audit struktural dan rotasi kunci (2026-12-26)
+
+- Authoring: 16/16 topik (100%).
+- Audit struktur PASS: 192 learning nodes; 16 Project Brief empat field; 16 proyek utama; 16 Bonus Mission; 16 Cek Pemahaman A/B; 16 Refleksi tiga prompt; 80 Formal Quiz.
+- Rotasi kunci global diperiksa ulang dan dikoreksi pada Batch 04, 06, dan 07. Distribusi akhir: A=20, B=20, C=20, D=20.
+- Final Boss 20 soal tersedia; distribusi kunci A/B/C/D masing-masing 5.
+- Hasil dan gate yang belum selesai dicatat di `docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md`.
+- Modul tetap DRAFT. Audit editorial, review semantik kunci/distraktor, pemeriksaan seluruh snippet dan output, serta runtime checks yang belum tercatat harus selesai sebelum FINAL.
+- Python Advance tetap ditunda sampai Intermediate FINAL.
