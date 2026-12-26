@@ -160,7 +160,7 @@ Review lanjutan memeriksa urutan konsep, keterbacaan untuk kelas 4–6 SD, instr
 - Topik 09 memakai operator penugasan ringkas `+=` dan `-=`; pembaca pemula akan terbantu jika dijelaskan bahwa keduanya adalah bentuk singkat dari penambahan/pengurangan lalu penyimpanan kembali.
 - Topik 10 menampilkan `range(5, 2, -1)`; arti langkah negatif sebagai hitung mundur perlu dijelaskan saat contoh itu diperkenalkan.
 - Topik 14 menyebut nilai `None` pada troubleshooting tanpa pengantar makna sederhana bahwa fungsi tanpa nilai hasil eksplisit mengembalikan penanda “tidak ada nilai”.
-- Topik 16 memakai escape sequence `\\n` untuk memulai baris baru dan memakai list yang didefinisikan di luar fungsi; kedua perilaku tersebut layak diberi penjelasan singkat saat pertama muncul.
+- Topik 16 memakai escape sequence `\n` untuk memulai baris baru dan memakai list yang didefinisikan di luar fungsi; kedua perilaku tersebut layak diberi penjelasan singkat saat pertama muncul.
 
 Temuan di atas bersifat pedagogis/minor, bukan bukti bahwa kode salah. Sesuai arahan pemilik, **materi Topik 09–16 yang sudah ada tidak diubah secara retroaktif**. Prinsip pratinjau dengan penjelasan singkat diterapkan pada materi Python yang ditulis berikutnya; lihat entri keputusan di `docs/DECISION_LOG.md`.
 
