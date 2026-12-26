@@ -659,7 +659,7 @@ Buat fungsi `cek_kelulusan(nilai)` yang mengembalikan True jika nilai minimal 75
 **2. Kesalahan karena tanda titik dua setelah if terlupa biasanya termasuk...**
 - A. Kesalahan logika
 - B. SyntaxError
-- C. Kesalahan warna
+- C. TypeError
 - D. IndexError
 **Kunci B.** Python membutuhkan tanda titik dua untuk memulai blok if.
 
