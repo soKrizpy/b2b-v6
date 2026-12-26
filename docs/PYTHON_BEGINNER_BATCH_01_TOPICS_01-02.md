@@ -205,7 +205,7 @@ Buat Kartu Klub Imajinasi dengan nama klub rekaan, moto, dan tiga kegiatan. Guna
 - D. Mengubah warna layar
 **Kunci B.** print() menampilkan nilai atau teks, bukan menghapus kode atau mengatur perangkat.
 
-**3. Apa output kode berikut?**
+**3. Apa urutan teks yang muncul dari dua perintah print() berikut?**
 ~~~python
 print("Pagi")
 print("Ceria")
