@@ -206,10 +206,10 @@ Tambahkan variabel energi mulai dari 3. Gunakan while untuk menampilkan “Energ
 **Kunci C.** while mengulang blok selama kondisi yang diperiksa bernilai True.
 
 **2. Apa fungsi variabel pengendali loop?**
-- A. Mengubah warna layar
+- A. Menghitung jumlah item yang sudah dilewati
 - B. Membantu menentukan kapan loop berhenti
-- C. Menghapus semua variabel
-- D. Mengubah Python menjadi kalkulator
+- C. Mengubah nilai pengendali menjadi teks
+- D. Mengubah urutan instruksi di dalam loop
 **Kunci B.** Nilai pengendali berubah sehingga kondisi akhirnya dapat menjadi False.
 
 **3. Berapa kali pesan dicetak oleh kode `while angka <= 3` jika angka mulai 1 dan bertambah 1 setiap putaran?**
@@ -221,9 +221,9 @@ Tambahkan variabel energi mulai dari 3. Gunakan while untuk menampilkan “Energ
 
 **4. Apa risiko jika nilai pengendali tidak pernah berubah dan kondisi selalu True?**
 - A. Perulangan dapat berjalan tanpa akhir
-- B. Program otomatis mengganti nilainya
-- C. Semua baris menjadi komentar
-- D. Loop langsung dilewati
+- B. Program memperbaiki kondisi dengan sendirinya
+- C. Loop kembali ke nilai awal secara otomatis
+- D. Program menghapus variabel pengendali
 **Kunci A.** Kondisi tetap True sehingga Python terus mengulang blok.
 
 **5. Apa hasil urutan dari hitung mundur 3, 2, 1 lalu berhenti?**
@@ -409,9 +409,9 @@ Buat daftar nomor genap dari 2 sampai 20 menggunakan `range()` dengan tiga argum
 ## Formal Quiz — 5 soal
 **1. Kapan for sering digunakan?**
 - A. Saat mengunjungi item dalam sebuah urutan
-- B. Hanya untuk menghapus file
-- C. Untuk mengubah komentar menjadi kode
-- D. Untuk menutup program
+- B. Saat mengulang selama kondisi bernilai True
+- C. Saat memilih satu tindakan berdasarkan kondisi
+- D. Saat mengunjungi item satu per satu dalam urutan
 **Kunci A.** for mengambil item satu per satu dan menjalankan blok untuk setiap item.
 
 **2. Apa hasil dari `range(4)`?**
@@ -637,10 +637,10 @@ Gunakan continue untuk menampilkan hanya nomor kotak ganjil dari 1 sampai 8. Lew
 **Kunci A.** break keluar dari perulangan yang sedang berjalan.
 
 **2. Apa fungsi continue?**
-- A. Menghapus loop
-- B. Keluar dari seluruh program
+- A. Menghentikan seluruh program
+- B. Menghentikan loop saat itu juga
 - C. Melewati sisa instruksi pada putaran sekarang
-- D. Mengubah for menjadi while
+- D. Mengulang instruksi pada putaran yang sama
 **Kunci C.** Setelah continue, Python melanjutkan ke putaran loop berikutnya.
 
 **3. Jika break dijalankan ketika angka bernilai 2, apa yang terjadi?**
