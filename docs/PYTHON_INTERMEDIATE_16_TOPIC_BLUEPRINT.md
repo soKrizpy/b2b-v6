@@ -118,3 +118,14 @@ Python Beginner dinyatakan FINAL pada 2026-12-26. Python Intermediate adalah tah
 - Batch 05 masih draft; audit editorial dan teknis menyeluruh masih terbuka.
 - Batch 06 berikutnya: Topik 11–12, Menyimpan Data Terstruktur dengan JSON dan Mengolah Data CSV.
 - Python Advance tetap menunggu Python Intermediate selesai.
+
+
+## 13. Status authoring diperbarui — Batch 06 (2026-12-26)
+
+- Batch 06: Topik 11–12, Menyimpan Data Terstruktur dengan JSON dan Mengolah Data CSV.
+- Progress authoring: 12/16 topik (75%). Struktur batch: 24 learning nodes, dua Project Brief empat field, dua proyek utama, dua Bonus Mission, dua Cek Pemahaman A/B, dua Refleksi, dan 10 Formal Quiz.
+- Kunci Formal Quiz: Topik 11 A-B-C-D-A; Topik 12 B-C-D-A-B.
+- Runtime Python 3.13.5: proyek JSON diuji dengan empat skenario; proyek CSV diuji dengan tujuh skenario. Pengujian terbatas pada skenario yang disebut, bukan seluruh snippet dan jalur.
+- Batch 06 masih draft; audit editorial dan teknis menyeluruh modul Intermediate tetap terbuka.
+- Batch 07 berikutnya: Topik 13–14, OOP Dasar: Class dan Object; Method dan Hubungan Antarobjek.
+- Python Advance tetap menunggu Python Intermediate selesai.
