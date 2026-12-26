@@ -1478,3 +1478,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Added `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`. Required structural counts and answer distributions pass. The document records editorial/technical static review and outstanding runtime QA.
 - Runtime execution was subsequently performed on Python 3.13.5 for all 119 Python listings across the five batch documents. Intentional debugging examples produced expected SyntaxError/NameError; 16/16 main projects, 12 additional interactive scenario groups, and 15 Final Boss code-listing checks passed. Line-by-line output reconciliation and deep editorial review remain outstanding. See `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
 - Documentation-only changes on `preview`; no app/editor/runtime, integration, database/Supabase, IDs, activation/publication, enrollment/assignment, student release, deployment, or merge.
+
+
+## 2026-12-26 — Owner direction: concept previews in upcoming Python topics
+
+- Untuk materi Python yang ditulis mulai topik berikutnya, konsep yang baru akan diajarkan pada topik selanjutnya boleh diperkenalkan lebih awal sebagai pemanasan.
+- Setiap pratinjau wajib disertai penjelasan singkat, konkret, dan ramah anak tepat saat pertama digunakan; jangan membiarkan sintaks atau istilah baru menjadi prasyarat tersembunyi.
+- Pratinjau tidak boleh menggantikan pembahasan utama pada topik yang memang menjadwalkan konsep tersebut.
+- Keputusan ini berlaku ke depan dan **tidak mewajibkan revisi retroaktif** terhadap materi Python Beginner yang sudah ditulis. Konten lama dibiarkan sebagaimana adanya kecuali pemilik meminta revisi khusus.
+- Contoh konsep yang dapat diberi penjelasan singkat saat diperlukan: operator penugasan ringkas, langkah negatif pada `range()`, escape sequence seperti `\\n`, atau penggunaan variabel/list yang didefinisikan di luar fungsi.
