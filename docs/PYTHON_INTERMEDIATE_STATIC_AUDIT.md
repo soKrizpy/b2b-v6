@@ -245,3 +245,30 @@ Batas interpretasi hasil:
 - Jalur runtime terpilih untuk seluruh 16 proyek utama, termasuk kasus batas/negatif yang relevan dan tercatat pada tabel uji topik, telah diuji. Ini bukan jaminan seluruh kombinasi input yang mungkin.
 - Versi runtime yang terbukti hanya Python 3.13.5. Python 3.12+ masih baseline yang dituju; interpreter Python 3.12 belum tersedia untuk uji langsung.
 
+
+
+## 16. Rekonsiliasi output — progres 2026-12-26
+
+Pemeriksaan output dilakukan dengan membedakan:
+- output program yang memang ditampilkan ke terminal;
+- transkrip sesi interaktif yang juga memuat input pengguna;
+- isi file hasil program (misalnya JSON/CSV);
+- perintah terminal dan ringkasan test runner;
+- pseudocode atau blok teks instruksional yang bukan output program.
+
+Karena itu, jumlah fenced block berlabel `text` tidak boleh langsung dianggap sebagai jumlah output yang harus dicocokkan.
+
+**Batch 04–08 — review manual selesai pada tahap ini:**
+- Batch 04: contoh fungsi, argumen, scope, import, dan agenda diperiksa terhadap kode sumber; output yang ditampilkan sesuai.
+- Batch 05: contoh exception, validasi input, dan sesi arsip file diperiksa; transkrip sesuai dengan alur input yang ditampilkan.
+- Batch 06: contoh JSON/CSV, termasuk isi file dan hasil ringkasan, diperiksa terhadap operasi baca/tulis serta perhitungan; hasil yang ditampilkan sesuai.
+- Batch 07: output contoh class/object dan komposisi diperiksa terhadap method, validasi, serta perubahan state; hasil sesuai.
+- Batch 08: contoh test runner, kalkulasi, object, katalog, dan sesi capstone diperiksa. Ditemukan satu ketidaksesuaian pada transkrip capstone Topik 16: menu seharusnya tampil kembali pada setiap iterasi loop dan ada baris kosong sebelum menu/katalog. Transkrip telah diperbaiki agar mengikuti perilaku kode.
+
+**Perbaikan Batch 08:**
+- File: `PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md`
+- Commit: `6388c01fd7237b0b588cd1629e3c9163a996a8b4`
+- Transkrip kini menampilkan menu sebelum setiap pilihan 2, 3, 1, dan 5, serta jarak baris yang dicetak oleh program.
+- Contoh `unittest` menyederhanakan detail durasi; materi sudah menyatakan bahwa jumlah test dan durasi dapat berbeda. Status akhir `OK` adalah indikator utama.
+
+**Status gate:** rekonsiliasi batch 01–03 masih harus dituntaskan dan seluruh delapan batch perlu pemeriksaan akhir setelah koreksi. Belum ada klaim jumlah total output yang sudah cocok, belum ada automated character-by-character diff, dan Intermediate tetap DRAFT. Verifikasi Python 3.12 juga tetap BLOCKED.
