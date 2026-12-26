@@ -172,15 +172,15 @@
 3. **Kenali Komponen** — AccelerometerSensor1, OrientationSensor1, Label_X, Label_Y, Label_Arah, Button_Kalibrasi, Button_Mulai, Button_Berhenti.
 4. **Rancang Tampilan** — Tampilkan status sensor tersedia/tidak, nilai ringkas, dan indikator arah; jangan membuat klaim pengukuran ilmiah.
 5. **Lihat Contoh Blocks** — Screen.Initialize memeriksa Available; Button_Mulai mengaktifkan sensor; event perubahan menyimpan nilai; Button_Berhenti menonaktifkan sensor.
-6. **Praktik 1** — Periksa Available masing-masing sensor dan tampilkan pesan bila tidak didukung perangkat.
+6. **Praktik 1** — Periksa Available masing-masing sensor. Aktifkan sensor yang tersedia secara terpisah; jika salah satu tidak tersedia, tampilkan keterbatasannya dan lanjutkan fitur yang masih didukung.
 7. **Praktik 2** — Buat prosedur Kalibrasi yang menyimpan nilai orientasi awal sebagai titik acuan.
-8. **Praktik 3** — Hitung selisih terhadap nilai awal dan hanya perbarui indikator jika selisih melewati ambang yang ditentukan. Hindari pembaruan UI berlebihan.
+8. **Praktik 3** — Hitung selisih terhadap nilai awal dan hanya perbarui indikator jika selisih melewati ambang. Untuk azimuth, gunakan selisih sudut melingkar agar perubahan 359° ke 1° terbaca sekitar 2°, bukan 358°. Hindari pembaruan UI berlebihan.
 9. **Rangkai Blocks Lengkap** — Sensor aktif → event perubahan → simpan nilai → bandingkan ambang → update Label/indikator; saat berhenti, set Enabled false pada kedua sensor.
 10. **Uji di Android** — Uji perangkat diam, dimiringkan perlahan, digerakkan, sensor tidak tersedia, dan tombol berhenti.
 11. **Cari dan Perbaiki** — Jika nilai terus berubah saat perangkat diam, naikkan ambang atau gunakan rata-rata sederhana; jangan menyebut nilai sebagai arah mata angin presisi.
 12. **Rangkuman dan Siap Kirim** — Sertakan hasil kalibrasi, nilai ambang, perangkat uji, dan keterbatasan sensor.
 
-**Pengujian:** (a) sensor tersedia dan nilai tampil; (b) sensor tidak tersedia memberi pesan; (c) kalibrasi mengubah titik acuan; (d) berhenti menghentikan pembaruan.  
+**Pengujian:** (a) kedua sensor tersedia dan nilai tampil; (b) hanya satu sensor tersedia dan fitur yang didukung tetap berjalan; (c) sensor tidak tersedia memberi pesan; (d) kalibrasi mengubah titik acuan termasuk uji azimuth melintasi 0°/360°; (e) berhenti menghentikan pembaruan.  
 **Bonus Mission:** Tambahkan grafik sederhana berbasis komponen Chart jika tersedia pada editor yang dipakai; jika tidak, tampilkan jejak nilai terakhir dalam ListView.  
 **Cek Pemahaman (A/B):** Apa tujuan kalibrasi?  
 - A. Menghapus izin perangkat.
@@ -323,16 +323,16 @@
 2. **Kenali Konsep** — BluetoothClient bawaan memakai Bluetooth Classic SPP. Bluetooth Low Energy (BLE) bukan komponen bawaan ini.
 3. **Kenali Komponen** — BluetoothClient1, ListPicker_Perangkat, Button_Hubungkan, Button_Putus, Button_ON, Button_OFF, Clock1, Label_Status.
 4. **Rancang Tampilan** — Tampilkan perangkat terpasang, status koneksi, dan status pesan; tombol kirim nonaktif saat belum terhubung.
-5. **Lihat Contoh Blocks** — ListPicker.BeforePicking → Elements=BluetoothClient1.AddressesAndNames; AfterPicking → pisahkan alamat Bluetooth dari teks gabungan alamat+nama (bagian sebelum spasi pertama); Connect(address) → periksa hasil dan IsConnected.
+5. **Lihat Contoh Blocks** — ListPicker.BeforePicking → Elements=BluetoothClient1.AddressesAndNames (hanya perangkat yang sudah dipasangkan di pengaturan Android); AfterPicking → pisahkan alamat Bluetooth dari teks gabungan alamat+nama (bagian sebelum spasi pertama); Connect(address) → periksa nilai balik dan IsConnected. Jika daftar kosong, lakukan pairing melalui pengaturan Android lalu buka ulang daftar.
 6. **Praktik 1** — Periksa Available dan Enabled. Tampilkan pesan jika Bluetooth tidak tersedia atau belum aktif.
-7. **Praktik 2** — Tangani PermissionDenied dan minta izin melalui alur yang didukung Screen; jangan mengasumsikan izin selalu diberikan.
-8. **Praktik 3** — Saat terhubung, kirim teks “ON\n” atau “OFF\n”. Atur delimiter byte sesuai protokol perangkat; Clock memeriksa BytesAvailableToReceive sebelum ReceiveText.
+7. **Praktik 2** — Pada Android 12+, BluetoothClient dapat meminta izin CONNECT/SCAN saat properti/method terkait dipakai. Tangani Screen.PermissionDenied jika pengguna menolak; tampilkan alasan dan jangan mengulang permintaan tanpa tindakan pengguna.
+8. **Praktik 3** — Saat terhubung, kirim teks “ON\n” atau “OFF\n”. Atur DelimiterByte sesuai protokol (10 untuk newline); aktifkan Clock hanya selama koneksi aktif. Clock memeriksa BytesAvailableToReceive sebelum ReceiveText(-1).
 9. **Rangkai Blocks Lengkap** — Connect → perbarui status; tombol perintah memeriksa IsConnected → SendText; Clock.Timer hanya membaca saat BytesAvailableToReceive > 0; Putus memanggil Disconnect.
 10. **Uji di Android** — Uji perangkat tidak dipasangkan, koneksi gagal, izin ditolak, perintah berhasil, balasan kosong, dan putus koneksi.
 11. **Cari dan Perbaiki** — Jika pesan terpotong, samakan delimiter/format pesan pada kedua sisi. Jika BLE device tidak terlihat, jelaskan bahwa komponen ini SPP dan bukan BLE.
 12. **Rangkuman dan Siap Kirim** — Catat model perangkat SPP uji, versi Android, permission, format pesan, dan hasil aktual.
 
-**Pengujian:** (a) daftar paired devices muncul; (b) koneksi sukses pada perangkat latihan; (c) ON/OFF mendapat balasan; (d) koneksi putus ditampilkan dan tombol kirim dinonaktifkan.  
+**Pengujian:** (a) daftar hanya menampilkan perangkat yang sudah paired; (b) daftar kosong ditangani dengan instruksi pairing; (c) koneksi sukses pada perangkat latihan; (d) ON/OFF mendapat balasan lengkap dengan delimiter; (e) izin ditolak dan koneksi putus ditangani; (f) Clock berhenti saat disconnect.  
 **Bonus Mission:** Tambahkan checksum sederhana pada pesan latihan dan tolak balasan yang formatnya tidak sesuai.  
 **Cek Pemahaman (A/B):** Apakah BluetoothClient bawaan MIT App Inventor digunakan untuk BLE?  
 - A. Ya, otomatis mendukung semua protokol BLE.
@@ -477,7 +477,7 @@
 4. **Rancang Tampilan** — Tampilkan status izin/sensor, waktu pembaruan, dan akurasi. Jangan menampilkan alamat rumah atau menyimpan rute.
 5. **Lihat Contoh Blocks** — Button_Mulai.Click → set LocationSensor1.Enabled true; LocationChanged → perbarui label hanya bila sesi aktif; Button_Berhenti → Enabled false.
 6. **Praktik 1** — Periksa AvailableProviders dan tunggu LocationChanged; jangan menganggap nilai tersedia tepat saat Screen.Initialize.
-7. **Praktik 2** — Tampilkan Accuracy bersama koordinat. Jika Accuracy 0 atau terlalu besar, tandai hasil belum cukup akurat.
+7. **Praktik 2** — Periksa HasAccuracy sebelum menampilkan Accuracy. Jika false, tampilkan “Akurasi tidak tersedia”; jika true, tampilkan nilai dalam meter dan beri label “perkiraan”. Tetapkan ambang latihan (misalnya 50 meter) sebagai indikator kualitas, bukan jaminan akurasi.
 8. **Praktik 3** — Tambahkan tombol Hapus Tampilan yang mengosongkan label dan data sementara; jangan menyimpan lokasi ke TinyDB secara otomatis.
 9. **Rangkai Blocks Lengkap** — Status sesi false saat awal; event LocationChanged hanya memperbarui UI saat sesi true; saat berhenti, nonaktifkan sensor dan hapus tampilan sesuai pilihan pengguna.
 10. **Uji di Android** — Uji izin ditolak, lokasi mati, provider lambat, accuracy buruk, dan tombol berhenti.
@@ -539,12 +539,12 @@
    C. Karena TinyDB tidak bisa menyimpan teks.
    D. Batasi lokasi sesuai tujuan dan izin.  
    **Kunci: D.** Pembahasan: Data lokasi dapat sensitif; latihan tidak memerlukan riwayat lokasi nyata.
-5. Jika Accuracy bernilai 0, tindakan yang tepat adalah…  
+5. Jika HasAccuracy bernilai false, tindakan yang tepat adalah…  
    A. menyatakan lokasi sangat presisi.  
-   B. Tandai akurasi belum diketahui.  
+   B. Tandai akurasi tidak tersedia.  
    C. mengubahnya menjadi 1 meter.  
    D. menyimpan koordinat sebagai alamat.
-   **Kunci: B.** Pembahasan: Dokumentasi menyatakan 0.0 dapat berarti akurasi tidak diketahui.
+   **Kunci: B.** Pembahasan: Gunakan HasAccuracy untuk mengetahui apakah perangkat dapat melaporkan nilai akurasi; jangan menebak nilai pengganti.
 
 
 
