@@ -1,3 +1,12 @@
+## 2026-12-26 — MIT App Inventor Advance deep editorial pass
+
+- Keep current scope limited to curriculum documents and static technical review; no integration or database work.
+- Topic 3 uses a TinyDB-backed monotonic ID counter. Topic 5 correlates asynchronous responses with the active request URL. Topic 7 uses TinyDB for offline queueing, CloudDB for online append, changeId deduplication, and baseRevision-based conflict detection. Topic 9 distinguishes Camera/ImagePicker paths from FilePicker content URIs and documents ImagePicker's 10-image retention limit. Topic 13 uses Clock.TimerEnabled and TimerAlwaysFires rather than nonexistent standard Screen lifecycle blocks. Topic 14 adds optional TalkBack testing while documenting support limitations.
+- Static recheck: 16 topics, 192 nodes, 16 briefs, 16 bonus missions, 16 formative checks, 16 reflection placements, 80 formal quiz questions and 20 Final Boss questions. Formal keys remain 20/20/20/20; Final Boss 5/5/5/5; correct answer is not longest in any of 100 questions; all formal quiz prose options match JSON payloads.
+- Runtime/device tests remain pending. No module runtime data, activation, publication, enrollment, assignment, main merge, or Production deployment was performed.
+
+---
+
 ## Post-authoring Block Recipes contract pass (2026-12-26)
 
 - Rechecked all 16 recipes against current official MIT App Inventor component references. Corrected component instance names and explicit method/event usage for Clock.SystemTime, TinyDB GetValue/StoreValue/ClearTag, CloudDB CloudConnected/AppendValueToList/UpdateDone/CloudDBError, File ReadFrom/GotText/SaveFile/AfterFileSaved, BluetoothClient BytesAvailableToReceive/ReceiveText, and Screen PermissionDenied.
