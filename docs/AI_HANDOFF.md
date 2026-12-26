@@ -921,3 +921,12 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Code must be checked for syntax and expected output. Report static review separately from actual execution with a stated Python version. Do not claim runtime PASS without execution evidence.
 - Do not build or change an editor, IDE, terminal, interpreter/runtime in the app, code execution, sandbox, or integration. Do not touch application source, database/Supabase, Auth/MPIN, secrets, CI/CD, infrastructure, activation/publication/enrollment/assignment/student access, merge, or deployment.
 - Next step: blueprint Python Beginner first. Target learner age/grade and Python baseline are not explicit yet; make reasoned proposals in the blueprint and seek owner confirmation if these choices materially affect scope. Then complete Beginner before starting Intermediate, followed by Advance.
+
+
+### Python Beginner blueprint completed — 2026-12-26
+
+- Approved learner bands: Beginner grades 4–6 SD; Intermediate grades 7–9 SMP; Advance SMA.
+- Beginner blueprint: `docs/PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md` (16 topics, prerequisite progression, learner outcomes, project direction, scope boundaries).
+- Teaching baseline proposed: Python 3.12+, no third-party packages in Beginner.
+- Next task: author the complete Beginner curriculum using the 12-node Python adaptation and existing Bits2Bytes assessment contracts. Do not start Intermediate until Beginner authoring and audits are complete.
+- Blueprint is not full curriculum content. No code has yet been runtime-tested. Continue documentation-only on `preview`; no editor/runtime, application source, integration, DB/Supabase, IDs, activation/publication, deployment, or merge.
