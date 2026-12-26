@@ -86,7 +86,8 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - File1.GotText(text) → Web1.JsonTextDecodeWithDictionaries(text) → periksa hasil berupa List.
 - For each Dictionary: ambil id, judul, kategori, tahun; periksa field wajib, tipe nilai, dan ID unik. Record tidak valid dihitung dan dilewati dengan alasan; record valid ditambahkan ke list baru.
 - Setelah loop selesai, simpan list valid dengan TinyDB1.StoreValue("portofolio", validList) dan panggil RenderPortofolio.
-- Button_Ekspor.Click: baca list dari TinyDB1.GetValue("portofolio", create empty list) → Web1.JsonTextEncode(list) → File1.SaveFile(text,"portofolio-backup.json"). File1.AfterFileSaved(fileName) menampilkan status selesai.
+- Button_Ekspor.Click: baca list dari TinyDB1.GetValue("portofolio", create empty list) → Web1.JsonObjectEncode(list) → File1.SaveFile(text,"portofolio-backup.json"). File1.AfterFileSaved(fileName) menampilkan status selesai.
+- Screen1.ErrorOccurred(component,functionName,errorNumber,message): tampilkan status gagal yang ringkas untuk error decode/encode/penyimpanan yang diteruskan; jangan menampilkan pesan sukses pada jalur error.
 - Untuk ekspor CSV bonus: susun header dan rows sebagai list-of-lists → gunakan `list to csv table` → File1.SaveFile(csvText, "portofolio-export.csv").
 - Jangan menganggap FilePicker.Selection sebagai path biasa; content URI memiliki aturan akses tersendiri.
 
