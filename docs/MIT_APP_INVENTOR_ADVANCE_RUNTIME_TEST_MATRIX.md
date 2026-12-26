@@ -57,12 +57,12 @@
 
 ## C. Kriteria kelulusan
 
-1. Semua ADV-RT-01–ADV-RT-16 dijalankan pada minimal satu perangkat Android target; kasus Bluetooth/CloudDB/location/sensor/media diuji pada perangkat yang mendukung fitur.
+1. Sebelum pilot, seluruh ADV-RT-01–ADV-RT-16 harus memiliki langkah, expected result, kondisi tepi, kebutuhan perangkat/izin, dan fallback yang ditinjau secara statis. Eksekusi runtime dilakukan bertahap selama pilot; kasus perangkat-spesifik harus diuji pada perangkat yang mendukung sebelum aktivitas terkait dinyatakan tervalidasi.
 2. Semua ADV-B2B-01–ADV-B2B-09 lulus setelah runtime records dan test access disiapkan dengan otorisasi terpisah.
 3. Tidak ada blocker kritis/high yang belum ditangani.
 4. Hasil Companion dan APK dicatat terpisah.
 5. Seluruh data uji adalah data fiktif; tidak menggunakan data pribadi, lokasi rumah, password, token, atau kredensial.
-6. Aktivasi/publication hanya dilakukan setelah laporan pengujian ditinjau dan pemilik memberi persetujuan eksplisit.
+6. Hasil runtime yang belum dijalankan tetap Belum diuji; jangan mengklaim PASS. APK diuji terpisah pada milestone yang ditetapkan. Aktivasi/publication tetap mengikuti otorisasi pemilik dan gerbang integrasi Bits2Bytes yang terpisah.
 
 
 ## D. Gerbang rilis vs validasi runtime selama pilot
