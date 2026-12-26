@@ -10,8 +10,7 @@ Scratch Beginner (module 29), Scratch Intermediate (module 32), and Scratch Adva
 
 ### MIT App Inventor Intermediate — activation readiness
 
-Editorial content is complete, but Intermediate is not yet a runtime module and is not available to students. The application-side Admin/Staff Preview and Student Lesson Engine paths are module-driven; see [activation readiness and data handoff](docs/MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md) for the required runtime content contract and activation sequence. No module ID is assumed, and no database import, publication, enrollment, assignment, or student release is implied by the documentation.
-
+The full curriculum is now imported into the existing Supabase project as draft: module **37**, topic IDs **264–279**, and Final Boss assessment **8**. It contains 192 learning nodes, 80 Formal Quiz questions, and 20 Final Boss questions. The module remains inactive, all 16 topics remain draft, and no student access has been released. See [activation readiness and runtime verification](docs/MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md). Activation, publication, enrollment, assignment, and student release remain separate owner-approved actions.
 ## Project and infrastructure
 
 - Repository: `soKrizpy/b2b-v6`.
