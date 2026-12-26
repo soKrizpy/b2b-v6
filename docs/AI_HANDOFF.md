@@ -830,9 +830,10 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 
 ## 2026-12-26 — MIT App Inventor Intermediate activation handoff
 
-- Konten Intermediate tetap dokumentasi editorial; belum ada module/topic runtime IDs terverifikasi dan belum ada import/publikasi/assignment/release siswa.
-- Student Lesson Workspace menerima `formativeCheck` yang ditulis per topik; daftar soal Scratch hanya fallback untuk module ID Scratch Beginner. Quiz mengambil lima soal dari `lesson_content`; Final Boss mengambil assessment dari modul enrollment terpilih dan memvalidasi 20 soal.
-- Admin → Materi & Proyek sudah membaca modul MIT App Inventor berdasarkan judul dan menampilkan topik dalam mode read-only. Student Quest Map dan dashboard memilih enrollment aktif.
-- Handoff backend yang masih terbuka: `src/app/api/tutor/reports/[meetingId]/[studentId]/route.ts` masih menyimpan `module_name: "Scratch Beginner"` secara tetap pada jalur operasional. Pemilik backend perlu membuat metadata laporan mengikuti modul aktual dari relasi topik, tanpa menerima nama modul dari klien. ChatGPT tidak mengubah API/backend tersebut.
+- Runtime content sudah diimpor ke Supabase: module **37**, topics **264–279**, Final Boss assessment **8**. Seluruh 16 topik tetap draft; module `is_active=false`; belum ada publication, assignment, enrollment, atau student release.
+- Data terverifikasi: 192 learning nodes, 80 Formal Quiz questions dengan explanations, 16 formative checks, 16 reflections, 16 Bonus Missions, dan 20 Final Boss questions.
+- Student Lesson Workspace menerima `formativeCheck` per topik; fallback Scratch hanya untuk module ID Scratch Beginner. Quiz mengambil lima soal dari `lesson_content`; Final Boss mengambil assessment dari modul enrollment terpilih.
+- Admin → Materi & Proyek membaca modul MIT App Inventor berdasarkan judul dan menampilkan topik read-only. Admin Preview audit untuk module 37 masih perlu dilakukan.
+- Handoff backend yang masih terbuka: `src/app/api/tutor/reports/[meetingId]/[studentId]/route.ts` masih menyimpan `module_name: "Scratch Beginner"` secara tetap. Backend owner harus mengambil nama modul dari relasi topik→modul terverifikasi, bukan input klien. ChatGPT tidak mengubah API/backend.
 - Preview UI-only: empty state Tutor Reports digeneralisasi menjadi “modul yang aktif”.
-- Jangan import, aktifkan, publikasikan, assign, enroll, release, deploy manual, atau merge tanpa otorisasi khusus. Verifikasi semua perubahan pada exact Preview SHA; E2E wajib PASS.
+- Module activation, topic publication, assignment, enrollment, student release, merge, dan Production deployment tetap memerlukan otorisasi spesifik. Verifikasi CI/E2E exact Preview SHA sebelum menyatakan siap.
