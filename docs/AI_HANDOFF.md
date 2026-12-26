@@ -867,3 +867,9 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Revalidated all four batches: 16 topics, 192 learning nodes, 16 four-field Project Briefs, 16 Bonus Missions, 16 two-option A/B checks with correct/incorrect feedback, 16 post-check Reflection placements, and 80 Formal Quiz questions with explanations.
 - Formal Quiz keys remain A/B/C/D = 20/20/20/20; Final Boss keys remain 5/5/5/5. Static length check: correct answer is not the longest option in 0/80 Formal Quiz and 0/20 Final Boss questions.
 - Remaining work is editorial/technical content review only: inspect each project's block sequence and component assumptions, then refine age/level fit, wording, and consistency. Actual MIT App Inventor Editor, AI2 Companion, Android, and APK execution remain unverified and are not being claimed as passed.
+
+
+## Post-authoring Block Recipes contract pass (2026-12-26)
+
+- Rechecked all 16 recipes against current official MIT App Inventor component references. Corrected component instance names and explicit method/event usage for Clock.SystemTime, TinyDB GetValue/StoreValue/ClearTag, CloudDB CloudConnected/AppendValueToList/UpdateDone/CloudDBError, File ReadFrom/GotText/SaveFile/AfterFileSaved, BluetoothClient BytesAvailableToReceive/ReceiveText, and Screen PermissionDenied.
+- CloudDB sync now explicitly retains the local queue on errors and removes an entry only after the matching update completes. File recipes distinguish packaged assets (
