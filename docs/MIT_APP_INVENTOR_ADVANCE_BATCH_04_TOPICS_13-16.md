@@ -2,16 +2,16 @@
 **Fokus:** Performa, aksesibilitas, strategi pengujian, dan capstone.
 
 ---
-## Topik 13 — Performa, Siklus Hidup, dan Efisiensi Aplikasi
+## Topik 13 — Performa, Timer, dan Efisiensi Aplikasi
 
-**Tujuan:** Mengurangi pekerjaan berulang, mengelola Clock/event, dan menjaga aplikasi tetap responsif.  
+**Tujuan:** Mengurangi pekerjaan berulang, mengendalikan Clock/event, dan menjaga aplikasi tetap responsif tanpa mengandalkan event siklus hidup yang tidak tersedia sebagai blok Screen standar.  
 **Prasyarat:** Event, Clock, List/Dictionary, prosedur, sensor, Web.  
-**Hasil belajar:** Dashboard yang hanya memperbarui data saat perlu dan menghentikan timer ketika tidak digunakan.
+**Hasil belajar:** Dashboard yang memperbarui data seperlunya, mengatur TimerEnabled dan TimerAlwaysFires dengan benar, serta menghentikan timer saat sesi tidak dibutuhkan.
 
 ### Project Brief
 - `title`: Dashboard Ringkas yang Efisien
 - `description`: Dashboard lokal yang menampilkan ringkasan tugas dan pembaruan berkala dengan penggunaan timer terkendali.
-- `instructions`: Gunakan Clock dengan interval yang masuk akal, hentikan timer ketika Screen tidak aktif atau pengguna menekan Berhenti, dan hindari memuat ulang seluruh daftar untuk perubahan satu item. Bandingkan jumlah pembaruan sebelum/sesudah optimasi.
+- `instructions`: Gunakan Clock dengan interval yang masuk akal dan TimerAlwaysFires=false agar Timer tidak terus berjalan ketika aplikasi tidak tampil. Sediakan tombol Mulai/Berhenti untuk mengendalikan TimerEnabled; jangan mengandalkan event OnPause/OnResume pada blok Screen standar. Hindari memuat ulang seluruh daftar untuk perubahan satu item. Bandingkan jumlah pembaruan sebelum/sesudah optimasi.
 - `referenceUrl`: https://ai2.appinventor.mit.edu/reference/components/sensors.html
 
 ### 12 Learning Nodes
@@ -19,16 +19,16 @@
 2. **Kenali Konsep** — Performa dipengaruhi jumlah event, operasi list, jaringan, timer, dan pembaruan tampilan.
 3. **Kenali Komponen** — Clock1, ListView_Tugas, Label_Ringkasan, Button_Mulai, Button_Berhenti, TinyDB1.
 4. **Rancang Tampilan** — Ringkasan angka dipisahkan dari daftar; status timer ditampilkan jelas.
-5. **Lihat Contoh Blocks** — Clock.Timer hanya melakukan pekerjaan ketika global sedangAktif true; atur TimerEnabled sesuai kebutuhan.
+5. **Lihat Contoh Blocks** — Atur Clock1.TimerAlwaysFires=false dan TimerEnabled=false saat awal. Clock.Timer bekerja hanya ketika sesiAktif dan TimerEnabled true.
 6. **Praktik 1** — Buat dataset 30 tugas fiktif. Ukur jumlah event pembaruan UI dengan penghitung diagnostik.
 7. **Praktik 2** — Ganti pemuatan ulang penuh dengan prosedur PerbaruiRingkasan dan perbarui item yang berubah bila memungkinkan.
-8. **Praktik 3** — Atur interval Clock dan hentikan ketika sesi selesai; pastikan tidak ada dua timer aktif yang menjalankan pekerjaan sama.
-9. **Rangkai Blocks Lengkap** — Mulai mengaktifkan Clock; Timer memeriksa status; perubahan data memanggil pembaruan terarah; Berhenti menonaktifkan Clock dan membersihkan status sesi.
-10. **Uji di Android** — Uji sesi pendek/panjang, pindah Screen, tombol berhenti, dan daftar besar.
+8. **Praktik 3** — Atur interval Clock, hentikan saat sesi selesai, dan pastikan hanya satu timer menjalankan pekerjaan. Pahami bahwa TimerAlwaysFires=false menghentikan event Timer ketika aplikasi tidak tampil; Screen standar tidak menyediakan event blok OnPause/OnResume.
+9. **Rangkai Blocks Lengkap** — Mulai: set sesiAktif=true dan TimerEnabled=true. Timer: jalankan satu pembaruan terjadwal. Berhenti: set sesiAktif=false dan TimerEnabled=false. Biarkan TimerAlwaysFires=false; jangan menjalankan pekerjaan latar belakang.
+10. **Uji di Android** — Uji sesi pendek/panjang, pindah Screen, tombol berhenti, aplikasi masuk latar belakang lalu kembali, dan daftar besar. Pastikan Timer tidak terus berjalan di latar belakang.
 11. **Cari dan Perbaiki** — Jika UI terasa lambat, periksa event yang berulang, operasi seluruh list, dan timer yang tetap aktif tanpa kebutuhan.
 12. **Rangkuman dan Siap Kirim** — Sertakan catatan sebelum/sesudah: frekuensi event, timer aktif, dan perilaku UI.
 
-**Pengujian:** (a) satu timer aktif; (b) tombol berhenti menghentikan event; (c) perubahan satu tugas tidak memuat ulang data yang tidak terkait; (d) UI tetap merespons.  
+**Pengujian:** (a) TimerEnabled awal false; (b) hanya satu timer aktif; (c) tombol Berhenti menghentikan event; (d) TimerAlwaysFires=false tidak menjalankan event saat aplikasi tidak tampil; (e) perubahan satu tugas tidak memuat ulang data yang tidak terkait.  
 **Bonus Mission:** Tambahkan mode hemat yang memperpanjang interval ketika aplikasi hanya menampilkan ringkasan.  
 **Cek Pemahaman (A/B):** Apa manfaat menonaktifkan Clock saat pembaruan berkala tidak diperlukan?  
 - A. Mengurangi event dan pekerjaan yang tidak memberi manfaat. **Benar.**
