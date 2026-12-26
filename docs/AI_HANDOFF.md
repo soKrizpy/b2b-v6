@@ -1059,3 +1059,14 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Belum diuji: seluruh snippet praktik/bonus, semua variasi input, dan versi Python selain 3.13.5. Batch 05 masih draft, bukan final.
 - Lanjutkan Batch 06 Topik 11–12 setelah pemeriksaan Batch 05. Python Advance tetap menunggu Intermediate selesai.
 - Scope tetap kurikulum/materi/dokumentasi. Tidak ada editor/runtime aplikasi, integrasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
+
+
+### Python Intermediate — Batch 06 Topik 11–12 (2026-12-26)
+
+- File: `docs/PYTHON_INTERMEDIATE_BATCH_06_TOPICS_11-12.md`.
+- Topik 11 Menyimpan Data Terstruktur dengan JSON; Topik 12 Mengolah Data CSV.
+- Progress authoring Intermediate: 12/16 topik (75%). Struktur awal: 24 nodes; 2 Project Brief empat field; 2 proyek utama; 2 Bonus Mission; 2 Cek A/B; 2 Refleksi; 10 Formal Quiz.
+- Kunci Formal Quiz: Topik 11 A-B-C-D-A; Topik 12 B-C-D-A-B.
+- Runtime Python 3.13.5: empat skenario proyek JSON dan tujuh skenario proyek CSV lulus. Batas pengujian: proyek utama pada skenario terpilih; seluruh snippet latihan/bonus dan semua jalur belum diuji.
+- Batch 06 masih draft. Lanjutkan Batch 07 Topik 13–14 (OOP dasar: class/object, method, komposisi) setelah mempertahankan batas QA yang jelas.
+- Scope tetap kurikulum/materi/dokumentasi. Jangan menyentuh editor/runtime aplikasi, integrasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge. Python Advance menunggu Intermediate final.
