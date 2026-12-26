@@ -1,56 +1,68 @@
 # Python Advance — Static Audit dan Progress
 
-**Tanggal mulai:** 2026-12-26  
-**Sasaran:** SMA  
-**Branch:** `preview`  
-**Status:** DRAFT — blueprint tersedia, authoring Batch 01 Topik 01–02 dimulai.
+**Tanggal authoring:** 2026-12-26  
+**Sasaran:** SMA · **Branch:** `preview`  
+**Status:** AUTHORING COMPLETE / QA IN PROGRESS — belum dinyatakan FINAL.
 
-## 1. Dokumen
+## 1. Dokumen kurikulum
 
 - Blueprint: `docs/PYTHON_ADVANCE_16_TOPIC_BLUEPRINT.md`
-- Batch 01: `docs/PYTHON_ADVANCE_BATCH_01_TOPICS_01-02.md`
-- Batch 02: `docs/PYTHON_ADVANCE_BATCH_02_TOPICS_03-04.md`; Batch 03–08 belum ditulis.
-- Final Boss 20 soal: belum ditulis.
+- Batch 01 Topik 01–02: `docs/PYTHON_ADVANCE_BATCH_01_TOPICS_01-02.md`
+- Batch 02 Topik 03–04: `docs/PYTHON_ADVANCE_BATCH_02_TOPICS_03-04.md`
+- Batch 03 Topik 05–06: `docs/PYTHON_ADVANCE_BATCH_03_TOPICS_05-06.md`
+- Batch 04 Topik 07–08: `docs/PYTHON_ADVANCE_BATCH_04_TOPICS_07-08.md`
+- Batch 05 Topik 09–10: `docs/PYTHON_ADVANCE_BATCH_05_TOPICS_09-10.md`
+- Batch 06 Topik 11–12: `docs/PYTHON_ADVANCE_BATCH_06_TOPICS_11-12.md`
+- Batch 07 Topik 13–14: `docs/PYTHON_ADVANCE_BATCH_07_TOPICS_13-14.md`
+- Batch 08 Topik 15–16: `docs/PYTHON_ADVANCE_BATCH_08_TOPICS_15-16.md`
+- Final Boss: `docs/PYTHON_ADVANCE_FINAL_BOSS_20_QUESTIONS.md`
 
-## 2. Target struktur
+## 2. Cakupan authoring
 
-| Elemen | Target | Status |
-|---|---:|---|
-| Topik | 16 | Blueprint 16/16 |
-| Learning nodes | 192 | Authoring 48/192 |
-| Project Brief empat field | 16 | 4/16 |
-| Proyek utama | 16 | 2/16 |
-| Bonus Mission | 16 | 2/16 |
-| Cek Pemahaman A/B | 16 | 2/16 |
-| Refleksi | 16 | 2/16 |
-| Formal Quiz | 80 | 20/80 |
-| Final Boss | 20 | 0/20 |
+| Elemen | Target | Authoring |
+|---|---:|---:|
+| Topik | 16 | 16/16 |
+| Learning nodes | 192 | 192/192 |
+| Project Brief empat field | 16 | 16/16 |
+| Proyek utama | 16 | 16/16 |
+| Bonus Mission | 16 | 16/16 |
+| Cek Pemahaman A/B | 16 | 16/16 |
+| Refleksi | 16 | 16/16 |
+| Formal Quiz | 80 | 80/80 |
+| Final Boss | 20 | 20/20 |
 
-## 3. Rencana asesmen
+Setiap topik memiliki 12 node sesuai pola Python: misi, konsep, sintaks, telusur kode, rancangan, tiga praktik, program lengkap, pengujian, debugging, dan rangkuman.
 
-- Formal Quiz: lima soal per topik; empat opsi A/B/C/D; satu kunci dan penjelasan.
-- Distribusi global Formal Quiz wajib A/B/C/D = 20/20/20/20.
-- Final Boss 20 soal; distribusi global A/B/C/D = 5/5/5/5.
-- Kunci benar tidak boleh konsisten menjadi opsi terpanjang.
-- Penjelasan harus mengajarkan alasan, bukan hanya menyebut kunci.
-- Distribusi kunci Batch 01–02 kumulatif saat ini A/B/C/D = 4/6/6/4; distribusi global akan diseimbangkan saat seluruh 80 soal tersedia.
+## 3. Distribusi kunci dan audit asesmen
 
-## 4. QA yang belum dilakukan
+- Final Boss: distribusi kunci A/B/C/D = 5/5/5/5.
+- Formal Quiz: hitungan sementara dari kunci per batch = A/B/C/D 21/24/19/16. **Belum memenuhi target 20/20/20/20.**
+- Tahap QA wajib: seimbangkan posisi kunci dengan mengubah urutan opsi (bukan mengganti kebenaran konsep), lalu hitung ulang seluruh 80 soal.
+- Verifikasi semantik setiap kunci dan penjelasan harus dilakukan setelah reposisi opsi.
+- Periksa panjang opsi agar kunci benar tidak sistematis menjadi opsi terpanjang.
 
-- Audit editorial mendalam kesesuaian SMA.
-- Pemeriksaan struktur lintas batch dan jumlah payload.
-- Verifikasi semantik seluruh 80 Formal Quiz dan 20 Final Boss.
-- Static syntax/import check pada Python 3.12+.
-- Runtime execution proyek dan skenario batas; belum ada klaim runtime PASS.
-- Rekonsiliasi seluruh output contoh.
+## 4. QA yang masih harus diselesaikan
 
-## 5. Batas dan status
+1. Pemeriksaan struktural lintas 8 batch: jumlah node, brief empat field, proyek, bonus, cek A/B, refleksi, dan lima quiz/topik.
+2. Rekonsiliasi distribusi kunci Formal Quiz menjadi 20/20/20/20.
+3. Verifikasi semantik semua 80 Formal Quiz dan 20 Final Boss setelah posisi kunci ditetapkan.
+4. Pemeriksaan editorial SMA: progresi konsep, konsistensi istilah, instruksi, dan keterbacaan.
+5. Static syntax/import check untuk semua blok Python pada Python 3.12+.
+6. Runtime execution proyek dan skenario batas. Belum ada klaim runtime PASS.
+7. Rekonsiliasi contoh output; angka berbasis waktu atau metadata sistem harus diberi label ilustratif.
 
-Kegiatan ini hanya authoring kurikulum dan dokumentasi. Tidak membuat module/topic ID, runtime records, editor, IDE, terminal produk, interpreter/runtime aplikasi, sandbox, code-execution service, integrasi, database/Supabase, Auth/MPIN, aktivasi, publikasi, enrollment, assignment, student access, CI/CD, deployment, atau merge.
+## 5. Catatan teknis/editorial yang perlu diperhatikan
 
-Python Advance tetap **DRAFT** sampai 16 topik, 192 nodes, seluruh asesmen, Final Boss, dan audit selesai. Pemeriksaan runtime dilaporkan terpisah dari status authoring.
+- Baseline Python 3.12+, standard library only; tidak ada dependency eksternal.
+- Python adalah kode teks biasa, bukan balok visual. Output terpisah dari kode.
+- Topik 11 contoh ukuran file bergantung encoding dan isi aktual; output sudah ditandai ilustratif dan perlu dicocokkan saat runtime.
+- Capstone terdiri dari empat modul; uji import dari folder proyek dan skenario JSON rusak. Validasi tipe/field JSON perlu diperketat sebelum runtime acceptance.
+- Topik concurrency menjelaskan batas GIL pada build standar dan tidak menjanjikan percepatan.
+- Semua contoh data fiktif; operasi file dibatasi folder latihan.
+- Tidak mengklaim seluruh snippet atau proyek sudah dieksekusi.
 
+## 6. Batas proyek
 
-## 6. Checkpoint authoring Batch 02
+Pekerjaan hanya kurikulum dan dokumentasi. Tidak membuat module/topic ID, runtime records, editor, IDE, terminal produk, interpreter/runtime aplikasi, sandbox, code-execution service, integrasi, database/Supabase, Auth/MPIN, aktivasi, publikasi, enrollment, assignment, student access, CI/CD, deployment, atau merge.
 
-Batch 02 Topik 03–04 telah ditambahkan: comprehension dan transformasi data; iterator dan generator. Keduanya memiliki 12 learning nodes, Project Brief, proyek, Bonus Mission, Cek A/B, refleksi, dan lima Formal Quiz. Total authoring sekarang 4/16 topik, 48/192 nodes, dan 20/80 Formal Quiz. Belum ada eksekusi runtime atau audit semantik menyeluruh.
+**Kesimpulan:** authoring Python Advance 16/16 topik dan Final Boss 20/20 selesai. Status QA masih terbuka, terutama distribusi kunci Formal Quiz, review semantik, dan verifikasi kode. Jangan menyatakan kurikulum FINAL sebelum seluruh QA selesai.
