@@ -901,3 +901,12 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Topic 12 corrects `LocationSensor.LocationChanged` to its official three-parameter signature (`latitude`, `longitude`, `altitude`), checks `HasLongitudeLatitude` and `HasAccuracy`, and does not treat coordinates `(0,0)` as an invalid sentinel.
 - Updated the related Block Recipes, Runtime Test Matrix, and Static Audit. Revalidated 80 Formal Quiz questions (A/B/C/D = 20/20/20/20) and 20 Final Boss questions (A/B/C/D = 5/5/5/5); no correct option is longest. No stale references to `JsonTextEncode`, the four-argument LocationChanged signature, or the old zero-accuracy wording remain in the reviewed curriculum files.
 - All runtime/device tests remain **Belum diuji**. This is documentation-only work on `preview`; no MIT App Inventor project execution, app integration, database, activation, publication, enrollment, assignment, merge, or Production deployment was performed.
+
+
+## 2026-12-26 — MIT App Inventor Advance staged runtime validation
+
+- Curriculum pre-pilot gates: editorial, structural/payload, static technical/component-contract, privacy, permission, and fallback audits must be complete; known critical/high issues must be resolved.
+- AI2 Companion and Android tests are intended to run progressively during supervised student learning. Do not block the entire curriculum solely because every project has not yet been executed on a physical device; equally, never mark untested cases PASS.
+- Device-specific activities require compatible hardware/permissions and documented fallback. APK build/install/run is a separate milestone from Companion testing.
+- See README, docs/MIT_APP_INVENTOR_ADVANCE_INTEGRATION_READINESS.md, and docs/MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md for the current rule.
+- This clarification does not authorize Advance runtime data creation, activation/publication, enrollment/assignment/student release, Bits2Bytes integration, merge, or deployment.
