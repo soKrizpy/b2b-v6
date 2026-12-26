@@ -797,3 +797,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - [Final Boss 20 soal](docs/PYTHON_INTERMEDIATE_FINAL_BOSS_20_QUESTIONS.md) sudah dibuat; distribusi kunci A/B/C/D = 5 masing-masing.
 - [Audit struktural dan asesmen](docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md) mencatat hasil serta pekerjaan yang masih terbuka.
 - Status tetap **DRAFT, belum FINAL**. Audit editorial baris demi baris, verifikasi semantik semua kunci, pemeriksaan seluruh snippet/output, dan pengujian runtime yang belum tercatat masih harus dituntaskan. Python Advance menunggu Intermediate FINAL.
+
+
+- Tambahan runtime audit pada Python 3.13.5: delapan proyek utama Batch 01–04 dijalankan ulang dan semuanya exit code 0 dengan output utama sesuai contoh. Proyek modular Topik 08 juga diuji dengan menjalankan `main.py`, menjalankan helper langsung, dan mengimpor helper tanpa menjalankan demo saat import.
+- Struktur dan distribusi asesmen diverifikasi ulang setelah koreksi: 16 topik/192 nodes/16 brief/16 proyek/16 bonus/16 cek A-B/16 refleksi/80 quiz; distribusi Formal Quiz A/B/C/D = 20/20/20/20. Final Boss memiliki 20 soal dan distribusi 5/5/5/5.
