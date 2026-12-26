@@ -1191,3 +1191,11 @@ Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenc
 - Tracker QA: `docs/PYTHON_ADVANCE_STATIC_AUDIT.md`. Authoring selesai; QA masih terbuka. Struktur 16 topik/192 nodes dan seluruh payload sudah dihitung; Formal Quiz keys A/B/C/D = 20/20/20/20; Final Boss 5/5/5/5. Lanjutkan review semantik/editorial, static syntax/import, dan runtime sebelum menyatakan FINAL.
 - Python harus tetap teks biasa, copyable; pisahkan code dan output. Baseline Python 3.12+, standard library only.
 - Cakupan tetap kurikulum/dokumentasi. Tidak ada module/topic IDs, runtime records, editor/runtime aplikasi, database, Auth/MPIN, aktivasi/publikasi, CI/CD, deployment, atau merge.
+
+
+### Python Advance — latest handoff (2026-12-27)
+
+- Authoring complete: 16/16 topics, 192 learning nodes, 16 four-field briefs, 16 main projects, 16 bonus missions, 16 A/B checks, 16 reflections, 80 Formal Quiz, and 20 Final Boss questions.
+- Verified Formal Quiz answer-key distribution A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Assessment semantics reviewed. Batch 08 Topic 15 first quiz option order was normalized to A/B/C/D without changing its correct answer.
+- Current audit: `docs/PYTHON_ADVANCE_STATIC_AUDIT.md`. Remaining non-runtime work: final editorial pass across all topics and static syntax/import verification. Runtime execution is not claimed; do not make optional runtime QA an automatic main-merge blocker absent a real compatibility failure or explicit release requirement.
+- Scope remains Python curriculum and documentation only. No app, editor/runtime product, DB/Supabase, Auth/MPIN, CI/CD configuration, or deployment changes.
