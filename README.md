@@ -664,3 +664,10 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 
 - [Batch 03 — Topik 05–08](docs/PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md) ditambahkan: operasi hitung, perbandingan/logika, percabangan, dan validasi input.
 - Progress authoring: 8/16 topik (50%). Seluruh kode masih **Belum diuji runtime**; audit final belum dilakukan.
+
+
+### Python Beginner — authoring Batch 04
+
+- [Batch 04 — Topik 09–12](docs/PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md) telah ditulis: while, for/range, break/continue, dan pengolahan string.
+- Progress authoring: **12/16 topik (75%)**. Topik 13–16 dan Final Boss 20 soal masih menunggu.
+- Materi masih draft; audit struktural/editorial/teknis dan eksekusi interpreter belum dilakukan. Tidak ada editor/runtime, integrasi, database, aktivasi, deploy, atau merge.
