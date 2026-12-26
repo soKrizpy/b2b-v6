@@ -74,3 +74,17 @@ Tidak ada ID yang boleh ditebak. Tim pemilik database perlu memeriksa pola impor
 - Tidak membuat fallback mock/localStorage dan tidak menghubungkan aplikasi ke layanan MIT eksternal.
 
 **Definition of ready:** kode aplikasi dapat menyajikan konten Intermediate melalui kontrak yang sama setelah data draft valid tersedia; aktivasi runtime tetap menunggu import oleh pemilik database, verifikasi exact IDs, QA, dan persetujuan aktivasi.
+
+
+## 6. Temuan integrasi lintas-role — handoff wajib
+
+Audit source Preview menemukan satu ketergantungan backend yang belum boleh diubah oleh ChatGPT:
+
+- `src/app/api/tutor/reports/[meetingId]/[studentId]/route.ts` mengisi `module_name: "Scratch Beginner"` secara tetap saat menyimpan ke tabel operasional `session_reports`.
+- Untuk sesi Intermediate, nilai metadata laporan berpotensi salah walaupun judul topik dan alur Tutor sudah module-driven.
+- Pemilik backend perlu mengubahnya agar nama modul berasal dari relasi topik/modul yang sudah diverifikasi oleh `getTutorReportDetail` (atau read path server yang setara), dengan validasi akses yang tetap sama. Jangan menebak nama modul dari input klien.
+- Ini menyentuh API/backend dan penulisan data laporan, sehingga ChatGPT tidak mengubahnya. Handoff ini bukan izin untuk migrasi/schema atau mutasi data.
+
+Perbaikan presentasi yang aman pada Preview: empty state daftar Laporan Tutor menggunakan istilah netral “modul yang aktif”, bukan Scratch Beginner.
+
+Sebelum Intermediate dinyatakan siap operasional, pemilik backend harus menyelesaikan dan menguji handoff tersebut. Tidak ada runtime data Intermediate yang dibuat oleh perubahan ini.
