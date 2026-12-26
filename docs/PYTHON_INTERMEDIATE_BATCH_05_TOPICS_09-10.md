@@ -328,12 +328,12 @@ D. Menghentikan seluruh pesan kesalahan dari interpreter Python.
 ### Soal 2
 Apa yang terjadi jika `int("tujuh")` dijalankan?
 
-A. Menghasilkan bilangan 7.
-B. Menghasilkan teks kosong.
-C. Menimbulkan `ValueError`.
+A. Menghasilkan teks kosong.
+B. Menimbulkan `ValueError`.
+C. Menghasilkan bilangan 7.
 D. Menghasilkan nilai `None`.
 
-**Kunci:** C.  
+**Kunci:** B.  
 **Penjelasan:** Teks tersebut bukan representasi integer yang dapat dibaca oleh `int()`, sehingga Python menimbulkan `ValueError`.
 
 ### Soal 3
@@ -341,32 +341,32 @@ Kapan blok `else` pada struktur `try` dijalankan?
 
 A. Saat program pertama kali dijalankan oleh interpreter Python.
 B. Ketika blok `try` mengalami exception yang berhasil ditangani.
-C. Setelah seluruh program selesai dijalankan.
-D. Saat blok `try` selesai tanpa exception.
+C. Saat blok `try` selesai tanpa exception.
+D. Setelah seluruh program selesai dijalankan.
 
-**Kunci:** D.  
+**Kunci:** C.  
 **Penjelasan:** `else` digunakan untuk langkah yang hanya perlu dilakukan jika bagian `try` berhasil.
 
 ### Soal 4
 Apa kegunaan `finally`?
 
 A. Menangani kesalahan konversi yang terjadi saja.
-B. Menjalankan langkah akhir pada kedua keadaan.
-C. Mengulang blok `try` sampai program berhasil berjalan.
-D. Mengubah exception menjadi angka baru.
+B. Mengulang blok `try` sampai program berhasil berjalan.
+C. Mengubah exception menjadi angka baru.
+D. Menjalankan langkah akhir pada kedua keadaan.
 
-**Kunci:** B.  
+**Kunci:** D.  
 **Penjelasan:** `finally` cocok untuk langkah akhir yang tetap perlu dilakukan baik terjadi exception maupun tidak.
 
 ### Soal 5
 Mengapa `except ValueError` lebih tepat daripada `except:` kosong untuk input angka?
 
-A. Memperbaiki seluruh input secara otomatis.
-B. Memastikan semua konversi selalu berhasil.
-C. Menangani konversi gagal secara terarah.
+A. Menangani konversi gagal secara terarah.
+B. Memperbaiki seluruh input secara otomatis.
+C. Memastikan semua konversi selalu berhasil.
 D. Menghapus keharusan memeriksa nilai input.
 
-**Kunci:** C.  
+**Kunci:** A.  
 **Penjelasan:** Penanganan spesifik menjaga program tetap informatif. Kesalahan lain tetap terlihat sehingga dapat diperbaiki.
 
 ---
@@ -742,32 +742,32 @@ Apa arti mode `"a"` saat membuka file?
 
 A. Membaca isi file yang sudah tersedia.
 B. Menghapus isi lama sebelum menulis.
-C. Memeriksa file tanpa membukanya.
-D. Menambahkan teks di akhir file.
+C. Menambahkan teks di akhir file.
+D. Memeriksa file tanpa membukanya.
 
-**Kunci:** D.  
+**Kunci:** C.  
 **Penjelasan:** Append menambahkan data di akhir dan mempertahankan isi yang sudah ada.
 
 ### Soal 3
 Exception apa yang biasanya muncul ketika file yang dibuka untuk dibaca tidak ditemukan?
 
-A. `FileNotFoundError`.
-B. `ZeroDivisionError`.
-C. `IndexError`.
-D. `NameError`.
+A. `ZeroDivisionError`.
+B. `IndexError`.
+C. `NameError`.
+D. `FileNotFoundError`.
 
-**Kunci:** A.  
+**Kunci:** D.  
 **Penjelasan:** Python memberi `FileNotFoundError` ketika lokasi file yang diminta tidak ditemukan.
 
 ### Soal 4
 Mengapa kita menulis `encoding="utf-8"` saat membuka file teks?
 
-A. Agar file dapat dibuka sebagai gambar.
-B. Agar angka otomatis berubah menjadi teks.
-C. Agar teks memakai pengkodean karakter UTF-8.
+A. Agar teks memakai pengkodean karakter UTF-8.
+B. Agar file dapat dibuka sebagai gambar.
+C. Agar angka otomatis berubah menjadi teks.
 D. Agar file hanya dapat dibuka pada perangkat dan aplikasi tertentu.
 
-**Kunci:** C.  
+**Kunci:** A.  
 **Penjelasan:** UTF-8 mendukung banyak karakter dan membantu menjaga teks tetap terbaca dengan benar.
 
 ### Soal 5
