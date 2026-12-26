@@ -371,7 +371,7 @@ D. Menghapus keharusan memeriksa nilai input.
 
 ---
 
-# Topik 10 — Formal Quiz
+# Formal Quiz
 
 ### Soal 1
 Apa kegunaan `with open(...)`?
