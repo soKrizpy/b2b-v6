@@ -140,7 +140,7 @@ B. Mempertahankan metadata fungsi asli pada wrapper.
    B. Mengubah fungsi menjadi generator.  
    C. Meneruskan argumen posisi dan bernama.  
    D. Mengubah hasil menjadi tuple.  
-   **Kunci: C.** Keduanya membuat wrapper dapat menerima berbagai pola pemanggilan fungsi.
+   **Kunci: D.** Keduanya membuat wrapper dapat menerima berbagai pola pemanggilan fungsi.
 
 3. Mengapa wrapper perlu mengembalikan hasil fungsi asli?  
    A. Agar nama modul berubah.  
@@ -296,7 +296,7 @@ B. Menjamin file ditutup saat blok selesai, termasuk ketika terjadi exception.
    B. Mengulang blok dari awal.  
    C. Menjalankan tahap keluar/pembersihan.  
    D. Mengubah encoding menjadi default.  
-   **Kunci: C.** Protokol context manager mengatur proses masuk dan keluar.
+   **Kunci: D.** Protokol context manager mengatur proses masuk dan keluar.
 
 2. Mode file apa yang menambahkan teks tanpa memotong isi lama?  
    A. `a`  
