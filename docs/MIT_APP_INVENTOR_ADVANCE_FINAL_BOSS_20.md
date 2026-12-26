@@ -74,7 +74,7 @@
    A. Menjelaskan bahwa pilihan file berasal dari sistem.
    B. Menangani hasil pemilihan sesuai dukungan komponen.  
    C. Menampilkan status jika file tidak dapat diakses.  
-   D. Mengubah URI menjadi path filesystem dengan menebak formatnya.  
+   D. Jangan menebak path filesystem dari URI.  
    **Kunci: D.** Pembahasan: URI bukan selalu path biasa; jangan mengarang konversi.
 
 11. Sensor tidak tersedia pada perangkat uji. Apa respons aplikasi yang paling baik?  
