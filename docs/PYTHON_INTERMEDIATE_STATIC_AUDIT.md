@@ -1,6 +1,6 @@
 # Python Intermediate — Audit Struktural dan Asesmen
 
-**Status:** Struktur, editorial, semantik, sintaks, runtime seluruh 128 blok, dan rekonsiliasi manual 69/69 blok Output lulus pada Python 3.13.5. Verifikasi kompatibilitas Python 3.12 masih BLOCKED karena interpreter tidak tersedia; modul tetap DRAFT.  
+**Status:** Struktur, editorial, semantik, sintaks, dan runtime seluruh 128 blok lulus pada Python 3.13.5. Contoh kode/output telah ditinjau manual di seluruh batch, tetapi belum ada rekonsiliasi otomatis menyeluruh terhadap setiap output. Verifikasi kompatibilitas Python 3.12 masih BLOCKED karena interpreter tidak tersedia; modul tetap DRAFT.  
 **Tanggal pemeriksaan:** 2026-12-26  
 **Branch:** `preview`  
 **Baseline kurikulum:** Python 3.12+, standard library saja.
@@ -91,7 +91,7 @@ Runtime yang telah tercatat pada materi batch menggunakan Python 3.13.5 dan menc
 
 Batas pengujian:
 - Seluruh 128 fenced Python blocks dari delapan batch telah dieksekusi pada Python 3.13.5; rincian ada di Bagian 15.
-- Seluruh 69 blok Output eksplisit pada delapan batch telah dicocokkan secara manual dengan perilaku/hasil aktual: 69/69 sesuai. Ini rekonsiliasi manual, bukan automated character-by-character diff.
+- Contoh kode dan output pada seluruh batch telah ditinjau manual. Namun, belum ada automated character-by-character diff atau rekonsiliasi menyeluruh yang menghitung semua blok Output; jangan mengklaim jumlah output yang telah dicocokkan.
 - Skenario runtime terpilih pada 16 proyek utama dan kasus batas yang relevan telah diuji; hasil ini tidak menyatakan semua kombinasi input yang mungkin telah diuji.
 - Verifikasi kompatibilitas runtime Python 3.12 masih BLOCKED karena interpreter tidak tersedia.
 - Batch 01: kedua proyek utama dijalankan pada audit ini; proyek interaktif diuji dengan satu sesi input contoh.
@@ -179,7 +179,8 @@ Status tahap ini: **PASS untuk review editorial dan semantik Topik 13–16 serta
 - [x] Audit editorial baris demi baris untuk 16 topik: ketepatan konsep, urutan belajar, bahasa SMP, dan konsistensi istilah.
 - [x] Review semantik seluruh 80 kunci Formal Quiz dan penjelasannya; seluruh kunci cocok dengan opsi yang benar dan rotasi global.
 - [x] Pemeriksaan manual contoh kode, label source/output, dan konsistensi output pada seluruh batch.
-- [x] Rekonsiliasi manual seluruh 69 blok Output eksplisit: 69/69 sesuai dengan hasil/perilaku kode yang dijalankan. Tidak diklaim sebagai automated character-by-character diff.
+- [x] Review manual contoh kode dan output pada seluruh batch.
+- [ ] Rekonsiliasi output terukur untuk setiap blok Output belum dilakukan; tidak ada klaim 69/69 untuk Intermediate.
 - [x] Jalankan skenario runtime terpilih pada seluruh 16 proyek utama, termasuk kasus batas/negatif yang relevan untuk setiap proyek.
 - [x] Eksekusi seluruh 128 blok Python pada delapan batch telah dilakukan pada Python 3.13.5; snippet yang bergantung pada node sebelumnya dijalankan dalam rangkaian konteks yang sesuai.
 - [ ] **BLOCKED — verifikasi Python 3.12.** Runtime langsung yang tersedia hanya Python 3.13.5; executable Python 3.12/3.14/PyPy tidak tersedia. Tidak menjalankan CI/CD atau mengubah baseline untuk menutupi keterbatasan ini.
@@ -190,7 +191,7 @@ Status tahap ini: **PASS untuk review editorial dan semantik Topik 13–16 serta
 
 Pekerjaan ini hanya menyentuh kurikulum, materi, dan dokumentasi pada branch `preview`. Tidak ada perubahan editor/runtime aplikasi, layanan eksekusi, backend, database/Supabase, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
 
-**Kesimpulan saat ini:** Struktur 16 topik, audit editorial/semantik, 128/128 blok runtime, dan 69/69 blok Output telah lulus pada Python 3.13.5. Python Intermediate tetap DRAFT karena baseline minimum Python 3.12 belum dapat diuji langsung. Tidak ada klaim kompatibilitas Python 3.12 sebelum bukti runtime tersedia.
+**Kesimpulan saat ini:** Struktur 16 topik, audit editorial/semantik, dan runtime 128/128 blok telah lulus pada Python 3.13.5. Review manual contoh kode/output telah dilakukan, tetapi rekonsiliasi output menyeluruh belum ditutup. Python Intermediate tetap DRAFT karena baseline minimum Python 3.12 belum dapat diuji langsung.
 
 
 ## 13. Runtime audit tambahan — Batch 01–03 (2026-12-26)
@@ -240,7 +241,7 @@ Seluruh 128 fenced Python code blocks dari delapan dokumen batch telah dieksekus
 Batas interpretasi hasil:
 - Uji ini mencatat keberhasilan eksekusi dan ketiadaan exception untuk blok kode. Beberapa potongan yang merupakan lanjutan dari definisi atau data pada node sebelumnya dijalankan bersama konteks yang diperlukan.
 - Proyek file I/O dijalankan di direktori sementara yang terisolasi; file JSON/CSV dan arsip teks tidak menyentuh data pengguna.
-- Seluruh 69 blok Output eksplisit juga telah direkonsiliasi secara manual dan sesuai. Rekonsiliasi tersebut bukan automated character-by-character diff untuk semua kemungkinan format/whitespace.
+- Contoh kode dan output telah ditinjau manual pada seluruh batch, tetapi belum dilakukan rekonsiliasi menyeluruh yang menghitung setiap blok Output atau automated character-by-character diff.
 - Jalur runtime terpilih untuk seluruh 16 proyek utama, termasuk kasus batas/negatif yang relevan dan tercatat pada tabel uji topik, telah diuji. Ini bukan jaminan seluruh kombinasi input yang mungkin.
 - Versi runtime yang terbukti hanya Python 3.13.5. Python 3.12+ masih baseline yang dituju; interpreter Python 3.12 belum tersedia untuk uji langsung.
 
