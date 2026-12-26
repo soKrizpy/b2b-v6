@@ -57,7 +57,7 @@ Ikuti `docs/CURRICULUM_MASTER_RULES.md` dan `docs/LESSON_ENGINE_CONTRACT.md`:
 | 10 | Sensor Gabungan dan Kalibrasi Interaksi | Menggabungkan AccelerometerSensor dan OrientationSensor, memeriksa ketersediaan, kalibrasi, ambang, dan penyaringan nilai | Aplikasi Kompas Gerak Eksperimen |
 | 11 | Komunikasi Bluetooth dengan Perangkat Eksternal | Membuat koneksi Bluetooth yang eksplisit, memeriksa status, mengirim/menerima pesan sederhana | Panel Kendali Perangkat Simulasi |
 | 12 | Aplikasi Berbasis Lokasi dengan Privasi | Menggunakan lokasi secara sadar izin, mengurangi presisi data, dan memberi kontrol pengguna | Jurnal Lokasi Fiktif / Pencatat Titik Kegiatan |
-| 13 | Performa, Siklus Hidup, dan Efisiensi Aplikasi | Mengurangi pekerjaan berulang, mengatur Clock/event, dan mengelola sumber daya | Dashboard Ringkas yang Efisien |
+| 13 | Performa, Timer, dan Efisiensi Aplikasi | Mengurangi pekerjaan berulang, mengatur Clock/event, dan mengelola sumber daya | Dashboard Ringkas yang Efisien |
 | 14 | Aksesibilitas, Lokalisasi, dan Ketahanan Antarmuka | Membuat UI dapat digunakan dengan ukuran teks/kontras/label yang baik dan format lokal yang konsisten | Aplikasi Informasi Inklusif |
 | 15 | Strategi Pengujian, Diagnostik, dan Persiapan Rilis | Menyusun test matrix, menguji kondisi tepi, mencatat defect, dan memeriksa kesiapan APK | Paket Uji dan Kandidat Rilis Aplikasi |
 | 16 | Capstone: Rancang dan Bangun Aplikasi Terintegrasi | Merumuskan masalah, memilih arsitektur, mengintegrasikan data/perangkat, menguji, dan mempresentasikan keputusan | Aplikasi Solusi Pilihan Siswa |
