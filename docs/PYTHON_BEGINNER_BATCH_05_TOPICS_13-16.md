@@ -641,9 +641,9 @@ Buat fungsi `cek_kelulusan(nilai)` yang mengembalikan True jika nilai minimal 75
 ## Cek Pemahaman
 **Pertanyaan:** Program berjalan tanpa error, tetapi hasil hitungnya salah. Jenis masalah ini disebut...
 - **A:** Kesalahan logika
-- **B:** Kesalahan warna
+- **B:** SyntaxError
 
-**Kunci A.** **Feedback benar:** Betul! Program dapat berjalan, tetapi instruksi atau rumusnya tidak sesuai tujuan. **Feedback salah:** Warna bukan jenis error Python. Periksa apakah rumus dan kondisi menghasilkan jawaban yang benar.
+**Kunci A.** **Feedback benar:** Betul! Program dapat berjalan, tetapi instruksi atau rumusnya tidak sesuai tujuan. **Feedback salah:** SyntaxError terjadi ketika aturan penulisan kode keliru. Jika program berjalan tetapi hasilnya salah, periksa rumus atau kondisi karena itu kesalahan logika.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
