@@ -1315,3 +1315,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Untuk mendukung kurikulum lintas-modul dengan metadata yang benar, pemilik backend perlu menurunkan nama modul dari relasi topic → module yang sudah diverifikasi di server; jangan percaya nilai modul dari klien.
 - ChatGPT tidak mengubah API/backend atau melakukan penulisan data laporan. Temuan dicatat sebagai handoff wajib sebelum Intermediate dinyatakan siap operasional.
 - UI empty state Tutor Reports di Preview menggunakan istilah netral “modul yang aktif”. Tidak ada perubahan database, Supabase, Auth/MPIN, enrollment, assignment, publication, atau student release.
+
+## 2026-12-26 — Owner-authorized Tutor Reports API module metadata fix
+
+- Owner instructed ChatGPT to take over the Tutor Reports API fix through completion. This grants a narrow exception to the normal backend ownership boundary only for resolving the report module title from the already-verified server-side topic → module relation and adding regression tests.
+- `getTutorReportDetail` now returns the verified active module title. The operational `session_reports` save uses that title for `module_name`, rather than the former hardcoded `Scratch Beginner` value or any client-provided value.
+- Missing module metadata fails closed. Existing same-origin, Tutor authentication, meeting ownership, attendee, active-module, and student-enrollment checks are preserved.
+- Tests cover Scratch Beginner, MIT App Inventor Intermediate, missing module metadata, and cross-origin rejection.
+- This exception does not authorize Auth/security, MPIN, Supabase/schema/data mutations, secrets, CI/CD, merge, or Production deployment. Implementation is confined to `preview`.
