@@ -38,11 +38,11 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 ## 4. Migrasi lokal — Portofolio Offline
 **Komponen:** TinyDB1, ListView_Karya, Label_Versi.
 
-- Screen.Initialize: set global versi ke TinyDB1.GetValue("schemaVersion", 1).
+- Screen1.Initialize: set global versi ke TinyDB1.GetValue("schemaVersion", 1).
 - Jika versi = 1: baca tag `portofolioV1`; buat global hasilV2 sebagai empty list; for each record lama → buat Dictionary baru (judul, catatan, kategori default “Belum dikategorikan”, tanggal default empty text) → add ke hasilV2.
 - Verifikasi: jumlah record lama = jumlah record baru dan semua record baru memiliki field wajib. Jika gagal, tampilkan pesan dan jangan mengubah tag sumber/versi.
 - Jika lolos: TinyDB1.StoreValue("portofolioV2", hasilV2) → baca ulang tag baru → verifikasi jumlah dan field → baru TinyDB1.StoreValue("schemaVersion", 2).
-- Jika versi = 2, muat data V2. Jika versi lebih tinggi/tidak dikenal, hentikan migrasi dan tampilkan pesan aman.
+- Jika versi = 2, muat data V2 dari TinyDB1.GetValue("portofolioV2", create empty list). Jika versi lebih tinggi/tidak dikenal, hentikan migrasi dan tampilkan pesan aman.
 - Jangan memakai TinyDB1.ClearAll; tag V1 dipertahankan sampai pemulihan tidak lagi diperlukan.
 
 ## 5. Asinkron — Dashboard Multi-Sumber
@@ -67,8 +67,8 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 ## 7. Sinkronisasi — Catatan Tim Simulasi
 **Komponen:** TinyDB1, CloudDB1, Button_SimpanLokal, Button_Sinkronkan, ListView_Konflik.
 
-- Saat menyimpan lokal: bentuk Dictionary changeId, recordId, revision, deviceAlias, textValue, createdAtDemo → tambahkan ke antrean lalu simpan dengan TinyDB1.StoreValue("syncQueue", queue).
-- Button_Sinkronkan.Click: periksa CloudDB1.CloudConnected(). Jika false, pertahankan antrean dan tampilkan status offline.
+- Saat menyimpan lokal: bentuk Dictionary changeId, recordId, revision, deviceAlias, textValue, createdAtDemo → tambahkan ke queue → TinyDB1.StoreValue("syncQueue", queue).
+- Button_Sinkronkan.Click: baca queue dari TinyDB1.GetValue("syncQueue", create empty list) → periksa CloudDB1.CloudConnected(). Jika false, pertahankan antrean dan tampilkan status offline.
 - Jika online: kirim satu entri antrean melalui `CloudDB1.AppendValueToList("advance_training_log", entry)`. Tangani CloudDB1.UpdateDone(tag, operation); hanya tandai terkirim setelah operasi berhasil. Pada CloudDB1.CloudDBError(message), pertahankan antrean dan tampilkan opsi coba lagi.
 - Minta log bersama menggunakan CloudDB1.GetValue("advance_training_log", create empty list); tangani GotValue(tag,value).
 - Kelompokkan log berdasarkan recordId. Jika ada dua perubahan berbeda pada revisi yang sama, tampilkan keduanya sebagai konflik; jangan memilih pemenang diam-diam. Pengguna memilih versi atau membuat revisi baru.
@@ -112,7 +112,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Screen.Initialize: tampilkan BluetoothClient1.Available dan Enabled.
 - ListPicker_Perangkat.BeforePicking: set Elements ke BluetoothClient1.AddressesAndNames.
 - ListPicker_Perangkat.AfterPicking: gunakan `split at first " "` pada Selection; ambil bagian alamat sebelum spasi; panggil Connect(address). Periksa nilai balik dan IsConnected.
-- Tangani izin Bluetooth connect/scan melalui permission flow Android yang berlaku; jika ditolak, tampilkan status dan jangan lanjut.
+- Pada Android 12+, BluetoothClient1.AddressesAndNames/Connect dapat memicu Screen1.PermissionDenied(component,functionName,permissionName). Tampilkan alasan; jangan lanjut sampai izin diberikan. Jika izin ditolak, biarkan pengguna membatalkan.
 - Button_ON/OFF.Click: jika IsConnected, panggil SendText("ON\n") atau SendText("OFF\n"); jika tidak, tampilkan “Hubungkan perangkat dulu”.
 - Atur DelimiterByte ke 10 jika protokol perangkat menggunakan newline. Clock1.Timer: jika BluetoothClient1.IsConnected dan BluetoothClient1.BytesAvailableToReceive() > 0, panggil BluetoothClient1.ReceiveText(-1) lalu tampilkan balasan.
 - Button_Putus.Click: Disconnect dan nonaktifkan tombol kirim.
@@ -124,7 +124,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Status sesi awal false. Button_Mulai.Click: jelaskan tujuan, minta persetujuan, lalu set Enabled true dan sesi aktif.
 - LocationSensor1.LocationChanged(latitude,longitude,altitude,speed): hanya jika sesi aktif dan HasLongitudeLatitude true, tampilkan koordinat sementara.
 - Baca Accuracy; jika nilainya 0, tandai akurasi belum diketahui. Jangan menganggap 0,0 sebagai posisi yang valid.
-- Tangani permission ditolak dan StatusChanged provider. Jika provider belum tersedia, tampilkan “Menunggu lokasi”.
+- Tangani Screen1.PermissionDenied(component,functionName,permissionName) dan LocationSensor1.StatusChanged(provider,status). Jika izin ditolak atau provider belum tersedia, tampilkan status dan jangan menyimpan lokasi.
 - Button_Berhenti.Click: sesi false, Enabled false, dan hapus tampilan koordinat sementara.
 - Jangan menyimpan lokasi otomatis; mode demo memakai koordinat fiktif yang diberi label simulasi.
 
@@ -142,7 +142,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 
 - Buat Dictionary kamusID dan kamusEN dengan key yang sama untuk semua teks UI.
 - Prosedur AturBahasa(kode): untuk setiap key yang dipakai, ambil teks dari Dictionary bahasa terpilih lalu set Text komponen terkait.
-- Screen.Initialize: baca bahasa pilihan dari TinyDB1.GetValue("bahasa", "id") → AturBahasa.
+- Screen1.Initialize: baca bahasa pilihan dari TinyDB1.GetValue("bahasa", "id") → AturBahasa.
 - Button_Bahasa.Click: ubah kode bahasa → TinyDB1.StoreValue("bahasa", kode bahasa) → AturBahasa.
 - Set status dengan teks/label, bukan warna saja. Uji teks panjang, ukuran font, dan layar kecil.
 
