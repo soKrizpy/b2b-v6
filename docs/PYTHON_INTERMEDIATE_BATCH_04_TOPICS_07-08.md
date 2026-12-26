@@ -196,11 +196,11 @@ Tambahkan parameter default biaya_diskon=0. Kurangi diskon dari total dan pastik
 ## Formal Quiz — 5 soal
 
 **1. Apa yang terjadi jika parameter default tidak diberi argumen saat fungsi dipanggil?**
-- A. Nilai default digunakan
-- B. Python selalu memberi TypeError
-- C. Fungsi tidak dijalankan
-- D. Parameter dihapus
-**Kunci A.** Nilai default dipakai ketika argumen untuk parameter tersebut tidak diberikan.
+- C. Nilai default digunakan
+- D. Python selalu memberi TypeError
+- A. Fungsi tidak dijalankan
+- B. Parameter dihapus
+**Kunci C.** Nilai default dipakai ketika argumen untuk parameter tersebut tidak diberikan.
 
 **2. Apa hasil dari kode berikut?**
 ```python
@@ -209,32 +209,32 @@ def luas(panjang, lebar=4):
 
 print(luas(5))
 ```
-- A. 9
-- B. 20
-- C. 5
-- D. 4
-**Kunci B.** Argumen lebar tidak diberikan sehingga nilai default 4 digunakan; 5 dikali 4 menghasilkan 20.
+- C. 9
+- D. 20
+- A. 5
+- B. 4
+**Kunci D.** Argumen lebar tidak diberikan sehingga nilai default 4 digunakan; 5 dikali 4 menghasilkan 20.
 
 **3. Apa perbedaan utama print() dan return dalam fungsi?**
-- A. Keduanya selalu mengembalikan angka
-- B. print() membuat parameter baru
-- C. return mengirim nilai kembali, sedangkan print() menampilkan
-- D. return hanya dapat digunakan di luar fungsi
-**Kunci C.** print() menampilkan informasi; return memberikan nilai kepada pemanggil.
+- C. Keduanya selalu mengembalikan angka
+- D. print() membuat parameter baru
+- A. return mengirim nilai kembali, sedangkan print() menampilkan
+- B. return hanya dapat digunakan di luar fungsi
+**Kunci A.** print() menampilkan informasi; return memberikan nilai kepada pemanggil.
 
 **4. Bagaimana cara mengirim argumen dengan menyebut nama parameternya?**
-- A. Menggunakan indeks list
-- B. Menggunakan kurung kurawal
-- C. Menggunakan nama file
-- D. Menggunakan keyword argument
-**Kunci D.** Keyword argument menyebut nama parameter saat nilai dikirim.
+- C. Menggunakan indeks list
+- D. Menggunakan kurung kurawal
+- A. Menggunakan nama file
+- B. Menggunakan keyword argument
+**Kunci B.** Keyword argument menyebut nama parameter saat nilai dikirim.
 
 **5. Di mana variabel lokal dibuat?**
-- A. Di dalam fungsi tempat variabel tersebut ditetapkan
-- B. Hanya di dalam dictionary
-- C. Selalu di awal program
-- D. Hanya di dalam perulangan
-**Kunci A.** Variabel lokal dibuat di dalam fungsi dan digunakan pada ruang lingkup fungsi tersebut.
+- C. Di dalam fungsi tempat variabel tersebut ditetapkan
+- D. Hanya di dalam dictionary
+- A. Selalu di awal program
+- B. Hanya di dalam perulangan
+**Kunci C.** Variabel lokal dibuat di dalam fungsi dan digunakan pada ruang lingkup fungsi tersebut.
 
 ---
 
@@ -466,42 +466,42 @@ Buat modul ketiga agenda_format.py yang berisi fungsi untuk membuat judul agenda
 ## Formal Quiz — 5 soal
 
 **1. Apa yang disebut modul Python?**
-- A: Hanya sebuah variabel angka
-- B: File Python yang berisi kode dan dapat digunakan dari file lain
-- C: Perintah untuk menghapus folder
-- D: Jenis perulangan khusus
-**Kunci: B.** Modul adalah file yang dapat diimpor untuk menggunakan kode di dalamnya.
+- C: Hanya sebuah variabel angka
+- D: File Python yang berisi kode dan dapat digunakan dari file lain
+- A: Perintah untuk menghapus folder
+- B: Jenis perulangan khusus
+**Kunci: D.** Modul adalah file yang dapat diimpor untuk menggunakan kode di dalamnya.
 
 **2. Apa hasil dari kode berikut?**
 ```python
 from math import ceil
 print(ceil(2.1))
 ```
-- A: 2.1
-- B: 2
-- C: 3
-- D: 1
-**Kunci: C.** ceil() membulatkan ke bilangan bulat ke atas, sehingga 2.1 menjadi 3.
+- C: 2.1
+- D: 2
+- A: 3
+- B: 1
+**Kunci: A.** ceil() membulatkan ke bilangan bulat ke atas, sehingga 2.1 menjadi 3.
 
 **3. Mengapa nama file proyek sebaiknya tidak memakai nama seperti random.py?**
-- A: Karena semua file harus bernama main.py
-- B: Karena Python tidak dapat membaca huruf acak
-- C: Karena file tersebut otomatis menjadi folder
-- D: Karena nama tersebut dapat bertabrakan dengan modul standard library
-**Kunci: D.** Nama file yang sama dapat membuat Python mengimpor file proyek, bukan modul standard library yang dimaksud.
+- C: Karena semua file harus bernama main.py
+- D: Karena Python tidak dapat membaca huruf acak
+- A: Karena file tersebut otomatis menjadi folder
+- B: Karena nama tersebut dapat bertabrakan dengan modul standard library
+**Kunci: B.** Nama file yang sama dapat membuat Python mengimpor file proyek, bukan modul standard library yang dimaksud.
 
 **4. Kapan blok if __name__ == "__main__": dijalankan?**
-- A: Ketika file dijalankan langsung sebagai program utama
-- B: Hanya ketika file dihapus
-- C: Saat komputer dinyalakan
-- D: Setiap kali file diimpor
-**Kunci: A.** Saat file dijalankan langsung, __name__ bernilai __main__.
+- C: Ketika file dijalankan langsung sebagai program utama
+- D: Hanya ketika file dihapus
+- A: Saat komputer dinyalakan
+- B: Setiap kali file diimpor
+**Kunci: C.** Saat file dijalankan langsung, __name__ bernilai __main__.
 
 **5. Apa yang perlu diperiksa ketika Python memberi ModuleNotFoundError untuk modul buatan sendiri?**
-- A: Warna layar terminal
-- B: Nama file, lokasi file, dan folder tempat program dijalankan
-- C: Jumlah komentar dalam file
-- D: Nama variabel angka
+- C: Warna layar terminal
+- D: Nama file, lokasi file, dan folder tempat program dijalankan
+- A: Jumlah komentar dalam file
+- B: Nama variabel angka
 **Kunci: B. Python harus dapat menemukan file modul pada lokasi pencarian yang sesuai.
 
 ---
