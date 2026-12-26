@@ -256,3 +256,17 @@ Batch 05 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_05_TOPICS_09-10.md`.
 - Runtime belum mencakup semua listing praktik/bonus, seluruh jalur input, atau versi interpreter lain. Tidak mengklaim QA runtime lengkap.
 - Batch 05 masih draft; audit editorial, distraktor, teknis seluruh snippet, dan QA lebih luas tetap terbuka. Progress authoring Intermediate menjadi 10/16 topik.
 - Tidak ada perubahan aplikasi, editor/runtime, database, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
+
+
+## 18. Python Intermediate Batch 06 — Topik 11–12 (2026-12-26)
+
+Batch 06 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_06_TOPICS_11-12.md`.
+
+- Topik 11: Menyimpan Data Terstruktur dengan JSON — `json.dump()`, `json.load()`, pemeriksaan bentuk dictionary dan key wajib, serta penanganan file hilang/JSON rusak.
+- Topik 12: Mengolah Data CSV — `csv.DictReader()`, `csv.DictWriter()`, validasi header/nama/skor, perhitungan ringkasan, dan penulisan CSV.
+- Pemeriksaan struktur: 2 topik; 24 learning nodes; 2 Project Brief empat field; 2 proyek utama; 2 Bonus Mission; 2 Cek Pemahaman A/B; 2 Refleksi; 10 Formal Quiz.
+- Rotasi kunci: Topik 11 A-B-C-D-A; Topik 12 B-C-D-A-B.
+- Runtime Python 3.13.5: proyek JSON lulus empat skenario (simpan/baca valid, JSON rusak, tipe data bukan dictionary, key wajib hilang). Proyek CSV lulus tujuh skenario (file hilang, data valid dan ringkasan terverifikasi, header salah, nama kosong, skor teks, skor di luar rentang, tanpa record).
+- Pengujian dilakukan pada folder sementara. Hasil ini terbatas pada dua proyek utama dan skenario yang disebut; tidak membuktikan seluruh snippet, semua variasi jalur, atau kompatibilitas lintas versi.
+- Batch 06 masih draft; audit editorial dan teknis menyeluruh modul Intermediate tetap terbuka. Progress authoring menjadi 12/16 topik (75%).
+- Tidak ada perubahan aplikasi, editor/runtime, database, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
