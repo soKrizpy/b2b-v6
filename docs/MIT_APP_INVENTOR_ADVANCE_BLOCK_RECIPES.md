@@ -49,11 +49,11 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 ## 5. Asinkron — Dashboard Multi-Sumber
 **Komponen:** WebRingkas, WebDetail, Button_Muat, Label_StatusRingkas, Label_StatusDetail.
 
-- Button_Muat.Click: jika request panel sedang aktif, abaikan klik ganda; jika tidak, set status “Memuat” untuk kedua panel dan panggil WebRingkas.Get serta WebDetail.Get.
 - Gunakan dua komponen Web berbeda agar event GotText dapat dipetakan ke panelnya.
-- WebRingkas.GotText(url,responseCode,responseType,responseContent): periksa responseCode sukses → decode JSON → validasi tipe/field → update panel ringkas. Jika gagal, update status panel ringkas saja.
-- WebDetail.GotText: pola sama untuk panel detail. Selesaikan status busy panel terkait di jalur sukses maupun gagal.
-- Untuk reload berturut-turut, tambahkan token unik pada query request dan cocokkan URL yang kembali dengan URL aktif, atau nonaktifkan tombol sampai respons selesai. Jangan memakai counter lokal yang tidak dapat dikaitkan ke respons.
+- Button_Muat.Click: naikkan global requestSeq; buat token unik dari Clock1.SystemTime() + "-" + requestSeq. Bentuk URL masing-masing endpoint dengan query `_request=` token (gunakan `&` jika URL sudah memiliki query), simpan sebagai activeUrlRingkas/activeUrlDetail, set status kedua panel “Memuat”, lalu panggil WebRingkas.Get dan WebDetail.Get.
+- WebRingkas.GotText(url,responseCode,responseType,responseContent): jika url tidak sama dengan activeUrlRingkas, abaikan respons usang. Jika cocok, periksa responseCode sukses → decode JSON → validasi tipe/field → update panel ringkas. Jika gagal, update status panel ringkas saja.
+- WebDetail.GotText: pola sama, cocokkan url dengan activeUrlDetail sebelum memproses. Selesaikan status busy panel terkait hanya untuk respons aktif, baik sukses maupun gagal.
+- Token pada URL dapat dikaitkan dengan parameter `url` yang diterima GotText. Jangan membandingkan penghitung lokal saja karena nomor tersebut tidak ikut dikirim balik oleh event.
 - Jangan mengurai responseContent ketika responseCode bukan sukses.
 
 ## 6. Pagination API — Penjelajah Dataset Publik
