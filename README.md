@@ -47,6 +47,17 @@ Scratch Beginner (module 29), Scratch Intermediate (module 32), and Scratch Adva
 
 ## AI agent boundaries
 
+**Keputusan pemilik proyek — 25 Desember 2026 (berlaku): ChatGPT/GAS adalah penanggung jawab utama KURIKULUM sekaligus UI/UX Bits2Bytes.** Ini bukan sekadar bantuan atau review. ChatGPT/GAS memimpin riset, perancangan, penulisan, audit, revisi, dokumentasi, dan pemeliharaan kurikulum; juga memimpin audit serta implementasi UI/UX dan frontend presentational yang diizinkan.
+
+ChatGPT/GAS juga berwenang mengerjakan **integrasi internal kurikulum di aplikasi Bits2Bytes**: application-level read/query paths, content-contract mapping, Admin module visibility/editor presentation, serta wiring ke Lesson Engine dan alur asesmen/refleksi yang sudah ada. Tidak diperlukan integrasi eksternal/API/akun/sinkronisasi dengan MIT App Inventor atau platform belajar lain.
+
+**Batas tanggung jawab yang tetap:** agent pengembang utama menangani backend di luar integrasi konten yang disetujui, database/Supabase dan seluruh mutasinya, Auth/authorization/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, serta integrasi lintas-layer yang sensitif terhadap keamanan. ChatGPT/GAS tidak boleh mengubah area tersebut. Tidak boleh membuat atau mengubah schema/table/column/row, SQL/migration/RPC/trigger/RLS/Storage, data siswa, credential, atau konfigurasi deployment. Jika kebutuhan kurikulum/UI memerlukan perubahan pada area itu, siapkan spesifikasi dan berhenti untuk meminta otorisasi terpisah.
+
+Semua pekerjaan proyek dilakukan di branch `preview`; merge ke `main`, deployment, dan promosi Production tetap memerlukan persetujuan eksplisit terpisah. MPIN tetap tunduk pada freeze owner-only yang tertulis di `AGENTS.md` dan tidak termasuk kewenangan takeover ini.
+
+Dokumen otoritatif: [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md), [AI Handoff](docs/AI_HANDOFF.md), dan [Decision Log](docs/DECISION_LOG.md). Jika dokumen lama menyebut GAS hanya UI/UX atau kurikulum milik agent lain, anggap pernyataan itu telah disupersesi oleh keputusan pemilik 2026-12-25 ini.
+
+
 - Read `AGENTS.md` and [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md).
 - ChatGPT/GAS owns curriculum, UI/UX, and the explicitly owner-approved INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content mapping, Admin module visibility/editor presentation, and reuse of the existing Lesson Engine.
 - This does not mean connecting Bits2Bytes to MIT App Inventor. Students open MIT App Inventor independently for practice.
