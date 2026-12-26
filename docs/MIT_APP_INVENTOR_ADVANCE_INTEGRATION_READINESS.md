@@ -144,3 +144,8 @@ Assemble each project in the current editor and test in AI2 Companion. Physical-
 - **Student/Tutor authenticated flows:** Not tested with Advance runtime data.
 - **MIT App Inventor projects / AI2 Companion / Android / APK:** Belum diuji.
 - **Database module creation, activation, publication, enrollment, and student release:** Not performed; separate explicit approval required.
+
+## 7. Supporting implementation/test documents
+
+- [Block Recipes](MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md): event-by-event assembly sequences for all 16 projects.
+- [Runtime Test Matrix](MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md): 16 project/device test cases plus 9 Bits2Bytes role-flow cases. All remain **Belum diuji**.
