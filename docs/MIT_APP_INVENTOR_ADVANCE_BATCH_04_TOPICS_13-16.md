@@ -233,7 +233,7 @@
    A. Karena warna selalu salah.  
    B. Karena Label tidak tersedia.
    C. Karena semua warna dilarang.  
-   D. Sertakan label selain warna.  
+   D. Pakai label tambahan.  
    **Kunci: D.** Pembahasan: Aksesibilitas memerlukan lebih dari satu cara menyampaikan status.
 5. Apa yang perlu diuji setelah bahasa diganti?  
    A. Cek bahasa dan teks.  
@@ -287,7 +287,7 @@
       "Karena warna selalu salah.",
       "Karena Label tidak tersedia.",
       "Karena semua warna dilarang.",
-      "Sertakan label selain warna."
+      "Pakai label tambahan."
     ],
     "answer_index": 3,
     "explanation": "Aksesibilitas memerlukan lebih dari satu cara menyampaikan status."
