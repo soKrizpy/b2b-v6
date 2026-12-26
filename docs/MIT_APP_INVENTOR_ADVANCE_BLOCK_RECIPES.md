@@ -57,13 +57,15 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Jangan mengurai responseContent ketika responseCode bukan sukses.
 
 ## 6. Pagination API — Penjelajah Dataset Publik
-**Komponen:** WebData, ListView_Hasil, Button_Sebelumnya, Button_Berikutnya, Label_Halaman.
+**Komponen:** WebData, ListView_Hasil, Button_Sebelumnya, Button_Berikutnya, Label_Halaman, Label_Status.
 
-- Global page=1, limit=5. `MuatHalaman(page)`: susun URL JSONPlaceholder `https://jsonplaceholder.typicode.com/posts?_page=` + page + `&_limit=5`; panggil WebData.Get.
-- WebData.GotText: jika responseCode bukan 200, tampilkan error dan pertahankan ListView lama. Jika sukses, set global decoded ke WebData.JsonTextDecodeWithDictionaries(responseContent).
-- Periksa `is a list?` sebelum membaca. Jika bukan List, tampilkan “Format respons tidak sesuai”. Jika List valid, kosongkan global labels → for each item, ambil key "title" dari Dictionary → add ke labels → set ListView.Elements.
-- Berikutnya: set page=page+1 → MuatHalaman(page). Sebelumnya: hanya jika page>1, kurangi satu lalu MuatHalaman.
-- Tombol/nomor halaman diperbarui setelah respons valid, bukan sebelum request selesai.
+- Global `page=1`, `requestedPage=1`, `limit=5`, `loading=false`, `hasNext=true`, `activeUrl=""`. Set WebData.Timeout ke batas yang wajar (misalnya 15.000 ms).
+- Prosedur `MuatHalaman(targetPage)`: jika loading=true, abaikan ketukan; jika targetPage<1, abaikan. Set requestedPage=targetPage, susun URL JSONPlaceholder `https://jsonplaceholder.typicode.com/posts?_page=` + targetPage + `&_limit=5`, simpan ke activeUrl, set loading=true, perbarui status/tombol, lalu WebData.Get.
+- WebData.GotText(url,responseCode,responseType,responseContent): jika url bukan activeUrl, abaikan sebagai respons lama. Jika responseCode bukan 200, set loading=false, tampilkan error, dan pertahankan page serta ListView lama. Jika sukses, decode dengan WebData.JsonTextDecodeWithDictionaries lalu periksa `is a list?`.
+- Jika hasil bukan List, set loading=false, tampilkan “Format respons tidak sesuai”, dan pertahankan page/ListView. Jika List kosong pada requestedPage>1, set hasNext=false, loading=false, pertahankan page/ListView terakhir yang berisi data, lalu nonaktifkan Berikutnya. Jika List kosong pada halaman pertama, tampilkan status “Belum ada data” dan page tetap 1.
+- Jika List valid dan berisi item, buat labels baru dari key `title`; hanya setelah seluruh item valid, commit `page=requestedPage`, set ListView.Elements=labels, set hasNext=(panjang List = limit), set loading=false, dan perbarui label/tombol. Bila panjang List kurang dari limit, Berikutnya nonaktif.
+- Button_Berikutnya hanya memanggil `MuatHalaman(page+1)` saat `loading=false` dan `hasNext=true`. Button_Sebelumnya hanya memanggil `MuatHalaman(page-1)` saat `loading=false` dan `page>1`.
+- WebData.TimedOut(url): jika url=activeUrl, set loading=false, tampilkan “Permintaan melewati batas waktu”, dan pertahankan page/ListView. Abaikan timeout request lama. Tombol/nomor halaman hanya berubah setelah respons valid.
 
 ## 7. Sinkronisasi — Catatan Tim Simulasi
 **Komponen:** TinyDB1, CloudDB1, Button_SimpanLokal, Button_Sinkronkan, ListView_Konflik.
@@ -104,32 +106,32 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 ## 10. Sensor — Kompas Gerak Eksperimen
 **Komponen:** AccelerometerSensor1, OrientationSensor1, Label_X/Y/Arah, Button_Kalibrasi, Button_Mulai/Berhenti.
 
-- Screen1.Initialize: tampilkan AccelerometerSensor1.Available dan OrientationSensor1.Available; jangan mengaktifkan fitur jika salah satu sensor tidak tersedia.
-- Button_Mulai.Click: set Enabled true pada sensor yang tersedia; set global sesiAktif true.
+- Screen1.Initialize: periksa `Available` masing-masing sensor secara terpisah; tampilkan statusnya. Jangan menganggap ketersediaan satu sensor menjamin sensor lain tersedia.
+- Button_Mulai.Click: set sesiAktif=true; aktifkan Enabled hanya pada sensor yang Available=true. Fitur yang didukung tetap berjalan walau sensor lain tidak tersedia.
 - OrientationSensor1.OrientationChanged(azimuth,pitch,roll): jika sesi aktif, simpan nilai dan update indikator arah/kemiringan.
-- AccelerometerSensor1.AccelerationChanged(xAccel,yAccel,zAccel): simpan nilai untuk pembacaan gerak; bandingkan terhadap ambang dan jangan memperbarui UI untuk noise kecil.
-- Button_Kalibrasi.Click: simpan pitch/roll saat ini sebagai nilai acuan; tampilkan selisih berikutnya.
-- Button_Berhenti.Click: set sesiAktif false dan Enabled false pada kedua sensor.
+- AccelerometerSensor1.AccelerationChanged(xAccel,yAccel,zAccel): jika sesi aktif, simpan nilai dalam m/s²; perangkat diam dengan layar menghadap atas dapat menunjukkan pengaruh gravitasi sekitar 9,8 m/s² pada sumbu Z. Bandingkan perubahan terhadap ambang dan jangan memperbarui UI untuk noise kecil.
+- Button_Kalibrasi.Click: simpan pitch/roll/azimuth saat ini sebagai nilai acuan. Untuk azimuth, hitung selisih sudut melingkar `min(abs(delta), 360-abs(delta))` agar transisi 359° ke 1° tidak dianggap perubahan 358°.
+- Button_Berhenti.Click: set sesiAktif=false dan Enabled=false pada kedua sensor.
 - Tampilkan bahwa hasil relatif dan bukan alat ukur presisi.
 
 ## 11. Bluetooth — Panel Kendali Perangkat
 **Komponen:** BluetoothClient1, ListPicker_Perangkat, Button_Hubungkan, Button_Putus, Button_ON/OFF, Clock1.
 
-- Screen1.Initialize: tampilkan BluetoothClient1.Available dan BluetoothClient1.Enabled.
-- ListPicker_Perangkat.BeforePicking: set Elements ke BluetoothClient1.AddressesAndNames.
-- ListPicker_Perangkat.AfterPicking: gunakan `split at first " "` pada Selection; ambil bagian alamat sebelum spasi; panggil Connect(address). Periksa nilai balik dan IsConnected.
-- Pada Android 12+, akses BluetoothClient1.AddressesAndNames memerlukan BLUETOOTH_CONNECT dan BLUETOOTH_SCAN. Tangani penolakan melalui Screen1.PermissionDenied(component,functionName,permissionName); tampilkan alasan dan jangan lanjut jika izin ditolak.
+- Screen1.Initialize: tampilkan BluetoothClient1.Available dan BluetoothClient1.Enabled; set Clock1.TimerEnabled=false.
+- ListPicker_Perangkat.BeforePicking: set Elements ke BluetoothClient1.AddressesAndNames. Properti ini hanya menampilkan perangkat yang sudah dipasangkan; pairing perangkat baru dilakukan melalui pengaturan Android, bukan discovery dari ListPicker.
+- ListPicker_Perangkat.AfterPicking: gunakan `split at first " "` pada Selection; ambil bagian alamat sebelum spasi; panggil Connect(address). Periksa nilai balik Connect dan IsConnected. Jika gagal, tampilkan status gagal.
+- Pada Android 12+, akses AddressesAndNames memerlukan BLUETOOTH_CONNECT dan BLUETOOTH_SCAN. BluetoothClient dapat meminta izin saat blok dipanggil; tangani Screen1.PermissionDenied(component,functionName,permissionName) bila ditolak, tampilkan alasan, dan tunggu tindakan pengguna sebelum mencoba lagi.
 - Button_ON/OFF.Click: jika IsConnected, panggil SendText("ON\n") atau SendText("OFF\n"); jika tidak, tampilkan “Hubungkan perangkat dulu”.
-- Atur DelimiterByte ke 10 jika protokol perangkat menggunakan newline. Clock1.Timer: jika BluetoothClient1.IsConnected dan BluetoothClient1.BytesAvailableToReceive() > 0, panggil BluetoothClient1.ReceiveText(-1) lalu tampilkan balasan.
-- Button_Putus.Click: Disconnect dan nonaktifkan tombol kirim.
+- Atur DelimiterByte=10 jika protokol perangkat memakai newline. Saat koneksi berhasil, aktifkan Clock1.Timer; Clock1.Timer: jika IsConnected dan BytesAvailableToReceive()>0, panggil ReceiveText(-1), lalu tampilkan pesan setelah menghapus delimiter akhir bila diperlukan.
+- Button_Putus.Click: panggil Disconnect, set Clock1.TimerEnabled=false, dan nonaktifkan tombol kirim.
 - Hanya gunakan perangkat Bluetooth Classic SPP yang disediakan; BLE tidak didukung oleh BluetoothClient bawaan.
 
 ## 12. Lokasi — Pencatat Titik Kegiatan
 **Komponen:** LocationSensor1, Button_Mulai/Berhenti, Label_Status/Akurasi/Koordinat.
 
 - Status sesi awal false. Button_Mulai.Click: jelaskan tujuan, minta persetujuan, lalu set Enabled true dan sesi aktif.
-- LocationSensor1.LocationChanged(latitude,longitude,altitude,speed): hanya jika sesi aktif dan HasLongitudeLatitude true, tampilkan koordinat sementara.
-- Baca Accuracy; jika nilainya 0, tandai akurasi belum diketahui. Jangan menganggap 0,0 sebagai posisi yang valid.
+- LocationSensor1.LocationChanged(latitude,longitude,altitude): event resmi hanya memiliki tiga parameter; tidak ada parameter speed pada event ini. Hanya jika sesi aktif dan HasLongitudeLatitude=true, tampilkan koordinat sementara. Jangan memakai pasangan koordinat 0,0 sebagai penanda data tidak valid; gunakan HasLongitudeLatitude.
+- Periksa HasAccuracy sebelum membaca/menampilkan Accuracy. Jika false, tampilkan “Akurasi tidak tersedia”; jika true, tampilkan nilai meter sebagai perkiraan. Terapkan ambang latihan secara eksplisit, bukan sebagai jaminan presisi.
 - Tangani Screen1.PermissionDenied(component,functionName,permissionName) dan LocationSensor1.StatusChanged(provider,status). Jika izin ditolak atau provider belum tersedia, tampilkan status dan jangan menyimpan lokasi.
 - Button_Berhenti.Click: sesi false, Enabled false, dan hapus tampilan koordinat sementara.
 - Jangan menyimpan lokasi otomatis; mode demo memakai koordinat fiktif yang diberi label simulasi.
