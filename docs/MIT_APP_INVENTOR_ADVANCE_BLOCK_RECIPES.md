@@ -88,13 +88,16 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Jangan menganggap FilePicker.Selection sebagai path biasa; content URI memiliki aturan akses tersendiri.
 
 ## 9. Media — Jurnal Dokumentasi Kegiatan
-**Komponen:** Camera1, ImagePicker1, Image_Foto, TinyDB1.
+**Komponen:** Camera1, ImagePicker1, FilePicker1, Image_Foto, Label_Lampiran, TinyDB1.
 
+- Atur FilePicker1.Action = Pick Existing File dan FilePicker1.MimeType = application/pdf.
 - Button_Ambil.Click → Camera1.TakePicture.
 - Camera1.AfterPicture(image) → set Image_Foto.Picture ke image; set global imageReference ke image.
 - ImagePicker1.AfterPicking → jika Selection tidak kosong, set Image_Foto.Picture dan global imageReference ke ImagePicker1.Selection.
-- Button_Simpan.Click: validasi judul/catatan → tambahkan record ke global journalRecords → TinyDB1.StoreValue("jurnal", journalRecords), termasuk metadata dan sumber media (camera/gallery). Jangan menulis ulang path/URI menjadi alamat buatan.
-- Saat membuka jurnal lama, baca metadata dari TinyDB1.GetValue lalu coba tampilkan referensi; jika tidak tersedia, tampilkan status “Pilih ulang foto”. Metadata teks tetap bisa dibaca.
+- FilePicker1.AfterPicking → simpan FilePicker1.Selection sebagai referensi lampiran untuk sesi berjalan dan tampilkan Label_Lampiran.Text = “Lampiran dipilih”. Selection dapat berupa content URI; jangan mengirimkannya ke File1.ReadFrom atau Image_Foto.Picture seolah-olah path.
+- Button_Simpan.Click: validasi judul/catatan → tambahkan record ke global journalRecords → TinyDB1.StoreValue("jurnal", journalRecords), termasuk metadata dan referensi foto. Jangan menganggap akses lampiran FilePicker tetap tersedia setelah aplikasi dimulai ulang.
+- Saat membuka jurnal lama, baca metadata dari TinyDB1.GetValue lalu coba tampilkan foto; jika tidak tersedia, tampilkan status “Pilih ulang foto”. Untuk lampiran, minta pengguna memilih ulang jika akses content URI tidak tersedia. Metadata teks tetap bisa dibaca.
+- ImagePicker menyimpan maksimum 10 gambar pilihan; gambar terlama dapat dihapus saat pilihan baru melebihi batas. Jangan menjadikannya arsip permanen tanpa strategi penyimpanan lain.
 - Jangan simpan lokasi foto atau metadata sensitif.
 
 ## 10. Sensor — Kompas Gerak Eksperimen
@@ -133,10 +136,12 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 ## 13. Performa — Dashboard Efisien
 **Komponen:** Clock1, ListView_Tugas, Label_Ringkasan, Button_Mulai/Berhenti.
 
+- Designer: set Clock1.TimerEnabled=false, Clock1.TimerAlwaysFires=false, dan Clock1.TimerInterval sesuai kebutuhan.
 - Button_Mulai.Click: jika tidak aktif, set sesiAktif true dan Clock1.TimerEnabled true.
 - Clock1.Timer: jika sesi aktif, lakukan satu pekerjaan terjadwal yang diperlukan; hindari memuat seluruh list jika hanya satu ringkasan berubah.
 - Event perubahan data memanggil prosedur PerbaruiRingkasan terarah.
 - Button_Berhenti.Click: set sesiAktif false dan Clock1.TimerEnabled false.
+- Dengan TimerAlwaysFires=false, Timer tidak terus berjalan ketika aplikasi tidak tampil. Screen standar tidak menyediakan blok OnPause/OnResume; jangan mengandalkan event tersebut tanpa extension.
 - Tambahkan penghitung diagnostik event untuk membandingkan frekuensi sebelum/sesudah optimasi.
 
 ## 14. Aksesibilitas — Aplikasi Informasi Inklusif
