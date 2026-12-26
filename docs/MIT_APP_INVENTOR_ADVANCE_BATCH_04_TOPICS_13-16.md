@@ -39,11 +39,11 @@
 
 ### Formal Quiz — 5 soal
 1. Mengapa Clock perlu dikendalikan?  
-   A. Karena Clock menghapus data.  
-   B. Agar event berkala hanya berjalan ketika dibutuhkan.  
+   A. Agar aplikasi selalu online.  
+   B. Karena Clock menghapus data.  
    C. Agar semua Screen menjadi satu.  
-   D. Agar aplikasi selalu online.  
-   **Kunci: B.** Pembahasan: Timer yang aktif tanpa kebutuhan menambah pekerjaan dan dapat mengganggu respons aplikasi.
+   D. Agar event berkala hanya berjalan ketika dibutuhkan.  
+   **Kunci: D.** Pembahasan: Timer yang aktif tanpa kebutuhan menambah pekerjaan dan dapat mengganggu respons aplikasi.
 2. Jika satu item berubah, pilihan efisien adalah…  
    A. memuat ulang semua data tanpa alasan.  
    B. menutup aplikasi.  
@@ -99,10 +99,8 @@
 **Pengujian:** (a) seluruh teks berubah ketika bahasa diganti; (b) status dapat dipahami tanpa warna; (c) teks panjang tidak tertutup; (d) tombol memiliki label bermakna.  
 **Bonus Mission:** Tambahkan opsi ringkas/padat untuk pengguna yang ingin melihat lebih banyak informasi sekaligus.  
 **Cek Pemahaman (A/B):** Mengapa status tidak boleh dibedakan hanya dengan warna?  
-- A. Karena warna tidak dapat digunakan di App Inventor.
-- B. Karena semua pengguna melihat warna dengan cara yang sama.
-- C. Agar informasi tetap dipahami melalui teks/label oleh pengguna dengan kebutuhan visual berbeda. **Benar.**
-- D. Agar tombol tidak bisa ditekan.
+- A. Karena semua pengguna melihat warna dengan cara yang sama.
+- B. Agar informasi tetap dipahami melalui teks/label oleh pengguna dengan kebutuhan visual berbeda. **Benar.**
 - Feedback benar: Tepat. Label teks dan bentuk informasi tambahan membuat status tidak bergantung pada warna saja.
 - Feedback salah: Belum tepat. Warna sebaiknya menjadi petunjuk tambahan, bukan satu-satunya cara menyampaikan makna.
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
@@ -238,9 +236,7 @@
 **Bonus Mission:** Buat rencana versi berikutnya berisi tiga peningkatan berdasarkan masukan pengguna uji, tanpa menambah data sensitif.  
 **Cek Pemahaman (A/B):** Apa yang membuat capstone disebut aplikasi terintegrasi yang baik?  
 - A. Memakai sebanyak mungkin komponen tanpa tujuan.
-- B. Memiliki tampilan paling ramai.
-- C. Menyalin seluruh contoh topik ke satu Screen.
-- D. Fitur dipilih berdasarkan kebutuhan, terhubung konsisten, dan dibuktikan dengan pengujian. **Benar.**
+- B. Fitur dipilih berdasarkan kebutuhan, terhubung konsisten, dan dibuktikan dengan pengujian. **Benar.**
 - Feedback benar: Tepat. Kualitas capstone ditentukan oleh kesesuaian solusi, konsistensi, dan bukti uji.
 - Feedback salah: Belum tepat. Banyak fitur tidak otomatis berarti aplikasi baik; tiap fitur harus punya alasan dan diuji.
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
