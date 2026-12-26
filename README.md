@@ -796,7 +796,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Rotasi kunci global telah dikoreksi dan diverifikasi: A=20, B=20, C=20, D=20. Perubahan label opsi dilakukan pada Batch 04, 06, dan 07 agar sesuai rotasi blueprint.
 - [Final Boss 20 soal](docs/PYTHON_INTERMEDIATE_FINAL_BOSS_20_QUESTIONS.md) sudah dibuat; distribusi kunci A/B/C/D = 5 masing-masing.
 - [Audit struktural dan asesmen](docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md) mencatat hasil serta pekerjaan yang masih terbuka.
-- Status tetap **DRAFT, belum FINAL**. Audit editorial baris demi baris, verifikasi semantik semua kunci, pemeriksaan seluruh snippet/output, dan pengujian runtime yang belum tercatat masih harus dituntaskan. Python Advance menunggu Intermediate FINAL.
+- Status tetap **DRAFT, belum FINAL**. Audit editorial dan semantik telah lulus; pemeriksaan sintaks 128/128 blok Python juga lulus. Eksekusi runtime semua snippet Praktik/Bonus dan verifikasi Python 3.12 masih terbuka. Python Advance menunggu Intermediate FINAL.
 
 
 - Tambahan runtime audit pada Python 3.13.5: delapan proyek utama Batch 01–04 dijalankan ulang dan semuanya exit code 0 dengan output utama sesuai contoh. Proyek modular Topik 08 juga diuji dengan menjalankan `main.py`, menjalankan helper langsung, dan mengimpor helper tanpa menjalankan demo saat import.
