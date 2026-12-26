@@ -666,8 +666,9 @@ Mengapa skor perlu diperiksa berada pada rentang 0 sampai 100?
 - Cek Pemahaman: 2, masing-masing dua opsi A/B.
 - Refleksi: 2, masing-masing tiga prompt standar.
 - Formal Quiz: 10 soal.
-- Kunci Topik 11: A-B-C-D-A.
-- Kunci Topik 12: B-C-D-A-B.
+- Kunci Topik 11: C-D-A-B-C.
+- Kunci Topik 12: D-A-B-C-D.
+- Posisi kunci telah diselaraskan dengan rotasi global blueprint; jawaban benar tetap pada opsi yang sama setelah label diperbarui.
 - Kunci setiap soal telah dicocokkan dengan opsi jawaban yang benar, bukan hanya posisi huruf.
 - Runtime Python 3.13.5: proyek JSON lulus empat skenario (simpan/baca valid, JSON rusak, tipe JSON salah, key wajib hilang); proyek CSV lulus tujuh skenario (file hilang, data valid, header salah, nama kosong, skor teks, skor di luar rentang, tanpa record). Pengujian memakai folder sementara terpisah. Ini bukan bukti bahwa semua snippet atau semua jalur telah diuji.
 - Audit editorial, seluruh snippet, seluruh jalur input, dan kompatibilitas lintas versi Python masih terbuka.
