@@ -95,7 +95,23 @@ Batas pengujian:
 - Belum ada verifikasi kompatibilitas runtime pada setiap versi Python yang didukung.
 - Batch 01: kedua proyek utama dijalankan pada audit ini; proyek interaktif diuji dengan satu sesi input contoh.
 
-## 7. Pekerjaan yang masih wajib sebelum status FINAL
+## 7. Audit editorial tahap 1 — Topik 01–04
+
+Pemeriksaan editorial dan semantik tahap pertama mencakup Batch 01 dan Batch 02, yaitu seluruh 24 learning nodes serta 20 soal Formal Quiz.
+
+Hasil:
+- Alur konsep Topik 01–04 sesuai urutan prasyarat dan sasaran SMP kelas 7–9.
+- Istilah input/proses/output, pseudocode, string, tuple, dan set digunakan secara konsisten.
+- Contoh kode dan output diperiksa untuk kesesuaian sintaks serta hasil yang dijelaskan.
+- Seluruh 20 kunci Formal Quiz diperiksa berdasarkan makna soal dan opsi; 20/20 sesuai dengan jawaban yang benar sekaligus tetap mengikuti rotasi global.
+- Cek Pemahaman tetap menggunakan tepat dua opsi A/B dan feedback menjelaskan alasan.
+- Data contoh bersifat rekaan; tidak meminta informasi pribadi siswa.
+- Ditemukan satu ketidaksesuaian di Topik 02 Praktik 3: uraian menyebut replace(), tetapi kode belum memakainya. Contoh diperbaiki agar benar-benar menjalankan replace() dan output diperbarui.
+- Verifikasi Python 3.13.5 tambahan: contoh replace() yang diperbaiki, empat kasus hitung tim Topik 01, pasangan tuple/zip Topik 03, serta operasi set dan irisan kosong Topik 04 lulus assertion.
+
+Status tahap ini: **PASS untuk review editorial dan semantik Topik 01–04**. Pengujian runtime tetap bersifat terpilih; ini bukan klaim bahwa seluruh snippet atau semua jalur input telah dijalankan.
+
+## 8. Pekerjaan yang masih wajib sebelum status FINAL
 
 - [ ] Audit editorial baris demi baris untuk 16 topik: ketepatan konsep, urutan belajar, bahasa SMP, dan konsistensi istilah.
 - [ ] Review semantic answer-key seluruh 80 Formal Quiz, termasuk penjelasan dan kualitas distractor; rotasi posisi sudah lulus, tetapi itu tidak otomatis membuktikan semua kunci benar.
@@ -105,7 +121,7 @@ Batas pengujian:
 - [ ] Review editorial Final Boss dan pastikan cakupan seimbang dengan seluruh materi.
 - [ ] Perbarui README, AI_HANDOFF, blueprint, dan audit standar setelah semua gate selesai.
 
-## 8. Batas scope
+## 9. Batas scope
 
 Pekerjaan ini hanya menyentuh kurikulum, materi, dan dokumentasi pada branch `preview`. Tidak ada perubahan editor/runtime aplikasi, layanan eksekusi, backend, database/Supabase, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
 
