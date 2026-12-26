@@ -310,3 +310,11 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Adaptasikan 12 nodes untuk pemrograman berbasis teks; jangan menyalin urutan Designer/Blocks MIT App Inventor atau materi Scratch.
 - Status ketiga Python curriculum adalah **editorial preparation only**. Tidak ada module ID, topic ID, runtime records, database mutation, integration, activation, publication, enrollment, assignment, student release, editor/runtime development, merge, atau Production deployment yang diotorisasi oleh keputusan ini.
 - ChatGPT melaksanakan authoring dan audit kurikulum. Pekerjaan berurutan: audit standar → Beginner → Intermediate → Advance → audit lintas modul. Modul lain dan data runtime yang ada harus tetap tidak berubah.
+
+
+### Python Beginner blueprint — 2026-12-26
+
+- Sasaran peserta dikonfirmasi pemilik: kelas 4–6 SD. Jenjang lintas modul: Intermediate SMP kelas 7–9; Advance SMA.
+- Blueprint Beginner 16 topik: [PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md](PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md).
+- Baseline teknis blueprint: Python 3.12+ dengan built-in/standard library saja pada tingkat Beginner. Ini adalah standar materi, bukan spesifikasi runtime/editor Bits2Bytes.
+- Status: blueprint selesai; authoring penuh dan pengujian kode belum dilakukan.
