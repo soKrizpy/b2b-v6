@@ -112,7 +112,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Screen1.Initialize: tampilkan BluetoothClient1.Available dan BluetoothClient1.Enabled.
 - ListPicker_Perangkat.BeforePicking: set Elements ke BluetoothClient1.AddressesAndNames.
 - ListPicker_Perangkat.AfterPicking: gunakan `split at first " "` pada Selection; ambil bagian alamat sebelum spasi; panggil Connect(address). Periksa nilai balik dan IsConnected.
-- Pada Android 12+, BluetoothClient1.AddressesAndNames/Connect dapat memicu Screen1.PermissionDenied(component,functionName,permissionName). Tampilkan alasan; jangan lanjut sampai izin diberikan. Jika izin ditolak, biarkan pengguna membatalkan.
+- Pada Android 12+, akses BluetoothClient1.AddressesAndNames memerlukan BLUETOOTH_CONNECT dan BLUETOOTH_SCAN. Tangani penolakan melalui Screen1.PermissionDenied(component,functionName,permissionName); tampilkan alasan dan jangan lanjut jika izin ditolak.
 - Button_ON/OFF.Click: jika IsConnected, panggil SendText("ON\n") atau SendText("OFF\n"); jika tidak, tampilkan “Hubungkan perangkat dulu”.
 - Atur DelimiterByte ke 10 jika protokol perangkat menggunakan newline. Clock1.Timer: jika BluetoothClient1.IsConnected dan BluetoothClient1.BytesAvailableToReceive() > 0, panggil BluetoothClient1.ReceiveText(-1) lalu tampilkan balasan.
 - Button_Putus.Click: Disconnect dan nonaktifkan tombol kirim.
