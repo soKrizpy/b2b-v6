@@ -1,3 +1,10 @@
+## 2026-12-26 — Python Beginner Formal Quiz distractor refinement
+
+- First-pass editorial review revised 60 wrong options across the five Beginner batch documents. Irrelevant distractors were replaced with plausible misunderstandings of nearby Python concepts.
+- Answer keys were preserved; the 80-question distribution remains A/B/C/D = 20/20/20/20.
+- A semantic check caught and removed two distractors that could be interpreted as a second correct answer after revision.
+- Remaining editorial gate: child-facing wording, grade 4–6 suitability, scaffolding, and practice instruction clarity across all 16 topics.
+
 ## 2026-12-26 — Python Beginner input validation hardening
 
 - Topic 08 changed integer-text validation from `isdigit()` to `isdecimal()` before `int()`. The latter rejects digit-like characters such as superscript `²` that `isdigit()` accepts but `int()` cannot convert.
