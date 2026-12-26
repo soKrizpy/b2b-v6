@@ -63,11 +63,11 @@
    D. menambah gambar.  
    **Kunci: A.** Pembahasan: Pengukuran sebelum/sesudah memberi bukti bahwa perubahan mengurangi pekerjaan.
 5. Kapan timer sebaiknya dinonaktifkan?  
-   A. Saat aplikasi tidak lagi membutuhkan pekerjaan berkala.  
-   B. Hanya saat baterai 100%.  
+   A. Hanya saat baterai 100%.  
+   B. Saat aplikasi tidak lagi membutuhkan pekerjaan berkala.  
    C. Setiap kali Label berubah.  
    D. Tidak pernah.  
-   **Kunci: A.** Pembahasan: Siklus hidup timer harus mengikuti kebutuhan fitur dan status aplikasi.
+   **Kunci: B.** Pembahasan: Siklus hidup timer harus mengikuti kebutuhan fitur dan status aplikasi.
 
 ---
 ## Topik 14 — Aksesibilitas, Lokalisasi, dan Ketahanan Antarmuka
