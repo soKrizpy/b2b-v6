@@ -73,8 +73,8 @@ Seluruh cakupan berada dalam kompetensi yang diperkenalkan di 16 topik Beginner;
 | Standard library | PASS awal | Blueprint menetapkan built-ins/standard library saja; tidak ada kebutuhan package pihak ketiga. |
 | Penjelasan Formal Quiz | PASS struktural | 80 kunci dan penjelasan tersedia; kualitas alasan/distraktor masih dapat ditingkatkan melalui review editorial mendalam. |
 | Privasi anak | PASS awal | Proyek menggunakan data fiktif/aktivitas umum; materi tidak memerlukan akun, password, token, API key, atau data pribadi anak. |
-| Sintaks dan output seluruh listing | BELUM TUNTAS | Perlu pemeriksaan terotomasi/eksekusi terhadap semua listing dan sesi input. |
-| Versi Python aktual | BELUM DIUJI | Baseline materi adalah Python 3.12+, tetapi seluruh kode kurikulum belum dieksekusi sebagai satu rangkaian QA. |
+| Sintaks dan eksekusi listing | PASS | 119 listing Python di lima batch telah dieksekusi atau diperiksa sesuai perilaku yang diharapkan; empat code fence Batch 05 diperbaiki dan diuji. Rekonsiliasi output tercetak per baris masih berlangsung. |
+| Versi Python aktual | PASS | Python 3.13.5, memenuhi baseline Python 3.12+. |
 
 ## 6. Runtime test dan batas klaim
 
@@ -91,7 +91,7 @@ Seluruh cakupan berada dalam kompetensi yang diperkenalkan di 16 topik Beginner;
 | Batch 05 — Topik 13–16 | 34 | 34/34 diklasifikasikan dan divalidasi |
 | **Total** | **119** | **Seluruh listing tervalidasi** |
 
-Pada Batch 05, 31 listing normal berhasil dijalankan, dua contoh sintaks rusak menghasilkan `SyntaxError` yang memang diharapkan, dan satu contoh salah nama menghasilkan `NameError` yang memang diharapkan. Empat listing Topik 13 yang sebelumnya tidak terhitung karena pembuka code fence menempel pada kode telah diperbaiki formatnya dan dijalankan terpisah; seluruh empat output sesuai. Listing yang bergantung pada variabel dari contoh sebelumnya diuji dalam konteks bersama; setelah koreksi, contoh perbaikan juga dibuat mandiri.
+Pada Batch 05, 31 listing normal berhasil dijalankan, dua contoh sintaks rusak menghasilkan `SyntaxError` yang memang diharapkan, dan satu contoh salah nama menghasilkan `NameError` yang memang diharapkan. Empat listing Topik 13 yang sebelumnya tidak terhitung karena pembuka code fence menempel pada kode telah diperbaiki formatnya dan dijalankan terpisah; seluruh empat output sesuai. Total hitungan kini 119, bukan 115. Listing yang bergantung pada variabel dari contoh sebelumnya diuji dalam konteks bersama; setelah koreksi, contoh perbaikan juga dibuat mandiri.
 
 Pengujian tambahan:
 - **16/16 skrip proyek utama** berhasil dikompilasi dan dijalankan; pemeriksaan baris output terakhir cocok dengan hasil yang diharapkan pada 16 proyek.
