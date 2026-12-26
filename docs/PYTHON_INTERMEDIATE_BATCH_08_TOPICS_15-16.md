@@ -274,7 +274,7 @@ Apa fungsi unit test?
 - C. Memeriksa bagian kecil program dengan hasil yang diharapkan.
 - D. Mengganti interpreter Python secara otomatis.
 
-**Kunci: C.**
+**Kunci: C.** Unit test memeriksa satu bagian kecil program dengan membandingkan hasil aktual dan hasil yang diharapkan.
 
 ### Soal 2
 Method test pada unittest umumnya harus diawali dengan nama apa agar ditemukan otomatis?
@@ -283,7 +283,7 @@ Method test pada unittest umumnya harus diawali dengan nama apa agar ditemukan o
 - C. verify_
 - D. test_
 
-**Kunci: D.**
+**Kunci: D.** unittest menemukan method yang diawali `test_` sebagai test yang perlu dijalankan.
 
 ### Soal 3
 Apa kegunaan `assertRaises(ValueError)`?
@@ -292,7 +292,7 @@ Apa kegunaan `assertRaises(ValueError)`?
 - C. Menghapus ValueError dari program.
 - D. Mengubah ValueError menjadi angka nol.
 
-**Kunci: A.**
+**Kunci: A.** `assertRaises(ValueError)` memastikan blok kode menghasilkan exception ValueError yang memang diharapkan.
 
 ### Soal 4
 Sebuah test menunjukkan hasil aktual 12, padahal hasil yang diharapkan 15. Apa arti FAIL tersebut?
@@ -301,7 +301,7 @@ Sebuah test menunjukkan hasil aktual 12, padahal hasil yang diharapkan 15. Apa a
 - C. Python tidak dapat menjalankan fungsi.
 - D. File test otomatis terhapus.
 
-**Kunci: B.**
+**Kunci: B.** FAIL berarti fungsi menghasilkan nilai yang berbeda dari nilai yang ditetapkan oleh test.
 
 ### Soal 5
 Apa tindakan yang tepat setelah refactoring?
@@ -310,7 +310,7 @@ Apa tindakan yang tepat setelah refactoring?
 - C. Menjalankan kembali test untuk memastikan perilaku tetap sama.
 - D. Mengubah semua hasil yang diharapkan agar test lulus.
 
-**Kunci: C.**
+**Kunci: C.** Menjalankan kembali test setelah refactoring membantu memastikan perapian kode tidak mengubah perilaku program.
 
 ---
 
