@@ -318,3 +318,11 @@ This roadmap records future intent only. It does not create module records, IDs,
 - Blueprint Beginner 16 topik: [PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md](PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md).
 - Baseline teknis blueprint: Python 3.12+ dengan built-in/standard library saja pada tingkat Beginner. Ini adalah standar materi, bukan spesifikasi runtime/editor Bits2Bytes.
 - Status: blueprint selesai; authoring penuh dan pengujian kode belum dilakukan.
+
+
+### Python Beginner — authoring progress
+
+- Materi Topik 01–02 telah ditulis dalam [Batch 01](PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md).
+- Cakupan per topik mengikuti 12 learning nodes Python, empat-field Project Brief, proyek, bonus opsional, Cek A/B, Refleksi setelah Cek, dan lima soal Formal Quiz.
+- Status authoring: 2/16 topik. Belum ada klaim lulus runtime; audit struktural, editorial, teknis, dan eksekusi kode masih harus diselesaikan.
+- Lanjutkan Topik 03–16 sebelum memulai Python Intermediate.
