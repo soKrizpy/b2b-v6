@@ -1188,6 +1188,6 @@ Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenc
 - Blueprint SMA: `docs/PYTHON_ADVANCE_16_TOPIC_BLUEPRINT.md` (16 topik).
 - Delapan batch Topik 01–16 tersedia di `docs/PYTHON_ADVANCE_BATCH_01_TOPICS_01-02.md` hingga `docs/PYTHON_ADVANCE_BATCH_08_TOPICS_15-16.md`.
 - Progress saat checkpoint ini: 16/16 topik, 192/192 learning nodes, 80/80 Formal Quiz, dan 20/20 Final Boss sudah ditulis.
-- Tracker QA: `docs/PYTHON_ADVANCE_STATIC_AUDIT.md`. Authoring selesai; QA masih terbuka. Formal Quiz key count saat ini A/B/C/D = 21/24/19/16 dan harus diseimbangkan, lalu audit semantik/editorial/kode dijalankan sebelum FINAL.
+- Tracker QA: `docs/PYTHON_ADVANCE_STATIC_AUDIT.md`. Authoring selesai; QA masih terbuka. Struktur 16 topik/192 nodes dan seluruh payload sudah dihitung; Formal Quiz keys A/B/C/D = 20/20/20/20; Final Boss 5/5/5/5. Lanjutkan review semantik/editorial, static syntax/import, dan runtime sebelum menyatakan FINAL.
 - Python harus tetap teks biasa, copyable; pisahkan code dan output. Baseline Python 3.12+, standard library only.
 - Cakupan tetap kurikulum/dokumentasi. Tidak ada module/topic IDs, runtime records, editor/runtime aplikasi, database, Auth/MPIN, aktivasi/publikasi, CI/CD, deployment, atau merge.
