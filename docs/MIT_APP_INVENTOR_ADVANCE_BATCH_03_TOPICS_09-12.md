@@ -62,12 +62,12 @@
 1. Event Camera.AfterPicture memberikan…  
    A. nomor versi aplikasi.  
    B. alamat email pengguna.
-   C. path gambar yang dapat digunakan untuk menampilkan hasil foto.  
+   C. Path foto.  
    D. daftar Bluetooth.  
    **Kunci: C.** Pembahasan: Dokumentasi Camera menyebut argumen image pada AfterPicture adalah path file hasil pengambilan.
 2. Apa yang perlu dilakukan ketika pengguna membatalkan pemilihan gambar?  
    A. Membuat record kosong.  
-   B. Menangani pembatalan tanpa menyimpan data media yang tidak ada.  
+   B. Batalkan tanpa simpan.  
    C. Menghapus semua jurnal.
    D. Menutup TinyDB.  
    **Kunci: B.** Pembahasan: Pembatalan bukan hasil pemilihan; aplikasi tidak boleh membuat catatan seolah media tersedia.
@@ -87,7 +87,7 @@
    A. mengarang path baru.  
    B. menghapus semua metadata.  
    C. menganggap gambar pasti rusak.
-   D. memberi status referensi tidak tersedia dan meminta pengguna memilih ulang.  
+   D. Minta pengguna pilih ulang.  
    **Kunci: D.** Pembahasan: Jangan menebak lokasi file; berikan jalur pemulihan yang aman.
 
 
@@ -101,7 +101,7 @@
     "options": [
       "nomor versi aplikasi.",
       "alamat email pengguna.",
-      "path gambar yang dapat digunakan untuk menampilkan hasil foto.",
+      "Path foto.",
       "daftar Bluetooth."
     ],
     "answer_index": 2,
@@ -111,7 +111,7 @@
     "question": "Apa yang perlu dilakukan ketika pengguna membatalkan pemilihan gambar?",
     "options": [
       "Membuat record kosong.",
-      "Menangani pembatalan tanpa menyimpan data media yang tidak ada.",
+      "Batalkan tanpa simpan.",
       "Menghapus semua jurnal.",
       "Menutup TinyDB."
     ],
@@ -146,7 +146,7 @@
       "mengarang path baru.",
       "menghapus semua metadata.",
       "menganggap gambar pasti rusak.",
-      "memberi status referensi tidak tersedia dan meminta pengguna memilih ulang."
+      "Minta pengguna pilih ulang."
     ],
     "answer_index": 3,
     "explanation": "Jangan menebak lokasi file; berikan jalur pemulihan yang aman."
@@ -212,7 +212,7 @@
 
 ### Formal Quiz — 5 soal
 1. Apa langkah pertama sebelum memakai sensor?  
-   A. Memeriksa apakah sensor tersedia dan mengaktifkannya sesuai kebutuhan.  
+   A. Cek ketersediaan sensor.  
    B. Menyimpan semua nilai ke CloudDB.
    C. Menghapus aplikasi.  
    D. Meminta izin kamera.  
@@ -220,12 +220,12 @@
 2. Mengapa ambang perubahan digunakan?  
    A. Untuk membuat sensor selalu aktif.  
    B. Untuk mengabaikan semua gerakan besar.
-   C. Untuk mengurangi pembaruan akibat perubahan kecil/noise.  
+   C. Mengurangi noise kecil.  
    D. Untuk mengubah nilai menjadi lokasi.  
    **Kunci: C.** Pembahasan: Ambang membantu UI lebih stabil ketika nilai sensor sedikit berfluktuasi.
 3. Saat pengguna menekan Berhenti, aplikasi sebaiknya…  
    A. menghapus sensor dari proyek.  
-   B. menonaktifkan event sensor dengan Enabled false.  
+   B. Set Enabled ke false.  
    C. menyimpan semua nilai sebagai password.
    D. membuka Screen baru.  
    **Kunci: B.** Pembahasan: Properti Enabled mengontrol apakah sensor menghasilkan event.
@@ -233,10 +233,10 @@
    A. Karena editor tidak memiliki tombol.  
    B. Karena semua sensor memiliki nilai tetap.
    C. Karena TinyDB tidak tersedia.  
-   D. Karena ketersediaan dan respons sensor bergantung pada perangkat nyata.  
+   D. Respons sensor berbeda tiap perangkat.  
    **Kunci: D.** Pembahasan: Emulator tidak selalu meniru sensor dan tiap perangkat memiliki karakteristik berbeda.
 5. Apa arti nilai kalibrasi?  
-   A. Nilai acuan awal untuk membandingkan perubahan berikutnya.  
+   A. Acuan awal untuk perbandingan.  
    B. Nilai yang selalu sama di semua HP.  
    C. Bukti bahwa sensor tidak membutuhkan uji.
    D. Kode untuk mengaktifkan GPS.  
@@ -251,7 +251,7 @@
   {
     "question": "Apa langkah pertama sebelum memakai sensor?",
     "options": [
-      "Memeriksa apakah sensor tersedia dan mengaktifkannya sesuai kebutuhan.",
+      "Cek ketersediaan sensor.",
       "Menyimpan semua nilai ke CloudDB.",
       "Menghapus aplikasi.",
       "Meminta izin kamera."
@@ -264,7 +264,7 @@
     "options": [
       "Untuk membuat sensor selalu aktif.",
       "Untuk mengabaikan semua gerakan besar.",
-      "Untuk mengurangi pembaruan akibat perubahan kecil/noise.",
+      "Mengurangi noise kecil.",
       "Untuk mengubah nilai menjadi lokasi."
     ],
     "answer_index": 2,
@@ -274,7 +274,7 @@
     "question": "Saat pengguna menekan Berhenti, aplikasi sebaiknya…",
     "options": [
       "menghapus sensor dari proyek.",
-      "menonaktifkan event sensor dengan Enabled false.",
+      "Set Enabled ke false.",
       "menyimpan semua nilai sebagai password.",
       "membuka Screen baru."
     ],
@@ -287,7 +287,7 @@
       "Karena editor tidak memiliki tombol.",
       "Karena semua sensor memiliki nilai tetap.",
       "Karena TinyDB tidak tersedia.",
-      "Karena ketersediaan dan respons sensor bergantung pada perangkat nyata."
+      "Respons sensor berbeda tiap perangkat."
     ],
     "answer_index": 3,
     "explanation": "Emulator tidak selalu meniru sensor dan tiap perangkat memiliki karakteristik berbeda."
@@ -295,7 +295,7 @@
   {
     "question": "Apa arti nilai kalibrasi?",
     "options": [
-      "Nilai acuan awal untuk membandingkan perubahan berikutnya.",
+      "Acuan awal untuk perbandingan.",
       "Nilai yang selalu sama di semua HP.",
       "Bukti bahwa sensor tidak membutuhkan uji.",
       "Kode untuk mengaktifkan GPS."
@@ -320,7 +320,7 @@
 
 ### 12 Learning Nodes
 1. **Misi Proyek** — Kirim perintah ON/OFF dan tampilkan balasan dari perangkat latihan.
-2. **Kenali Konsep** — BluetoothClient bawaan memakai Bluetooth Classic Serial Port Profile (SPP). Bluetooth Low Energy (BLE) bukan komponen bawaan ini.
+2. **Kenali Konsep** — BluetoothClient bawaan memakai Bluetooth Classic SPP. Bluetooth Low Energy (BLE) bukan komponen bawaan ini.
 3. **Kenali Komponen** — BluetoothClient1, ListPicker_Perangkat, Button_Hubungkan, Button_Putus, Button_ON, Button_OFF, Clock1, Label_Status.
 4. **Rancang Tampilan** — Tampilkan perangkat terpasang, status koneksi, dan status pesan; tombol kirim nonaktif saat belum terhubung.
 5. **Lihat Contoh Blocks** — ListPicker.BeforePicking → Elements=BluetoothClient1.AddressesAndNames; AfterPicking → pisahkan alamat Bluetooth dari teks gabungan alamat+nama (bagian sebelum spasi pertama); Connect(address) → periksa hasil dan IsConnected.
@@ -366,11 +366,11 @@
 1. BluetoothClient bawaan memakai protokol…  
    A. Wi-Fi Direct.  
    B. NFC.  
-   C. Bluetooth Classic Serial Port Profile (SPP).  
+   C. Bluetooth Classic SPP.  
    D. Bluetooth Low Energy secara otomatis.
    **Kunci: C.** Pembahasan: Dokumentasi komponen menyatakan BluetoothClient menggunakan SPP.
 2. Sebelum mengirim pesan, aplikasi harus…  
-   A. memastikan IsConnected true.  
+   A. Cek IsConnected.  
    B. menghapus daftar perangkat.
    C. menutup Screen.  
    D. mematikan Bluetooth.  
@@ -390,7 +390,7 @@
 5. Jika pesan yang diterima terpotong, pemeriksaan yang tepat adalah…  
    A. warna UI.  
    B. nama aplikasi.
-   C. delimiter dan format pesan pada kedua perangkat.  
+   C. Cek pesan.  
    D. ukuran icon.  
    **Kunci: C.** Pembahasan: Kedua sisi perlu menyepakati cara menandai akhir pesan.
 
@@ -405,7 +405,7 @@
     "options": [
       "Wi-Fi Direct.",
       "NFC.",
-      "Bluetooth Classic Serial Port Profile (SPP).",
+      "Bluetooth Classic SPP.",
       "Bluetooth Low Energy secara otomatis."
     ],
     "answer_index": 2,
@@ -414,7 +414,7 @@
   {
     "question": "Sebelum mengirim pesan, aplikasi harus…",
     "options": [
-      "memastikan IsConnected true.",
+      "Cek IsConnected.",
       "menghapus daftar perangkat.",
       "menutup Screen.",
       "mematikan Bluetooth."
@@ -449,7 +449,7 @@
     "options": [
       "warna UI.",
       "nama aplikasi.",
-      "delimiter dan format pesan pada kedua perangkat.",
+      "Cek pesan.",
       "ukuran icon."
     ],
     "answer_index": 2,
@@ -517,12 +517,12 @@
 ### Formal Quiz — 5 soal
 1. Mengapa LocationChanged perlu ditunggu?  
    A. Karena lokasi selalu tersedia saat aplikasi dibuka.
-   B. Karena provider mungkin memerlukan waktu sebelum memberi data.  
+   B. Provider perlu waktu memberi lokasi.  
    C. Karena TinyDB harus dihapus.  
    D. Karena semua perangkat tidak memiliki GPS.  
    **Kunci: B.** Pembahasan: Dokumentasi menyebut informasi lokasi mungkin belum tersedia segera saat aplikasi dimulai.
 2. Apa arti Accuracy?  
-   A. Radius perkiraan ketidakpastian lokasi dalam meter.  
+   A. Radius akurasi lokasi.  
    B. Jumlah aplikasi yang dibuka.
    C. Jarak ke internet.  
    D. Ukuran layar.  
@@ -530,18 +530,18 @@
 3. Jika izin lokasi ditolak, aplikasi sebaiknya…  
    A. mengaktifkan sensor diam-diam.  
    B. menyimpan koordinat lama sebagai baru.
-   C. menampilkan penjelasan dan menyediakan mode simulasi bila sesuai.  
+   C. Jelaskan; sediakan simulasi.  
    D. meminta alamat rumah.  
    **Kunci: C.** Pembahasan: Aplikasi harus menghormati keputusan pengguna dan tetap memberi alternatif aman.
 4. Mengapa koordinat tidak disimpan otomatis dalam proyek latihan?  
    A. Karena koordinat tidak punya angka.  
    B. Karena semua lokasi selalu salah.  
    C. Karena TinyDB tidak bisa menyimpan teks.
-   D. Karena pengumpulan lokasi harus dibatasi sesuai tujuan dan persetujuan.  
+   D. Batasi lokasi sesuai tujuan dan izin.  
    **Kunci: D.** Pembahasan: Data lokasi dapat sensitif; latihan tidak memerlukan riwayat lokasi nyata.
 5. Jika Accuracy bernilai 0, tindakan yang tepat adalah…  
    A. menyatakan lokasi sangat presisi.  
-   B. menandai bahwa akurasi belum diketahui dan tidak membuat klaim berlebihan.  
+   B. Tandai akurasi belum diketahui.  
    C. mengubahnya menjadi 1 meter.  
    D. menyimpan koordinat sebagai alamat.
    **Kunci: B.** Pembahasan: Dokumentasi menyatakan 0.0 dapat berarti akurasi tidak diketahui.
@@ -556,7 +556,7 @@
     "question": "Mengapa LocationChanged perlu ditunggu?",
     "options": [
       "Karena lokasi selalu tersedia saat aplikasi dibuka.",
-      "Karena provider mungkin memerlukan waktu sebelum memberi data.",
+      "Provider perlu waktu memberi lokasi.",
       "Karena TinyDB harus dihapus.",
       "Karena semua perangkat tidak memiliki GPS."
     ],
@@ -566,7 +566,7 @@
   {
     "question": "Apa arti Accuracy?",
     "options": [
-      "Radius perkiraan ketidakpastian lokasi dalam meter.",
+      "Radius akurasi lokasi.",
       "Jumlah aplikasi yang dibuka.",
       "Jarak ke internet.",
       "Ukuran layar."
@@ -579,7 +579,7 @@
     "options": [
       "mengaktifkan sensor diam-diam.",
       "menyimpan koordinat lama sebagai baru.",
-      "menampilkan penjelasan dan menyediakan mode simulasi bila sesuai.",
+      "Jelaskan; sediakan simulasi.",
       "meminta alamat rumah."
     ],
     "answer_index": 2,
@@ -591,7 +591,7 @@
       "Karena koordinat tidak punya angka.",
       "Karena semua lokasi selalu salah.",
       "Karena TinyDB tidak bisa menyimpan teks.",
-      "Karena pengumpulan lokasi harus dibatasi sesuai tujuan dan persetujuan."
+      "Batasi lokasi sesuai tujuan dan izin."
     ],
     "answer_index": 3,
     "explanation": "Data lokasi dapat sensitif; latihan tidak memerlukan riwayat lokasi nyata."
@@ -600,7 +600,7 @@
     "question": "Jika Accuracy bernilai 0, tindakan yang tepat adalah…",
     "options": [
       "menyatakan lokasi sangat presisi.",
-      "menandai bahwa akurasi belum diketahui dan tidak membuat klaim berlebihan.",
+      "Tandai akurasi belum diketahui.",
       "mengubahnya menjadi 1 meter.",
       "menyimpan koordinat sebagai alamat."
     ],
