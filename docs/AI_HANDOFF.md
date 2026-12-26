@@ -960,3 +960,12 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Progress Beginner: **12/16 topik (75%)**. Berikutnya author Topik 13–16 (list, fungsi, pengujian/debugging, capstone), kemudian Final Boss 20 soal.
 - Belum ada eksekusi interpreter. Setelah seluruh materi selesai, lakukan audit struktur/payload, editorial/usia, akurasi sintaks dan output, distribusi kunci jawaban, panjang opsi, privasi, serta eksekusi program dengan versi Python yang dicatat. Jangan klaim runtime PASS tanpa bukti.
 - Tetap kurikulum/dokumentasi saja pada `preview`; tidak ada editor/runtime, integrasi, database/Supabase, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deploy, atau merge.
+
+
+### Python Beginner authoring — 16/16 topik selesai
+
+- Batch 05 Topik 13–16: `docs/PYTHON_BEGINNER_BATCH_05_TOPICS_13-16.md`.
+- Materi inti Beginner lengkap secara editorial awal: 16 topik × 12 nodes, 16 Project Brief, proyek utama, Bonus Mission, Cek A/B, Refleksi, dan 80 Formal Quiz.
+- Capstone menggunakan list, fungsi, kondisi, while, string, dan input teks. Tidak menggunakan package eksternal atau fitur aplikasi khusus Bits2Bytes.
+- Next: buat Final Boss 20 soal dengan distribusi kunci A/B/C/D masing-masing 5; audit global 80 Formal Quiz agar distribusinya masing-masing 20 dan opsi benar tidak selalu paling panjang; cek semua jawaban/penjelasan; audit node/brief/refleksi/payload; review bahasa usia 4–6 SD, privasi, dan batas kurikulum; jalankan semua code listing deterministik serta sesi input interaktif pada Python 3.12+ dan catat bukti. Jangan klaim runtime PASS sebelum benar-benar dijalankan.
+- Belum ada deploy/merge atau perubahan aplikasi, editor/runtime, integrasi, database, aktivasi/publikasi, enrollment/assignment, atau akses siswa.
