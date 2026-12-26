@@ -93,9 +93,9 @@ print(isi_laporan)
 
 Output:
 ```text
-data.csv: 20 byte
-ide.txt: 16 byte
-jadwal.txt: 12 byte
+data.csv: 19 byte
+ide.txt: 15 byte
+jadwal.txt: 11 byte
 ```
 
 Ukuran byte di atas adalah ilustrasi berdasarkan teks contoh; verifikasi nilai aktual pada interpreter dan sistem file yang digunakan. File inventaris dibuat setelah daftar awal dikumpulkan sehingga tidak ikut masuk ke laporan pertamanya.
