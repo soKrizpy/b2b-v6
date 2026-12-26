@@ -30,7 +30,7 @@ Konten tervalidasi secara statis: 16 topik, 192 learning nodes, 16 Project Brief
 
 Pemeriksaan source pada branch preview menunjukkan jalur aplikasi berikut sudah berbasis data modul/topik, bukan ID Scratch yang tetap:
 
-- Admin → Materi & Proyek mengambil modul dengan judul berawalan MIT App Inventor dan menampilkan topiknya read-only. Modul Intermediate akan muncul di Admin setelah record modul dan topiknya tersedia di runtime.
+- Admin → Materi & Proyek mengambil modul dengan judul berawalan MIT App Inventor dan menampilkan topiknya read-only. Record module 37 dan 16 topiknya sekarang sudah tersedia; audit tampilan Admin Preview masih perlu dilakukan.
 - Staff Topic Preview sudah membaca project, learningPath, formativeCheck, challenge, quiz, dan review dari lesson_content.
 - Student enrollment dan Quest Map memilih modul berdasarkan enrollment aktif. Workspace mengambil module_id dari topic yang dibuka.
 - Formal Quiz memvalidasi lima soal per topik, empat opsi, answer_index 0–3, dan explanation; ini cocok dengan struktur Intermediate.
@@ -39,21 +39,21 @@ Pemeriksaan source pada branch preview menunjukkan jalur aplikasi berikut sudah 
 
 Perbaikan presentasi yang disertakan dalam persiapan ini menghilangkan label Scratch Beginner yang sebelumnya masih muncul pada Quest Map, pesan Tutor, dashboard, dan umpan balik Final Boss generik.
 
-## 3. Kontrak data runtime untuk tim database
+## 3. Kontrak data runtime — hasil import
 
-Tidak ada ID yang boleh ditebak. Tim pemilik database perlu memeriksa pola import modul App Inventor Beginner (module 36) dan membuat Intermediate menggunakan skema serta proses yang sudah disetujui. Persyaratan kontennya:
+Kontrak berikut telah dipenuhi dengan pola schema module 36. Tidak ada schema baru atau migration dibuat. Persyaratan dan hasil import:
 
 ### Module
 
 - Judul: MIT App Inventor Intermediate — 16 Topik.
 - Level: intermediate; deskripsi dan metadata audiens mengikuti blueprint (SMP kelas 7–9).
 - Awalnya is_active = false; jangan aktifkan hanya karena data berhasil diimpor.
-- Kembalikan module ID runtime yang benar setelah import.
+- Hasil: module ID **37**.
 
 ### Topics
 
 - Tepat 16 topic rows, urutan order_index 0–15, masing-masing terhubung ke module ID yang dikembalikan database.
-- Gunakan ID topic hasil database dan engine_topic_id unik yang stabil; jangan menyalin ID Beginner atau Scratch.
+- Hasil: topic IDs **264–279**, masing-masing menggunakan engine_topic_id UUID unik yang dibuat database; tidak menyalin ID Beginner atau Scratch.
 - Saat persiapan/import awal: status draft, belum ada published_at, tidak ada jadwal, assignment, enrollment, release, atau progress siswa.
 - Setiap lesson_content harus memuat:
   - project: title, description, instructions, referenceUrl.
@@ -65,27 +65,27 @@ Tidak ada ID yang boleh ditebak. Tim pemilik database perlu memeriksa pola impor
 
 ### Final Boss
 
-- Buat satu assessment yang terhubung ke module ID hasil database, berisi tepat 20 soal berurutan.
+- Hasil: assessment ID **8**, terhubung ke module 37, berisi tepat 20 soal berurutan.
 - Gunakan skema assessment/answer-key yang sudah ada di runtime; jangan menebak nama kolom kunci jawaban atau membuat tabel/RPC/migration baru.
 - Verifikasi kunci dari dokumen Final Boss: A/B/C/D = 5/5/5/5.
 
-## 4. Urutan aktivasi setelah handoff
+## 4. Langkah tersisa sebelum aktivasi
 
-1. Tim database memeriksa schema, constraints, dan import module 36; menyiapkan/import Intermediate sebagai draft sesuai kontrak di atas, lalu memberikan module ID dan 16 topic ID yang benar.
-2. ChatGPT memverifikasi record melalui jalur aplikasi yang sudah tersedia dan melakukan audit Admin Preview read-only untuk seluruh 16 topik, termasuk Quiz/Final Boss presentation. Tidak menulis data runtime.
-3. Jalankan Typecheck, Unit, Production Build, dan Playwright E2E pada exact Preview SHA. Catat skenario yang benar-benar dijalankan.
-4. Lakukan review pemilik terhadap modul dan hasil runtime. Publikasi topik, is_active, Final Boss availability, enrollment, assignment, jadwal, dan release siswa adalah operasi data terpisah oleh pemilik database setelah persetujuan eksplisit.
-5. Hanya setelah pemilik memberi instruksi aktivasi yang spesifik, tim berwenang menjalankan perubahan status/publikasi dan assignment sesuai prosedur keamanan yang ada.
+1. Audit Admin → Materi & Proyek pada Preview untuk memastikan module 37 dan 16 topik tampil benar; periksa Staff Topic Preview, Quiz, Cek Pemahaman, Refleksi, Bonus Mission, dan Final Boss.
+2. Selesaikan handoff Tutor Reports API yang masih mengisi module_name Scratch Beginner secara tetap; backend owner harus menyelesaikannya dengan relasi topik→modul terverifikasi.
+3. Jalankan Typecheck, Unit, Production Build, dan Playwright E2E pada exact Preview SHA; deployment dan hasil CI untuk commit terakhir masih harus diverifikasi.
+4. Lakukan review pemilik terhadap konten dan hasil runtime. Publikasi topik, is_active, Final Boss availability, enrollment, assignment, jadwal, dan release siswa adalah operasi data terpisah yang membutuhkan persetujuan eksplisit.
+5. Hanya setelah pemilik memberi instruksi aktivasi yang spesifik, lakukan perubahan status/publikasi dan assignment sesuai prosedur keamanan yang ada.
 
 ## 5. Batas yang tidak dikerjakan dalam persiapan ini
 
-- Tidak membuat atau mengubah module/topic/assessment rows, schema, SQL, migration, RPC, trigger, RLS, Storage, atau data siswa.
-- Tidak menebak module ID/topic ID.
+- Tidak mengubah schema, SQL/migration, RPC, trigger, RLS, Storage, atau data siswa di luar import konten yang secara khusus diotorisasi untuk module 37, topic 264–279, dan assessment 8.
+- ID module/topic/assessment telah diverifikasi; jangan membuat ulang atau menggandakan record.
 - Tidak mengaktifkan, memublikasikan, menjadwalkan, meng-enroll, meng-assign, atau merilis topik kepada siswa.
 - Tidak mengubah Auth/MPIN, secrets, backend authorization, CI/CD, Vercel, merge, atau Production.
 - Tidak membuat fallback mock/localStorage dan tidak menghubungkan aplikasi ke layanan MIT eksternal.
 
-**Definition of ready:** kode aplikasi dapat menyajikan konten Intermediate melalui kontrak yang sama setelah data draft valid tersedia; aktivasi runtime tetap menunggu import oleh pemilik database, verifikasi exact IDs, QA, dan persetujuan aktivasi.
+**Definition of ready:** data runtime lengkap dan terverifikasi sebagai draft. Modul belum siap dibuka untuk siswa sampai Admin/Staff/Student preview diaudit, handoff Tutor Reports diselesaikan, CI/E2E exact-SHA lulus, dan pemilik memberi persetujuan aktivasi/publikasi.
 
 
 ## 6. Temuan integrasi lintas-role — handoff wajib
@@ -99,4 +99,4 @@ Audit source Preview menemukan satu ketergantungan backend yang belum boleh diub
 
 Perbaikan presentasi yang aman pada Preview: empty state daftar Laporan Tutor menggunakan istilah netral “modul yang aktif”, bukan Scratch Beginner.
 
-Sebelum Intermediate dinyatakan siap operasional, pemilik backend harus menyelesaikan dan menguji handoff tersebut. Tidak ada runtime data Intermediate yang dibuat oleh perubahan ini.
+Sebelum Intermediate dinyatakan siap operasional, pemilik backend harus menyelesaikan dan menguji handoff tersebut. Runtime content sudah diimpor ke module 37; batasan ini hanya menyangkut ketepatan metadata Tutor Reports.
