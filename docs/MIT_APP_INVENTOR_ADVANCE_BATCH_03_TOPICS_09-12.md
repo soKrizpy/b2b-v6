@@ -2,7 +2,7 @@
 **Fokus:** Integrasi media, sensor, Bluetooth Classic, dan lokasi dengan batas perangkat serta privasi.
 
 ---
-## Topik 9 — Alur Media: Ambil, Kelola, dan Bagikan Berkas
+## Topik 9 — Alur Media: Ambil, Kelola, dan Simpan Referensi Berkas
 
 **Tujuan:** Mengelola hasil Camera dan pilihan ImagePicker/FilePicker dengan memahami perbedaan path dan content URI.  
 **Prasyarat:** Camera, Image, TinyDB, Dictionary, permission dasar.  
