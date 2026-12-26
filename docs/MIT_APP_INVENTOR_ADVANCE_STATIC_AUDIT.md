@@ -120,3 +120,11 @@ No Supabase/database reads or writes were performed in this audit pass. No modul
 - **Topic 9 media references:** added a distinct FilePicker PDF attachment path to the project. FilePicker.Selection may be a content URI; it is not passed to File.ReadFrom or Image.Picture as a filesystem path. ImagePicker retains at most 10 picked images, deleting older ones when the limit is exceeded, so it is not presented as a permanent archive.
 - **Topic 13 timer behavior:** renamed the focus to Performance, Timers, and App Efficiency. The lesson sets `TimerEnabled=false` initially and `TimerAlwaysFires=false`; it no longer assumes Screen exposes OnPause/OnResume blocks. The background behavior must still be confirmed on the target Companion and APK.
 - These are editorial/technical source corrections only. No module runtime integration, database, activation, publication, enrollment, assignment, application source, main merge, or Production deployment was performed. All 16 device test cases remain **Belum diuji**.
+
+
+## 11. Further pedagogical checks (2026-12-26)
+
+- Topic 3 Block Recipe now follows the lesson's local monotonic ID counter stored in TinyDB; removed the unused Clock component from that recipe.
+- Topic 7 conflict records now include `baseRevision` and `revision`. A conflict is identified when distinct changeIds for the same record were created from the same baseRevision; this is clearer than comparing revision numbers alone.
+- Topic 14 now asks students to test focus order and control announcements with Android TalkBack where available. It explicitly avoids promising universal screen-reader support from App Inventor components.
+- Runtime matrix ADV-RT-07 and ADV-RT-14 now include these cases. All runtime/device cases remain **Belum diuji**.
