@@ -138,8 +138,8 @@ B. Mempertahankan metadata fungsi asli pada wrapper.
 2. Apa kegunaan `*args` dan `**kwargs` pada wrapper?  
    A. Menghapus semua argumen.  
    B. Mengubah fungsi menjadi generator.  
-   D. Meneruskan argumen posisi dan bernama.  
    C. Mengubah hasil menjadi tuple.  
+   D. Meneruskan argumen posisi dan bernama.  
    **Kunci: D.** Keduanya membuat wrapper dapat menerima berbagai pola pemanggilan fungsi.
 
 3. Mengapa wrapper perlu mengembalikan hasil fungsi asli?  
@@ -294,8 +294,8 @@ B. Menjamin file ditutup saat blok selesai, termasuk ketika terjadi exception.
 1. Apa yang dilakukan context manager saat blok `with` berakhir?  
    A. Menghapus file secara otomatis.  
    B. Mengulang blok dari awal.  
-   D. Menjalankan tahap keluar/pembersihan.  
    C. Mengubah encoding menjadi default.  
+   D. Menjalankan tahap keluar/pembersihan.  
    **Kunci: D.** Protokol context manager mengatur proses masuk dan keluar.
 
 2. Mode file apa yang menambahkan teks tanpa memotong isi lama?  
