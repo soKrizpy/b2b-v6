@@ -106,3 +106,9 @@ No Supabase/database reads or writes were performed in this audit pass. No modul
 - Added [Block Recipes](MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) with event/block assembly sequences for all 16 projects.
 - Added [Runtime Test Matrix](MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md) with ADV-RT-01–ADV-RT-16 and Bits2Bytes role-flow cases. Every test remains **Belum diuji**.
 - A second answer-length audit was run after balancing: the correct option is not the longest option in **0/80 Formal Quiz questions** and **0/20 Final Boss questions**. Key positions remain balanced.
+
+
+## Post-authoring Block Recipes contract pass (2026-12-26)
+
+- Rechecked all 16 recipes against current official MIT App Inventor component references. Corrected component instance names and explicit method/event usage for Clock.SystemTime, TinyDB GetValue/StoreValue/ClearTag, CloudDB CloudConnected/AppendValueToList/UpdateDone/CloudDBError, File ReadFrom/GotText/SaveFile/AfterFileSaved, BluetoothClient BytesAvailableToReceive/ReceiveText, and Screen PermissionDenied.
+- CloudDB sync now explicitly retains the local queue on errors and removes an entry only after the matching update completes. File recipes distinguish packaged assets (
