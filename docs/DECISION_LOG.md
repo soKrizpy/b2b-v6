@@ -1397,3 +1397,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Proposed Python 3.12+ as the teaching baseline; Beginner examples use built-ins/standard library only and avoid third-party package installation.
 - The 16-topic progression covers first program, values/types, variables, input/output, arithmetic, comparisons/logic, decisions, nested decisions/input validation, while, for/range, loop control, strings, lists, functions, testing/debugging, and an integrated text-app capstone.
 - This is curriculum design only. Full lesson authoring and interpreter execution tests have not yet been performed; no editor/runtime/integration/database/activation/publication/deployment changes were made.
+
+
+## 2026-12-26 — Python Beginner authoring Batch 01
+
+- Menulis materi lengkap Topik 01–02 di `docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md`.
+- Kedua topik memuat 12 nodes, Project Brief, proyek utama, Bonus Mission, Cek Pemahaman A/B, Refleksi, dan masing-masing lima Formal Quiz beserta alasan jawaban.
+- Authoring progress: 2/16. Kode belum dieksekusi dengan interpreter; runtime status tetap **Belum diuji**.
+- Perubahan hanya dokumentasi kurikulum di branch `preview`; tidak ada perubahan aplikasi, database, integrasi, aktivasi, deployment, atau merge.
