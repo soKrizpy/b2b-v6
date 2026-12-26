@@ -368,3 +368,7 @@ Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenc
 **Batas pemeriksaan:** ini adalah pemindaian statis berbasis pola untuk fitur 3.13 yang dikenal, bukan bukti runtime Python 3.12 dan bukan audit menyeluruh seluruh API standard library. Pemeriksaan grammar Python 3.12 dan eksekusi interpreter 3.12 belum dapat dilakukan pada environment ini. Python 3.12 tidak terpasang; `uv python install 3.12 --offline` gagal karena paket interpreter tidak tersedia dalam cache dan jaringan dinonaktifkan. Docker juga tidak tersedia.
 
 **Kesimpulan gate:** tidak ada indikasi statis yang ditemukan bahwa materi sengaja bergantung pada fitur Python 3.13, tetapi kompatibilitas Python 3.12 belum terbukti. Status Intermediate tetap **DRAFT** sampai seluruh kode diuji dengan interpreter Python 3.12 pada environment yang menyediakannya.
+
+## Checkpoint Python Intermediate — Python 3.12.7
+
+Pengguna melaporkan pemeriksaan sintaks seluruh blok Python Intermediate berhasil menggunakan Python 3.12.7. Catatan ini membuktikan pemeriksaan grammar melalui `compile()` berdasarkan laporan pengguna; bukan bukti eksekusi runtime. Intermediate tetap DRAFT sampai uji runtime Python 3.12.7 selesai. Python Advance menunggu Intermediate FINAL.
