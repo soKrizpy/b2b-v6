@@ -53,9 +53,9 @@
 3. Mengapa metadata foto sebaiknya dipisahkan dari referensi file?  
    A. Agar aplikasi tidak perlu gambar.  
    B. Agar semua foto menjadi teks.  
-   C. Agar judul dan catatan tetap dapat ditampilkan meskipun referensi media tidak tersedia.  
-   D. Agar izin kamera selalu diterima.  
-   **Kunci: C.** Pembahasan: Data catatan dan akses ke file adalah dua hal berbeda.
+   C. Agar izin kamera selalu diterima.  
+   D. Agar judul dan catatan tetap dapat ditampilkan meskipun referensi media tidak tersedia.  
+   **Kunci: D.** Pembahasan: Data catatan dan akses ke file adalah dua hal berbeda.
 4. ImagePicker digunakan untuk…  
    A. memilih gambar melalui galeri perangkat.  
    B. menghubungkan sensor lokasi.  
@@ -100,9 +100,7 @@
 **Bonus Mission:** Tambahkan grafik sederhana berbasis komponen Chart jika tersedia pada editor yang dipakai; jika tidak, tampilkan jejak nilai terakhir dalam ListView.  
 **Cek Pemahaman (A/B):** Apa tujuan kalibrasi?  
 - A. Menghapus izin perangkat.
-- B. Menyamakan semua sensor di seluruh HP.
-- C. Mengganti sensor menjadi kamera.
-- D. Menetapkan nilai acuan agar perubahan dapat dibandingkan secara relatif. **Benar.**
+- B. Menetapkan nilai acuan agar perubahan dapat dibandingkan secara relatif. **Benar.**
 - Feedback benar: Tepat. Kalibrasi memberi titik awal untuk membaca perubahan relatif pada perangkat itu.
 - Feedback salah: Belum tepat. Kalibrasi tidak membuat semua perangkat identik; ia menetapkan acuan lokal.
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
