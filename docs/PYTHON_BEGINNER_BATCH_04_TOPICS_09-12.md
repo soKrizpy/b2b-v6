@@ -205,12 +205,12 @@ Tambahkan variabel energi mulai dari 3. Gunakan while untuk menampilkan “Energ
 - D. Simpan nilai
 **Kunci C.** while mengulang blok selama kondisi yang diperiksa bernilai True.
 
-**2. Apa fungsi variabel pengendali loop?**
-- A. Menghitung jumlah item yang sudah dilewati
-- B. Membantu menentukan kapan loop berhenti
-- C. Mengubah nilai pengendali menjadi teks
-- D. Mengubah urutan instruksi di dalam loop
-**Kunci B.** Nilai pengendali berubah sehingga kondisi akhirnya dapat menjadi False.
+**2. Mengapa nilai variabel pengendali perlu diperbarui di dalam while?**
+- A. Agar program selalu menghitung jumlah item dalam list
+- B. Agar kondisi dapat berubah dan perulangan bisa berhenti
+- C. Agar nilai pengendali otomatis menjadi teks
+- D. Agar urutan instruksi di dalam loop berubah
+**Kunci B.** Perubahan nilai dapat membuat kondisi while menjadi False sehingga perulangan berhenti.
 
 **3. Berapa kali pesan dicetak oleh kode `while angka <= 3` jika angka mulai 1 dan bertambah 1 setiap putaran?**
 - A. 2 kali
