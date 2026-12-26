@@ -51,13 +51,13 @@ Ikuti `docs/CURRICULUM_MASTER_RULES.md` dan `docs/LESSON_ENGINE_CONTRACT.md`:
 | 4 | Evolusi Data Lokal dan Migrasi Versi | Menyimpan versi skema, mendeteksi data lama, dan memigrasikan data TinyDB secara aman | Aplikasi Portofolio Offline |
 | 5 | Alur Asinkron dan Pengelolaan Beberapa Proses | Mengatur beberapa permintaan/event yang selesai tidak berurutan; menghindari hasil usang | Dashboard Informasi Multi-Sumber |
 | 6 | Klien API Lanjutan: Validasi Respons dan Pagination | Mengambil data bertahap, memvalidasi struktur respons, dan mengelola batas permintaan | Penjelajah Dataset Publik |
-| 7 | Sinkronisasi Offline dan Penyelesaian Konflik | Mengelola antrean perubahan lokal, versi data, konflik, dan sinkronisasi antarperangkat menggunakan CloudDB dengan data fiktif | Aplikasi Catatan Tim Simulasi |
+| 7 | Sinkronisasi Offline dan Penyelesaian Konflik | Mengelola antrean TinyDB, sinkronisasi CloudDB saat online, deduplikasi changeId saat retry, dan konflik antarperangkat dengan data fiktif | Aplikasi Catatan Tim Simulasi |
 | 8 | Pertukaran JSON dan Validasi Berkas | Menggunakan File.ReadFrom/GotText dan Web.JsonTextDecodeWithDictionaries untuk membaca JSON, memvalidasi struktur, dan mengekspor cadangan | Pengelola Portofolio Berkas |
-| 9 | Alur Media: Ambil, Kelola, dan Simpan Referensi Berkas | Mengelola hasil Camera dan pilihan ImagePicker, membedakan referensi media, serta menjaga metadata ketika berkas tidak tersedia | Jurnal Dokumentasi Kegiatan |
+| 9 | Alur Media: Ambil, Kelola, dan Simpan Referensi Berkas | Mengelola foto Camera/ImagePicker dan lampiran FilePicker, membedakan path dari content URI, serta menjaga metadata ketika akses berkas tidak tersedia | Jurnal Dokumentasi Kegiatan |
 | 10 | Sensor Gabungan dan Kalibrasi Interaksi | Menggabungkan AccelerometerSensor dan OrientationSensor, memeriksa ketersediaan, kalibrasi, ambang, dan penyaringan nilai | Aplikasi Kompas Gerak Eksperimen |
 | 11 | Komunikasi Bluetooth dengan Perangkat Eksternal | Membuat koneksi Bluetooth yang eksplisit, memeriksa status, mengirim/menerima pesan sederhana | Panel Kendali Perangkat Simulasi |
 | 12 | Aplikasi Berbasis Lokasi dengan Privasi | Menggunakan lokasi secara sadar izin, mengurangi presisi data, dan memberi kontrol pengguna | Jurnal Lokasi Fiktif / Pencatat Titik Kegiatan |
-| 13 | Performa, Timer, dan Efisiensi Aplikasi | Mengurangi pekerjaan berulang, mengatur Clock/event, dan mengelola sumber daya | Dashboard Ringkas yang Efisien |
+| 13 | Performa, Timer, dan Efisiensi Aplikasi | Mengurangi pekerjaan berulang, mengatur Clock.TimerEnabled/TimerAlwaysFires, dan menghindari pekerjaan latar belakang yang tidak diperlukan | Dashboard Ringkas yang Efisien |
 | 14 | Aksesibilitas, Lokalisasi, dan Ketahanan Antarmuka | Membuat UI dapat digunakan dengan ukuran teks/kontras/label yang baik dan format lokal yang konsisten | Aplikasi Informasi Inklusif |
 | 15 | Strategi Pengujian, Diagnostik, dan Persiapan Rilis | Menyusun test matrix, menguji kondisi tepi, mencatat defect, dan memeriksa kesiapan APK | Paket Uji dan Kandidat Rilis Aplikasi |
 | 16 | Capstone: Rancang dan Bangun Aplikasi Terintegrasi | Merumuskan masalah, memilih arsitektur, mengintegrasikan data/perangkat, menguji, dan mempresentasikan keputusan | Aplikasi Solusi Pilihan Siswa |
@@ -85,6 +85,7 @@ Siswa mengoptimalkan event/sumber daya, memperbaiki aksesibilitas/lokalisasi, me
 - File/media dikelola melalui komponen resmi seperti Camera, ImagePicker, File, atau Sharing hanya setelah API dan alur spesifiknya diverifikasi. FilePicker.Selection dapat berupa content URI; jangan menganggapnya selalu path filesystem. Jelaskan izin dan batas Android target secara hati-hati.
 - BluetoothClient bawaan menggunakan Bluetooth Classic Serial Port Profile (SPP), bukan Bluetooth Low Energy. Uji hanya dengan perangkat SPP milik sekolah/tutor yang disediakan dan diizinkan; Android 12+ memerlukan penanganan izin koneksi/pemindaian. Jangan meminta siswa memasangkan perangkat pribadi tanpa pengawasan.
 - Lokasi menggunakan data simulasi atau lokasi demonstrasi; jangan merekam lintasan nyata atau lokasi rumah siswa.
+- Clock: atur TimerEnabled=false pada awal dan TimerAlwaysFires=false kecuali kebutuhan background memang dibuktikan. Screen standar tidak menyediakan event blok OnPause/OnResume; jangan mengklaim deteksi lifecycle tanpa extension. Uji perilaku Clock pada Companion dan APK.
 - Sensor tidak boleh diposisikan sebagai alat ukur medis, keselamatan, atau ilmiah presisi.
 - Jangan mengasumsikan setiap siswa memiliki perangkat, koneksi, akun, atau izin instal APK. Sediakan opsi kerja berpasangan dan demonstrasi tutor.
 - Jangan memasukkan akun MIT, Companion, perangkat Android, atau APK yang tidak benar-benar diuji sebagai bukti keberhasilan.
