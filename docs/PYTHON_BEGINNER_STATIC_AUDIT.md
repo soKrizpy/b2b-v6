@@ -2,7 +2,7 @@
 
 **Tanggal:** 2026-12-26  
 **Branch:** `preview`  
-**Status:** Authoring lengkap; audit struktural PASS; runtime execution PASS untuk seluruh 115 listing (Python 3.13.5); rekonsiliasi output dan editorial akhir masih berlangsung.
+**Status:** Authoring lengkap; audit struktural PASS; runtime execution PASS untuk seluruh 119 listing (Python 3.13.5); rekonsiliasi output dan editorial akhir masih berlangsung.
 
 ## 1. Ruang lingkup
 
@@ -88,10 +88,10 @@ Seluruh cakupan berada dalam kompetensi yang diperkenalkan di 16 topik Beginner;
 | Batch 02 — Topik 03–04 | 15 | 15/15 dieksekusi |
 | Batch 03 — Topik 05–08 | 28 | 28/28 dieksekusi |
 | Batch 04 — Topik 09–12 | 28 | 28/28 dieksekusi |
-| Batch 05 — Topik 13–16 | 30 | 30/30 diklasifikasikan dan divalidasi |
-| **Total** | **115** | **Seluruh listing tervalidasi** |
+| Batch 05 — Topik 13–16 | 34 | 34/34 diklasifikasikan dan divalidasi |
+| **Total** | **119** | **Seluruh listing tervalidasi** |
 
-Pada Batch 05, 27 listing normal berhasil dijalankan, dua contoh sintaks rusak menghasilkan `SyntaxError` yang memang diharapkan, dan satu contoh salah nama menghasilkan `NameError` yang memang diharapkan. Listing yang bergantung pada variabel dari contoh sebelumnya diuji dalam konteks bersama; setelah koreksi, contoh perbaikan juga dibuat mandiri.
+Pada Batch 05, 31 listing normal berhasil dijalankan, dua contoh sintaks rusak menghasilkan `SyntaxError` yang memang diharapkan, dan satu contoh salah nama menghasilkan `NameError` yang memang diharapkan. Empat listing Topik 13 yang sebelumnya tidak terhitung karena pembuka code fence menempel pada kode telah diperbaiki formatnya dan dijalankan terpisah; seluruh empat output sesuai. Listing yang bergantung pada variabel dari contoh sebelumnya diuji dalam konteks bersama; setelah koreksi, contoh perbaikan juga dibuat mandiri.
 
 Pengujian tambahan:
 - **16/16 skrip proyek utama** berhasil dikompilasi dan dijalankan; pemeriksaan baris output terakhir cocok dengan hasil yang diharapkan pada 16 proyek.
@@ -107,7 +107,7 @@ Pengujian tambahan:
 
 ### Batas klaim dan tindak lanjut
 
-Eksekusi seluruh listing telah dilakukan, tetapi **rekonsiliasi output baris demi baris terhadap setiap contoh output yang tertulis belum diotomatisasi untuk semua 115 listing**. Pemeriksaan output eksplisit sudah dilakukan pada 16 proyek utama dan skenario utama; listing latihan lainnya dijalankan dan hasilnya diperiksa saat pengujian. Karena itu, status runtime execution adalah PASS, sedangkan pemeriksaan editorial akhir dan rekonsiliasi output menyeluruh masih perlu diselesaikan.
+Eksekusi seluruh listing telah dilakukan, tetapi **rekonsiliasi output baris demi baris terhadap setiap contoh output yang tertulis belum diotomatisasi untuk semua 119 listing**. Pemeriksaan output eksplisit sudah dilakukan pada 16 proyek utama dan skenario utama; listing latihan lainnya dijalankan dan hasilnya diperiksa saat pengujian. Karena itu, status runtime execution adalah PASS, sedangkan pemeriksaan editorial akhir dan rekonsiliasi output menyeluruh masih perlu diselesaikan.
 
 Pengujian ini hanya menjalankan contoh kurikulum pada interpreter Python terpisah. Ini bukan pembuatan atau pengujian Python runtime di Bits2Bytes.
 
@@ -123,6 +123,6 @@ Pengujian ini hanya menjalankan contoh kurikulum pada interpreter Python terpisa
 
 ## 8. Kesimpulan
 
-**Authoring Python Beginner: 16/16 topik selesai.** Struktur inti, 80 Formal Quiz, dan Final Boss 20 soal telah memenuhi jumlah serta distribusi kunci yang ditetapkan. Seluruh 115 listing Python dari lima batch sudah dieksekusi/ditangani sesuai perilaku yang diharapkan pada Python 3.13.5. Runtime execution PASS; rekonsiliasi output baris demi baris dan review editorial mendalam masih terbuka.
+**Authoring Python Beginner: 16/16 topik selesai.** Struktur inti, 80 Formal Quiz, dan Final Boss 20 soal telah memenuhi jumlah serta distribusi kunci yang ditetapkan. Seluruh 119 listing Python dari lima batch sudah dieksekusi/ditangani sesuai perilaku yang diharapkan pada Python 3.13.5. Runtime execution PASS; rekonsiliasi output baris demi baris dan review editorial mendalam masih terbuka.
 
 Intermediate belum dimulai; sesuai urutan kerja, mulai Intermediate setelah audit Beginner dituntaskan dan temuan yang relevan diselesaikan.
