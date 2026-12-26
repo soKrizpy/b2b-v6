@@ -26,7 +26,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - PerbaruiTampilan: set Label_Status → atur Button.Enabled sesuai status. Status “Tersedia” hanya mengaktifkan Pinjam; “Dipinjam” hanya Kembalikan; “MenungguPemeriksaan” hanya Selesaikan.
 
 ## 3. Model data — Pengelola Proyek Tim
-**Komponen:** TextBox_Judul, TextBox_PIC, Spinner_Prioritas, DatePicker_Tenggat, ListView_Tugas, TinyDB1, Clock1, Notifier1.
+**Komponen:** TextBox_Judul, TextBox_PIC, Spinner_Prioritas, DatePicker_Tenggat, ListView_Tugas, TinyDB1, Notifier1.
 
 - Screen1.Initialize: baca list tugas dari TinyDB1.GetValue("tugas", create empty list); panggil RenderTugas.
 - Button_Simpan.Click: bentuk Dictionary dengan key id, judul, penanggungJawab, prioritas, tenggat, status.
