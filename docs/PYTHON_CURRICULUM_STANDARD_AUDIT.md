@@ -243,3 +243,16 @@ Batch 04 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_04_TOPICS_07-08.md`.
 - Pengujian runtime tersebut terbatas pada skenario yang disebut; tidak membuktikan semua listing, seluruh jalur, atau seluruh kasus batas.
 - Batch 04 masih draft. Audit editorial, distraktor, teknis seluruh snippet, dan QA lebih luas masih terbuka. Progress authoring Intermediate menjadi 8/16 topik.
 - Tidak ada perubahan aplikasi, editor/runtime, database, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
+
+## 17. Python Intermediate Batch 05 — Topik 09–10 (2026-12-26)
+
+Batch 05 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_05_TOPICS_09-10.md`.
+
+- Topik 09: Menangani Kesalahan dengan Exception — `try`, `except` spesifik, `else`, `finally`, validasi, dan `raise ValueError`.
+- Topik 10: Membaca dan Menulis File Teks — mode `r/w/a`, `with open()`, UTF-8, `pathlib.Path`, dan `FileNotFoundError`.
+- Pemeriksaan struktur awal: 2 topik; 24/24 learning nodes; 2 Project Brief dengan empat field; 2 proyek utama; 2 Bonus Mission; 2 Cek Pemahaman A/B; 2 Refleksi; 10 Formal Quiz.
+- Posisi kunci Formal Quiz: Topik 09 A-B-C-D-A; Topik 10 B-C-D-A-B. Konsisten dengan rotasi empat topik pada blueprint.
+- Runtime Python 3.13.5: enam skenario proyek Topik 09 dan empat skenario proyek Topik 10 dijalankan di folder sementara. Semua skenario terpilih selesai tanpa crash; pemeriksaan batas/input dan perilaku append sesuai harapan.
+- Runtime belum mencakup semua listing praktik/bonus, seluruh jalur input, atau versi interpreter lain. Tidak mengklaim QA runtime lengkap.
+- Batch 05 masih draft; audit editorial, distraktor, teknis seluruh snippet, dan QA lebih luas tetap terbuka. Progress authoring Intermediate menjadi 10/16 topik.
+- Tidak ada perubahan aplikasi, editor/runtime, database, IDs, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
