@@ -40,7 +40,7 @@ Setiap Project Brief memuat tepat empat field: `title`, `description`, `instruct
 
 Audit awal menemukan distribusi 20/22/20/18. Dua soal dikoreksi dengan menukar posisi opsi B dan D sekaligus memperbarui label kunci. Makna soal, jawaban benar, dan penjelasannya dipertahankan. Pemeriksaan ulang menghasilkan distribusi seimbang 20/20/20/20.
 
-Pemeriksaan panjang opsi: pada 47 dari 80 soal, opsi benar memiliki panjang yang sama dengan opsi terpanjang; pada 33 soal, opsi benar bukan yang terpanjang. Tidak ada soal yang opsi benarnya secara ketat lebih panjang dari semua distraktor. Ini menghindari pola bahwa jawaban benar selalu paling panjang, tetapi audit editorial lanjutan tetap perlu memastikan distraktor sama-sama wajar dan tidak memberi petunjuk dari bentuk kalimat.
+Pemeriksaan panjang opsi: pada 47 dari 80 soal, opsi benar berada pada panjang maksimum (14 seri dengan distraktor terpanjang dan 33 secara ketat lebih panjang daripada semua distraktor); pada 33 soal, ada distraktor yang lebih panjang daripada jawaban benar. Jadi jawaban benar tidak selalu menjadi opsi terpanjang. Review distraktor tetap perlu memastikan setiap opsi salah masuk akal dan tidak memberi petunjuk yang tidak disengaja. Dua pertanyaan dengan stem generik identik “Apa output kode berikut?” telah diperjelas agar masing-masing menyebut konteks kode yang ditanyakan.
 
 ### Final Boss — 20 soal
 
@@ -51,7 +51,7 @@ Pemeriksaan panjang opsi: pada 47 dari 80 soal, opsi benar memiliki panjang yang
 | C | 5 | 5 |
 | D | 5 | 5 |
 
-Seluruh 20 soal memiliki empat opsi dan penjelasan. Pada 10 soal, opsi benar memiliki panjang yang sama dengan opsi terpanjang; pada 10 soal lainnya opsi benar bukan yang terpanjang. Tidak ada opsi benar yang secara ketat lebih panjang daripada seluruh distraktor.
+Seluruh 20 soal memiliki empat opsi dan penjelasan. Pada 11 soal, opsi benar berada pada panjang maksimum (5 seri dengan distraktor terpanjang dan 6 secara ketat lebih panjang daripada semua distraktor); pada 9 soal, ada distraktor yang lebih panjang daripada jawaban benar. Pola ini tidak menjadikan panjang opsi sebagai petunjuk tunggal.
 
 ## 4. Cakupan Final Boss
 
