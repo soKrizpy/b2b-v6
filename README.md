@@ -636,7 +636,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Pemilik menginstruksikan tiga kurikulum Python terpisah pada 2026-12-26. Audit standar selesai dan Python Beginner sudah diauthor 16/16 topik; Intermediate dan Advance belum dimulai.
 - Pekerjaan ini khusus kurikulum dan materi: tidak membangun atau mengubah editor, IDE, terminal produk, interpreter/runtime aplikasi, sandbox, code execution, integrasi, database, aktivasi, atau deployment.
 - Ketiga kurikulum akan memakai pola 16 topik, 12 learning nodes/topik, Project Brief empat field, proyek utama, bonus opsional, Cek Pemahaman A/B, Refleksi setelah Cek, 5 Formal Quiz/topik, dan Final Boss 20 soal.
-- Lihat [Audit Standar Kurikulum Python](docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md) dan [Audit Python Beginner](docs/PYTHON_BEGINNER_STATIC_AUDIT.md). Status: **Beginner selesai authoring; audit editorial mendalam masih berlangsung**. Tidak ada module ID/runtime records atau akses siswa yang dibuat.
+- Lihat [Audit Standar Kurikulum Python](docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md) dan [Audit Python Beginner](docs/PYTHON_BEGINNER_STATIC_AUDIT.md). Status: **Python Beginner FINAL secara editorial dan struktural**. Seluruh 16 topik, 192 learning nodes, 80 Formal Quiz, dan 20 Final Boss telah ditinjau; lihat audit final. Tidak ada module ID/runtime records atau akses siswa yang dibuat.
 
 
 ### Python Beginner — blueprint
@@ -708,3 +708,14 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 
 - Final cross-review clarified two potentially broad Formal Quiz stems: Topic 07 Q4 now explicitly says a simple `if ... else` without `elif`; Topic 09 Q2 asks why the `while` control variable must be updated. Correct options and answer positions are unchanged; the 80-question A/B/C/D distribution remains 20/20/20/20.
 - These are wording-only curriculum edits; no Python code/runtime behavior changed. See `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
+
+
+### Python Beginner — final editorial closure (2026-12-26)
+
+- **FINAL — kurikulum dan dokumentasi:** 16/16 topik, 192/192 learning nodes, 16 Project Briefs empat field, 16 proyek utama, 16 Bonus Missions, 16 Cek Pemahaman A/B, dan 16 Refleksi.
+- **Asesmen:** 80/80 Formal Quiz dan 20/20 Final Boss selesai ditinjau manual. Kunci tetap seimbang A/B/C/D = 20/20/20/20 dan 5/5/5/5; tidak ditemukan kunci salah atau jawaban benar kedua.
+- **Runtime:** 119 listing, 16 proyek utama, 12 kelompok skenario interaktif, dan 15 listing Final Boss telah divalidasi pada Python 3.13.5. Rekonsiliasi output eksplisit 69/69.
+- Satu stem Topic 09 Formal Quiz Q3 diperjelas agar menyebut eksplisit perintah print pada setiap putaran; kunci dan hasil tetap 3 kali.
+- Python Intermediate (SMP kelas 7–9) adalah tahap kurikulum berikutnya. Python Advance (SMA) tetap menunggu Intermediate.
+- Pekerjaan ini hanya kurikulum/dokumentasi. Tidak ada runtime aplikasi, database, module/topic IDs, aktivasi, publikasi, assignment, akses siswa, deployment, atau merge. Branch preview tetap terpisah dari main.
+- Rincian dan batas validasi: [Python Beginner Static Audit](docs/PYTHON_BEGINNER_STATIC_AUDIT.md).
