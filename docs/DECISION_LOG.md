@@ -1413,3 +1413,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - File: `docs/PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md`.
 - Progress authoring Beginner: 4/16. Runtime execution belum dilakukan; status kode tetap **Belum diuji**.
 - Tetap dokumentasi kurikulum saja pada `preview`; tidak ada perubahan editor/runtime produk, integrasi, database, aktivasi, deployment, atau merge.
+
+
+## 2026-12-26 — Python Beginner authoring Batch 03
+
+- Menulis Topik 05–08: operasi aritmetika; perbandingan dan logika; if/elif/else; percabangan bertingkat dan validasi input.
+- File: `docs/PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md`.
+- Progress authoring: 8/16 topik. Kode belum dieksekusi dengan interpreter; runtime status **Belum diuji**.
+- Perubahan dokumentasi kurikulum di branch `preview` saja; tidak ada perubahan produk, integrasi, database, aktivasi, deployment, atau merge.
