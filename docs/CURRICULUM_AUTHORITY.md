@@ -329,7 +329,7 @@ This roadmap records future intent only. It does not create module records, IDs,
 
 
 - Batch 02 Python Beginner Topik 03–04 tersedia di [PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md](PYTHON_BEGINNER_BATCH_02_TOPICS_03-04.md).
-- Progress authoring Beginner: 4/16 topik. Materi belum final-audited dan seluruh kode masih **Belum diuji runtime**.
+- **Snapshot historis saat Batch 02 dibuat (sudah disupersede):** progress 4/16 dan runtime belum diuji pada tahap itu. Status terkini tercatat di `PYTHON_BEGINNER_STATIC_AUDIT.md`.
 
 
 - Batch 03 Python Beginner Topik 05–08 tersedia di [PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md](PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md).
