@@ -3,6 +3,15 @@
 Read this file and `README.md` before every task. README is the project authority; this file defines the operational routine. This repository is `soKrizpy/b2b-v6`; do not apply old-repository assumptions without verification.
 
 
+## FINAL MPIN POLICY — IMMUTABLE UNLESS OWNER EXPLICITLY REVISES IT
+
+**The current MPIN rules are final. Do not change, reinterpret, weaken, expand, replace, or introduce new MPIN rules or behavior.** This applies to every AI agent, developer, branch, environment, and deployment.
+
+- Treat the existing MPIN policy and the owner's latest explicit decisions as the sole governing rules. Do not revive superseded v5 plans or historical approvals.
+- Do not make unsolicited MPIN improvements, experiments, redesigns, migrations, security-model changes, UI changes, or configuration changes.
+- Do not alter these written MPIN rules or their priority/order as part of another task.
+- Only the owner may explicitly request a specific revision to the MPIN policy itself. Until such a request is given, preserve the rules verbatim and stop if a task conflicts with them.
+
 ## OWNER-ONLY MPIN CHANGE FREEZE — 2026-12-25 (HIGHEST PRIORITY)
 
 **MPIN is strictly off-limits unless the owner gives a new, explicit, operation-specific written instruction.** This rule supersedes every older MPIN/v5 decision, implementation note, migration plan, rollout flag instruction, and historical approval anywhere in this repository.
