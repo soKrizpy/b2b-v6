@@ -37,7 +37,7 @@
 
 ## Rules for all agents
 
-1. Scratch Beginner module 29 remains the only active default student curriculum. Work on another curriculum only when the owner explicitly approves it; MIT App Inventor Intermediate authoring is owner-approved and its current scope is editorial curriculum documents only.
+1. Scratch Beginner module 29 remains the only active default student curriculum. MIT App Inventor Intermediate authoring is owner-approved, and the owner's 2026-12-26 request additionally approves preparation of its internal application-side curriculum integration and presentation. This does not authorize database/Supabase mutations, runtime module/topic creation, publication, activation, enrollment, assignment, topic release, deployment, or student access.
 2. Do not create, import, seed, publish, assign, or describe another module as active without the relevant explicit approval and verified runtime state. Admin editorial visibility, where separately approved, does not imply student access.
 3. Do not use the obsolete `scratch-beginner-12-pertemuan.json` as a source. It is an outdated 12-topic/12-meeting artifact and must not be restored or imported.
 4. Do not reconstruct, renumber, or overwrite the verified 16 topics from old drafts. Preserve existing topic IDs, order, `engine_topic_id` mappings, lesson content, quiz keys, Final Boss, and student progress unless the owner explicitly approves a specific change.
