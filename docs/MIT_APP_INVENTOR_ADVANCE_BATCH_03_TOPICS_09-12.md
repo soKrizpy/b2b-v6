@@ -10,8 +10,8 @@
 
 ### Project Brief
 - `title`: Jurnal Dokumentasi Kegiatan
-- `description`: Aplikasi menyimpan catatan kegiatan fiktif dan menampilkan foto yang dipilih atau diambil pengguna.
-- `instructions`: Gunakan Camera.TakePicture dan ImagePicker untuk mengambil/memilih foto. Sediakan FilePicker terpisah untuk memilih lampiran dokumen. Simpan metadata catatan secara lokal; perlakukan FilePicker.Selection sebagai referensi yang mungkin berupa content URI dan jangan kirim ke komponen File seolah-olah path biasa.
+- `description`: Aplikasi menyimpan catatan kegiatan fiktif, foto, dan lampiran dokumen yang dipilih pengguna.
+- `instructions`: Gunakan Camera.TakePicture dan ImagePicker untuk mengambil/memilih foto. Sediakan FilePicker terpisah dengan Action Pick Existing File dan MimeType application/pdf. Simpan metadata catatan secara lokal; perlakukan FilePicker.Selection sebagai referensi yang mungkin berupa content URI dan jangan kirim ke komponen File seolah-olah path biasa.
 - `referenceUrl`: https://ai2.appinventor.mit.edu/reference/components/media.html
 
 ### 12 Learning Nodes
