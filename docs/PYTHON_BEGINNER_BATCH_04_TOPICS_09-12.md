@@ -212,7 +212,7 @@ Tambahkan variabel energi mulai dari 3. Gunakan while untuk menampilkan “Energ
 - D. Agar urutan instruksi di dalam loop berubah
 **Kunci B.** Perubahan nilai dapat membuat kondisi while menjadi False sehingga perulangan berhenti.
 
-**3. Berapa kali pesan dicetak oleh kode `while angka <= 3` jika angka mulai 1 dan bertambah 1 setiap putaran?**
+**3. Sebuah perulangan menjalankan `print(angka)` satu kali pada setiap putaran. Jika `angka` dimulai dari 1, kondisi `while` adalah `angka <= 3`, dan `angka` ditambah 1 setiap putaran, berapa kali `print()` dijalankan?**
 - A. 2 kali
 - B. 4 kali
 - C. 1 kali
