@@ -111,7 +111,22 @@ Hasil:
 
 Status tahap ini: **PASS untuk review editorial dan semantik Topik 01–04**. Pengujian runtime tetap bersifat terpilih; ini bukan klaim bahwa seluruh snippet atau semua jalur input telah dijalankan.
 
-## 8. Pekerjaan yang masih wajib sebelum status FINAL
+## 8. Audit editorial tahap 2 — Topik 05–08
+
+Pemeriksaan editorial dan semantik tahap kedua mencakup Batch 03 dan Batch 04, yaitu seluruh 24 learning nodes serta 20 soal Formal Quiz.
+
+Hasil:
+- Topik 05–06: konsep dictionary, key/value, list of dictionaries, pencarian record, pembaruan data, dan ringkasan poin diperiksa.
+- Topik 07–08: parameter default, keyword arguments, return, scope sederhana, modul, import, dan blok pemanggilan utama diperiksa.
+- Contoh kode dan output ditinjau; alur proyek utama konsisten dengan skenario yang dijelaskan.
+- Seluruh 20 kunci Formal Quiz diperiksa secara semantik; 20/20 benar dan sesuai rotasi global.
+- Cek Pemahaman tetap memiliki tepat dua opsi A/B dan feedback menjelaskan konsep.
+- Pratinjau lower(), max(), dan akumulasi diberi konteks singkat. Peringatan mutable default pada Topik 07 diperjelas agar alasan teknisnya dapat dipahami siswa.
+- Verifikasi Python 3.13.5 tambahan: operasi dictionary bersarang, pencarian/pembaruan record dan kondisi data kosong, fungsi dengan argumen default/keyword, serta impor modul dan perilaku blok __main__ lulus assertion.
+
+Status tahap ini: **PASS untuk review editorial dan semantik Topik 05–08**. Runtime tetap berupa skenario terpilih; belum berarti semua snippet dan seluruh jalur input telah dijalankan.
+
+## 9. Pekerjaan yang masih wajib sebelum status FINAL
 
 - [ ] Audit editorial baris demi baris untuk 16 topik: ketepatan konsep, urutan belajar, bahasa SMP, dan konsistensi istilah.
 - [ ] Review semantic answer-key seluruh 80 Formal Quiz, termasuk penjelasan dan kualitas distractor; rotasi posisi sudah lulus, tetapi itu tidak otomatis membuktikan semua kunci benar.
@@ -121,7 +136,7 @@ Status tahap ini: **PASS untuk review editorial dan semantik Topik 01–04**. Pe
 - [ ] Review editorial Final Boss dan pastikan cakupan seimbang dengan seluruh materi.
 - [ ] Perbarui README, AI_HANDOFF, blueprint, dan audit standar setelah semua gate selesai.
 
-## 9. Batas scope
+## 10. Batas scope
 
 Pekerjaan ini hanya menyentuh kurikulum, materi, dan dokumentasi pada branch `preview`. Tidak ada perubahan editor/runtime aplikasi, layanan eksekusi, backend, database/Supabase, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
 
