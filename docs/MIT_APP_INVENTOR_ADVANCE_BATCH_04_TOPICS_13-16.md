@@ -78,7 +78,7 @@
    D. Tugas dapat terulang.  
    **Kunci: D.** Pembahasan: Satu tugas berkala sebaiknya memiliki satu pengendali yang jelas.
 4. Cara sederhana mengukur optimasi adalah…  
-   A. mencatat frekuensi event/pembaruan sebelum dan sesudah perubahan.  
+   A. Ukur frekuensi event.  
    B. mengganti nama aplikasi.
    C. mengubah warna latar.  
    D. menambah gambar.  
@@ -132,7 +132,7 @@
   {
     "question": "Cara sederhana mengukur optimasi adalah…",
     "options": [
-      "mencatat frekuensi event/pembaruan sebelum dan sesudah perubahan.",
+      "Ukur frekuensi event.",
       "mengganti nama aplikasi.",
       "mengubah warna latar.",
       "menambah gambar."
@@ -233,7 +233,7 @@
    A. Karena warna selalu salah.  
    B. Karena Label tidak tersedia.
    C. Karena semua warna dilarang.  
-   D. Karena teks/label memberi informasi yang tetap dapat dipahami tanpa membedakan warna.  
+   D. Sertakan label selain warna.  
    **Kunci: D.** Pembahasan: Aksesibilitas memerlukan lebih dari satu cara menyampaikan status.
 5. Apa yang perlu diuji setelah bahasa diganti?  
    A. Cek bahasa dan teks.  
@@ -287,7 +287,7 @@
       "Karena warna selalu salah.",
       "Karena Label tidak tersedia.",
       "Karena semua warna dilarang.",
-      "Karena teks/label memberi informasi yang tetap dapat dipahami tanpa membedakan warna."
+      "Sertakan label selain warna."
     ],
     "answer_index": 3,
     "explanation": "Aksesibilitas memerlukan lebih dari satu cara menyampaikan status."
