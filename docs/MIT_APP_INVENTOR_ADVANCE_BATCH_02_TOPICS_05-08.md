@@ -328,10 +328,10 @@
 6. **Praktik 1** — Buat record perubahan: changeId, recordId, revision, deviceAlias, textValue, createdAtDemo. Gunakan ID unik yang dibuat dari alias dan penghitung lokal.
 7. **Praktik 2** — Saat offline, tambahkan perubahan ke TinyDB antreanLokal. Jangan menghapus antrean hanya karena tombol sinkron ditekan.
 8. **Praktik 3** — Saat CloudDB.CloudConnected true, kirim setiap perubahan dengan AppendValueToList. Setelah perubahan tercatat dan terverifikasi pada log bersama, tandai sebagai terkirim.
-9. **Rangkai Blocks Lengkap** — Ambil log bersama; kelompokkan entri berdasarkan recordId; jika hanya satu versi terbaru, tampilkan; jika ada perubahan bersaing pada revisi sama, buat konflik dan minta pilihan eksplisit.
+9. **Rangkai Blocks Lengkap** — Ambil log bersama; deduplikasi berdasarkan changeId agar retry tidak menampilkan entri ganda; kelompokkan berdasarkan recordId; jika ada perubahan bersaing pada revisi sama, buat konflik dan minta pilihan eksplisit.
 10. **Uji di Android** — Gunakan dua perangkat latihan atau dua sesi yang disediakan tutor. Putuskan jaringan pada satu perangkat, ubah record, lalu sambungkan kembali.
-11. **Cari dan Perbaiki** — Jika perubahan hilang, periksa apakah antrean dihapus sebelum bukti sinkronisasi diterima. Jika dua perubahan saling menimpa, jangan memakai StoreValue tunggal sebagai log bersama.
-12. **Rangkuman dan Siap Kirim** — Tunjukkan antrean lokal, log bersama, satu contoh konflik, dan keputusan pengguna. Jelaskan CloudDB membutuhkan jaringan dan bukan penyimpanan privat.
+11. **Cari dan Perbaiki** — Jika perubahan hilang atau ganda, periksa kapan antrean dihapus dan apakah changeId dideduplikasi. Jika dua perubahan saling menimpa, jangan memakai StoreValue tunggal sebagai log bersama.
+12. **Rangkuman dan Siap Kirim** — Tunjukkan antrean lokal, log bersama yang dideduplikasi, satu contoh konflik, dan keputusan pengguna. Jelaskan CloudDB membutuhkan jaringan dan bukan penyimpanan privat.
    
 **Pengujian:** (a) satu perangkat mengirim satu perubahan; (b) dua perangkat menambah entri log bersamaan tanpa kehilangan entri; (c) dua versi record sama muncul sebagai konflik dan keduanya tetap terlihat; (d) jaringan gagal, antrean lokal tetap ada.  
 **Bonus Mission:** Tambahkan tombol ekspor log konflik ke berkas lokal dengan data latihan saja.  
