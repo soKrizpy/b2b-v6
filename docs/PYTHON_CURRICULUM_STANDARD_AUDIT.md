@@ -339,8 +339,8 @@ Batch 08 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md`.
 - Authoring: 16/16 topik; audit struktur, editorial, dan semantik lulus.
 - Struktur: 192 learning nodes; 16 Project Brief empat field; 16 proyek utama; 16 Bonus Mission; 16 Cek Pemahaman A/B; 16 Refleksi; 80 Formal Quiz; Final Boss 20 soal.
 - Distribusi kunci: Formal Quiz A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5.
-- Python 3.13.5: 128/128 fenced Python blocks dieksekusi tanpa exception; seluruh 69 blok Output eksplisit direkonsiliasi manual dan sesuai. Skenario runtime terpilih pada 16 proyek utama lulus.
-- Batas bukti: rekonsiliasi output dilakukan manual, bukan automated character-by-character diff; tidak diklaim semua kombinasi input yang mungkin telah diuji.
+- Python 3.13.5: 128/128 fenced Python blocks dieksekusi tanpa exception; contoh kode/output ditinjau manual di seluruh batch, tetapi rekonsiliasi menyeluruh setiap blok Output belum dilakukan. Skenario runtime terpilih pada 16 proyek utama lulus.
+- Batas bukti: review contoh kode/output dilakukan manual; rekonsiliasi menyeluruh setiap blok Output belum dilakukan, dan tidak diklaim semua kombinasi input yang mungkin telah diuji.
 - **BLOCKED:** verifikasi runtime pada Python 3.12 karena interpreter tidak tersedia. Baseline blueprint tetap Python 3.12+; tidak ada klaim kompatibilitas Python 3.12.
 - Status Python Intermediate tetap **DRAFT, belum FINAL** sampai verifikasi versi minimum ditutup. Python Advance tetap menunggu Intermediate FINAL.
 - Scope hanya kurikulum/materi/dokumentasi pada branch `preview`; tidak ada perubahan aplikasi, editor/runtime, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment/student release, CI/CD, deployment, atau merge.
