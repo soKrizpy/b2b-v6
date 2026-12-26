@@ -182,3 +182,10 @@ Status harus jujur: **PASS**, **FAIL**, **SKIPPED**, **BLOCKED**, **N/A**, atau 
 ## 11. Pratinjau konsep dari topik mendatang
 
 Atas keputusan pemilik pada 2026-12-26, materi Python yang ditulis berikutnya boleh memperkenalkan konsep kecil dari topik yang akan datang sebagai pemanasan. Setiap penggunaan pertama wajib disertai penjelasan singkat, konkret, dan sesuai jenjang. Pratinjau tidak boleh menjadi prasyarat tersembunyi, menggantikan pembelajaran utama, atau menaikkan target kompetensi topik. Pembahasan lengkap tetap dilakukan pada topik yang dijadwalkan. Keputusan ini berlaku ke depan dan tidak mewajibkan revisi retroaktif pada materi yang telah ditulis.
+
+
+## 12. Penutupan Python Beginner — 2026-12-26
+
+Python Beginner dinyatakan **FINAL untuk kurikulum dan dokumentasi** setelah audit manual 80 Formal Quiz, 20 Final Boss, Capstone Topik 16, konsistensi lintas dokumen, struktur 16 topik/192 nodes, distribusi kunci, dan bukti runtime Python 3.13.5 ditutup. Tidak ada kunci salah atau jawaban benar kedua yang memerlukan perubahan substansi. Satu redaksi Topik 09 Formal Quiz Q3 diperjelas agar asumsi jumlah pemanggilan print pada setiap iterasi tertulis eksplisit.
+
+Tahap kurikulum berikutnya adalah Python Intermediate untuk kelas 7–9 SMP. Python Advance (SMA) menunggu Intermediate selesai. Batas kerja tetap kurikulum, materi, dan dokumentasi; bukan editor/runtime aplikasi, integrasi, database, aktivasi, publikasi, atau pelepasan akses siswa.
