@@ -189,3 +189,31 @@ Status tahap ini: **PASS untuk review editorial dan semantik Topik 13–16 serta
 Pekerjaan ini hanya menyentuh kurikulum, materi, dan dokumentasi pada branch `preview`. Tidak ada perubahan editor/runtime aplikasi, layanan eksekusi, backend, database/Supabase, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
 
 **Kesimpulan saat ini:** Struktur 16 topik, seluruh 80 kunci Formal Quiz, dan 20 soal Final Boss telah lulus audit editorial/semantik. Python Intermediate masih berstatus DRAFT sampai pemeriksaan teknis menyeluruh, cakupan snippet/output, dan kelengkapan runtime yang tersisa ditutup dengan bukti.
+
+
+## 13. Runtime audit tambahan — Batch 01–03 (2026-12-26)
+
+Pengujian ulang dilakukan pada Python 3.13.5 terhadap seluruh blok Python dalam tiga dokumen batch pertama:
+
+| Batch | Topik | Blok Python dijalankan | Hasil |
+|---|---|---:|---|
+| 01 | 01–02 | 12 | 12/12 selesai tanpa exception |
+| 02 | 03–04 | 17 | 17/17 selesai tanpa exception |
+| 03 | 05–06 | 22 | 22/22 selesai tanpa exception |
+| **Total** | **01–06** | **51** | **51/51 selesai** |
+
+Catatan pengujian:
+- Snippet yang memang bergantung pada variabel dari contoh sebelumnya dijalankan dengan konteks urutan yang benar.
+- Dua proyek lengkap per batch yang tampil sebagai contoh berulang tetap dijalankan; duplikasi ini tidak dihitung sebagai topik tambahan.
+- Topik 02 diuji dengan judul/tema normal, spasi berlebih, variasi kapitalisasi, dan input kosong. Input kosong memang diterima sesuai instruksi materi dan menghasilkan bagian kartu yang kosong.
+- Topik 03 dan 04 menjalankan tuple, unpacking, set unik, operasi himpunan, dan dua contoh program utama.
+- Topik 05 dan 06 menjalankan akses/perubahan dictionary, nested dictionary, pencarian dan pembaruan record, serta contoh papan skor.
+- Hasil di atas membuktikan eksekusi tanpa exception untuk 51 blok tersebut. Perbandingan otomatis karakter-per-karakter terhadap semua blok Output belum dilakukan.
+- **Sisa runtime:** 77 dari 128 blok Python masih perlu dieksekusi dalam konteksnya, terutama Batch 04–08. Jalur input/file tambahan tetap perlu diuji sesuai kebutuhan topik.
+
+## 14. Ketersediaan interpreter lintas versi
+
+- Runtime aktif: Python 3.13.5.
+- Pemeriksaan environment menunjukkan executable Python 3.12, 3.14, dan PyPy tidak tersedia.
+- Tidak ada klaim kompatibilitas runtime langsung pada Python 3.12. Baseline materi tetap Python 3.12+; verifikasi versi tambahan belum dapat ditutup di environment ini.
+
