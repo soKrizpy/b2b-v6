@@ -764,6 +764,7 @@ Kapan buku boleh dipinjam menurut aturan proyek?
 - Refleksi: 2, masing-masing tiga prompt standar.
 - Formal Quiz: 10 soal.
 - Kunci Topik 15: C-D-A-B-C.
-- Kunci Topik 16: D-A-C-C-D.
+- Kunci Topik 16: D-A-B-C-D.
+- Seluruh kunci Formal Quiz Batch 08 telah diperiksa terhadap opsi yang benar.
 - Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Proyek Capstone diuji pada skenario terpilih: katalog awal kosong, tambah dua buku, tolak ID duplikat, pinjam/tolak pinjam ulang, kembalikan, simpan/muat ulang, dan tolak JSON rusak. Pengujian belum mencakup seluruh jalur menu atau seluruh bentuk data rusak.
 - Audit editorial dan teknis menyeluruh modul Intermediate masih terbuka.
