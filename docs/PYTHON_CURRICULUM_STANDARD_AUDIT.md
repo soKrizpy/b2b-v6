@@ -1,7 +1,7 @@
 # Audit Standar Kurikulum Python — Bits2Bytes v6
 
 **Tanggal:** 2026-12-26  
-**Status:** Tahap 1 — audit standar selesai; belum memulai authoring topik Python.  
+**Status:** Snapshot Tahap 1 — audit standar awal selesai pada 2026-12-26. Status authoring dan QA terbaru dicatat di `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.  
 **Branch acuan:** `preview` (tree identik dengan `main` saat audit).  
 **Batas:** dokumentasi kurikulum saja. Tidak ada editor, IDE, terminal produk, Python runtime aplikasi, interpreter, sandbox, code execution service, integrasi, database/Supabase, Auth, infrastruktur, aktivasi, publikasi, deployment, atau perubahan konten modul yang dikerjakan.
 
@@ -79,6 +79,11 @@ Setiap contoh kode wajib:
 - Tidak mengandalkan library eksternal sebelum library tersebut diajarkan.
 - Tidak menyajikan pseudocode sebagai kode Python yang siap dijalankan.
 - Memastikan potongan lanjutan jelas menyebut bagian program yang harus dipertahankan; node 9 tetap menyajikan program lengkap.
+- Menampilkan kode sebagai **teks Python biasa (text-based coding)**. Jangan mengubah baris kode menjadi balok visual warna-warni atau meniru kategori blok Scratch.
+- Jangan memberi warna kategori Scratch pada kata kunci, variabel, fungsi, atau baris kode. Kode harus tetap terbaca sebagai sintaks teks Python.
+- Pisahkan label penjelas seperti `Contoh Program:`, `Sprite:`, `Output:`, atau `Hasil:` dari blok kode; label bukan bagian dari kode kecuali memang ditulis sebagai komentar Python.
+- Pisahkan kode dan output ke blok masing-masing. Gunakan fence `python` untuk kode Python dan `text` untuk output terminal; jangan memasukkan output ke dalam blok kode.
+- Setiap contoh harus mempertahankan sintaks asli Python dan dapat disalin sebagai teks; jangan mengganti sintaks dengan pseudocode visual.
 
 Setiap proyek utama harus berisi tujuan, fitur, Project Brief, langkah pengerjaan, kode lengkap/bertahap, contoh input-output, test cases, kriteria keberhasilan, diagnosis kesalahan, dan satu arah pengembangan opsional. Gunakan data fiktif; jangan meminta data pribadi anak, token, password, API key, atau secret.
 
@@ -169,6 +174,6 @@ Status harus jujur: **PASS**, **FAIL**, **SKIPPED**, **BLOCKED**, **N/A**, atau 
 - Adaptasi 12 learning nodes untuk Python ditetapkan sebagai usulan kerja editorial.
 - Kontrak asesmen dan bentuk payload terdokumentasi.
 - Batas tiga tingkat dan empat lapis QA ditetapkan.
-- Belum ada topik Python yang diauthor, belum ada kode Python yang diuji, dan belum ada proyek/soal yang dibuat.
+- **Catatan historis:** pada saat audit standar awal ini dibuat, belum ada topik Python yang diauthor. Status terkini telah berubah: Beginner 16/16 topik selesai; hasil struktur, runtime, dan output reconciliation ada di `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
 
-**Tahap berikutnya:** siapkan blueprint Python Beginner terlebih dahulu, termasuk sasaran usia/kelas, baseline Python, prasyarat, 16 topik, dan peta kompetensi. Lanjutkan authoring Beginner setelah blueprint tersebut konsisten dengan standar ini. Setelah Beginner selesai diaudit, baru mulai Intermediate, lalu Advance.
+**Urutan kerja yang berlaku:** tuntaskan audit editorial mendalam Beginner terlebih dahulu. Setelah Beginner dinyatakan selesai, baru mulai Intermediate, lalu Advance.
