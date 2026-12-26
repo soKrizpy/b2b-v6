@@ -1120,3 +1120,11 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Masih terbuka: eksekusi snippet Praktik/Bonus dalam konteks topik yang benar, tambahan jalur input/file yang belum tercakup, dan verifikasi runtime Python 3.12 (baseline blueprint 3.12+; interpreter 3.12 belum tersedia).
 - Status tetap **DRAFT, belum FINAL**. Tutup semua gate di docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md sebelum mulai Python Advance.
 - Scope hanya kurikulum/materi/dokumentasi pada preview; jangan menyentuh editor/runtime aplikasi, backend/database, Auth/MPIN, IDs, aktivasi/publikasi, enrollment/assignment, student release, CI/CD, deployment, atau merge.
+
+
+### Runtime audit Python Intermediate — tambahan 2026-12-26
+
+- Batch 01–03 (Topik 01–06): seluruh 51 blok Python dijalankan pada Python 3.13.5 dan selesai tanpa exception. Snippet kontekstual dijalankan dengan urutan/variabel pendahulunya.
+- Batch 04–08: 77 blok Python masih perlu diuji runtime. Pemeriksaan sintaks keseluruhan sebelumnya lulus 128/128.
+- Python 3.12/3.14/PyPy tidak tersedia pada environment ini; tidak mengklaim uji lintas versi.
+- Intermediate tetap DRAFT sampai semua runtime gate selesai; lihat docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md.
