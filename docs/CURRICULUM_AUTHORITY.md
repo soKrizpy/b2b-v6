@@ -33,7 +33,7 @@
 - Editorial authoring/static audit remains complete: 16 topics, 192 nodes, 80 formal Quiz questions, and 20 Final Boss questions.
 - App-level readiness is documented in [MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md](MIT_APP_INVENTOR_INTERMEDIATE_ACTIVATION_READINESS.md). Existing Admin, Staff Preview, Student enrollment/Quest Map, topic workspace, Quiz, and module Final Boss paths are module-driven and can consume the same content contract once valid runtime records exist.
 - UI copy that incorrectly named Scratch Beginner in generic Student Quest Map, Tutor reports, dashboard completion, and Final Boss feedback has been generalized for cross-curriculum use.
-- No Intermediate module/topic IDs are verified. No runtime records, publication, module activation, enrollment, assignment, schedule, release, student progress, Supabase/database, Auth/MPIN, deploy, merge, or Production changes are included.
+- No Intermediate module/topic IDs are verified. No runtime records, publication, module activation, enrollment, assignment, schedule, release, student progress, Supabase/database, Auth/MPIN, manual deployment, merge, or Production changes are included. The Git integration automatically queued a Preview deployment for the Preview commit.
 
 ## Rules for all agents
 
