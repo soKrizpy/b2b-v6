@@ -68,7 +68,7 @@
 2. Jika satu item berubah, pilihan efisien adalah…  
    A. memuat ulang semua data tanpa alasan.
    B. menutup aplikasi.  
-   C. memperbarui bagian yang terdampak jika memungkinkan.  
+   C. Perbarui bagian yang berubah.  
    D. menghapus seluruh TinyDB.  
    **Kunci: C.** Pembahasan: Pembaruan terarah mengurangi pekerjaan yang tidak perlu.
 3. Apa risiko dua timer menjalankan pekerjaan yang sama?  
@@ -112,7 +112,7 @@
     "options": [
       "memuat ulang semua data tanpa alasan.",
       "menutup aplikasi.",
-      "memperbarui bagian yang terdampak jika memungkinkan.",
+      "Perbarui bagian yang berubah.",
       "menghapus seluruh TinyDB."
     ],
     "answer_index": 2,
@@ -219,14 +219,14 @@
    **Kunci: A.** Pembahasan: Lokalisasi menyesuaikan bahasa dan representasi informasi untuk konteks pengguna.
 2. Mengapa tombol perlu memiliki label yang jelas?  
    A. Agar warnanya selalu hijau.  
-   B. Agar pengguna memahami tindakan tanpa menebak ikon.  
+   B. Menjelaskan fungsi tombol.  
    C. Agar tombol tidak memiliki event.  
    D. Agar aplikasi memakai lebih banyak memori.
    **Kunci: B.** Pembahasan: Label yang bermakna menjelaskan tujuan aksi.
 3. Jika teks terpotong, langkah pertama yang tepat adalah…  
    A. menghapus terjemahan.  
    B. mengecilkan semua font sampai sekecil mungkin.
-   C. memeriksa ukuran komponen, arrangement, dan panjang teks.  
+   C. Periksa ukuran dan susunan komponen.  
    D. menghapus tombol.  
    **Kunci: C.** Pembahasan: Masalah layout perlu diperiksa sebelum mengorbankan keterbacaan.
 4. Mengapa status tidak boleh bergantung pada warna saja?  
@@ -236,7 +236,7 @@
    D. Karena teks/label memberi informasi yang tetap dapat dipahami tanpa membedakan warna.  
    **Kunci: D.** Pembahasan: Aksesibilitas memerlukan lebih dari satu cara menyampaikan status.
 5. Apa yang perlu diuji setelah bahasa diganti?  
-   A. Apakah semua komponen terkait ikut berubah dan teks tetap muat.  
+   A. Cek bahasa dan teks.  
    B. Apakah aplikasi kehilangan TinyDB.
    C. Apakah sensor Bluetooth aktif.  
    D. Apakah APK otomatis terbit.  
@@ -263,7 +263,7 @@
     "question": "Mengapa tombol perlu memiliki label yang jelas?",
     "options": [
       "Agar warnanya selalu hijau.",
-      "Agar pengguna memahami tindakan tanpa menebak ikon.",
+      "Menjelaskan fungsi tombol.",
       "Agar tombol tidak memiliki event.",
       "Agar aplikasi memakai lebih banyak memori."
     ],
@@ -275,7 +275,7 @@
     "options": [
       "menghapus terjemahan.",
       "mengecilkan semua font sampai sekecil mungkin.",
-      "memeriksa ukuran komponen, arrangement, dan panjang teks.",
+      "Periksa ukuran dan susunan komponen.",
       "menghapus tombol."
     ],
     "answer_index": 2,
@@ -295,7 +295,7 @@
   {
     "question": "Apa yang perlu diuji setelah bahasa diganti?",
     "options": [
-      "Apakah semua komponen terkait ikut berubah dan teks tetap muat.",
+      "Cek bahasa dan teks.",
       "Apakah aplikasi kehilangan TinyDB.",
       "Apakah sensor Bluetooth aktif.",
       "Apakah APK otomatis terbit."
@@ -366,7 +366,7 @@
 1. Test case yang baik mencakup…  
    A. hanya nama aplikasi.
    B. warna dan ikon.  
-   C. Langkah dan hasil uji.  
+   C. Langkah, hasil.  
    D. hanya screenshot.  
    **Kunci: C.** Pembahasan: Rincian tersebut membuat pengujian dapat diulang dan dibandingkan.
 2. Apa informasi penting pada laporan defect?  
@@ -405,7 +405,7 @@
     "options": [
       "hanya nama aplikasi.",
       "warna dan ikon.",
-      "Langkah dan hasil uji.",
+      "Langkah, hasil.",
       "hanya screenshot."
     ],
     "answer_index": 2,
@@ -530,7 +530,7 @@
 3. Apa bukti yang paling kuat bahwa proyek selesai?  
    A. Judul proyek yang menarik.
    B. Banyaknya Screen.  
-   C. Bukti uji sesuai kriteria.  
+   C. Bukti pengujian.  
    D. Screenshot Designer saja.  
    **Kunci: C.** Pembahasan: Hasil harus dibuktikan melalui perilaku aplikasi dan pengujian yang dapat diulang.
 4. Mengapa model data dan state machine dirancang sebelum Blocks lengkap?  
@@ -579,7 +579,7 @@
     "options": [
       "Judul proyek yang menarik.",
       "Banyaknya Screen.",
-      "Bukti uji sesuai kriteria.",
+      "Bukti pengujian.",
       "Screenshot Designer saja."
     ],
     "answer_index": 2,
