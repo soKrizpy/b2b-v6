@@ -855,3 +855,6 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Before any import/activation: resolve the contradictory older Beginner/Intermediate runtime-status documentation by read-only verification; obtain a separate explicit operation approval for any database rows, activation, publication, enrollment, assignment, or student release. Never guess IDs.
 - Runtime tests still outstanding: authenticated Admin/Tutor/Student Preview after permitted records exist; all 16 App Inventor Editor/AI2 Companion projects; physical Android tests for Bluetooth, location, sensors, media/file, CloudDB; APK build/install. Mark all **Belum diuji** until evidenced.
 - Work is on `preview` only. No `main` merge or Production deployment. No database/Supabase, Auth/MPIN, secrets, infrastructure, or CI/CD changes.
+
+- Added [Block Recipes](MIT_APP_INVENTOR_ADVANCE_BLOCK_RECIPES.md) for all 16 projects and [Runtime Test Matrix](MIT_APP_INVENTOR_ADVANCE_RUNTIME_TEST_MATRIX.md) covering 16 platform cases and 9 Bits2Bytes role-flow cases; all tests remain **Belum diuji**.
+- Post-audit answer-length check: the correct option is not the longest in 0/80 Formal Quiz questions and 0/20 Final Boss questions; balanced answer distributions remain intact.
