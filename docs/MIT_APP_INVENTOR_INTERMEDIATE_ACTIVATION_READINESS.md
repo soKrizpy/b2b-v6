@@ -1,6 +1,18 @@
 # MIT App Inventor Intermediate — Activation Readiness
 
-**Status:** Konten editorial selesai; integrasi aplikasi generik siap membaca modul jika runtime records disediakan. Modul Intermediate belum memiliki ID runtime/topic yang terverifikasi, belum dipublikasikan, belum ditugaskan, dan belum tersedia untuk siswa.
+**Status:** Konten Intermediate telah diimpor dan diverifikasi di Supabase sebagai draft. Modul belum diaktifkan, belum ada topik dipublikasikan, belum ditugaskan, dan belum tersedia untuk siswa.
+
+
+## 0. Runtime import — verified 2026-12-26
+
+- Supabase project: `enfqoofluceqrlcjemfu`.
+- Module: **ID 37**, `MIT App Inventor Intermediate — 16 Topik`, level `intermediate`, gamification `mimo`, `is_active = false`.
+- Topics: **IDs 264–279**, order index 0–15, all `status = draft`.
+- Imported content: **192 learning nodes**, 16 four-field Project Briefs, 16 A/B checks with feedback, 16 three-prompt reflections, 16 Bonus Missions, and **80 Formal Quiz** questions with explanations.
+- Formal Quiz answer-key distribution: A/B/C/D = 20/20/20/20.
+- Final Boss: assessment **ID 8**, 20 questions; answer-key distribution A/B/C/D = 5/5/5/5. The existing assessment-question schema has no explanation column; Final Boss explanations remain in the editorial source and are not a runtime requirement.
+- Verification query confirmed 16/16 topics populated, 16/16 draft, 0 published, module inactive, and all assessment counts above.
+- Import does **not** activate the module, publish topics, enroll/assign students, or release access.
 
 ## 1. Sumber konten kanonis
 
