@@ -1298,3 +1298,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Agent pengembang utama tetap bertanggung jawab atas domain teknis yang dikecualikan: backend di luar integrasi konten yang disetujui, database/Supabase, Auth/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, dan integrasi lintas-layer sensitif. Ini tidak memberi ChatGPT otoritas untuk mengubah domain tersebut.
 - Seluruh catatan terdahulu yang menempatkan GAS atau Claude sebagai pemilik/otoritas aktif dinyatakan superseded. Nama mereka boleh tetap muncul pada entri historis sebagai atribusi pekerjaan masa lalu saja, bukan otoritas yang masih berlaku.
 - Freeze MPIN, batas tanpa mutasi database, dan keharusan persetujuan terpisah untuk merge/deploy/Production tetap berlaku.
+
+
+## 2026-12-26 — Intermediate: Tutor report module metadata handoff
+- Audit read-only menemukan jalur operasional penyimpanan laporan Tutor masih mengisi `module_name: "Scratch Beginner"` secara hardcoded di `src/app/api/tutor/reports/[meetingId]/[studentId]/route.ts`.
+- Untuk mendukung kurikulum lintas-modul dengan metadata yang benar, pemilik backend perlu menurunkan nama modul dari relasi topic → module yang sudah diverifikasi di server; jangan percaya nilai modul dari klien.
+- ChatGPT tidak mengubah API/backend atau melakukan penulisan data laporan. Temuan dicatat sebagai handoff wajib sebelum Intermediate dinyatakan siap operasional.
+- UI empty state Tutor Reports di Preview menggunakan istilah netral “modul yang aktif”. Tidak ada perubahan database, Supabase, Auth/MPIN, enrollment, assignment, publication, atau student release.
