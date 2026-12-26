@@ -816,7 +816,6 @@ while pilihan != "3":
     else:
         print("Pilihan belum tersedia. Coba lagi.")
 ```
-Catatan: `enumerate()` memberi nomor dan item saat list ditelusuri. Fitur ini adalah bagian dari Python bawaan.
 
 ### 10. Uji Program
 | Skenario | Langkah | Hasil yang diharapkan |
