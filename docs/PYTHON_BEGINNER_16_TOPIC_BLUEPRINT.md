@@ -70,7 +70,7 @@ Setelah menyelesaikan modul, peserta diharapkan mampu:
 - Topik 15 melatih pengujian dan debugging sebelum capstone.
 - Topik 16 mengintegrasikan kompetensi tanpa memperkenalkan konsep lanjutan yang belum diajarkan.
 
-Topik sebelumnya menjadi prasyarat bertahap. Topik 16 boleh mengulang konsep untuk integrasi, tetapi tidak boleh memperkenalkan OOP, file, API, atau package eksternal sebagai syarat keberhasilan.
+Topik sebelumnya menjadi prasyarat bertahap. Topik 16 boleh mengulang konsep untuk integrasi. Materi boleh memberi pratinjau kecil atas konsep yang akan diajarkan pada topik berikutnya, selama saat pertama digunakan ada penjelasan singkat, konkret, dan ramah anak. Pratinjau tidak boleh menjadi prasyarat tersembunyi, menggantikan pelajaran utama, atau memperluas target penguasaan Beginner. OOP, file, API, dan package eksternal tetap tidak boleh menjadi syarat keberhasilan capstone.
 
 ## 5. Desain praktik dan proyek
 
@@ -106,6 +106,16 @@ Gunakan standar repository:
 - Berikan kode yang ringkas dan output yang dapat dibandingkan.
 - Jelaskan pesan error sebagai petunjuk, bukan hukuman.
 - Jangan menyamakan kemampuan mengetik cepat dengan pemahaman pemrograman.
+
+
+
+## 7A. Pratinjau konsep dari topik mendatang
+
+- Konsep yang dijadwalkan pada topik berikutnya boleh muncul lebih awal sebagai pemanasan singkat.
+- Beri penjelasan satu atau dua kalimat yang konkret saat konsep pertama kali digunakan.
+- Jangan mengandalkan konsep pratinjau sebagai syarat keberhasilan tugas utama.
+- Pembahasan lengkap tetap berada pada topik yang dijadwalkan.
+- Keputusan ini berlaku untuk penulisan materi berikutnya; tidak memerintahkan revisi retroaktif terhadap topik yang telah selesai.
 
 ## 8. Standar kode dan validasi
 
