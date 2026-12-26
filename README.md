@@ -644,6 +644,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Sasaran Python Beginner disetujui: kelas 4–6 SD. Python Intermediate: SMP kelas 7–9. Python Advance: SMA.
 - [Python Beginner 16-Topic Blueprint](docs/PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md) menetapkan kompetensi, prasyarat, batas materi, 16 topik, dan standar praktik.
 - Baseline materi yang diusulkan: Python 3.12+ dan built-in/standard library saja untuk Beginner; tidak membutuhkan package eksternal.
+- **Standar tampilan kode:** Python ditampilkan sebagai teks kode biasa yang dapat disalin, bukan balok Scratch berwarna. Label penjelas dan output terminal dipisahkan dari blok kode; lihat `docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md`.
 - **Status historis saat blueprint diselesaikan (sudah disupersede):** authoring belum dimulai pada tahap tersebut. Beginner kini telah selesai ditulis 16/16 topik dan sedang melalui audit akhir. Tidak ada editor/runtime/integrasi atau perubahan database.
 
 
