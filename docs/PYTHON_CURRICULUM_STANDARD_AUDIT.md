@@ -279,7 +279,7 @@ Batch 07 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_07_TOPICS_13-14.md`.
 - Topik 13: OOP Dasar — Class dan Object, attribute, `__init__()`, `self`, validasi object.
 - Topik 14: Method dan Hubungan Antarobjek — method instance, perubahan attribute, object sebagai argumen, komposisi sederhana menggunakan list object.
 - Pemeriksaan struktur: 2 topik; 24 learning nodes; 2 Project Brief empat field; 2 proyek utama; 2 Bonus Mission; 2 Cek Pemahaman A/B; 2 Refleksi; 10 Formal Quiz.
-- Rotasi kunci: Topik 13 C-D-A-B-C; Topik 14 D-A-B-C-D.
+- Rotasi kunci: Topik 13 A-B-C-D-A; Topik 14 B-C-D-A-B.
 - Runtime Python 3.13.5: proyek Topik 13 dijalankan dan output valid serta penolakan nama kosong/energi di luar rentang diverifikasi. Proyek Topik 14 dijalankan dan kondisi tim kosong, penambahan object, penolakan tipe salah, energi cukup/tidak cukup, serta daftar akhir diverifikasi.
 - Hasil runtime terbatas pada proyek utama dan skenario yang disebut. Seluruh snippet praktik/bonus, seluruh jalur, dan kompatibilitas lintas versi belum diklaim.
 - Batch 07 masih draft; audit editorial dan teknis menyeluruh Intermediate tetap terbuka. Progress authoring menjadi 14/16 topik (87,5%).
