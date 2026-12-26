@@ -1,6 +1,6 @@
 # MIT App Inventor Intermediate — Batch 4 Topik 13–16
 
-**Status:** Authoring editorial selesai; audit editorial dan teknis statis selesai. Penyusunan proyek di editor dan pengujian runtime belum dilakukan.  
+**Status:** Diimpor ke Supabase sebagai draft pada 2026-12-26 (module 37; topic IDs 264–279). Belum dipublikasikan dan belum tersedia untuk siswa. Pengujian editor/Companion/perangkat tetap belum dilakukan.
 **Target:** Siswa SMP kelas 7–9.  
 **Blueprint:** [MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md](MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md)
 
