@@ -832,10 +832,10 @@ Tambahkan pilihan jalur A atau B. Program menerima jalur jika pemain memiliki pe
 
 ## Formal Quiz — 5 soal
 **1. Apa yang dimaksud percabangan bertingkat?**
-- A. Menulis semua kode pada satu baris
-- B. Menghapus blok if
+- A. Mengulang instruksi selama kondisi bernilai True
+- B. Membandingkan dua nilai
 - C. Menulis keputusan di dalam blok keputusan lain
-- D. Mengulang program tanpa henti
+- D. Menyimpan beberapa nilai dalam list
 **Kunci C.** Percabangan bertingkat berarti ada if di dalam blok if atau else lainnya.
 
 **2. Apa hasil dari True and False?**
@@ -847,15 +847,15 @@ Tambahkan pilihan jalur A atau B. Program menerima jalur jika pemain memiliki pe
 
 **3. Apa fungsi isdecimal() pada string?**
 - A. Memeriksa apakah isinya digit
-- B. Menghitung jumlah kata
-- C. Mengubah teks menjadi desimal
+- B. Menghitung jumlah karakter
+- C. Mengubah teks menjadi huruf besar
 - D. Menghapus spasi
 **Kunci A.** isdecimal() menghasilkan Boolean True jika seluruh karakter string berupa digit desimal yang dapat dipakai untuk membentuk bilangan bulat.
 
 **4. Mengapa int(teks) sebaiknya dilakukan setelah validasi?**
-- A. Agar output lebih berwarna
-- B. Agar program selalu mengulang
-- C. Agar variabel terhapus
+- A. Agar angka dapat ditampilkan di layar
+- B. Agar teks berubah menjadi huruf besar
+- C. Agar konversi dilakukan berulang kali
 - D. Agar teks yang bukan angka tidak langsung menyebabkan ValueError
 **Kunci D.** Konversi teks seperti "tiga" dengan int() menimbulkan ValueError, sehingga input perlu diperiksa dahulu.
 
