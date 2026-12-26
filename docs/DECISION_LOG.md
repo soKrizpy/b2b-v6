@@ -1,3 +1,11 @@
+## 2026-12-26 — Python Beginner editorial prerequisite correction
+
+- Review of Topic 14 found `str(total)` in the main project even though explicit string conversion had not yet been taught. The project was simplified: `hitung_total()` returns a number and `tampilkan_hasil()` prints the name and number as separate arguments.
+- Topic 12 now explicitly introduces `str()` conversion before referencing it in TypeError troubleshooting.
+- The revised Topic 14 project was executed on Python 3.13.5 and printed the expected result.
+- Remaining Beginner gate: deep editorial review of child-facing wording, grade 4–6 suitability, scaffolding, practice instructions, and distractor quality. Do not start Intermediate before this is closed.
+- Documentation-only changes on `preview`; no app, runtime, backend, database, integration, activation, deployment, or merge work.
+
 ## 2026-12-26 — Python Beginner output reconciliation and quiz review
 
 - Manual reconciliation across the five batch documents matched all 69 explicit output blocks to the documented Python behavior. The other 50 of 119 listings are interactive/practice/error-demonstration snippets without a paired fixed-output block; their described behavior and test scenarios were checked.
