@@ -987,3 +987,9 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - First-pass editorial review has now covered Topics 01–16. The final cross-document assessment review and documentation reconciliation remain open; Beginner is not yet declared editorially final. Do not start Intermediate until that gate closes.
 - Owner-approved forward-preview rule is recorded in the decision log and aligned in the Python Beginner blueprint and curriculum standards. This applies to upcoming material only; no completed topic content was retroactively changed.
 - Documentation-only on preview; no app/runtime, database, deployment, or merge work.
+
+
+### Python Beginner — assessment wording clarification (2026-12-26)
+
+- Final cross-review clarified two potentially broad Formal Quiz stems: Topic 07 Q4 now explicitly says a simple `if ... else` without `elif`; Topic 09 Q2 asks why the `while` control variable must be updated. Correct options and answer positions are unchanged; the 80-question A/B/C/D distribution remains 20/20/20/20.
+- These are wording-only curriculum edits; no Python code/runtime behavior changed. See `docs/PYTHON_BEGINNER_STATIC_AUDIT.md`.
