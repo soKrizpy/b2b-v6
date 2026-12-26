@@ -2,7 +2,7 @@
 
 **Tanggal:** 2026-12-26  
 **Branch:** `preview`  
-**Status:** Authoring lengkap; audit struktural PASS; audit struktural PASS; runtime execution PASS untuk seluruh 115 listing (Python 3.13.5); rekonsiliasi output dan editorial akhir masih berlangsung.
+**Status:** Authoring lengkap; audit struktural PASS; runtime execution PASS untuk seluruh 115 listing (Python 3.13.5); rekonsiliasi output dan editorial akhir masih berlangsung.
 
 ## 1. Ruang lingkup
 
@@ -123,6 +123,6 @@ Pengujian ini hanya menjalankan contoh kurikulum pada interpreter Python terpisa
 
 ## 8. Kesimpulan
 
-**Authoring Python Beginner: 16/16 topik selesai.** Struktur inti, 80 Formal Quiz, dan Final Boss 20 soal telah memenuhi jumlah serta distribusi kunci yang ditetapkan. Audit ini adalah audit struktural dan editorial/teknis statis awal, bukan sertifikasi runtime. Langkah mutu yang masih terbuka adalah review editorial mendalam dan eksekusi seluruh kode dengan interpreter Python 3.12+.
+**Authoring Python Beginner: 16/16 topik selesai.** Struktur inti, 80 Formal Quiz, dan Final Boss 20 soal telah memenuhi jumlah serta distribusi kunci yang ditetapkan. Seluruh 115 listing Python dari lima batch sudah dieksekusi/ditangani sesuai perilaku yang diharapkan pada Python 3.13.5. Runtime execution PASS; rekonsiliasi output baris demi baris dan review editorial mendalam masih terbuka.
 
 Intermediate belum dimulai; sesuai urutan kerja, mulai Intermediate setelah audit Beginner dituntaskan dan temuan yang relevan diselesaikan.
