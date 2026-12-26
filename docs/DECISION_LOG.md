@@ -1362,3 +1362,10 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 
 - Added detailed block assembly guidance for all 16 projects and a runtime matrix with 16 MIT App Inventor device cases plus 9 Bits2Bytes role-flow cases. All remain **Belum diuji**.
 - Final answer-length audit: correct option is not the longest in 0/80 Formal Quiz questions and 0/20 Final Boss questions; key distributions remain balanced.
+
+
+## 2026-12-26 — MIT App Inventor Advance component-contract corrections
+
+- The second technical audit found and corrected several component/API assumptions in the Advance documentation: pagination request lifecycle and timeout handling; current Web JSON encoding method; sensor partial availability and azimuth wrap-around; Bluetooth paired-device-only selection and permission/Clock lifecycle; and the exact three-argument LocationChanged event plus capability-based location/accuracy checks.
+- Related Block Recipes and Runtime Test Matrix were updated in the same pass. Assessment keys and content counts were revalidated without changing the answer distribution.
+- These are documentation-only corrections on `preview`. Device/runtime tests remain pending; no integration or database/activation/publication/release operation is authorized by this entry.
