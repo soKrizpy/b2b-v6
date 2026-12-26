@@ -644,7 +644,7 @@ Tambahkan kategori khusus "Lencana Istimewa" untuk 20 bintang atau lebih. Letakk
 # Topik 08 — Keputusan Bertingkat dan Input Aman
 
 ## Hasil belajar
-Siswa membuat percabangan di dalam percabangan, menggabungkan kondisi dengan and/or, memeriksa rentang nilai, serta menangani input angka yang tidak sesuai secara sederhana menggunakan isdigit().
+Siswa membuat percabangan di dalam percabangan, menggabungkan kondisi dengan and/or, memeriksa rentang nilai, serta menangani input angka yang tidak sesuai secara sederhana menggunakan isdecimal().
 
 ## 12 learning nodes
 
@@ -673,13 +673,13 @@ Hasil: Misi dibuka. Python memeriksa tiket lebih dulu. Pemeriksaan energi hanya 
 ~~~python
 kode = input("Masukkan angka level: ")
 
-if kode.isdigit():
+if kode.isdecimal():
     level = int(kode)
     print("Level:", level)
 else:
     print("Masukkan angka bulat positif")
 ~~~
-isdigit() memeriksa apakah string berisi digit. Jika benar, teks dapat dikonversi dengan int(). Jika tidak, program menampilkan pesan yang membantu.
+isdecimal() memeriksa apakah semua karakter dalam teks adalah digit desimal yang dapat dikonversi menjadi bilangan bulat. Jika benar, teks dapat diubah dengan int(). Jika tidak, program menampilkan pesan yang membantu.
 
 ### 5. Rancang Solusi
 Gerbang misi memiliki aturan:
@@ -721,20 +721,20 @@ and memastikan kedua syarat terpenuhi. Ubah punya_tiket menjadi False untuk meli
 ~~~python
 teks_level = input("Level (angka bulat positif): ")
 
-if teks_level.isdigit():
+if teks_level.isdecimal():
     level = int(teks_level)
     print("Level diterima:", level)
 else:
     print("Input belum valid. Coba gunakan angka.")
 ~~~
-Coba masukkan 3, lalu coba kata tiga. Angka diterima; kata ditolak dengan pesan yang ramah. isdigit() memeriksa digit tanpa tanda minus, sehingga latihan ini menerima bilangan bulat nol atau positif saja.
+Coba masukkan 3, lalu coba kata tiga. Angka diterima; kata ditolak dengan pesan yang ramah. isdecimal() menerima teks yang seluruh karakternya berupa digit; latihan ini menerima bilangan bulat nol atau positif, bukan bilangan negatif atau desimal.
 
 ### 9. Rangkai Program Lengkap
 ~~~python
 print("=== GERBANG MISI AMAN ===")
 teks_level = input("Pilih level 1 sampai 5: ")
 
-if teks_level.isdigit():
+if teks_level.isdecimal():
     level = int(teks_level)
 
     if level >= 1 and level <= 5:
@@ -770,23 +770,23 @@ Level 3 dibuka. Selamat bermain!
 | kosong lalu Enter | Pesan input harus berupa angka |
 
 ### 11. Debugging
-- **ValueError:** int() dijalankan sebelum memeriksa teks. Pastikan konversi berada di dalam blok if setelah isdigit().
+- **ValueError:** int() dijalankan sebelum memeriksa teks. Pastikan konversi berada di dalam blok if setelah isdecimal().
 - **Level di luar batas diterima:** tambahkan pemeriksaan level >= 1 and level <= 5.
 - **IndentationError:** periksa indentasi setiap blok if di dalam blok lain.
-- **Input negatif ditolak:** isdigit() tidak menerima tanda minus. Untuk latihan ini, aturan memang hanya menerima bilangan bulat positif atau nol.
+- **Input negatif ditolak:** isdecimal() tidak menerima tanda minus atau titik desimal. Untuk latihan ini, aturan memang hanya menerima bilangan bulat positif atau nol.
 - **Syarat dianggap lengkap padahal satu tidak:** gunakan and ketika semua syarat wajib benar.
 
 ### 12. Rangkuman dan Siap Kirim
 - [ ] Aku dapat membuat if di dalam if.
 - [ ] Aku dapat menggabungkan syarat dengan and.
 - [ ] Aku dapat memeriksa rentang angka.
-- [ ] Aku tahu isdigit() memeriksa isi teks.
+- [ ] Aku tahu isdecimal() memeriksa isi teks.
 - [ ] Aku memeriksa input sebelum mengubahnya dengan int().
 
 ## Project Brief
 - **title:** Gerbang Misi Aman
 - **description:** Program yang memeriksa input level, batas level, tiket, dan energi sebelum membuka misi.
-- **instructions:** Minta input angka level. Periksa dengan isdigit() sebelum int(). Terima level 1–5. Periksa tiket dan energi dengan and, lalu tampilkan pesan sesuai hasil.
+- **instructions:** Minta input angka level. Periksa dengan isdecimal() sebelum int(). Terima level 1–5. Periksa tiket dan energi dengan and, lalu tampilkan pesan sesuai hasil.
 - **referenceUrl:** ""
 
 ## Proyek utama — Gerbang Misi Aman
@@ -794,7 +794,7 @@ Level 3 dibuka. Selamat bermain!
 print("=== GERBANG MISI AMAN ===")
 teks_level = input("Pilih level 1 sampai 5: ")
 
-if teks_level.isdigit():
+if teks_level.isdecimal():
     level = int(teks_level)
 
     if level >= 1 and level <= 5:
@@ -819,11 +819,11 @@ else:
 Tambahkan pilihan jalur A atau B. Program menerima jalur jika pemain memiliki peta atau kompas. Gunakan or dan percabangan untuk memberi pesan berbeda bagi jalur yang dipilih. Validasi pilihan dengan membandingkan teks yang sudah diubah ke huruf besar menggunakan upper().
 
 ## Cek Pemahaman
-**Pertanyaan:** Mengapa teks input perlu diperiksa dengan isdigit() sebelum int() pada contoh ini?
+**Pertanyaan:** Mengapa teks input perlu diperiksa dengan isdecimal() sebelum int() pada contoh ini?
 - **A:** Agar teks otomatis menjadi huruf besar.
 - **B:** Agar program memastikan teks berisi digit sebelum konversi angka.
 
-**Kunci B.** **Feedback benar:** Tepat! Pemeriksaan membantu mencegah ValueError ketika pengguna mengetik kata atau input kosong. **Feedback salah:** isdigit() bukan pengubah huruf; fungsinya memeriksa apakah string berisi digit.
+**Kunci B.** **Feedback benar:** Tepat! Pemeriksaan membantu mencegah ValueError ketika pengguna mengetik kata atau input kosong. **Feedback salah:** isdecimal() bukan pengubah huruf; fungsinya memeriksa apakah string berisi digit.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -845,12 +845,12 @@ Tambahkan pilihan jalur A atau B. Program menerima jalur jika pemain memiliki pe
 - D. Error
 **Kunci B.** and hanya True jika kedua sisi True.
 
-**3. Apa fungsi isdigit() pada string?**
+**3. Apa fungsi isdecimal() pada string?**
 - A. Memeriksa apakah isinya digit
 - B. Menghitung jumlah kata
 - C. Mengubah teks menjadi desimal
 - D. Menghapus spasi
-**Kunci A.** isdigit() menghasilkan Boolean untuk memeriksa apakah karakter string merupakan digit.
+**Kunci A.** isdecimal() menghasilkan Boolean True jika seluruh karakter string berupa digit desimal yang dapat dipakai untuk membentuk bilangan bulat.
 
 **4. Mengapa int(teks) sebaiknya dilakukan setelah validasi?**
 - A. Agar output lebih berwarna
