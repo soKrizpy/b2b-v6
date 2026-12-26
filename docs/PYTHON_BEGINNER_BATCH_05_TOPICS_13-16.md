@@ -785,8 +785,8 @@ def lihat_misi():
     if len(daftar_misi) == 0:
         print("Belum ada misi.")
     else:
-        for nomor, misi in enumerate(daftar_misi, start=1):
-            print(nomor, "-", misi)
+        for indeks in range(len(daftar_misi)):
+            print(indeks + 1, "-", daftar_misi[indeks])
 
 def tambah_misi(teks):
     teks = teks.strip()
@@ -860,8 +860,8 @@ def lihat_misi():
     if len(daftar_misi) == 0:
         print("Belum ada misi.")
     else:
-        for nomor, misi in enumerate(daftar_misi, start=1):
-            print(nomor, "-", misi)
+        for indeks in range(len(daftar_misi)):
+            print(indeks + 1, "-", daftar_misi[indeks])
 
 def tambah_misi(teks):
     teks = teks.strip()
