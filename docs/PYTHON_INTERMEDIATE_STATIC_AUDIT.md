@@ -107,7 +107,7 @@ Hasil:
 - Cek Pemahaman tetap menggunakan tepat dua opsi A/B dan feedback menjelaskan alasan.
 - Data contoh bersifat rekaan; tidak meminta informasi pribadi siswa.
 - Ditemukan satu ketidaksesuaian di Topik 02 Praktik 3: uraian menyebut replace(), tetapi kode belum memakainya. Contoh diperbaiki agar benar-benar menjalankan replace() dan output diperbarui.
-- Verifikasi Python 3.13.5 tambahan: contoh replace() yang diperbaiki, empat kasus hitung tim Topik 01, pasangan tuple/zip Topik 03, serta operasi set dan irisan kosong Topik 04 lulus assertion.
+- Verifikasi Python 3.13.5 tambahan: contoh replace() yang diperbaiki, empat kasus hitung tim Topik 01, empat sesi interaktif Topik 02 (normalisasi spasi, akhiran huruf besar/kecil, kategori, input kosong), pasangan tuple/zip Topik 03, serta operasi set dan irisan kosong Topik 04 lulus assertion.
 
 Status tahap ini: **PASS untuk review editorial dan semantik Topik 01–04**. Pengujian runtime tetap bersifat terpilih; ini bukan klaim bahwa seluruh snippet atau semua jalur input telah dijalankan.
 
