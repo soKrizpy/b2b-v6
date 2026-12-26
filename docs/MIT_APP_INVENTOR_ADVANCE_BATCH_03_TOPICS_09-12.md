@@ -597,15 +597,15 @@
     "explanation": "Data lokasi dapat sensitif; latihan tidak memerlukan riwayat lokasi nyata."
   },
   {
-    "question": "Jika Accuracy bernilai 0, tindakan yang tepat adalah…",
+    "question": "Jika HasAccuracy bernilai false, tindakan yang tepat adalah…",
     "options": [
       "menyatakan lokasi sangat presisi.",
-      "Tandai akurasi belum diketahui.",
+      "Tandai akurasi tidak tersedia.",
       "mengubahnya menjadi 1 meter.",
       "menyimpan koordinat sebagai alamat."
     ],
     "answer_index": 1,
-    "explanation": "Dokumentasi menyatakan 0.0 dapat berarti akurasi tidak diketahui."
+    "explanation": "Gunakan HasAccuracy untuk mengetahui apakah perangkat dapat melaporkan nilai akurasi; jangan menebak nilai pengganti."
   }
 ]
 ```
