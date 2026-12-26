@@ -1,6 +1,6 @@
 # MIT App Inventor Advance — Blueprint 16 Topik
 
-**Status:** Blueprint awal; menunggu audit blueprint sebelum authoring batch. Belum ada runtime module/topic records, integrasi, publikasi, atau pengujian perangkat untuk Advance.
+**Status:** Authoring editorial 16/16 topik selesai; audit struktur, pilihan jawaban, dan kontrak teknis statis selesai. Dokumen tetap draft kurikulum; tidak ada runtime module/topic records, integrasi, publikasi, atau pengujian perangkat Advance.
 **Target:** Siswa SMA atau siswa yang lulus MIT App Inventor Intermediate / asesmen kesiapan setara.
 **Struktur:** 16 topik = 16 pertemuan; empat batch, masing-masing empat topik.
 **Platform:** MIT App Inventor 2; AI2 Companion untuk pengujian selama pengembangan. Pengujian perangkat, konektivitas, Bluetooth, file, dan APK wajib dicatat terpisah.
