@@ -52,7 +52,7 @@ Ikuti `docs/CURRICULUM_MASTER_RULES.md` dan `docs/LESSON_ENGINE_CONTRACT.md`:
 | 5 | Alur Asinkron dan Pengelolaan Beberapa Proses | Mengatur beberapa permintaan/event yang selesai tidak berurutan; menghindari hasil usang | Dashboard Informasi Multi-Sumber |
 | 6 | Klien API Lanjutan: Validasi Respons dan Pagination | Mengambil data bertahap, memvalidasi struktur respons, dan mengelola batas permintaan | Penjelajah Dataset Publik |
 | 7 | Sinkronisasi Offline dan Penyelesaian Konflik | Mengelola antrean perubahan lokal, versi data, konflik, dan sinkronisasi antarperangkat menggunakan CloudDB dengan data fiktif | Aplikasi Catatan Tim Simulasi |
-| 8 | Pertukaran JSON dan Validasi Berkas | Menggunakan DataFile/File untuk membaca dataset JSON/CSV, memvalidasi struktur, dan memulihkan kegagalan impor | Pengelola Portofolio Berkas |
+| 8 | Pertukaran JSON dan Validasi Berkas | Menggunakan File.ReadFrom/GotText dan Web.JsonTextDecodeWithDictionaries untuk membaca JSON, memvalidasi struktur, dan mengekspor cadangan | Pengelola Portofolio Berkas |
 | 9 | Alur Media: Ambil, Kelola, dan Bagikan Berkas | Mengelola hasil Camera dan pilihan FilePicker, membedakan path/URI, serta berbagi berkas hanya setelah tindakan pengguna | Jurnal Dokumentasi Kegiatan |
 | 10 | Sensor Gabungan dan Kalibrasi Interaksi | Menggabungkan AccelerometerSensor dan OrientationSensor, memeriksa ketersediaan, kalibrasi, ambang, dan penyaringan nilai | Aplikasi Kompas Gerak Eksperimen |
 | 11 | Komunikasi Bluetooth dengan Perangkat Eksternal | Membuat koneksi Bluetooth yang eksplisit, memeriksa status, mengirim/menerima pesan sederhana | Panel Kendali Perangkat Simulasi |
