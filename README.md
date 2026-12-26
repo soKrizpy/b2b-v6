@@ -782,7 +782,7 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 ### Python Intermediate — Batch 08 (Topik 15–16)
 
 - [Batch 08 — Topik 15–16](docs/PYTHON_INTERMEDIATE_BATCH_08_TOPICS_15-16.md) ditambahkan: Pengujian, Debugging, dan Refactoring; Capstone Pengelola Perpustakaan Mini.
-- Authoring materi Intermediate mencapai **16/16 topik (100%)**. Ini bukan penutupan FINAL: audit akhir seluruh materi dan asesmen serta Final Boss 20 soal masih terbuka.
+- Authoring materi Intermediate mencapai **16/16 topik (100%)**. Ini bukan penutupan FINAL: audit akhir materi dan asesmen masih terbuka; Final Boss 20 soal sudah dibuat sebagai draft.
 - Struktur Batch 08: 24 learning nodes, dua Project Brief empat field, dua proyek utama, dua Bonus Mission, dua Cek Pemahaman A/B, dua Refleksi, dan 10 Formal Quiz.
 - Rotasi kunci: Topik 15 C-D-A-B-C; Topik 16 D-A-B-C-D.
 - Runtime Python 3.13.5: delapan unit test proyek Topik 15 lulus. Capstone diuji pada skenario terpilih mencakup katalog kosong, tambah buku, ID duplikat, pinjam/tolak pinjam ulang, kembali, simpan/muat ulang, dan JSON rusak.
