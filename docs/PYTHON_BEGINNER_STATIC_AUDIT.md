@@ -202,3 +202,13 @@ Pemeriksaan terprogram atas lima batch dan dokumen Final Boss mengonfirmasi:
 Pemeriksaan ini mengonfirmasi konsistensi jumlah dan bentuk artefak lintas dokumen; ini bukan pengganti penilaian pedagogis manual atas setiap distraktor atau seluruh redaksi soal. Runtime execution dan rekonsiliasi output dicatat pada Bagian 6. Review editorial putaran pertama telah menjangkau Topik 01–16 (Bagian 9–10). Tahap penutupan masih perlu menyatukan temuan, memastikan tidak ada pertentangan standar/dokumentasi, dan melakukan pemeriksaan akhir kualitas asesmen.
 
 Keputusan pemilik mengenai pratinjau konsep berlaku untuk materi yang ditulis berikutnya. Materi Beginner yang telah ditulis tidak diubah secara retroaktif. Aturan tersebut telah diselaraskan pada blueprint dan docs/PYTHON_CURRICULUM_STANDARD_AUDIT.md.
+
+
+## 12. Penyempurnaan redaksi asesmen — dua soal Formal Quiz
+
+Dalam review semantik, dua pertanyaan ditemukan dapat dibuat lebih spesifik tanpa mengubah kompetensi atau kunci:
+
+- **Topik 07, soal 4:** stem diperjelas menjadi struktur sederhana `if ... else` tanpa `elif`, sehingga kondisi False secara tegas menuju blok else.
+- **Topik 09, soal 2:** stem diubah untuk menanyakan alasan nilai variabel pengendali perlu diperbarui di dalam `while`; opsi B tetap benar dan kini langsung menyatakan kondisi dapat berubah agar loop berhenti.
+
+Kedua revisi hanya memperjelas redaksi. Jumlah soal, empat opsi, penjelasan, dan posisi kunci tidak berubah. Distribusi Formal Quiz tetap A/B/C/D = 20/20/20/20. Tidak ada kode program atau hasil runtime yang berubah.
