@@ -23,10 +23,10 @@
 5. **Lihat Contoh Blocks** — Button_Muat.Click → set status masing-masing “Memuat” → WebRingkas.Get dan WebDetail.Get. Masing-masing GotText memeriksa responseCode sebelum memproses responseContent.
 6. **Praktik 1** — Buat dua URL publik latihan berbeda dan gunakan dua Web component. Catat endpoint yang dipanggil untuk tiap panel.
 7. **Praktik 2** — Buat prosedur TampilkanStatus(panel,status) dan prosedur ValidasiKodeHTTP(responseCode). Jangan mengurai body ketika kode respons bukan sukses.
-8. **Praktik 3** — Tambahkan penghitung permintaan pada tiap panel. Jika pengguna menekan muat ulang, respons dari permintaan sebelumnya diabaikan bila penghitungnya bukan yang terbaru.
-9. **Rangkai Blocks Lengkap** — Setiap panel punya event GotText sendiri. Simpan requestCounterRingkas/requestCounterDetail; sebelum memperbarui UI, bandingkan token permintaan aktif.
+8. **Praktik 3** — Tambahkan token unik pada URL setiap permintaan dan simpan URL aktif tiap panel. Saat respons datang, cocokkan URL yang dikembalikan dengan URL aktif sebelum memperbarui tampilan.
+9. **Rangkai Blocks Lengkap** — Setiap panel punya event GotText sendiri. Simpan URL aktif untuk masing-masing panel; bandingkan parameter `url` pada GotText dengan URL aktif. Abaikan respons yang URL-nya sudah tidak aktif.
 10. **Uji di Android** — Tekan muat ulang beberapa kali; putuskan koneksi; pulihkan koneksi. Pastikan panel tidak tertukar dan pesan status benar.
-11. **Cari dan Perbaiki** — Jika data lama muncul setelah data baru, periksa token permintaan dan jangan memperbarui UI dari respons yang sudah usang.
+11. **Cari dan Perbaiki** — Jika data lama muncul setelah data baru, periksa kecocokan URL respons dan URL aktif; jangan memperbarui UI dari respons yang sudah usang.
 12. **Rangkuman dan Siap Kirim** — Tunjukkan status tiap permintaan, kode respons, dan bukti bahwa respons lama tidak mengganti hasil terbaru.
 
 **Pengujian:** (a) dua endpoint berhasil; (b) salah satu endpoint gagal tanpa merusak panel lain; (c) permintaan cepat berulang tidak menampilkan respons usang.  
@@ -34,7 +34,7 @@
 **Cek Pemahaman (A/B):** Mengapa respons lama perlu diperiksa sebelum memperbarui tampilan?  
 - A. Karena event jaringan bisa selesai tidak sesuai urutan permintaan. **Benar.**
 - B. Karena setiap respons otomatis menghapus komponen Web.
-- Feedback benar: Tepat. Token permintaan membantu aplikasi mengenali respons mana yang masih relevan.
+- Feedback benar: Tepat. Pencocokan URL membantu aplikasi mengenali respons mana yang masih relevan.
 - Feedback salah: Belum tepat. Respons dapat datang terlambat; aplikasi harus mengabaikan hasil yang sudah tidak sesuai.
 
 **Payload runtime `formativeCheck`:**
@@ -78,12 +78,12 @@
    C. mengubah panel lain.  
    D. Tampilkan gagal; abaikan body.  
    **Kunci: D.** Pembahasan: Kode HTTP perlu diperiksa sebelum data dipakai.
-4. Tujuan requestCounter adalah…  
-   A. Cek token respons.  
-   B. menghitung jumlah tombol.
-   C. mempercepat internet.  
-   D. menghapus event GotText.  
-   **Kunci: A.** Pembahasan: Token sederhana membantu membedakan respons baru dan respons lama.
+4. Mengapa URL request disimpan sebagai token aktif?  
+   A. Membuat semua respons selesai bersamaan.  
+   B. Mencocokkan respons dengan request.  
+   C. Menghitung jumlah tombol.  
+   D. Menghapus event GotText.  
+   **Kunci: B.** Pembahasan: URL yang diterima pada GotText dapat dicocokkan dengan URL aktif untuk mengabaikan respons usang.
 5. Jika WebRingkas gagal tetapi WebDetail berhasil, dashboard yang baik…  
    A. menyembunyikan semua panel.  
    B. menampilkan kedua panel sebagai sukses.
@@ -131,15 +131,15 @@
     "explanation": "Kode HTTP perlu diperiksa sebelum data dipakai."
   },
   {
-    "question": "Tujuan requestCounter adalah…",
+    "question": "Mengapa URL request disimpan sebagai token aktif?",
     "options": [
-      "Cek token respons.",
-      "menghitung jumlah tombol.",
-      "mempercepat internet.",
-      "menghapus event GotText."
+      "Membuat semua respons selesai bersamaan.",
+      "Mencocokkan respons dengan request.",
+      "Menghitung jumlah tombol.",
+      "Menghapus event GotText."
     ],
-    "answer_index": 0,
-    "explanation": "Token sederhana membantu membedakan respons baru dan respons lama."
+    "answer_index": 1,
+    "explanation": "URL yang diterima pada GotText dapat dicocokkan dengan URL aktif untuk mengabaikan respons usang."
   },
   {
     "question": "Jika WebRingkas gagal tetapi WebDetail berhasil, dashboard yang baik…",
