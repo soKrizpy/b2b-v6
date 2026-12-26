@@ -4,29 +4,29 @@
 ---
 ## Topik 9 — Alur Media: Ambil, Kelola, dan Simpan Referensi Berkas
 
-**Tujuan:** Mengelola hasil Camera dan pilihan ImagePicker/FilePicker dengan memahami perbedaan path dan content URI.  
+**Tujuan:** Mengelola foto dari Camera/ImagePicker dan lampiran dari FilePicker dengan memahami perbedaan path dan content URI.  
 **Prasyarat:** Camera, Image, TinyDB, Dictionary, permission dasar.  
-**Hasil belajar:** Jurnal dokumentasi kegiatan fiktif dengan foto dan metadata yang terkelola.
+**Hasil belajar:** Jurnal dokumentasi kegiatan fiktif dengan foto, metadata, dan lampiran berkas yang ditangani sesuai jenis referensinya.
 
 ### Project Brief
 - `title`: Jurnal Dokumentasi Kegiatan
 - `description`: Aplikasi menyimpan catatan kegiatan fiktif dan menampilkan foto yang dipilih atau diambil pengguna.
-- `instructions`: Gunakan Camera.TakePicture dan ImagePicker untuk mengambil/memilih gambar. Simpan metadata catatan secara lokal. Tampilkan foto melalui path yang diberikan event Camera.AfterPicture atau Selection ImagePicker sesuai dukungan komponen. Jangan menganggap semua Selection adalah path filesystem.
+- `instructions`: Gunakan Camera.TakePicture dan ImagePicker untuk mengambil/memilih foto. Sediakan FilePicker terpisah untuk memilih lampiran dokumen. Simpan metadata catatan secara lokal; perlakukan FilePicker.Selection sebagai referensi yang mungkin berupa content URI dan jangan kirim ke komponen File seolah-olah path biasa.
 - `referenceUrl`: https://ai2.appinventor.mit.edu/reference/components/media.html
 
 ### 12 Learning Nodes
 1. **Misi Proyek** — Buat jurnal kegiatan yang menampilkan catatan dan foto tanpa mengumpulkan data pribadi.
 2. **Kenali Konsep** — Media memiliki isi dan referensi lokasi file. Path file dan content URI tidak selalu dapat dipakai dengan cara yang sama.
-3. **Kenali Komponen** — Camera1, ImagePicker1, Image_Foto, TextBox_Judul, TextBox_Catatan, TinyDB1, ListView_Jurnal.
-4. **Rancang Tampilan** — Tombol Ambil Foto dan Pilih Foto terpisah; tampilkan pratinjau dan ringkasan catatan.
-5. **Lihat Contoh Blocks** — Button_Ambil.Click → Camera1.TakePicture; Camera1.AfterPicture(image) → set Image_Foto.Picture to image. ImagePicker1.AfterPicking → tampilkan Selection melalui Image_Foto.Picture.
+3. **Kenali Komponen** — Camera1, ImagePicker1, FilePicker1 (Pick Existing File, MIME PDF), Image_Foto, Label_Lampiran, TextBox_Judul, TextBox_Catatan, TinyDB1, ListView_Jurnal.
+4. **Rancang Tampilan** — Pisahkan tombol Ambil Foto, Pilih Foto, dan Pilih Lampiran; tampilkan pratinjau foto, status lampiran, dan ringkasan catatan.
+5. **Lihat Contoh Blocks** — Button_Ambil.Click → Camera1.TakePicture; Camera1.AfterPicture(image) → set Image_Foto.Picture ke image. ImagePicker1.AfterPicking → set Image_Foto.Picture ke ImagePicker1.Selection. FilePicker1.AfterPicking → simpan Selection pada variabel sesi dan tampilkan status “Lampiran dipilih”; jangan menganggap URI sebagai path atau langsung memasangnya ke Image.Picture.
 6. **Praktik 1** — Ambil satu foto uji dan tampilkan hasilnya. Jangan menyimpan alamat atau metadata lokasi foto.
 7. **Praktik 2** — Pilih gambar dari galeri melalui ImagePicker; bandingkan alur event dengan Camera. Catat batas maksimum penyimpanan ImagePicker yang didokumentasikan.
-8. **Praktik 3** — Simpan judul, catatan, tanggal latihan, dan sumber gambar sebagai metadata lokal; jika referensi gambar tidak dapat dibuka kembali setelah aplikasi dimulai ulang, tampilkan status dan minta pengguna memilih ulang.
-9. **Rangkai Blocks Lengkap** — Validasi judul/catatan → ambil/pilih media → tampilkan pratinjau → simpan metadata → render daftar jurnal. Jangan menyalin URI menjadi path buatan.
+8. **Praktik 3** — Simpan judul, catatan, tanggal latihan, dan referensi foto sebagai metadata lokal. Simpan FilePicker.Selection hanya untuk sesi berjalan kecuali aksesnya terbukti tetap tersedia; setelah aplikasi dibuka ulang, minta pengguna memilih lampiran kembali jika akses tidak tersedia.
+9. **Rangkai Blocks Lengkap** — Validasi judul/catatan → ambil/pilih foto → pratinjau → pilih lampiran PDF secara terpisah → simpan metadata yang aman → render jurnal. Jangan menyalin content URI menjadi path buatan.
 10. **Uji di Android** — Uji batal memilih gambar, izin kamera ditolak, gambar terpilih, aplikasi ditutup/dibuka, dan gambar tidak tersedia.
-11. **Cari dan Perbaiki** — Jika gambar Camera tampil tetapi FilePicker tidak, periksa apakah komponen mengembalikan content URI dan apakah komponen tujuan mendukungnya; jangan mengubah URI menjadi path dengan tebakan.
-12. **Rangkuman dan Siap Kirim** — Jelaskan alur Camera/ImagePicker, metadata yang disimpan, dan keterbatasan persistensi referensi file.
+11. **Cari dan Perbaiki** — Jika FilePicker menghasilkan content URI, jangan memperlakukannya sebagai path filesystem. Tampilkan status lampiran dan minta pemilihan ulang bila akses tidak lagi tersedia.
+12. **Rangkuman dan Siap Kirim** — Jelaskan perbedaan path Camera/ImagePicker dan content URI FilePicker, metadata yang disimpan, serta batas persistensi akses lampiran.
 
 **Pengujian:** (a) foto kamera tampil; (b) gambar galeri tampil; (c) pembatalan tidak membuat record kosong; (d) referensi hilang ditangani dengan pesan.  
 **Bonus Mission:** Tambahkan kategori media dan tombol hapus metadata lokal; jangan menghapus berkas milik pengguna dari perangkat.  
