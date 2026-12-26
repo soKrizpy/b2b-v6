@@ -104,6 +104,8 @@ Pengujian tambahan:
 1. Contoh perbaikan `if skor >= 10:` pada Topik 15 sebelumnya belum mendefinisikan `skor`, sehingga masih menghasilkan `NameError`. Kedua snippet (contoh rusak dan versi perbaikan) sekarang menyertakan `skor = 12`; versi perbaikan berhasil dijalankan.
 2. Snippet perbaikan perkalian pada Topik 15 sebelumnya bergantung pada variabel dari snippet sebelumnya. Sekarang snippet tersebut mendefinisikan `harga` dan `jumlah` sendiri agar dapat dijalankan secara mandiri.
 3. Distraktor C pada Final Boss soal 16 diperjelas menjadi `25`, agar tidak membingungkan dengan output `10` yang benar.
+4. Empat pembuka code fence pada latihan list Topik 13 di Batch 05 menempel pada kode sehingga blok tidak dirender sebagai kode. Semua diperbaiki menjadi fence `python` yang valid; keempat snippet dijalankan terpisah dan output-nya sesuai.
+5. Contoh penggunaan `or` pada program lengkap Topik 06 diperjelas dengan dua variabel jalur (`jalur_sungai_aman` dan `jalur_hutan_aman`) agar contoh benar-benar menunjukkan penggabungan dua pilihan. Output tetap sama dan snippet perbaikan dijalankan.
 
 ### Batas klaim dan tindak lanjut
 
