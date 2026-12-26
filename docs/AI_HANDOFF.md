@@ -787,3 +787,18 @@ Status verifikasi: perubahan CSS dan dokumentasi telah dicatat pada Preview. Has
 - Existing preview behavior for topics without an authored `formativeCheck` remains unchanged.
 - Source commits for the current Admin/read-only preview integration are on `preview`. Exact-commit CI is running; the Vercel status currently reports a build-rate-limit failure and the served Preview deployment remains older. Do not claim the new UI is live until a successful Preview deployment is observed.
 - No Supabase/database mutation, schema change, enrollment, assignment, release, student progress, Auth/MPIN, or Production change occurred during this UI integration pass. MIT App Inventor editor/AI2 Companion, Android device, APK build/install, and tutor/learner tests remain **Belum diuji**.
+
+
+## 2026-12-26 — Penegasan takeover tanggung jawab ChatGPT/GAS
+
+Keputusan pemilik proyek 2026-12-25 ditegaskan kembali: **ChatGPT/GAS memimpin dan bertanggung jawab langsung atas KURIKULUM + UI/UX Bits2Bytes.** Peran ini mencakup riset, desain kurikulum, authoring seluruh materi dan asesmen, audit kualitas/akurasi, revisi, dokumentasi, audit UI/UX, serta implementasi frontend/presentational yang diizinkan. ChatGPT/GAS bukan hanya pemberi saran atau reviewer.
+
+ChatGPT/GAS juga memegang integrasi internal konten kurikulum pada aplikasi Bits2Bytes dalam batas yang disetujui: query/read path aplikasi, pemetaan kontrak konten, tampilan Admin, dan wiring ke Lesson Engine serta alur asesmen/refleksi yang sudah ada. Tidak ada integrasi eksternal ke MIT App Inventor atau platform pembelajaran.
+
+Batas yang tidak berubah:
+- Agent pengembang utama tetap bertanggung jawab atas backend di luar integrasi konten yang disetujui, database/Supabase dan mutasi data/objeknya, Auth/authorization/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, serta integrasi lintas-layer sensitif.
+- ChatGPT/GAS tidak mengubah schema/tabel/kolom/row, SQL/migration/RPC/trigger/RLS/Storage, data siswa, credential, API keamanan/otorisasi, secrets, atau infrastruktur. Jika diperlukan, buat spesifikasi dan berhenti untuk persetujuan terpisah.
+- MPIN tetap dibekukan oleh aturan owner-only di `AGENTS.md`; takeover kurikulum/UI/UX tidak memberi izin MPIN.
+- Pekerjaan dilakukan di `preview`. Merge `main`, deploy, dan promosi Production memerlukan persetujuan eksplisit terpisah.
+
+Jika menemukan dokumen lama yang menyatakan GAS hanya mengurus UI/UX atau kurikulum menjadi tanggung jawab agent lain, ikuti keputusan pemilik 2026-12-25 dan dokumen tanggung jawab terbaru.
