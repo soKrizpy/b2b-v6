@@ -837,3 +837,11 @@ Jika menemukan dokumen lama yang menyatakan GAS atau Claude memiliki otoritas at
 - Handoff backend yang masih terbuka: `src/app/api/tutor/reports/[meetingId]/[studentId]/route.ts` masih menyimpan `module_name: "Scratch Beginner"` secara tetap. Backend owner harus mengambil nama modul dari relasi topik→modul terverifikasi, bukan input klien. ChatGPT tidak mengubah API/backend.
 - Preview UI-only: empty state Tutor Reports digeneralisasi menjadi “modul yang aktif”.
 - Module activation, topic publication, assignment, enrollment, student release, merge, dan Production deployment tetap memerlukan otorisasi spesifik. Verifikasi CI/E2E exact Preview SHA sebelum menyatakan siap.
+
+## Tutor Reports API — scoped owner takeover (2026-12-26)
+
+- Owner explicitly instructed ChatGPT to take responsibility for the narrow Tutor Reports API fix, overriding the general backend ownership boundary only for server-side module metadata resolution and regression tests.
+- `getTutorReportDetail` now returns the verified active module ID/title alongside the verified topic. The operational report-save route uses `detail.module.title` for `session_reports.module_name`; it no longer hardcodes Scratch Beginner or trusts client-supplied module names.
+- Missing module title fails closed before report persistence. Existing same-origin check, Tutor authentication, meeting ownership, attendee membership, active module, and enrollment checks remain unchanged.
+- Regression tests cover the canonical Scratch Beginner module title, MIT App Inventor Intermediate, missing module metadata, and cross-origin rejection.
+- Scope excludes Auth/security redesign, MPIN, database schema/data operations, secrets, CI/CD, merge, and Production deployment. All code changes are on `preview`; no merge or Production deploy was performed.
