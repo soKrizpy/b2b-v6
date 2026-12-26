@@ -63,7 +63,7 @@
    A. Agar aplikasi selalu online.  
    B. Karena Clock menghapus data.  
    C. Agar semua Screen menjadi satu.
-   D. Agar event berkala hanya berjalan ketika dibutuhkan.  
+   D. Aktifkan timer saat perlu.  
    **Kunci: D.** Pembahasan: Timer yang aktif tanpa kebutuhan menambah pekerjaan dan dapat mengganggu respons aplikasi.
 2. Jika satu item berubah, pilihan efisien adalah…  
    A. memuat ulang semua data tanpa alasan.
@@ -75,7 +75,7 @@
    A. Tidak ada risiko apa pun.
    B. Semua event berhenti.  
    C. Ukuran layar berubah.  
-   D. Pekerjaan berulang dapat terjadi dua kali dan membuat UI tidak stabil.  
+   D. Tugas dapat terulang.  
    **Kunci: D.** Pembahasan: Satu tugas berkala sebaiknya memiliki satu pengendali yang jelas.
 4. Cara sederhana mengukur optimasi adalah…  
    A. mencatat frekuensi event/pembaruan sebelum dan sesudah perubahan.  
@@ -85,7 +85,7 @@
    **Kunci: A.** Pembahasan: Pengukuran sebelum/sesudah memberi bukti bahwa perubahan mengurangi pekerjaan.
 5. Kapan timer sebaiknya dinonaktifkan?  
    A. Hanya saat baterai 100%.  
-   B. Saat aplikasi tidak lagi membutuhkan pekerjaan berkala.  
+   B. Saat tak diperlukan.  
    C. Setiap kali Label berubah.
    D. Tidak pernah.  
    **Kunci: B.** Pembahasan: Siklus hidup timer harus mengikuti kebutuhan fitur dan status aplikasi.
@@ -102,7 +102,7 @@
       "Agar aplikasi selalu online.",
       "Karena Clock menghapus data.",
       "Agar semua Screen menjadi satu.",
-      "Agar event berkala hanya berjalan ketika dibutuhkan."
+      "Aktifkan timer saat perlu."
     ],
     "answer_index": 3,
     "explanation": "Timer yang aktif tanpa kebutuhan menambah pekerjaan dan dapat mengganggu respons aplikasi."
@@ -124,7 +124,7 @@
       "Tidak ada risiko apa pun.",
       "Semua event berhenti.",
       "Ukuran layar berubah.",
-      "Pekerjaan berulang dapat terjadi dua kali dan membuat UI tidak stabil."
+      "Tugas dapat terulang."
     ],
     "answer_index": 3,
     "explanation": "Satu tugas berkala sebaiknya memiliki satu pengendali yang jelas."
@@ -144,7 +144,7 @@
     "question": "Kapan timer sebaiknya dinonaktifkan?",
     "options": [
       "Hanya saat baterai 100%.",
-      "Saat aplikasi tidak lagi membutuhkan pekerjaan berkala.",
+      "Saat tak diperlukan.",
       "Setiap kali Label berubah.",
       "Tidak pernah."
     ],
@@ -212,7 +212,7 @@
 
 ### Formal Quiz — 5 soal
 1. Apa tujuan lokalisasi?  
-   A. Menyesuaikan bahasa dan format agar sesuai pengguna.  
+   A. Sesuaikan bahasa.  
    B. Menghapus semua Label.
    C. Mengunci ukuran layar.  
    D. Mematikan aplikasi.  
@@ -251,7 +251,7 @@
   {
     "question": "Apa tujuan lokalisasi?",
     "options": [
-      "Menyesuaikan bahasa dan format agar sesuai pengguna.",
+      "Sesuaikan bahasa.",
       "Menghapus semua Label.",
       "Mengunci ukuran layar.",
       "Mematikan aplikasi."
@@ -366,11 +366,11 @@
 1. Test case yang baik mencakup…  
    A. hanya nama aplikasi.
    B. warna dan ikon.  
-   C. prasyarat, langkah, hasil harapan, dan hasil aktual.  
+   C. Langkah dan hasil uji.  
    D. hanya screenshot.  
    **Kunci: C.** Pembahasan: Rincian tersebut membuat pengujian dapat diulang dan dibandingkan.
 2. Apa informasi penting pada laporan defect?  
-   A. Langkah reproduksi dan perbedaan hasil harapan/aktual.  
+   A. Langkah reproduksi.  
    B. Nama panggilan teman.
    C. Password aplikasi.  
    D. Jumlah stiker.  
@@ -379,18 +379,18 @@
    A. Companion tidak bisa menjalankan proyek.
    B. APK selalu gagal.  
    C. APK tidak punya versi.  
-   D. Lingkungan runtime dapat berbeda sehingga hasil Companion bukan bukti otomatis untuk APK.  
+   D. Runtime Companion dan APK berbeda.  
    **Kunci: D.** Pembahasan: Build yang dipasang adalah artefak berbeda dan perlu diuji langsung.
 4. Mengapa ResetDataUji tidak boleh memakai ClearAll tanpa pertimbangan?  
    A. Karena ClearAll hanya menghapus warna.  
-   B. Karena dapat menghapus data lain yang tidak dimaksudkan untuk dibersihkan.  
+   B. ClearAll bisa menghapus data lain.  
    C. Karena TinyDB tidak menyimpan data.  
    D. Karena tombol tidak dapat memanggil prosedur.
    **Kunci: B.** Pembahasan: Pembersihan harus dibatasi pada tag latihan agar tidak menghilangkan data pengguna.
 5. Apa tujuan regression checklist?  
    A. Mengganti semua test case.  
    B. Menghapus defect yang belum diperbaiki.  
-   C. Memeriksa fitur lama setelah perubahan agar tidak rusak.  
+   C. Cek fitur lama setelah perubahan.  
    D. Membuat aplikasi otomatis dipublikasikan.
    **Kunci: C.** Pembahasan: Regression testing memastikan perbaikan baru tidak menimbulkan masalah lama.
 
@@ -405,7 +405,7 @@
     "options": [
       "hanya nama aplikasi.",
       "warna dan ikon.",
-      "prasyarat, langkah, hasil harapan, dan hasil aktual.",
+      "Langkah dan hasil uji.",
       "hanya screenshot."
     ],
     "answer_index": 2,
@@ -414,7 +414,7 @@
   {
     "question": "Apa informasi penting pada laporan defect?",
     "options": [
-      "Langkah reproduksi dan perbedaan hasil harapan/aktual.",
+      "Langkah reproduksi.",
       "Nama panggilan teman.",
       "Password aplikasi.",
       "Jumlah stiker."
@@ -428,7 +428,7 @@
       "Companion tidak bisa menjalankan proyek.",
       "APK selalu gagal.",
       "APK tidak punya versi.",
-      "Lingkungan runtime dapat berbeda sehingga hasil Companion bukan bukti otomatis untuk APK."
+      "Runtime Companion dan APK berbeda."
     ],
     "answer_index": 3,
     "explanation": "Build yang dipasang adalah artefak berbeda dan perlu diuji langsung."
@@ -437,7 +437,7 @@
     "question": "Mengapa ResetDataUji tidak boleh memakai ClearAll tanpa pertimbangan?",
     "options": [
       "Karena ClearAll hanya menghapus warna.",
-      "Karena dapat menghapus data lain yang tidak dimaksudkan untuk dibersihkan.",
+      "ClearAll bisa menghapus data lain.",
       "Karena TinyDB tidak menyimpan data.",
       "Karena tombol tidak dapat memanggil prosedur."
     ],
@@ -449,7 +449,7 @@
     "options": [
       "Mengganti semua test case.",
       "Menghapus defect yang belum diperbaiki.",
-      "Memeriksa fitur lama setelah perubahan agar tidak rusak.",
+      "Cek fitur lama setelah perubahan.",
       "Membuat aplikasi otomatis dipublikasikan."
     ],
     "answer_index": 2,
@@ -516,32 +516,32 @@
 
 ### Formal Quiz — 5 soal
 1. Langkah awal capstone adalah…  
-   A. menentukan masalah/pengguna dan hasil yang ingin dicapai.  
+   A. Tentukan masalah dan pengguna.  
    B. menambahkan semua komponen yang tersedia.
    C. membuat APK sebelum desain.  
    D. meminta data pribadi pengguna.  
    **Kunci: A.** Pembahasan: Kebutuhan pengguna menentukan fitur dan struktur yang memang diperlukan.
 2. Mengapa fitur lanjutan perlu fallback?  
    A. Agar fitur tidak perlu diuji.  
-   B. Agar aplikasi tetap dapat didemonstrasikan saat perangkat/jaringan tidak tersedia.  
+   B. Agar tetap bisa demo saat gagal.  
    C. Agar semua data menjadi publik.  
    D. Agar aplikasi selalu memakai lokasi.
    **Kunci: B.** Pembahasan: Fallback menjaga pengalaman tetap bermakna ketika ketergantungan eksternal gagal.
 3. Apa bukti yang paling kuat bahwa proyek selesai?  
    A. Judul proyek yang menarik.
    B. Banyaknya Screen.  
-   C. Aplikasi berjalan sesuai kriteria dan test matrix memiliki hasil aktual.  
+   C. Bukti uji sesuai kriteria.  
    D. Screenshot Designer saja.  
    **Kunci: C.** Pembahasan: Hasil harus dibuktikan melalui perilaku aplikasi dan pengujian yang dapat diulang.
 4. Mengapa model data dan state machine dirancang sebelum Blocks lengkap?  
    A. Supaya tidak perlu validasi.  
    B. Agar semua fitur dibuat acak.
    C. Agar tidak perlu menguji.  
-   D. Agar alur dan aturan konsistensi jelas sebelum implementasi.  
+   D. Rancang alur dan data.  
    **Kunci: D.** Pembahasan: Rancangan awal mengurangi perubahan besar akibat aturan data yang belum jelas.
 5. Apa yang sebaiknya dilakukan setelah memperbaiki defect?  
    A. Menghapus test case.  
-   B. Menjalankan ulang test terkait dan regression checklist.  
+   B. Uji ulang dan cek regresi.  
    C. Langsung membagikan APK publik.
    D. Mengabaikan hasil aktual.  
    **Kunci: B.** Pembahasan: Perbaikan perlu diverifikasi dan dipastikan tidak merusak fitur yang sudah lulus.
@@ -555,7 +555,7 @@
   {
     "question": "Langkah awal capstone adalah…",
     "options": [
-      "menentukan masalah/pengguna dan hasil yang ingin dicapai.",
+      "Tentukan masalah dan pengguna.",
       "menambahkan semua komponen yang tersedia.",
       "membuat APK sebelum desain.",
       "meminta data pribadi pengguna."
@@ -567,7 +567,7 @@
     "question": "Mengapa fitur lanjutan perlu fallback?",
     "options": [
       "Agar fitur tidak perlu diuji.",
-      "Agar aplikasi tetap dapat didemonstrasikan saat perangkat/jaringan tidak tersedia.",
+      "Agar tetap bisa demo saat gagal.",
       "Agar semua data menjadi publik.",
       "Agar aplikasi selalu memakai lokasi."
     ],
@@ -579,7 +579,7 @@
     "options": [
       "Judul proyek yang menarik.",
       "Banyaknya Screen.",
-      "Aplikasi berjalan sesuai kriteria dan test matrix memiliki hasil aktual.",
+      "Bukti uji sesuai kriteria.",
       "Screenshot Designer saja."
     ],
     "answer_index": 2,
@@ -591,7 +591,7 @@
       "Supaya tidak perlu validasi.",
       "Agar semua fitur dibuat acak.",
       "Agar tidak perlu menguji.",
-      "Agar alur dan aturan konsistensi jelas sebelum implementasi."
+      "Rancang alur dan data."
     ],
     "answer_index": 3,
     "explanation": "Rancangan awal mengurangi perubahan besar akibat aturan data yang belum jelas."
@@ -600,7 +600,7 @@
     "question": "Apa yang sebaiknya dilakukan setelah memperbaiki defect?",
     "options": [
       "Menghapus test case.",
-      "Menjalankan ulang test terkait dan regression checklist.",
+      "Uji ulang dan cek regresi.",
       "Langsung membagikan APK publik.",
       "Mengabaikan hasil aktual."
     ],
