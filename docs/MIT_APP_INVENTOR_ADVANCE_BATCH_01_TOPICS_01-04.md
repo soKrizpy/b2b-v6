@@ -37,6 +37,27 @@
 - B. Agar ScreenDetail otomatis mewarisi semua prosedur Screen1.
 - Feedback benar: Tepat. ID menjadi penanda record; teks tampilan bisa berubah dan prosedur tidak otomatis dibagi lintas-Screen.
 - Feedback salah: Belum tepat. Pengiriman ID membantu menemukan data yang tepat; Screen berbeda tidak otomatis berbagi prosedur.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Mengapa ScreenDetail menerima ID alat, bukan hanya teks nama yang sedang terlihat?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Agar detail dapat mencari record yang tepat meskipun label daftar berubah."
+    },
+    {
+      "id": "B",
+      "label": "Agar ScreenDetail otomatis mewarisi semua prosedur Screen1."
+    }
+  ],
+  "correctOption": "A",
+  "correctFeedback": "Tepat. ID menjadi penanda record; teks tampilan bisa berubah dan prosedur tidak otomatis dibagi lintas-Screen.",
+  "incorrectFeedback": "Belum tepat. Pengiriman ID membantu menemukan data yang tepat; Screen berbeda tidak otomatis berbagi prosedur."
+}
+```
 **Refleksi:** Gunakan tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -71,6 +92,68 @@
    D. menghapus prosedur.  
    **Kunci: A.** Pembahasan: Kesalahan identitas atau pencarian record lebih mungkin menyebabkan data detail tidak sesuai.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa fungsi utama prosedur BangunDaftar?",
+    "options": [
+      "Mengelompokkan langkah penyusunan daftar agar dapat dipanggil ulang.",
+      "Membuka Screen baru secara otomatis.",
+      "Menyimpan semua data ke internet.",
+      "Mengubah ID menjadi password."
+    ],
+    "answer_index": 0,
+    "explanation": "Prosedur mengelompokkan langkah yang dapat dipanggil ulang, sehingga logika tidak perlu disalin di banyak event."
+  },
+  {
+    "question": "ScreenDetail perlu menerima ID alat karena…",
+    "options": [
+      "semua Screen memakai variabel global yang sama.",
+      "ID membantu menemukan record yang benar secara konsisten.",
+      "ListView hanya dapat menampilkan angka.",
+      "StartValue menghapus TinyDB."
+    ],
+    "answer_index": 1,
+    "explanation": "ID adalah identitas record, bukan posisi sementara atau label yang bisa berubah."
+  },
+  {
+    "question": "Jika daftar diurutkan ulang, cara paling aman memilih record adalah…",
+    "options": [
+      "selalu mengambil item indeks 1.",
+      "memakai nama Screen sebagai kunci.",
+      "mengirim ID record yang dipilih.",
+      "menghapus daftar lama."
+    ],
+    "answer_index": 2,
+    "explanation": "Urutan daftar dapat berubah; ID tetap menunjuk record yang sama."
+  },
+  {
+    "question": "Pernyataan yang benar tentang prosedur pada Screen berbeda adalah…",
+    "options": [
+      "Semua prosedur otomatis tersedia di seluruh Screen.",
+      "ScreenDetail dapat memanggil prosedur Screen1 tanpa mekanisme apa pun.",
+      "Prosedur selalu disimpan di TinyDB.",
+      "Setiap Screen memiliki konteks bloknya sendiri; data perlu dikirim melalui alur yang didukung."
+    ],
+    "answer_index": 3,
+    "explanation": "Jangan menganggap prosedur lintas-Screen tersedia secara langsung; gunakan kontrak data dan mekanisme navigasi."
+  },
+  {
+    "question": "Bila detail menampilkan stok alat yang salah, pemeriksaan pertama adalah…",
+    "options": [
+      "memastikan ID yang dikirim dan record hasil pencarian cocok.",
+      "mengganti warna tombol.",
+      "menambah jumlah Screen.",
+      "menghapus prosedur."
+    ],
+    "answer_index": 0,
+    "explanation": "Kesalahan identitas atau pencarian record lebih mungkin menyebabkan data detail tidak sesuai."
+  }
+]
+```
 ---
 ## Topik 2 — State Machine untuk Alur Aplikasi Kompleks
 
@@ -105,6 +188,27 @@
 - B. Menolak aksi, mempertahankan status, dan menjelaskan alasannya. **Benar.**
 - Feedback benar: Betul. Status hanya berubah melalui transisi yang diizinkan.
 - Feedback salah: Belum tepat. Aksi tidak sah tidak boleh mengubah data; tampilkan alasan agar pengguna tahu langkah berikutnya.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Apa yang harus dilakukan aplikasi jika aksi tidak sesuai status sekarang?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Tetap mengubah status agar tombol terasa responsif."
+    },
+    {
+      "id": "B",
+      "label": "Menolak aksi, mempertahankan status, dan menjelaskan alasannya."
+    }
+  ],
+  "correctOption": "B",
+  "correctFeedback": "Betul. Status hanya berubah melalui transisi yang diizinkan.",
+  "incorrectFeedback": "Belum tepat. Aksi tidak sah tidak boleh mengubah data; tampilkan alasan agar pengguna tahu langkah berikutnya."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -139,6 +243,68 @@
    D. Selesai→Dipinjam tanpa aksi.  
    **Kunci: B.** Pembahasan: Urutan ini mengikuti proses pinjam, pengembalian, pemeriksaan, lalu siap dipakai lagi.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa unsur utama state machine?",
+    "options": [
+      "Warna, font, dan gambar.",
+      "Status, event/aksi, dan aturan transisi.",
+      "Hanya daftar tombol.",
+      "Hanya Screen tambahan."
+    ],
+    "answer_index": 1,
+    "explanation": "Model status menjelaskan keadaan sekarang dan perpindahan yang diperbolehkan akibat aksi."
+  },
+  {
+    "question": "Saat aksi ditolak, aplikasi sebaiknya…",
+    "options": [
+      "mengubah status diam-diam.",
+      "menghapus riwayat.",
+      "mempertahankan status dan memberi alasan.",
+      "menutup aplikasi."
+    ],
+    "answer_index": 2,
+    "explanation": "Penolakan yang aman menjaga konsistensi data dan memberi umpan balik."
+  },
+  {
+    "question": "Mengapa semua tombol memanggil ProsesAksi yang sama?",
+    "options": [
+      "Agar validasi transisi terpusat dan konsisten.",
+      "Agar tidak perlu event Click.",
+      "Agar TinyDB tidak dipakai.",
+      "Agar setiap aksi selalu berhasil."
+    ],
+    "answer_index": 0,
+    "explanation": "Satu jalur perubahan mengurangi aturan yang berbeda-beda pada setiap tombol."
+  },
+  {
+    "question": "Jika status Dipinjam tetapi tombol Pinjam masih aktif, bagian yang perlu diperiksa adalah…",
+    "options": [
+      "nama proyek.",
+      "ukuran ikon.",
+      "jumlah Screen.",
+      "prosedur PerbaruiTampilan dan aturan Enabled tombol."
+    ],
+    "answer_index": 3,
+    "explanation": "Tampilan tombol harus mengikuti state terbaru, bukan nilai awal."
+  },
+  {
+    "question": "Urutan transisi yang valid untuk contoh proyek adalah…",
+    "options": [
+      "Tersedia→Selesai→Dipinjam.",
+      "Tersedia→Dipinjam→MenungguPemeriksaan→Tersedia.",
+      "Dipinjam→Tersedia→MenungguPemeriksaan.",
+      "Selesai→Dipinjam tanpa aksi."
+    ],
+    "answer_index": 1,
+    "explanation": "Urutan ini mengikuti proses pinjam, pengembalian, pemeriksaan, lalu siap dipakai lagi."
+  }
+]
+```
 ---
 ## Topik 3 — Model Data Tangguh dan Aturan Validasi
 
@@ -173,6 +339,27 @@
 - B. Keduanya hanya memeriksa warna tampilan.
 - Feedback benar: Tepat. Field dapat terlihat benar sendiri, tetapi aturan lintas-record atau lintas-status tetap perlu dijaga.
 - Feedback salah: Belum tepat. Invariant adalah aturan konsistensi yang harus tetap benar setelah setiap perubahan.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Apa perbedaan validasi field dan invariant data?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Validasi field memeriksa satu nilai; invariant menjaga aturan yang harus benar pada keseluruhan data/alur."
+    },
+    {
+      "id": "B",
+      "label": "Keduanya hanya memeriksa warna tampilan."
+    }
+  ],
+  "correctOption": "A",
+  "correctFeedback": "Tepat. Field dapat terlihat benar sendiri, tetapi aturan lintas-record atau lintas-status tetap perlu dijaga.",
+  "incorrectFeedback": "Belum tepat. Invariant adalah aturan konsistensi yang harus tetap benar setelah setiap perubahan."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -207,6 +394,68 @@
    D. menolak penyimpanan dan menyebut field/aturan yang perlu diperbaiki.  
    **Kunci: D.** Pembahasan: Pesan spesifik membantu pengguna memperbaiki input sebelum data disimpan.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa yang dimaksud invariant pada model data?",
+    "options": [
+      "Aturan konsistensi yang harus tetap benar.",
+      "Warna latar form.",
+      "Nama aplikasi.",
+      "Jumlah tombol."
+    ],
+    "answer_index": 0,
+    "explanation": "Invariant melindungi data dari kombinasi nilai atau perubahan yang tidak sah."
+  },
+  {
+    "question": "Mengapa ID unik diperlukan?",
+    "options": [
+      "Supaya judul lebih panjang.",
+      "Agar setiap record dapat dibedakan dan dirujuk dengan tepat.",
+      "Agar semua tugas memiliki status sama.",
+      "Agar aplikasi selalu online."
+    ],
+    "answer_index": 1,
+    "explanation": "ID unik mencegah dua record berbeda tertukar saat dibaca atau diperbarui."
+  },
+  {
+    "question": "Kapan ValidasiTugas dipanggil?",
+    "options": [
+      "Setelah record terlanjur disimpan.",
+      "Hanya ketika aplikasi ditutup.",
+      "Sebelum record baru ditambahkan atau mengganti record lama.",
+      "Hanya ketika warna tombol berubah."
+    ],
+    "answer_index": 2,
+    "explanation": "Validasi harus mendahului perubahan agar data tidak valid tidak masuk ke penyimpanan."
+  },
+  {
+    "question": "Jika status “Selesai” tidak boleh berubah ke “Aktif” tanpa pembukaan ulang, aturan itu adalah…",
+    "options": [
+      "aturan dekorasi.",
+      "label UI.",
+      "nilai default.",
+      "invariant/transisi yang harus divalidasi."
+    ],
+    "answer_index": 3,
+    "explanation": "Aturan tersebut membatasi perubahan status agar riwayat kerja tetap masuk akal."
+  },
+  {
+    "question": "Cara terbaik menangani input yang tidak valid adalah…",
+    "options": [
+      "menyimpan lalu berharap data bisa diperbaiki.",
+      "menghapus semua tugas.",
+      "mengabaikan pesan kesalahan.",
+      "menolak penyimpanan dan menyebut field/aturan yang perlu diperbaiki."
+    ],
+    "answer_index": 3,
+    "explanation": "Pesan spesifik membantu pengguna memperbaiki input sebelum data disimpan."
+  }
+]
+```
 ---
 ## Topik 4 — Evolusi Data Lokal dan Migrasi Versi
 
@@ -241,6 +490,27 @@
 - B. Setelah data hasil migrasi disimpan dan diverifikasi berhasil. **Benar.**
 - Feedback benar: Tepat. Versi baru hanya boleh dicatat setelah hasilnya lolos pemeriksaan.
 - Feedback salah: Belum tepat. Jika versi dinaikkan terlalu awal, aplikasi bisa menganggap data sudah baru padahal migrasi belum selesai.
+
+**Payload runtime `formativeCheck`:**
+
+```json
+{
+  "question": "Kapan penanda schemaVersion boleh diperbarui?",
+  "options": [
+    {
+      "id": "A",
+      "label": "Sebelum proses migrasi dimulai."
+    },
+    {
+      "id": "B",
+      "label": "Setelah data hasil migrasi disimpan dan diverifikasi berhasil."
+    }
+  ],
+  "correctOption": "B",
+  "correctFeedback": "Tepat. Versi baru hanya boleh dicatat setelah hasilnya lolos pemeriksaan.",
+  "incorrectFeedback": "Belum tepat. Jika versi dinaikkan terlalu awal, aplikasi bisa menganggap data sudah baru padahal migrasi belum selesai."
+}
+```
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
 
 ### Formal Quiz — 5 soal
@@ -275,6 +545,68 @@
    D. Agar pengguna tidak dapat menyimpan karya.  
    **Kunci: C.** Pembahasan: Pengujian kondisi tepi membuktikan jalur gagal tidak menghilangkan data.
 
+
+**Payload runtime `quiz` (5 soal):**
+
+```json
+[
+  {
+    "question": "Apa tujuan schemaVersion?",
+    "options": [
+      "Mengubah warna aplikasi.",
+      "Menghitung jumlah Screen.",
+      "Menandai format data yang sedang digunakan aplikasi.",
+      "Menentukan ukuran APK."
+    ],
+    "answer_index": 2,
+    "explanation": "Penanda versi membantu aplikasi memilih proses baca atau migrasi yang sesuai."
+  },
+  {
+    "question": "Mengapa data lama perlu dipertahankan sampai verifikasi selesai?",
+    "options": [
+      "Agar dapat dipulihkan jika konversi gagal.",
+      "Agar aplikasi selalu memakai dua format.",
+      "Agar TinyDB tidak perlu dibaca.",
+      "Agar semua record menjadi kosong."
+    ],
+    "answer_index": 0,
+    "explanation": "Sumber lama menjadi cadangan selama hasil migrasi belum terbukti lengkap."
+  },
+  {
+    "question": "Jika 5 record lama hanya menghasilkan 4 record baru, tindakan aman adalah…",
+    "options": [
+      "menaikkan versi dan menghapus sumber.",
+      "menganggap migrasi berhasil.",
+      "mengulang tanpa memeriksa penyebab.",
+      "menahan perubahan versi dan menelusuri record yang gagal."
+    ],
+    "answer_index": 3,
+    "explanation": "Jumlah tidak cocok menandakan migrasi belum lengkap."
+  },
+  {
+    "question": "Field baru yang belum ada pada data versi 1 sebaiknya…",
+    "options": [
+      "dibiarkan tanpa aturan.",
+      "diberi nilai default yang ditentukan skema.",
+      "diisi dengan data pribadi pengguna lain.",
+      "membuat aplikasi berhenti selamanya."
+    ],
+    "answer_index": 1,
+    "explanation": "Nilai default yang jelas menjaga record lama memenuhi skema baru."
+  },
+  {
+    "question": "Mengapa migrasi perlu diuji pada versi baru dan data rusak?",
+    "options": [
+      "Untuk membuktikan hanya tampilan yang berubah.",
+      "Karena data rusak selalu aman diabaikan.",
+      "Untuk memastikan aplikasi tidak merusak data dan menangani format yang tidak dikenal.",
+      "Agar pengguna tidak dapat menyimpan karya."
+    ],
+    "answer_index": 2,
+    "explanation": "Pengujian kondisi tepi membuktikan jalur gagal tidak menghilangkan data."
+  }
+]
+```
 ---
 ## Kunci dan audit batch
 Kunci formal Quiz: **A=5, B=5, C=5, D=5** (20 soal). Setiap soal memiliki empat opsi, satu jawaban benar, dan pembahasan.
