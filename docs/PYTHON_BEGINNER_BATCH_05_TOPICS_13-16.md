@@ -64,7 +64,8 @@ Untuk mengelola daftar bekal:
 Periksa bahwa item yang ingin diubah atau dihapus memang ada.
 
 ### 6. Praktik 1 — Membaca isi list
-```buah = ["mangga", "pisang", "jeruk"]
+```python
+buah = ["mangga", "pisang", "jeruk"]
 print(buah[0])
 print(buah[1])
 print(len(buah))
@@ -78,7 +79,8 @@ pisang
 Ubah isi list dan prediksi hasilnya sebelum menjalankan kode.
 
 ### 7. Praktik 2 — Menambah dan mengubah item
-```tugas = ["membaca", "menggambar"]
+```python
+tugas = ["membaca", "menggambar"]
 tugas.append("bersepeda")
 tugas[1] = "mewarnai"
 print(tugas)
@@ -86,7 +88,8 @@ print(tugas)
 Output: `['membaca', 'mewarnai', 'bersepeda']`. Perhatikan bahwa indeks 1 menunjuk item kedua.
 
 ### 8. Praktik 3 — Menghapus dan menelusuri
-```warna = ["merah", "biru", "hijau"]
+```python
+warna = ["merah", "biru", "hijau"]
 warna.remove("biru")
 
 for pilihan in warna:
@@ -100,7 +103,8 @@ Warna: hijau
 for mengambil item list satu per satu. `remove()` akan menimbulkan `ValueError` jika nilai yang diminta tidak ada.
 
 ### 9. Rangkai Program Lengkap
-```bekal = ["air", "roti", "apel"]
+```python
+bekal = ["air", "roti", "apel"]
 
 print("Daftar bekal:")
 for barang in bekal:
