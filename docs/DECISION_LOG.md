@@ -1,3 +1,10 @@
+## Post-authoring Block Recipes contract pass (2026-12-26)
+
+- Rechecked all 16 recipes against current official MIT App Inventor component references. Corrected component instance names and explicit method/event usage for Clock.SystemTime, TinyDB GetValue/StoreValue/ClearTag, CloudDB CloudConnected/AppendValueToList/UpdateDone/CloudDBError, File ReadFrom/GotText/SaveFile/AfterFileSaved, BluetoothClient BytesAvailableToReceive/ReceiveText, and Screen PermissionDenied.
+- CloudDB sync now explicitly retains the local queue on errors and removes an entry only after the matching update completes. File recipes distinguish packaged assets (
+
+---
+
 ## MIT App Inventor Advance — editorial quality pass (2026-12-26)
 
 - Continued module-only work on `preview`: reviewed the 16-topic blueprint, four topic batches, Final Boss, static audit, and existing curriculum authoring rules. No application/runtime integration, database, enrollment, activation, publication, merge, or Production work was performed.
