@@ -820,3 +820,12 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - Batch 04–08: 77 blok Python masih perlu diuji runtime. Pemeriksaan sintaks keseluruhan sebelumnya lulus 128/128.
 - Python 3.12/3.14/PyPy tidak tersedia pada environment ini; tidak mengklaim uji lintas versi.
 - Intermediate tetap DRAFT sampai semua runtime gate selesai; lihat docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md.
+
+
+### Pembaruan runtime seluruh Python Intermediate — 2026-12-26
+
+- Seluruh 128 blok kode Python dari Batch 01–08 telah dieksekusi pada Python 3.13.5 tanpa exception. Snippet yang bergantung pada konteks node sebelumnya dijalankan sebagai rangkaian.
+- Pengujian file I/O memakai direktori sementara terisolasi. Skenario runtime terpilih pada seluruh 16 proyek utama juga telah diuji.
+- Batas bukti: belum dilakukan perbandingan otomatis karakter-per-karakter terhadap seluruh blok Output; jalur input-edge tambahan masih perlu direview.
+- Interpreter Python 3.12 tidak tersedia, sehingga kompatibilitas lintas versi belum terverifikasi langsung. Jangan menyebut modul FINAL sebelum gate ini dan review output ditutup.
+- Rincian per batch dan batas interpretasi: docs/PYTHON_INTERMEDIATE_STATIC_AUDIT.md.
