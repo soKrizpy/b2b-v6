@@ -502,7 +502,7 @@ print(ceil(2.1))
 - D: Nama file, lokasi file, dan folder tempat program dijalankan
 - A: Jumlah komentar dalam file
 - B: Nama variabel angka
-**Kunci: B. Python harus dapat menemukan file modul pada lokasi pencarian yang sesuai.
+**Kunci: D. Python harus dapat menemukan file modul pada lokasi pencarian yang sesuai.
 
 ---
 
