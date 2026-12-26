@@ -168,11 +168,9 @@
 
 **Pengujian:** (a) judul kosong ditolak; (b) ID yang sudah ada ditolak; (c) record valid tersimpan dan muncul satu kali.  
 **Bonus Mission:** Tambahkan prosedur PeriksaKonsistensiSemua yang memindai seluruh record dan menandai data yang tidak memenuhi skema.  
-**Cek Pemahaman (A/B):** Apa perbedaan validasi field dan invariant data?  
-- A. Keduanya hanya memeriksa warna tampilan.
-- B. Invariant hanya diperlukan saat aplikasi pertama dibuka.
-- C. Validasi field memeriksa satu nilai; invariant menjaga aturan yang harus benar pada keseluruhan data/alur. **Benar.**
-- D. Tidak ada perbedaan.
+**Cek Pemahaman (A/B):** Apa perbedaan validasi field dan invariant data?
+- A. Validasi field memeriksa satu nilai; invariant menjaga aturan yang harus benar pada keseluruhan data/alur. **Benar.**
+- B. Keduanya hanya memeriksa warna tampilan.
 - Feedback benar: Tepat. Field dapat terlihat benar sendiri, tetapi aturan lintas-record atau lintas-status tetap perlu dijaga.
 - Feedback salah: Belum tepat. Invariant adalah aturan konsistensi yang harus tetap benar setelah setiap perubahan.
 **Refleksi:** Tiga prompt refleksi standar setelah Cek Pemahaman.
