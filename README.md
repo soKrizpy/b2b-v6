@@ -645,3 +645,10 @@ Bits2Bytes is planned as a multi-program learning platform. The roadmap includes
 - [Python Beginner 16-Topic Blueprint](docs/PYTHON_BEGINNER_16_TOPIC_BLUEPRINT.md) menetapkan kompetensi, prasyarat, batas materi, 16 topik, dan standar praktik.
 - Baseline materi yang diusulkan: Python 3.12+ dan built-in/standard library saja untuk Beginner; tidak membutuhkan package eksternal.
 - Status: blueprint Beginner selesai; authoring materi lengkap belum dimulai. Tidak ada editor/runtime/integrasi atau perubahan database.
+
+
+### Python Beginner — authoring Batch 01
+
+- Materi lengkap Topik 01–02 telah ditulis: [Batch 01 — Topik 01–02](docs/PYTHON_BEGINNER_BATCH_01_TOPICS_01-02.md).
+- Setiap topik memiliki 12 learning nodes, Project Brief empat field, proyek utama, Bonus Mission, Cek Pemahaman A/B, Refleksi, dan lima Formal Quiz.
+- Status: 2/16 topik diauthor. Kode belum diuji dengan interpreter; audit teknis/runtime masih tertunda.
