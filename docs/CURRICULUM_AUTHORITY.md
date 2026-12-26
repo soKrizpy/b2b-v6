@@ -334,3 +334,10 @@ This roadmap records future intent only. It does not create module records, IDs,
 
 - Batch 03 Python Beginner Topik 05–08 tersedia di [PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md](PYTHON_BEGINNER_BATCH_03_TOPICS_05-08.md).
 - Progress authoring Beginner: 8/16 topik. Status materi masih draft sampai audit editorial/struktural/teknis dan eksekusi kode selesai.
+
+
+### Python Beginner — Batch 04 (Topik 09–12)
+
+- Materi tersedia di [PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md](PYTHON_BEGINNER_BATCH_04_TOPICS_09-12.md): perulangan while, for/range, pengendalian loop dengan break/continue, dan string.
+- Progress authoring Beginner: **12/16 topik**. Batch ini mengikuti 12-node Python, empat-field Project Brief, proyek utama, bonus opsional, Cek A/B, Refleksi, dan lima Formal Quiz per topik.
+- Status masih draft; kode belum dieksekusi dengan interpreter dan distribusi kunci 80 Formal Quiz belum diaudit lintas batch. Tidak ada runtime record atau perubahan integrasi.
