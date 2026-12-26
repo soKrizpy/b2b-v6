@@ -461,7 +461,9 @@ def muat_buku(lokasi):
 `Path` mewakili alamat file. `write_text()` dan `read_text()` memudahkan penulisan serta pembacaan teks UTF-8.
 
 ### 9. Rangkai Program Lengkap
-Simpan sebagai `perpustakaan.py`:
+Buat dua file di folder proyek yang sama.
+
+File `perpustakaan.py` berisi class dan aturan katalog:
 ```python
 import json
 from pathlib import Path
@@ -555,7 +557,7 @@ class Perpustakaan:
 
 
 def tampilkan_katalog(rak):
-    print("\n=== Katalog Perpustakaan ===")
+    print("\\n=== Katalog Perpustakaan ===")
     if not rak.buku:
         print("Belum ada buku.")
         return
@@ -563,11 +565,16 @@ def tampilkan_katalog(rak):
     for buku in rak.buku:
         status = "Tersedia" if buku.tersedia else "Sedang dipinjam"
         print(f"{buku.id_buku}. {buku.judul} — {status}")
+```
+
+File `main.py` mengatur menu dan interaksi:
+```python
+from perpustakaan import Buku, Perpustakaan, tampilkan_katalog
 
 
 def jalankan_menu(rak):
     while True:
-        print("\n1. Lihat katalog")
+        print("\\n1. Lihat katalog")
         print("2. Tambah buku")
         print("3. Pinjam buku")
         print("4. Kembalikan buku")
@@ -615,6 +622,8 @@ def main():
 if __name__ == "__main__":
     main()
 ```
+
+Jalankan `python main.py` dari folder proyek. File `katalog.json` akan dibuat di folder tersebut saat pengguna menyimpan katalog.
 Contoh sesi:
 ```text
 1. Lihat katalog
