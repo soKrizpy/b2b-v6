@@ -215,3 +215,17 @@ Batch 02 has been authored in `docs/PYTHON_INTERMEDIATE_BATCH_02_TOPICS_03-04.md
 - Runtime scope is limited to the two main projects and listed representative operations. This does not establish that every example, every learner exercise, or every possible input path has been executed.
 - Editorial review and broader static/runtime QA for the whole Intermediate module remain pending. Batch 02 remains draft, not final.
 - No application/runtime integration, database, IDs, activation, publication, student access, deployment, or merge was performed.
+
+
+## 15. Python Intermediate Batch 03 — Topik 05–06 (2026-12-26)
+
+Batch 03 ditambahkan pada `docs/PYTHON_INTERMEDIATE_BATCH_03_TOPICS_05-06.md`.
+
+- Topik 05: Dictionary — key/value, membaca dan memperbarui data, `get()`, `pop()`, `del`, `items()`, dan dictionary bersarang.
+- Topik 06: Struktur Data Bersarang — list of dictionaries, akses bertingkat, penelusuran record, pencarian, pembaruan, dan ringkasan nilai.
+- Pemeriksaan struktur: 2 topik; 24/24 learning nodes; 2 Project Brief; 2 proyek utama; 2 Bonus Mission; 2 Cek Pemahaman A/B; 2 Refleksi; 10 Formal Quiz.
+- Project Brief ditulis dengan empat field standar. Posisi kunci Formal Quiz: Topik 05 A-B-C-D-A dan Topik 06 B-C-D-A-B.
+- Kedua proyek utama dijalankan pada Python 3.13.5 dan menghasilkan output sesuai contoh yang ditulis.
+- Runtime yang dikonfirmasi terbatas pada dua proyek utama. Seluruh snippet praktik, semua variasi input, dan seluruh jalur batas belum diuji; jangan menyatakan runtime QA batch lengkap.
+- Batch 03 masih draft. Audit editorial, distraktor, teknis seluruh snippet, dan runtime yang lebih luas masih perlu dilakukan. Progress authoring Intermediate menjadi 6/16 topik.
+- Tidak ada perubahan aplikasi, editor/runtime, database, aktivasi/publikasi, enrollment/assignment, CI/CD, deployment, atau merge.
