@@ -1,6 +1,6 @@
 # Python Beginner — Materi Lengkap, Batch 01 (Topik 01–02)
 
-**Status:** Draft authoring; belum final audit.  
+**Status:** Authoring selesai; audit struktural lulus; audit runtime menyeluruh masih berlangsung.
 **Sasaran:** Kelas 4–6 SD. **Baseline:** Python 3.12+, standard library saja.  
 **Batas:** Materi untuk digunakan pada lingkungan Python terpisah. Tidak membuat atau mengintegrasikan editor/runtime Bits2Bytes.
 
