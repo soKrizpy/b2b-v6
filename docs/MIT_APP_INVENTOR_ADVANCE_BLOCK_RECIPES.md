@@ -15,25 +15,25 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 ## 2. State machine — Alur Peminjaman Alat
 **Komponen:** Label_Status, Button_Pinjam, Button_Kembalikan, Button_Selesaikan, Label_Pesan, TinyDB1, Notifier1.
 
-- Inisialisasi global status dari TinyDB atau nilai awal “Tersedia”; panggil `PerbaruiTampilan`.
+- Screen1.Initialize: set global status ke TinyDB1.GetValue("statusAlat", "Tersedia"); panggil `PerbaruiTampilan`.
 - Buat prosedur `ProsesAksi(aksi)`. Susun if/else:
   - jika status = “Tersedia” dan aksi = “Pinjam” → status baru “Dipinjam”;
   - jika status = “Dipinjam” dan aksi = “Kembalikan” → status baru “MenungguPemeriksaan”;
   - jika status = “MenungguPemeriksaan” dan aksi = “Selesaikan” → status baru “Tersedia”;
-  - selain itu → tampilkan alasan dan jangan ubah status.
-- Jika transisi sah: StoreValue status → panggil PerbaruiTampilan → tampilkan pesan berhasil.
+  - selain itu → panggil Notifier1.ShowAlert dengan alasan dan jangan ubah status.
+- Jika transisi sah: TinyDB1.StoreValue("statusAlat", statusBaru) → panggil PerbaruiTampilan → tampilkan pesan berhasil.
 - Setiap Button.Click hanya memanggil ProsesAksi dengan teks aksi yang sesuai. Tidak ada event tombol yang mengubah global status secara langsung.
 - PerbaruiTampilan: set Label_Status → atur Button.Enabled sesuai status. Status “Tersedia” hanya mengaktifkan Pinjam; “Dipinjam” hanya Kembalikan; “MenungguPemeriksaan” hanya Selesaikan.
 
 ## 3. Model data — Pengelola Proyek Tim
 **Komponen:** TextBox_Judul, TextBox_PIC, Spinner_Prioritas, DatePicker_Tenggat, ListView_Tugas, TinyDB1, Clock1, Notifier1.
 
-- Screen.Initialize: baca list tugas dari TinyDB atau create empty list; panggil RenderTugas.
+- Screen1.Initialize: baca list tugas dari TinyDB1.GetValue("tugas", create empty list); panggil RenderTugas.
 - Button_Simpan.Click: bentuk Dictionary dengan key id, judul, penanggungJawab, prioritas, tenggat, status.
 - ID latihan: gabungkan teks “T-” dengan Clock1.SystemTime(); sebelum simpan, periksa seluruh list apakah ID sudah ada.
 - Prosedur `ValidasiTugas(record)`: periksa judul tidak kosong, PIC tidak kosong, prioritas termasuk pilihan Spinner, tenggat sudah dipilih, dan ID belum ada. Simpan hasil validasi pada global boolean serta alasan yang spesifik.
 - Jika valid: add item record ke list → TinyDB1.StoreValue("tugas", list) → RenderTugas. Jika tidak: Notifier1.ShowAlert dengan alasan; jangan simpan.
-- Perubahan status tugas juga harus lewat prosedur yang memeriksa invariant sebelum StoreValue.
+- Perubahan status tugas juga harus lewat prosedur yang memeriksa invariant sebelum TinyDB1.StoreValue("tugas", list).
 
 ## 4. Migrasi lokal — Portofolio Offline
 **Komponen:** TinyDB1, ListView_Karya, Label_Versi.
@@ -41,9 +41,9 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Screen.Initialize: set global versi ke TinyDB1.GetValue("schemaVersion", 1).
 - Jika versi = 1: baca tag `portofolioV1`; buat global hasilV2 sebagai empty list; for each record lama → buat Dictionary baru (judul, catatan, kategori default “Belum dikategorikan”, tanggal default empty text) → add ke hasilV2.
 - Verifikasi: jumlah record lama = jumlah record baru dan semua record baru memiliki field wajib. Jika gagal, tampilkan pesan dan jangan mengubah tag sumber/versi.
-- Jika lolos: TinyDB1.StoreValue("portofolioV2", hasilV2) → baca ulang tag baru → verifikasi jumlah dan field → baru StoreValue("schemaVersion", 2).
+- Jika lolos: TinyDB1.StoreValue("portofolioV2", hasilV2) → baca ulang tag baru → verifikasi jumlah dan field → baru TinyDB1.StoreValue("schemaVersion", 2).
 - Jika versi = 2, muat data V2. Jika versi lebih tinggi/tidak dikenal, hentikan migrasi dan tampilkan pesan aman.
-- Jangan memakai TinyDB.ClearAll; tag V1 dipertahankan sampai pemulihan tidak lagi diperlukan.
+- Jangan memakai TinyDB1.ClearAll; tag V1 dipertahankan sampai pemulihan tidak lagi diperlukan.
 
 ## 5. Asinkron — Dashboard Multi-Sumber
 **Komponen:** WebRingkas, WebDetail, Button_Muat, Label_StatusRingkas, Label_StatusDetail.
@@ -67,7 +67,7 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 ## 7. Sinkronisasi — Catatan Tim Simulasi
 **Komponen:** TinyDB1, CloudDB1, Button_SimpanLokal, Button_Sinkronkan, ListView_Konflik.
 
-- Saat menyimpan lokal: bentuk Dictionary changeId, recordId, revision, deviceAlias, textValue, createdAtDemo → tambahkan ke antrean TinyDB.
+- Saat menyimpan lokal: bentuk Dictionary changeId, recordId, revision, deviceAlias, textValue, createdAtDemo → tambahkan ke antrean lalu simpan dengan TinyDB1.StoreValue("syncQueue", queue).
 - Button_Sinkronkan.Click: periksa CloudDB1.CloudConnected(). Jika false, pertahankan antrean dan tampilkan status offline.
 - Jika online: kirim satu entri antrean melalui `CloudDB1.AppendValueToList("advance_training_log", entry)`. Tangani CloudDB1.UpdateDone(tag, operation); hanya tandai terkirim setelah operasi berhasil. Pada CloudDB1.CloudDBError(message), pertahankan antrean dan tampilkan opsi coba lagi.
 - Minta log bersama menggunakan CloudDB1.GetValue("advance_training_log", create empty list); tangani GotValue(tag,value).
@@ -80,9 +80,9 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Button_Impor.Click → File1.ReadFrom("//portofolio.json").
 - File1.GotText(text) → Web1.JsonTextDecodeWithDictionaries(text) → periksa hasil berupa List.
 - For each Dictionary: ambil id, judul, kategori, tahun; periksa field wajib, tipe nilai, dan ID unik. Record tidak valid dihitung dan dilewati dengan alasan; record valid ditambahkan ke list baru.
-- Setelah loop selesai, simpan list valid ke TinyDB dan panggil RenderPortofolio.
-- Button_Ekspor.Click: baca list dari TinyDB → Web1.JsonTextEncode(list) → File1.SaveFile(text,"portofolio-backup.json"). File1.AfterFileSaved(fileName) menampilkan status selesai.
-- Untuk ekspor CSV bonus: susun header dan rows sebagai list-of-lists → gunakan `list to csv table` → File.SaveFile.
+- Setelah loop selesai, simpan list valid dengan TinyDB1.StoreValue("portofolio", validList) dan panggil RenderPortofolio.
+- Button_Ekspor.Click: baca list dari TinyDB1.GetValue("portofolio", create empty list) → Web1.JsonTextEncode(list) → File1.SaveFile(text,"portofolio-backup.json"). File1.AfterFileSaved(fileName) menampilkan status selesai.
+- Untuk ekspor CSV bonus: susun header dan rows sebagai list-of-lists → gunakan `list to csv table` → File1.SaveFile.
 - Jangan menganggap FilePicker.Selection sebagai path biasa; content URI memiliki aturan akses tersendiri.
 
 ## 9. Media — Jurnal Dokumentasi Kegiatan
@@ -91,8 +91,8 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Button_Ambil.Click → Camera1.TakePicture.
 - Camera1.AfterPicture(image) → set Image_Foto.Picture ke image; set global imageReference ke image.
 - ImagePicker1.AfterPicking → jika Selection tidak kosong, set Image_Foto.Picture dan global imageReference ke ImagePicker1.Selection.
-- Button_Simpan.Click: validasi judul/catatan; simpan metadata dan sumber media (camera/gallery) ke TinyDB. Jangan menulis ulang path/URI menjadi alamat buatan.
-- Saat membuka jurnal lama, coba tampilkan referensi; jika tidak tersedia, tampilkan status “Pilih ulang foto”. Metadata teks tetap bisa dibaca.
+- Button_Simpan.Click: validasi judul/catatan; simpan metadata dan sumber media (camera/gallery) dengan TinyDB1.StoreValue. Jangan menulis ulang path/URI menjadi alamat buatan.
+- Saat membuka jurnal lama, baca metadata dari TinyDB1.GetValue lalu coba tampilkan referensi; jika tidak tersedia, tampilkan status “Pilih ulang foto”. Metadata teks tetap bisa dibaca.
 - Jangan simpan lokasi foto atau metadata sensitif.
 
 ## 10. Sensor — Kompas Gerak Eksperimen
@@ -147,9 +147,9 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Set status dengan teks/label, bukan warna saja. Uji teks panjang, ukuran font, dan layar kecil.
 
 ## 15. Pengujian dan rilis — Paket Uji
-**Komponen:** halaman diagnostik, TinyDB tag khusus data uji, dokumen test matrix.
+**Komponen:** halaman diagnostik, TinyDB1 dengan tag khusus data uji, Notifier1, dokumen test matrix.
 
-- Buat prosedur ResetDataUji yang memanggil TinyDB1.ClearTag hanya untuk tag latihan yang sudah ditentukan; minta konfirmasi sebelum reset.
+- Buat prosedur ResetDataUji yang memanggil TinyDB1.ClearTag hanya untuk tag latihan yang sudah ditentukan; minta konfirmasi melalui Notifier1 sebelum reset.
 - Halaman diagnostik menampilkan versi aplikasi/identitas build yang ditetapkan pada Project Properties, status komponen, dan hasil test terakhir.
 - Setiap test case memiliki ID, prasyarat, langkah, hasil harapan, hasil aktual, status, perangkat, dan versi Android.
 - Uji Companion dan APK secara terpisah; catat defect dengan langkah reproduksi dan hasil harapan/aktual.
