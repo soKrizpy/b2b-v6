@@ -71,7 +71,9 @@ Dokumen ini melengkapi node **Lihat Contoh Blocks** dan **Rangkai Blocks Lengkap
 - Button_Sinkronkan.Click: baca queue dari TinyDB1.GetValue("syncQueue", create empty list) → periksa CloudDB1.CloudConnected(). Jika false, pertahankan antrean dan tampilkan status offline.
 - Jika online: kirim satu entri antrean melalui `CloudDB1.AppendValueToList("advance_training_log", entry)`. Tangani CloudDB1.UpdateDone(tag, operation); jika tag/operasi cocok dan berhasil, hapus entri terkait dari queue lalu simpan sisa queue dengan TinyDB1.StoreValue("syncQueue", remainingQueue). Pada CloudDB1.CloudDBError(message), pertahankan antrean dan tampilkan opsi coba lagi.
 - Minta log bersama menggunakan CloudDB1.GetValue("advance_training_log", create empty list); tangani GotValue(tag,value).
-- Kelompokkan log berdasarkan recordId. Jika ada dua perubahan berbeda pada revisi yang sama, tampilkan keduanya sebagai konflik; jangan memilih pemenang diam-diam. Pengguna memilih versi atau membuat revisi baru.
+- Buat daftar changeId yang sudah diproses; saat membaca log, abaikan entri dengan changeId yang sudah pernah tampil. Deduplikasi ini penting karena aplikasi dapat mengirim ulang entri ketika hasil UpdateDone belum diterima sebelum aplikasi tertutup.
+- Kelompokkan log unik berdasarkan recordId. Jika ada dua perubahan berbeda pada revisi yang sama, tampilkan keduanya sebagai konflik; jangan memilih pemenang diam-diam. Pengguna memilih versi atau membuat revisi baru.
+- Setelah UpdateDone diterima, simpan antrean lokal yang tersisa. Jika aplikasi tertutup sebelum konfirmasi, entri boleh dikirim ulang; changeId membuat pembaca log dapat mengenali duplikat.
 - CloudDB1.DataChanged(tag,value) memicu refresh log. Gunakan namespace latihan, alias perangkat fiktif, dan data tanpa informasi pribadi.
 
 ## 8. JSON berkas — Pengelola Portofolio
