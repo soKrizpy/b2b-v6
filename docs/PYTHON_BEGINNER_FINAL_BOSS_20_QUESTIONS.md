@@ -372,4 +372,4 @@ Kamu ingin membuat menu teks yang dapat dipakai berulang kali. Pengguna bisa mel
 - Soal 12–16: string, list, fungsi, parameter, dan `return`.
 - Soal 17–20: debugging, pengujian batas, penelusuran list, dan integrasi capstone.
 
-**Catatan QA:** Distribusi kunci dan struktur soal telah disusun seimbang secara editorial. Audit akhir harus memeriksa ulang satu jawaban benar per soal, kesesuaian seluruh konsep dengan 16 topik Beginner, kejelasan distraktor, serta panjang opsi. Dokumen ini belum merupakan bukti eksekusi runtime; soal yang memuat kode harus divalidasi secara statis dan, bila relevan, diuji dengan Python 3.12+.
+**Catatan QA:** Distribusi kunci A/B/C/D telah diverifikasi 5/5/5/5. Seluruh 15 listing kode yang ada dalam dokumen ini telah diperiksa pada Python 3.13.5: 14 listing deterministik berjalan dan contoh debugging pada Soal 17 menghasilkan `NameError` yang memang diharapkan. Review editorial akhir tetap memeriksa satu jawaban benar per soal, kesesuaian konsep dengan 16 topik Beginner, kejelasan distraktor, dan panjang opsi.
