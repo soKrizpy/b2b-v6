@@ -77,6 +77,8 @@ File: `PYTHON_INTERMEDIATE_FINAL_BOSS_20_QUESTIONS.md`
 
 ## 6. Status runtime dan teknis
 
+**Tambahan verifikasi langsung pada Python 3.13.5 selama audit ini:** delapan program proyek utama Batch 01–04 dijalankan. Seluruhnya selesai dengan exit code 0 dan output utama sesuai contoh materi. Untuk proyek modular Topik 08, `main.py` dan file helper dijalankan terpisah; helper juga diimpor dan dipastikan tidak menjalankan blok demo saat hanya diimpor.
+
 Runtime yang telah tercatat pada materi batch menggunakan Python 3.13.5 dan mencakup skenario proyek utama terpilih:
 
 - Batch 02: proyek tuple dan set; skenario utama dan operasi perwakilan.
@@ -91,7 +93,7 @@ Batas pengujian:
 - Tidak semua snippet praktik dan Bonus Mission dijalankan.
 - Tidak semua jalur input atau semua variasi file rusak diuji.
 - Belum ada verifikasi kompatibilitas runtime pada setiap versi Python yang didukung.
-- Batch 01 masih membutuhkan catatan pengujian runtime yang dapat diverifikasi.
+- Batch 01: kedua proyek utama dijalankan pada audit ini; proyek interaktif diuji dengan satu sesi input contoh.
 
 ## 7. Pekerjaan yang masih wajib sebelum status FINAL
 
