@@ -80,10 +80,10 @@ jobs:
               result.backup.version !== 1 || result.backup.algorithm !== "AES-256-GCM") {
             throw new Error("Preview did not return a verified encrypted MPIN backup.");
           }
-          await writeFile("mpin-production-key-backup.json", JSON.stringify(result.backup, null, 2) + "\\n", {
+          await writeFile("mpin-production-key-backup.json", JSON.stringify(result.backup, null, 2) + "\n", {
             encoding: "utf8", mode: 0o600, flag: "wx",
           });
-          process.stdout.write("Verified encrypted backup received; plaintext keyring was not returned.\\n");
+          process.stdout.write("Verified encrypted backup received; plaintext keyring was not returned.\n");
           NODE
 
       - name: Verify backup authentication and tamper rejection
@@ -101,7 +101,7 @@ jobs:
           let rejected = false;
           try { restoreEncryptedBackup({ backup: tampered, recoveryKeyBase64 }); } catch { rejected = true; }
           if (!rejected) throw new Error("Tampered backup was not rejected.");
-          process.stdout.write("Client-side restore authentication and tamper rejection passed.\\n");
+          process.stdout.write("Client-side restore authentication and tamper rejection passed.\n");
           NODE
 
       - name: Upload encrypted backup artifact
