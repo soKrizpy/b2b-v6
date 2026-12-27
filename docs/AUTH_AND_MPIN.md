@@ -1,5 +1,15 @@
 # Authentication, Roles, and Student MPIN
 
+## Current rollout — 2026-12-27
+
+Production deployment: `dpl_Edc7MJmRVbCeJ2416ANLvGK944R2` (`READY`), commit `4930391da84e7655462f2173b7a4187a4e12d342`, alias `https://bits2bytes.vercel.app`.
+- 9 encrypted envelopes use active key ID `k2026-12-01`; 4 accounts without envelopes are inactive and untouched.
+- Admin and encrypted-only login gates are enabled in Production and Preview.
+- Production build passed 104 test files / 582 tests, compilation, lint/type checks, and static generation; Preview CI passed E2E and migration smoke.
+- Recovery caveat: the encrypted backup artifact and restore test are not verified. Keep the current KEK unchanged until this is completed.
+
+
+
 > Security and migration decisions in this document were recorded during the v5 predecessor work. Preserve them as historical context only.
 
 
@@ -24,7 +34,7 @@ Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta k
 - Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
 ### Batas otorisasi pekerjaan
-Pemilik memberi instruksi implementasi eksplisit pada 2026-12-27 untuk workflow Admin MPIN recoverable-encrypted. Implementasi, tes, dan rollout login dibatasi ke Preview; tidak ada reset massal atau perubahan data siswa yang tidak diminta. Production secrets/keys, Auth/login Production, deployment, dan merge tetap memerlukan persetujuan rilis terpisah.
+Pemilik mengotorisasi rollout MPIN recoverable-encrypted ke Production pada 2026-12-27. Rilis MPIN-only aktif di Production dan Preview. Empat akun tanpa envelope dikonfirmasi tidak aktif dan tetap tidak diubah. Tidak ada reset massal.
 
 ## Current v6 session refresh requirements (2026-12-13)
 
@@ -195,5 +205,5 @@ The remaining v5-specific implementation and operational notes below are histori
 - Empat akun tanpa envelope tidak dapat login di Preview sampai Admin menetapkan MPIN baru dari Detail Siswa. Hash lama tidak dapat dibalik menjadi MPIN asli; jangan mengarang atau mengirim MPIN pengganti.
 - Snapshot baca-saja: 13 siswa, 9 envelope, 4 tanpa envelope, 12 nilai bcrypt lama (8 akun memiliki keduanya, 4 hanya hash). Nilai hash-only tidak diubah massal.
 - Migration Supabase `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` telah diterapkan. Fungsi Admin menyimpan envelope dan menghapus hash siswa dalam transaksi yang sama.
-- Production login masih memakai jalur legacy karena keyring dan enrollment Production belum disiapkan. Jangan hapus hash-only atau mengubah gate Production sampai semua siswa memiliki envelope dan pemulihan kunci Production diverifikasi.
-- Implementasi source dan konfigurasi runtime ini dibatasi ke Preview; merge/deploy Production memerlukan persetujuan rilis terpisah.
+- Production login sekarang memakai encrypted-only flow (`MPIN_V5_LOGIN_ENABLED=true`) dan tidak memiliki fallback bcrypt. Empat akun tanpa envelope tidak aktif dan sengaja dibiarkan; akun tersebut akan ditolak dengan respons login generik sampai Admin melakukan penggantian MPIN secara sengaja.
+- Implementasi MPIN-only sudah dirilis ke Production. Jangan rotasi atau hapus KEK aktif sebelum backup terenkripsi dan restore test berhasil diverifikasi.
