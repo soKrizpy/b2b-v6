@@ -932,11 +932,11 @@ Persetujuan pemilik pada 2026-12-27 saat ini mencakup penetapan keputusan dan pe
 
 - Detail Siswa menyatukan edit nomor WhatsApp dan lihat/ganti MPIN; tidak ada lagi halaman Kelola MPIN terpisah pada alur rutin Admin.
 - MPIN disimpan sebagai AES-256-GCM envelope encryption dengan DEK per siswa dan KEK server-side. Tidak ada plaintext MPIN di database atau log.
-- Saat Admin menyimpan MPIN baru, backend menghapus bcrypt lama dalam transaksi yang sama setelah envelope terenkripsi berhasil disimpan. Akun tanpa envelope masih menggunakan verifier legacy sementara, sampai Admin menetapkan MPIN baru.
-- Login memakai envelope untuk akun terenkripsi; fallback legacy hanya untuk akun yang belum memiliki envelope. Jika envelope tersedia, hash tidak pernah digunakan sebagai fallback.
-- Snapshot baca-saja 2026-12-27: 13 akun siswa, 9 envelope terenkripsi, 4 akun belum memiliki envelope, 12 nilai bcrypt lama masih ada. Hash lama tidak dapat dibalik; akun tanpa envelope perlu MPIN baru dari Admin. Tidak ada reset massal.
+- Login Preview sekarang **fail-closed**: akun tanpa encrypted envelope tidak lagi menggunakan verifier bcrypt. Admin harus menetapkan MPIN baru pada Detail Siswa terlebih dahulu. Production masih memakai jalur login lama sampai seluruh akun dan keyring Production siap untuk migrasi terpisah.
+- Snapshot baca-saja 2026-12-27: 13 siswa, 9 envelope terenkripsi, 4 akun tanpa envelope, 12 nilai bcrypt lama. Hash-only tidak dapat dipulihkan; empat akun tersebut memerlukan MPIN baru dari Admin. Tidak ada reset massal.
+- Legacy hash tidak lagi dipakai oleh login Preview. Nilai lama hanya dipertahankan sementara untuk kompatibilitas Production dan akun yang belum dienkripsi; nilai per siswa dihapus atomik saat Admin menyimpan envelope baru.
 - Implementasi dan rollout login saat ini hanya Preview. Production secrets/keys, login, data siswa, deployment, dan merge ke main tidak diubah tanpa persetujuan rilis terpisah.
 
 Lihat [AUTH_AND_MPIN](docs/AUTH_AND_MPIN.md), [Admin MPIN API](docs/ADMIN_MPIN_API.md), [MPIN Login Flow](docs/MPIN_LOGIN_FLOW.md), dan [MPIN Key Management](docs/MPIN_KEY_MANAGEMENT.md).
 
-- Supabase migration `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` is applied. It changes the Admin update RPC only; no existing student rows or MPINs were modified. Production app login/Admin gates remain unchanged.
+- Supabase migration `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` is applied. It clears a student's legacy bcrypt value only in the same transaction that stores that student's encrypted MPIN. Existing hash-only accounts remain untouched until Admin assigns a new MPIN. Production login/Admin gates remain unchanged.

@@ -110,29 +110,14 @@ async function v5Login(phone: string, suppliedMpin: string) {
   );
 
   if (candidates.length === 0) {
-    // Keep legacy bcrypt verification only for students who have not yet
-    // received a recoverable encrypted credential. Never fall back when the
-    // phone is unknown, locked, or any sibling already has an envelope.
-    const hasUnenrolledStudent = reservations.some((candidate) =>
-      typeof candidate.student_id === "string" &&
-      candidate.envelope == null &&
-      candidate.allowed === false
-    );
-    if (hasUnenrolledStudent) {
-      const legacyResponse = await legacyLogin(phone, suppliedMpin);
-      const { error: finishError } = await admin.rpc("finish_student_mpin_login_v5", {
-        p_phone: phone,
-        p_success: legacyResponse.status === 200,
-      });
-      return finishError
-        ? json(503, { error: SERVICE_ERROR })
-        : legacyResponse;
-    }
+    // The encrypted-login rollout is fail-closed: accounts without an
+    // encrypted credential must receive a new MPIN from Admin first.
     if (reservations.length > 0) {
-      await admin.rpc("finish_student_mpin_login_v5", {
+      const { error: finishError } = await admin.rpc("finish_student_mpin_login_v5", {
         p_phone: phone,
         p_success: false,
       });
+      if (finishError) return json(503, { error: SERVICE_ERROR });
     }
     return json(401, { error: GENERIC_LOGIN_ERROR });
   }
@@ -258,8 +243,9 @@ export async function POST(request: Request) {
   }
 
   try {
-    // When enabled, encrypted envelopes are authoritative for enrolled
-    // students; legacy verification is used only for records without one.
+    // Preview's encrypted-login gate requires an envelope and fails closed
+    // for unenrolled records. The disabled gate is a Production-only
+    // compatibility path until Production is explicitly migrated.
     if (process.env.MPIN_V5_LOGIN_ENABLED !== "true") {
       return await legacyLogin(phone, mpin);
     }

@@ -60,4 +60,4 @@ Private tables have RLS enabled and no direct grants to API roles. Public-schema
 
 Audit events contain only event type, actor/student UUIDs, timestamp, outcome, safe reason code, and optional request ID. Never store plaintext MPIN, envelope, ciphertext, DEK, KEK, Auth tokens, or raw request bodies.
 
-Do not read or write legacy `public.students.mpin`. No remote migration has been run.
+Preview Admin update stores the encrypted envelope and clears that student's legacy `public.students.mpin` value atomically. Existing hash-only records are not changed until Admin assigns a new MPIN. No plaintext is stored.

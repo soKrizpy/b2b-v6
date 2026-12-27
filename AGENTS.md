@@ -24,11 +24,11 @@ Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta k
 - Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
 ### Batas otorisasi pekerjaan
-Pemilik kemudian secara eksplisit memerintahkan implementasi pada 2026-12-27. Cakupan aktif: alur Admin detail siswa (edit WhatsApp, lihat/ganti MPIN), penyimpanan MPIN recoverable-encrypted, login terenkripsi dengan fallback terbatas untuk akun yang belum dienkripsi, penghapusan bcrypt lama setelah akun berhasil dienkripsi, serta tes dan dokumentasi terkait. Pekerjaan aplikasi dan konfigurasi hanya pada Preview. Jangan melakukan reset massal, mengubah MPIN siswa tanpa tindakan Admin yang disengaja, mengubah Production secrets/keys, atau merge/deploy Production tanpa persetujuan terpisah.
+Pemilik kemudian secara eksplisit memerintahkan implementasi pada 2026-12-27. Cakupan aktif: alur Admin detail siswa (edit WhatsApp, lihat/ganti MPIN), penyimpanan MPIN recoverable-encrypted, login Preview yang hanya menerima encrypted envelope (tanpa fallback bcrypt), penghapusan bcrypt lama setelah akun berhasil dienkripsi, serta tes dan dokumentasi terkait. Pekerjaan aplikasi dan konfigurasi hanya pada Preview. Jangan melakukan reset massal, mengubah MPIN siswa tanpa tindakan Admin yang disengaja, mengubah Production secrets/keys, atau merge/deploy Production tanpa persetujuan terpisah.
 
 ## MPIN authorization boundary
 
-The owner's follow-up instruction on 2026-12-27 explicitly authorizes implementation of the scoped recoverable-encryption Admin MPIN workflow. Keep work on `preview`; preserve legacy login only for students without encrypted credentials, and clear a student's legacy bcrypt value only in the same transaction that stores their encrypted replacement. Do not bulk-reset student credentials or change Production secrets, keys, or deployments without separate approval. Follow `docs/AUTH_AND_MPIN.md`.
+The owner's follow-up instruction on 2026-12-27 explicitly authorizes implementation of the scoped recoverable-encryption Admin MPIN workflow. Keep work on `preview`; Preview encrypted login fails closed for students without encrypted credentials; Production legacy login remains unchanged until a separate rollout, and clear a student's legacy bcrypt value only in the same transaction that stores their encrypted replacement. Do not bulk-reset student credentials or change Production secrets, keys, or deployments without separate approval. Follow `docs/AUTH_AND_MPIN.md`.
 
 
 ## Mandatory AI agent responsibility boundaries

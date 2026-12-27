@@ -25,7 +25,7 @@ Pemilik memberi instruksi implementasi eksplisit pada 2026-12-27 untuk workflow 
 
 ## Historical v5 route contract
 
-The active Preview login route uses encrypted envelopes as the source of truth for enrolled students. It falls back to the legacy bcrypt verifier only when the matching student record exists but has no encrypted envelope. Unknown numbers, locked accounts, and accounts with an envelope never fall back to bcrypt.
+The active Preview login route requires an encrypted envelope and never falls back to the legacy bcrypt verifier. A student without an envelope receives the same generic login error until Admin assigns a new MPIN in Detail Siswa. The disabled gate is retained only for the current Production compatibility route; Production migration is separate and must not be inferred from Preview status.
 
 ## Status
 The Next.js Route Handler and the source-only migration are committed on `preview`. They are not operational until the migration is validated and separately approved/applied. No remote Supabase object or data has been changed.
@@ -57,8 +57,8 @@ The Next.js Route Handler and the source-only migration are committed on `previe
 ## Security boundaries
 - Public-schema PostgREST wrappers are callable only by service_role. Their SECURITY DEFINER implementations and credential storage remain in private.
 The legacy `verify_student_mpin` path is retained only as a compatibility fallback for a matched student with no encrypted envelope. Never use it if an envelope exists.
-- No legacy bcrypt fallback, no password change, no Auth user mutation, no plaintext logging, no ciphertext/key/token logging.
-- Existing legacy login and Edge Function remain untouched.
+- Preview with `MPIN_V5_LOGIN_ENABLED=true` never invokes the legacy bcrypt verifier; missing encrypted credentials fail closed with a generic login error.
+- The legacy Edge Function and disabled-gate route remain only for Production compatibility until a separately approved Production rollout. Do not clear remaining hash-only records or switch Production login before every account has an encrypted envelope and Production key recovery is verified.
 
 
 ## Latest rollout status — 2026-12-02
@@ -73,8 +73,8 @@ The legacy `verify_student_mpin` path is retained only as a compatibility fallba
 ## Rollout status — 2026-12-27
 
 - Preview login gate `MPIN_V5_LOGIN_ENABLED=true` is enabled for the controlled rollout; the Preview Admin reveal/update gate and server-side KEK keyring are also enabled. Production remains on its existing legacy login path.
-- A matching student with an encrypted envelope is verified only by decrypting that envelope server-side. A matching student without an envelope may use the legacy verifier until Admin sets a new MPIN.
+- A matching student with an encrypted envelope is verified only by decrypting that envelope server-side. A matching student without an envelope fails closed; there is no bcrypt fallback in Preview. Admin must assign a new MPIN from Detail Siswa.
 - Admin update stores the new encrypted envelope and clears that student's legacy bcrypt value in the same database transaction. This makes the encrypted value authoritative for future login.
-- Current read-only snapshot: 13 students; 9 encrypted envelopes; 4 without an envelope; 12 legacy bcrypt values. Do not bulk-reset. Admin must set a new MPIN for each student whose old value cannot be recovered.
+- Current read-only snapshot: 13 students; 9 encrypted envelopes; 4 without an envelope; 12 legacy bcrypt values. Do not bulk-reset. The four hash-only accounts cannot log in through Preview until Admin sets a new MPIN. Production remains on its separate legacy route.
 
 - Exact-commit CI run `52059755527` passed TypeScript/unit validation, migration smoke, and Playwright E2E. The E2E job was rerun after the Preview login gate was enabled.

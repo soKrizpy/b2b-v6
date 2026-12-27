@@ -271,22 +271,21 @@ describe("POST /api/student/login", () => {
     expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
   });
 
-  it("uses legacy verification only when the matched student has no encrypted credential", async () => {
+  it("fails closed for a student without an encrypted credential and never invokes the hash verifier", async () => {
     vi.stubEnv("MPIN_V5_LOGIN_ENABLED", "true");
-    const v5 = setupV5({
+    const fakes = setupV5({
       reservation: [{ student_id: STUDENT_ID, envelope: null, allowed: false }],
     });
-    const legacy = setupLegacy();
 
     const response = await POST(makeRequest());
-    expect(response.status).toBe(200);
-    expect(await response.json()).toEqual({ success: true, user: { id: STUDENT_ID } });
-    expect(legacy.invoke).toHaveBeenCalledWith("student-mpin-login", {
-      body: { phone: "081234567890", mpin: "123456" },
+    expect(response.status).toBe(401);
+    expect(await response.json()).toEqual({
+      error: "Nomor WhatsApp atau MPIN tidak sesuai, atau login sedang dibatasi.",
     });
-    expect(v5.rpc).toHaveBeenLastCalledWith("finish_student_mpin_login_v5", {
-      p_phone: "081234567890", p_success: true,
+    expect(fakes.rpc).toHaveBeenLastCalledWith("finish_student_mpin_login_v5", {
+      p_phone: "081234567890", p_success: false,
     });
+    expect(mocks.createSupabaseServerClient).not.toHaveBeenCalled();
   });
 
   it("rejects an unenrolled or locked account without disclosing which condition applied", async () => {
