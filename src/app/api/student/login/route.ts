@@ -243,9 +243,9 @@ export async function POST(request: Request) {
   }
 
   try {
-    // Preview's encrypted-login gate requires an envelope and fails closed
-    // for unenrolled records. The disabled gate is a Production-only
-    // compatibility path until Production is explicitly migrated.
+    // Keep this gate enabled in Preview: encrypted login requires an envelope
+    // and fails closed for unenrolled records. A disabled gate is reserved for
+    // the existing Production compatibility route until its separate migration.
     if (process.env.MPIN_V5_LOGIN_ENABLED !== "true") {
       return await legacyLogin(phone, mpin);
     }
