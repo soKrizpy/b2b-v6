@@ -121,12 +121,17 @@ Serahkan versi sequential, thread pool, dan asyncio. Jelaskan perbedaan I/O-boun
 Tambahkan batas waktu dengan `asyncio.wait_for()` untuk satu coroutine simulasi. Tangani `TimeoutError` dan jelaskan bahwa timeout tidak selalu menghentikan operasi eksternal yang sudah berjalan di luar kendali coroutine.
 
 ## Cek Pemahaman
-Pendekatan mana yang sering cocok untuk mengatur banyak operasi I/O asynchronous?
 
-A. Menjalankan semua fungsi dengan print saja.  
-B. Asyncio dengan coroutine dan await.
+**## Cek Pemahaman**
 
-**Kunci: B.** Asyncio mengatur tugas I/O kooperatif melalui event loop, jika operasi yang dipakai mendukung async.
+- **A:** Asyncio dengan coroutine dan await.
+- **B:** Menjalankan semua fungsi dengan print saja.
+
+**Kunci: A.** Asyncio mengatur tugas I/O kooperatif melalui event loop, jika operasi yang dipakai mendukung async.
+
+**Feedback benar:** Tepat! Asyncio mengatur tugas I/O kooperatif melalui event loop, jika operasi yang dipakai mendukung async.
+
+**Feedback salah:** Belum tepat. Asyncio mengatur tugas I/O kooperatif melalui event loop, jika operasi yang dipakai mendukung async.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -402,12 +407,17 @@ Serahkan empat modul, file data contoh, test suite, dan panduan menjalankan CLI.
 Tambahkan generator untuk mengekspor proyek yang selesai saja, dan buat laporan ringkas. Tambahkan logging yang tidak menyimpan isi sensitif. Tulis test untuk generator kosong dan generator dengan beberapa item.
 
 ## Cek Pemahaman
-Apa tindakan yang paling aman ketika file JSON katalog gagal dibaca karena format rusak?
 
-A. Langsung menimpa file dengan list kosong.  
-B. Menghentikan proses penyimpanan otomatis, melaporkan masalah, dan mempertahankan file lama.
+**## Cek Pemahaman**
 
-**Kunci: B.** File yang rusak harus dipertahankan agar data dapat dipulihkan; jangan menggantinya diam-diam dengan data kosong.
+- **A:** Menghentikan proses penyimpanan otomatis, melaporkan masalah, dan mempertahankan file lama.
+- **B:** Langsung menimpa file dengan list kosong.
+
+**Kunci: A.** File yang rusak harus dipertahankan agar data dapat dipulihkan; jangan menggantinya diam-diam dengan data kosong.
+
+**Feedback benar:** Tepat! File yang rusak harus dipertahankan agar data dapat dipulihkan; jangan menggantinya diam-diam dengan data kosong.
+
+**Feedback salah:** Belum tepat. File yang rusak harus dipertahankan agar data dapat dipulihkan; jangan menggantinya diam-diam dengan data kosong.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
