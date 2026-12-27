@@ -1,5 +1,15 @@
 # Admin MPIN API — Owner-approved product requirements
 
+## Current rollout — 2026-12-27
+
+Production deployment: `dpl_Edc7MJmRVbCeJ2416ANLvGK944R2` (`READY`), commit `4930391da84e7655462f2173b7a4187a4e12d342`, alias `https://bits2bytes.vercel.app`.
+- 9 encrypted envelopes use active key ID `k2026-12-01`; 4 accounts without envelopes are inactive and untouched.
+- Admin and encrypted-only login gates are enabled in Production and Preview.
+- Production build passed 104 test files / 582 tests, compilation, lint/type checks, and static generation; Preview CI passed E2E and migration smoke.
+- Recovery caveat: the encrypted backup artifact and restore test are not verified. Keep the current KEK unchanged until this is completed.
+
+
+
 ## Keputusan Pemilik — Pengelolaan MPIN yang Dapat Dipulihkan (2026-12-27)
 
 Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta keputusan v5 terdahulu yang bertentangan.
@@ -21,14 +31,14 @@ Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta k
 - Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
 ### Batas otorisasi pekerjaan
-Pemilik memberi instruksi implementasi eksplisit pada 2026-12-27 untuk workflow Admin MPIN recoverable-encrypted. Implementasi, tes, dan rollout login dibatasi ke Preview; tidak ada reset massal atau perubahan data siswa yang tidak diminta. Production secrets/keys, Auth/login Production, deployment, dan merge tetap memerlukan persetujuan rilis terpisah.
+Pemilik mengotorisasi rollout MPIN recoverable-encrypted ke Production pada 2026-12-27. Rilis MPIN-only aktif di `main`; tidak ada perubahan selain cakupan MPIN yang dibutuhkan. Empat akun tanpa envelope dikonfirmasi tidak aktif dan tidak diubah. Jangan melakukan reset massal atau rotasi KEK sebelum backup terenkripsi dan restore test diverifikasi.
 
 ## Historical v5 API implementation record
 
 The remainder of this document describes the existing v5 implementation as historical technical context. It is not the desired final Admin experience and must not be treated as approval to retain a complicated workflow or to make implementation changes.
 
 ## Status
-Preview implementation is active: the Admin student detail page combines WhatsApp editing with MPIN reveal/update. Supabase migration `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` is applied; the private update RPC clears the legacy bcrypt value only after the encrypted envelope is stored in the same transaction. The server-side AES-256-GCM keyring and Admin/login gates are configured for Preview only. Production remains on its legacy login path.
+Production and Preview now use the integrated Admin student detail flow for WhatsApp editing and MPIN reveal/update. The migration `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` is applied. Admin updates atomically store the encrypted envelope and clear only that student's legacy bcrypt value. Both Admin and encrypted-login gates are enabled for Production and Preview.
 
 ## Admin student list
 It does not select the legacy `mpin` column or expose credentials. Each row links to the protected Detail Siswa page, where WhatsApp and MPIN controls are together. Query failures show a generic error without database details.
