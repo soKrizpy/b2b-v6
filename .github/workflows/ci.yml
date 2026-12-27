@@ -1,6 +1,7 @@
 name: Bits2Bytes CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [preview, v6]
   pull_request:
@@ -14,6 +15,71 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  mpin-production-key-backup:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/preview'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      MPIN_KEK_ACTIVE_KEY_ID: ${{ secrets.MPIN_KEK_ACTIVE_KEY_ID }}
+      MPIN_KEK_KEYRING: ${{ secrets.MPIN_KEK_KEYRING }}
+      MPIN_BACKUP_RECOVERY_KEY: ${{ secrets.MPIN_BACKUP_RECOVERY_KEY }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate backup inputs without exposing secrets
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${MPIN_KEK_ACTIVE_KEY_ID:-}" || { echo "::error::Active MPIN key ID secret is missing."; exit 1; }
+          test -n "${MPIN_KEK_KEYRING:-}" || { echo "::error::MPIN keyring secret is missing."; exit 1; }
+          test -n "${MPIN_BACKUP_RECOVERY_KEY:-}" || { echo "::error::MPIN backup recovery key secret is missing."; exit 1; }
+
+      - name: Create encrypted Production key backup
+        run: node scripts/mpin-key-backup.mjs create mpin-production-key-backup.json
+
+      - name: Verify backup and test full in-memory restore
+        shell: bash
+        run: |
+          set -euo pipefail
+          node scripts/mpin-key-backup.mjs verify mpin-production-key-backup.json
+          node --input-type=module <<'NODE'
+          import { readFile } from "node:fs/promises";
+          import { restoreEncryptedBackup } from "./scripts/mpin-key-backup.mjs";
+          const backup = JSON.parse(await readFile("mpin-production-key-backup.json", "utf8"));
+          const restored = restoreEncryptedBackup({
+            backup,
+            recoveryKeyBase64: process.env.MPIN_BACKUP_RECOVERY_KEY,
+          });
+          const expected = JSON.stringify(JSON.parse(process.env.MPIN_KEK_KEYRING));
+          if (restored.activeKeyId !== process.env.MPIN_KEK_ACTIVE_KEY_ID ||
+              restored.keyringJson !== expected) {
+            throw new Error("Restored keyring does not match the configured active Production keyring.");
+          }
+          const tampered = { ...backup, ciphertext: (backup.ciphertext[0] === "A" ? "B" : "A") + backup.ciphertext.slice(1) };
+          let rejected = false;
+          try {
+            restoreEncryptedBackup({ backup: tampered, recoveryKeyBase64: process.env.MPIN_BACKUP_RECOVERY_KEY });
+          } catch {
+            rejected = true;
+          }
+          if (!rejected) throw new Error("Tampered backup was not rejected.");
+          process.stdout.write("Restore round-trip matches configured keyring; tamper rejection passed. No key material printed.\n");
+          NODE
+
+      - name: Upload encrypted backup artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mpin-production-key-backup-${{ github.run_id }}
+          path: mpin-production-key-backup.json
+          if-no-files-found: error
+          retention-days: 90
+
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
