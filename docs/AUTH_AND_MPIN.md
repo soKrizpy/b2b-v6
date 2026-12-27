@@ -191,7 +191,9 @@ The remaining v5-specific implementation and operational notes below are histori
 ## Implementasi aktif yang disetujui — Preview (2026-12-27)
 
 - Detail Siswa menjadi satu tempat untuk edit WhatsApp dan lihat/ganti MPIN.
-- Encrypted envelope menjadi sumber MPIN untuk akun yang sudah dienkripsi. Login tidak pernah fallback ke bcrypt jika envelope tersedia.
-- Akun yang belum memiliki envelope sementara tetap dapat login melalui verifier legacy. Setelah Admin menetapkan MPIN baru, envelope disimpan dan bcrypt lama dihapus secara atomik.
-- Snapshot baca-saja: 13 siswa, 9 envelope, 4 tanpa envelope, 12 bcrypt lama. Bcrypt tidak dapat dipulihkan; akun yang belum terenkripsi memerlukan MPIN baru dari Admin.
-Perubahan aplikasi diuji dan dirilis pada Preview saja. Migration Supabase `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` sudah diterapkan pada project bersama; migrasi hanya mengubah fungsi RPC dan tidak mengubah row siswa. Production app tetap memakai login legacy dan gate Admin MPIN Production tidak diaktifkan.
+- Preview login hanya menerima encrypted envelope. **Tidak ada fallback bcrypt** saat `MPIN_V5_LOGIN_ENABLED=true`.
+- Empat akun tanpa envelope tidak dapat login di Preview sampai Admin menetapkan MPIN baru dari Detail Siswa. Hash lama tidak dapat dibalik menjadi MPIN asli; jangan mengarang atau mengirim MPIN pengganti.
+- Snapshot baca-saja: 13 siswa, 9 envelope, 4 tanpa envelope, 12 nilai bcrypt lama (8 akun memiliki keduanya, 4 hanya hash). Nilai hash-only tidak diubah massal.
+- Migration Supabase `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` telah diterapkan. Fungsi Admin menyimpan envelope dan menghapus hash siswa dalam transaksi yang sama.
+- Production login masih memakai jalur legacy karena keyring dan enrollment Production belum disiapkan. Jangan hapus hash-only atau mengubah gate Production sampai semua siswa memiliki envelope dan pemulihan kunci Production diverifikasi.
+- Implementasi source dan konfigurasi runtime ini dibatasi ke Preview; merge/deploy Production memerlukan persetujuan rilis terpisah.

@@ -28,7 +28,7 @@ Pemilik memberi instruksi implementasi eksplisit pada 2026-12-27 untuk workflow 
 The active Preview login route requires an encrypted envelope and never falls back to the legacy bcrypt verifier. A student without an envelope receives the same generic login error until Admin assigns a new MPIN in Detail Siswa. The disabled gate is retained only for the current Production compatibility route; Production migration is separate and must not be inferred from Preview status.
 
 ## Status
-The Next.js Route Handler and the source-only migration are committed on `preview`. They are not operational until the migration is validated and separately approved/applied. No remote Supabase object or data has been changed.
+The Next.js Route Handler and migration are committed on `preview`. Migration `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` is applied to Supabase; it updates the Admin MPIN RPC only. Preview login requires encrypted credentials and never falls back to bcrypt.
 
 ## Request and response
 - `POST /api/student/login`
@@ -56,7 +56,7 @@ The Next.js Route Handler and the source-only migration are committed on `previe
 
 ## Security boundaries
 - Public-schema PostgREST wrappers are callable only by service_role. Their SECURITY DEFINER implementations and credential storage remain in private.
-The legacy `verify_student_mpin` path is retained only as a compatibility fallback for a matched student with no encrypted envelope. Never use it if an envelope exists.
+The legacy `verify_student_mpin` Edge Function remains only for the disabled-gate Production compatibility path. It is never invoked by Preview when `MPIN_V5_LOGIN_ENABLED=true`.
 - Preview with `MPIN_V5_LOGIN_ENABLED=true` never invokes the legacy bcrypt verifier; missing encrypted credentials fail closed with a generic login error.
 - The legacy Edge Function and disabled-gate route remain only for Production compatibility until a separately approved Production rollout. Do not clear remaining hash-only records or switch Production login before every account has an encrypted envelope and Production key recovery is verified.
 
