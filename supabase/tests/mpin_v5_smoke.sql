@@ -31,6 +31,10 @@ begin
     raise exception 'Admin update RPC did not return true for a valid envelope.';
   end if;
 
+  if (select mpin from public.students where id=v_student) is not null then
+    raise exception 'Legacy bcrypt MPIN was not cleared after encrypted enrollment.';
+  end if;
+
   select envelope into v_returned
   from public.admin_reveal_student_mpin_v5(v_student,v_admin);
   if v_returned is distinct from v_envelope then

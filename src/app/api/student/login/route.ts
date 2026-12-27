@@ -258,8 +258,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    // Keep the deployed bcrypt verifier as the default until a separately
-    // tested rollout enables v5 and students have been safely enrolled.
+    // When enabled, encrypted envelopes are authoritative for enrolled
+    // students; legacy verification is used only for records without one.
     if (process.env.MPIN_V5_LOGIN_ENABLED !== "true") {
       return await legacyLogin(phone, mpin);
     }

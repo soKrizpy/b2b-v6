@@ -17,7 +17,8 @@ create table public.profiles (
 create table public.students (
   id uuid primary key references public.profiles(id) on delete cascade,
   whatsapp text,
-  email_or_phone text
+  email_or_phone text,
+  mpin text
 );
 
 -- Legacy table sentinel: v5 must never read or mutate this row.
@@ -36,6 +37,6 @@ insert into public.profiles(id,role) values
 ('00000000-0000-4000-8000-000000000003','student'),
 ('00000000-0000-4000-8000-000000000004','teacher');
 
-insert into public.students(id,whatsapp,email_or_phone) values
-('00000000-0000-4000-8000-000000000002','081234567890',null),
-('00000000-0000-4000-8000-000000000003','081234567891',null);
+insert into public.students(id,whatsapp,email_or_phone,mpin) values
+('00000000-0000-4000-8000-000000000002','081234567890',null,extensions.crypt('123456',extensions.gen_salt('bf',12))),
+('00000000-0000-4000-8000-000000000003','081234567891',null,extensions.crypt('654321',extensions.gen_salt('bf',12)));

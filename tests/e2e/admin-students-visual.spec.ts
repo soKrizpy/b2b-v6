@@ -35,10 +35,10 @@ test.describe("Admin Kelola Siswa visual and responsive", () => {
     expect(await rows.count(), "Daftar siswa harus memuat minimal satu baris").toBeGreaterThan(0);
 
     const firstRow = rows.first();
-    await expect(firstRow.getByRole("link", { name: "Edit Data" })).toBeVisible();
+    await expect(firstRow.getByRole("link", { name: "Detail Siswa" })).toBeVisible();
     await expect(firstRow.getByRole("link", { name: "Buka Topik" })).toBeVisible();
     await expect(firstRow.getByRole("button", { name: "Tampilkan MPIN" })).toBeVisible();
-    await expect(firstRow.getByRole("link", { name: "Kelola MPIN" })).toBeVisible();
+    await expect(firstRow.getByRole("link", { name: "Kelola MPIN" })).toHaveCount(0);
 
     const appearance = await page.evaluate(() => {
       const row = document.querySelector<HTMLElement>(".admin-student-row");
@@ -140,5 +140,13 @@ test.describe("Admin Kelola Siswa visual and responsive", () => {
     await expect(page.getByText("Tidak ada siswa yang cocok dengan pencarian tersebut.")).toBeVisible();
     await page.getByRole("link", { name: "Atur Ulang" }).click();
     await expect(page.locator(".admin-student-row").first()).toBeVisible();
+
+    await page.locator(".admin-student-row").first().getByRole("link", { name: "Detail Siswa" }).click();
+    await expect(page).toHaveURL(/\/admin\/students\/[^/]+\/edit$/);
+    await expect(page.getByRole("heading", { name: "Detail Siswa" })).toBeVisible();
+    await expect(page.getByLabel("WhatsApp")).toBeVisible();
+    await expect(page.getByRole("heading", { name: "MPIN Siswa" })).toBeVisible();
+    await expect(page.getByRole("button", { name: "Tampilkan MPIN" })).toBeVisible();
+    await expect(page.getByLabel("MPIN baru")).toBeVisible();
   });
 });
