@@ -65,11 +65,11 @@ The full curriculum is now imported into the existing Supabase project as draft:
 
 ChatGPT juga berwenang mengerjakan **integrasi internal kurikulum di aplikasi Bits2Bytes**: application-level read/query paths, content-contract mapping, Admin module visibility/editor presentation, serta wiring ke Lesson Engine dan alur asesmen/refleksi yang sudah ada. Tidak diperlukan integrasi eksternal/API/akun/sinkronisasi dengan MIT App Inventor atau platform belajar lain.
 
-**Batas tanggung jawab yang tetap:** agent pengembang utama menangani backend di luar integrasi konten yang disetujui, database/Supabase dan seluruh mutasinya, Auth/authorization/security/MPIN, secrets/environment, Vercel/infrastruktur, CI/CD, serta integrasi lintas-layer yang sensitif terhadap keamanan. ChatGPT tidak boleh mengubah area tersebut. Tidak boleh membuat atau mengubah schema/table/column/row, SQL/migration/RPC/trigger/RLS/Storage, data siswa, credential, atau konfigurasi deployment. Jika kebutuhan kurikulum/UI memerlukan perubahan pada area itu, siapkan spesifikasi dan berhenti untuk meminta otorisasi terpisah.
+**Batas tanggung jawab yang tetap:** agent pengembang utama menangani backend di luar integrasi konten yang disetujui, database/Supabase dan seluruh mutasinya, Auth/authorization/security (termasuk implementasi MPIN di luar keputusan owner yang terdokumentasi), secrets/environment, Vercel/infrastruktur, CI/CD, serta integrasi lintas-layer yang sensitif terhadap keamanan. ChatGPT tidak boleh mengubah area tersebut. Tidak boleh membuat atau mengubah schema/table/column/row, SQL/migration/RPC/trigger/RLS/Storage, data siswa, credential, atau konfigurasi deployment. Jika kebutuhan kurikulum/UI memerlukan perubahan pada area itu, siapkan spesifikasi dan berhenti untuk meminta otorisasi terpisah.
 
 **Pengecualian owner terbatas — 26 Desember 2026:** ChatGPT secara khusus diotorisasi memperbaiki `Tutor Reports API` hanya agar `session_reports.module_name` berasal dari judul modul pada relasi topik→modul yang sudah diverifikasi server, beserta regression tests. Pengecualian ini tidak mencakup Auth/security/MPIN, operasi/schema/database, secrets, CI/CD, merge, atau Production deployment. Detailnya tercatat di [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md) dan [AI Handoff](docs/AI_HANDOFF.md).
 
-Semua pekerjaan proyek dilakukan di branch `preview`; merge ke `main`, deployment, dan promosi Production tetap memerlukan persetujuan eksplisit terpisah. MPIN tetap tunduk pada freeze owner-only yang tertulis di `AGENTS.md` dan tidak termasuk kewenangan takeover ini.
+Semua pekerjaan proyek dilakukan di branch `preview`; merge ke `main`, deployment, dan promosi Production tetap memerlukan persetujuan eksplisit terpisah. MPIN mengikuti keputusan owner 27 Desember 2026 pada bagian [Pengelolaan MPIN](docs/AUTH_AND_MPIN.md): Admin perlu melihat/mengganti MPIN dan mengedit WhatsApp; penyimpanan wajib terenkripsi dan dapat dipulihkan. Persetujuan saat ini hanya untuk dokumentasi; implementasi memerlukan instruksi terpisah.
 
 Dokumen otoritatif: [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md), [AI Handoff](docs/AI_HANDOFF.md), dan [Decision Log](docs/DECISION_LOG.md). Otoritas GAS dan Claude untuk proyek ini dicabut. ChatGPT adalah satu-satunya pemilik pelaksana untuk kurikulum dan UI/UX beserta integrasi internal yang telah disetujui. Agent pengembang utama tetap memegang batas teknis backend/infrastruktur yang tercantum di atas.
 
@@ -77,7 +77,7 @@ Dokumen otoritatif: [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.m
 - Read `AGENTS.md` and [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md).
 - ChatGPT owns curriculum, UI/UX, and the explicitly owner-approved INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content mapping, Admin module visibility/editor presentation, and reuse of the existing Lesson Engine.
 - This does not mean connecting Bits2Bytes to MIT App Inventor. Students open MIT App Inventor independently for practice.
-- ChatGPT must not mutate Supabase or create/change database objects/data, SQL/migrations/RPC/triggers/RLS/Storage, Auth/authorization/security, MPIN, secrets, infrastructure, CI/CD, or Production. Missing data objects require a separate owner-approved operation; never guess module IDs or use mock data.
+- ChatGPT must not mutate Supabase or create/change database objects/data, SQL/migrations/RPC/triggers/RLS/Storage, Auth/authorization/security, MPIN implementation or credentials, secrets, infrastructure, CI/CD, or Production without separate explicit approval. Follow the owner-approved MPIN specification in [docs/AUTH_AND_MPIN.md](docs/AUTH_AND_MPIN.md). Missing data objects require a separate owner-approved operation; never guess module IDs or use mock data.
 - The primary development agent retains ownership of database/Supabase operations, Auth/security, secrets/environment, infrastructure, CI/CD, and security-sensitive cross-layer integration. Deployment, merge, and Production promotion still require separate explicit approval.
 
 ## Quality and change policy
@@ -901,3 +901,28 @@ Verified for modules 36, 38, 39, and 40: 16/16 topics each; 12 learning nodes/to
 **Validation caveats remain explicit:** MIT App Inventor Editor/AI2 Companion/physical Android/APK execution has not been completed; these curricula are activated for a supervised pilot, not represented as device-runtime validated. Python Intermediate has 128/128 code blocks and selected project/runtime cases verified on Python 3.13.5; the owner reports Python 3.12.7 syntax compilation succeeded, but a full Python 3.12 runtime suite is not claimed. Python Advance structural/assessment checks are complete, while full syntax/runtime code QA remains open. Do not hide these caveats or automatically make the outstanding Python 3.12 local runtime check a deployment blocker without a real compatibility failure or a policy requirement.
 
 No student enrollment/assignment/schedule rows were created or changed in this activation pass. Student access remains subject to the existing assignment and release gates. Admin → Materi & Proyek source already includes Python-prefixed modules and MIT App Inventor modules; this is source-level visibility only until the automatically queued Preview deployment is READY and tested with an authenticated Admin session. No merge to main or manual/production deployment was performed. Git integration automatically queued a Preview deployment for the updated preview commit; it is not yet READY.
+
+
+## Keputusan Pemilik — Pengelolaan MPIN yang Dapat Dipulihkan (2026-12-27)
+
+Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta keputusan v5 terdahulu yang bertentangan.
+
+### Kebutuhan produk Admin
+- Pada detail siswa, Admin yang telah terautentikasi dan terotorisasi dapat melihat nomor WhatsApp dan MPIN siswa yang sedang berlaku.
+- Admin dapat mengubah nomor WhatsApp tanpa harus mengganti MPIN.
+- Admin dapat langsung menetapkan/mengganti MPIN enam digit siswa.
+- Tampilan dan alur Admin harus sederhana; jangan mewajibkan prosedur operasional MPIN v5 yang berbelit-belit untuk pekerjaan rutin tersebut.
+
+### Model penyimpanan dan batas keamanan
+- MPIN harus disimpan dalam bentuk enkripsi yang dapat didekripsi kembali oleh backend yang berwenang. Hash satu arah tidak memenuhi kebutuhan reveal berulang.
+- Dilarang menyimpan MPIN sebagai plaintext di database, log, source code, backup tidak terenkripsi, atau respons umum.
+- Gunakan authenticated encryption (AES-256-GCM envelope encryption dengan DEK per record dan KEK server-side) atau desain setara yang ditinjau secara keamanan. Kunci hanya boleh berada di secret store server-side; sediakan rotasi dan pemulihan kunci yang dapat diuji.
+- Reveal dan update hanya boleh dilakukan melalui operasi server-side dengan pemeriksaan role Admin dan otorisasi target siswa. Respons sensitif harus private/no-store; jangan pernah mengirim MPIN atau envelope melalui daftar siswa umum.
+- Catat peristiwa reveal/update tanpa mencatat MPIN, ciphertext, DEK, KEK, token, atau request body sensitif.
+- Login siswa tetap menggunakan MPIN enam digit dan harus diverifikasi server-side dengan proteksi percobaan berulang. MPIN bukan password Supabase Auth.
+- Hash bcrypt lama tidak dapat dibalik menjadi MPIN asli. Jangan mengklaim dapat memulihkannya, jangan menghapus atau mengganti diam-diam. Akun lama yang hanya memiliki hash memerlukan rencana migrasi/penggantian MPIN yang disetujui pemilik.
+- Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
+
+### Batas otorisasi pekerjaan
+Persetujuan pemilik pada 2026-12-27 saat ini mencakup penetapan keputusan dan pembaruan dokumentasi ini. Implementasi kode, perubahan Supabase/schema/data/RPC/RLS, secrets/key, Auth/login, migrasi, pengujian dengan credential nyata, dan deployment tetap memerlukan instruksi implementasi terpisah serta rencana migrasi yang aman. Jangan mengubah atau menghapus data/credential yang ada sebelum rencana disetujui.
+
