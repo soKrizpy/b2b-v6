@@ -55,7 +55,7 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
 
   return <main className="page admin-lessons-page">
     <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · ADMIN</p><h1>Materi &amp; Proyek</h1><p>Kelola materi, proyek, dan informasi kurikulum tanpa mengubah progres siswa.</p></div></header>
-    <div className="admin-lesson-program-grid" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 18, alignItems: "start" }}>
+    <div className="admin-lesson-program-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 18, alignItems: "start" }}>
       {programs.map((program) => {
         const programTopicCount = program.modules.reduce((total, item) => total + item.topics.length, 0);
         const programHasRequestedTopic = program.modules.some(({ topics }) => topics.some((topic) => topic.id === requestedTopicId));
