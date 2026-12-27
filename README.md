@@ -1,5 +1,17 @@
 # Bits2Bytes v6 — Project Authority
 
+## MPIN Production rollout — 2026-12-27
+
+- Status: Production deployment is live on commit `4930391da84e7655462f2173b7a4187a4e12d342` at https://bits2bytes.vercel.app.
+- Admin student detail now supports separate WhatsApp editing and authorized MPIN reveal/replacement. MPIN values remain AES-256-GCM envelope-encrypted; plaintext is never stored.
+- `MPIN_V5_ADMIN_ENABLED=true` and `MPIN_V5_LOGIN_ENABLED=true` are configured for Production and Preview. Login requires an encrypted envelope and does not fall back to bcrypt when the gate is enabled.
+- Production and Preview use the same Supabase project/database. The active key ID `k2026-12-01` matches all 9 existing encrypted student envelopes. The server-only keyring remains a Vercel Sensitive variable.
+- Read-only account snapshot: 13 students; 9 encrypted envelopes; 4 without envelopes. The owner confirmed the four unenrolled accounts are inactive; they are intentionally left unchanged. No bulk MPIN reset was performed.
+- The database migration `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` is already applied. When Admin sets a new MPIN, the encrypted envelope is saved and that student's legacy bcrypt value is cleared atomically.
+- Production build: 104 test files / 582 unit tests passed; Next.js compilation, lint/type checks, and static generation completed. Preview CI run `52062594917` passed validation, migration smoke, and Playwright E2E.
+- **Recovery follow-up:** the active key was preserved and not rotated. A verified encrypted backup artifact/restore test was not found during this release audit. Do not rotate, replace, or remove the active KEK until the encrypted backup is generated and restore-tested with the separately held recovery key.
+
+
 > **Mandatory curriculum rulebook:** [docs/CURRICULUM_MASTER_RULES.md](docs/CURRICULUM_MASTER_RULES.md). Read this before any curriculum design, authoring, audit, or integration. Scratch Beginner (module 29) is the reference model for Bits2Bytes learning structure; MIT App Inventor has three separate levels: Beginner → Intermediate → Advance. These are separate curricula and must not copy Scratch subject matter.
 
 
@@ -69,7 +81,7 @@ ChatGPT juga berwenang mengerjakan **integrasi internal kurikulum di aplikasi Bi
 
 **Pengecualian owner terbatas — 26 Desember 2026:** ChatGPT secara khusus diotorisasi memperbaiki `Tutor Reports API` hanya agar `session_reports.module_name` berasal dari judul modul pada relasi topik→modul yang sudah diverifikasi server, beserta regression tests. Pengecualian ini tidak mencakup Auth/security/MPIN, operasi/schema/database, secrets, CI/CD, merge, atau Production deployment. Detailnya tercatat di [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md) dan [AI Handoff](docs/AI_HANDOFF.md).
 
-Semua pekerjaan proyek dilakukan di branch `preview`; merge ke `main` dan promosi Production tetap memerlukan persetujuan eksplisit terpisah. Untuk MPIN, pemilik memberi instruksi implementasi eksplisit pada 27 Desember 2026: Admin dapat mengedit WhatsApp, melihat/mengganti MPIN dari Detail Siswa, dan MPIN disimpan dengan enkripsi yang dapat dipulihkan. Implementasi tetap Preview-only sampai pengujian dan persetujuan rilis Production.
+Semua pekerjaan proyek dilakukan di branch `preview`; merge ke `main` dan promosi Production memerlukan persetujuan eksplisit. Pengecualian MPIN: pemilik memberi persetujuan eksplisit untuk rilis Production khusus MPIN pada 27 Desember 2026. Rilis tersebut sudah aktif; status dan batas pemulihan kunci tercatat pada bagian MPIN Production rollout di atas.
 
 Dokumen otoritatif: [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md), [AI Handoff](docs/AI_HANDOFF.md), dan [Decision Log](docs/DECISION_LOG.md). Otoritas GAS dan Claude untuk proyek ini dicabut. ChatGPT adalah satu-satunya pemilik pelaksana untuk kurikulum dan UI/UX beserta integrasi internal yang telah disetujui. Agent pengembang utama tetap memegang batas teknis backend/infrastruktur yang tercantum di atas.
 
@@ -77,8 +89,8 @@ Dokumen otoritatif: [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.m
 - Read `AGENTS.md` and [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md).
 - ChatGPT owns curriculum, UI/UX, and the explicitly owner-approved INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content mapping, Admin module visibility/editor presentation, and reuse of the existing Lesson Engine.
 - This does not mean connecting Bits2Bytes to MIT App Inventor. Students open MIT App Inventor independently for practice.
-- ChatGPT must not mutate Supabase or create/change database objects/data, SQL/migrations/RPC/triggers/RLS/Storage, Auth/authorization/security, secrets, infrastructure, CI/CD, or Production without separate explicit approval. The owner has explicitly authorized the scoped recoverable-encryption MPIN implementation described in [docs/AUTH_AND_MPIN.md](docs/AUTH_AND_MPIN.md), on Preview only. Do not bulk-reset student MPINs or change Production keys/configuration.
-- The primary development agent retains ownership of database/Supabase operations, Auth/security, secrets/environment, infrastructure, CI/CD, and security-sensitive cross-layer integration. Deployment, merge, and Production promotion still require separate explicit approval.
+- ChatGPT must not mutate Supabase or create/change database objects/data, SQL/migrations/RPC/triggers/RLS/Storage, Auth/authorization/security, secrets, infrastructure, CI/CD, or Production without explicit owner approval. The owner explicitly authorized the MPIN Production rollout described in [docs/AUTH_AND_MPIN.md](docs/AUTH_AND_MPIN.md); the four inactive accounts without envelopes remain untouched, and no bulk reset is allowed.
+- The primary development agent retains ownership of other database/Supabase operations, Auth/security, secrets/environment, infrastructure, CI/CD, and security-sensitive cross-layer integration. MPIN Production operations are limited to the explicitly approved rollout and must preserve the recovery constraint in `docs/MPIN_KEY_MANAGEMENT.md`.
 
 ## Quality and change policy
 
