@@ -69,7 +69,7 @@ ChatGPT juga berwenang mengerjakan **integrasi internal kurikulum di aplikasi Bi
 
 **Pengecualian owner terbatas — 26 Desember 2026:** ChatGPT secara khusus diotorisasi memperbaiki `Tutor Reports API` hanya agar `session_reports.module_name` berasal dari judul modul pada relasi topik→modul yang sudah diverifikasi server, beserta regression tests. Pengecualian ini tidak mencakup Auth/security/MPIN, operasi/schema/database, secrets, CI/CD, merge, atau Production deployment. Detailnya tercatat di [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md) dan [AI Handoff](docs/AI_HANDOFF.md).
 
-Semua pekerjaan proyek dilakukan di branch `preview`; merge ke `main`, deployment, dan promosi Production tetap memerlukan persetujuan eksplisit terpisah. MPIN mengikuti keputusan owner 27 Desember 2026 pada bagian [Pengelolaan MPIN](docs/AUTH_AND_MPIN.md): Admin perlu melihat/mengganti MPIN dan mengedit WhatsApp; penyimpanan wajib terenkripsi dan dapat dipulihkan. Persetujuan saat ini hanya untuk dokumentasi; implementasi memerlukan instruksi terpisah.
+Semua pekerjaan proyek dilakukan di branch `preview`; merge ke `main` dan promosi Production tetap memerlukan persetujuan eksplisit terpisah. Untuk MPIN, pemilik memberi instruksi implementasi eksplisit pada 27 Desember 2026: Admin dapat mengedit WhatsApp, melihat/mengganti MPIN dari Detail Siswa, dan MPIN disimpan dengan enkripsi yang dapat dipulihkan. Implementasi tetap Preview-only sampai pengujian dan persetujuan rilis Production.
 
 Dokumen otoritatif: [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md), [AI Handoff](docs/AI_HANDOFF.md), dan [Decision Log](docs/DECISION_LOG.md). Otoritas GAS dan Claude untuk proyek ini dicabut. ChatGPT adalah satu-satunya pemilik pelaksana untuk kurikulum dan UI/UX beserta integrasi internal yang telah disetujui. Agent pengembang utama tetap memegang batas teknis backend/infrastruktur yang tercantum di atas.
 
@@ -77,7 +77,7 @@ Dokumen otoritatif: [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.m
 - Read `AGENTS.md` and [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.md).
 - ChatGPT owns curriculum, UI/UX, and the explicitly owner-approved INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content mapping, Admin module visibility/editor presentation, and reuse of the existing Lesson Engine.
 - This does not mean connecting Bits2Bytes to MIT App Inventor. Students open MIT App Inventor independently for practice.
-- ChatGPT must not mutate Supabase or create/change database objects/data, SQL/migrations/RPC/triggers/RLS/Storage, Auth/authorization/security, MPIN implementation or credentials, secrets, infrastructure, CI/CD, or Production without separate explicit approval. Follow the owner-approved MPIN specification in [docs/AUTH_AND_MPIN.md](docs/AUTH_AND_MPIN.md). Missing data objects require a separate owner-approved operation; never guess module IDs or use mock data.
+- ChatGPT must not mutate Supabase or create/change database objects/data, SQL/migrations/RPC/triggers/RLS/Storage, Auth/authorization/security, secrets, infrastructure, CI/CD, or Production without separate explicit approval. The owner has explicitly authorized the scoped recoverable-encryption MPIN implementation described in [docs/AUTH_AND_MPIN.md](docs/AUTH_AND_MPIN.md), on Preview only. Do not bulk-reset student MPINs or change Production keys/configuration.
 - The primary development agent retains ownership of database/Supabase operations, Auth/security, secrets/environment, infrastructure, CI/CD, and security-sensitive cross-layer integration. Deployment, merge, and Production promotion still require separate explicit approval.
 
 ## Quality and change policy
@@ -926,3 +926,15 @@ Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta k
 ### Batas otorisasi pekerjaan
 Persetujuan pemilik pada 2026-12-27 saat ini mencakup penetapan keputusan dan pembaruan dokumentasi ini. Implementasi kode, perubahan Supabase/schema/data/RPC/RLS, secrets/key, Auth/login, migrasi, pengujian dengan credential nyata, dan deployment tetap memerlukan instruksi implementasi terpisah serta rencana migrasi yang aman. Jangan mengubah atau menghapus data/credential yang ada sebelum rencana disetujui.
 
+
+
+## MPIN Admin workflow — 2026-12-27
+
+- Detail Siswa menyatukan edit nomor WhatsApp dan lihat/ganti MPIN; tidak ada lagi halaman Kelola MPIN terpisah pada alur rutin Admin.
+- MPIN disimpan sebagai AES-256-GCM envelope encryption dengan DEK per siswa dan KEK server-side. Tidak ada plaintext MPIN di database atau log.
+- Saat Admin menyimpan MPIN baru, backend menghapus bcrypt lama dalam transaksi yang sama setelah envelope terenkripsi berhasil disimpan. Akun tanpa envelope masih menggunakan verifier legacy sementara, sampai Admin menetapkan MPIN baru.
+- Login memakai envelope untuk akun terenkripsi; fallback legacy hanya untuk akun yang belum memiliki envelope. Jika envelope tersedia, hash tidak pernah digunakan sebagai fallback.
+- Snapshot baca-saja 2026-12-27: 13 akun siswa, 9 envelope terenkripsi, 4 akun belum memiliki envelope, 12 nilai bcrypt lama masih ada. Hash lama tidak dapat dibalik; akun tanpa envelope perlu MPIN baru dari Admin. Tidak ada reset massal.
+- Implementasi dan rollout login saat ini hanya Preview. Production secrets/keys, login, data siswa, deployment, dan merge ke main tidak diubah tanpa persetujuan rilis terpisah.
+
+Lihat [AUTH_AND_MPIN](docs/AUTH_AND_MPIN.md), [Admin MPIN API](docs/ADMIN_MPIN_API.md), [MPIN Login Flow](docs/MPIN_LOGIN_FLOW.md), dan [MPIN Key Management](docs/MPIN_KEY_MANAGEMENT.md).

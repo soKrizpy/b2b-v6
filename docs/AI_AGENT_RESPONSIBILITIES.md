@@ -46,7 +46,7 @@ Jika integrasi konten membutuhkan schema/data Supabase baru, perubahan API keama
 
 Agent pengembang utama bertanggung jawab atas arsitektur aplikasi, frontend behavior yang terkait business logic, backend/API/server actions/middleware di luar integrasi konten yang diizinkan, operasi database/Supabase, Auth/authorization/session/MPIN/security, environment/secrets, Vercel/CI/CD/infrastruktur, serta pengujian lintas-layer. Integrasi konten kurikulum INTERNAL di sisi aplikasi (query/read path, pemetaan, Admin, dan Lesson Engine) termasuk kewenangan ChatGPT sesuai persetujuan pemilik.
 
-Akses teknis bukan izin. Perubahan database, credentials/secrets, Auth/MPIN, infrastructure, production, merge, atau deploy tetap memerlukan persetujuan eksplisit pemilik sesuai AGENTS.md dan instruksi terbaru.
+Akses teknis bukan izin. Perubahan database, credentials/secrets, Auth/MPIN, infrastructure, production, merge, atau deploy tetap memerlukan persetujuan eksplisit pemilik sesuai AGENTS.md dan instruksi terbaru. Pengecualian aktif: pemilik secara eksplisit mengotorisasi implementasi MPIN recoverable-encrypted untuk workflow Admin pada Preview tanggal 2026-12-27; ini tidak mengizinkan reset massal atau perubahan Production.
 
 ## Handoff dan kolaborasi
 

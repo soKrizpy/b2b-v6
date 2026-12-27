@@ -21,17 +21,17 @@ Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta k
 - Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
 ### Batas otorisasi pekerjaan
-Persetujuan pemilik pada 2026-12-27 saat ini mencakup penetapan keputusan dan pembaruan dokumentasi ini. Implementasi kode, perubahan Supabase/schema/data/RPC/RLS, secrets/key, Auth/login, migrasi, pengujian dengan credential nyata, dan deployment tetap memerlukan instruksi implementasi terpisah serta rencana migrasi yang aman. Jangan mengubah atau menghapus data/credential yang ada sebelum rencana disetujui.
+Pemilik memberi instruksi implementasi eksplisit pada 2026-12-27 untuk workflow Admin MPIN recoverable-encrypted. Implementasi, tes, dan rollout login dibatasi ke Preview; tidak ada reset massal atau perubahan data siswa yang tidak diminta. Production secrets/keys, Auth/login Production, deployment, dan merge tetap memerlukan persetujuan rilis terpisah.
 
 ## Historical v5 API implementation record
 
 The remainder of this document describes the existing v5 implementation as historical technical context. It is not the desired final Admin experience and must not be treated as approval to retain a complicated workflow or to make implementation changes.
 
 ## Status
-Route Handlers, protected Admin login/student list/MPIN page, and source-only migration are committed on `preview`. Route tests cover protected update/reveal APIs, same-origin checks, invalid input, and no-store responses. Trusted role-guard tests confirm authorization reads profiles.role and ignores user_metadata. They are not operational until the migration is validated and separately approved/applied and the server-side KEK keyring is configured.
+Preview implementation is active: the Admin student detail page combines WhatsApp editing with MPIN reveal/update. The server-side AES-256-GCM keyring and Admin feature gate are configured for Preview only. Login uses encrypted envelopes for enrolled accounts and legacy bcrypt fallback only when the matching account has no envelope. The legacy bcrypt value is cleared transactionally after an encrypted MPIN replacement is stored.
 
 ## Admin student list
-`/admin/students` requires `requireAdmin()` and reads only `id`, `full_name`, `whatsapp`, and `email_or_phone` from `public.students`. It does not select the legacy `mpin` column or expose credentials. Each row links to the protected MPIN management page. Query failures show a generic error without database details.
+It does not select the legacy `mpin` column or expose credentials. Each row links to the protected Detail Siswa page, where WhatsApp and MPIN controls are together. Query failures show a generic error without database details.
 
 ## Authorization and transport
 Every API request calls `requireAdmin()`, revalidates the Supabase Auth user, and reads trusted `profiles.role`. Actor ID comes only from that verified user. Database RPCs independently re-check `profiles.role='admin'`. Responses are private/no-store; no request body, MPIN, envelope, key, or token is logged.
@@ -52,7 +52,7 @@ The audit event records envelope release to the server before decryption. Valid-
 - Requires Admin, validates UUID/MPIN, and enforces a 1 KB streaming byte limit even when Content-Length is absent or inaccurate.
 - Encrypts with fresh per-record DEK and active server-side KEK before persistence.
 - Calls `admin_update_student_mpin_v5(p_student_id,p_actor_id,p_envelope)`.
-- Private implementation rechecks role and student identity, validates envelope structure, and atomically upserts the encrypted envelope plus a separate secret-free `update` audit event.
+Private implementation rechecks role and student identity, validates envelope structure, atomically upserts the encrypted envelope, clears the student's legacy bcrypt value in the same transaction, and writes a separate secret-free `update` audit event.
 - Response contains success metadata only.
 
 ## Database-side guarantees

@@ -21,7 +21,7 @@ Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta k
 - Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
 ### Batas otorisasi pekerjaan
-Persetujuan pemilik pada 2026-12-27 saat ini mencakup penetapan keputusan dan pembaruan dokumentasi ini. Implementasi kode, perubahan Supabase/schema/data/RPC/RLS, secrets/key, Auth/login, migrasi, pengujian dengan credential nyata, dan deployment tetap memerlukan instruksi implementasi terpisah serta rencana migrasi yang aman. Jangan mengubah atau menghapus data/credential yang ada sebelum rencana disetujui.
+Pemilik memberi instruksi implementasi eksplisit pada 2026-12-27 untuk workflow Admin MPIN recoverable-encrypted. Implementasi, tes, dan rollout login dibatasi ke Preview; tidak ada reset massal atau perubahan data siswa yang tidak diminta. Production secrets/keys, Auth/login Production, deployment, dan merge tetap memerlukan persetujuan rilis terpisah.
 
 ## Historical v5 runbook context
 
@@ -209,3 +209,11 @@ The rewrap migration is source-only and has passed disposable PostgreSQL 17 CI s
 - Preview deployment `dpl_3uXVwVyi1CaoXQo1qQmDf7cbbcmq` is READY at commit `a09cd9440708ef9fdaad3c68382385a3a8f53cff`.
 - CI run [46832926543](https://github.com/soKrizpy/bits2bytes-v5/actions/runs/46832926543) passed typecheck, unit tests, production build, and both MPIN migrations/RPC smoke against disposable PostgreSQL 17.
 - Recovery-key file was previously generated and supplied separately; owner confirmation that it is stored safely offline or in a password manager is still outstanding. Do not claim recovery custody is complete until confirmed.
+
+
+## Current environment status — 2026-12-27
+
+- Preview has a server-only KEK keyring and active key ID configured; Admin reveal/update is enabled there.
+- Production KEK configuration and Production login/Admin rollout are not changed by this work.
+- Preserve the Preview keyring and its independently encrypted recovery backup. Never copy Preview keys into Production. Production setup requires its own keyring and restore-tested backup before rollout.
+- No plaintext MPIN, DEK, or KEK is stored in application data or documentation.

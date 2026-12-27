@@ -24,7 +24,7 @@ Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta k
 - Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
 ### Batas otorisasi pekerjaan
-Persetujuan pemilik pada 2026-12-27 saat ini mencakup penetapan keputusan dan pembaruan dokumentasi ini. Implementasi kode, perubahan Supabase/schema/data/RPC/RLS, secrets/key, Auth/login, migrasi, pengujian dengan credential nyata, dan deployment tetap memerlukan instruksi implementasi terpisah serta rencana migrasi yang aman. Jangan mengubah atau menghapus data/credential yang ada sebelum rencana disetujui.
+Pemilik memberi instruksi implementasi eksplisit pada 2026-12-27 untuk workflow Admin MPIN recoverable-encrypted. Implementasi, tes, dan rollout login dibatasi ke Preview; tidak ada reset massal atau perubahan data siswa yang tidak diminta. Production secrets/keys, Auth/login Production, deployment, dan merge tetap memerlukan persetujuan rilis terpisah.
 
 ## Current v6 session refresh requirements (2026-12-13)
 
@@ -33,7 +33,7 @@ Persetujuan pemilik pada 2026-12-27 saat ini mencakup penetapan keputusan dan pe
 - When `@supabase/ssr` supplies cache headers alongside rotated cookies, apply them to the response (including `Cache-Control: private, no-store`) so a CDN cannot cache another user's session.
 - Distinguish authentication failure (HTTP 401; ask the user to sign in again) from authorization failure (HTTP 403; authenticated identity does not have the required trusted `profiles.role`). Never display an expired session as an Admin-role denial.
 - Supabase's current SSR troubleshooting guidance notes that invalid refresh tokens commonly indicate a stale token reaching the server. Re-authentication is the recovery path; do not weaken role checks, RLS, or database RPC permissions to hide the failure.
-- This operational hardening does not authorize changes to Auth users, existing sessions, MPINs, database schema/data, or Supabase project settings.
+This operational hardening does not authorize changes to Auth users, existing sessions, MPINs, database schema/data, or Supabase project settings, except the separately owner-authorized MPIN workflow described in the implementation status below.
 
 ## Critical invariant
 Student login uses an application-level **six-digit MPIN**. Do not silently replace this with a Supabase Auth password, random code, or a different credential model.
@@ -186,3 +186,12 @@ Owner-approved behavior: one parent/guardian WhatsApp number may be associated w
 ## Historical v5 implementation notes
 
 The remaining v5-specific implementation and operational notes below are historical evidence only. They do not override the 2026-12-27 owner decision above. In particular, any statement that Admin may not reveal an existing MPIN, that one-way hashing is the preferred final product behavior, or that the MPIN v5 workflow is the required Admin experience is superseded. Preserve legacy records until an approved migration plan is executed.
+
+
+## Implementasi aktif yang disetujui — Preview (2026-12-27)
+
+- Detail Siswa menjadi satu tempat untuk edit WhatsApp dan lihat/ganti MPIN.
+- Encrypted envelope menjadi sumber MPIN untuk akun yang sudah dienkripsi. Login tidak pernah fallback ke bcrypt jika envelope tersedia.
+- Akun yang belum memiliki envelope sementara tetap dapat login melalui verifier legacy. Setelah Admin menetapkan MPIN baru, envelope disimpan dan bcrypt lama dihapus secara atomik.
+- Snapshot baca-saja: 13 siswa, 9 envelope, 4 tanpa envelope, 12 bcrypt lama. Bcrypt tidak dapat dipulihkan; akun yang belum terenkripsi memerlukan MPIN baru dari Admin.
+- Perubahan ini diuji dan dirilis pada Preview saja; Production belum diubah.

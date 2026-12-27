@@ -31,10 +31,6 @@ begin
     raise exception 'Admin update RPC did not return true for a valid envelope.';
   end if;
 
-  if (select mpin from public.students where id=v_student) is not null then
-    raise exception 'Legacy bcrypt MPIN was not cleared after encrypted enrollment.';
-  end if;
-
   select envelope into v_returned
   from public.admin_reveal_student_mpin_v5(v_student,v_admin);
   if v_returned is distinct from v_envelope then
@@ -144,6 +140,14 @@ end
 $mpin_test$;
 
 reset role;
+
+do $legacy_hash_test$
+begin
+  if (select mpin from public.students where id='00000000-0000-4000-8000-000000000002') is not null then
+    raise exception 'Legacy bcrypt MPIN was not cleared after encrypted enrollment.';
+  end if;
+end
+$legacy_hash_test$;
 
 do $audit_test$
 declare

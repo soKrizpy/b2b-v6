@@ -21,11 +21,11 @@ Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta k
 - Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
 ### Batas otorisasi pekerjaan
-Persetujuan pemilik pada 2026-12-27 saat ini mencakup penetapan keputusan dan pembaruan dokumentasi ini. Implementasi kode, perubahan Supabase/schema/data/RPC/RLS, secrets/key, Auth/login, migrasi, pengujian dengan credential nyata, dan deployment tetap memerlukan instruksi implementasi terpisah serta rencana migrasi yang aman. Jangan mengubah atau menghapus data/credential yang ada sebelum rencana disetujui.
+Pemilik memberi instruksi implementasi eksplisit pada 2026-12-27 untuk workflow Admin MPIN recoverable-encrypted. Implementasi, tes, dan rollout login dibatasi ke Preview; tidak ada reset massal atau perubahan data siswa yang tidak diminta. Production secrets/keys, Auth/login Production, deployment, dan merge tetap memerlukan persetujuan rilis terpisah.
 
 ## Historical v5 route contract
 
-The route details below document the predecessor implementation only. Any rollout or login-flow changes require a separate approved implementation plan. The target product still requires six-digit MPIN login and recoverable encrypted storage so authorized Admins can reveal the current MPIN.
+The active Preview login route uses encrypted envelopes as the source of truth for enrolled students. It falls back to the legacy bcrypt verifier only when the matching student record exists but has no encrypted envelope. Unknown numbers, locked accounts, and accounts with an envelope never fall back to bcrypt.
 
 ## Status
 The Next.js Route Handler and the source-only migration are committed on `preview`. They are not operational until the migration is validated and separately approved/applied. No remote Supabase object or data has been changed.
@@ -56,7 +56,7 @@ The Next.js Route Handler and the source-only migration are committed on `previe
 
 ## Security boundaries
 - Public-schema PostgREST wrappers are callable only by service_role. Their SECURITY DEFINER implementations and credential storage remain in private.
-- Do not call legacy `verify_student_mpin`; it checks bcrypt against `public.students.mpin`.
+The legacy `verify_student_mpin` path is retained only as a compatibility fallback for a matched student with no encrypted envelope. Never use it if an envelope exists.
 - No legacy bcrypt fallback, no password change, no Auth user mutation, no plaintext logging, no ciphertext/key/token logging.
 - Existing legacy login and Edge Function remain untouched.
 
@@ -68,3 +68,11 @@ The Next.js Route Handler and the source-only migration are committed on `previe
 - 8/8 enrolled Production credentials use active KEK key ID `k2026-12-01`; all enrolled accounts have a unique valid normalized contact, confirmed Auth user, student role, and no active Auth ban.
 - Preview student login URL: https://bits2bytes-git-preview-sokrizpys-projects.vercel.app/student/login. The owner must perform a live login check with Joni; do not share MPIN in chat.
 - CI run [46832926543](https://github.com/soKrizpy/bits2bytes-v5/actions/runs/46832926543) passed. Live v5 login/session proof remains pending.
+
+
+## Rollout status — 2026-12-27
+
+- Preview login gate is enabled for the controlled rollout; Production remains on its existing legacy login path.
+- A matching student with an encrypted envelope is verified only by decrypting that envelope server-side. A matching student without an envelope may use the legacy verifier until Admin sets a new MPIN.
+- Admin update stores the new encrypted envelope and clears that student's legacy bcrypt value in the same database transaction. This makes the encrypted value authoritative for future login.
+- Current read-only snapshot: 13 students; 9 encrypted envelopes; 4 without an envelope; 12 legacy bcrypt values. Do not bulk-reset. Admin must set a new MPIN for each student whose old value cannot be recovered.
