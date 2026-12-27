@@ -16,13 +16,11 @@ concurrency:
 
 jobs:
   mpin-production-key-backup:
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/preview'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/preview' && contains(github.event.head_commit.message, '[mpin-backup-once]')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
-      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
-      VERCEL_ORG_ID: team_ddHuyYQbCyk9gGkZk56VTkQW
-      VERCEL_PROJECT_ID: prj_Ekeez0NDKZAW4oSL56sjm6tr5Dwz
+      E2E_BASE_URL: ${{ secrets.E2E_BASE_URL }}
       MPIN_BACKUP_RECOVERY_KEY: ${{ secrets.MPIN_BACKUP_RECOVERY_KEY }}
     steps:
       - name: Checkout
@@ -33,44 +31,54 @@ jobs:
         with:
           node-version: 22
 
-      - name: Pull Production environment securely from Vercel
+      - name: Wait for exact Preview deployment
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p .vercel
-          printf '{"projectId":"%s","orgId":"%s"}\n' "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
-          # GitHub Actions may inject a Development-scoped OIDC token. Use the
-          # explicitly configured Vercel token for the Production environment pull.
-          unset VERCEL_OIDC_TOKEN
-          npx --yes vercel@latest pull --yes --environment=production --token "$VERCEL_TOKEN"
-          test -s .env.production.local
-          npx --yes --package=dotenv-cli dotenv -e .env.production.local -- node --input-type=module <<'NODE'
-          import { appendFile } from "node:fs/promises";
-          import { randomUUID } from "node:crypto";
-          const activeKeyId = process.env.MPIN_KEK_ACTIVE_KEY_ID;
-          const keyring = process.env.MPIN_KEK_KEYRING;
-          const recoveryKey = process.env.MPIN_BACKUP_RECOVERY_KEY;
-          if (!activeKeyId || !keyring || !recoveryKey) throw new Error("Required MPIN backup inputs are missing.");
-          JSON.parse(keyring);
-          const delimiter = "MPIN_ENV_" + randomUUID().replaceAll("-", "");
-          await appendFile(process.env.GITHUB_ENV,
-            `MPIN_KEK_ACTIVE_KEY_ID<<${delimiter}\n${activeKeyId}\n${delimiter}\nMPIN_KEK_KEYRING<<${delimiter}\n${keyring}\n${delimiter}\n`);
+          if [ -z "${E2E_BASE_URL:-}" ]; then
+            echo "::error::E2E_BASE_URL is required for the isolated Preview backup endpoint."
+            exit 1
+          fi
+          endpoint="${E2E_BASE_URL%/}/api/deployment-info"
+          for attempt in $(seq 1 120); do
+            response="$(curl --silent --show-error --fail --max-time 10 "${endpoint}?sha=${GITHUB_SHA}" || true)"
+            actual_sha="$(printf '%s' "$response" | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{process.stdout.write(JSON.parse(s).commitSha ?? "")}catch{process.stdout.write("")}})')"
+            if [ "$actual_sha" = "$GITHUB_SHA" ]; then
+              echo "Preview serves the exact backup endpoint commit."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Exact Preview deployment did not become ready."
+          exit 1
+
+      - name: Request encrypted backup from Preview
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "${MPIN_BACKUP_RECOVERY_KEY:-}" || { echo "::error::Recovery key secret is missing."; exit 1; }
+          curl --silent --show-error --fail --max-time 30 \
+            --request POST \
+            --header "Authorization: Bearer ${MPIN_BACKUP_RECOVERY_KEY}" \
+            --header "Content-Length: 0" \
+            --output mpin-backup-response.json \
+            "${E2E_BASE_URL%/}/api/internal/mpin-backup"
+          node --input-type=module <<'NODE'
+          import { readFile, writeFile } from "node:fs/promises";
+          const response = JSON.parse(await readFile("mpin-backup-response.json", "utf8"));
+          if (response.verified !== true || !response.backup ||
+              response.backup.format !== "bits2bytes-mpin-keyring-backup" ||
+              response.backup.version !== 1 || response.backup.algorithm !== "AES-256-GCM") {
+            throw new Error("Preview did not return a verified encrypted MPIN backup.");
+          }
+          await writeFile("mpin-production-key-backup.json", JSON.stringify(response.backup, null, 2) + "\\n", {
+            encoding: "utf8", mode: 0o600, flag: "wx",
+          });
+          await import("node:fs/promises").then(({ unlink }) => unlink("mpin-backup-response.json"));
+          process.stdout.write("Verified encrypted backup received; plaintext keyring was not returned.\\n");
           NODE
-          rm -f .env.production.local
-          test -n "$MPIN_BACKUP_RECOVERY_KEY"
 
-      - name: Validate backup inputs without exposing secrets
-        shell: bash
-        run: |
-          set -euo pipefail
-          test -n "${MPIN_KEK_ACTIVE_KEY_ID:-}" || { echo "::error::Active MPIN key ID is missing after secure Vercel pull."; exit 1; }
-          test -n "${MPIN_KEK_KEYRING:-}" || { echo "::error::MPIN keyring is missing after secure Vercel pull."; exit 1; }
-          test -n "${MPIN_BACKUP_RECOVERY_KEY:-}" || { echo "::error::MPIN backup recovery key secret is missing."; exit 1; }
-
-      - name: Create encrypted Production key backup
-        run: node scripts/mpin-key-backup.mjs create mpin-production-key-backup.json
-
-      - name: Verify backup and test full in-memory restore
+      - name: Verify backup authentication and tamper rejection
         shell: bash
         run: |
           set -euo pipefail
@@ -79,24 +87,13 @@ jobs:
           import { readFile } from "node:fs/promises";
           import { restoreEncryptedBackup } from "./scripts/mpin-key-backup.mjs";
           const backup = JSON.parse(await readFile("mpin-production-key-backup.json", "utf8"));
-          const restored = restoreEncryptedBackup({
-            backup,
-            recoveryKeyBase64: process.env.MPIN_BACKUP_RECOVERY_KEY,
-          });
-          const expected = JSON.stringify(JSON.parse(process.env.MPIN_KEK_KEYRING));
-          if (restored.activeKeyId !== process.env.MPIN_KEK_ACTIVE_KEY_ID ||
-              restored.keyringJson !== expected) {
-            throw new Error("Restored keyring does not match the configured active Production keyring.");
-          }
+          const recoveryKeyBase64 = process.env.MPIN_BACKUP_RECOVERY_KEY;
+          restoreEncryptedBackup({ backup, recoveryKeyBase64 });
           const tampered = { ...backup, ciphertext: (backup.ciphertext[0] === "A" ? "B" : "A") + backup.ciphertext.slice(1) };
           let rejected = false;
-          try {
-            restoreEncryptedBackup({ backup: tampered, recoveryKeyBase64: process.env.MPIN_BACKUP_RECOVERY_KEY });
-          } catch {
-            rejected = true;
-          }
+          try { restoreEncryptedBackup({ backup: tampered, recoveryKeyBase64 }); } catch { rejected = true; }
           if (!rejected) throw new Error("Tampered backup was not rejected.");
-          process.stdout.write("Restore round-trip matches configured keyring; tamper rejection passed. No key material printed.\n");
+          process.stdout.write("Client-side restore authentication and tamper rejection passed.\\n");
           NODE
 
       - name: Upload encrypted backup artifact
