@@ -182,12 +182,17 @@ Pastikan fungsi memiliki tanggung jawab jelas, menerima data melalui parameter, 
 Tambahkan fungsi `ringkasan_pendaftaran(data)` yang mengembalikan satu string konfirmasi. Jangan mencetak dari fungsi tersebut. Uji hasilnya secara terpisah.
 
 ## Cek Pemahaman
-**Mengapa fungsi validasi sebaiknya mengembalikan nilai boolean, bukan langsung mencetak pesan?**
 
-A. Agar pemanggil dapat menentukan respons yang sesuai berdasarkan hasil validasi.  
-B. Agar fungsi dapat menghapus semua input pengguna.
+**## Cek Pemahaman**
 
-**Kunci:** A. Boolean memberi hasil yang dapat dipakai kembali oleh bagian program lain; tampilan pesan dapat dikelola terpisah.
+- **A:** Agar pemanggil dapat menentukan respons yang sesuai berdasarkan hasil validasi.
+- **B:** Agar fungsi dapat menghapus semua input pengguna.
+
+**Kunci: A.** Kunci: A. Boolean memberi hasil yang dapat dipakai kembali oleh bagian program lain; tampilan pesan dapat dikelola terpisah.
+
+**Feedback benar:** Tepat! Kunci: A. Boolean memberi hasil yang dapat dipakai kembali oleh bagian program lain; tampilan pesan dapat dikelola terpisah.
+
+**Feedback salah:** Belum tepat. Kunci: A. Boolean memberi hasil yang dapat dipakai kembali oleh bagian program lain; tampilan pesan dapat dikelola terpisah.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -380,12 +385,17 @@ Kumpulkan definisi dataclass, fungsi beranotasi, katalog contoh, dan hasil uji b
 Tambahkan field `lokasi: str = "Belum ditentukan"`. Buat fungsi yang mengembalikan daftar kode aset aktif. Jangan mengubah objek sumber saat membuat daftar hasil.
 
 ## Cek Pemahaman
-**Pernyataan mana yang tepat tentang type hints Python?**
 
-A. Type hints otomatis menolak semua nilai yang tipenya berbeda saat fungsi dipanggil.  
-B. Type hints mendokumentasikan tipe yang diharapkan, tetapi validasi runtime tetap perlu bila data harus diperiksa.
+**## Cek Pemahaman**
 
-**Kunci: B.** Anotasi tidak otomatis memaksa tipe pada pemanggilan fungsi Python biasa.
+- **A:** Type hints mendokumentasikan tipe yang diharapkan, tetapi validasi runtime tetap perlu bila data harus diperiksa.
+- **B:** Type hints otomatis menolak semua nilai yang tipenya berbeda saat fungsi dipanggil.
+
+**Kunci: A.** Anotasi tidak otomatis memaksa tipe pada pemanggilan fungsi Python biasa.
+
+**Feedback benar:** Tepat! Anotasi tidak otomatis memaksa tipe pada pemanggilan fungsi Python biasa.
+
+**Feedback salah:** Belum tepat. Anotasi tidak otomatis memaksa tipe pada pemanggilan fungsi Python biasa.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
