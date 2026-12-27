@@ -141,6 +141,14 @@ $mpin_test$;
 
 reset role;
 
+do $legacy_hash_test$
+begin
+  if (select mpin from public.students where id='00000000-0000-4000-8000-000000000002') is not null then
+    raise exception 'Legacy bcrypt MPIN was not cleared after encrypted enrollment.';
+  end if;
+end
+$legacy_hash_test$;
+
 do $audit_test$
 declare
   v_attempts integer;

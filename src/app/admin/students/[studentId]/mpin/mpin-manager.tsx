@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 
-type ApiResult = { success?: boolean; mpin?: string; error?: string; scanned?: number; rewrapped?: number; alreadyCurrent?: number; partial?: boolean };
+type ApiResult = { success?: boolean; mpin?: string; error?: string };
 
 function EyeIcon({ visible }: { visible: boolean }) {
   return visible ? (
@@ -68,41 +68,6 @@ export default function MpinManager({
     }
   }
 
-  async function rewrapAll() {
-    if (!window.confirm(
-      "Jalankan rewrap DEK untuk semua MPIN v5? Nilai MPIN siswa tidak berubah. Pastikan backup KEK terbaru sudah diverifikasi.",
-    )) return;
-
-    setBusy(true);
-    setError("");
-    setNotice("");
-    hideMpin();
-    try {
-      const response = await fetch("/api/admin/mpin/rewrap", {
-        method: "POST",
-        cache: "no-store",
-        credentials: "same-origin",
-      });
-      const result = (await response.json()) as ApiResult;
-      if (!response.ok || !result.success) {
-        if (result.partial) {
-          setNotice(
-            `Proses berhenti sebagian: ${result.rewrapped ?? 0} DEK diperbarui dari ${result.scanned ?? 0} data yang diperiksa. Jalankan kembali setelah penyebab diperbaiki.`,
-          );
-        }
-        setError(result.error || "Rotasi kunci belum berhasil.");
-        return;
-      }
-      setNotice(
-        `Rotasi selesai: ${result.rewrapped ?? 0} DEK diperbarui; ${result.alreadyCurrent ?? 0} sudah menggunakan key aktif.`,
-      );
-    } catch {
-      setError("Rotasi kunci tidak dapat dijalankan saat ini.");
-    } finally {
-      setBusy(false);
-    }
-  }
-
   async function update(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!/^\\d{6}$/.test(newMpin)) return;
@@ -127,7 +92,7 @@ export default function MpinManager({
         return;
       }
       setNewMpin("");
-      setNotice("MPIN baru berhasil dienkripsi dan disimpan.");
+      setNotice("MPIN baru berhasil disimpan dengan aman.");
     } catch {
       setError("MPIN belum dapat disimpan. Silakan coba lagi.");
     } finally {
@@ -139,8 +104,7 @@ export default function MpinManager({
     <div className="mpin-manager">
       {!enabled ? (
         <p className="mpin-warning" role="status">
-          Pengelolaan MPIN v5 masih terkunci. Aktifkan hanya setelah KEK server-side,
-          backup terenkripsi, dan uji pemulihan selesai.
+          Pengelolaan MPIN belum tersedia. Periksa konfigurasi keamanan server.
         </p>
       ) : (
         <>
@@ -192,17 +156,7 @@ export default function MpinManager({
               </button>
             </form>
           </section>
-          <section className="mpin-section">
-            <h2>Rotasi kunci enkripsi</h2>
-            <p>
-              Rewrap membungkus ulang DEK dengan KEK aktif tanpa mengubah MPIN atau ciphertext.
-              Pastikan backup terbaru sudah diverifikasi sebelum menjalankan.
-            </p>
-            <button className="mpin-button" type="button" onClick={rewrapAll} disabled={busy}>
-              {busy ? "Memproses..." : "Jalankan rewrap DEK"}
-            </button>
-          </section>
-        </>
+       </>
       )}
       {notice ? <p className="mpin-message" role="status">{notice}</p> : null}
       {error ? <p className="mpin-error" role="alert">{error}</p> : null}

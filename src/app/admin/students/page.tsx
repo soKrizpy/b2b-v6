@@ -141,9 +141,8 @@ export default async function AdminStudentsPage({
                       <AdminStudentMpinReveal studentId={student.id} />
                     </div>
                     <div className="admin-student-actions" role="cell">
-                      <Link className="admin-student-action mpin-button mpin-button-secondary" href={"/admin/students/" + encodeURIComponent(student.id) + "/edit"}>Edit Data</Link>
+                      <Link className="admin-student-action mpin-button mpin-button-secondary" href={"/admin/students/" + encodeURIComponent(student.id) + "/edit"}>Detail Siswa</Link>
                       <Link className="admin-student-action mpin-button mpin-button-secondary" href={"/admin/students/" + encodeURIComponent(student.id) + "/topics"}>Buka Topik</Link>
-                      <Link className="admin-student-action mpin-button" href={"/admin/students/" + encodeURIComponent(student.id) + "/mpin"}>Kelola MPIN</Link>
                     </div>
                   </li>
                 ))}

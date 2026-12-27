@@ -271,6 +271,23 @@ describe("POST /api/student/login", () => {
     expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
   });
 
+  it("fails closed for a student without an encrypted credential and never invokes the hash verifier", async () => {
+    vi.stubEnv("MPIN_V5_LOGIN_ENABLED", "true");
+    const fakes = setupV5({
+      reservation: [{ student_id: STUDENT_ID, envelope: null, allowed: false }],
+    });
+
+    const response = await POST(makeRequest());
+    expect(response.status).toBe(401);
+    expect(await response.json()).toEqual({
+      error: "Nomor WhatsApp atau MPIN tidak sesuai, atau login sedang dibatasi.",
+    });
+    expect(fakes.rpc).toHaveBeenLastCalledWith("finish_student_mpin_login_v5", {
+      p_phone: "081234567890", p_success: false,
+    });
+    expect(mocks.createSupabaseServerClient).not.toHaveBeenCalled();
+  });
+
   it("rejects an unenrolled or locked account without disclosing which condition applied", async () => {
     vi.stubEnv("MPIN_V5_LOGIN_ENABLED", "true");
     const fakes = setupV5({ reservation: [{ student_id: null, envelope: null, allowed: false }] });

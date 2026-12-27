@@ -110,13 +110,14 @@ async function v5Login(phone: string, suppliedMpin: string) {
   );
 
   if (candidates.length === 0) {
-    // A phone can now map to multiple children. A missing credential, unknown
-    // number, or lockout still produces the same public response.
+    // The encrypted-login rollout is fail-closed: accounts without an
+    // encrypted credential must receive a new MPIN from Admin first.
     if (reservations.length > 0) {
-      await admin.rpc("finish_student_mpin_login_v5", {
+      const { error: finishError } = await admin.rpc("finish_student_mpin_login_v5", {
         p_phone: phone,
         p_success: false,
       });
+      if (finishError) return json(503, { error: SERVICE_ERROR });
     }
     return json(401, { error: GENERIC_LOGIN_ERROR });
   }
@@ -242,8 +243,9 @@ export async function POST(request: Request) {
   }
 
   try {
-    // Keep the deployed bcrypt verifier as the default until a separately
-    // tested rollout enables v5 and students have been safely enrolled.
+    // Keep this gate enabled in Preview: encrypted login requires an envelope
+    // and fails closed for unenrolled records. A disabled gate is reserved for
+    // the existing Production compatibility route until its separate migration.
     if (process.env.MPIN_V5_LOGIN_ENABLED !== "true") {
       return await legacyLogin(phone, mpin);
     }
