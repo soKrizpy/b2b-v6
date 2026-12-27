@@ -1,7 +1,7 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import type { AdminStudentEditorData } from "@/lib/admin/student-editor";
-import MpinManager from "../../mpin/mpin-manager";
+import MpinManager from "../mpin/mpin-manager";
 
 export default function StudentEditor({ student, mpinEnabled }: { student: AdminStudentEditorData; mpinEnabled: boolean }) {
   const [fullName, setFullName] = useState(student.fullName);
