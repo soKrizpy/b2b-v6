@@ -1,8 +1,9 @@
 "use client";
 import { useState, type FormEvent } from "react";
 import type { AdminStudentEditorData } from "@/lib/admin/student-editor";
+import MpinManager from "../../mpin/mpin-manager";
 
-export default function StudentEditor({ student }: { student: AdminStudentEditorData }) {
+export default function StudentEditor({ student, mpinEnabled }: { student: AdminStudentEditorData; mpinEnabled: boolean }) {
   const [fullName, setFullName] = useState(student.fullName);
   const [grade, setGrade] = useState(student.grade);
   const [whatsapp, setWhatsapp] = useState(student.whatsapp);
@@ -64,6 +65,11 @@ export default function StudentEditor({ student }: { student: AdminStudentEditor
       <input id="student-whatsapp" value={whatsapp} onChange={(event) => setWhatsapp(event.target.value)} maxLength={32} />
       <button className="mpin-button" type="submit" disabled={busy !== "" || !fullName.trim()}>{busy === "profile" ? "Menyimpan..." : "Simpan Data Siswa"}</button>
     </form>
+    <section className="mpin-form">
+      <h2>MPIN Siswa</h2>
+      <p className="mpin-description">Lihat MPIN yang sedang digunakan atau ganti MPIN tanpa mengubah nomor WhatsApp.</p>
+      <MpinManager studentId={student.id} enabled={mpinEnabled} />
+    </section>
     <section className="mpin-form">
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
         <div><h2>Daftar modul siswa</h2><p className="mpin-description">Setiap modul memiliki status sendiri. Perubahan satu modul tidak memengaruhi modul lain.</p></div>
