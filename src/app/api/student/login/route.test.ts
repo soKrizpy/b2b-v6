@@ -271,6 +271,24 @@ describe("POST /api/student/login", () => {
     expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
   });
 
+  it("uses legacy verification only when the matched student has no encrypted credential", async () => {
+    vi.stubEnv("MPIN_V5_LOGIN_ENABLED", "true");
+    const v5 = setupV5({
+      reservation: [{ student_id: STUDENT_ID, envelope: null, allowed: false }],
+    });
+    const legacy = setupLegacy();
+
+    const response = await POST(makeRequest());
+    expect(response.status).toBe(200);
+    expect(await response.json()).toEqual({ success: true, user: { id: STUDENT_ID } });
+    expect(legacy.invoke).toHaveBeenCalledWith("student-mpin-login", {
+      body: { phone: "081234567890", mpin: "123456" },
+    });
+    expect(v5.rpc).toHaveBeenLastCalledWith("finish_student_mpin_login_v5", {
+      p_phone: "081234567890", p_success: true,
+    });
+  });
+
   it("rejects an unenrolled or locked account without disclosing which condition applied", async () => {
     vi.stubEnv("MPIN_V5_LOGIN_ENABLED", "true");
     const fakes = setupV5({ reservation: [{ student_id: null, envelope: null, allowed: false }] });
