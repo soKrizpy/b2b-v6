@@ -194,4 +194,4 @@ The remaining v5-specific implementation and operational notes below are histori
 - Encrypted envelope menjadi sumber MPIN untuk akun yang sudah dienkripsi. Login tidak pernah fallback ke bcrypt jika envelope tersedia.
 - Akun yang belum memiliki envelope sementara tetap dapat login melalui verifier legacy. Setelah Admin menetapkan MPIN baru, envelope disimpan dan bcrypt lama dihapus secara atomik.
 - Snapshot baca-saja: 13 siswa, 9 envelope, 4 tanpa envelope, 12 bcrypt lama. Bcrypt tidak dapat dipulihkan; akun yang belum terenkripsi memerlukan MPIN baru dari Admin.
-- Perubahan ini diuji dan dirilis pada Preview saja; Production belum diubah.
+Perubahan aplikasi diuji dan dirilis pada Preview saja. Migration Supabase `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` sudah diterapkan pada project bersama; migrasi hanya mengubah fungsi RPC dan tidak mengubah row siswa. Production app tetap memakai login legacy dan gate Admin MPIN Production tidak diaktifkan.

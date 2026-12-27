@@ -214,6 +214,7 @@ The rewrap migration is source-only and has passed disposable PostgreSQL 17 CI s
 ## Current environment status — 2026-12-27
 
 - Preview has a server-only KEK keyring and active key ID configured; Admin reveal/update is enabled there.
+- Supabase migration `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` updates only the private Admin MPIN update function; it does not mutate existing student rows or MPINs.
 - Production KEK configuration and Production login/Admin rollout are not changed by this work.
 - Preserve the Preview keyring and its independently encrypted recovery backup. Never copy Preview keys into Production. Production setup requires its own keyring and restore-tested backup before rollout.
 - No plaintext MPIN, DEK, or KEK is stored in application data or documentation.

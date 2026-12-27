@@ -28,7 +28,7 @@ Pemilik memberi instruksi implementasi eksplisit pada 2026-12-27 untuk workflow 
 The remainder of this document describes the existing v5 implementation as historical technical context. It is not the desired final Admin experience and must not be treated as approval to retain a complicated workflow or to make implementation changes.
 
 ## Status
-Preview implementation is active: the Admin student detail page combines WhatsApp editing with MPIN reveal/update. The server-side AES-256-GCM keyring and Admin feature gate are configured for Preview only. Login uses encrypted envelopes for enrolled accounts and legacy bcrypt fallback only when the matching account has no envelope. The legacy bcrypt value is cleared transactionally after an encrypted MPIN replacement is stored.
+Preview implementation is active: the Admin student detail page combines WhatsApp editing with MPIN reveal/update. Supabase migration `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` is applied; the private update RPC clears the legacy bcrypt value only after the encrypted envelope is stored in the same transaction. The server-side AES-256-GCM keyring and Admin/login gates are configured for Preview only. Production remains on its legacy login path.
 
 ## Admin student list
 It does not select the legacy `mpin` column or expose credentials. Each row links to the protected Detail Siswa page, where WhatsApp and MPIN controls are together. Query failures show a generic error without database details.

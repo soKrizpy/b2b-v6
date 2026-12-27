@@ -72,7 +72,9 @@ The legacy `verify_student_mpin` path is retained only as a compatibility fallba
 
 ## Rollout status — 2026-12-27
 
-- Preview login gate is enabled for the controlled rollout; Production remains on its existing legacy login path.
+- Preview login gate `MPIN_V5_LOGIN_ENABLED=true` is enabled for the controlled rollout; the Preview Admin reveal/update gate and server-side KEK keyring are also enabled. Production remains on its existing legacy login path.
 - A matching student with an encrypted envelope is verified only by decrypting that envelope server-side. A matching student without an envelope may use the legacy verifier until Admin sets a new MPIN.
 - Admin update stores the new encrypted envelope and clears that student's legacy bcrypt value in the same database transaction. This makes the encrypted value authoritative for future login.
 - Current read-only snapshot: 13 students; 9 encrypted envelopes; 4 without an envelope; 12 legacy bcrypt values. Do not bulk-reset. Admin must set a new MPIN for each student whose old value cannot be recovered.
+
+- Exact-commit CI run `52059755527` passed TypeScript/unit validation, migration smoke, and Playwright E2E. The E2E job was rerun after the Preview login gate was enabled.

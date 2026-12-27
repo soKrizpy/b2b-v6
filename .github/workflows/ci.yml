@@ -206,7 +206,7 @@ jobs:
         run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261201170000_student_mpin_v5_rewrap.sql
 
       - name: Apply Admin MPIN legacy-hash retirement migration
-        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261227050000_student_mpin_clear_legacy_hash_after_enrollment.sql
+        run: psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261227050144_student_mpin_clear_legacy_hash_after_enrollment.sql
 
       - name: Verify MPIN RPCs, audit, grants, and legacy isolation
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/mpin_v5_smoke.sql
