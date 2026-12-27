@@ -1,6 +1,7 @@
 name: Bits2Bytes CI
 
 on:
+  workflow_dispatch:
   push:
     branches: [preview, v6]
   pull_request:
