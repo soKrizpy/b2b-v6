@@ -1,5 +1,13 @@
 # Agent Instructions — Bits2Bytes v6
 
+## Current MPIN Production state — 2026-12-27
+
+The owner explicitly authorized the Production rollout. The MPIN-only release is live at `https://bits2bytes.vercel.app` on commit `4930391da84e7655462f2173b7a4187a4e12d342`. Production and Preview share the same Supabase project; the active key ID is `k2026-12-01`, and the server-side Sensitive keyring is scoped to both environments. Both Admin and encrypted-login gates are enabled. Login fails closed for students without encrypted envelopes; no bcrypt fallback is allowed while the gate is true.
+
+The owner confirmed four students without encrypted envelopes are inactive. Leave them unchanged; do not reset them or create replacement MPINs without an explicit Admin action. Nine encrypted envelopes remain active. No bulk reset or key rotation was performed.
+
+**Recovery constraint:** an encrypted backup artifact and restore test remain unverified. Do not rotate, replace, or delete the active KEK until a separate encrypted backup has been created and restored successfully in a disposable environment.
+
 Read this file and `README.md` before every task. README is the project authority; this file defines the operational routine. This repository is `soKrizpy/b2b-v6`; do not apply old-repository assumptions without verification.
 
 
@@ -24,16 +32,16 @@ Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta k
 - Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
 ### Batas otorisasi pekerjaan
-Pemilik kemudian secara eksplisit memerintahkan implementasi pada 2026-12-27. Cakupan aktif: alur Admin detail siswa (edit WhatsApp, lihat/ganti MPIN), penyimpanan MPIN recoverable-encrypted, login Preview yang hanya menerima encrypted envelope (tanpa fallback bcrypt), penghapusan bcrypt lama setelah akun berhasil dienkripsi, serta tes dan dokumentasi terkait. Pekerjaan aplikasi dan konfigurasi hanya pada Preview. Jangan melakukan reset massal, mengubah MPIN siswa tanpa tindakan Admin yang disengaja, mengubah Production secrets/keys, atau merge/deploy Production tanpa persetujuan terpisah.
+Pemilik kemudian secara eksplisit memerintahkan implementasi dan rollout MPIN Production pada 2026-12-27. Cakupan aktif: alur Admin detail siswa (edit WhatsApp, lihat/ganti MPIN), penyimpanan recoverable-encrypted, login encrypted-only tanpa fallback bcrypt saat gate aktif, dan dokumentasi/tes terkait. Production sudah dirilis pada commit `4930391da84e7655462f2173b7a4187a4e12d342`. Empat akun tanpa envelope dinyatakan tidak aktif dan dibiarkan tanpa perubahan. Jangan melakukan reset massal atau rotasi/penghapusan KEK sebelum backup terenkripsi dan restore test diverifikasi.
 
 ## MPIN authorization boundary
 
-The owner's follow-up instruction on 2026-12-27 explicitly authorizes implementation of the scoped recoverable-encryption Admin MPIN workflow. Keep work on `preview`; Preview encrypted login fails closed for students without encrypted credentials; Production legacy login remains unchanged until a separate rollout, and clear a student's legacy bcrypt value only in the same transaction that stores their encrypted replacement. Do not bulk-reset student credentials or change Production secrets, keys, or deployments without separate approval. Follow `docs/AUTH_AND_MPIN.md`.
+The owner explicitly authorized and completed the MPIN-only Production rollout on 2026-12-27. Production and Preview now use encrypted-only login when `MPIN_V5_LOGIN_ENABLED=true`; there is no bcrypt fallback while enabled. The four accounts without envelopes are confirmed inactive and remain untouched. Per-student legacy bcrypt values are cleared only in the same transaction that stores an encrypted replacement. Do not bulk-reset credentials or rotate/delete the KEK before encrypted backup recovery is verified. Follow `docs/AUTH_AND_MPIN.md`.
 
 
 ## Mandatory AI agent responsibility boundaries
 
-Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **ChatGPT owns CURRICULUM + UI/UX and the explicitly approved internal curriculum integration. The owner also explicitly authorizes the scoped recoverable-encryption Admin MPIN workflow on Preview (2026-12-27): edit WhatsApp, reveal/replace MPIN, use encrypted envelopes for enrolled students, require an encrypted envelope for Preview login (no bcrypt fallback), keep the disabled-gate legacy path only for the current Production compatibility period, and clear a student's bcrypt value only after an encrypted replacement is stored atomically. This does not authorize bulk MPIN resets, Production secrets/keys, Production login rollout, merge, or Production deployment.** The primary development agent retains ownership of other backend/database/Auth/security/infrastructure work. No new module ID may be guessed; never use mock/localStorage fallback.
+Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **ChatGPT owns CURRICULUM + UI/UX and the explicitly approved internal curriculum integration. The owner also explicitly authorized and completed the recoverable-encryption MPIN rollout to Production on 2026-12-27: Admin may edit WhatsApp and reveal/replace MPIN; student credentials use AES-256-GCM envelopes; login is encrypted-only when the gate is enabled; legacy bcrypt is cleared only after an encrypted replacement is atomically stored. Four inactive accounts without envelopes are intentionally untouched. Do not bulk-reset credentials or rotate/delete the KEK before backup recovery is verified.** Other backend/database/Auth/security/infrastructure work remains outside scope unless separately authorized. No new module ID may be guessed; never use mock/localStorage fallback.
 
 
 ## Before changing anything
