@@ -115,12 +115,17 @@ Sertakan sumber data, tiga comprehension, penjelasan filter versus conditional e
 Buat dictionary yang mengelompokkan nama siswa berdasarkan kategori nilai. Gunakan comprehension hanya bila hasilnya tetap mudah dipahami; solusi loop biasa juga boleh dan bandingkan keterbacaannya.
 
 ## Cek Pemahaman
-**Apa perbedaan filter `if` dan conditional expression di dalam comprehension?**
 
-A. Filter `if` memilih item yang masuk; conditional expression menentukan nilai hasil untuk setiap item.  
-B. Keduanya selalu menghapus item yang nilainya salah.
+**## Cek Pemahaman**
+
+- **A:** Filter `if` memilih item yang masuk; conditional expression menentukan nilai hasil untuk setiap item.
+- **B:** Keduanya selalu menghapus item yang nilainya salah.
 
 **Kunci: A.** Filter menentukan apakah item diproses, sedangkan conditional expression memilih ekspresi hasil.
+
+**Feedback benar:** Tepat! Filter menentukan apakah item diproses, sedangkan conditional expression memilih ekspresi hasil.
+
+**Feedback salah:** Belum tepat. Filter menentukan apakah item diproses, sedangkan conditional expression memilih ekspresi hasil.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -277,14 +282,17 @@ Kumpulkan iterator manual, generator filter, contoh `yield from`, serta pengujia
 Buat generator nomor halaman yang menghasilkan rentang angka per 10 item. Hentikan generator setelah batas tertentu tanpa membangun seluruh daftar nomor di awal.
 
 ## Cek Pemahaman
-**Apa kelebihan utama generator untuk aliran data yang diproses bertahap?**
 
-A. Generator selalu menyimpan semua hasil di memori sejak awal.  
-B. Generator mengubah setiap nilai menjadi dictionary.  
-C. Generator dapat menghasilkan nilai saat diminta sehingga tidak perlu membangun seluruh hasil sekaligus.  
-D. Generator otomatis menjalankan pekerjaan pada banyak thread.
+**## Cek Pemahaman**
 
-**Kunci: C.** Generator mendukung pemrosesan lazy; nilai dihasilkan saat iterasi memintanya.
+- **A:** Generator dapat menghasilkan nilai saat diminta sehingga tidak perlu membangun seluruh hasil sekaligus.
+- **B:** Generator selalu menyimpan semua hasil di memori sejak awal.
+
+**Kunci: A.** Generator mendukung pemrosesan lazy; nilai dihasilkan saat iterasi memintanya.
+
+**Feedback benar:** Tepat! Generator mendukung pemrosesan lazy; nilai dihasilkan saat iterasi memintanya.
+
+**Feedback salah:** Belum tepat. Generator mendukung pemrosesan lazy; nilai dihasilkan saat iterasi memintanya.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
