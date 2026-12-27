@@ -115,12 +115,17 @@ Serahkan decorator, dua fungsi uji, hasil pemeriksaan metadata, dan skenario exc
 Buat decorator berparameter untuk memberi label log. Pastikan `wraps` tetap dipakai dan exception fungsi asli tetap diteruskan ke pemanggil.
 
 ## Cek Pemahaman
-Apa peran `functools.wraps` dalam decorator?
 
-A. Menjalankan fungsi dua kali untuk membandingkan hasil.  
-B. Mempertahankan metadata fungsi asli pada wrapper.
+**## Cek Pemahaman**
 
-**Kunci: B.** `wraps` membantu menjaga nama, docstring, dan atribut metadata lain dari fungsi yang dibungkus.
+- **A:** Mempertahankan metadata fungsi asli pada wrapper.
+- **B:** Menjalankan fungsi dua kali untuk membandingkan hasil.
+
+**Kunci: A.** `wraps` membantu menjaga nama, docstring, dan atribut metadata lain dari fungsi yang dibungkus.
+
+**Feedback benar:** Tepat! `wraps` membantu menjaga nama, docstring, dan atribut metadata lain dari fungsi yang dibungkus.
+
+**Feedback salah:** Belum tepat. `wraps` membantu menjaga nama, docstring, dan atribut metadata lain dari fungsi yang dibungkus.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -278,12 +283,17 @@ Sertakan contoh file context manager bawaan, context manager buatan, dan hasil u
 Buat context manager sederhana untuk mengukur durasi suatu blok dengan `perf_counter()`. Pastikan catatan akhir tetap muncul jika blok memunculkan exception.
 
 ## Cek Pemahaman
-Apa manfaat utama penggunaan `with` saat membuka file?
 
-A. Mengubah file menjadi list secara otomatis.  
-B. Menjamin file ditutup saat blok selesai, termasuk ketika terjadi exception.
+**## Cek Pemahaman**
 
-**Kunci: B.** Context manager mengelola siklus hidup sumber daya agar pembersihan tidak bergantung pada ingatan pemrogram.
+- **A:** Menjamin file ditutup saat blok selesai, termasuk ketika terjadi exception.
+- **B:** Mengubah file menjadi list secara otomatis.
+
+**Kunci: A.** Context manager mengelola siklus hidup sumber daya agar pembersihan tidak bergantung pada ingatan pemrogram.
+
+**Feedback benar:** Tepat! Context manager mengelola siklus hidup sumber daya agar pembersihan tidak bergantung pada ingatan pemrogram.
+
+**Feedback salah:** Belum tepat. Context manager mengelola siklus hidup sumber daya agar pembersihan tidak bergantung pada ingatan pemrogram.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
