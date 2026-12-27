@@ -127,12 +127,17 @@ Serahkan test case, mock, assert pemanggilan, dan hasil test runner. Jelaskan ap
 Uji exception menggunakan `assertRaises`. Buat mock yang memunculkan exception tertentu dan pastikan aplikasi mengubahnya menjadi pesan aman tanpa membocorkan detail internal.
 
 ## Cek Pemahaman
-Apa yang dibuktikan oleh mock dalam unit test?
 
-A. Bahwa layanan eksternal sungguhan pasti tersedia.  
-B. Bahwa kode berperilaku sesuai skenario ketika dependensi pengganti memberikan perilaku yang ditentukan.
+**## Cek Pemahaman**
 
-**Kunci: B.** Mock mengisolasi unit dan memungkinkan skenario terkendali; ia bukan bukti integrasi nyata.
+- **A:** Bahwa kode berperilaku sesuai skenario ketika dependensi pengganti memberikan perilaku yang ditentukan.
+- **B:** Bahwa layanan eksternal sungguhan pasti tersedia.
+
+**Kunci: A.** Mock mengisolasi unit dan memungkinkan skenario terkendali; ia bukan bukti integrasi nyata.
+
+**Feedback benar:** Tepat! Mock mengisolasi unit dan memungkinkan skenario terkendali; ia bukan bukti integrasi nyata.
+
+**Feedback salah:** Belum tepat. Mock mengisolasi unit dan memungkinkan skenario terkendali; ia bukan bukti integrasi nyata.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -292,12 +297,17 @@ Serahkan baseline, test kesetaraan, pengukuran berulang, perubahan refactoring, 
 Jalankan cProfile pada fungsi yang memproses list dan identifikasi fungsi dengan waktu kumulatif terbesar. Tulis satu usulan perbaikan dan ukur ulang.
 
 ## Cek Pemahaman
-Kapan sebaiknya optimasi dilakukan?
 
-A. Sebelum memahami perilaku program.  
-B. Setelah ada pengukuran atau bukti bottleneck dan test menjaga perilaku.
+**## Cek Pemahaman**
 
-**Kunci: B.** Ukur dan pastikan kebenaran lebih dahulu agar optimasi tepat sasaran.
+- **A:** Setelah ada pengukuran atau bukti bottleneck dan test menjaga perilaku.
+- **B:** Sebelum memahami perilaku program.
+
+**Kunci: A.** Ukur dan pastikan kebenaran lebih dahulu agar optimasi tepat sasaran.
+
+**Feedback benar:** Tepat! Ukur dan pastikan kebenaran lebih dahulu agar optimasi tepat sasaran.
+
+**Feedback salah:** Belum tepat. Ukur dan pastikan kebenaran lebih dahulu agar optimasi tepat sasaran.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
