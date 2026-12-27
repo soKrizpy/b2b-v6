@@ -39,7 +39,10 @@ jobs:
           set -euo pipefail
           mkdir -p .vercel
           printf '{"projectId":"%s","orgId":"%s"}\n' "$VERCEL_PROJECT_ID" "$VERCEL_ORG_ID" > .vercel/project.json
-          npx --yes vercel@latest pull --yes --environment=production
+          # GitHub Actions may inject a Development-scoped OIDC token. Use the
+          # explicitly configured Vercel token for the Production environment pull.
+          unset VERCEL_OIDC_TOKEN
+          npx --yes vercel@latest pull --yes --environment=production --token "$VERCEL_TOKEN"
           test -s .env.production.local
           npx --yes --package=dotenv-cli dotenv -e .env.production.local -- node --input-type=module <<'NODE'
           import { appendFile } from "node:fs/promises";
