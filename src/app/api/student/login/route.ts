@@ -110,8 +110,24 @@ async function v5Login(phone: string, suppliedMpin: string) {
   );
 
   if (candidates.length === 0) {
-    // A phone can now map to multiple children. A missing credential, unknown
-    // number, or lockout still produces the same public response.
+    // Keep legacy bcrypt verification only for students who have not yet
+    // received a recoverable encrypted credential. Never fall back when the
+    // phone is unknown, locked, or any sibling already has an envelope.
+    const hasUnenrolledStudent = reservations.some((candidate) =>
+      typeof candidate.student_id === "string" &&
+      candidate.envelope == null &&
+      candidate.allowed === false
+    );
+    if (hasUnenrolledStudent) {
+      const legacyResponse = await legacyLogin(phone, suppliedMpin);
+      const { error: finishError } = await admin.rpc("finish_student_mpin_login_v5", {
+        p_phone: phone,
+        p_success: legacyResponse.status === 200,
+      });
+      return finishError
+        ? json(503, { error: SERVICE_ERROR })
+        : legacyResponse;
+    }
     if (reservations.length > 0) {
       await admin.rpc("finish_student_mpin_login_v5", {
         p_phone: phone,
