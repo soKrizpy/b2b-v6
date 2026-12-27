@@ -24,15 +24,23 @@ export default async function AdminStudentEditPage({
   if (!UUID_PATTERN.test(studentId)) notFound();
   const student = await getAdminStudentEditor(studentId);
   if (!student) notFound();
+  const hasServerKey = Boolean(
+    process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY,
+  );
+  const mpinEnabled =
+    process.env.MPIN_V5_ADMIN_ENABLED === "true" &&
+    Boolean(process.env.MPIN_KEK_ACTIVE_KEY_ID) &&
+    Boolean(process.env.MPIN_KEK_KEYRING) &&
+    hasServerKey;
 
   return (
     <main className="page mpin-page">
       <Link className="mpin-back-link" href="/admin/students">← Kembali ke daftar siswa</Link>
       <section className="mpin-card">
         <p className="mpin-eyebrow">BITS2BYTES · ADMIN · PENGGUNA</p>
-        <h1>Edit Data Siswa</h1>
-        <p className="mpin-description">Ubah informasi siswa dan kelola daftar modul. Setiap modul dapat diaktifkan atau dijeda secara terpisah tanpa mengubah status modul lainnya.</p>
-        <StudentEditor student={student} />
+        <h1>Detail Siswa</h1>
+        <p className="mpin-description">Lihat dan ubah nomor WhatsApp serta MPIN siswa. Admin juga dapat mengelola modul belajar siswa.</p>
+        <StudentEditor student={student} mpinEnabled={mpinEnabled} />
       </section>
     </main>
   );
