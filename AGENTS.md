@@ -3,26 +3,32 @@
 Read this file and `README.md` before every task. README is the project authority; this file defines the operational routine. This repository is `soKrizpy/b2b-v6`; do not apply old-repository assumptions without verification.
 
 
-## FINAL MPIN POLICY — IMMUTABLE UNLESS OWNER EXPLICITLY REVISES IT
+## Keputusan Pemilik — Pengelolaan MPIN yang Dapat Dipulihkan (2026-12-27)
 
-**The current MPIN rules are final. Do not change, reinterpret, weaken, expand, replace, or introduce new MPIN rules or behavior.** This applies to every AI agent, developer, branch, environment, and deployment.
+Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta keputusan v5 terdahulu yang bertentangan.
 
-- Treat the existing MPIN policy and the owner's latest explicit decisions as the sole governing rules. Do not revive superseded v5 plans or historical approvals.
-- Do not make unsolicited MPIN improvements, experiments, redesigns, migrations, security-model changes, UI changes, or configuration changes.
-- Do not alter these written MPIN rules or their priority/order as part of another task.
-- Only the owner may explicitly request a specific revision to the MPIN policy itself. Until such a request is given, preserve the rules verbatim and stop if a task conflicts with them.
+### Kebutuhan produk Admin
+- Pada detail siswa, Admin yang telah terautentikasi dan terotorisasi dapat melihat nomor WhatsApp dan MPIN siswa yang sedang berlaku.
+- Admin dapat mengubah nomor WhatsApp tanpa harus mengganti MPIN.
+- Admin dapat langsung menetapkan/mengganti MPIN enam digit siswa.
+- Tampilan dan alur Admin harus sederhana; jangan mewajibkan prosedur operasional MPIN v5 yang berbelit-belit untuk pekerjaan rutin tersebut.
 
-## OWNER-ONLY MPIN CHANGE FREEZE — 2026-12-25 (HIGHEST PRIORITY)
+### Model penyimpanan dan batas keamanan
+- MPIN harus disimpan dalam bentuk enkripsi yang dapat didekripsi kembali oleh backend yang berwenang. Hash satu arah tidak memenuhi kebutuhan reveal berulang.
+- Dilarang menyimpan MPIN sebagai plaintext di database, log, source code, backup tidak terenkripsi, atau respons umum.
+- Gunakan authenticated encryption (AES-256-GCM envelope encryption dengan DEK per record dan KEK server-side) atau desain setara yang ditinjau secara keamanan. Kunci hanya boleh berada di secret store server-side; sediakan rotasi dan pemulihan kunci yang dapat diuji.
+- Reveal dan update hanya boleh dilakukan melalui operasi server-side dengan pemeriksaan role Admin dan otorisasi target siswa. Respons sensitif harus private/no-store; jangan pernah mengirim MPIN atau envelope melalui daftar siswa umum.
+- Catat peristiwa reveal/update tanpa mencatat MPIN, ciphertext, DEK, KEK, token, atau request body sensitif.
+- Login siswa tetap menggunakan MPIN enam digit dan harus diverifikasi server-side dengan proteksi percobaan berulang. MPIN bukan password Supabase Auth.
+- Hash bcrypt lama tidak dapat dibalik menjadi MPIN asli. Jangan mengklaim dapat memulihkannya, jangan menghapus atau mengganti diam-diam. Akun lama yang hanya memiliki hash memerlukan rencana migrasi/penggantian MPIN yang disetujui pemilik.
+- Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
-**MPIN is strictly off-limits unless the owner gives a new, explicit, operation-specific written instruction.** This rule supersedes every older MPIN/v5 decision, implementation note, migration plan, rollout flag instruction, and historical approval anywhere in this repository.
+### Batas otorisasi pekerjaan
+Persetujuan pemilik pada 2026-12-27 saat ini mencakup penetapan keputusan dan pembaruan dokumentasi ini. Implementasi kode, perubahan Supabase/schema/data/RPC/RLS, secrets/key, Auth/login, migrasi, pengujian dengan credential nyata, dan deployment tetap memerlukan instruksi implementasi terpisah serta rencana migrasi yang aman. Jangan mengubah atau menghapus data/credential yang ada sebelum rencana disetujui.
 
-- Do not create, edit, refactor, enable, disable, remove, migrate, reset, regenerate, reveal, decrypt, re-encrypt, rewrap, hash, compare, back up, restore, rotate, or otherwise operate on MPIN functionality, credentials, secrets, keys, envelopes, hashes, login flows, APIs, RPCs, database objects/data, environment variables, or deployment settings.
-- Do not perform MPIN experiments, diagnostics that access credential material, test-account changes, feature-flag changes, source changes, SQL/migrations, deploys, or rollbacks on your own initiative.
-- Do not infer permission from old approvals, prior conversations, a request about another feature, or the mere availability of credentials/backups. A new instruction must state the exact MPIN operation being authorized.
-- If an unrelated task touches MPIN or could affect student login/credentials, stop before making that change and report the conflict. Do not work around the restriction.
-- Preserve all existing student MPINs, hashes, encrypted envelopes, keys/backups, Auth identities, login behavior, and related data exactly as found. No deletion or cleanup.
-- This freeze applies to every agent, branch, environment, Preview, Production, and the shared Supabase project. Documentation may be updated to preserve this rule; MPIN implementation/configuration/data may not.
-- If the owner's request is ambiguous, ask one concise question and make no MPIN change. A request to work on an unrelated feature is never permission to touch MPIN or reinterpret this policy.
+## MPIN authorization boundary
+
+The 2026-12-27 owner decision authorizes the documentation/specification above only. Do not infer permission to change MPIN source code, credentials, database objects/data, Auth/login, secrets, keys, migrations, or deployments. Obtain a separate explicit implementation instruction and follow the migration safeguards in `docs/AUTH_AND_MPIN.md`.
 
 
 ## Mandatory AI agent responsibility boundaries
