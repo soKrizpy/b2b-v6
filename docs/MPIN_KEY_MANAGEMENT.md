@@ -1,5 +1,15 @@
 # MPIN Encryption Key Management
 
+## Current rollout — 2026-12-27
+
+Production deployment: `dpl_Edc7MJmRVbCeJ2416ANLvGK944R2` (`READY`), commit `4930391da84e7655462f2173b7a4187a4e12d342`, alias `https://bits2bytes.vercel.app`.
+- 9 encrypted envelopes use active key ID `k2026-12-01`; 4 accounts without envelopes are inactive and untouched.
+- Admin and encrypted-only login gates are enabled in Production and Preview.
+- Production build passed 104 test files / 582 tests, compilation, lint/type checks, and static generation; Preview CI passed E2E and migration smoke.
+- Recovery caveat: the encrypted backup artifact and restore test are not verified. Keep the current KEK unchanged until this is completed.
+
+
+
 ## Keputusan Pemilik — Pengelolaan MPIN yang Dapat Dipulihkan (2026-12-27)
 
 Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta keputusan v5 terdahulu yang bertentangan.
@@ -21,7 +31,7 @@ Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta k
 - Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
 ### Batas otorisasi pekerjaan
-Pemilik memberi instruksi implementasi eksplisit pada 2026-12-27 untuk workflow Admin MPIN recoverable-encrypted. Implementasi, tes, dan rollout login dibatasi ke Preview; tidak ada reset massal atau perubahan data siswa yang tidak diminta. Production secrets/keys, Auth/login Production, deployment, dan merge tetap memerlukan persetujuan rilis terpisah.
+Pemilik mengotorisasi rollout MPIN recoverable-encrypted ke Production pada 2026-12-27. Preview dan Production memakai keyring yang sama karena keduanya mengakses satu Supabase project/database. Active key ID `k2026-12-01` cocok dengan 9 envelope yang tersimpan. Keyring tetap bertipe Sensitive di Vercel.
 
 ## Historical v5 runbook context
 
@@ -37,7 +47,7 @@ The MPIN ciphertext uses AES-256-GCM envelope encryption:
 - The stored envelope records the KEK key ID and both AES-GCM payloads.
 - Student ID and purpose/version are bound through AAD.
 
-This document describes operational requirements. It does not contain, generate, or store a production key. No production KEK has been configured by this source change.
+This document does not contain or store key material. As of 2026-12-27, the existing server-side KEK keyring is configured for both Preview and Production; no key rotation was performed.
 
 ## Deployment variables
 
@@ -104,17 +114,17 @@ If a KEK is suspected compromised:
 ## Current implementation status
 
 - AES-256-GCM envelope encryption, keyring parsing, and DEK rewrap primitive: implemented and unit-tested.
-- Production KEK values: not generated or configured by this work.
-- Encrypted backup: operational process documented; no backup artifact created.
-- Batch rewrap/rotation job and revocation runbook execution: not implemented or tested.
-- No production Supabase data, Vercel secrets, or deployment settings have been changed.
+- Production uses the existing server-side KEK keyring with active key ID `k2026-12-01`; no new key was generated and no rotation was performed.
+- A separately encrypted backup artifact and restore test remain unverified; do not rotate/delete the active key until this is completed.
+- The four accounts without encrypted envelopes are inactive and intentionally unchanged.
+- The MPIN-only Production deployment is live; no bulk student credential changes occurred.
 
 
 ## Production status update — 2026-12-01
 
 The additive MPIN v5 schema migration has now been applied to Supabase project `enfqoofluceqrlcjemfu` with explicit owner approval. The private lockout, credential, and audit tables plus four service-role-only RPC wrappers were verified after application. Existing 12 legacy student MPIN values remain untouched; no v5 credential rows have been enrolled.
 
-No production KEK/keyring has been generated or configured. The active Vercel project currently links to the old `soKrizpy/b2b-v2` repository rather than `soKrizpy/bits2bytes-v5`, so it is not a safe target for v5 key configuration. A separate encrypted backup and independently stored recovery material must be established and restore-tested before generating/configuring the production KEK. See `docs/PRODUCTION_MPIN_MIGRATION_2026-12-01.md`.
+Production and Preview now use the same Supabase project and server-side keyring. The active key ID is `k2026-12-01`. This dated 2026-12-01 section is historical and does not describe the current Vercel linkage or rollout. See `docs/PRODUCTION_MPIN_MIGRATION_2026-12-01.md`.
 
 
 ## Encrypted backup utility
@@ -141,7 +151,7 @@ The encrypted backup contains the active key ID and keyring only as AES-256-GCM 
 
 The utility has unit tests for round-trip recovery, wrong recovery keys, ciphertext tampering, malformed keyrings, and unsupported versions. A passing CI run is required before using it for production key material.
 
-## Current operational status — 2026-12-01 (latest)
+## Historical operational status — 2026-12-01
 
 - Vercel project `bits2bytes` is now verified as linked to `soKrizpy/bits2bytes-v5`, branch `preview`; the preview deployment builds successfully.
 - `MPIN_V5_ADMIN_ENABLED` and `MPIN_V5_LOGIN_ENABLED` are separate rollout gates and default to false. Admin enrollment can be tested before switching student login from the legacy verifier.
