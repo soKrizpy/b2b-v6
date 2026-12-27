@@ -1,5 +1,15 @@
 # Student MPIN Login — Current requirements and historical v5 route
 
+## Current rollout — 2026-12-27
+
+Production deployment: `dpl_Edc7MJmRVbCeJ2416ANLvGK944R2` (`READY`), commit `4930391da84e7655462f2173b7a4187a4e12d342`, alias `https://bits2bytes.vercel.app`.
+- 9 encrypted envelopes use active key ID `k2026-12-01`; 4 accounts without envelopes are inactive and untouched.
+- Admin and encrypted-only login gates are enabled in Production and Preview.
+- Production build passed 104 test files / 582 tests, compilation, lint/type checks, and static generation; Preview CI passed E2E and migration smoke.
+- Recovery caveat: the encrypted backup artifact and restore test are not verified. Keep the current KEK unchanged until this is completed.
+
+
+
 ## Keputusan Pemilik — Pengelolaan MPIN yang Dapat Dipulihkan (2026-12-27)
 
 Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta keputusan v5 terdahulu yang bertentangan.
@@ -21,11 +31,11 @@ Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta k
 - Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
 ### Batas otorisasi pekerjaan
-Pemilik memberi instruksi implementasi eksplisit pada 2026-12-27 untuk workflow Admin MPIN recoverable-encrypted. Implementasi, tes, dan rollout login dibatasi ke Preview; tidak ada reset massal atau perubahan data siswa yang tidak diminta. Production secrets/keys, Auth/login Production, deployment, dan merge tetap memerlukan persetujuan rilis terpisah.
+Pemilik mengotorisasi rollout encrypted-only login ke Production pada 2026-12-27. Login Production dan Preview sekarang menggunakan envelope AES-256-GCM dan tidak fallback ke bcrypt saat gate aktif. Empat akun tanpa envelope tidak aktif dan tetap tidak diubah.
 
 ## Historical v5 route contract
 
-The active Preview login route requires an encrypted envelope and never falls back to the legacy bcrypt verifier. A student without an envelope receives the same generic login error until Admin assigns a new MPIN in Detail Siswa. The disabled gate is retained only for the current Production compatibility route; Production migration is separate and must not be inferred from Preview status.
+The active Production and Preview login routes require an encrypted envelope and never fall back to the legacy bcrypt verifier while `MPIN_V5_LOGIN_ENABLED=true`. The four inactive accounts without envelopes receive the generic login error and remain unchanged.
 
 ## Status
 The Next.js Route Handler and migration are committed on `preview`. Migration `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` is applied to Supabase; it updates the Admin MPIN RPC only. Preview login requires encrypted credentials and never falls back to bcrypt.
@@ -58,13 +68,13 @@ The Next.js Route Handler and migration are committed on `preview`. Migration `2
 - Public-schema PostgREST wrappers are callable only by service_role. Their SECURITY DEFINER implementations and credential storage remain in private.
 The legacy `verify_student_mpin` Edge Function remains only for the disabled-gate Production compatibility path. It is never invoked by Preview when `MPIN_V5_LOGIN_ENABLED=true`.
 - Preview with `MPIN_V5_LOGIN_ENABLED=true` never invokes the legacy bcrypt verifier; missing encrypted credentials fail closed with a generic login error.
-- The legacy Edge Function and disabled-gate route remain only for Production compatibility until a separately approved Production rollout. Do not clear remaining hash-only records or switch Production login before every account has an encrypted envelope and Production key recovery is verified.
+- The legacy Edge Function and disabled-gate route remain in source only as a disabled-gate compatibility path. Production and Preview currently enable encrypted-only login; no bcrypt fallback occurs while the gate is true.
 
 
 ## Latest rollout status — 2026-12-02
 
 - Response body on successful login is `200 { "success": true, "user": { "id": "..." } }`; no email, Auth token, or session token is returned in JSON.
-- Production remains on the legacy login route. The v5 login gate is temporarily enabled only on Vercel Preview branch `preview` for controlled end-to-end verification.
+- Production and Preview both enable `MPIN_V5_LOGIN_ENABLED=true`; the active key ID is `k2026-12-01`.
 - 8/8 enrolled Production credentials use active KEK key ID `k2026-12-01`; all enrolled accounts have a unique valid normalized contact, confirmed Auth user, student role, and no active Auth ban.
 - Preview student login URL: https://bits2bytes-git-preview-sokrizpys-projects.vercel.app/student/login. The owner must perform a live login check with Joni; do not share MPIN in chat.
 - CI run [46832926543](https://github.com/soKrizpy/bits2bytes-v5/actions/runs/46832926543) passed. Live v5 login/session proof remains pending.
@@ -72,9 +82,9 @@ The legacy `verify_student_mpin` Edge Function remains only for the disabled-gat
 
 ## Rollout status — 2026-12-27
 
-- Preview login gate `MPIN_V5_LOGIN_ENABLED=true` is enabled for the controlled rollout; the Preview Admin reveal/update gate and server-side KEK keyring are also enabled. Production remains on its existing legacy login path.
+- Production and Preview have both `MPIN_V5_LOGIN_ENABLED=true` and `MPIN_V5_ADMIN_ENABLED=true`. The server-side keyring uses active key ID `k2026-12-01`.
 - A matching student with an encrypted envelope is verified only by decrypting that envelope server-side. A matching student without an envelope fails closed; there is no bcrypt fallback in Preview. Admin must assign a new MPIN from Detail Siswa.
 - Admin update stores the new encrypted envelope and clears that student's legacy bcrypt value in the same database transaction. This makes the encrypted value authoritative for future login.
-- Current read-only snapshot: 13 students; 9 encrypted envelopes; 4 without an envelope; 12 legacy bcrypt values. Do not bulk-reset. The four hash-only accounts cannot log in through Preview until Admin sets a new MPIN. Production remains on its separate legacy route.
+- Current read-only snapshot: 13 students; 9 encrypted envelopes; 4 without an envelope; 12 legacy bcrypt values. The four accounts without envelopes are confirmed inactive and intentionally unchanged. Do not bulk-reset.
 
 - Exact-commit CI run `52059755527` passed TypeScript/unit validation, migration smoke, and Playwright E2E. The E2E job was rerun after the Preview login gate was enabled.
