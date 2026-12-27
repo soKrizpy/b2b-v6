@@ -1,11 +1,40 @@
 # Authentication, Roles, and Student MPIN
 
+## Current rollout — 2026-12-27
+
+Production deployment: `dpl_Edc7MJmRVbCeJ2416ANLvGK944R2` (`READY`), commit `4930391da84e7655462f2173b7a4187a4e12d342`, alias `https://bits2bytes.vercel.app`.
+- 9 encrypted envelopes use active key ID `k2026-12-01`; 4 accounts without envelopes are inactive and untouched.
+- Admin and encrypted-only login gates are enabled in Production and Preview.
+- Production build passed 104 test files / 582 tests, compilation, lint/type checks, and static generation; Preview CI passed E2E and migration smoke.
+- Recovery caveat: the encrypted backup artifact and restore test are not verified. Keep the current KEK unchanged until this is completed.
+
+
+
 > Security and migration decisions in this document were recorded during the v5 predecessor work. Preserve them as historical context only.
 
 
-> **OWNER-ONLY MPIN CHANGE FREEZE — 2026-12-25:** Do not make any MPIN-related change or operation unless the owner gives a new, explicit, operation-specific written instruction. This includes code/UI, flags, environment variables, login, reveal/update, keys/backups, encryption/hash, RPC/SQL/migrations, database records, tests involving real credentials, deploys, rollback, and deletion. Preserve the current MPIN system and all student credentials exactly as found. All older v5 decisions and approvals below are historical only and are superseded by this rule. If an unrelated change could affect MPIN or student login, stop and ask; do not improvise.
+## Keputusan Pemilik — Pengelolaan MPIN yang Dapat Dipulihkan (2026-12-27)
 
-> **FINAL MPIN POLICY — IMMUTABLE UNLESS OWNER EXPLICITLY REVISES IT:** The current MPIN rules are final. No agent or developer may change, reinterpret, weaken, expand, replace, or introduce MPIN rules or behavior, revive superseded plans, or make unsolicited MPIN changes. Only the owner may explicitly request a specific revision to the policy itself. Until then, preserve the existing rules verbatim and stop if a task conflicts with them. This applies to all branches and environments.
+Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta keputusan v5 terdahulu yang bertentangan.
+
+### Kebutuhan produk Admin
+- Pada detail siswa, Admin yang telah terautentikasi dan terotorisasi dapat melihat nomor WhatsApp dan MPIN siswa yang sedang berlaku.
+- Admin dapat mengubah nomor WhatsApp tanpa harus mengganti MPIN.
+- Admin dapat langsung menetapkan/mengganti MPIN enam digit siswa.
+- Tampilan dan alur Admin harus sederhana; jangan mewajibkan prosedur operasional MPIN v5 yang berbelit-belit untuk pekerjaan rutin tersebut.
+
+### Model penyimpanan dan batas keamanan
+- MPIN harus disimpan dalam bentuk enkripsi yang dapat didekripsi kembali oleh backend yang berwenang. Hash satu arah tidak memenuhi kebutuhan reveal berulang.
+- Dilarang menyimpan MPIN sebagai plaintext di database, log, source code, backup tidak terenkripsi, atau respons umum.
+- Gunakan authenticated encryption (AES-256-GCM envelope encryption dengan DEK per record dan KEK server-side) atau desain setara yang ditinjau secara keamanan. Kunci hanya boleh berada di secret store server-side; sediakan rotasi dan pemulihan kunci yang dapat diuji.
+- Reveal dan update hanya boleh dilakukan melalui operasi server-side dengan pemeriksaan role Admin dan otorisasi target siswa. Respons sensitif harus private/no-store; jangan pernah mengirim MPIN atau envelope melalui daftar siswa umum.
+- Catat peristiwa reveal/update tanpa mencatat MPIN, ciphertext, DEK, KEK, token, atau request body sensitif.
+- Login siswa tetap menggunakan MPIN enam digit dan harus diverifikasi server-side dengan proteksi percobaan berulang. MPIN bukan password Supabase Auth.
+- Hash bcrypt lama tidak dapat dibalik menjadi MPIN asli. Jangan mengklaim dapat memulihkannya, jangan menghapus atau mengganti diam-diam. Akun lama yang hanya memiliki hash memerlukan rencana migrasi/penggantian MPIN yang disetujui pemilik.
+- Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
+
+### Batas otorisasi pekerjaan
+Pemilik mengotorisasi rollout MPIN recoverable-encrypted ke Production pada 2026-12-27. Rilis MPIN-only aktif di Production dan Preview. Empat akun tanpa envelope dikonfirmasi tidak aktif dan tetap tidak diubah. Tidak ada reset massal.
 
 ## Current v6 session refresh requirements (2026-12-13)
 
@@ -14,7 +43,7 @@
 - When `@supabase/ssr` supplies cache headers alongside rotated cookies, apply them to the response (including `Cache-Control: private, no-store`) so a CDN cannot cache another user's session.
 - Distinguish authentication failure (HTTP 401; ask the user to sign in again) from authorization failure (HTTP 403; authenticated identity does not have the required trusted `profiles.role`). Never display an expired session as an Admin-role denial.
 - Supabase's current SSR troubleshooting guidance notes that invalid refresh tokens commonly indicate a stale token reaching the server. Re-authentication is the recovery path; do not weaken role checks, RLS, or database RPC permissions to hide the failure.
-- This operational hardening does not authorize changes to Auth users, existing sessions, MPINs, database schema/data, or Supabase project settings.
+This operational hardening does not authorize changes to Auth users, existing sessions, MPINs, database schema/data, or Supabase project settings, except the separately owner-authorized MPIN workflow described in the implementation status below.
 
 ## Critical invariant
 Student login uses an application-level **six-digit MPIN**. Do not silently replace this with a Supabase Auth password, random code, or a different credential model.
@@ -94,7 +123,7 @@ The Admin list query also selects `mpin` and passes the record into a client com
 
 ## Historical owner decision — v5 MPIN (2026-12-01; superseded 2026-12-25)
 
-Historical record only. This section no longer authorizes implementation or changes. The 2026-12-25 OWNER-ONLY MPIN CHANGE FREEZE at the top of this document supersedes it.
+Historical record only. This section no longer authorizes implementation or changes. The owner-approved 2026-12-27 recoverable-encryption policy at the top of this document supersedes it.
 
 - MPIN format: exactly six digits.
 - Admin capability: authorized Admin can reveal the current MPIN repeatedly and update it through Dashboard Admin.
@@ -162,3 +191,19 @@ Owner-approved behavior: one parent/guardian WhatsApp number may be associated w
 - Supabase Auth does not provide a way to read an existing Tutor password. Existing Tutor accounts can be reset by Admin to a new password, which is then stored encrypted. Existing legacy student bcrypt MPINs cannot be reversed; only a new MPIN can be set through the v5 encrypted credential flow.
 - Student creation requires both `MPIN_V5_ADMIN_ENABLED=true` and `MPIN_V5_LOGIN_ENABLED=true`. Tutor creation and password reveal/update require `TUTOR_PASSWORD_V1_ENABLED=true` plus the Tutor password migration and server-side KEK keyring.
 - Source migration `20261211170000_tutor_password_v1.sql` is not applied. Do not enable the Tutor flow until the owner approves the migration and verifies key backup/recovery. No live account or credential was changed during implementation.
+
+
+## Historical v5 implementation notes
+
+The remaining v5-specific implementation and operational notes below are historical evidence only. They do not override the 2026-12-27 owner decision above. In particular, any statement that Admin may not reveal an existing MPIN, that one-way hashing is the preferred final product behavior, or that the MPIN v5 workflow is the required Admin experience is superseded. Preserve legacy records until an approved migration plan is executed.
+
+
+## Implementasi aktif yang disetujui — Preview (2026-12-27)
+
+- Detail Siswa menjadi satu tempat untuk edit WhatsApp dan lihat/ganti MPIN.
+- Preview login hanya menerima encrypted envelope. **Tidak ada fallback bcrypt** saat `MPIN_V5_LOGIN_ENABLED=true`.
+- Empat akun tanpa envelope tidak dapat login di Preview sampai Admin menetapkan MPIN baru dari Detail Siswa. Hash lama tidak dapat dibalik menjadi MPIN asli; jangan mengarang atau mengirim MPIN pengganti.
+- Snapshot baca-saja: 13 siswa, 9 envelope, 4 tanpa envelope, 12 nilai bcrypt lama (8 akun memiliki keduanya, 4 hanya hash). Nilai hash-only tidak diubah massal.
+- Migration Supabase `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` telah diterapkan. Fungsi Admin menyimpan envelope dan menghapus hash siswa dalam transaksi yang sama.
+- Production login sekarang memakai encrypted-only flow (`MPIN_V5_LOGIN_ENABLED=true`) dan tidak memiliki fallback bcrypt. Empat akun tanpa envelope tidak aktif dan sengaja dibiarkan; akun tersebut akan ditolak dengan respons login generik sampai Admin melakukan penggantian MPIN secara sengaja.
+- Implementasi MPIN-only sudah dirilis ke Production. Jangan rotasi atau hapus KEK aktif sebelum backup terenkripsi dan restore test berhasil diverifikasi.

@@ -1,4 +1,41 @@
-# MPIN KEK Key Management
+# MPIN Encryption Key Management
+
+## Current rollout — 2026-12-27
+
+Production deployment: `dpl_Edc7MJmRVbCeJ2416ANLvGK944R2` (`READY`), commit `4930391da84e7655462f2173b7a4187a4e12d342`, alias `https://bits2bytes.vercel.app`.
+- 9 encrypted envelopes use active key ID `k2026-12-01`; 4 accounts without envelopes are inactive and untouched.
+- Admin and encrypted-only login gates are enabled in Production and Preview.
+- Production build passed 104 test files / 582 tests, compilation, lint/type checks, and static generation; Preview CI passed E2E and migration smoke.
+- Recovery caveat: the encrypted backup artifact and restore test are not verified. Keep the current KEK unchanged until this is completed.
+
+
+
+## Keputusan Pemilik — Pengelolaan MPIN yang Dapat Dipulihkan (2026-12-27)
+
+Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta keputusan v5 terdahulu yang bertentangan.
+
+### Kebutuhan produk Admin
+- Pada detail siswa, Admin yang telah terautentikasi dan terotorisasi dapat melihat nomor WhatsApp dan MPIN siswa yang sedang berlaku.
+- Admin dapat mengubah nomor WhatsApp tanpa harus mengganti MPIN.
+- Admin dapat langsung menetapkan/mengganti MPIN enam digit siswa.
+- Tampilan dan alur Admin harus sederhana; jangan mewajibkan prosedur operasional MPIN v5 yang berbelit-belit untuk pekerjaan rutin tersebut.
+
+### Model penyimpanan dan batas keamanan
+- MPIN harus disimpan dalam bentuk enkripsi yang dapat didekripsi kembali oleh backend yang berwenang. Hash satu arah tidak memenuhi kebutuhan reveal berulang.
+- Dilarang menyimpan MPIN sebagai plaintext di database, log, source code, backup tidak terenkripsi, atau respons umum.
+- Gunakan authenticated encryption (AES-256-GCM envelope encryption dengan DEK per record dan KEK server-side) atau desain setara yang ditinjau secara keamanan. Kunci hanya boleh berada di secret store server-side; sediakan rotasi dan pemulihan kunci yang dapat diuji.
+- Reveal dan update hanya boleh dilakukan melalui operasi server-side dengan pemeriksaan role Admin dan otorisasi target siswa. Respons sensitif harus private/no-store; jangan pernah mengirim MPIN atau envelope melalui daftar siswa umum.
+- Catat peristiwa reveal/update tanpa mencatat MPIN, ciphertext, DEK, KEK, token, atau request body sensitif.
+- Login siswa tetap menggunakan MPIN enam digit dan harus diverifikasi server-side dengan proteksi percobaan berulang. MPIN bukan password Supabase Auth.
+- Hash bcrypt lama tidak dapat dibalik menjadi MPIN asli. Jangan mengklaim dapat memulihkannya, jangan menghapus atau mengganti diam-diam. Akun lama yang hanya memiliki hash memerlukan rencana migrasi/penggantian MPIN yang disetujui pemilik.
+- Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
+
+### Batas otorisasi pekerjaan
+Pemilik mengotorisasi rollout MPIN recoverable-encrypted ke Production pada 2026-12-27. Preview dan Production memakai keyring yang sama karena keduanya mengakses satu Supabase project/database. Active key ID `k2026-12-01` cocok dengan 9 envelope yang tersimpan. Keyring tetap bertipe Sensitive di Vercel.
+
+## Historical v5 runbook context
+
+The operational notes below describe prior v5 work. Apply them only where they support the current owner-approved recoverable-encryption requirement; obsolete rollout gates and complicated Admin workflow assumptions are not product requirements.
 
 > This runbook was authored for the v5 predecessor. Dated Vercel linkage, branch configuration, and rollout statements below are historical snapshots, not confirmation of the current v6 deployment. Never configure or rotate keys based only on those old notes; verify the active project and obtain operation-specific approval.
 
@@ -10,7 +47,7 @@ The MPIN ciphertext uses AES-256-GCM envelope encryption:
 - The stored envelope records the KEK key ID and both AES-GCM payloads.
 - Student ID and purpose/version are bound through AAD.
 
-This document describes operational requirements. It does not contain, generate, or store a production key. No production KEK has been configured by this source change.
+This document does not contain or store key material. As of 2026-12-27, the existing server-side KEK keyring is configured for both Preview and Production; no key rotation was performed.
 
 ## Deployment variables
 
@@ -77,17 +114,17 @@ If a KEK is suspected compromised:
 ## Current implementation status
 
 - AES-256-GCM envelope encryption, keyring parsing, and DEK rewrap primitive: implemented and unit-tested.
-- Production KEK values: not generated or configured by this work.
-- Encrypted backup: operational process documented; no backup artifact created.
-- Batch rewrap/rotation job and revocation runbook execution: not implemented or tested.
-- No production Supabase data, Vercel secrets, or deployment settings have been changed.
+- Production uses the existing server-side KEK keyring with active key ID `k2026-12-01`; no new key was generated and no rotation was performed.
+- A separately encrypted backup artifact and restore test remain unverified; do not rotate/delete the active key until this is completed.
+- The four accounts without encrypted envelopes are inactive and intentionally unchanged.
+- The MPIN-only Production deployment is live; no bulk student credential changes occurred.
 
 
 ## Production status update — 2026-12-01
 
 The additive MPIN v5 schema migration has now been applied to Supabase project `enfqoofluceqrlcjemfu` with explicit owner approval. The private lockout, credential, and audit tables plus four service-role-only RPC wrappers were verified after application. Existing 12 legacy student MPIN values remain untouched; no v5 credential rows have been enrolled.
 
-No production KEK/keyring has been generated or configured. The active Vercel project currently links to the old `soKrizpy/b2b-v2` repository rather than `soKrizpy/bits2bytes-v5`, so it is not a safe target for v5 key configuration. A separate encrypted backup and independently stored recovery material must be established and restore-tested before generating/configuring the production KEK. See `docs/PRODUCTION_MPIN_MIGRATION_2026-12-01.md`.
+Production and Preview now use the same Supabase project and server-side keyring. The active key ID is `k2026-12-01`. This dated 2026-12-01 section is historical and does not describe the current Vercel linkage or rollout. See `docs/PRODUCTION_MPIN_MIGRATION_2026-12-01.md`.
 
 
 ## Encrypted backup utility
@@ -114,7 +151,7 @@ The encrypted backup contains the active key ID and keyring only as AES-256-GCM 
 
 The utility has unit tests for round-trip recovery, wrong recovery keys, ciphertext tampering, malformed keyrings, and unsupported versions. A passing CI run is required before using it for production key material.
 
-## Current operational status — 2026-12-01 (latest)
+## Historical operational status — 2026-12-01
 
 - Vercel project `bits2bytes` is now verified as linked to `soKrizpy/bits2bytes-v5`, branch `preview`; the preview deployment builds successfully.
 - `MPIN_V5_ADMIN_ENABLED` and `MPIN_V5_LOGIN_ENABLED` are separate rollout gates and default to false. Admin enrollment can be tested before switching student login from the legacy verifier.
@@ -182,3 +219,12 @@ The rewrap migration is source-only and has passed disposable PostgreSQL 17 CI s
 - Preview deployment `dpl_3uXVwVyi1CaoXQo1qQmDf7cbbcmq` is READY at commit `a09cd9440708ef9fdaad3c68382385a3a8f53cff`.
 - CI run [46832926543](https://github.com/soKrizpy/bits2bytes-v5/actions/runs/46832926543) passed typecheck, unit tests, production build, and both MPIN migrations/RPC smoke against disposable PostgreSQL 17.
 - Recovery-key file was previously generated and supplied separately; owner confirmation that it is stored safely offline or in a password manager is still outstanding. Do not claim recovery custody is complete until confirmed.
+
+
+## Current environment status — 2026-12-27
+
+- Preview has a server-only KEK keyring and active key ID configured; Admin reveal/update is enabled there.
+- Supabase migration `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` updates only the private Admin MPIN update function; it does not mutate existing student rows or MPINs.
+- Production KEK configuration and Production login/Admin rollout are not changed by this work. Preview login now fails closed for any account without an encrypted envelope; Production remains on its legacy login route until a separately approved full migration.
+- Preserve the Preview keyring and its independently encrypted recovery backup. Never copy Preview keys into Production. Production setup requires its own keyring and restore-tested backup before rollout.
+- No plaintext MPIN, DEK, or KEK is stored in application data or documentation.

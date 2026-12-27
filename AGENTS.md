@@ -1,33 +1,47 @@
 # Agent Instructions — Bits2Bytes v6
 
+## Current MPIN Production state — 2026-12-27
+
+The owner explicitly authorized the Production rollout. The MPIN-only release is live at `https://bits2bytes.vercel.app` on commit `4930391da84e7655462f2173b7a4187a4e12d342`. Production and Preview share the same Supabase project; the active key ID is `k2026-12-01`, and the server-side Sensitive keyring is scoped to both environments. Both Admin and encrypted-login gates are enabled. Login fails closed for students without encrypted envelopes; no bcrypt fallback is allowed while the gate is true.
+
+The owner confirmed four students without encrypted envelopes are inactive. Leave them unchanged; do not reset them or create replacement MPINs without an explicit Admin action. Nine encrypted envelopes remain active. No bulk reset or key rotation was performed.
+
+**Recovery constraint:** an encrypted backup artifact and restore test remain unverified. Do not rotate, replace, or delete the active KEK until a separate encrypted backup has been created and restored successfully in a disposable environment.
+
 Read this file and `README.md` before every task. README is the project authority; this file defines the operational routine. This repository is `soKrizpy/b2b-v6`; do not apply old-repository assumptions without verification.
 
 
-## FINAL MPIN POLICY — IMMUTABLE UNLESS OWNER EXPLICITLY REVISES IT
+## Keputusan Pemilik — Pengelolaan MPIN yang Dapat Dipulihkan (2026-12-27)
 
-**The current MPIN rules are final. Do not change, reinterpret, weaken, expand, replace, or introduce new MPIN rules or behavior.** This applies to every AI agent, developer, branch, environment, and deployment.
+Keputusan ini adalah kebijakan MPIN aktif dan menggantikan aturan freeze serta keputusan v5 terdahulu yang bertentangan.
 
-- Treat the existing MPIN policy and the owner's latest explicit decisions as the sole governing rules. Do not revive superseded v5 plans or historical approvals.
-- Do not make unsolicited MPIN improvements, experiments, redesigns, migrations, security-model changes, UI changes, or configuration changes.
-- Do not alter these written MPIN rules or their priority/order as part of another task.
-- Only the owner may explicitly request a specific revision to the MPIN policy itself. Until such a request is given, preserve the rules verbatim and stop if a task conflicts with them.
+### Kebutuhan produk Admin
+- Pada detail siswa, Admin yang telah terautentikasi dan terotorisasi dapat melihat nomor WhatsApp dan MPIN siswa yang sedang berlaku.
+- Admin dapat mengubah nomor WhatsApp tanpa harus mengganti MPIN.
+- Admin dapat langsung menetapkan/mengganti MPIN enam digit siswa.
+- Tampilan dan alur Admin harus sederhana; jangan mewajibkan prosedur operasional MPIN v5 yang berbelit-belit untuk pekerjaan rutin tersebut.
 
-## OWNER-ONLY MPIN CHANGE FREEZE — 2026-12-25 (HIGHEST PRIORITY)
+### Model penyimpanan dan batas keamanan
+- MPIN harus disimpan dalam bentuk enkripsi yang dapat didekripsi kembali oleh backend yang berwenang. Hash satu arah tidak memenuhi kebutuhan reveal berulang.
+- Dilarang menyimpan MPIN sebagai plaintext di database, log, source code, backup tidak terenkripsi, atau respons umum.
+- Gunakan authenticated encryption (AES-256-GCM envelope encryption dengan DEK per record dan KEK server-side) atau desain setara yang ditinjau secara keamanan. Kunci hanya boleh berada di secret store server-side; sediakan rotasi dan pemulihan kunci yang dapat diuji.
+- Reveal dan update hanya boleh dilakukan melalui operasi server-side dengan pemeriksaan role Admin dan otorisasi target siswa. Respons sensitif harus private/no-store; jangan pernah mengirim MPIN atau envelope melalui daftar siswa umum.
+- Catat peristiwa reveal/update tanpa mencatat MPIN, ciphertext, DEK, KEK, token, atau request body sensitif.
+- Login siswa tetap menggunakan MPIN enam digit dan harus diverifikasi server-side dengan proteksi percobaan berulang. MPIN bukan password Supabase Auth.
+- Hash bcrypt lama tidak dapat dibalik menjadi MPIN asli. Jangan mengklaim dapat memulihkannya, jangan menghapus atau mengganti diam-diam. Akun lama yang hanya memiliki hash memerlukan rencana migrasi/penggantian MPIN yang disetujui pemilik.
+- Perubahan nomor WhatsApp dan perubahan MPIN harus menjadi operasi terpisah agar edit kontak tidak memicu reset MPIN.
 
-**MPIN is strictly off-limits unless the owner gives a new, explicit, operation-specific written instruction.** This rule supersedes every older MPIN/v5 decision, implementation note, migration plan, rollout flag instruction, and historical approval anywhere in this repository.
+### Batas otorisasi pekerjaan
+Pemilik kemudian secara eksplisit memerintahkan implementasi dan rollout MPIN Production pada 2026-12-27. Cakupan aktif: alur Admin detail siswa (edit WhatsApp, lihat/ganti MPIN), penyimpanan recoverable-encrypted, login encrypted-only tanpa fallback bcrypt saat gate aktif, dan dokumentasi/tes terkait. Production sudah dirilis pada commit `4930391da84e7655462f2173b7a4187a4e12d342`. Empat akun tanpa envelope dinyatakan tidak aktif dan dibiarkan tanpa perubahan. Jangan melakukan reset massal atau rotasi/penghapusan KEK sebelum backup terenkripsi dan restore test diverifikasi.
 
-- Do not create, edit, refactor, enable, disable, remove, migrate, reset, regenerate, reveal, decrypt, re-encrypt, rewrap, hash, compare, back up, restore, rotate, or otherwise operate on MPIN functionality, credentials, secrets, keys, envelopes, hashes, login flows, APIs, RPCs, database objects/data, environment variables, or deployment settings.
-- Do not perform MPIN experiments, diagnostics that access credential material, test-account changes, feature-flag changes, source changes, SQL/migrations, deploys, or rollbacks on your own initiative.
-- Do not infer permission from old approvals, prior conversations, a request about another feature, or the mere availability of credentials/backups. A new instruction must state the exact MPIN operation being authorized.
-- If an unrelated task touches MPIN or could affect student login/credentials, stop before making that change and report the conflict. Do not work around the restriction.
-- Preserve all existing student MPINs, hashes, encrypted envelopes, keys/backups, Auth identities, login behavior, and related data exactly as found. No deletion or cleanup.
-- This freeze applies to every agent, branch, environment, Preview, Production, and the shared Supabase project. Documentation may be updated to preserve this rule; MPIN implementation/configuration/data may not.
-- If the owner's request is ambiguous, ask one concise question and make no MPIN change. A request to work on an unrelated feature is never permission to touch MPIN or reinterpret this policy.
+## MPIN authorization boundary
+
+The owner explicitly authorized and completed the MPIN-only Production rollout on 2026-12-27. Production and Preview now use encrypted-only login when `MPIN_V5_LOGIN_ENABLED=true`; there is no bcrypt fallback while enabled. The four accounts without envelopes are confirmed inactive and remain untouched. Per-student legacy bcrypt values are cleared only in the same transaction that stores an encrypted replacement. Do not bulk-reset credentials or rotate/delete the KEK before encrypted backup recovery is verified. Follow `docs/AUTH_AND_MPIN.md`.
 
 
 ## Mandatory AI agent responsibility boundaries
 
-Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **ChatGPT owns CURRICULUM + UI/UX and, following the owner's explicit written approval on 2026-12-25, INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content-contract mapping, Admin module visibility/editor presentation, and wiring authored content into the existing Lesson Engine. This permission does not require or authorize any external MIT App Inventor connection. The primary development agent continues to own database/Supabase objects and operations, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and cross-layer security/authorization. ChatGPT may read through existing application data contracts but must not mutate Supabase or create/change schema, tables, columns, rows, SQL, migrations, RPCs, triggers, RLS, Storage, seeds, backups, or student data. MPIN remains absolutely frozen under the owner-only rule above. No new module ID may be guessed. No deployment, merge, or GitHub sync without separate explicit authorization. If required data objects or security/authorization changes are missing, prepare a specification and stop at that boundary; never use mock/localStorage fallback. The owner may revise this division in writing.
+Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **ChatGPT owns CURRICULUM + UI/UX and the explicitly approved internal curriculum integration. The owner also explicitly authorized and completed the recoverable-encryption MPIN rollout to Production on 2026-12-27: Admin may edit WhatsApp and reveal/replace MPIN; student credentials use AES-256-GCM envelopes; login is encrypted-only when the gate is enabled; legacy bcrypt is cleared only after an encrypted replacement is atomically stored. Four inactive accounts without envelopes are intentionally untouched. Do not bulk-reset credentials or rotate/delete the KEK before backup recovery is verified.** Other backend/database/Auth/security/infrastructure work remains outside scope unless separately authorized. No new module ID may be guessed; never use mock/localStorage fallback.
 
 
 ## Before changing anything
@@ -76,7 +90,7 @@ Use clear Indonesian for user-facing explanations. Be concise but specific. Do n
 
 ## Historical MPIN v5 implementation notes — superseded
 
-The following historical MPIN v5 implementation decisions are retained only for traceability. They are NOT authorization to change MPIN. The OWNER-ONLY MPIN CHANGE FREEZE above takes precedence. Do not act on these notes unless the owner gives a new, explicit, operation-specific written instruction.
+The following historical MPIN v5 implementation decisions are retained only for traceability. They are NOT authorization to change MPIN. The owner-approved 2026-12-27 MPIN specification above takes precedence. These notes are historical context and do not authorize implementation beyond the separately approved scope.
 
 
 ## Mandatory E2E quality gate
