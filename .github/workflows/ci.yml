@@ -60,7 +60,7 @@ jobs:
           curl --silent --show-error --fail --max-time 30 \
             --request POST \
             --header "Authorization: Bearer ${MPIN_BACKUP_RECOVERY_KEY}" \
-            --header "Content-Length: 0" \
+            --data-binary "" \
             --output mpin-backup-response.json \
             "${E2E_BASE_URL%/}/api/internal/mpin-backup"
           node --input-type=module <<'NODE'
