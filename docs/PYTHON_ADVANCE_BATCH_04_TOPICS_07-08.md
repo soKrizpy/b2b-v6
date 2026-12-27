@@ -127,12 +127,17 @@ Serahkan struktur simulasi, fungsi rekursif, batas kedalaman, dan perbandingan h
 Buat fungsi rekursif untuk mencari nama file tertentu dalam struktur simulasi dan mengembalikan jalur logisnya. Jika tidak ditemukan, kembalikan `None`.
 
 ## Cek Pemahaman
-Apa dua bagian penting dari fungsi rekursif?
 
-A. Base case dan recursive case.  
-B. Import dan export.
+**## Cek Pemahaman**
+
+- **A:** Base case dan recursive case.
+- **B:** Import dan export.
 
 **Kunci: A.** Base case menghentikan proses, sedangkan recursive case memecah masalah dan mendekatkannya ke kondisi berhenti.
+
+**Feedback benar:** Tepat! Base case menghentikan proses, sedangkan recursive case memecah masalah dan mendekatkannya ke kondisi berhenti.
+
+**Feedback salah:** Belum tepat. Base case menghentikan proses, sedangkan recursive case memecah masalah dan mendekatkannya ke kondisi berhenti.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -291,14 +296,17 @@ Sertakan perbandingan list/set, contoh stack/queue, heap prioritas, serta tabel 
 Buat pembanding sederhana yang memasukkan 1.000 tugas ke list lalu mengurutkannya, dan ke heap lalu mengambil semuanya. Gunakan `timeit` hanya sebagai eksperimen lokal; jangan simpulkan satu hasil berlaku untuk semua perangkat.
 
 ## Cek Pemahaman
-Struktur mana yang tepat untuk mengambil elemen berprioritas terkecil secara berulang?
 
-A. String biasa.  
-B. Tuple tanpa aturan.  
-C. Set yang tidak menyimpan urutan prioritas.  
-D. Min-heap menggunakan `heapq`.
+**## Cek Pemahaman**
 
-**Kunci: D.** Min-heap menyediakan akses efisien ke elemen terkecil.
+- **A:** Min-heap menggunakan `heapq`.
+- **B:** String biasa.
+
+**Kunci: A.** Min-heap menyediakan akses efisien ke elemen terkecil.
+
+**Feedback benar:** Tepat! Min-heap menyediakan akses efisien ke elemen terkecil.
+
+**Feedback salah:** Belum tepat. Min-heap menyediakan akses efisien ke elemen terkecil.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?

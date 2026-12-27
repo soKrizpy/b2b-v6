@@ -1199,3 +1199,35 @@ Seluruh delapan dokumen batch diambil ulang dari branch `preview`, lalu 128 fenc
 - Verified Formal Quiz answer-key distribution A/B/C/D = 20/20/20/20; Final Boss = 5/5/5/5. Assessment semantics reviewed. Batch 08 Topic 15 first quiz option order was normalized to A/B/C/D without changing its correct answer.
 - Current audit: `docs/PYTHON_ADVANCE_STATIC_AUDIT.md`. Remaining non-runtime work: final editorial pass across all topics and static syntax/import verification. Runtime execution is not claimed; do not make optional runtime QA an automatic main-merge blocker absent a real compatibility failure or explicit release requirement.
 - Scope remains Python curriculum and documentation only. No app, editor/runtime product, DB/Supabase, Auth/MPIN, CI/CD configuration, or deployment changes.
+
+## 2026-12-27 — Curriculum runtime IDs and Admin visibility reconciliation
+
+- Owner explicitly requested direct Supabase creation of the MIT App Inventor Advance module ID and completion/visibility of the curricula being worked on.
+- Supabase generated module IDs: MIT App Inventor Advance **38**, Python Intermediate **39**, Python Advance **40**. All three module rows are inactive and currently have zero topic rows; do not describe them as runtime-complete or student-ready.
+- Live database state: Python Beginner module 33 has 16 published topics; MIT App Inventor Beginner module 36 has 16 draft topics and is inactive; MIT App Inventor Intermediate module 37 has 16 published topics and is active. This live state supersedes older documentation snapshots that disagree about module 37.
+- Updated `src/app/admin/lessons/page.tsx` on `preview` to include module titles matching `Python%` in Admin → Materi & Proyek. The existing `MIT App Inventor%` filter already includes module 38 after its row was created.
+- No student enrollment, assignment, schedule, topic release, student progress, MPIN/Auth, CI/CD, Vercel setting, deployment, or merge was changed by this task.
+- Remaining: import topic/content/assessment runtime records for module IDs 38–40 from canonical docs, verify module 36/37 assessment payloads and readiness, run exact-SHA CI/Playwright, and obtain separate release approval before student publication/access.
+
+
+
+
+## Authoritative runtime activation update — 2026-12-27
+
+This section supersedes earlier status snapshots in this file that described modules 36 and 38–40 as inactive/draft or described Python topic imports as outstanding.
+
+| Module ID | Curriculum | Active | Topics | Published | Final Boss assessment |
+|---:|---|---:|---:|---:|---:|
+| 33 | Python Beginner | yes | 16 | 16 | Existing |
+| 34 | Scratch Advance | yes | 16 | 16 | Existing |
+| 36 | MIT App Inventor Beginner | yes | 16 | 16 | ID 7 — 20 questions |
+| 37 | MIT App Inventor Intermediate | yes | 16 | 16 | ID 8 — 20 questions |
+| 38 | MIT App Inventor Advance | yes | 16 | 16 | ID 9 — 20 questions |
+| 39 | Python Intermediate | yes | 16 | 16 | ID 10 — 20 questions |
+| 40 | Python Advance | yes | 16 | 16 | ID 11 — 20 questions |
+
+Verified for modules 36, 38, 39, and 40: 16/16 topics each; 12 learning nodes/topic; five formal Quiz questions/topic; valid two-option A/B formative checks with feedback; four-field Project Briefs; Bonus Mission arrays; and review summaries. Formal Quiz keys are A/B/C/D = 20/20/20/20 per module. Final Boss keys are A/B/C/D = 5/5/5/5 per assessment. Python modules 39 and 40 now contain all 16 topics each and their Final Boss assessment records.
+
+**Validation caveats remain explicit:** MIT App Inventor Editor/AI2 Companion/physical Android/APK execution has not been completed; these curricula are activated for a supervised pilot, not represented as device-runtime validated. Python Intermediate has 128/128 code blocks and selected project/runtime cases verified on Python 3.13.5; the owner reports Python 3.12.7 syntax compilation succeeded, but a full Python 3.12 runtime suite is not claimed. Python Advance structural/assessment checks are complete, while full syntax/runtime code QA remains open. Do not hide these caveats or automatically make the outstanding Python 3.12 local runtime check a deployment blocker without a real compatibility failure or a policy requirement.
+
+No student enrollment/assignment/schedule rows were created or changed in this activation pass. Student access remains subject to the existing assignment and release gates. Admin → Materi & Proyek source already includes Python-prefixed modules and MIT App Inventor modules; this is source-level visibility only until the automatically queued Preview deployment is READY and tested with an authenticated Admin session. No merge to main or manual/production deployment was performed. Git integration automatically queued a Preview deployment for the updated preview commit; it is not yet READY.

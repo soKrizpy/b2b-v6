@@ -119,12 +119,17 @@ Sertakan struktur folder latihan, kode inventaris, daftar file, dan penanganan k
 Buat laporan terpisah untuk file CSV saja dan urutkan berdasarkan nama. Jangan mengubah atau menghapus file sumber.
 
 ## Cek Pemahaman
-Apa manfaat utama menggunakan `pathlib.Path`?
 
-A. Mengubah semua file menjadi database.  
-B. Menyediakan operasi path yang lebih jelas dan portabel daripada merangkai string manual.
+**## Cek Pemahaman**
 
-**Kunci: B.** Pathlib menyediakan abstraksi path yang sesuai dengan sistem operasi.
+- **A:** Menyediakan operasi path yang lebih jelas dan portabel daripada merangkai string manual.
+- **B:** Mengubah semua file menjadi database.
+
+**Kunci: A.** Pathlib menyediakan abstraksi path yang sesuai dengan sistem operasi.
+
+**Feedback benar:** Tepat! Pathlib menyediakan abstraksi path yang sesuai dengan sistem operasi.
+
+**Feedback salah:** Belum tepat. Pathlib menyediakan abstraksi path yang sesuai dengan sistem operasi.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
@@ -290,12 +295,17 @@ Serahkan konfigurasi logger, pemilihan level, contoh exception, dan uji input. J
 Tulis log ke file dalam folder latihan dengan encoding UTF-8. Batasi informasi yang dicatat dan jangan menyimpan token, password, atau data pribadi.
 
 ## Cek Pemahaman
-Kapan `logger.exception()` paling tepat digunakan?
 
-A. Pada setiap baris program meskipun tidak ada error.  
-B. Di dalam blok penanganan exception untuk mencatat pesan dan traceback.
+**## Cek Pemahaman**
 
-**Kunci: B.** logger.exception dirancang untuk merekam konteks exception yang sedang ditangani.
+- **A:** Di dalam blok penanganan exception untuk mencatat pesan dan traceback.
+- **B:** Pada setiap baris program meskipun tidak ada error.
+
+**Kunci: A.** logger.exception dirancang untuk merekam konteks exception yang sedang ditangani.
+
+**Feedback benar:** Tepat! logger.exception dirancang untuk merekam konteks exception yang sedang ditangani.
+
+**Feedback salah:** Belum tepat. logger.exception dirancang untuk merekam konteks exception yang sedang ditangani.
 
 ## Refleksi
 1. Apa hal baru yang kamu pelajari hari ini?
