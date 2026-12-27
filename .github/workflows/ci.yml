@@ -1,5 +1,5 @@
 name: Bits2Bytes CI
-# [mpin-backup-once] Retry after GitHub recovery secret was updated.
+# [mpin-backup-once] Retry after GitHub recovery secret was reconfirmed.
 
 on:
   workflow_dispatch:
