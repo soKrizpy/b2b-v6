@@ -33,7 +33,7 @@ The 2026-12-27 owner decision authorizes the documentation/specification above o
 
 ## Mandatory AI agent responsibility boundaries
 
-Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **ChatGPT owns CURRICULUM + UI/UX and, following the owner's explicit written approval on 2026-12-25, INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content-contract mapping, Admin module visibility/editor presentation, and wiring authored content into the existing Lesson Engine. This permission does not require or authorize any external MIT App Inventor connection. The primary development agent continues to own database/Supabase objects and operations, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and cross-layer security/authorization. ChatGPT may read through existing application data contracts but must not mutate Supabase or create/change schema, tables, columns, rows, SQL, migrations, RPCs, triggers, RLS, Storage, seeds, backups, or student data. MPIN remains absolutely frozen under the owner-only rule above. No new module ID may be guessed. No deployment, merge, or GitHub sync without separate explicit authorization. If required data objects or security/authorization changes are missing, prepare a specification and stop at that boundary; never use mock/localStorage fallback. The owner may revise this division in writing.
+Read `docs/AI_AGENT_RESPONSIBILITIES.md` before every task. **ChatGPT owns CURRICULUM + UI/UX and, following the owner's explicit written approval on 2026-12-25, INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content-contract mapping, Admin module visibility/editor presentation, and wiring authored content into the existing Lesson Engine. This permission does not require or authorize any external MIT App Inventor connection. The primary development agent continues to own database/Supabase objects and operations, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and cross-layer security/authorization. ChatGPT may read through existing application data contracts but must not mutate Supabase or create/change schema, tables, columns, rows, SQL, migrations, RPCs, triggers, RLS, Storage, seeds, backups, or student data. MPIN follows the owner-approved recoverable-encryption specification above; implementation remains separately gated. No new module ID may be guessed. No deployment, merge, or GitHub sync without separate explicit authorization. If required data objects or security/authorization changes are missing, prepare a specification and stop at that boundary; never use mock/localStorage fallback. The owner may revise this division in writing.
 
 
 ## Before changing anything
@@ -82,7 +82,7 @@ Use clear Indonesian for user-facing explanations. Be concise but specific. Do n
 
 ## Historical MPIN v5 implementation notes — superseded
 
-The following historical MPIN v5 implementation decisions are retained only for traceability. They are NOT authorization to change MPIN. The OWNER-ONLY MPIN CHANGE FREEZE above takes precedence. Do not act on these notes unless the owner gives a new, explicit, operation-specific written instruction.
+The following historical MPIN v5 implementation decisions are retained only for traceability. They are NOT authorization to change MPIN. The owner-approved 2026-12-27 MPIN specification above takes precedence. These notes are historical context and do not authorize implementation beyond the separately approved scope.
 
 
 ## Mandatory E2E quality gate
