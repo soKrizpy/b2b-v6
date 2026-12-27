@@ -56,25 +56,32 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test -n "${MPIN_BACKUP_RECOVERY_KEY:-}" || { echo "::error::Recovery key secret is missing."; exit 1; }
-          curl --silent --show-error --fail --max-time 30 \
-            --request POST \
-            --header "Authorization: Bearer ${MPIN_BACKUP_RECOVERY_KEY}" \
-            --data-binary "" \
-            --output mpin-backup-response.json \
-            "${E2E_BASE_URL%/}/api/internal/mpin-backup"
           node --input-type=module <<'NODE'
-          import { readFile, writeFile } from "node:fs/promises";
-          const response = JSON.parse(await readFile("mpin-backup-response.json", "utf8"));
-          if (response.verified !== true || !response.backup ||
-              response.backup.format !== "bits2bytes-mpin-keyring-backup" ||
-              response.backup.version !== 1 || response.backup.algorithm !== "AES-256-GCM") {
+          import { writeFile } from "node:fs/promises";
+          const recoveryKey = (process.env.MPIN_BACKUP_RECOVERY_KEY ?? "").trim();
+          const baseUrl = process.env.E2E_BASE_URL;
+          if (!/^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)$/.test(recoveryKey) ||
+              Buffer.from(recoveryKey, "base64").length !== 32) {
+            throw new Error("Recovery key secret is missing or invalid.");
+          }
+          if (!baseUrl) throw new Error("Isolated Preview URL is missing.");
+          const endpoint = new URL("/api/internal/mpin-backup", baseUrl);
+          const response = await fetch(endpoint, {
+            method: "POST",
+            headers: { authorization: `Bearer ${recoveryKey}` },
+          });
+          if (!response.ok) {
+            throw new Error(`Preview backup endpoint returned HTTP ${response.status}.`);
+          }
+          const result = await response.json();
+          if (result.verified !== true || !result.backup ||
+              result.backup.format !== "bits2bytes-mpin-keyring-backup" ||
+              result.backup.version !== 1 || result.backup.algorithm !== "AES-256-GCM") {
             throw new Error("Preview did not return a verified encrypted MPIN backup.");
           }
-          await writeFile("mpin-production-key-backup.json", JSON.stringify(response.backup, null, 2) + "\\n", {
+          await writeFile("mpin-production-key-backup.json", JSON.stringify(result.backup, null, 2) + "\\n", {
             encoding: "utf8", mode: 0o600, flag: "wx",
           });
-          await import("node:fs/promises").then(({ unlink }) => unlink("mpin-backup-response.json"));
           process.stdout.write("Verified encrypted backup received; plaintext keyring was not returned.\\n");
           NODE
 
