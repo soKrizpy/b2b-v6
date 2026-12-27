@@ -113,7 +113,7 @@ The Admin list query also selects `mpin` and passes the record into a client com
 
 ## Historical owner decision — v5 MPIN (2026-12-01; superseded 2026-12-25)
 
-Historical record only. This section no longer authorizes implementation or changes. The 2026-12-25 OWNER-ONLY MPIN CHANGE FREEZE at the top of this document supersedes it.
+Historical record only. This section no longer authorizes implementation or changes. The owner-approved 2026-12-27 recoverable-encryption policy at the top of this document supersedes it.
 
 - MPIN format: exactly six digits.
 - Admin capability: authorized Admin can reveal the current MPIN repeatedly and update it through Dashboard Admin.
