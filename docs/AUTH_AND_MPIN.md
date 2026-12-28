@@ -1,5 +1,11 @@
 # Authentication, Roles, and Student MPIN
 
+## Admin detail input regression — 2026-12-28
+
+- The Admin detail component now shares tested helpers for six-digit MPIN validation and numeric input sanitization. Leading zeroes are preserved; non-digits are removed before the six-character limit.
+- Regression tests cover sanitization/validation and a Playwright detail-page UI check with a mocked reveal response. The E2E test does not access or change a real student's credential.
+- Frontend-only correction; server-side Admin authorization, reveal API, encryption envelope, keyring, database, and existing student credentials are unchanged.
+
 ## Current rollout — 2026-12-27
 
 Production deployment: `dpl_Edc7MJmRVbCeJ2416ANLvGK944R2` (`READY`), commit `4930391da84e7655462f2173b7a4187a4e12d342`, alias `https://bits2bytes.vercel.app`.

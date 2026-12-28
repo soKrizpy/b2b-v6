@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import { isSixDigitMpin, sanitizeMpinInput } from "./mpin-input";
 
 type ApiResult = { success?: boolean; mpin?: string; error?: string };
 
@@ -55,7 +56,7 @@ export default function MpinManager({
         { method: "POST", cache: "no-store", credentials: "same-origin" },
       );
       const result = (await response.json()) as ApiResult;
-      if (!response.ok || !result.success || typeof result.mpin !== "string" || !/^\\d{6}$/.test(result.mpin)) {
+      if (!response.ok || !result.success || typeof result.mpin !== "string" || !isSixDigitMpin(result.mpin)) {
         setError(result.error || "MPIN belum tersedia.");
         return;
       }
@@ -70,7 +71,7 @@ export default function MpinManager({
 
   async function update(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    if (!/^\\d{6}$/.test(newMpin)) return;
+    if (!isSixDigitMpin(newMpin)) return;
     setBusy(true);
     setError("");
     setNotice("");
@@ -148,7 +149,7 @@ export default function MpinManager({
                 maxLength={6}
                 required
                 value={newMpin}
-                onChange={(event) => setNewMpin(event.target.value.replace(/\\D/g, "").slice(0, 6))}
+                onChange={(event) => setNewMpin(sanitizeMpinInput(event.target.value))}
                 placeholder="••••••"
               />
               <button className="mpin-button" type="submit" disabled={busy || newMpin.length !== 6}>

@@ -148,5 +148,27 @@ test.describe("Admin Kelola Siswa visual and responsive", () => {
     await expect(page.getByRole("heading", { name: "MPIN Siswa" })).toBeVisible();
     await expect(page.getByRole("button", { name: "Tampilkan MPIN" })).toBeVisible();
     await expect(page.getByLabel("MPIN baru")).toBeVisible();
+
+    // Mock only the reveal response: verify the detail UI without exposing
+    // or changing a real student's credential or creating an audit event.
+    await page.route("**/api/admin/students/*/mpin/reveal", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ success: true, mpin: "042781" }),
+      });
+    });
+    const currentMpin = page.getByLabel("MPIN saat ini");
+    await page.getByRole("button", { name: "Tampilkan MPIN" }).click();
+    await expect(currentMpin).toHaveValue("042781");
+    await page.getByRole("button", { name: "Sembunyikan MPIN" }).click();
+    await expect(currentMpin).toHaveValue("");
+
+    const newMpin = page.getByLabel("MPIN baru");
+    await newMpin.fill("042781");
+    await expect(newMpin).toHaveValue("042781");
+    await expect(page.getByRole("button", { name: "Simpan MPIN" })).toBeEnabled();
+    await newMpin.fill("12345");
+    await expect(page.getByRole("button", { name: "Simpan MPIN" })).toBeDisabled();
   });
 });
