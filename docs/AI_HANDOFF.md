@@ -4,7 +4,7 @@
 
 - Preview source now uses shared `sanitizeMpinInput` and `isSixDigitMpin` helpers in the Admin student-detail MPIN manager. Leading-zero six-digit MPINs validate; non-digit input is stripped.
 - Added unit tests for the helpers and an authenticated Playwright detail-page UI check. The E2E reveal endpoint is stubbed with a synthetic six-digit value, so it does not reveal or change a real student's MPIN.
-- No API, database, Auth, encryption, environment, keyring, or student data was changed. Await exact-SHA Preview CI before treating this fix as verified; Production is not updated.
+- No API, database, Auth, encryption, environment, keyring, or student data was changed. Exact-SHA Preview CI run #2382 passed (typecheck, 586 unit tests, Playwright E2E: 4 passed, migration smoke); Vercel Preview is READY at https://bits2bytes-mbj9a8gqz-sokrizpys-projects.vercel.app. Production is not updated.
 
 ## CI / Playwright gate update — 2026-12-26
 
