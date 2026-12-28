@@ -2,10 +2,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
   createSupabaseServerClient: vi.fn(),
+  cookies: vi.fn(),
 }));
 
 vi.mock("@/lib/supabase/server", () => ({
   createSupabaseServerClient: mocks.createSupabaseServerClient,
+}));
+
+vi.mock("next/headers", () => ({
+  cookies: mocks.cookies,
 }));
 
 import { POST } from "./route";
@@ -36,6 +41,37 @@ describe("POST /api/session/logout", () => {
     expect(response.headers.get("cache-control")).toContain("no-store");
   });
 
+  it("clears stale auth-token cookie chunks when the refresh token is already missing", async () => {
+    const signOut = vi.fn().mockResolvedValue({
+      error: Object.assign(new Error("Invalid Refresh Token: Refresh Token Not Found"), {
+        code: "refresh_token_not_found",
+        status: 400,
+      }),
+    });
+    mocks.createSupabaseServerClient.mockResolvedValue({ auth: { signOut } });
+    mocks.cookies.mockResolvedValue({
+      getAll: () => [
+        { name: "sb-enfqoofluceqrlcjemfu-auth-token", value: "stale" },
+        { name: "sb-enfqoofluceqrlcjemfu-auth-token.0", value: "stale-chunk" },
+        { name: "theme", value: "dark" },
+      ],
+    });
+
+    const response = await POST(makeRequest());
+    const body = await response.json();
+    const clearedCookies = response.cookies.getAll();
+
+    expect(response.status).toBe(200);
+    expect(body).toEqual({ success: true });
+    expect(signOut).toHaveBeenCalledWith({ scope: "local" });
+    expect(clearedCookies.map(({ name }) => name).sort()).toEqual([
+      "sb-enfqoofluceqrlcjemfu-auth-token",
+      "sb-enfqoofluceqrlcjemfu-auth-token.0",
+    ]);
+    expect(clearedCookies.every(({ value, maxAge }) => value === "" && maxAge === 0)).toBe(true);
+    expect(JSON.stringify(body)).not.toMatch(/token|cookie|mpin/i);
+  });
+
   it("rejects cross-origin requests before creating a Supabase client", async () => {
     const response = await POST(makeRequest("https://attacker.example"));
 
@@ -43,7 +79,7 @@ describe("POST /api/session/logout", () => {
     expect(mocks.createSupabaseServerClient).not.toHaveBeenCalled();
   });
 
-  it("returns a safe error when Supabase cannot revoke the session", async () => {
+  it("returns a safe error when Supabase cannot revoke a valid session", async () => {
     const signOut = vi.fn().mockResolvedValue({ error: new Error("backend unavailable") });
     mocks.createSupabaseServerClient.mockResolvedValue({ auth: { signOut } });
 

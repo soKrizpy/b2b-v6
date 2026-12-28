@@ -1,5 +1,12 @@
 # Bits2Bytes v6 — Project Authority
 
+## Shared logout stale-session recovery — 2026-12-28
+
+- Shared `POST /api/session/logout` still calls Supabase `signOut({ scope: "local" })` and preserves the same-origin guard.
+- If Supabase specifically reports `refresh_token_not_found`, the session is already invalid; the route now expires only this project's Supabase auth-token cookie and numbered chunks, then returns logout success so the user can reach login.
+- Other Supabase failures remain errors. No role checks, login behavior, MPIN, database, student data, Supabase configuration, secrets, or Production deployment were changed.
+- Added unit coverage for stale chunk cleanup and strengthened authenticated Playwright logout assertions to verify the redirect and cookie removal instead of clearing browser cookies in the test.
+
 ## Admin MPIN detail UI regression fix — 2026-12-28
 
 - Fixed over-escaped digit-validation and sanitization patterns in the Admin student-detail MPIN component. Valid six-digit values, including leading zeroes, are accepted; non-digits are filtered from new MPIN input.

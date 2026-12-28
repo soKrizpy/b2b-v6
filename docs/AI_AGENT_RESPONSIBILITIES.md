@@ -76,3 +76,10 @@ Pemilik proyek secara tertulis menginstruksikan ChatGPT untuk mengambil alih per
 - Menambahkan regression tests untuk Scratch Beginner, MIT App Inventor Intermediate, metadata hilang, dan penolakan cross-origin.
 
 Pengecualian ini **tidak** mengizinkan perubahan Auth/session, authorization/ownership, request-origin security, MPIN, schema/SQL/migration/RPC/RLS, operasi langsung Supabase, secrets/environment, CI/CD, atau deployment. Perubahan kode tetap hanya di `preview`; merge dan Production deploy memerlukan persetujuan terpisah.
+
+
+## Pengecualian owner terbatas — shared logout stale refresh token (2026-12-28)
+
+Pemilik secara eksplisit mengotorisasi ChatGPT untuk memperbaiki satu jalur sesi yang gagal: endpoint bersama `src/app/api/session/logout/route.ts` pada branch `preview`, khusus ketika Supabase mengembalikan kode `refresh_token_not_found`. Implementasi boleh mengakhiri sesi lokal dengan menghapus cookie auth-token proyek yang sudah stale beserta chunk bernomornya, mempertahankan pemeriksaan same-origin, dan menambahkan unit/E2E regression tests serta dokumentasi.
+
+Pengecualian ini **hanya** berlaku untuk endpoint logout tersebut dan pengujiannya. Ini bukan izin untuk mengubah login, middleware, role/authorization policy, konfigurasi Supabase/Auth, MPIN, database, secrets/environment, CI/CD, merge ke `main`, atau Production deployment. Semua batas lain dalam dokumen ini tetap berlaku.
