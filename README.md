@@ -1,5 +1,11 @@
 # Bits2Bytes v6 — Project Authority
 
+## Admin MPIN detail UI regression fix — 2026-12-28
+
+- Fixed over-escaped digit-validation and sanitization patterns in the Admin student-detail MPIN component. Valid six-digit values, including leading zeroes, are accepted; non-digits are filtered from new MPIN input.
+- Added unit regression coverage and an authenticated Playwright UI check using a mocked reveal response. The E2E check does not reveal or mutate a real student's MPIN.
+- Frontend validation/UI-test scope only. No API, authorization, encryption, environment, Supabase, student data, or key changes. Implemented on `preview`; Production remains unchanged pending CI and a separately authorized release.
+
 ## MPIN Production rollout — 2026-12-27
 
 - Status: Production deployment is live on commit `4930391da84e7655462f2173b7a4187a4e12d342` at https://bits2bytes.vercel.app.

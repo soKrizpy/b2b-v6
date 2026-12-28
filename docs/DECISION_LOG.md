@@ -1,3 +1,10 @@
+## 2026-12-28 — Admin Detail MPIN validation regression
+
+- Fixed over-escaped regular expressions in the Admin student-detail MPIN manager. The old patterns matched literal backslash sequences instead of six ASCII digits and did not strip non-digit input.
+- Centralized input sanitization and six-digit validation in a small frontend helper; leading zeroes are preserved.
+- Added Vitest regression coverage and an authenticated Playwright UI assertion with a mocked reveal response. The E2E test does not reveal or mutate real student credentials.
+- Frontend-only change on `preview`. No API/security, Auth, Supabase, database, environment, student-data, encryption-key, merge, or Production deployment changes.
+
 ## 2026-12-26 — Python Beginner Formal Quiz distractor refinement
 
 - First-pass editorial review revised 60 wrong options across the five Beginner batch documents. Irrelevant distractors were replaced with plausible misunderstandings of nearby Python concepts.
