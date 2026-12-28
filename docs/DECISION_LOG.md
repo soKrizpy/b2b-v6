@@ -1494,3 +1494,12 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Pratinjau tidak boleh menggantikan pembahasan utama pada topik yang memang menjadwalkan konsep tersebut.
 - Keputusan ini berlaku ke depan dan **tidak mewajibkan revisi retroaktif** terhadap materi Python Beginner yang sudah ditulis. Konten lama dibiarkan sebagaimana adanya kecuali pemilik meminta revisi khusus.
 - Contoh konsep yang dapat diberi penjelasan singkat saat diperlukan: operator penugasan ringkas, langkah negatif pada `range()`, escape sequence seperti `\n`, atau penggunaan variabel/list yang didefinisikan di luar fungsi.
+
+
+## 2026-12-28 — Owner-authorized shared logout stale-session recovery
+
+- Owner explicitly authorized a narrow exception to the normal Auth/session boundary: repair the existing shared `POST /api/session/logout` behavior on `preview` when Supabase returns `refresh_token_not_found`.
+- Keep the same-origin check and local-only `signOut({ scope: "local" })`. Because this exact error means the refresh token is already absent/invalid, expire only the project's Supabase auth-token cookie and its chunk cookies, then complete the local logout response. All other Supabase errors remain failures.
+- Add a unit regression test for the exact error and chunked-cookie cleanup. Strengthen the authenticated Playwright logout helper so it asserts redirect and cookie removal rather than forcibly clearing browser cookies.
+- Authorization is limited to this route and its regression tests/docs. It does not extend to login, middleware, role/authorization policy, MPIN, database/Supabase settings, secrets, merge, or Production deployment.
+

@@ -71,11 +71,23 @@ async function loginAsStaff(
 
 async function signOutViaBrowser(page: Page) {
   const logoutButton = page.getByRole("button", { name: /keluar/i });
-  if (await logoutButton.count()) {
-    await logoutButton.first().click();
-    await page.waitForLoadState("networkidle");
-  }
-  await page.context().clearCookies();
+  await expect(logoutButton.first(), "Tombol Keluar harus tersedia pada workspace aktif").toBeVisible();
+  await logoutButton.first().click();
+
+  await page.waitForURL(
+    (url) => !/^\/(admin|tutor|student)(\/|$)/.test(url.pathname),
+    { timeout: 15_000 },
+  );
+  await expect
+    .poll(async () => {
+      const cookies = await page.context().cookies();
+      return cookies.filter(
+        ({ name }) =>
+          name === "sb-enfqoofluceqrlcjemfu-auth-token" ||
+          name.startsWith("sb-enfqoofluceqrlcjemfu-auth-token."),
+      ).length;
+    })
+    .toBe(0);
 }
 
 async function assertIconOnlySolidBottomNavigation(page: Page, selector: string, expectedColumns: number) {

@@ -1,5 +1,12 @@
 # AI Handoff — Current State (2026-12-16)
 
+## Shared logout stale-session recovery — 2026-12-28
+
+- Owner explicitly authorized this narrow Auth/session exception: repair only the shared `POST /api/session/logout` stale-refresh-token path on `preview`.
+- The route continues to call `signOut({ scope: "local" })`. Only the exact Supabase error code `refresh_token_not_found` is treated as an already-invalid session; it expires this project's auth-token cookie and numbered chunks and returns success. Other failures remain 503.
+- Added unit coverage for stale-cookie chunk cleanup and strengthened the authenticated Playwright helper to assert redirect + auth-cookie removal; it no longer clears cookies itself and therefore cannot mask a broken logout.
+- No login, middleware, role/authorization, MPIN, database/Supabase configuration, secrets, student data, merge, or deployment changes are included. Exact-SHA CI/E2E verification is pending after the Preview commit.
+
 ## Admin MPIN detail validation fix — 2026-12-28
 
 - Preview source now uses shared `sanitizeMpinInput` and `isSixDigitMpin` helpers in the Admin student-detail MPIN manager. Leading-zero six-digit MPINs validate; non-digit input is stripped.
