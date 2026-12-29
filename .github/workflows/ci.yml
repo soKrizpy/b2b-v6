@@ -95,10 +95,14 @@ jobs:
         shell: bash
         env:
           EXPECTED_COMMIT_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
           set -euo pipefail
           endpoint="$(node -e 'const u = new URL(process.env.E2E_BASE_URL); if (u.pathname.endsWith("/")) u.pathname = u.pathname.slice(0, -1); u.pathname += "/api/deployment-info"; u.searchParams.set("sha", process.env.EXPECTED_COMMIT_SHA); process.stdout.write(u.toString())')"
-          bypass_token="$(node -e 'const u = new URL(process.env.E2E_BASE_URL); process.stdout.write(u.searchParams.get("x-vercel-protection-bypass") || "")')"
+          bypass_token="${VERCEL_AUTOMATION_BYPASS_SECRET:-}"
+          if [ -z "$bypass_token" ]; then
+            bypass_token="$(node -e 'const u = new URL(process.env.E2E_BASE_URL); process.stdout.write(u.searchParams.get("x-vercel-protection-bypass") || "")')"
+          fi
           headers_file="$(mktemp)"
           body_file="$(mktemp)"
           trap 'rm -f "$headers_file" "$body_file"' EXIT
