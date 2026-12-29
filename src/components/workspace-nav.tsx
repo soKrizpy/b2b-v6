@@ -8,7 +8,21 @@ export type WorkspaceNavItem = {
   href: string;
   label: string;
   description: string;
+  /** Additional route roots represented by this navigation item. */
+  matchPaths?: string[];
 };
+
+export function getActiveWorkspaceNavHref(
+  pathname: string,
+  items: WorkspaceNavItem[],
+): string | undefined {
+  const matchingRoute = items
+    .flatMap((item) => [item.href, ...(item.matchPaths ?? [])].map((path) => ({ item, path })))
+    .filter(({ path }) => pathname === path || pathname.startsWith(`${path}/`))
+    .sort((a, b) => b.path.length - a.path.length)[0];
+
+  return matchingRoute?.item.href;
+}
 
 function NavigationIcon({ href }: { href: string }) {
   const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.8, strokeLinecap: "round" as const, strokeLinejoin: "round" as const };
@@ -28,11 +42,9 @@ function NavigationIcon({ href }: { href: string }) {
 export default function WorkspaceNav({ items, className, mobileAction }: { items: WorkspaceNavItem[]; className: string; mobileAction?: ReactNode }) {
   const pathname = usePathname();
   // Resolve the single most-specific navigation item matching this route.
-  // Exact matches and nested routes both count, so a parent tab cannot remain
-  // selected alongside its child tab.
-  const activeHref = items
-    .filter((item) => pathname === item.href || pathname.startsWith(item.href + "/"))
-    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+  // Explicit aliases cover pages that redirect to a canonical route outside
+  // the menu item's href (for example /admin/users -> /admin/students).
+  const activeHref = getActiveWorkspaceNavHref(pathname, items);
 
   return (
     <nav className={className} aria-label="Navigasi workspace">
