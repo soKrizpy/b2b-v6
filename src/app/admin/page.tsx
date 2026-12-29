@@ -87,7 +87,7 @@ export default async function AdminOverviewPage() {
             <p className="admin-today-class-time">{new Date(meeting.meetingDate).toLocaleTimeString("id-ID", { timeZone: "Asia/Jakarta", hour: "2-digit", minute: "2-digit" })} · {meeting.durationMinutes} menit</p>
             <p className="admin-today-class-topic">Topik: {meeting.topicTitle || "Belum ditentukan"}</p>
             <dl><div><dt>Tutor</dt><dd>{meeting.tutorName}</dd></div><div><dt>Siswa ({meeting.studentNames.length})</dt><dd>{meeting.studentNames.length ? meeting.studentNames.join(", ") : "Belum ada siswa"}</dd></div></dl>
-            <OverviewMeetingActions meetingId={meeting.id} version={meeting.version} meetingDate={meeting.meetingDate} status={meeting.status} hasAttendance={meeting.hasAttendance} linkUrl={meeting.linkUrl} topicId={meeting.topicId} studentReportStatuses={meeting.studentReportStatuses} />
+            <OverviewMeetingActions meetingId={meeting.id} version={meeting.version} meetingDate={meeting.meetingDate} status={meeting.status} hasAttendance={meeting.hasAttendance} linkUrl={meeting.linkUrl} topicId={meeting.topicId} studentReportStatuses={meeting.studentReportStatuses} reportStatusVisible={meeting.reportStatusVisible} />
           </article>)}</div>
         )}
       </section>
