@@ -78,7 +78,7 @@ describe("Admin default Overview", () => {
         durationMinutes: 60, teacherId: "teacher-1", tutorName: "Rifki",
         studentIds: ["student-1"], studentNames: ["Joni"], topicId: 9,
         topicTitle: "Gerak dan Suara", linkUrl: "https://meet.google.com/example",
-        status: "scheduled", version: 1, hasAttendance: false,
+        status: "scheduled", version: 1, hasAttendance: true, reportStatusVisible: true, studentReportStatuses: [{ studentId: "student-1", studentName: "Joni", status: "missing" }],
       }],
       tutors: [], students: [], topics: [],
     });
@@ -88,6 +88,8 @@ describe("Admin default Overview", () => {
     expect(rendered).toContain("Rifki");
     expect(rendered).toContain("Joni");
     expect(rendered).toContain("Gerak dan Suara");
+    expect(rendered).toContain("studentReportStatuses");
+    expect(rendered).toContain("Belum Dilaporkan");
     expect(containsComponent(page, "OverviewMeetingActions")).toBe(true);
     expect(rendered).not.toContain("NAVIGASI CEPAT");
     expect(rendered).not.toContain("Aksi cepat");
