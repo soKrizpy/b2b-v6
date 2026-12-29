@@ -4,9 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-type Props = { meetingId: number; version: number; meetingDate: string; status: string | null; hasAttendance: boolean; linkUrl: string | null; topicId: number | null };
+type Props = { meetingId: number; version: number; meetingDate: string; status: string | null; hasAttendance: boolean; linkUrl: string | null; topicId: number | null; studentReportStatuses: Array<{ studentId: string; studentName: string; status: "missing" | "draft" | "submitted" }> };
 
-export default function OverviewMeetingActions({ meetingId, version, meetingDate, status, hasAttendance, linkUrl, topicId }: Props) {
+export default function OverviewMeetingActions({ meetingId, version, meetingDate, status, hasAttendance, linkUrl, topicId, studentReportStatuses }: Props) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -53,6 +53,14 @@ export default function OverviewMeetingActions({ meetingId, version, meetingDate
   }
 
   return <div className="admin-today-class-actions">
+    {hasAttendance || status === "selesai" || status === "terlewat" ? (
+      <section className="admin-session-report-status" aria-label="Status laporan sesi (read-only)">
+        <strong>Status Laporan Sesi · Read-only</strong>
+        {studentReportStatuses.length ? studentReportStatuses.map((student) => (
+          <p key={student.studentId}>{student.studentName}: {student.status === "submitted" ? "Terkirim" : student.status === "draft" ? "Draft" : "Belum Dilaporkan"}</p>
+        )) : <p>Belum ada siswa yang ditautkan ke sesi ini.</p>}
+      </section>
+    ) : null}
     {linkUrl ? <a className="mpin-button" href={linkUrl} target="_blank" rel="noopener noreferrer">Masuk</a> : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Link kelas belum ditambahkan">Masuk</button>}
     {topicId ? <a className="mpin-button mpin-button-secondary" href={`/admin/lessons/topic/${meetingId}`} target="_blank" rel="noopener noreferrer" onClick={() => void releaseTopic()} aria-label="Buka materi di tab baru dan rilis topik untuk siswa">{busy ? "Membuka topik..." : "Buka topik"}</a> : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Topik belum dipilih">Buka topik</button>}
     {editable ? <>
