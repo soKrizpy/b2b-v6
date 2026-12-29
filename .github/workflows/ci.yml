@@ -110,9 +110,10 @@ jobs:
               if [ -n "$bypass_token" ]; then
                 curl_args+=(--header "x-vercel-protection-bypass: $bypass_token")
               fi
-              http_status="$(curl "${curl_args[@]}" "$current_url" 2>/dev/null || printf '000')"
+              http_status="$(curl "${curl_args[@]}" "$current_url" 2>/dev/null || true)"
+              http_status="${http_status:-000}"
               if [[ "$http_status" =~ ^30[1278]$ ]]; then
-                location="$(awk 'BEGIN{IGNORECASE=1} /^location:/ {sub(/^[^:]*:[[:space:]]*/, ""); sub(/\r$/, ""); value=$0} END{print value}' "$headers_file")"
+                location="$(awk 'tolower($1)=="location:" {sub(/^[^:]*:[[:space:]]*/, ""); sub(/\r$/, ""); value=$0} END{print value}' "$headers_file")"
                 if [ -z "$location" ]; then break; fi
                 current_url="$(node -e 'const u=new URL(process.argv[1],process.argv[2]); if(u.protocol!=="https:" || !u.hostname.endsWith(".vercel.app")) process.exit(2); process.stdout.write(u.toString())' "$location" "$current_url")" || {
                   echo "Preview redirect rejected: destination is not an HTTPS Vercel host."
@@ -123,7 +124,22 @@ jobs:
               break
             done
             actual_sha="$(node -e 'const fs=require("fs");try{const j=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.stdout.write(j.commitSha ?? "")}catch{}' "$body_file")"
-            safe_body="$(node -e 'const fs=require("fs");const s=fs.readFileSync(process.argv[1],"utf8");try{const j=JSON.parse(s);process.stdout.write(JSON.stringify({commitSha:j.commitSha??null,fields:Object.keys(j)}))}catch{process.stdout.write(s.replace(/(token|secret|cookie|password|authorization|mpin|key)([=: ]+)[^&\s"'"]+/gi,"$1$2[REDACTED]").replace(/<[^>]*>/g," ").replace(/\s+/g," ").slice(0,180))}' "$body_file")"
+            safe_body="$(BODY_FILE="$body_file" node <<'NODE'
+          const fs = require("node:fs");
+          const s = fs.readFileSync(process.env.BODY_FILE, "utf8");
+          try {
+            const j = JSON.parse(s);
+            process.stdout.write(JSON.stringify({ commitSha: j.commitSha ?? null, fields: Object.keys(j) }));
+          } catch {
+            const safe = s
+              .replace(/(token|secret|cookie|password|authorization|mpin|key)([=: ]+)[^&\\s]+/gi, "$1$2[REDACTED]")
+              .replace(/<[^>]*>/g, " ")
+              .replace(/\\s+/g, " ")
+              .slice(0, 180);
+            process.stdout.write(safe);
+          }
+          NODE
+          )"
             echo "Preview probe: HTTP $http_status; redirects handled up to 5; body=$safe_body"
             if [ "$actual_sha" = "$EXPECTED_COMMIT_SHA" ]; then
               echo "Preview now serves expected commit $EXPECTED_COMMIT_SHA."
