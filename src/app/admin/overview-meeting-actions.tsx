@@ -4,9 +4,9 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-type Props = { meetingId: number; version: number; meetingDate: string; status: string | null; hasAttendance: boolean; linkUrl: string | null; topicId: number | null; studentReportStatuses: Array<{ studentId: string; studentName: string; status: "missing" | "draft" | "submitted" }> };
+type Props = { meetingId: number; version: number; meetingDate: string; status: string | null; hasAttendance: boolean; linkUrl: string | null; topicId: number | null; studentReportStatuses: Array<{ studentId: string; studentName: string; status: "missing" | "draft" | "submitted" }>; reportStatusVisible: boolean };
 
-export default function OverviewMeetingActions({ meetingId, version, meetingDate, status, hasAttendance, linkUrl, topicId, studentReportStatuses }: Props) {
+export default function OverviewMeetingActions({ meetingId, version, meetingDate, status, hasAttendance, linkUrl, topicId, studentReportStatuses, reportStatusVisible }: Props) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -53,7 +53,7 @@ export default function OverviewMeetingActions({ meetingId, version, meetingDate
   }
 
   return <div className="admin-today-class-actions">
-    {hasAttendance || status === "selesai" || status === "terlewat" ? (
+    {reportStatusVisible ? (
       <section className="admin-session-report-status" aria-label="Status laporan sesi (read-only)">
         <strong>Status Laporan Sesi · Read-only</strong>
         {studentReportStatuses.length ? studentReportStatuses.map((student) => (
