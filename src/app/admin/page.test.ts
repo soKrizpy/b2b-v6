@@ -89,7 +89,8 @@ describe("Admin default Overview", () => {
     expect(rendered).toContain("Joni");
     expect(rendered).toContain("Gerak dan Suara");
     expect(rendered).toContain("studentReportStatuses");
-    expect(rendered).toContain("Belum Dilaporkan");
+    expect(rendered).toContain('"status":"missing"');
+    expect(rendered).toContain("reportStatusVisible");
     expect(containsComponent(page, "OverviewMeetingActions")).toBe(true);
     expect(rendered).not.toContain("NAVIGASI CEPAT");
     expect(rendered).not.toContain("Aksi cepat");
