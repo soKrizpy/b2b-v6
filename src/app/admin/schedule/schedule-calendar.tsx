@@ -166,6 +166,14 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
             <p>{item.tutorName}</p>
           </div>
         </div>
+        {item.reportStatusVisible ? (
+          <div className="admin-session-report-status" aria-label="Status laporan sesi (read-only)">
+            <strong>Status Laporan Sesi · Read-only</strong>
+            {item.studentReportStatuses.length ? item.studentReportStatuses.map(student => (
+              <p key={student.studentId}>{student.studentName}: {student.status === "submitted" ? "Terkirim" : student.status === "draft" ? "Draft" : "Belum Dilaporkan"}</p>
+            )) : <p>Belum ada siswa yang ditautkan ke sesi ini.</p>}
+          </div>
+        ) : null}
         {item.status === "scheduled" && !item.hasAttendance ? <div className="admin-schedule-event-actions"><button type="button" className="mpin-button mpin-button-secondary admin-schedule-action-edit" onClick={() => startEdit(item)} disabled={busy}>Edit</button><button type="button" className="mpin-button mpin-button-secondary admin-schedule-action-delete" onClick={() => { setError(""); setNotice(""); setPendingRemove(item); }} disabled={busy}>Hapus</button></div> : <small className="admin-operations-note">Terkunci · data sesi dipertahankan</small>}
       </article>)}</div> : <div className="admin-operations-empty">Tidak ada kelas pada tanggal ini.</div>}
     </section>

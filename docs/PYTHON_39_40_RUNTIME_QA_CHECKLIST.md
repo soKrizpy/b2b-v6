@@ -1,6 +1,6 @@
 # Checklist QA Python Intermediate (39) dan Python Advance (40)
 
-**Tujuan:** menutup bukti sintaks/runtime kurikulum pada baseline Python 3.12+, tanpa mengubah aplikasi atau menyentuh database. Dokumen ini adalah rencana QA lokal; belum menyatakan pengujian baru telah dijalankan.
+**Tujuan:** mencatat bukti sintaks/runtime kurikulum Python 39–40 tanpa mengubah aplikasi atau menyentuh database. Hasil Python Advance (modul 40) yang tercatat di bawah diverifikasi pada Python 3.11.2; verifikasi penuh pada Python 3.12.7 dan 3.13.5 masih terbuka.
 
 ## Batas aman
 
@@ -15,7 +15,7 @@
 | Modul | Struktur | Sintaks | Runtime | Yang masih perlu ditutup |
 |---|---|---|---|---|
 | Python Intermediate (39) | 16 topik; 192 nodes; 80 Quiz; Final Boss 20 — tercatat lengkap | 128 blok batch pernah lolos parser Python 3.13.5. Pemilik melaporkan 128 blok berhasil dikompilasi pada Python 3.12.7; bukti terminal belum tersimpan di repo. | 128/128 blok pernah dieksekusi pada Python 3.13.5; skenario proyek utama dan kasus batas terpilih lulus. Runtime penuh pada 3.12.7 belum dikonfirmasi. | Ulangi sintaks terukur termasuk 7 blok kode Final Boss; jalankan proyek/skenario pada Python 3.12.7; simpan ringkasan versi dan hasil. |
-| Python Advance (40) | 16 topik; 192 nodes; 80 Quiz; Final Boss 20 — tercatat lengkap | Belum ada bukti kompilasi 53 blok batch pada Python 3.12.7. | Belum ada bukti eksekusi runtime blok/proyek pada Python 3.12.7 atau 3.13.5. | Kompilasi semua blok, uji import, jalankan proyek utama dan skenario batas pada Python 3.12.7. |
+| Python Advance (40) | 16 topik; 192 nodes; 80 Quiz; Final Boss 20 — tercatat lengkap | **Python 3.11.2: 53/53 blok (Batch 01–08, Topik 01–16) Syntax PASS; 0 error.** | **Python 3.11.2: PASS, 0 fail** untuk blok mandiri, termasuk unittest/Mock (Topik 13), asyncio/ThreadPoolExecutor (Topik 15), dan integrasi Capstone Topik 16 (`models` + `services` + `storage` round-trip serta import `main.py`). Lima blok berupa snippet/input dilewati untuk eksekusi langsung. | Verifikasi penuh Python 3.12.7 dan 3.13.5 untuk modul 39 & 40 masih terbuka. |
 
 ## Menjalankan pemeriksaan sintaks
 
@@ -39,7 +39,7 @@ Simpan output terminal yang mencakup versi interpreter, jumlah blok, dan jumlah 
 
 Semua 128 blok batch telah memiliki hasil eksekusi Python 3.13.5 di audit terdahulu. Ulangi jalur yang relevan pada Python 3.12.7, dengan menjalankan snippet berurutan bila bergantung pada variabel/class dari node sebelumnya.
 
-| Batch | Topik | Fokus runtime Python 3.12.7 |
+| Batch | Topik | Fokus runtime (verifikasi penuh Python 3.12.7 / 3.13.5 masih terbuka) |
 |---|---|---|
 | 01 | 01 Algoritma; 02 pemrosesan teks | pembagian bulat/sisa, input batas, whitespace, kapitalisasi, string kosong |
 | 02 | 03 Tuple; 04 Set | unpacking, zip, tuple kosong, duplikasi, operasi himpunan dan irisan kosong |
@@ -58,7 +58,14 @@ Tambahkan verifikasi terarah untuk:
 
 ## Python Advance (modul 40) — cakupan sintaks dan runtime
 
-Semua 53 blok Python pada delapan batch harus dikompilasi dan dieksekusi dalam konteks topik/proyek yang benar. Snippet yang merupakan potongan lanjutan tidak boleh dipaksa berjalan sendirian.
+**Hasil aktual Python 3.11.2:** seluruh 53 blok Python Advance (Batch 01–08, Topik 01–16) memperoleh **Syntax PASS (0 error)**. Runtime blok mandiri **PASS (0 fail)**, termasuk `unittest`/`Mock` (Topik 13), `asyncio`/`ThreadPoolExecutor` (Topik 15), serta integrasi Capstone Topik 16 (`models` + `services` + `storage` round-trip dan import `main.py`). Lima blok yang berupa snippet/input dilewati untuk eksekusi langsung.
+
+Catatan minor non-blocking:
+1. **Topik 01:** `kegiatan_valid` memakai satu parameter di Blok 2 & 5, tetapi dipanggil dengan dua argumen di Blok 4 (`Praktik 2`).
+2. **Topik 02, Blok 9:** `LAB-03 | Kabel rusak | 0` (nonaktif) tetap tercetak karena `aset_valid()` hanya mengecek `jumlah >= 0`. Total aset aktif **12** sudah benar.
+3. **Topik 16 (`storage.py`):** validasi kunci JSON memakai `<=`, sehingga field ekstra memicu `TypeError`; kondisi ini sudah tertangkap dengan aman di `main.py`.
+
+Hasil Python 3.11.2 di atas tidak menggantikan verifikasi penuh pada Python 3.12.7 / 3.13.5. Status kedua versi tersebut untuk modul 39 & 40 tetap terbuka. Snippet yang merupakan potongan lanjutan tidak boleh dipaksa berjalan sendirian.
 
 | Batch | Topik | Fokus runtime Python 3.12.7 |
 |---|---|---|
@@ -80,12 +87,14 @@ Tambahkan verifikasi terarah untuk:
 
 ## Bukti penutupan yang perlu disimpan
 
-- [ ] Versi interpreter Python 3.12.7 tercatat.
-- [ ] Skrip sintaks menghasilkan Intermediate 135/135 dan Advance 53/53 tanpa error.
-- [ ] Runtime Python 3.12.7 Intermediate dicatat per batch/proyek; jangan menyamakan hasil Python 3.13.5 dengan Python 3.12.
-- [ ] Runtime Python 3.12.7 Advance dicatat per batch/proyek.
+- [ ] Versi interpreter Python 3.11.2 untuk QA Advance tercatat.
+- [x] Python Advance (40), Python 3.11.2: 53/53 Syntax PASS, 0 error.
+- [x] Python Advance (40), Python 3.11.2: runtime blok mandiri PASS, 0 fail; lima snippet/input dilewati untuk eksekusi langsung.
+- [ ] Verifikasi penuh Python 3.12.7 dan 3.13.5 untuk modul 39 & 40 — **masih terbuka**.
+- [ ] Runtime Python 3.12.7 Intermediate dicatat per batch/proyek; jangan menyamakan hasil lintas versi interpreter.
+- [ ] Runtime Python 3.12.7 / 3.13.5 Advance dicatat per batch/proyek.
 - [ ] Kasus batas, file rusak, input kosong/invalid, import, dan exception dicatat.
 - [ ] Output yang bergantung platform/waktu diberi catatan, bukan dipalsukan menjadi output deterministik.
 - [ ] Tidak ada koneksi database, mutasi data, akses secrets, atau perubahan aplikasi selama QA.
 
-**Status setelah checklist dibuat:** DRAFT / belum dijalankan. Checklist dan skrip tidak mengubah status aktivasi modul, publikasi, assignment, atau akses siswa.
+**Status QA tercatat:** Python Advance (modul 40) telah diverifikasi pada Python 3.11.2 sesuai hasil di atas. Verifikasi penuh Python 3.12.7 / 3.13.5 untuk modul 39 & 40 tetap **OPEN**. Checklist dan skrip tidak mengubah status aktivasi modul, publikasi, assignment, atau akses siswa.

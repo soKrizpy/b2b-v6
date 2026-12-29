@@ -21,16 +21,20 @@ type ReportTarget = {
   projectReviewStatus: string;
 };
 
-type Filter = "all" | "reports" | "projects";
+type Filter = "all" | "missing" | "drafts" | "reports" | "projects";
 
 export default function TutorEvaluationWorkspace({ targets }: { targets: ReportTarget[] }) {
   const [filter, setFilter] = useState<Filter>("all");
   const counts = useMemo(() => ({
     all: targets.length,
+    missing: targets.filter((target) => target.meetingId !== null && target.reportStatus !== "submitted" && target.reportStatus !== "draft").length,
+    drafts: targets.filter((target) => target.meetingId !== null && target.reportStatus === "draft").length,
     reports: targets.filter((target) => target.meetingId !== null).length,
     projects: targets.filter((target) => target.hasSubmission || target.projectReviewStatus !== "not_submitted").length,
   }), [targets]);
   const visibleTargets = useMemo(() => targets.filter((target) => {
+    if (filter === "missing") return target.meetingId !== null && target.reportStatus !== "submitted" && target.reportStatus !== "draft";
+    if (filter === "drafts") return target.meetingId !== null && target.reportStatus === "draft";
     if (filter === "reports") return target.meetingId !== null;
     if (filter === "projects") return target.hasSubmission || target.projectReviewStatus !== "not_submitted";
     return true;
@@ -41,6 +45,12 @@ export default function TutorEvaluationWorkspace({ targets }: { targets: ReportT
       <div className="tutor-evaluation-filters" role="group" aria-label="Filter evaluasi">
         <button type="button" aria-pressed={filter === "all"} className={filter === "all" ? "is-active" : ""} onClick={() => setFilter("all")}>
           Semua <span>{counts.all}</span>
+        </button>
+        <button type="button" aria-pressed={filter === "missing"} className={filter === "missing" ? "is-active" : ""} onClick={() => setFilter("missing")}>
+          Belum Dilaporkan <span>{counts.missing}</span>
+        </button>
+        <button type="button" aria-pressed={filter === "drafts"} className={filter === "drafts" ? "is-active" : ""} onClick={() => setFilter("drafts")}>
+          Draft <span>{counts.drafts}</span>
         </button>
         <button type="button" aria-pressed={filter === "reports"} className={filter === "reports" ? "is-active" : ""} onClick={() => setFilter("reports")}>
           Laporan Sesi <span>{counts.reports}</span>
@@ -76,7 +86,7 @@ export default function TutorEvaluationWorkspace({ targets }: { targets: ReportT
                       <Badge tone="neutral">Belum ada kompetensi</Badge>
                     )}
                   </div>
-                  <small>Laporan sesi: {target.reportStatus === "submitted" ? "Terkirim" : target.reportStatus === "draft" ? "Draft" : "Belum dibuat"}</small>
+                  <small>Laporan sesi: {target.reportStatus === "submitted" ? "Terkirim" : target.reportStatus === "draft" ? "Draft" : "Belum Dilaporkan"}</small>
                   <small>Pengumpulan proyek: {target.hasSubmission ? "Sudah dikumpulkan" : "Belum dikumpulkan"} · Review: {target.projectReviewStatus === "approved" ? "Disetujui" : target.projectReviewStatus === "revision_requested" ? "Perlu revisi" : target.projectReviewStatus === "waiting_for_session" ? "Menunggu sesi Tutor" : target.projectReviewStatus === "pending" ? "Menunggu penilaian" : "Belum ada pengumpulan"}</small>
                 </div>
                 {target.meetingId ? (

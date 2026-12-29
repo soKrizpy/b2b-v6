@@ -66,6 +66,7 @@ export default function TutorScheduleCardActions(props: Props) {
   }
 
   return <div className="tutor-dashboard-class-buttons">
+    <Link className="mpin-button mpin-button-secondary" href={`/tutor/reports?meetingId=${props.meetingId}`} prefetch>Laporan Sesi</Link>
     {props.linkUrl
       ? <a className="mpin-button" href={props.linkUrl} target="_blank" rel="noopener noreferrer">Masuk</a>
       : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Link kelas belum ditambahkan">Masuk</button>}

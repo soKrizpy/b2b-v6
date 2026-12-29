@@ -102,6 +102,17 @@ export default async function TutorHomePage() {
       ...meeting,
       module_id: moduleConsistent ? topicModuleId : null,
       topicReady: Boolean(topic && topic.status === "published" && topic.published_at && moduleConsistent && activeModuleIds.has(topicModuleId!)),
+      reportBlockReason: meeting.topic_id == null
+        ? "Topik kelas belum dipilih."
+        : !topic
+          ? "Topik kelas tidak ditemukan."
+          : topic.status !== "published" || !topic.published_at
+            ? "Topik belum dipublikasikan."
+            : !moduleConsistent
+              ? "Modul pada jadwal tidak sesuai dengan modul topik."
+              : !activeModuleIds.has(topicModuleId!)
+                ? "Modul topik belum aktif."
+                : null,
       students: attendeesByMeeting.get(Number(meeting.id)) ?? [],
       hasAttendance: attendanceMeetingIds.has(Number(meeting.id)),
     };
@@ -119,6 +130,11 @@ export default async function TutorHomePage() {
     students: meeting.students.map((student) => ({
       ...student,
       hasActiveEnrollment: Boolean(meeting.module_id && activeEnrollmentKeys.has(`${student.id}:${meeting.module_id}`)),
+      reportBlockReason: meeting.reportBlockReason ?? (!meeting.module_id
+        ? "Modul kelas belum tersedia."
+        : !activeEnrollmentKeys.has(`${student.id}:${meeting.module_id}`)
+          ? "Enrollment siswa pada modul ini belum aktif."
+          : null),
     })),
   }));
 
@@ -205,22 +221,24 @@ export default async function TutorHomePage() {
                     linkUrl={meeting.link_url}
                     topicId={meeting.topic_id == null ? null : Number(meeting.topic_id)}
                   />
-                  <div className="tutor-dashboard-class-buttons">
-                    {meeting.topicReady && meeting.students.some((student) => student.hasActiveEnrollment) ? (
-                      meeting.students.filter((student) => student.hasActiveEnrollment && student.reportStatus !== "submitted").length > 0 ? (
-                        meeting.students.filter((student) => student.hasActiveEnrollment && student.reportStatus !== "submitted").map((student) => (
-                          <Link key={student.id} href={"/tutor/reports/" + meeting.id + "/" + student.id} prefetch className="mpin-button">
-                            {student.reportStatus === "draft" ? "Lanjutkan Laporan" : "Buat Laporan"} · {student.name}
+                  <div className="tutor-dashboard-class-buttons" aria-label="Status laporan sesi">
+                    <strong>Laporan Sesi</strong>
+                    {meeting.students.length === 0 ? (
+                      <span className="tutor-class-report-note">Belum ada siswa pada pertemuan ini.</span>
+                    ) : meeting.students.map((student) => (
+                      <div className="tutor-class-report-item" key={student.id}>
+                        <span className={"tutor-class-report-status" + (student.reportStatus === "submitted" ? " is-submitted" : student.reportStatus === "draft" ? " is-draft" : " is-missing")}>
+                          {student.reportStatus === "submitted" ? "Terkirim" : student.reportStatus === "draft" ? "Draft" : "Belum Dilaporkan"} · {student.name}
+                        </span>
+                        {student.reportBlockReason ? (
+                          <small className="tutor-class-report-note">{student.reportBlockReason}</small>
+                        ) : (
+                          <Link href={"/tutor/reports/" + meeting.id + "/" + student.id} prefetch className="mpin-button">
+                            {student.reportStatus === "submitted" ? "Lihat Laporan" : student.reportStatus === "draft" ? "Lanjutkan Laporan" : "Isi Laporan"}
                           </Link>
-                        ))
-                      ) : (
-                        <span className="tutor-class-report-note">Semua laporan peserta kelas ini sudah terkirim.</span>
-                      )
-                    ) : (
-                      <span className="tutor-class-report-note">
-                        {meeting.students.length === 0 ? "Tambahkan siswa untuk membuat laporan." : meeting.topicReady ? "Siswa belum terdaftar di modul yang aktif." : "Atur modul dan topik kelas melalui Admin agar laporan dapat dibuat."}
-                      </span>
-                    )}
+                        )}
+                      </div>
+                    ))}
                   </div>
                 </div>
               </article>
@@ -253,7 +271,7 @@ export default async function TutorHomePage() {
                 <div className="tutor-dashboard-class-info">
                   <h3>{item.studentName}</h3>
                   <p>{item.meetingTitle}</p>
-                  <small>Status laporan: {item.reportStatus === "draft" ? "Draf tersimpan" : "Belum dibuat"}</small>
+                  <small>Status laporan: {item.reportStatus === "draft" ? "Draft tersimpan" : "Belum Dilaporkan"}</small>
                 </div>
                 <div className="tutor-dashboard-class-actions">
                   <Link

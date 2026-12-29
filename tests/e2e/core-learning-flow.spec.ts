@@ -386,7 +386,9 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // Ambil meeting dari kartu laporan Joni agar meeting/topic/enrollment sudah memenuhi
     // syarat laporan; jangan memakai tombol batch "Buka topik" yang merilis ke seluruh kelas.
     await loginAsStaff(page, TUTOR_EMAIL, TUTOR_PASSWORD, "/tutor");
+    await expect(page.locator(".tutor-sidebar-nav").getByRole("link", { name: "Laporan Sesi", exact: true })).toBeVisible();
     await page.goto("/tutor/reports");
+    await expect(page.getByRole("button", { name: /Belum Dilaporkan/ })).toBeVisible();
     const preflightJoniCard = page
       .locator(".tutor-report-target")
       .filter({ has: page.locator("h2").filter({ hasText: /\bJoni\b/i }) })

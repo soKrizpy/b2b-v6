@@ -1,5 +1,6 @@
 import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 
 export type SchedulePerson = { id: string; name: string };
 export type ScheduleTopic = { id: number; title: string; moduleTitle: string };
@@ -8,6 +9,8 @@ export type ScheduleCalendarEvent = {
   teacherId: string | null; tutorName: string; studentIds: string[]; studentNames: string[];
   topicId: number | null; topicTitle: string | null; linkUrl: string | null;
   status: string | null; version: number; hasAttendance: boolean;
+  studentReportStatuses: Array<{ studentId: string; studentName: string; status: "missing" | "draft" | "submitted" }>;
+  reportStatusVisible: boolean;
 };
 
 function validMonth(value: string) {
@@ -53,12 +56,14 @@ export async function getAdminScheduleCalendar(month: string) {
     .map((person) => ({ id: person.id, name: person.full_name?.trim() || "Siswa tanpa nama" }));
 
   const ids = meetingsResult.data.map((meeting) => meeting.id);
-  const [links, attendance] = ids.length ? await Promise.all([
+  const reportTable = isOperationalLessonEngineEnabled() ? "session_reports" : "stage3_test_session_reports";
+  const [links, attendance, reports] = ids.length ? await Promise.all([
     admin.from("meeting_students").select("meeting_id,student_id").in("meeting_id", ids),
     admin.from("meeting_students").select("meeting_id,attendance_recorded_at")
       .in("meeting_id", ids).not("attendance_recorded_at", "is", null),
-  ]) : [{ data: [], error: null }, { data: [], error: null }];
-  if (links.error || attendance.error) throw new Error("Unable to load calendar participants.");
+    admin.from(reportTable).select("meeting_id,student_id,status").in("meeting_id", ids),
+  ]) : [{ data: [], error: null }, { data: [], error: null }, { data: [], error: null }];
+  if (links.error || attendance.error || reports.error) throw new Error("Unable to load calendar participants and report status.");
 
   const names = new Map(peopleResult.data.map((person) => [
     person.id, person.full_name?.trim() || "Nama belum tersedia",
@@ -71,6 +76,7 @@ export async function getAdminScheduleCalendar(month: string) {
     studentsByMeeting.set(row.meeting_id, list);
   }
   const withAttendance = new Set((attendance.data ?? []).map((row) => row.meeting_id));
+  const reportStatusByKey = new Map((reports.data ?? []).map((row) => [String(row.meeting_id) + ":" + String(row.student_id), String(row.status ?? "missing")]));
 
   const events: ScheduleCalendarEvent[] = meetingsResult.data.map((meeting) => {
     const studentIds = studentsByMeeting.get(meeting.id) ?? [];
@@ -83,6 +89,12 @@ export async function getAdminScheduleCalendar(month: string) {
       topicId, topicTitle: topicId ? topicNames.get(topicId) ?? null : null,
       linkUrl: meeting.link_url, status: meeting.completion_status, version: meeting.version,
       hasAttendance: withAttendance.has(meeting.id),
+      reportStatusVisible: new Date(meeting.meeting_date).getTime() <= Date.now() && !["cancelled", "soft_deleted"].includes(String(meeting.completion_status ?? "")),
+      studentReportStatuses: studentIds.map((studentId) => {
+        const rawStatus = reportStatusByKey.get(String(meeting.id) + ":" + studentId);
+        const status = rawStatus === "submitted" ? "submitted" : rawStatus === "draft" ? "draft" : "missing";
+        return { studentId, studentName: names.get(studentId) ?? "Siswa tidak ditemukan", status };
+      }),
     };
   });
   return { events, tutors, students, topics };
