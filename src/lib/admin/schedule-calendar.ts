@@ -10,6 +10,7 @@ export type ScheduleCalendarEvent = {
   topicId: number | null; topicTitle: string | null; linkUrl: string | null;
   status: string | null; version: number; hasAttendance: boolean;
   studentReportStatuses: Array<{ studentId: string; studentName: string; status: "missing" | "draft" | "submitted" }>;
+  reportStatusVisible: boolean;
 };
 
 function validMonth(value: string) {
@@ -88,6 +89,7 @@ export async function getAdminScheduleCalendar(month: string) {
       topicId, topicTitle: topicId ? topicNames.get(topicId) ?? null : null,
       linkUrl: meeting.link_url, status: meeting.completion_status, version: meeting.version,
       hasAttendance: withAttendance.has(meeting.id),
+      reportStatusVisible: new Date(meeting.meeting_date).getTime() <= Date.now() && !["cancelled", "soft_deleted"].includes(String(meeting.completion_status ?? "")),
       studentReportStatuses: studentIds.map((studentId) => {
         const rawStatus = reportStatusByKey.get(String(meeting.id) + ":" + studentId);
         const status = rawStatus === "submitted" ? "submitted" : rawStatus === "draft" ? "draft" : "missing";
