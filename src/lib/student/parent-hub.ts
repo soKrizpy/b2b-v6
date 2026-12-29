@@ -152,11 +152,11 @@ export type ParentHubFinalBossAttempt = {
 export type ParentHubFinalBossModule = {
   id: number;
   title: string;
-  assessmentId: number | null;
+  assessmentId: number;
   attempts: number;
   bestScore: number | null;
   latestSubmittedAt: string | null;
-  status: "Belum tersedia" | "Belum dicoba" | "Sudah dicoba";
+  status: "Belum dicoba" | "Sudah dicoba";
 };
 export function buildParentHubFinalBossSummary(
   activeModules: Array<{ id: string | number; title: string }>,
@@ -173,7 +173,6 @@ export function buildParentHubFinalBossSummary(
     .filter((attempt) => moduleByAssessment.has(String(attempt.assessment_id)));
   return activeModules.map((module) => {
     const moduleId = Number(module.id);
-    const assessment = assessments.find((candidate) => Number(candidate.module_id) === moduleId);
     const moduleAttempts = safeAttempts.filter((attempt) =>
       moduleByAssessment.get(String(attempt.assessment_id)) === moduleId
     );
@@ -186,11 +185,13 @@ export function buildParentHubFinalBossSummary(
     return {
       id: moduleId,
       title: module.title,
-      assessmentId: assessment ? Number(assessment.id) : null,
+      assessmentId: Number(assessments.find((assessment) =>
+        Number(assessment.module_id) === moduleId
+      )?.id ?? 0),
       attempts: moduleAttempts.length,
       bestScore,
       latestSubmittedAt: latest?.submitted_at ?? null,
-      status: !assessment ? "Belum tersedia" : moduleAttempts.length ? "Sudah dicoba" : "Belum dicoba",
+      status: moduleAttempts.length ? "Sudah dicoba" : "Belum dicoba",
     };
   });
 }

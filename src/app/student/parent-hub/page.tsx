@@ -370,7 +370,7 @@ export default async function StudentParentHubPage() {
         {finalBossModules.length ? <div className="parent-hub-report-list">
           {finalBossModules.map((module) => <article className="parent-hub-report" key={module.id}>
             <div className="parent-hub-report-heading"><h3>{module.title}</h3><span>{module.status}</span></div>
-            <div className="parent-hub-detail-grid"><div><small>JUMLAH PERCOBAAN</small><p>{module.status === "Belum tersedia" ? "—" : module.attempts}</p></div><div><small>NILAI TERBAIK</small><p>{module.status === "Belum tersedia" ? "Belum tersedia" : module.bestScore === null ? "Belum ada nilai" : module.bestScore + "/100"}</p></div></div>
+            <div className="parent-hub-detail-grid"><div><small>JUMLAH PERCOBAAN</small><p>{module.attempts}</p></div><div><small>NILAI TERBAIK</small><p>{module.bestScore === null ? "Belum ada nilai" : module.bestScore + "/100"}</p></div></div>
             {module.latestSubmittedAt && <small>Percobaan terakhir: {formatJakartaDate(module.latestSubmittedAt)}</small>}
           </article>)}
         </div> : <div className="studio-empty-state"><p>Belum ada modul aktif untuk ringkasan Final Boss.</p></div>}
