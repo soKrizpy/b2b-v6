@@ -80,12 +80,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node <<'NODE'
-          const u = new URL(process.env.E2E_BASE_URL);
-          const alias = new URL("https://bits2bytes-git-preview-sokrizpys-projects.vercel.app");
-          alias.search = u.search;
-          console.log(`E2E_BASE_URL=${alias.toString()}`) >> process.env.GITHUB_ENV;
-          NODE
+          alias_url="$(node -e 'const u = new URL(process.env.E2E_BASE_URL); process.stdout.write("https://bits2bytes-git-preview-sokrizpys-projects.vercel.app" + u.search)')"
+          echo "E2E_BASE_URL=$alias_url" >> "$GITHUB_ENV"
       - name: Require isolated Preview target for E2E
         shell: bash
         run: |
