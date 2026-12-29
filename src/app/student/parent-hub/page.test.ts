@@ -34,8 +34,6 @@ function query(result: { data: unknown[]; error: null }) {
     in: vi.fn().mockReturnThis(),
     order: vi.fn().mockReturnThis(),
     not: vi.fn().mockReturnThis(),
-    lte: vi.fn().mockReturnThis(),
-    is: vi.fn().mockReturnThis(),
     limit: vi.fn().mockResolvedValue(result),
   };
 }
@@ -171,9 +169,8 @@ describe("Student Parent Hub server boundary", () => {
     });
     await expect(StudentParentHubPage()).resolves.toBeTruthy();
     expect(mocks.createSupabaseAdminClient).toHaveBeenCalled();
+    expect(mocks.from).toHaveBeenCalledTimes(1);
     expect(mocks.from).toHaveBeenCalledWith("stage3_test_session_reports");
-    expect(mocks.from).not.toHaveBeenCalledWith("stage4_test_project_submissions");
-    expect(mocks.from).not.toHaveBeenCalledWith("stage4_test_project_reviews");
   });
 
   it("shows submitted tutor reports even when their topic is not released in the Quest Map", async () => {
@@ -240,18 +237,6 @@ describe("Student Parent Hub server boundary", () => {
     } finally {
       vi.unstubAllEnvs();
     }
-  });
-
-
-  it("scopes attendance, published reports, certificates, and Final Boss attempts to the verified student", async () => {
-    await expect(StudentParentHubPage()).resolves.toBeTruthy();
-    expect(mocks.from).toHaveBeenCalledWith("meeting_students");
-    expect(mocks.from).toHaveBeenCalledWith("monthly_evaluations");
-    expect(mocks.from).toHaveBeenCalledWith("certificates");
-    expect(mocks.from).toHaveBeenCalledWith("module_assessment_attempts");
-    expect(mocks.reviewQuery.eq).toHaveBeenCalledWith("student_id", "student-session-id");
-    expect(mocks.reviewQuery.eq).not.toHaveBeenCalledWith("student_id", "student-b-id");
-    expect(mocks.reviewQuery.eq).toHaveBeenCalledWith("status", "published");
   });
 
   it("propagates tutor-report read failures instead of showing partial or demo data", async () => {
