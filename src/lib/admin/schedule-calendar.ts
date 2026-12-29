@@ -1,6 +1,7 @@
 import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
+import { hasIncompleteStudentReports, normalizeStudentSessionReportStatus } from "@/lib/admin/session-report-status";
 
 export type SchedulePerson = { id: string; name: string };
 export type ScheduleTopic = { id: number; title: string; moduleTitle: string };
@@ -92,10 +93,56 @@ export async function getAdminScheduleCalendar(month: string) {
       reportStatusVisible: new Date(meeting.meeting_date).getTime() <= Date.now() && !["cancelled", "soft_deleted"].includes(String(meeting.completion_status ?? "")),
       studentReportStatuses: studentIds.map((studentId) => {
         const rawStatus = reportStatusByKey.get(String(meeting.id) + ":" + studentId);
-        const status = rawStatus === "submitted" ? "submitted" : rawStatus === "draft" ? "draft" : "missing";
+        const status = normalizeStudentSessionReportStatus(rawStatus);
         return { studentId, studentName: names.get(studentId) ?? "Siswa tidak ditemukan", status };
       }),
     };
   });
   return { events, tutors, students, topics };
+}
+
+
+export async function getAdminIncompleteSessionReportCount(now = new Date()): Promise<number> {
+  const admin = createSupabaseAdminClient();
+  const reportTable = isOperationalLessonEngineEnabled() ? "session_reports" : "stage3_test_session_reports";
+  const meetings: Array<{ id: number }> = [];
+  const pageSize = 500;
+
+  for (let offset = 0; ; offset += pageSize) {
+    const result = await admin.from("meetings").select("id")
+      .is("deleted_at", null)
+      .lte("meeting_date", now.toISOString())
+      .or("completion_status.is.null,completion_status.not.in.(cancelled,soft_deleted)")
+      .order("meeting_date", { ascending: true })
+      .range(offset, offset + pageSize - 1);
+    if (result.error || !result.data) throw new Error("Unable to load past sessions for report summary.");
+    meetings.push(...result.data);
+    if (result.data.length < pageSize) break;
+  }
+
+  const meetingIds = meetings.map((meeting) => meeting.id);
+  if (!meetingIds.length) return 0;
+  const [links, reports] = await Promise.all([
+    admin.from("meeting_students").select("meeting_id,student_id").in("meeting_id", meetingIds),
+    admin.from(reportTable).select("meeting_id,student_id,status").in("meeting_id", meetingIds),
+  ]);
+  if (links.error || reports.error) throw new Error("Unable to load past session report statuses.");
+
+  const studentsByMeeting = new Map<number, string[]>();
+  for (const row of links.data ?? []) {
+    const studentIds = studentsByMeeting.get(row.meeting_id) ?? [];
+    studentIds.push(row.student_id);
+    studentsByMeeting.set(row.meeting_id, studentIds);
+  }
+  const statusesByMeeting = new Map<number, Map<string, string>>();
+  for (const row of reports.data ?? []) {
+    const statuses = statusesByMeeting.get(row.meeting_id) ?? new Map<string, string>();
+    statuses.set(row.student_id, String(row.status ?? "missing"));
+    statusesByMeeting.set(row.meeting_id, statuses);
+  }
+
+  return meetings.reduce((count, meeting) => {
+    const studentIds = studentsByMeeting.get(meeting.id) ?? [];
+    return count + (hasIncompleteStudentReports(studentIds, statusesByMeeting.get(meeting.id) ?? new Map()) ? 1 : 0);
+  }, 0);
 }

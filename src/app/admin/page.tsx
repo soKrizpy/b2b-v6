@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
-import { getAdminScheduleCalendar } from "@/lib/admin/schedule-calendar";
+import { getAdminScheduleCalendar, getAdminIncompleteSessionReportCount } from "@/lib/admin/schedule-calendar";
 import OverviewMeetingActions from "./overview-meeting-actions";
 import { countAdminStudents } from "@/lib/admin/list-students";
 import { getAdminOverviewSummary } from "@/lib/admin/overview-summary";
@@ -30,17 +30,19 @@ export default async function AdminOverviewPage() {
   catch (error) { if (error instanceof AuthorizationError) redirect("/admin/login"); throw error; }
   const today = jakartaToday();
   const todayLabel = formatJakartaDate(today);
-  const [calendar, studentCount, summary] = await Promise.all([
+  const [calendar, studentCount, summary, incompleteSessionCount] = await Promise.all([
     getAdminScheduleCalendar(today.slice(0, 7)),
     countAdminStudents(),
     getAdminOverviewSummary(),
+    getAdminIncompleteSessionReportCount(),
   ]);
   const todayClasses = calendar.events.filter((meeting) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(meeting.meetingDate)) === today);
   const metrics = [
     { label: "Siswa aktif", value: studentCount, href: "/admin/students", linkLabel: "Kelola siswa" },
     { label: "Sesi minggu ini", value: summary.weeklySessions, href: "/admin/schedule", linkLabel: "Lihat jadwal" },
     { label: "Tagihan belum lunas", value: summary.unpaidInvoices, href: "/admin/operations/billing", linkLabel: "Kelola tagihan" },
-    { label: "Laporan belum selesai", value: summary.incompleteReports, href: "/admin/operations/reports", linkLabel: "Tinjau laporan" },
+    { label: "Laporan bulanan tertunda", value: summary.monthlyPendingReports, href: "/admin/operations/reports", linkLabel: "Tinjau laporan bulanan" },
+    { label: "Sesi belum dilaporkan", value: incompleteSessionCount, href: "/admin/schedule", linkLabel: "Tinjau jadwal" },
   ];
   return <main className="page admin-operations admin-overview-page">
     <header className="admin-operations-header admin-overview-hero">
