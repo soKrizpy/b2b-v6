@@ -6,7 +6,7 @@ import { getBeginToScratchTopicList } from "@/lib/lesson-engine/student";
 import { SCRATCH_BEGINNER_MODULE_ID } from "@/lib/constants/curriculum";
 import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { addParentHubModuleContext, attachParentHubProjectReviews, filterSubmittedParentHubReports } from "@/lib/student/parent-hub";
+import { addParentHubModuleContext, attachParentHubProjectReviews, buildParentHubAttendance, buildParentHubFinalBossSummary, filterParentHubStudentRows, filterPublishedParentHubReports, filterSubmittedParentHubReports } from "@/lib/student/parent-hub";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import { logPerf } from "@/lib/perf-log";
 import { StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
@@ -127,6 +127,60 @@ export default async function StudentParentHubPage() {
       })),
     );
   }
+
+
+  // Attendance is counted only after an Admin has explicitly recorded it.
+  // The student_id filter is applied at the query boundary and rechecked in the helper.
+  const attendanceRowsResult = await admin.from("meeting_students")
+    .select("meeting_id,student_id,attendance_status,attendance_recorded_at")
+    .eq("student_id", user.id)
+    .not("attendance_recorded_at", "is", null)
+    .limit(1000);
+  if (attendanceRowsResult.error) throw new Error("Unable to load Parent Hub attendance.");
+  const safeAttendanceRows = filterParentHubStudentRows(attendanceRowsResult.data ?? [], user.id);
+  const attendanceMeetingIds = [...new Set(safeAttendanceRows.map((row) => Number(row.meeting_id)).filter(Number.isSafeInteger))];
+  const attendanceMeetingsResult = attendanceMeetingIds.length
+    ? await admin.from("meetings").select("id,title,meeting_date,completion_status,deleted_at")
+        .in("id", attendanceMeetingIds).lte("meeting_date", new Date().toISOString())
+        .not("completion_status", "in", '("cancelled","soft_deleted")').is("deleted_at", null)
+    : { data: [], error: null };
+  if (attendanceMeetingsResult.error) throw new Error("Unable to load Parent Hub attendance meetings.");
+  const attendance = buildParentHubAttendance(safeAttendanceRows, attendanceMeetingsResult.data ?? []);
+
+  const { data: monthlyReportRows, error: monthlyReportsError } = await admin.from("monthly_evaluations")
+    .select("student_id,period,summary,status,published_at")
+    .eq("student_id", user.id).eq("status", "published")
+    .order("period", { ascending: false }).limit(24);
+  if (monthlyReportsError) throw new Error("Unable to load published monthly reports.");
+  const publishedMonthlyReports = filterPublishedParentHubReports(monthlyReportRows ?? [], user.id);
+
+  const { data: certificateRows, error: certificatesError } = await admin.from("certificates")
+    .select("student_id,module_id,score,tier,certificate_number,issued_at,verification_token")
+    .eq("student_id", user.id)
+    .order("issued_at", { ascending: false }).limit(100);
+  if (certificatesError) throw new Error("Unable to load Parent Hub certificates.");
+  const safeCertificates = filterParentHubStudentRows(certificateRows ?? [], user.id);
+
+  const activeModules = enrolledModules.filter((module) => module.status === "active");
+  const activeModuleIds = activeModules.map((module) => Number(module.id)).filter(Number.isSafeInteger);
+  const assessmentsResult = activeModuleIds.length
+    ? await admin.from("module_assessments").select("id,module_id,title").in("module_id", activeModuleIds).limit(100)
+    : { data: [], error: null };
+  if (assessmentsResult.error) throw new Error("Unable to load active-module Final Boss assessments.");
+  const assessmentIds = (assessmentsResult.data ?? []).map((assessment) => Number(assessment.id)).filter(Number.isSafeInteger);
+  const finalBossAttemptsResult = assessmentIds.length
+    ? await admin.from("module_assessment_attempts")
+        .select("student_id,assessment_id,attempt_number,score,best_score,submitted_at")
+        .eq("student_id", user.id).in("assessment_id", assessmentIds)
+        .order("submitted_at", { ascending: false }).limit(500)
+    : { data: [], error: null };
+  if (finalBossAttemptsResult.error) throw new Error("Unable to load Parent Hub Final Boss attempts.");
+  const finalBossModules = buildParentHubFinalBossSummary(
+    activeModules.map((module) => ({ id: module.id, title: module.title })),
+    assessmentsResult.data ?? [],
+    finalBossAttemptsResult.data ?? [],
+    user.id,
+  );
 
   const completedTopicCount = data.topics.filter((topic) => topic.status === "Evaluasi selesai").length;
   const waitingTutorCount = data.topics.filter((topic) => topic.hasSubmission && topic.reportStatus !== "submitted").length;
@@ -268,6 +322,58 @@ export default async function StudentParentHubPage() {
             })}
           </div>
         )}
+      </section>
+
+
+      <section className="parent-hub-section" aria-label="Ringkasan Kehadiran Siswa">
+        <div className="parent-hub-section-heading"><div><p className="mpin-eyebrow">KEHADIRAN</p><h2>Ringkasan Kehadiran Siswa</h2><p>Rekap pertemuan yang presensinya sudah dicatat.</p></div></div>
+        <div className="parent-hub-stats">
+          {[
+            { label: "Hadir", value: attendance.totals.hadir },
+            { label: "Telat", value: attendance.totals.telat },
+            { label: "Absen", value: attendance.totals.absen },
+          ].map((item) => <article className="parent-hub-stat" key={item.label}><span>{item.label}</span><strong>{item.value}</strong></article>)}
+        </div>
+        {attendance.recent.length ? <div className="parent-hub-report-list">
+          {attendance.recent.map((item) => <article className="parent-hub-report" key={item.meetingId}>
+            <div className="parent-hub-report-heading"><h3>{item.title}</h3><span>{item.status === "hadir" ? "Hadir" : item.status === "telat" ? "Telat" : "Absen"}</span></div>
+            <time>{formatJakartaDate(item.meetingDate)}</time>
+          </article>)}
+        </div> : <div className="studio-empty-state"><p>Belum ada riwayat kehadiran yang tercatat.</p></div>}
+      </section>
+
+      <section className="parent-hub-section" aria-label="Laporan Belajar Bulanan">
+        <div className="parent-hub-section-heading"><div><p className="mpin-eyebrow">LAPORAN BULANAN</p><h2>Laporan Belajar Bulanan</h2><p>Hanya laporan yang telah dipublikasikan.</p></div><span className="parent-hub-count">{publishedMonthlyReports.length} laporan</span></div>
+        {publishedMonthlyReports.length ? <div className="parent-hub-report-list">
+          {publishedMonthlyReports.map((report) => <article className="parent-hub-report" key={report.period}>
+            <div className="parent-hub-report-heading"><h3>Periode {report.period}</h3><time>{report.published_at ? formatJakartaDate(report.published_at) : "Tanggal tidak tersedia"}</time></div>
+            <p>{report.summary?.trim() || "Tidak ada ringkasan tertulis."}</p>
+            <p className="parent-hub-muted">Tautan berbagi aman tidak tersedia pada riwayat ini.</p>
+          </article>)}
+        </div> : <div className="studio-empty-state"><p>Belum ada laporan bulanan yang dipublikasikan.</p></div>}
+      </section>
+
+      <section className="parent-hub-section" aria-label="Riwayat Sertifikat">
+        <div className="parent-hub-section-heading"><div><p className="mpin-eyebrow">PENCAPAIAN</p><h2>Riwayat Sertifikat</h2><p>Sertifikat yang telah diterbitkan untuk akun siswa ini.</p></div><span className="parent-hub-count">{safeCertificates.length} sertifikat</span></div>
+        {safeCertificates.length ? <div className="parent-hub-report-list">
+          {safeCertificates.map((certificate) => <article className="parent-hub-report" key={certificate.certificate_number}>
+            <div className="parent-hub-report-heading"><div><h3>{certificate.certificate_number}</h3><span>{certificate.tier} · {certificate.score}/100</span></div><time>{formatJakartaDate(certificate.issued_at)}</time></div>
+            {typeof certificate.verification_token === "string" && certificate.verification_token.trim()
+              ? <Link href={"/verify/certificate/" + encodeURIComponent(certificate.verification_token)}>Verifikasi sertifikat</Link>
+              : <p className="parent-hub-muted">Tautan verifikasi tidak tersedia.</p>}
+          </article>)}
+        </div> : <div className="studio-empty-state"><p>Belum ada sertifikat yang diterbitkan.</p></div>}
+      </section>
+
+      <section className="parent-hub-section" aria-label="Ringkasan Final Boss">
+        <div className="parent-hub-section-heading"><div><p className="mpin-eyebrow">TANTANGAN MODUL</p><h2>Ringkasan Pencapaian Final Boss</h2><p>Rekap percobaan pada modul yang sedang aktif.</p></div></div>
+        {finalBossModules.length ? <div className="parent-hub-report-list">
+          {finalBossModules.map((module) => <article className="parent-hub-report" key={module.id}>
+            <div className="parent-hub-report-heading"><h3>{module.title}</h3><span>{module.status}</span></div>
+            <div className="parent-hub-detail-grid"><div><small>JUMLAH PERCOBAAN</small><p>{module.attempts}</p></div><div><small>NILAI TERBAIK</small><p>{module.bestScore === null ? "Belum ada nilai" : module.bestScore + "/100"}</p></div></div>
+            {module.latestSubmittedAt && <small>Percobaan terakhir: {formatJakartaDate(module.latestSubmittedAt)}</small>}
+          </article>)}
+        </div> : <div className="studio-empty-state"><p>Belum ada modul aktif untuk ringkasan Final Boss.</p></div>}
       </section>
 
       <section className="parent-hub-section parent-hub-topics" aria-label="Perkembangan per topik">

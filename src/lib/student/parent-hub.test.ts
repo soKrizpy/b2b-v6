@@ -66,3 +66,57 @@ describe("Parent Hub submitted session report visibility", () => {
     expect(visible.map((report) => report.id)).toEqual(["submitted"]);
   });
 });
+
+
+describe("Parent Hub attendance and publication safety", () => {
+  it("rechecks student ownership before returning any student rows", async () => {
+    const { filterParentHubStudentRows } = await import("./parent-hub");
+    expect(filterParentHubStudentRows([
+      { student_id: "student-a", value: "own" },
+      { student_id: "student-b", value: "other" },
+    ], "student-a")).toEqual([{ student_id: "student-a", value: "own" }]);
+  });
+
+  it("shows only published monthly reports belonging to the signed-in student", async () => {
+    const { filterPublishedParentHubReports } = await import("./parent-hub");
+    expect(filterPublishedParentHubReports([
+      { student_id: "student-a", period: "2026-12", summary: "Aman", status: "published", published_at: "2026-12-20T00:00:00Z" },
+      { student_id: "student-a", period: "2026-11", summary: "Draft", status: "draft", published_at: null },
+      { student_id: "student-b", period: "2026-12", summary: "Siswa lain", status: "published", published_at: "2026-12-20T00:00:00Z" },
+    ], "student-a").map((row) => row.summary)).toEqual(["Aman"]);
+  });
+
+  it("returns clean zero-count attendance for an empty history and ignores unrecorded defaults", async () => {
+    const { buildParentHubAttendance } = await import("./parent-hub");
+    expect(buildParentHubAttendance([
+      { meeting_id: 1, attendance_status: "absen", attendance_recorded_at: null },
+    ], [])).toEqual({ totals: { hadir: 0, telat: 0, absen: 0 }, recent: [] });
+  });
+
+  it("counts only recorded attendance and returns the five latest meetings", async () => {
+    const { buildParentHubAttendance } = await import("./parent-hub");
+    const meetings = Array.from({ length: 6 }, (_, index) => ({
+      id: index + 1, title: "Sesi " + (index + 1), meeting_date: "2026-12-" + String(index + 1).padStart(2, "0") + "T10:00:00Z",
+    }));
+    const result = buildParentHubAttendance(meetings.map((meeting, index) => ({
+      meeting_id: meeting.id, attendance_status: index === 0 ? "telat" : "hadir", attendance_recorded_at: "2026-12-30T00:00:00Z",
+    })), meetings);
+    expect(result.totals).toEqual({ hadir: 5, telat: 1, absen: 0 });
+    expect(result.recent).toHaveLength(5);
+    expect(result.recent[0].meetingId).toBe(6);
+  });
+
+  it("summarizes Final Boss attempts only for this student and active module assessments", async () => {
+    const { buildParentHubFinalBossSummary } = await import("./parent-hub");
+    const result = buildParentHubFinalBossSummary(
+      [{ id: 29, title: "Scratch Beginner" }],
+      [{ id: 7, module_id: 29 }, { id: 8, module_id: 30 }],
+      [
+        { student_id: "student-a", assessment_id: 7, attempt_number: 1, score: 70, best_score: 70, submitted_at: "2026-12-01T00:00:00Z" },
+        { student_id: "student-a", assessment_id: 7, attempt_number: 2, score: 60, best_score: 70, submitted_at: "2026-12-02T00:00:00Z" },
+        { student_id: "student-b", assessment_id: 7, attempt_number: 1, score: 100, best_score: 100, submitted_at: "2026-12-03T00:00:00Z" },
+      ], "student-a",
+    );
+    expect(result[0]).toMatchObject({ attempts: 2, bestScore: 70, status: "Sudah dicoba" });
+  });
+});
