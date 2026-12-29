@@ -52,8 +52,8 @@ beforeEach(() => {
   mocks.reviewQuery = query({ data: [], error: null });
   mocks.reportsQuery = query({ data: [], error: null });
   mocks.from.mockImplementation((table: string) => {
-    if (table === "stage3_test_session_reports") return mocks.reportsQuery;
-    if (table === "stage4_test_project_submissions") return mocks.submissionQuery;
+    if (table === "stage3_test_session_reports" || table === "session_reports") return mocks.reportsQuery;
+    if (table === "stage4_test_project_submissions" || table === "lesson_engine_project_submissions") return mocks.submissionQuery;
     return mocks.reviewQuery;
   });
   mocks.createSupabaseAdminClient.mockReturnValue({ from: mocks.from });
@@ -62,7 +62,7 @@ beforeEach(() => {
 describe("Student Parent Hub server boundary", () => {
   it.each([401, 403])("redirects unauthorized role status %i before reading reports", async (status) => {
     mocks.requireStudent.mockRejectedValue(new AuthorizationError("Not allowed", status as 401 | 403));
-    await expect(StudentParentHubPage()).rejects.toThrow("REDIRECT:/student/login");
+    await expect(StudentParentHubPage()).rejects.toThrow("REDIRECT:/akses-ditolak");
     expect(mocks.getBeginToScratchTopicList).not.toHaveBeenCalled();
     expect(mocks.createSupabaseAdminClient).not.toHaveBeenCalled();
   });
@@ -188,6 +188,55 @@ describe("Student Parent Hub server boundary", () => {
     expect(html).toContain("Pemecahan Masalah");
     expect(html).not.toContain("Belum ada laporan sesi yang dikirim Tutor.");
     expect(mocks.reportsQuery.eq).toHaveBeenCalledWith("student_id", "student-session-id");
+  });
+
+  it("shows the operational session date beside the submission date and hides non-submitted rows", async () => {
+    vi.stubEnv("LESSON_ENGINE_OPERATIONAL_TABLES_ENABLED", "true");
+    try {
+      mocks.getBeginToScratchTopicList.mockResolvedValue({
+        module: { id: 29, title: "Scratch Beginner" }, topics: [],
+      });
+      mocks.reportsQuery = query({
+        data: [
+          {
+            id: "report-submitted",
+            meeting_id: 589,
+            topic_id: 28,
+            session_date: "2026-12-12",
+            topic: "Mengenal Scratch",
+            taught_content: "Area kerja Scratch",
+            evaluation: {},
+            tutor_note: "Bagus!",
+            submitted_at: "2026-12-11T17:00:00.000Z",
+            status: "submitted",
+          },
+          {
+            id: "report-draft",
+            meeting_id: 590,
+            topic_id: 29,
+            session_date: "2026-12-12",
+            topic: "Draft yang tidak boleh terlihat",
+            taught_content: "",
+            evaluation: {},
+            tutor_note: "",
+            submitted_at: "2026-12-11T17:30:00.000Z",
+            status: "draft",
+          },
+        ],
+        error: null,
+      });
+      const html = renderToStaticMarkup(await StudentParentHubPage());
+      expect(mocks.from).toHaveBeenCalledWith("session_reports");
+      expect(mocks.reportsQuery.select).toHaveBeenCalledWith(
+        "id,meeting_id,topic_id,session_date,topic,taught_content,evaluation,tutor_note,submitted_at,status"
+      );
+      expect(html).toContain("Tanggal pertemuan");
+      expect(html).toContain("Tanggal dikirim");
+      expect(html).toContain("12 Desember 2026");
+      expect(html).not.toContain("Draft yang tidak boleh terlihat");
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("propagates tutor-report read failures instead of showing partial or demo data", async () => {
