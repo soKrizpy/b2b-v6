@@ -112,7 +112,7 @@ export async function getAdminIncompleteSessionReportCount(now = new Date()): Pr
     const result = await admin.from("meetings").select("id")
       .is("deleted_at", null)
       .lte("meeting_date", now.toISOString())
-      .not("completion_status", "in", '("cancelled","soft_deleted")')
+      .or("completion_status.is.null,completion_status.not.in.(cancelled,soft_deleted)")
       .order("meeting_date", { ascending: true })
       .range(offset, offset + pageSize - 1);
     if (result.error || !result.data) throw new Error("Unable to load past sessions for report summary.");
