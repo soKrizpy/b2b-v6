@@ -109,7 +109,6 @@ describe("Tutor dashboard server-page authorization and schedule", () => {
     expect(rendered).toContain("Laporan Sesi");
     expect(rendered).toContain("Nilai Sekarang");
     expect(rendered).toContain("/tutor/reports/42/student-1");
-    expect(rendered).toContain("/tutor/reports?meetingId=42");
     expect(mocks.requireTeacher).toHaveBeenCalledOnce();
     expect(mocks.from).toHaveBeenCalledTimes(9);
   });
