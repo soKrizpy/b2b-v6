@@ -76,6 +76,16 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
+      - name: Pin E2E to the current Preview branch alias
+        shell: bash
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const u = new URL(process.env.E2E_BASE_URL);
+          const alias = new URL("https://bits2bytes-git-preview-sokrizpys-projects.vercel.app");
+          alias.search = u.search;
+          console.log(`E2E_BASE_URL=${alias.toString()}`) >> process.env.GITHUB_ENV;
+          NODE
       - name: Require isolated Preview target for E2E
         shell: bash
         run: |
