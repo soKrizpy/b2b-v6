@@ -95,7 +95,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          endpoint="$(node -e 'const u = new URL(process.env.E2E_BASE_URL); u.pathname = `${u.pathname.replace(/\\/$/, "")}/api/deployment-info`; u.searchParams.set("sha", process.env.GITHUB_SHA); process.stdout.write(u.toString())')"
+          endpoint="$(node -e 'const u = new URL(process.env.E2E_BASE_URL); if (u.pathname.endsWith("/")) u.pathname = u.pathname.slice(0, -1); u.pathname += "/api/deployment-info"; u.searchParams.set("sha", process.env.GITHUB_SHA); process.stdout.write(u.toString())')"
           for attempt in $(seq 1 120); do
             response="$(curl --silent --show-error --fail --max-time 10 "$endpoint" || true)"
             actual_sha="$(printf '%s' "$response" | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{process.stdout.write(JSON.parse(s).commitSha ?? "")}catch{process.stdout.write("")}})')"
