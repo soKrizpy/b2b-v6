@@ -8,7 +8,7 @@ import WorkspaceSessionKeeper from "@/components/workspace-session-keeper";
 const navigation = [
   { href: "/tutor", label: "Beranda", description: "Ringkasan aktivitas" },
   { href: "/tutor/schedule", label: "Jadwal", description: "Semua kelas mendatang" },
-  { href: "/tutor/reports", label: "Evaluasi & Penilaian", description: "Laporan sesi dan penilaian proyek" },
+  { href: "/tutor/reports", label: "Laporan Sesi", description: "Status laporan sesi dan review proyek" },
 ];
 
 export default function TutorShell({ children }: Readonly<{ children: React.ReactNode }>) {
