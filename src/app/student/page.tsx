@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
@@ -73,6 +74,9 @@ export default async function StudentHomePage() {
                 <a className="student-dashboard-secondary" href="/student/lessons">Lihat Misi</a>
               </div>
             ) : null}
+            <div className="student-dashboard-actions">
+              <Link className="student-dashboard-secondary" href="/student/parent-hub">Laporan Belajar</Link>
+            </div>
           </div>
         </div>
         <div className="student-dashboard-progress">

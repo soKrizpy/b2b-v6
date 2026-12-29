@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { attachParentHubProjectReviews } from "./parent-hub";
+import { addParentHubModuleContext, attachParentHubProjectReviews, filterSubmittedParentHubReports } from "./parent-hub";
 
 describe("Parent Hub project review history", () => {
   it("attaches decisions and feedback to the matching immutable submission version", () => {
@@ -35,5 +35,34 @@ describe("Parent Hub project review history", () => {
     ]);
 
     expect(result[0].review).toMatchObject({ decision: "approved", feedback: "Approved." });
+  });
+});
+
+
+describe("Parent Hub multi-module topic labels", () => {
+  it("keeps the module name with topics that share the same topic number", () => {
+    const topics = addParentHubModuleContext([
+      { module: { id: 29, title: "Scratch Beginner" }, topics: [{ id: 101, order_index: 0, title: "Gerak" }] },
+      { module: { id: 41, title: "App Inventor Beginner" }, topics: [{ id: 201, order_index: 0, title: "Tombol" }] },
+    ]);
+
+    expect(topics.map((topic) => ({ number: topic.order_index + 1, moduleTitle: topic.moduleTitle }))).toEqual([
+      { number: 1, moduleTitle: "Scratch Beginner" },
+      { number: 1, moduleTitle: "App Inventor Beginner" },
+    ]);
+    expect(new Set(topics.map((topic) => topic.moduleId)).size).toBe(2);
+  });
+});
+
+describe("Parent Hub submitted session report visibility", () => {
+  it("hides drafts, missing submissions, and rows without a submitted timestamp", () => {
+    const visible = filterSubmittedParentHubReports([
+      { id: "submitted", status: "submitted", submitted_at: "2026-12-12T01:00:00Z" },
+      { id: "draft", status: "draft", submitted_at: "2026-12-12T01:00:00Z" },
+      { id: "missing", status: "missing", submitted_at: null },
+      { id: "invalid", status: "submitted", submitted_at: null },
+    ]);
+
+    expect(visible.map((report) => report.id)).toEqual(["submitted"]);
   });
 });

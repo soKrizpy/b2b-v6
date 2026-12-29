@@ -12,6 +12,30 @@ export type ParentHubProjectSubmission = {
   } | null;
 };
 
+export type ParentHubModuleTopicGroup<TTopic extends object> = {
+  module: { id: string | number; title: string };
+  topics: TTopic[];
+};
+
+/** Keeps module identity alongside each topic so repeated topic numbers remain unambiguous. */
+export function addParentHubModuleContext<TTopic extends object>(
+  moduleGroups: ParentHubModuleTopicGroup<TTopic>[],
+): Array<TTopic & { moduleId: string; moduleTitle: string }> {
+  return moduleGroups.flatMap(({ module, topics }) => topics.map((topic) => ({
+    ...topic,
+    moduleId: String(module.id),
+    moduleTitle: module.title,
+  })));
+}
+
+export function filterSubmittedParentHubReports<
+  TReport extends { status: string; submitted_at: string | null },
+>(reports: TReport[]): TReport[] {
+  return reports.filter((report) =>
+    report.status === "submitted" && typeof report.submitted_at === "string" && report.submitted_at.length > 0
+  );
+}
+
 export type ParentHubProjectReviewRow = {
   submission_version_id: string;
   decision: string;

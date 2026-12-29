@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { formatJakartaDate } from "@/lib/date-format";
 import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { getBeginToScratchTopicList } from "@/lib/lesson-engine/student";
 import { SCRATCH_BEGINNER_MODULE_ID } from "@/lib/constants/curriculum";
 import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { attachParentHubProjectReviews } from "@/lib/student/parent-hub";
+import { addParentHubModuleContext, attachParentHubProjectReviews, filterSubmittedParentHubReports } from "@/lib/student/parent-hub";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import { logPerf } from "@/lib/perf-log";
 import { StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
@@ -24,19 +25,12 @@ function safeHttpUrl(value: string | null): string | null {
   }
 }
 
-function formatDate(value: string): string {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "Tanggal tidak tersedia" : date.toLocaleDateString("id-ID", {
-    day: "numeric", month: "long", year: "numeric",
-  });
-}
-
 export default async function StudentParentHubPage() {
   let user;
   try {
     ({ user } = await requireStudent());
   } catch (error) {
-    if (error instanceof AuthorizationError) redirect("/student/login");
+    if (error instanceof AuthorizationError) redirect("/akses-ditolak");
     throw error;
   }
 
@@ -51,7 +45,7 @@ export default async function StudentParentHubPage() {
     : primaryModule.title;
   const data = {
     module: { ...primaryModule, title: moduleTitle },
-    topics: moduleLists.flatMap((item) => item.topics),
+    topics: addParentHubModuleContext(moduleLists),
   };
   const topicIds = data.topics.map((topic) => Number(topic.id)).filter(Number.isSafeInteger);
   const admin = createSupabaseAdminClient();
@@ -85,9 +79,8 @@ export default async function StudentParentHubPage() {
         ? operationalTopic
         : topicRelation?.title ?? null,
     };
-  }).filter((report) =>
-    report.status === "submitted" && typeof report.submitted_at === "string" && Boolean(report.submitted_at)
-  );
+  });
+  const visibleSubmittedReports = filterSubmittedParentHubReports(submittedReports);
   logPerf({
     event: "b2b_perf", route: "/student/parent-hub", phase: "submitted_session_reports",
     duration_ms: Math.round(performance.now() - reportsStartedAt),
@@ -208,16 +201,16 @@ export default async function StudentParentHubPage() {
             <h2>Laporan Sesi Tutor</h2>
             <p>Masukan Tutor setelah sesi belajar berlangsung.</p>
           </div>
-          <span className="parent-hub-count">{submittedReports.length} laporan</span>
+          <span className="parent-hub-count">{visibleSubmittedReports.length} laporan</span>
         </div>
-        {submittedReports.length === 0 ? (
+        {visibleSubmittedReports.length === 0 ? (
           <div className="studio-empty-state">
             <StudioEmptyIllustration variant="reports" />
             <p>Belum ada laporan sesi yang dikirim Tutor.</p>
           </div>
         ) : (
           <div className="parent-hub-report-list">
-            {submittedReports.map((report) => {
+            {visibleSubmittedReports.map((report) => {
               const evaluation = report.evaluation && typeof report.evaluation === "object"
                 ? report.evaluation as Record<string, unknown> : {};
               const reportTopic = typeof report.topic === "string" && report.topic.trim()
@@ -229,7 +222,12 @@ export default async function StudentParentHubPage() {
                       <span className="parent-hub-overline">SESI TUTOR · TERKIRIM</span>
                       <h3>{reportTopic}</h3>
                     </div>
-                    <time>{formatDate(String(report.submitted_at))}</time>
+                    <div className="parent-hub-report-dates">
+                      {typeof report.session_date === "string" && report.session_date && (
+                        <span>Tanggal pertemuan <time dateTime={report.session_date}>{formatJakartaDate(report.session_date)}</time></span>
+                      )}
+                      <span>Tanggal dikirim <time dateTime={String(report.submitted_at)}>{formatJakartaDate(String(report.submitted_at))}</time></span>
+                    </div>
                   </div>
                   {typeof report.taught_content === "string" && report.taught_content.trim() && (
                     <p className="parent-hub-report-content">{report.taught_content}</p>
@@ -297,7 +295,7 @@ export default async function StudentParentHubPage() {
                     <span className="parent-hub-topic-number">TOPIK {topic.order_index + 1}</span>
                     <div className="parent-hub-topic-title">
                       <h3>{topic.title}</h3>
-                      <span>{topic.status}</span>
+                      <span>{topic.moduleTitle} · {topic.status}</span>
                     </div>
                     <div className="parent-hub-topic-quick">
                       <div><small>TAHAP</small><strong>{topic.stageCount}/6</strong></div>
@@ -367,7 +365,7 @@ export default async function StudentParentHubPage() {
                               <article className="parent-hub-project" key={project.id}>
                                 <div className="parent-hub-project-heading">
                                   <strong>Versi {project.version}</strong>
-                                  <time>{formatDate(project.submitted_at)}</time>
+                                  <time>{formatJakartaDate(project.submitted_at)}</time>
                                 </div>
                                 {project.submission_note && <p>{project.submission_note}</p>}
                                 {safeHttpUrl(project.submission_url) && (
@@ -377,7 +375,7 @@ export default async function StudentParentHubPage() {
                                   <div className="parent-hub-project-review">
                                     <strong>{project.review.decision === "approved" ? "Disetujui Tutor" : "Perlu revisi"}</strong>
                                     <p>{project.review.feedback}</p>
-                                    <small>Ditinjau {formatDate(project.review.reviewed_at)}</small>
+                                    <small>Ditinjau {formatJakartaDate(project.review.reviewed_at)}</small>
                                   </div>
                                 ) : <p className="parent-hub-muted">Menunggu penilaian Tutor.</p>}
                               </article>
