@@ -2,21 +2,34 @@
 
 > **Mandatory master rulebook:** All future curriculum work must begin with [CURRICULUM_MASTER_RULES.md](CURRICULUM_MASTER_RULES.md). It defines the durable curriculum structure, assessment standards, quality audits, App Inventor Beginner/Intermediate/Advance roadmap, and the role of Scratch Beginner module 29 as the reference model.
 
-## MIT App Inventor roadmap — owner direction 2026-12-25
+## Current runtime activation snapshot — 2026-12-27
 
-- The owner plans three distinct curricula: **MIT App Inventor Beginner, Intermediate, and Advance**.
-- **Scratch Beginner (module 29)** is the reference for Bits2Bytes learning structure, Lesson Engine workflow, 12-node topic composition, Project Brief, Cek Pemahaman, Reflection, formal Quiz, Final Boss, and quality standards. Do not copy Scratch subject matter or projects into App Inventor.
-- MIT App Inventor Beginner has 16 runtime topics under module 36 for kelas 4–6 SD. The module is inactive and all topics remain draft; it is not available to students.
-- **MIT App Inventor Intermediate:** editorial authoring and static editorial/technical audit are complete in Git documentation: 16 topics, 192 learning nodes, 16 four-field Project Briefs, 16 main projects, 16 optional Bonus Missions, 16 A/B checks, 16 Reflections, 80 formal Quiz questions with explanations, and 20 Final Boss questions. Target: siswa SMP kelas 7–9; prerequisite: Beginner or equivalent skills. This is documentation-only: no verified Intermediate runtime module/topic records, publication, enrollment, assignment, student access, or runtime tests exist.
-- **MIT App Inventor Advance** remains planned. Its blueprint must define genuine progression beyond Intermediate rather than repeat its projects. 
-- Intermediate source documents: [Blueprint](MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md), [Batch 1](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_01_TOPICS_01-04.md), [Batch 2](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_02_TOPICS_05-08.md), [Batch 3](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_03_TOPICS_09-12.md), [Batch 4](MIT_APP_INVENTOR_INTERMEDIATE_BATCH_04_TOPICS_13-16.md), [Final Boss](MIT_APP_INVENTOR_INTERMEDIATE_FINAL_BOSS.md), and [Static Audit](MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
-- Read [Curriculum Master Rules](CURRICULUM_MASTER_RULES.md) before authoring or auditing any of these modules.
-- This roadmap does not create database records, module IDs, enrollments, assignments, progress, or runtime assessments. Verify runtime state before describing any module as active.
+Scratch Beginner (module 29) remains the canonical reference for Bits2Bytes learning structure, 12-node topic composition, Project Brief, Cek Pemahaman, Reflection, Formal Quiz, Final Boss, and quality standards. Do not copy Scratch subject matter or projects into other curricula.
+
+The latest owner-documented runtime snapshot records these active modules:
+
+| Module ID | Curriculum | Active | Topics | Published | Final Boss |
+|---:|---|---:|---:|---:|---|
+| 29 | Scratch Beginner | yes | 16 | 16 | Existing 20 questions |
+| 33 | Python Beginner | yes | 16 | 16 | Existing |
+| 34 | Scratch Advance | yes | 16 | 16 | Existing |
+| 36 | MIT App Inventor Beginner | yes | 16 | 16 | ID 7 — 20 questions |
+| 37 | MIT App Inventor Intermediate | yes | 16 | 16 | ID 8 — 20 questions |
+| 38 | MIT App Inventor Advance | yes | 16 | 16 | ID 9 — 20 questions |
+| 39 | Python Intermediate | yes | 16 | 16 | ID 10 — 20 questions |
+| 40 | Python Advance | yes | 16 | 16 | ID 11 — 20 questions |
+
+This table is the latest repository-documented snapshot, not a live database query. Verify runtime state read-only before any future data operation. Admin editorial visibility for Scratch Intermediate (module 32) does not by itself establish student assignment or release.
+
+- MIT App Inventor Beginner targets kelas 4–6 SD; Intermediate targets SMP kelas 7–9; Advance targets SMA or learners with Intermediate-equivalent readiness.
+- Python Beginner targets kelas 4–6 SD; Intermediate targets SMP kelas 7–9; Advance targets SMA.
+- Read [Curriculum Master Rules](CURRICULUM_MASTER_RULES.md) before authoring or auditing any module.
+- These curriculum notes do not authorize database records, IDs, enrollments, assignments, progress, runtime assessments, publication, or release. Such operations require separate explicit approval.
 
 
-**Status: SINGLE ACTIVE CURRICULUM.** This document is the only current curriculum authority for Student, Tutor, Admin, AI agents, and curriculum content work.
+**Status: MULTIPLE ACTIVE RUNTIME CURRICULA.** The table above supersedes older single-module snapshots. This document remains the curriculum authority for Student, Tutor, Admin, AI agents, and curriculum content work.
 
-## Active module
+## Reference curriculum — Scratch Beginner
 
 - **Name:** Scratch Beginner — 16 Topik
 - **Supabase module ID:** `29`
@@ -28,6 +41,8 @@
 - **Final Boss:** 20 questions covering the 16 topics; keep the difficulty appropriate for Scratch Beginner.
 - The existing database content for module 29 is authoritative. Read the 16 topic records and their stored lesson content/quizzes from Supabase when working on this curriculum.
 
+> **Historical checkpoint — 2026-12-26 (superseded):** the statements in this section about missing runtime module/topic records are retained for traceability. See the 2026-12-27 activation table above for the later state.
+
 ## MIT App Inventor Intermediate — activation preparation (2026-12-26)
 
 - Editorial authoring/static audit remains complete: 16 topics, 192 nodes, 80 formal Quiz questions, and 20 Final Boss questions.
@@ -37,15 +52,15 @@
 
 ## Rules for all agents
 
-1. Scratch Beginner module 29 remains the only active default student curriculum. MIT App Inventor Intermediate authoring is owner-approved, and the owner's 2026-12-26 request additionally approves preparation of its internal application-side curriculum integration and presentation. This does not authorize database/Supabase mutations, runtime module/topic creation, publication, activation, enrollment, assignment, topic release, deployment, or student access.
+1. Scratch Beginner module 29 remains the canonical reference curriculum, not the only active runtime curriculum. Use the 2026-12-27 activation table above for the latest documented module snapshot. The owner's curriculum authoring/integration approvals do not authorize database/Supabase mutations, new runtime records, publication, activation, enrollment, assignment, topic release, deployment, or student access.
 2. Do not create, import, seed, publish, assign, or describe another module as active without the relevant explicit approval and verified runtime state. Admin editorial visibility, where separately approved, does not imply student access.
 3. Do not use the obsolete `scratch-beginner-12-pertemuan.json` as a source. It is an outdated 12-topic/12-meeting artifact and must not be restored or imported.
 4. Do not reconstruct, renumber, or overwrite the verified 16 topics from old drafts. Preserve existing topic IDs, order, `engine_topic_id` mappings, lesson content, quiz keys, Final Boss, and student progress unless the owner explicitly approves a specific change.
 5. Treat the database as runtime source of truth. Old source names/constants retained for application compatibility are not separate curricula and must not be used to create a second module.
-6. Scratch Intermediate (module 32) has owner-approved 16-topic content and is available in Admin → Materi & Proyek for editorial management. Its appearance in the Admin editor does not assign it to students or alter student progress. Scratch Beginner (module 29) remains the sole default student curriculum; no enrollment or assignment changes are included in this Admin visibility fix. Scratch Advance remains deferred.
+6. Scratch Intermediate (module 32) has owner-approved 16-topic content and is available in Admin → Materi & Proyek for editorial management. Its appearance in the Admin editor does not assign it to students or alter student progress; module 32 is not listed in the 2026-12-27 active runtime snapshot. Scratch Advance (module 34) is listed as active in that snapshot.
 7. Any future curriculum change must update this document and README in the same Preview change. Never update Production or merge to `main` without separate owner approval.
 
-## Cleanup record — 2026-12-16
+## Cleanup record — 2026-12-16 (historical archive; superseded by the 2026-12-27 runtime snapshot)
 
 - Supabase now contains only active module 29.
 - All other curriculum modules, their topic records, assignments/enrollments, progress, quizzes/challenges, assessment data, and related certificate records were removed after owner approval.

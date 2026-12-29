@@ -1,5 +1,43 @@
 # Bits2Bytes v6 — Project Authority
 
+
+> **Snapshot kurikulum runtime terakhir yang terdokumentasi: 2026-12-27.** Daftar ini mengikuti catatan aktivasi pada repository, bukan query langsung ke database. Jangan menganggap status publikasi/akses siswa baru diverifikasi oleh audit dokumentasi ini.
+
+## Navigasi singkat
+- [Status kurikulum runtime](#status-kurikulum-runtime-2026-12-27)
+- [Project dan infrastruktur](#project-and-infrastructure)
+- [Konsistensi Formal Quiz](#formal-quiz-consistency-and-versioning)
+- [Pembagian tanggung jawab AI](#ai-agent-boundaries)
+- [Kebijakan kualitas dan perubahan](#quality-and-change-policy)
+- [Arsip dan riwayat perubahan](#arsip-riwayat-perubahan)
+
+## Status kurikulum runtime — 2026-12-27
+
+Scratch Beginner (modul 29) tetap menjadi **baseline/referensi struktur pembelajaran**, bukan satu-satunya modul aktif. Snapshot status aktif yang tercatat:
+
+| Modul ID | Kurikulum | Topik | Published | Final Boss |
+|---:|---|---:|---:|---|
+| 29 | Scratch Beginner | 16 | 16 | 20 soal |
+| 33 | Python Beginner | 16 | 16 | Existing |
+| 34 | Scratch Advance | 16 | 16 | Existing |
+| 36 | MIT App Inventor Beginner | 16 | 16 | ID 7 — 20 soal |
+| 37 | MIT App Inventor Intermediate | 16 | 16 | ID 8 — 20 soal |
+| 38 | MIT App Inventor Advance | 16 | 16 | ID 9 — 20 soal |
+| 39 | Python Intermediate | 16 | 16 | ID 10 — 20 soal |
+| 40 | Python Advance | 16 | 16 | ID 11 — 20 soal |
+
+Untuk Python Intermediate (39), laporan terdokumentasi mencatat 128 blok kode dieksekusi pada Python 3.13.5 dan sintaks Python 3.12.7 dilaporkan berhasil oleh pemilik; runtime penuh Python 3.12.7 belum dikonfirmasi. Untuk Python Advance (40), QA sintaks/runtime kode masih terbuka. Lihat [checklist QA Python 39–40](docs/PYTHON_39_40_RUNTIME_QA_CHECKLIST.md).
+
+
+## Admin navigation and staff session refresh — 2026-12-29
+
+- Fixed the Admin Pengguna active-state mismatch: the menu route `/admin/users` redirects to the canonical `/admin/students` route, so the navigation item now explicitly matches that canonical route and its descendants. Beranda remains active only at the exact `/admin` route.
+- Added route-resolution unit coverage and an authenticated Playwright assertion that clicks Pengguna, follows the redirect, and checks `aria-current`.
+- Added a persistent Supabase browser-client subscription to the Admin and Tutor workspace shells. This keeps the cookie-backed browser client alive after the transient login form unmounts, allowing Supabase JS's built-in foreground `autoRefreshToken` process to continue. No custom sign-out timer or forced refresh loop was added.
+- Added a unit test for the workspace session subscription lifecycle.
+- No database, Supabase Auth settings, user/session records, MPIN, secrets, or Production deployment were changed. The keepalive does not override Supabase's configured inactivity or maximum-session limits; those settings are not exposed by the connected project-inspection tool.
+- Verification is pending on the exact Preview commit; authenticated E2E must use the configured dummy accounts and the isolated Preview URL, never Production.
+
 ## Shared logout stale-session recovery — 2026-12-28
 
 - Shared `POST /api/session/logout` still calls Supabase `signOut({ scope: "local" })` and preserves the same-origin guard.
@@ -31,7 +69,7 @@
 
 Scratch Beginner (module 29), Scratch Intermediate (module 32), and Scratch Advance (module 34) code examples use Scratch-category colors. Supported categories include Event, Motion, Looks, Sound, Control, Sensing, Operator, Variable/List, Pen, and My Blocks. Nested sensing, operator, and List reporters retain their own category color; a `pergi ke x: ...` command followed by `y: ...` stays one unwrapped Motion block. Sprite labels and explanatory context remain plain text; copied source code is unchanged. Non-Scratch modules keep their existing code presentation.
 
-> **Current curriculum authority:** [docs/CURRICULUM_AUTHORITY.md](docs/CURRICULUM_AUTHORITY.md). The only active curriculum is **Scratch Beginner — 16 Topik** (Supabase module ID 29), with exactly 16 topics / 16 learning meetings. Do not use the obsolete 12-meeting JSON or old curriculum drafts.
+> **Curriculum authority:** [docs/CURRICULUM_AUTHORITY.md](docs/CURRICULUM_AUTHORITY.md). Scratch Beginner (module 29) adalah referensi struktur dengan 16 topik/16 pertemuan. Status modul runtime aktif terbaru yang terdokumentasi ada pada tabel di bagian atas; jangan gunakan JSON 12-pertemuan atau draft lama.
 
 ### MIT App Inventor Intermediate — activation readiness
 
@@ -47,13 +85,13 @@ The full curriculum is now imported into the existing Supabase project as draft:
 ## Active curriculum — single source of truth
 
 - Read [Curriculum Authority](docs/CURRICULUM_AUTHORITY.md) before any curriculum work. For the complete end-to-end implementation checklist, known Quiz blocker, and required tests, follow [Curriculum Completion Runbook](docs/CURRICULUM_COMPLETION_RUNBOOK.md).
-- Only active student module: **Scratch Beginner — 16 Topik**, module ID `29`. An inactive draft curriculum also exists: **MIT App Inventor Beginner — 16 Topik**, module ID `36`, with topics `248–263`; it is not published, released, or assigned to students.
+- Snapshot aktivasi 2026-12-27 mencatat modul aktif: `29`, `33`, `34`, `36`, `37`, `38`, `39`, dan `40` (lihat tabel di atas). Catatan lama yang menyebut modul 36 sebagai draft/inactive telah disupersede oleh snapshot tersebut.
 - Audience: kelas kecil, termasuk kelas 1 SD; keep the content simple and age-appropriate.
 - Exactly 16 topics = 16 learning meetings.
 - Each topic has one formative **Cek Pemahaman** multiple-choice question with exactly two options (A/B); it is unscored and separate from the formal Quiz.
 - Verified database state: 16 published topics, 12 learning nodes per topic, 5 formal quiz questions per topic (80 total), and a 20-question Final Boss.
 - Runtime curriculum data lives in Supabase module 29. Preserve its IDs, order, mappings, content, quizzes, assessment, and progress unless the owner approves a specific change.
-- Admin → Materi & Proyek lists Scratch Beginner (module 29) and the owner-approved Scratch Intermediate content (module 32) for editing. This admin visibility does not create student assignments or change student progress. Scratch Advance remains deferred.
+- Admin → Materi & Proyek juga menampilkan konten Scratch Intermediate (module 32) untuk pengelolaan editorial; visibilitas Admin tidak dengan sendirinya membuktikan assignment siswa. Scratch Advance tercatat aktif sebagai module 34 pada snapshot 2026-12-27.
 - Old curriculum drafts and the obsolete `scratch-beginner-12-pertemuan.json` are not sources of truth.
 
 ### MIT App Inventor Intermediate — editorial curriculum status
@@ -63,7 +101,7 @@ The full curriculum is now imported into the existing Supabase project as draft:
 - **Final Boss:** 20/20 integrative questions; answer keys A/B/C/D = 5/5/5/5. Final Boss explanations are optional.
 - **Static editorial and technical audit:** complete; see [blueprint](docs/MIT_APP_INVENTOR_INTERMEDIATE_16_TOPIC_BLUEPRINT.md) and [static audit](docs/MIT_APP_INVENTOR_INTERMEDIATE_STATIC_AUDIT.md).
 - **Audience/prerequisite:** SMP kelas 7–9; Beginner completion or equivalent skills.
-- **Important boundary:** this is a completed documentation draft only. No verified Intermediate runtime module/topic records, publication, enrollment, assignment, student access, or App Inventor/Android runtime tests. Scratch Beginner module 29 remains the only active default student curriculum.
+- **Status runtime:** module 37 tercatat aktif dengan 16 topik terpublikasi pada snapshot 2026-12-27. Catatan authoring dan static audit di atas tidak menggantikan pengujian editor/AI2 Companion/Android, maupun verifikasi assignment dan release siswa.
 
 ### MIT App Inventor Advance — editorial curriculum status
 
@@ -74,7 +112,7 @@ The full curriculum is now imported into the existing Supabase project as draft:
 - **Deep implementation pass:** Topic 3 uses a persistent local ID counter; Topic 5 correlates Web responses using active request URLs; Topic 7 deduplicates CloudDB retries by `changeId` and detects conflicts with `baseRevision`; Topic 9 includes FilePicker PDF references and ImagePicker retention limits; Topic 13 uses `TimerEnabled`/`TimerAlwaysFires` without assuming Screen lifecycle blocks; Topic 14 includes optional TalkBack checks without promising universal support. Runtime/device tests remain pending.
 - **Additional component-contract pass:** Topic 6 handles Web timeout/stale/empty-page cases; Topic 8 uses `Web.JsonObjectEncode` and explicit file error handling; Topic 10 supports partial sensor availability and azimuth wrap-around; Topic 11 clarifies paired-device selection, Android 12+ permissions, and Clock polling lifecycle; Topic 12 uses the exact three-argument `LocationChanged` event plus `HasLongitudeLatitude`/`HasAccuracy`. Runtime/device tests remain pending.
 - **Audience/prerequisite:** SMA or learners who completed MIT App Inventor Intermediate / equivalent readiness.
-- **Status:** editorial/documentation draft on `preview`. No Advance module/topic/assessment runtime records, integration, activation, publication, enrollment, assignment, or student access have been created. MIT App Inventor Editor, AI2 Companion, Android-device, and APK execution remain unverified. See [blueprint](docs/MIT_APP_INVENTOR_ADVANCE_16_TOPIC_BLUEPRINT.md), [four topic batches](docs/MIT_APP_INVENTOR_ADVANCE_BATCH_01_TOPICS_01-04.md), [Final Boss](docs/MIT_APP_INVENTOR_ADVANCE_FINAL_BOSS_20.md), and [static audit](docs/MIT_APP_INVENTOR_ADVANCE_STATIC_AUDIT.md).
+- **Status runtime:** module 38 tercatat aktif dengan 16 topik terpublikasi pada snapshot 2026-12-27. Validasi MIT App Inventor Editor, AI2 Companion, perangkat Android, dan APK tetap belum terverifikasi. Lihat [blueprint](docs/MIT_APP_INVENTOR_ADVANCE_16_TOPIC_BLUEPRINT.md), [batch topics](docs/MIT_APP_INVENTOR_ADVANCE_BATCH_01_TOPICS_01-04.md), [Final Boss](docs/MIT_APP_INVENTOR_ADVANCE_FINAL_BOSS_20.md), dan [static audit](docs/MIT_APP_INVENTOR_ADVANCE_STATIC_AUDIT.md).
 
 ## Formal Quiz consistency and versioning
 
@@ -116,7 +154,11 @@ Dokumen otoritatif: [AI Agent Responsibilities](docs/AI_AGENT_RESPONSIBILITIES.m
 - Update README, AI handoff, and the curriculum authority when relevant.
 - Keep the existing database backup schema `backup_curriculum_cleanup_20261216`; do not restore or delete it without owner approval.
 
-## Current cleanup state — 2026-12-16
+## Arsip / riwayat perubahan
+
+> Bagian bertanggal setelah heading ini dipertahankan sebagai catatan historis. Snapshot lama, termasuk status modul sebelum 2026-12-27, tidak mengalahkan tabel status runtime terbaru di bagian atas. Fakta dan keputusan historis tidak dihapus; gunakan tanggal dan catatan supersession untuk memahami konteksnya.
+
+### 2026-12-16 — Cleanup state (arsip historis)
 
 The Supabase cleanup has been completed and verified. Only module 29 remains. Other module/topic/assignment/progress/quiz/challenge/assessment/certificate data was removed after explicit owner approval. Historical meeting rows were preserved and detached from deleted curriculum references. A pre-deletion snapshot is retained in the backup schema above.
 

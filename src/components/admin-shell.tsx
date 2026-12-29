@@ -3,10 +3,11 @@ import SessionLogoutButton from "@/components/session-logout-button";
 import WorkspaceNav from "@/components/workspace-nav";
 import ThemeSwitcher from "@/components/theme-switcher";
 import SidebarCollapseToggle from "@/components/sidebar-collapse-toggle";
+import WorkspaceSessionKeeper from "@/components/workspace-session-keeper";
 
 const navigation = [
   { href: "/admin", label: "Beranda", description: "Ringkasan aktivitas" },
-  { href: "/admin/users", label: "Pengguna", description: "Kelola siswa & tutor" },
+  { href: "/admin/users", label: "Pengguna", description: "Kelola siswa & tutor", matchPaths: ["/admin/students"] },
   { href: "/admin/schedule", label: "Jadwal", description: "Kalender & sesi kelas" },
   { href: "/admin/lessons", label: "Materi & Proyek", description: "Kurikulum pembelajaran" },
   { href: "/admin/operations", label: "Operasional", description: "Sesi, tagihan & laporan" },
@@ -15,6 +16,7 @@ const navigation = [
 export default function AdminShell({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div className="admin-shell" data-workspace-shell="admin">
+      <WorkspaceSessionKeeper />
       <a className="v6-skip-link" href="#main-content">Lewati ke konten utama</a>
       <aside id="admin-sidebar" className="admin-sidebar" aria-label="Navigasi Admin">
         <SidebarCollapseToggle workspace="admin" />

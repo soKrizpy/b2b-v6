@@ -3,6 +3,7 @@ import SessionLogoutButton from "@/components/session-logout-button";
 import WorkspaceNav from "@/components/workspace-nav";
 import ThemeSwitcher from "@/components/theme-switcher";
 import SidebarCollapseToggle from "@/components/sidebar-collapse-toggle";
+import WorkspaceSessionKeeper from "@/components/workspace-session-keeper";
 
 const navigation = [
   { href: "/tutor", label: "Beranda", description: "Ringkasan aktivitas" },
@@ -13,6 +14,7 @@ const navigation = [
 export default function TutorShell({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <div className="tutor-shell admin-shell" data-workspace-shell="tutor">
+      <WorkspaceSessionKeeper />
       <a className="v6-skip-link" href="#main-content">Lewati ke konten utama</a>
       <aside id="tutor-sidebar" className="tutor-sidebar admin-sidebar" aria-label="Navigasi Tutor">
         <SidebarCollapseToggle workspace="tutor" />

@@ -1503,3 +1503,13 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Add a unit regression test for the exact error and chunked-cookie cleanup. Strengthen the authenticated Playwright logout helper so it asserts redirect and cookie removal rather than forcibly clearing browser cookies.
 - Authorization is limited to this route and its regression tests/docs. It does not extend to login, middleware, role/authorization policy, MPIN, database/Supabase settings, secrets, merge, or Production deployment.
 
+
+
+## 2026-12-29 — Admin navigation and staff session refresh
+
+- Fixed the Admin Pengguna active-state mismatch: the menu route `/admin/users` redirects to the canonical `/admin/students` route, so the navigation item now explicitly matches that canonical route and its descendants. Beranda remains active only at the exact `/admin` route.
+- Added route-resolution unit coverage and an authenticated Playwright assertion that clicks Pengguna, follows the redirect, and checks `aria-current`.
+- Added a persistent Supabase browser-client subscription to the Admin and Tutor workspace shells. This keeps the cookie-backed browser client alive after the transient login form unmounts, allowing Supabase JS's built-in foreground `autoRefreshToken` process to continue. No custom sign-out timer or forced refresh loop was added.
+- Added a unit test for the workspace session subscription lifecycle.
+- No database, Supabase Auth settings, user/session records, MPIN, secrets, or Production deployment were changed. The keepalive does not override Supabase's configured inactivity or maximum-session limits; those settings are not exposed by the connected project-inspection tool.
+- Verification is pending on the exact Preview commit; authenticated E2E must use the configured dummy accounts and the isolated Preview URL, never Production.

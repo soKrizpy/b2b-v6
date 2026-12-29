@@ -108,9 +108,12 @@ The following historical MPIN v5 implementation decisions are retained only for 
 - Older no-merge/no-deploy notes in dated handoffs remain historical records. They do not block this one explicitly approved release, but remain the default rule for all future releases unless the owner approves again.
 
 
-## Sole active curriculum — mandatory
-- Before any curriculum task, read `docs/CURRICULUM_AUTHORITY.md`. It is the single source of truth.
-- Only `Scratch Beginner — 16 Topik` (Supabase module ID 29) exists as an active curriculum. It has 16 topics = 16 meetings; never use a 12-meeting JSON or old Begin to Scratch drafts.
-- Scratch Intermediate and Scratch Advance are deferred. Do not create/import other modules without explicit owner approval.
-- Old curriculum audit/draft files removed from active documentation are not to be reconstructed from chat history. Preserve module 29 topic IDs, ordering, content, quiz keys, Final Boss, and student progress.
+## Current curriculum status — mandatory
+- Before any curriculum task, read `docs/CURRICULUM_AUTHORITY.md` and the current status snapshot in `README.md`. The README and Curriculum Authority status table were synchronized to the owner-documented runtime snapshot dated 2026-12-27.
+- The documented active runtime modules are: Scratch Beginner (29), Python Beginner (33), Scratch Advance (34), MIT App Inventor Beginner (36), MIT App Inventor Intermediate (37), MIT App Inventor Advance (38), Python Intermediate (39), and Python Advance (40); each is recorded with 16 topics and 16 published topics in the 2026-12-27 snapshot. This is a repository-documented snapshot, not a fresh database query.
+- Scratch Beginner (module 29) remains the canonical reference for learning structure, assessment pattern, and age-appropriate lesson quality; it is not the only active runtime curriculum. Never use the obsolete 12-meeting JSON or old Begin to Scratch drafts.
+- Admin editorial visibility for Scratch Intermediate (module 32) does not by itself establish student assignment or release. Verify the latest owner-approved runtime status before describing it as student-active.
+- Do not create/import modules, change activation/publication, or alter enrollment/assignment/release without explicit owner approval and verified runtime state.
+- Preserve existing module/topic IDs, ordering, content, quiz keys, Final Boss, and student progress unless the owner explicitly approves a specific change.
+- Old curriculum audit/draft files removed from active documentation are not to be reconstructed from chat history.
 - The Supabase backup schema `backup_curriculum_cleanup_20261216` is recovery-only. Do not restore or delete it without explicit owner approval.

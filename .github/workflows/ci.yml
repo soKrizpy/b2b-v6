@@ -76,6 +76,12 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
+      - name: Pin E2E to the current Preview branch alias
+        shell: bash
+        run: |
+          set -euo pipefail
+          alias_url="$(node -e 'const u = new URL(process.env.E2E_BASE_URL); process.stdout.write("https://bits2bytes-git-preview-sokrizpys-projects.vercel.app" + u.search)')"
+          echo "E2E_BASE_URL=$alias_url" >> "$GITHUB_ENV"
       - name: Require isolated Preview target for E2E
         shell: bash
         run: |
@@ -87,20 +93,66 @@ jobs:
           node -e 'const u = new URL(process.env.E2E_BASE_URL); if (!u.hostname.endsWith(".vercel.app") || u.hostname === "bits2bytes.vercel.app") { console.error("E2E_BASE_URL must be a Vercel Preview URL, never Production."); process.exit(1); }'
       - name: Wait until Preview serves this exact commit
         shell: bash
+        env:
+          EXPECTED_COMMIT_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || github.sha }}
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
           set -euo pipefail
-          endpoint="${E2E_BASE_URL%/}/api/deployment-info"
+          endpoint="$(node -e 'const u = new URL(process.env.E2E_BASE_URL); if (u.pathname.endsWith("/")) u.pathname = u.pathname.slice(0, -1); u.pathname += "/api/deployment-info"; u.searchParams.set("sha", process.env.EXPECTED_COMMIT_SHA); process.stdout.write(u.toString())')"
+          bypass_token="${VERCEL_AUTOMATION_BYPASS_SECRET:-}"
+          if [ -z "$bypass_token" ]; then
+            bypass_token="$(node -e 'const u = new URL(process.env.E2E_BASE_URL); process.stdout.write(u.searchParams.get("x-vercel-protection-bypass") || "")')"
+          fi
+          headers_file="$(mktemp)"
+          body_file="$(mktemp)"
+          trap 'rm -f "$headers_file" "$body_file"' EXIT
           for attempt in $(seq 1 120); do
-            response="$(curl --silent --show-error --fail --max-time 10 "${endpoint}?sha=${GITHUB_SHA}" || true)"
-            actual_sha="$(printf '%s' "$response" | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{process.stdout.write(JSON.parse(s).commitSha ?? "")}catch{process.stdout.write("")}})')"
-            if [ "$actual_sha" = "$GITHUB_SHA" ]; then
-              echo "Preview now serves expected commit $GITHUB_SHA."
+            current_url="$endpoint"
+            http_status="000"
+            for redirect_attempt in $(seq 0 5); do
+              curl_args=(--silent --show-error --max-time 10 --max-redirs 0 --output "$body_file" --dump-header "$headers_file" --write-out '%{http_code}')
+              if [ -n "$bypass_token" ]; then
+                curl_args+=(--header "x-vercel-protection-bypass: $bypass_token")
+              fi
+              http_status="$(curl "${curl_args[@]}" "$current_url" 2>/dev/null || true)"
+              http_status="${http_status:-000}"
+              if [[ "$http_status" =~ ^30[1278]$ ]]; then
+                location="$(awk 'tolower($1)=="location:" {sub(/^[^:]*:[[:space:]]*/, ""); sub(/\r$/, ""); value=$0} END{print value}' "$headers_file")"
+                if [ -z "$location" ]; then break; fi
+                current_url="$(node -e 'const u=new URL(process.argv[1],process.argv[2]); if(u.protocol!=="https:" || !u.hostname.endsWith(".vercel.app")) process.exit(2); process.stdout.write(u.toString())' "$location" "$current_url")" || {
+                  echo "Preview redirect rejected: destination is not an HTTPS Vercel host."
+                  break
+                }
+                continue
+              fi
+              break
+            done
+            actual_sha="$(node -e 'const fs=require("fs");try{const j=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));process.stdout.write(j.commitSha ?? "")}catch{}' "$body_file")"
+            safe_body="$(BODY_FILE="$body_file" node <<'NODE'
+          const fs = require("node:fs");
+          const s = fs.readFileSync(process.env.BODY_FILE, "utf8");
+          try {
+            const j = JSON.parse(s);
+            process.stdout.write(JSON.stringify({ commitSha: j.commitSha ?? null, fields: Object.keys(j) }));
+          } catch {
+            const safe = s
+              .replace(/(token|secret|cookie|password|authorization|mpin|key)([=: ]+)[^&\s]+/gi, "$1$2[REDACTED]")
+              .replace(/<[^>]*>/g, " ")
+              .replace(/\s+/g, " ")
+              .slice(0, 180);
+            process.stdout.write(safe);
+          }
+          NODE
+          )"
+            echo "Preview probe: HTTP $http_status; redirects handled up to 5; body=$safe_body"
+            if [ "$actual_sha" = "$EXPECTED_COMMIT_SHA" ]; then
+              echo "Preview now serves expected commit $EXPECTED_COMMIT_SHA."
               exit 0
             fi
-            echo "Waiting for Preview deployment of $GITHUB_SHA (attempt $attempt/120; current: ${actual_sha:-not-ready})."
+            echo "Waiting for Preview commit $EXPECTED_COMMIT_SHA (attempt $attempt/120; observed SHA: ${actual_sha:-none})."
             sleep 5
           done
-          echo "::error::Preview alias did not serve commit $GITHUB_SHA within 10 minutes. E2E was not started."
+          echo "::error::Preview alias did not serve expected commit $EXPECTED_COMMIT_SHA within 10 minutes. E2E was not started."
           exit 1
       - name: Run Playwright E2E
         run: npm run test:e2e
@@ -140,7 +192,7 @@ jobs:
         run: |
           set -euo pipefail
           for attempt in $(seq 1 120); do
-            runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${PR_HEAD_SHA}&event=push&per_page=100")"
+            runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${PR_HEAD_SHA}&per_page=100")"
             run_id="$(jq -r --arg sha "$PR_HEAD_SHA" '[.workflow_runs[] | select(.head_sha == $sha and .head_branch == "preview" and .event == "push")] | sort_by(.created_at) | last | .id // empty' <<< "$runs")"
             if [ -n "$run_id" ]; then
               run="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}")"
