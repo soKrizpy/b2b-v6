@@ -166,7 +166,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
             <p>{item.tutorName}</p>
           </div>
         </div>
-        {item.hasAttendance || item.status === "selesai" || item.status === "terlewat" ? (
+        {item.reportStatusVisible ? (
           <div className="admin-session-report-status" aria-label="Status laporan sesi (read-only)">
             <strong>Status Laporan Sesi · Read-only</strong>
             {item.studentReportStatuses.length ? item.studentReportStatuses.map(student => (
