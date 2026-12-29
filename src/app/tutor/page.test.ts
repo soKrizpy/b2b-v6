@@ -36,6 +36,8 @@ function collectRenderedValues(node: unknown, values: string[] = []): string[] {
   return values;
 }
 
+let topicStatus = "published";
+
 function query(result: unknown) {
   const builder: Record<string, unknown> = {};
   for (const method of ["select", "eq", "is", "gte", "lte", "not", "order", "limit", "in"]) {
@@ -47,6 +49,7 @@ function query(result: unknown) {
 
 beforeEach(() => {
   vi.clearAllMocks();
+  topicStatus = "published";
   mocks.requireTeacher.mockResolvedValue({ user: { id: "tutor-1" }, profile: { full_name: "Tutor One" } });
   mocks.from.mockImplementation((table: string) => {
     if (table === "tutor_student_assignments") return query({ count: 3, error: null });
@@ -61,7 +64,7 @@ beforeEach(() => {
     if (table === "meeting_students") return query({ data: [{ meeting_id: 42, student_id: "student-1" }], error: null });
     if (table === "student_modules") return query({ data: [{ student_id: "student-1", module_id: BEGIN_TO_SCRATCH_MODULE_ID }], error: null });
     if (table === "session_reports" || table === "stage3_test_session_reports") return query({ data: [], error: null });
-    if (table === "topics") return query({ data: [{ id: 10, module_id: BEGIN_TO_SCRATCH_MODULE_ID, status: "published", published_at: "2026-12-01T00:00:00Z" }], error: null });
+    if (table === "topics") return query({ data: [{ id: 10, module_id: BEGIN_TO_SCRATCH_MODULE_ID, status: topicStatus, published_at: topicStatus === "published" ? "2026-12-01T00:00:00Z" : null }], error: null });
     if (table === "modules") return query({ data: [{ id: BEGIN_TO_SCRATCH_MODULE_ID }], error: null });
     if (table === "profiles") return query({ data: [{ id: "student-1", full_name: "Joni" }], error: null });
     throw new Error("Unexpected table: " + table);
@@ -73,6 +76,15 @@ describe("Tutor dashboard server-page authorization and schedule", () => {
     mocks.requireTeacher.mockRejectedValue(new AuthorizationError(status === 401 ? "Unauthenticated" : "Forbidden", status as 401 | 403));
     await expect(TutorHomePage()).rejects.toThrow("REDIRECT:/tutor/login");
     expect(mocks.from).not.toHaveBeenCalled();
+  });
+
+  it("keeps a visible report status and explains when an unpublished topic blocks report entry", async () => {
+    topicStatus = "draft";
+    const page = await TutorHomePage();
+    const rendered = collectRenderedValues(page).join(" ");
+    expect(rendered).toContain("Belum Dilaporkan");
+    expect(rendered).toContain("Topik belum dipublikasikan.");
+    expect(rendered).not.toContain("/tutor/reports/42/student-1");
   });
 
   it("propagates authorization infrastructure failures instead of redirecting", async () => {
