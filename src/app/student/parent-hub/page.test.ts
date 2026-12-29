@@ -232,7 +232,7 @@ describe("Student Parent Hub server boundary", () => {
       );
       expect(html).toContain("Tanggal pertemuan");
       expect(html).toContain("Tanggal dikirim");
-      expect(html).toContain("12 Desember 2026");
+      expect(html).toContain("12/12/2026");
       expect(html).not.toContain("Draft yang tidak boleh terlihat");
     } finally {
       vi.unstubAllEnvs();
