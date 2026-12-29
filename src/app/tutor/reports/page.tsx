@@ -23,7 +23,9 @@ export default async function TutorReportsPage({ searchParams }: { searchParams?
   const reportTargets = targets.filter((target) => target.meetingId !== null);
   const missingCount = reportTargets.filter((target) => target.reportStatus !== "submitted" && target.reportStatus !== "draft").length;
   const draftCount = reportTargets.filter((target) => target.reportStatus === "draft").length;
-  const notSubmittedCount = missingCount + draftCount;
+  const notSubmittedTargets = reportTargets.filter((target) => target.reportStatus !== "submitted");
+  const notSubmittedCount = notSubmittedTargets.length;
+  const notSubmittedMeetingCount = new Set(notSubmittedTargets.map((target) => target.meetingId)).size;
   return (
     <main className="page tutor-reports-page">
       <header className="tutor-reports-header">
@@ -31,7 +33,7 @@ export default async function TutorReportsPage({ searchParams }: { searchParams?
           <p className="mpin-eyebrow">BITS2BYTES · AREA TUTOR</p>
           <h1>{meetingId ? "Laporan Kelas #" + meetingId : "Laporan Sesi"}</h1>
           <p>Kelola laporan sesi setiap peserta dan review proyek siswa bimbinganmu.</p>
-          <p className="tutor-report-summary" role="status"><strong>{notSubmittedCount} peserta</strong> belum mengirim laporan · {missingCount} belum dibuat · {draftCount} draft tersimpan</p>
+          <p className="tutor-report-summary" role="status"><strong>{notSubmittedCount} peserta</strong> dari {notSubmittedMeetingCount} pertemuan belum mengirim laporan · {missingCount} belum dibuat · {draftCount} draft tersimpan</p>
         </div>
         {meetingId && <Link href="/tutor/reports" prefetch className="mpin-button mpin-button-secondary">Semua laporan</Link>}
       </header>
