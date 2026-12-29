@@ -132,9 +132,9 @@ jobs:
             process.stdout.write(JSON.stringify({ commitSha: j.commitSha ?? null, fields: Object.keys(j) }));
           } catch {
             const safe = s
-              .replace(/(token|secret|cookie|password|authorization|mpin|key)([=: ]+)[^&\\s]+/gi, "$1$2[REDACTED]")
+              .replace(/(token|secret|cookie|password|authorization|mpin|key)([=: ]+)[^&\s]+/gi, "$1$2[REDACTED]")
               .replace(/<[^>]*>/g, " ")
-              .replace(/\\s+/g, " ")
+              .replace(/\s+/g, " ")
               .slice(0, 180);
             process.stdout.write(safe);
           }
