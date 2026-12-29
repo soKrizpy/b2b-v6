@@ -95,9 +95,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          endpoint="${E2E_BASE_URL%/}/api/deployment-info"
+          endpoint="$(node -e 'const u = new URL(process.env.E2E_BASE_URL); u.pathname = `${u.pathname.replace(/\\/$/, "")}/api/deployment-info`; u.searchParams.set("sha", process.env.GITHUB_SHA); process.stdout.write(u.toString())')"
           for attempt in $(seq 1 120); do
-            response="$(curl --silent --show-error --fail --max-time 10 "${endpoint}?sha=${GITHUB_SHA}" || true)"
+            response="$(curl --silent --show-error --fail --max-time 10 "$endpoint" || true)"
             actual_sha="$(printf '%s' "$response" | node -e 'let s="";process.stdin.on("data",d=>s+=d);process.stdin.on("end",()=>{try{process.stdout.write(JSON.parse(s).commitSha ?? "")}catch{process.stdout.write("")}})')"
             if [ "$actual_sha" = "$GITHUB_SHA" ]; then
               echo "Preview now serves expected commit $GITHUB_SHA."
