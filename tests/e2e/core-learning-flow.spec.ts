@@ -407,6 +407,15 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // memastikan UI Admin menguji akses admin_release secara eksplisit, bukan
     // menganggap topik yang sudah dibuka Tutor sebagai hasil Admin.
     await loginAsStaff(page, ADMIN_EMAIL, ADMIN_PASSWORD, "/admin");
+
+    // The Pengguna menu redirects to the canonical student list route. Its
+    // active state must remain Pengguna rather than falling back to Beranda.
+    await page.getByRole("link", { name: "Pengguna", exact: true }).click();
+    await expect(page).toHaveURL(/\\/admin\\/students(?:$|[?#])/);
+    const adminNavigation = page.locator(".admin-sidebar-nav");
+    await expect(adminNavigation.getByRole("link", { name: "Pengguna" })).toHaveAttribute("aria-current", "page");
+    await expect(adminNavigation.getByRole("link", { name: "Beranda" })).not.toHaveAttribute("aria-current", "page");
+
     await page.goto(`/admin/students/${joniStudentId}/topics`);
     const topicRows = page.locator(".admin-student-module-row");
     const configuredTopicRow = TARGET_TOPIC_ID ? page.locator(`[data-topic-id="${TARGET_TOPIC_ID}"]`) : null;
