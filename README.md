@@ -1,5 +1,14 @@
 # Bits2Bytes v6 — Project Authority
 
+## Admin navigation and staff session refresh — 2026-12-29
+
+- Fixed the Admin Pengguna active-state mismatch: the menu route `/admin/users` redirects to the canonical `/admin/students` route, so the navigation item now explicitly matches that canonical route and its descendants. Beranda remains active only at the exact `/admin` route.
+- Added route-resolution unit coverage and an authenticated Playwright assertion that clicks Pengguna, follows the redirect, and checks `aria-current`.
+- Added a persistent Supabase browser-client subscription to the Admin and Tutor workspace shells. This keeps the cookie-backed browser client alive after the transient login form unmounts, allowing Supabase JS's built-in foreground `autoRefreshToken` process to continue. No custom sign-out timer or forced refresh loop was added.
+- Added a unit test for the workspace session subscription lifecycle.
+- No database, Supabase Auth settings, user/session records, MPIN, secrets, or Production deployment were changed. The keepalive does not override Supabase's configured inactivity or maximum-session limits; those settings are not exposed by the connected project-inspection tool.
+- Verification is pending on the exact Preview commit; authenticated E2E must use the configured dummy accounts and the isolated Preview URL, never Production.
+
 ## Shared logout stale-session recovery — 2026-12-28
 
 - Shared `POST /api/session/logout` still calls Supabase `signOut({ scope: "local" })` and preserves the same-origin guard.
