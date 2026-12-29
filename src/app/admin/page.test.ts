@@ -4,6 +4,7 @@ import { AuthorizationError } from "@/lib/auth/require-admin";
 const mocks = vi.hoisted(() => ({
   requireAdmin: vi.fn(),
   getAdminScheduleCalendar: vi.fn(),
+  getAdminIncompleteSessionReportCount: vi.fn(),
   countAdminStudents: vi.fn(),
   getAdminOverviewSummary: vi.fn(),
   redirect: vi.fn((path: string) => { throw new Error("REDIRECT:" + path); }),
@@ -12,7 +13,10 @@ vi.mock("@/lib/auth/require-admin", async (importOriginal) => {
   const actual = await importOriginal<typeof import("@/lib/auth/require-admin")>();
   return { ...actual, requireAdmin: mocks.requireAdmin };
 });
-vi.mock("@/lib/admin/schedule-calendar", () => ({ getAdminScheduleCalendar: mocks.getAdminScheduleCalendar }));
+vi.mock("@/lib/admin/schedule-calendar", () => ({
+  getAdminScheduleCalendar: mocks.getAdminScheduleCalendar,
+  getAdminIncompleteSessionReportCount: mocks.getAdminIncompleteSessionReportCount,
+}));
 vi.mock("@/lib/admin/list-students", () => ({ countAdminStudents: mocks.countAdminStudents }));
 vi.mock("@/lib/admin/overview-summary", () => ({ getAdminOverviewSummary: mocks.getAdminOverviewSummary }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect }));
@@ -36,11 +40,12 @@ beforeEach(() => {
   vi.clearAllMocks();
   mocks.requireAdmin.mockResolvedValue({ user: { id: "admin-1" } });
   mocks.getAdminScheduleCalendar.mockResolvedValue({ events: [], tutors: [], students: [], topics: [] });
+  mocks.getAdminIncompleteSessionReportCount.mockResolvedValue(3);
   mocks.countAdminStudents.mockResolvedValue(12);
   mocks.getAdminOverviewSummary.mockResolvedValue({
     weeklySessions: 7,
     unpaidInvoices: 3,
-    incompleteReports: 4,
+    monthlyPendingReports: 4,
   });
 });
 
@@ -49,11 +54,12 @@ describe("Admin default Overview", () => {
     mocks.requireAdmin.mockRejectedValue(new AuthorizationError("Unauthorized", status as 401 | 403));
     await expect(AdminOverviewPage()).rejects.toThrow("REDIRECT:/admin/login");
     expect(mocks.getAdminScheduleCalendar).not.toHaveBeenCalled();
+    expect(mocks.getAdminIncompleteSessionReportCount).not.toHaveBeenCalled();
     expect(mocks.countAdminStudents).not.toHaveBeenCalled();
     expect(mocks.getAdminOverviewSummary).not.toHaveBeenCalled();
   });
 
-  it("shows all four key summary cards and the empty state when there are no classes today", async () => {
+  it("shows separate monthly and per-session report metrics", async () => {
     const page = await AdminOverviewPage();
     const rendered = JSON.stringify(page);
     expect(rendered).toContain("Siswa aktif");
@@ -62,11 +68,14 @@ describe("Admin default Overview", () => {
     expect(rendered).toContain("7");
     expect(rendered).toContain("Tagihan belum lunas");
     expect(rendered).toContain("3");
-    expect(rendered).toContain("Laporan belum selesai");
-    expect(rendered).toContain("4");
+    expect(rendered).toContain("Laporan bulanan tertunda");
+    expect(rendered).toContain("Tinjau laporan bulanan");
+    expect(rendered).toContain("Sesi belum dilaporkan");
+    expect(rendered).toContain("Tinjau jadwal");
     expect(rendered).toContain("Kelas hari ini");
     expect(rendered).toContain("Belum ada kelas yang dijadwalkan hari ini.");
     expect(mocks.getAdminScheduleCalendar).toHaveBeenCalledWith(today().slice(0, 7));
+    expect(mocks.getAdminIncompleteSessionReportCount).toHaveBeenCalledOnce();
     expect(mocks.countAdminStudents).toHaveBeenCalledOnce();
     expect(mocks.getAdminOverviewSummary).toHaveBeenCalledOnce();
   });

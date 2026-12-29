@@ -1,12 +1,11 @@
 import "server-only";
 
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 
 export type AdminOverviewSummary = {
   weeklySessions: number;
   unpaidInvoices: number;
-  incompleteReports: number;
+  monthlyPendingReports: number;
 };
 
 export function jakartaWeekRange(now = new Date()): { startIso: string; endIso: string } {
@@ -34,11 +33,8 @@ export function jakartaWeekRange(now = new Date()): { startIso: string; endIso: 
 export async function getAdminOverviewSummary(): Promise<AdminOverviewSummary> {
   const admin = createSupabaseAdminClient();
   const { startIso, endIso } = jakartaWeekRange();
-  const sessionReportsTable = isOperationalLessonEngineEnabled()
-    ? "session_reports"
-    : "stage3_test_session_reports";
 
-  const [weeklyResult, unpaidResult, monthlyResult, sessionReportResult] = await Promise.all([
+  const [weeklyResult, unpaidResult, monthlyResult] = await Promise.all([
     admin
       .from("meetings")
       .select("id", { count: "exact", head: true })
@@ -54,24 +50,15 @@ export async function getAdminOverviewSummary(): Promise<AdminOverviewSummary> {
       .from("monthly_evaluations")
       .select("id", { count: "exact", head: true })
       .neq("status", "published"),
-    admin
-      .from(sessionReportsTable)
-      .select("id", { count: "exact", head: true })
-      .neq("status", "submitted"),
   ]);
 
-  if (
-    weeklyResult.error ||
-    unpaidResult.error ||
-    monthlyResult.error ||
-    sessionReportResult.error
-  ) {
+  if (weeklyResult.error || unpaidResult.error || monthlyResult.error) {
     throw new Error("Unable to load admin overview summary.");
   }
 
   return {
     weeklySessions: weeklyResult.count ?? 0,
     unpaidInvoices: unpaidResult.count ?? 0,
-    incompleteReports: (monthlyResult.count ?? 0) + (sessionReportResult.count ?? 0),
+    monthlyPendingReports: monthlyResult.count ?? 0,
   };
 }
