@@ -271,7 +271,7 @@ export default async function TutorHomePage() {
                 <div className="tutor-dashboard-class-info">
                   <h3>{item.studentName}</h3>
                   <p>{item.meetingTitle}</p>
-                  <small>Status laporan: {item.reportStatus === "draft" ? "Draf tersimpan" : "Belum dibuat"}</small>
+                  <small>Status laporan: {item.reportStatus === "draft" ? "Draft tersimpan" : "Belum Dilaporkan"}</small>
                 </div>
                 <div className="tutor-dashboard-class-actions">
                   <Link
