@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { ScheduleCalendarEvent, SchedulePerson, ScheduleTopic } from "@/lib/admin/schedule-calendar";
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 
 type Props = { month: string; initialSelectedDate: string; initialEditId?: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[] };
 type Draft = { title: string; date: string; time: string; duration: string; tutorId: string; studentIds: string[]; topicId: string; linkUrl: string; seriesCount: string };
@@ -100,7 +101,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
   async function confirmRemove(item: ScheduleCalendarEvent) {
     setBusy(true); setError(""); setNotice("");
     try {
-      const response = await fetch("/api/admin/schedule", { method: "DELETE", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ meetingId: item.id, expectedVersion: item.version }) });
+      const response = await fetchWithAdminSessionRecovery("/api/admin/schedule", { method: "DELETE", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ meetingId: item.id, expectedVersion: item.version }) });
       const result = await response.json() as { success?: boolean; error?: string };
       if (!response.ok || !result.success) { setError(result.error || "Jadwal belum dapat dihapus."); return; }
       setPendingRemove(null);
