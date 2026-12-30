@@ -230,11 +230,13 @@ export default async function TutorHomePage() {
                         <span className={"tutor-class-report-status" + (student.reportStatus === "submitted" ? " is-submitted" : student.reportStatus === "draft" ? " is-draft" : " is-missing")}>
                           {student.reportStatus === "submitted" ? "Terkirim" : student.reportStatus === "draft" ? "Draft" : "Belum Dilaporkan"} · {student.name}
                         </span>
-                        {student.reportBlockReason ? (
+                        {student.reportStatus === "submitted" ? (
+                          <strong className="tutor-class-report-status is-submitted">Laporan terkirim</strong>
+                        ) : student.reportBlockReason ? (
                           <small className="tutor-class-report-note">{student.reportBlockReason}</small>
                         ) : (
                           <Link href={"/tutor/reports/" + meeting.id + "/" + student.id} prefetch className="mpin-button">
-                            {student.reportStatus === "submitted" ? "Lihat Laporan" : student.reportStatus === "draft" ? "Lanjutkan Laporan" : "Isi Laporan"}
+                            {student.reportStatus === "draft" ? "Lanjutkan Laporan" : "Isi Laporan"}
                           </Link>
                         )}
                       </div>
