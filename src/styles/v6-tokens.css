@@ -739,9 +739,13 @@ html[data-theme="dark"] .v6-auth-brand-mark--dark { display: block; }
   min-width: 0;
   width: 100%;
 }
+.bento-grid-5 > * ,
+.bento-grid-3 > * {
+  min-width: 0;
+}
 .bento-grid-5 > .bento-priority {
-  border-color: var(--v6-color-success-border);
-  background-color: var(--v6-color-success-soft);
+  border-color: var(--v6-color-warning-border);
+  background-color: var(--v6-color-warning-soft);
 }
 .bento-grid-3.bento-grid-3 {
   display: grid;
@@ -773,7 +777,6 @@ html[data-theme="dark"] .v6-auth-brand-mark--dark { display: block; }
 }
 
 
-
 /* Student dashboard shortcut card — semantic V6 surfaces in both themes. */
 .student-dashboard-shortcuts {
   display: grid;
@@ -803,4 +806,26 @@ html[data-theme="dark"] .v6-auth-brand-mark--dark { display: block; }
 }
 @media (max-width: 760px) {
   .student-dashboard-shortcuts { padding: var(--v6-space-4); }
+}
+
+
+/* Tutor pending assessments — stack class details in the narrow Bento column. */
+.tutor-dashboard-pending .tutor-dashboard-class {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--v6-space-3);
+}
+.tutor-dashboard-pending .tutor-dashboard-class-date,
+.tutor-dashboard-pending .tutor-dashboard-class-info,
+.tutor-dashboard-pending .tutor-dashboard-class-actions {
+  min-width: 0;
+}
+.tutor-dashboard-pending .tutor-dashboard-class-info h3,
+.tutor-dashboard-pending .tutor-dashboard-class-info p,
+.tutor-dashboard-pending .tutor-dashboard-class-info small {
+  overflow-wrap: anywhere;
+}
+.tutor-dashboard-pending .tutor-dashboard-class-actions {
+  justify-items: start;
 }
