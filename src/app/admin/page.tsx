@@ -34,7 +34,7 @@ export default async function AdminOverviewPage({
   searchParams,
 }: {
   searchParams: Promise<{ reportRange?: string }>;
-} = { searchParams: Promise.resolve({}) }) {
+}) {
   try { await requireAdmin(); }
   catch (error) { if (error instanceof AuthorizationError) redirect("/admin/login"); throw error; }
   const params = await searchParams;
