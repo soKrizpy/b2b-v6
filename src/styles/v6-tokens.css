@@ -772,3 +772,35 @@ html[data-theme="dark"] .v6-auth-brand-mark--dark { display: block; }
   }
 }
 
+
+
+/* Student dashboard shortcut card — semantic V6 surfaces in both themes. */
+.student-dashboard-shortcuts {
+  display: grid;
+  align-content: start;
+  gap: var(--v6-space-3);
+  min-width: 0;
+  padding: var(--v6-space-5);
+  border: 1px solid var(--v6-color-border);
+  border-radius: 1rem;
+  background: var(--v6-color-surface);
+  color: var(--v6-color-text);
+  box-shadow: var(--v6-shadow-sm);
+}
+.student-dashboard-shortcuts h2 {
+  margin: 0;
+  color: var(--v6-color-text);
+  font-size: 1.15rem;
+}
+.student-dashboard-shortcuts p:not(.mpin-eyebrow) {
+  margin: 0;
+  color: var(--v6-color-text-muted);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.student-dashboard-shortcuts .student-dashboard-secondary {
+  justify-self: start;
+}
+@media (max-width: 760px) {
+  .student-dashboard-shortcuts { padding: var(--v6-space-4); }
+}
