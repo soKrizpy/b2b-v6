@@ -31,7 +31,7 @@ export async function getAdminScheduleCalendar(month: string) {
   const admin = createSupabaseAdminClient();
 
   const [meetingsResult, peopleResult, topicsResult] = await Promise.all([
-    admin.from("meetings").select("id,title,meeting_date,duration_minutes,teacher_id,completion_status,version,topic_id,link_url")
+    admin.from("meetings").select("id,title,meeting_date,duration_minutes,teacher_id,completion_status,version,topic_id,module_id,link_url")
       .is("deleted_at", null).gte("meeting_date", from).lt("meeting_date", to)
       .order("meeting_date", { ascending: true }).limit(500),
     admin.from("profiles").select("id,full_name,role")
