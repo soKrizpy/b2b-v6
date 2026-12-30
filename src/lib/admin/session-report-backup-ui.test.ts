@@ -26,4 +26,13 @@ describe("submitted session report UI", () => {
     expect(form).toContain("Lengkapi 5 bintang dan Catatan Tutor untuk mengirim.");
     expect(form).toContain('status === "submitted"');
   });
+
+  it("keeps Admin and Tutor authorization guards isolated", () => {
+    const adminRoute = source("src/app/api/admin/session-reports/[meetingId]/[studentId]/backup/route.ts");
+    const tutorRoute = source("src/app/api/tutor/reports/[meetingId]/[studentId]/submit/route.ts");
+    expect(adminRoute).toContain("requireAdmin()");
+    expect(adminRoute).not.toContain("requireTeacher()");
+    expect(tutorRoute).toContain("requireTeacher()");
+    expect(tutorRoute).not.toContain("requireAdmin()");
+  });
 });
