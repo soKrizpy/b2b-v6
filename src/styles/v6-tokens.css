@@ -739,8 +739,8 @@ html[data-theme="dark"] .v6-auth-brand-mark--dark { display: block; }
   min-width: 0;
   width: 100%;
 }
-.bento-grid-5 > * ,
-.bento-grid-3 > * {
+.bento-grid-3 > *,
+.bento-grid-5 > * {
   min-width: 0;
 }
 .bento-grid-5 > .bento-priority {
