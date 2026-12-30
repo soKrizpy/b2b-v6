@@ -819,7 +819,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
           ? "Sesi belum dilaporkan · total historis"
           : "Sesi belum dilaporkan · " + range.label,
       );
-      await expect(incompleteReportMetric.locator("strong")).toHaveText(/^\\d+$/);
+      await expect(incompleteReportMetric.locator("strong")).toHaveText(/[0-9]+/);
     }
     await page.goto("/admin?reportRange=unknown");
     const fallbackRangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
