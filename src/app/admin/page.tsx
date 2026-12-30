@@ -59,8 +59,8 @@ export default async function AdminOverviewPage() {
       <div className="admin-overview-section-title">
         <div><p className="mpin-eyebrow">SEKILAS OPERASIONAL</p><h2 id="overview-summary-heading">Ringkasan hari ini</h2></div>
       </div>
-      <div className="admin-operations-metrics admin-overview-metrics bento-grid">
-        {metrics.map((metric) => <article className={`admin-operations-metric ${metric.label === "Sesi belum dilaporkan" || metric.label === "Tagihan belum lunas" ? "bento-span-2 bento-row-2" : ""}`} key={metric.label}>
+      <div className="admin-operations-metrics admin-overview-metrics bento-grid-5">
+        {metrics.map((metric) => <article className={`admin-operations-metric ${metric.value > 0 && (metric.label === "Sesi belum dilaporkan" || metric.label === "Tagihan belum lunas") ? "bento-priority" : ""}`} key={metric.label}>
           <span>{metric.label}</span>
           <strong>{metric.value.toLocaleString("id-ID")}</strong>
           <Link href={metric.href}>{metric.linkLabel} <span aria-hidden="true">→</span></Link>
@@ -68,8 +68,8 @@ export default async function AdminOverviewPage() {
       </div>
     </section>
 
-    <div className="admin-overview-workspace bento-grid">
-      <section className="admin-operations-section admin-overview-agenda bento-span-full" aria-labelledby="today-classes-heading">
+    <div className="admin-overview-workspace bento-grid-3">
+      <section className="admin-operations-section admin-overview-agenda bento-span-2" aria-labelledby="today-classes-heading">
         <div className="admin-operations-section-heading">
           <div><p className="mpin-eyebrow">AGENDA · {todayLabel}</p><h2 id="today-classes-heading">Kelas hari ini</h2></div>
           <span className="admin-operations-live">{todayClasses.length} kelas</span>
@@ -94,7 +94,34 @@ export default async function AdminOverviewPage() {
         )}
       </section>
 
-
+      <aside className="admin-overview-shortcuts" aria-labelledby="overview-shortcuts-heading">
+        <div>
+          <p className="mpin-eyebrow">TINDAKAN CEPAT</p>
+          <h2 id="overview-shortcuts-heading">Perlu Perhatian &amp; Aksi Cepat</h2>
+        </div>
+        <nav aria-label="Tautan perhatian dan aksi cepat">
+          <Link href="/admin/schedule">
+            <span><strong>Sesi belum dilaporkan</strong><small>Tinjau jadwal dan laporan sesi</small></span>
+            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
+          </Link>
+          <Link href="/admin/operations/billing">
+            <span><strong>Tagihan belum lunas</strong><small>Periksa status pembayaran</small></span>
+            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
+          </Link>
+          <Link href="/admin/operations/reports">
+            <span><strong>Laporan bulanan tertunda</strong><small>Tinjau laporan operasional</small></span>
+            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
+          </Link>
+          <Link href="/admin/schedule">
+            <span><strong>+ Buat jadwal kelas</strong><small>Atur sesi belajar berikutnya</small></span>
+            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
+          </Link>
+          <Link href="/admin/users">
+            <span><strong>Kelola pengguna</strong><small>Lihat dan kelola akun</small></span>
+            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
+          </Link>
+        </nav>
+      </aside>
     </div>
   </main>;
 }
