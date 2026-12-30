@@ -809,7 +809,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(adminSidebar.locator(".workspace-nav-copy").first()).toBeVisible();
     await expect(compactLogout.locator("span")).toBeVisible();
     await expect(page.getByText("NAVIGASI CEPAT")).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "Aksi cepat" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Perlu Perhatian" })).toBeVisible();
+    await expect(page.locator(".admin-overview-shortcuts a", { hasText: "Buat jadwal kelas" })).toHaveCount(0);
     await expect(page.getByRole("link", { name: /Buat jadwal kelas/ })).toHaveAttribute("href", "/admin/schedule");
     await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
 
