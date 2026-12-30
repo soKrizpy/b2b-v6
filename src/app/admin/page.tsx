@@ -6,6 +6,11 @@ import { countAdminStudents } from "@/lib/admin/list-students";
 import { getAdminOverviewSummary } from "@/lib/admin/overview-summary";
 import Link from "next/link";
 import { StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
+import {
+  ADMIN_SESSION_REPORT_RANGE_OPTIONS,
+  getAdminSessionReportWindow,
+  normalizeAdminSessionReportRange,
+} from "@/lib/admin/session-report-range";
 
 export const dynamic = "force-dynamic";
 
@@ -25,16 +30,23 @@ function statusLabel(status: string | null) {
   return "Status perlu diperiksa";
 }
 
-export default async function AdminOverviewPage() {
+export default async function AdminOverviewPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ reportRange?: string }>;
+}) {
   try { await requireAdmin(); }
   catch (error) { if (error instanceof AuthorizationError) redirect("/admin/login"); throw error; }
+  const params = await searchParams;
+  const reportRange = normalizeAdminSessionReportRange(params.reportRange);
+  const reportRangeLabel = getAdminSessionReportWindow(reportRange, new Date()).label;
   const today = jakartaToday();
   const todayLabel = formatJakartaDate(today);
   const [calendar, studentCount, summary, incompleteSessionCount] = await Promise.all([
     getAdminScheduleCalendar(today.slice(0, 7)),
     countAdminStudents(),
     getAdminOverviewSummary(),
-    getAdminIncompleteSessionReportCount(),
+    getAdminIncompleteSessionReportCount(new Date(), reportRange),
   ]);
   const todayClasses = calendar.events.filter((meeting) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(meeting.meetingDate)) === today);
   const metrics = [
@@ -42,12 +54,14 @@ export default async function AdminOverviewPage() {
     { label: "Sesi minggu ini", value: summary.weeklySessions, href: "/admin/schedule", linkLabel: "Lihat jadwal" },
     { label: "Tagihan belum lunas", value: summary.unpaidInvoices, href: "/admin/operations/billing", linkLabel: "Kelola tagihan" },
     { label: "Laporan bulanan tertunda", value: summary.monthlyPendingReports, href: "/admin/operations/reports", linkLabel: "Tinjau laporan bulanan" },
-    { label: "Sesi belum dilaporkan", value: incompleteSessionCount, href: "/admin/schedule", linkLabel: "Tinjau jadwal" },
+    {
+      label: reportRange === "all" ? "Sesi belum dilaporkan · total historis" : `Sesi belum dilaporkan · ${reportRangeLabel}`,
+      value: incompleteSessionCount, href: "/admin/schedule", linkLabel: "Tinjau jadwal",
+    },
   ];
   return <main className="page admin-operations admin-overview-page">
     <header className="admin-operations-header admin-overview-hero">
       <div>
-        
         <h1>Beranda</h1>
         <p className="admin-overview-date">{todayLabel}</p>
         <p className="admin-overview-intro">Semua hal penting untuk mengelola kegiatan belajar, dalam satu tempat.</p>
@@ -59,8 +73,20 @@ export default async function AdminOverviewPage() {
       <div className="admin-overview-section-title">
         <div><p className="mpin-eyebrow">SEKILAS OPERASIONAL</p><h2 id="overview-summary-heading">Ringkasan hari ini</h2></div>
       </div>
+      <nav className="admin-report-range-filter" aria-label="Rentang sesi belum dilaporkan">
+        <span>Rentang pantauan:</span>
+        {ADMIN_SESSION_REPORT_RANGE_OPTIONS.map((option) => (
+          <Link
+            aria-current={option.value === reportRange ? "page" : undefined}
+            href={option.value === "7d" ? "/admin" : `/admin?reportRange=${option.value}`}
+            key={option.value}
+          >
+            {option.label}
+          </Link>
+        ))}
+      </nav>
       <div className="admin-operations-metrics admin-overview-metrics bento-grid-5">
-        {metrics.map((metric) => <article className={`admin-operations-metric ${metric.value > 0 && (metric.label === "Sesi belum dilaporkan" || metric.label === "Tagihan belum lunas") ? "bento-priority" : ""}`} key={metric.label}>
+        {metrics.map((metric) => <article className={`admin-operations-metric ${metric.value > 0 && (metric.label.startsWith("Sesi belum dilaporkan") || metric.label === "Tagihan belum lunas") ? "bento-priority" : ""}`} key={metric.label}>
           <span>{metric.label}</span>
           <strong>{metric.value.toLocaleString("id-ID")}</strong>
           <Link href={metric.href}>{metric.linkLabel} <span aria-hidden="true">→</span></Link>
@@ -101,7 +127,7 @@ export default async function AdminOverviewPage() {
         </div>
         {(() => {
           const attentionItems = [
-            { label: "Sesi belum dilaporkan", value: incompleteSessionCount, href: "/admin/schedule", detail: "Tinjau jadwal dan laporan sesi" },
+            { label: "Sesi belum dilaporkan", value: incompleteSessionCount, href: "/admin/schedule", detail: `Pantauan: ${reportRangeLabel}` },
             { label: "Tagihan belum lunas", value: summary.unpaidInvoices, href: "/admin/operations/billing", detail: "Periksa status pembayaran" },
             { label: "Laporan bulanan tertunda", value: summary.monthlyPendingReports, href: "/admin/operations/reports", detail: "Tinjau laporan operasional" },
           ].filter((item) => item.value > 0);
