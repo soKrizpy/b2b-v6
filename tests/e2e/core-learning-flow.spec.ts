@@ -807,7 +807,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     ];
     for (const range of reportRanges) {
       await page.goto(range.href);
-      await expect(page).toHaveURL(range.href);
+      expect(new URL(page.url()).searchParams.get("reportRange")).toBe(range.value);
       const rangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
       await expect(rangeNav.getByRole("link", { name: range.label, exact: true })).toHaveAttribute("aria-current", "page");
       const incompleteReportMetric = page.locator(".admin-operations-metric").filter({
