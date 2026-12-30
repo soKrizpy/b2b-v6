@@ -158,7 +158,30 @@ $function$;
 
 revoke all on function private.admin_submit_session_report_backup(uuid, integer, uuid, jsonb, text)
   from public, anon, authenticated, service_role;
+grant usage on schema private to service_role;
 grant execute on function private.admin_submit_session_report_backup(uuid, integer, uuid, jsonb, text)
+  to service_role;
+
+-- Public PostgREST entry point remains executable by service_role only.
+create or replace function public.admin_submit_session_report_backup(
+  p_actor_admin_id uuid,
+  p_meeting_id integer,
+  p_student_id uuid,
+  p_evaluation jsonb,
+  p_tutor_note text
+)
+returns jsonb
+language sql
+security invoker
+set search_path = ''
+as $function$
+  select private.admin_submit_session_report_backup(
+    p_actor_admin_id, p_meeting_id, p_student_id, p_evaluation, p_tutor_note
+  );
+$function$;
+revoke all on function public.admin_submit_session_report_backup(uuid, integer, uuid, jsonb, text)
+  from public, anon, authenticated;
+grant execute on function public.admin_submit_session_report_backup(uuid, integer, uuid, jsonb, text)
   to service_role;
 
 commit;
