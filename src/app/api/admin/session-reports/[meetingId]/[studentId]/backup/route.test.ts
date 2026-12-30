@@ -11,7 +11,7 @@ const mocks = vi.hoisted(() => ({
 vi.mock("@/lib/security/request-origin", () => ({ isSameOriginRequest: mocks.sameOrigin }));
 vi.mock("@/lib/auth/require-admin", () => ({
   requireAdmin: mocks.requireAdmin,
-  AuthorizationError: class AuthorizationError extends Error { status: number; constructor(status = 403) { super("Not authorized"); this.status = status; } },
+  AuthorizationError: class AuthorizationError extends Error { status: number; constructor(message: string, status: 401 | 403 = 403) { super(message); this.status = status; } },
 }));
 vi.mock("@/lib/supabase/admin", () => ({ createSupabaseAdminClient: mocks.createSupabaseAdminClient }));
 
