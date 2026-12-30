@@ -62,7 +62,8 @@ export async function getAdminScheduleCalendar(month: string) {
     .map((person) => ({ id: person.id, name: person.full_name?.trim() || "Siswa tanpa nama" }));
 
   const ids = meetingsResult.data.map((meeting) => meeting.id);
-  const reportTable = isOperationalLessonEngineEnabled() ? "session_reports" : "stage3_test_session_reports";
+  const operationalReportsReady = isOperationalLessonEngineEnabled();
+  const reportTable = operationalReportsReady ? "session_reports" : "stage3_test_session_reports";
   const [links, attendance, reports] = ids.length ? await Promise.all([
     admin.from("meeting_students").select("meeting_id,student_id").in("meeting_id", ids),
     admin.from("meeting_students").select("meeting_id,attendance_recorded_at")
@@ -117,7 +118,9 @@ export async function getAdminScheduleCalendar(month: string) {
         const rawStatus = reportStatusByKey.get(String(meeting.id) + ":" + studentId);
         const status = normalizeStudentSessionReportStatus(rawStatus);
         const hasActiveEnrollment = Boolean(topicModuleId && activeEnrollmentKeys.has(studentId + ":" + topicModuleId));
-        const backupBlockReason = status === "submitted" ? null : getAdminReportBackupBlockReason({
+        const backupBlockReason = status === "submitted" ? null : !operationalReportsReady
+          ? "Penyimpanan laporan operasional belum aktif."
+          : getAdminReportBackupBlockReason({
           meetingDate: String(meeting.meeting_date), now, topicReady, hasActiveEnrollment,
         });
         return {
