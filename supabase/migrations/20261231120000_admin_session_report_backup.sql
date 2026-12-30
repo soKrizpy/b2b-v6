@@ -52,7 +52,9 @@ begin
   end if;
 
   if p_evaluation is null or pg_catalog.jsonb_typeof(p_evaluation) <> 'object'
-     or (select count(*) from pg_catalog.jsonb_object_keys(p_evaluation)) <> 5
+     or (case when pg_catalog.jsonb_typeof(p_evaluation) = 'object'
+               then (select count(*) from pg_catalog.jsonb_object_keys(p_evaluation))
+               else 0 end) <> 5
      or coalesce(p_evaluation->>'participation','') !~ '^[1-5]$'
      or coalesce(p_evaluation->>'problem_solving','') !~ '^[1-5]$'
      or coalesce(p_evaluation->>'understanding','') !~ '^[1-5]$'
