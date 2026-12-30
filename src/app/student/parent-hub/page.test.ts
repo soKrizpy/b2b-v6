@@ -157,7 +157,7 @@ describe("Student Parent Hub server boundary", () => {
     });
 
     const html = renderToStaticMarkup(await StudentParentHubPage());
-    expect(html).toContain("Belum dinilai");
+    expect(html).not.toContain("Penilaian Tutor");
     expect(html).toContain("95/100");
     expect(html).not.toContain(">0/100<");
     expect(html).toContain("https://scratch.mit.edu/projects/123456/");
@@ -209,7 +209,7 @@ describe("Student Parent Hub server boundary", () => {
       tutor_note: "Joni melakukan hal yang luar biasa", submitted_at: "2026-12-13T10:16:00Z", status: "submitted",
     }], error: null });
     const html = renderToStaticMarkup(await StudentParentHubPage());
-    expect(html).toContain("Laporan Sesi Tutor");
+    expect(html).toContain("Catatan Tutor Terbaru");
     expect(html).toContain("Mengenal Scratch dan Area Kerja");
     expect(html).toContain("Joni melakukan hal yang luar biasa");
     expect(html).toContain("Pemecahan Masalah");
@@ -257,8 +257,8 @@ describe("Student Parent Hub server boundary", () => {
       expect(mocks.reportsQuery.select).toHaveBeenCalledWith(
         "id,meeting_id,topic_id,session_date,topic,taught_content,evaluation,tutor_note,submitted_at,status"
       );
-      expect(html).toContain("Tanggal pertemuan");
-      expect(html).toContain("Tanggal dikirim");
+      expect(html).toContain("Pertemuan");
+      expect(html).toContain("Dikirim");
       expect(html).toContain("12/12/2026");
       expect(html).not.toContain("Draft yang tidak boleh terlihat");
     } finally {
