@@ -65,7 +65,7 @@ beforeEach(() => {
 describe("Fase 4A role matrix — /admin and /tutor pages", () => {
   const adminRoutes: Array<{ name: string; run: () => Promise<unknown>; redirectTo: string }> = [
     { name: "/admin/layout", run: () => AdminLayout({ children: null }), redirectTo: "/akses-ditolak" },
-    { name: "/admin", run: () => AdminOverviewPage(), redirectTo: "/admin/login" },
+    { name: "/admin", run: () => AdminOverviewPage({ searchParams: Promise.resolve({}) }), redirectTo: "/admin/login" },
     { name: "/admin/students", run: () => AdminStudentsPage({}), redirectTo: "/admin/login" },
     {
       name: "/admin/students/[studentId]/edit",

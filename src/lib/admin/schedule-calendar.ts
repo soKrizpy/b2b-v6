@@ -2,6 +2,10 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import { hasIncompleteStudentReports, normalizeStudentSessionReportStatus } from "@/lib/admin/session-report-status";
+import {
+  getAdminSessionReportWindow,
+  type AdminSessionReportRange,
+} from "@/lib/admin/session-report-range";
 
 export type SchedulePerson = { id: string; name: string };
 export type ScheduleTopic = { id: number; title: string; moduleTitle: string };
@@ -101,19 +105,23 @@ export async function getAdminScheduleCalendar(month: string) {
   return { events, tutors, students, topics };
 }
 
-
-export async function getAdminIncompleteSessionReportCount(now = new Date()): Promise<number> {
+export async function getAdminIncompleteSessionReportCount(
+  now = new Date(),
+  range: AdminSessionReportRange = "7d",
+): Promise<number> {
   const admin = createSupabaseAdminClient();
   const reportTable = isOperationalLessonEngineEnabled() ? "session_reports" : "stage3_test_session_reports";
+  const window = getAdminSessionReportWindow(range, now);
   const meetings: Array<{ id: number }> = [];
   const pageSize = 500;
 
   for (let offset = 0; ; offset += pageSize) {
-    const result = await admin.from("meetings").select("id")
+    let query = admin.from("meetings").select("id")
       .is("deleted_at", null)
-      .lte("meeting_date", now.toISOString())
-      .or("completion_status.is.null,completion_status.not.in.(cancelled,soft_deleted)")
-      .order("meeting_date", { ascending: true })
+      .lte("meeting_date", window.to)
+      .or("completion_status.is.null,completion_status.not.in.(cancelled,soft_deleted)");
+    if (window.from) query = query.gte("meeting_date", window.from);
+    const result = await query.order("meeting_date", { ascending: true })
       .range(offset, offset + pageSize - 1);
     if (result.error || !result.data) throw new Error("Unable to load past sessions for report summary.");
     meetings.push(...result.data);

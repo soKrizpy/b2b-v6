@@ -98,3 +98,23 @@ Tambahkan verifikasi terarah untuk:
 - [ ] Tidak ada koneksi database, mutasi data, akses secrets, atau perubahan aplikasi selama QA.
 
 **Status QA tercatat:** Python Advance (modul 40) telah diverifikasi pada Python 3.11.2 sesuai hasil di atas. Verifikasi penuh Python 3.12.7 / 3.13.5 untuk modul 39 & 40 tetap **OPEN**. Checklist dan skrip tidak mengubah status aktivasi modul, publikasi, assignment, atau akses siswa.
+
+
+## Catatan eksekusi environment — 2026-12-30
+
+**Inventaris interpreter yang benar-benar diperiksa pada environment eksekusi ChatGPT:**
+
+| Perintah | Hasil aktual | Status |
+|---|---|---|
+| `python3 --version` | Python 3.13.5 | Tersedia |
+| `python3.13 --version` | Python 3.13.5 | Tersedia |
+| `python --version` | Python 3.13.5 | Tersedia |
+| `py -3.12 --version` | Launcher `py` tidak tersedia | BLOCKED |
+| `py -3.13 --version` | Launcher `py` tidak tersedia | BLOCKED |
+| `python3.12 --version` | Executable tidak tersedia | BLOCKED |
+
+**Percobaan menjalankan skrip:** `python3 scripts/qa/check_python_curriculum_syntax.py --module both` dijalankan dengan interpreter Python 3.13.5, tetapi environment ini tidak memiliki checkout repository pada working directory (`/home/oai/scripts/qa/check_python_curriculum_syntax.py` tidak ditemukan). Clone GitHub juga tidak dapat dilakukan dari environment tersebut karena resolusi jaringan GitHub tidak tersedia.
+
+**Status hasil skrip untuk sesi ini: BLOCKED — bukan syntax FAIL.** Tidak ada blok yang dipindai, sehingga jumlah blok PASS/FAIL untuk modul 39 dan 40 pada sesi ini **belum dapat dihitung**. Tidak ada daftar file/topik bermasalah karena parser tidak sempat dijalankan. Python 3.12.7 juga **BLOCKED** karena interpreter tersebut tidak tersedia. Jangan menafsirkan riwayat hasil 3.11.2/3.13.5 di atas sebagai hasil eksekusi ulang pada sesi ini.
+
+Tindak lanjut: jalankan skrip dari checkout repository pada environment yang menyediakan Python 3.13.5 dan, bila diperlukan untuk target 3.12.7, siapkan interpreter tersebut; simpan output lengkap sebelum mengubah status checklist. Tidak ada materi kurikulum yang diubah.

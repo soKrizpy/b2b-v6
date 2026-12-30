@@ -24,6 +24,7 @@ vi.mock("next/link", () => ({ default: "a" }));
 
 import AdminOverviewPage from "./page";
 
+const defaultSearchParams = { searchParams: Promise.resolve({}) };
 const today = () => new Intl.DateTimeFormat("sv-SE", {
   timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit",
 }).format(new Date());
@@ -52,15 +53,15 @@ beforeEach(() => {
 describe("Admin default Overview", () => {
   it.each([401, 403])("redirects unauthorized status %i before loading overview data", async (status) => {
     mocks.requireAdmin.mockRejectedValue(new AuthorizationError("Unauthorized", status as 401 | 403));
-    await expect(AdminOverviewPage()).rejects.toThrow("REDIRECT:/admin/login");
+    await expect(AdminOverviewPage(defaultSearchParams)).rejects.toThrow("REDIRECT:/admin/login");
     expect(mocks.getAdminScheduleCalendar).not.toHaveBeenCalled();
     expect(mocks.getAdminIncompleteSessionReportCount).not.toHaveBeenCalled();
     expect(mocks.countAdminStudents).not.toHaveBeenCalled();
     expect(mocks.getAdminOverviewSummary).not.toHaveBeenCalled();
   });
 
-  it("shows separate monthly and per-session report metrics", async () => {
-    const page = await AdminOverviewPage();
+  it("shows separate monthly and per-session report metrics with an explicit default seven-day range", async () => {
+    const page = await AdminOverviewPage(defaultSearchParams);
     const rendered = JSON.stringify(page);
     expect(rendered).toContain("Siswa aktif");
     expect(rendered).toContain("12");
@@ -70,14 +71,23 @@ describe("Admin default Overview", () => {
     expect(rendered).toContain("3");
     expect(rendered).toContain("Laporan bulanan tertunda");
     expect(rendered).toContain("Tinjau laporan bulanan");
-    expect(rendered).toContain("Sesi belum dilaporkan");
-    expect(rendered).toContain("Tinjau jadwal");
-    expect(rendered).toContain("Kelas hari ini");
-    expect(rendered).toContain("Belum ada kelas yang dijadwalkan hari ini.");
+    expect(rendered).toContain("Sesi belum dilaporkan · 7 hari terakhir");
+    expect(rendered).toContain("Rentang sesi belum dilaporkan");
+    expect(rendered).toContain("7 hari terakhir");
+    expect(rendered).toContain("30 hari terakhir");
+    expect(rendered).toContain("Bulan ini");
+    expect(rendered).toContain("Semua riwayat");
     expect(mocks.getAdminScheduleCalendar).toHaveBeenCalledWith(today().slice(0, 7));
-    expect(mocks.getAdminIncompleteSessionReportCount).toHaveBeenCalledOnce();
+    expect(mocks.getAdminIncompleteSessionReportCount).toHaveBeenCalledWith(expect.any(Date), "7d");
     expect(mocks.countAdminStudents).toHaveBeenCalledOnce();
     expect(mocks.getAdminOverviewSummary).toHaveBeenCalledOnce();
+  });
+
+  it("uses the selected all-history range and labels it as historical total", async () => {
+    const page = await AdminOverviewPage({ searchParams: Promise.resolve({ reportRange: "all" }) });
+    const rendered = JSON.stringify(page);
+    expect(rendered).toContain("Sesi belum dilaporkan · total historis");
+    expect(mocks.getAdminIncompleteSessionReportCount).toHaveBeenCalledWith(expect.any(Date), "all");
   });
 
   it("renders today's class data, Tutor, and students without quick navigation", async () => {
@@ -91,7 +101,7 @@ describe("Admin default Overview", () => {
       }],
       tutors: [], students: [], topics: [],
     });
-    const page = await AdminOverviewPage();
+    const page = await AdminOverviewPage(defaultSearchParams);
     const rendered = JSON.stringify(page);
     expect(rendered).toContain("Scratch Class");
     expect(rendered).toContain("Rifki");
@@ -116,13 +126,13 @@ describe("Admin default Overview", () => {
       }],
       tutors: [], students: [], topics: [],
     });
-    const page = await AdminOverviewPage();
+    const page = await AdminOverviewPage(defaultSearchParams);
     expect(JSON.stringify(page)).not.toContain("Besok");
     expect(JSON.stringify(page)).toContain("Belum ada kelas yang dijadwalkan hari ini.");
   });
 
   it("propagates authorization infrastructure failures", async () => {
     mocks.requireAdmin.mockRejectedValue(new Error("profile lookup failed"));
-    await expect(AdminOverviewPage()).rejects.toThrow("profile lookup failed");
+    await expect(AdminOverviewPage(defaultSearchParams)).rejects.toThrow("profile lookup failed");
   });
 });

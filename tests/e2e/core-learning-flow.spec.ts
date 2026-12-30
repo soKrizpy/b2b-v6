@@ -797,6 +797,38 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Kelas hari ini" })).toBeVisible();
+    // Filter KPI "Sesi belum dilaporkan" harus mengubah query, status aktif,
+    // dan label rentang tanpa melakukan mutasi data operasional.
+    const reportRanges = [
+      { value: "7d", label: "7 hari terakhir", href: "/admin?reportRange=7d" },
+      { value: "30d", label: "30 hari terakhir", href: "/admin?reportRange=30d" },
+      { value: "month", label: "Bulan ini", href: "/admin?reportRange=month" },
+      { value: "all", label: "Semua riwayat", href: "/admin?reportRange=all" },
+    ];
+    for (const range of reportRanges) {
+      await page.goto(range.href);
+      expect(new URL(page.url()).searchParams.get("reportRange")).toBe(range.value);
+      const rangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
+      await expect(rangeNav.getByRole("link", { name: range.label, exact: true })).toHaveAttribute("aria-current", "page");
+      const incompleteReportMetric = page.locator(".admin-operations-metric").filter({
+        has: page.locator("span", { hasText: "Sesi belum dilaporkan" }),
+      });
+      await expect(incompleteReportMetric).toHaveCount(1);
+      await expect(incompleteReportMetric.locator("span").first()).toHaveText(
+        range.value === "all"
+          ? "Sesi belum dilaporkan · total historis"
+          : "Sesi belum dilaporkan · " + range.label,
+      );
+      await expect(incompleteReportMetric.locator("strong")).toHaveText(/[0-9]+/);
+    }
+    await page.goto("/admin?reportRange=unknown");
+    const fallbackRangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
+    await expect(fallbackRangeNav.getByRole("link", { name: "7 hari terakhir", exact: true })).toHaveAttribute("aria-current", "page");
+    const fallbackMetric = page.locator(".admin-operations-metric").filter({
+      has: page.locator("span", { hasText: "Sesi belum dilaporkan" }),
+    });
+    await expect(fallbackMetric.locator("span").first()).toHaveText("Sesi belum dilaporkan · 7 hari terakhir");
+    await page.goto("/admin");
     const collapseSidebar = page.getByRole("button", { name: "Ciutkan navigasi" });
     await collapseSidebar.click();
     const adminSidebar = page.locator(".admin-sidebar");
