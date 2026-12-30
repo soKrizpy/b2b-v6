@@ -621,6 +621,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
     await expect(page.getByRole("heading", { level: 2, name: "Jadwal kelas hari ini" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Siswa yang perlu dinilai" })).toBeVisible();
+    await expect(page.locator(".tutor-dashboard-metrics.bento-grid-3 > .tutor-dashboard-metric")).toHaveCount(3);
+    await expect(page.locator(".tutor-dashboard-flow.bento-grid-3 > .tutor-dashboard-agenda.bento-span-2")).toBeVisible();
     await captureResponsiveScreenshots(page, testInfo, "tutor-dashboard");
 
     await page.goto("/tutor/reports");
