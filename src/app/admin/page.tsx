@@ -97,30 +97,27 @@ export default async function AdminOverviewPage() {
       <aside className="admin-overview-shortcuts" aria-labelledby="overview-shortcuts-heading">
         <div>
           <p className="mpin-eyebrow">TINDAKAN CEPAT</p>
-          <h2 id="overview-shortcuts-heading">Perlu Perhatian &amp; Aksi Cepat</h2>
+          <h2 id="overview-shortcuts-heading">Perlu Perhatian</h2>
         </div>
-        <nav aria-label="Tautan perhatian dan aksi cepat">
-          <Link href="/admin/schedule">
-            <span><strong>Sesi belum dilaporkan</strong><small>Tinjau jadwal dan laporan sesi</small></span>
-            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
-          </Link>
-          <Link href="/admin/operations/billing">
-            <span><strong>Tagihan belum lunas</strong><small>Periksa status pembayaran</small></span>
-            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
-          </Link>
-          <Link href="/admin/operations/reports">
-            <span><strong>Laporan bulanan tertunda</strong><small>Tinjau laporan operasional</small></span>
-            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
-          </Link>
-          <Link href="/admin/schedule">
-            <span><strong>+ Buat jadwal kelas</strong><small>Atur sesi belajar berikutnya</small></span>
-            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
-          </Link>
-          <Link href="/admin/users">
-            <span><strong>Kelola pengguna</strong><small>Lihat dan kelola akun</small></span>
-            <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
-          </Link>
-        </nav>
+        {(() => {
+          const attentionItems = [
+            { label: "Sesi belum dilaporkan", value: incompleteSessionCount, href: "/admin/schedule", detail: "Tinjau jadwal dan laporan sesi" },
+            { label: "Tagihan belum lunas", value: summary.unpaidInvoices, href: "/admin/operations/billing", detail: "Periksa status pembayaran" },
+            { label: "Laporan bulanan tertunda", value: summary.monthlyPendingReports, href: "/admin/operations/reports", detail: "Tinjau laporan operasional" },
+          ].filter((item) => item.value > 0);
+          return attentionItems.length === 0 ? (
+            <p className="admin-overview-shortcuts-empty" role="status">Semua beres — tidak ada tindakan tertunda.</p>
+          ) : (
+            <nav aria-label="Tautan perhatian dan aksi cepat">
+              {attentionItems.map((item) => (
+                <Link href={item.href} key={item.label}>
+                  <span><strong>{item.label} · {item.value.toLocaleString("id-ID")}</strong><small>{item.detail}</small></span>
+                  <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </nav>
+          );
+        })()}
       </aside>
     </div>
   </main>;
