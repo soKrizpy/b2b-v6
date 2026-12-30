@@ -23,7 +23,10 @@ export default async function AdminBackupReportPage({ params }: { params: Promis
     .select("id,teacher_id,meeting_date,completion_status")
     .eq("id", meetingId).is("deleted_at", null).maybeSingle();
   if (error || !meeting?.teacher_id) notFound();
-  const detail = await getTutorReportDetail(String(meeting.teacher_id), meetingId, studentId);
+  const [{ data: tutor }, detail] = await Promise.all([
+    admin.from("profiles").select("full_name").eq("id", meeting.teacher_id).maybeSingle(),
+    getTutorReportDetail(String(meeting.teacher_id), meetingId, studentId),
+  ]);
   if (!detail) notFound();
   if ((detail.report as { status?: string } | null)?.status === "submitted") {
     return <main className="page admin-operations"><section className="admin-schedule-form-card">
@@ -43,7 +46,7 @@ export default async function AdminBackupReportPage({ params }: { params: Promis
       studentName={detail.student.name}
       meetingTitle={detail.meeting.title}
       topicTitle={detail.topic.title}
-      originalTutorName={String(meeting.teacher_id)}
+      originalTutorName={String(tutor?.full_name ?? "Tutor sesi")}
       initialEvaluation={(detail.report as { evaluation?: Record<string, unknown> } | null)?.evaluation}
       initialTutorNote={(detail.report as { tutor_note?: string } | null)?.tutor_note}
     />
