@@ -59,8 +59,8 @@ export default async function AdminOverviewPage() {
       <div className="admin-overview-section-title">
         <div><p className="mpin-eyebrow">SEKILAS OPERASIONAL</p><h2 id="overview-summary-heading">Ringkasan hari ini</h2></div>
       </div>
-      <div className="admin-operations-metrics admin-overview-metrics">
-        {metrics.map((metric) => <article className="admin-operations-metric" key={metric.label}>
+      <div className="admin-operations-metrics admin-overview-metrics bento-grid">
+        {metrics.map((metric) => <article className={`admin-operations-metric ${metric.label === "Sesi belum dilaporkan" || metric.label === "Tagihan belum lunas" ? "bento-span-2 bento-row-2" : ""}`} key={metric.label}>
           <span>{metric.label}</span>
           <strong>{metric.value.toLocaleString("id-ID")}</strong>
           <Link href={metric.href}>{metric.linkLabel} <span aria-hidden="true">→</span></Link>
@@ -68,8 +68,8 @@ export default async function AdminOverviewPage() {
       </div>
     </section>
 
-    <div className="admin-overview-workspace">
-      <section className="admin-operations-section admin-overview-agenda" aria-labelledby="today-classes-heading">
+    <div className="admin-overview-workspace bento-grid">
+      <section className="admin-operations-section admin-overview-agenda bento-span-full" aria-labelledby="today-classes-heading">
         <div className="admin-operations-section-heading">
           <div><p className="mpin-eyebrow">AGENDA · {todayLabel}</p><h2 id="today-classes-heading">Kelas hari ini</h2></div>
           <span className="admin-operations-live">{todayClasses.length} kelas</span>
