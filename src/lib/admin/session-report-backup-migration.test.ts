@@ -11,7 +11,7 @@ describe("Admin backup migration safety contract", () => {
     expect(sql).not.toMatch(/alter\s+table\s+private\.(student_mpin|tutor_password)/i);
   });
   it("enforces ten minutes, five ratings, note, submitted lock, and original tutor attribution", () => {
-    expect(sql).toContain("v_now < v_meeting.meeting_date + interval '10 minutes'");
+    expect(sql).toContain("v_now >= v_meeting.meeting_date + interval '10 minutes'");
     expect(sql).toContain("five_valid_ratings_required");
     expect(sql).toContain("tutor_note_required");
     expect(sql).toContain("report_already_submitted");
