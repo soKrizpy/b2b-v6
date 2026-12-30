@@ -171,7 +171,12 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
           <div className="admin-session-report-status" aria-label="Status laporan sesi (read-only)">
             <strong>Status Laporan Sesi · Read-only</strong>
             {item.studentReportStatuses.length ? item.studentReportStatuses.map(student => (
-              <p key={student.studentId}>{student.studentName}: {student.status === "submitted" ? "Terkirim" : student.status === "draft" ? "Draft" : "Belum Dilaporkan"}</p>
+              <div key={student.studentId} className="admin-session-report-student">
+                <p>{student.studentName}: {student.status === "submitted" ? "Laporan terkirim" : student.status === "draft" ? "Draft" : "Belum Dilaporkan"}</p>
+                {student.status === "submitted" ? null : student.backupAvailable ? (
+                  <a className="mpin-button" href={`/admin/session-reports/${item.id}/${student.studentId}`}>Isi Laporan (Backup)</a>
+                ) : <small className="admin-operations-note">{student.backupBlockReason}</small>}
+              </div>
             )) : <p>Belum ada siswa yang ditautkan ke sesi ini.</p>}
           </div>
         ) : null}
