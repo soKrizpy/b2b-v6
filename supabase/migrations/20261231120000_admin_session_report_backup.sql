@@ -76,7 +76,7 @@ begin
   if not found or v_meeting.teacher_id is null then
     raise exception using errcode = 'P0001', message = 'meeting_or_original_tutor_unavailable';
   end if;
-  if v_now < v_meeting.meeting_date + interval '10 minutes' then
+  if not (v_now >= v_meeting.meeting_date + interval '10 minutes') then
     raise exception using errcode = 'P0001', message = 'backup_not_yet_available';
   end if;
   if v_meeting.completion_status in ('cancelled','soft_deleted') then
