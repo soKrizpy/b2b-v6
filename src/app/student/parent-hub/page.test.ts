@@ -244,6 +244,15 @@ describe("Student Parent Hub server boundary", () => {
 
 
   it("scopes attendance, published reports, certificates, and Final Boss attempts to the verified student", async () => {
+    mocks.getStudentEnrolledModules.mockResolvedValue([
+      { id: "29", title: "Scratch Beginner", status: "active", completedCount: 0, totalTopics: 1, progressPercent: 0, topics: [] },
+    ]);
+    mocks.from.mockImplementation((table: string) => {
+      if (table === "stage3_test_session_reports" || table === "session_reports") return mocks.reportsQuery;
+      if (table === "stage4_test_project_submissions" || table === "lesson_engine_project_submissions") return mocks.submissionQuery;
+      if (table === "module_assessments") return query({ data: [{ id: 77, module_id: 29, title: "Final Boss" }], error: null });
+      return mocks.reviewQuery;
+    });
     await expect(StudentParentHubPage()).resolves.toBeTruthy();
     expect(mocks.from).toHaveBeenCalledWith("meeting_students");
     expect(mocks.from).toHaveBeenCalledWith("monthly_evaluations");
