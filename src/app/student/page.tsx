@@ -61,8 +61,8 @@ export default async function StudentHomePage() {
 
   return (
     <main className="student-dashboard">
-      <section className="student-dashboard-hero" aria-labelledby="student-dashboard-title">
-        <div className="student-hero-companion-wrap">
+      <section className="student-dashboard-hero bento-grid-3" aria-labelledby="student-dashboard-title">
+        <div className="student-hero-companion-wrap bento-span-2">
           <StudentHeroCompanionSvg />
           <div className="student-hero-copy-block">
             <p className="student-dashboard-kicker">PETUALANGAN CODING</p>
@@ -74,9 +74,6 @@ export default async function StudentHomePage() {
                 <a className="student-dashboard-secondary" href="/student/lessons">Lihat Misi</a>
               </div>
             ) : null}
-            <div className="student-dashboard-actions">
-              <Link className="student-dashboard-secondary" href="/student/parent-hub">Laporan Belajar</Link>
-            </div>
           </div>
         </div>
         <div className="student-dashboard-progress">
@@ -87,7 +84,8 @@ export default async function StudentHomePage() {
         </div>
       </section>
 
-      <section className="student-upcoming" aria-labelledby="student-upcoming-title">
+      <div className="student-dashboard-content-grid bento-grid-3">
+      <section className="student-upcoming bento-span-2" aria-labelledby="student-upcoming-title">
         <div className="student-upcoming-heading">
           <div>
             <p className="mpin-eyebrow student-section-label">WAKTU BELAJAR</p>
@@ -107,6 +105,13 @@ export default async function StudentHomePage() {
           </div>
         )}
       </section>
+      <aside className="student-dashboard-shortcuts" aria-labelledby="student-dashboard-shortcuts-title">
+        <p className="mpin-eyebrow">RUANG BELAJAR</p>
+        <h2 id="student-dashboard-shortcuts-title">Laporan Belajar</h2>
+        <p>Lihat rangkuman kegiatan dan perkembangan belajarmu.</p>
+        <Link className="student-dashboard-secondary" href="/student/parent-hub">Buka Parent Hub</Link>
+      </aside>
+      </div>
     </main>
   );
 }
