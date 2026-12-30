@@ -355,9 +355,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
           {message}
         </p>
       )}
-      <p style={{ marginTop: 16, fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)" }}>
-        Mengubah laporan yang sudah dikirim akan mengembalikannya menjadi draft sampai tutor mengirim ulang. Riwayat Quiz siswa tidak dihapus.
-      </p>
+
     </main>
   );
 }
