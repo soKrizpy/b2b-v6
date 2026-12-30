@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST } from "./route";
+import { AuthorizationError } from "@/lib/auth/require-admin";
 
 const mocks = vi.hoisted(() => ({
   sameOrigin: vi.fn(),
@@ -43,9 +44,9 @@ describe("Admin backup report endpoint", () => {
   });
 
   it("rejects a non-Admin before calling the RPC", async () => {
-    mocks.requireAdmin.mockRejectedValue(new Error("not admin"));
+    mocks.requireAdmin.mockRejectedValue(new AuthorizationError("Admin required", 403));
     const response = await POST(request(), context);
-    expect(response.status).toBe(503);
+    expect(response.status).toBe(403);
     expect(mocks.rpc).not.toHaveBeenCalled();
   });
 
