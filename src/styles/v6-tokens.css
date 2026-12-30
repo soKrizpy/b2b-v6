@@ -829,3 +829,182 @@ html[data-theme="dark"] .v6-auth-brand-mark--dark { display: block; }
 .tutor-dashboard-pending .tutor-dashboard-class-actions {
   justify-items: start;
 }
+
+
+/* Parent Hub — calm three-layer layout, built only with V6 design tokens. */
+.student-parent-hub .parent-hub-overview-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, auto);
+  align-items: stretch;
+  margin-bottom: var(--v6-space-3);
+}
+.student-parent-hub .parent-hub-overview-grid > .parent-hub-overview {
+  display: grid;
+  align-content: space-between;
+  gap: var(--v6-space-4);
+  min-width: 0;
+  padding: var(--v6-space-6);
+}
+.student-parent-hub .parent-hub-overview-grid > .parent-hub-overview.bento-span-2 {
+  grid-column: span 2;
+}
+.student-parent-hub .parent-hub-overview-copy p {
+  max-width: 54ch;
+}
+.student-parent-hub .parent-hub-attendance-card {
+  display: grid;
+  align-content: center;
+  gap: var(--v6-space-3);
+  min-width: 0;
+  padding: var(--v6-space-5);
+  border: 1px solid var(--v6-color-border);
+  border-radius: var(--v6-radius-xl);
+  background: var(--v6-color-surface);
+}
+.student-parent-hub .parent-hub-attendance-card h2 {
+  margin: 0;
+  color: var(--v6-color-text);
+  font-size: var(--v6-text-lg);
+}
+.student-parent-hub .parent-hub-attendance-card > p {
+  margin: 0;
+  color: var(--v6-color-text-muted);
+  font-size: var(--v6-text-xs);
+  line-height: 1.5;
+}
+.student-parent-hub .parent-hub-attendance-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--v6-space-2);
+}
+.student-parent-hub .parent-hub-attendance-strip > div {
+  display: grid;
+  justify-items: center;
+  gap: var(--v6-space-1);
+  min-width: 0;
+  padding: var(--v6-space-2) var(--v6-space-1);
+  border-radius: var(--v6-radius-md);
+  background: var(--v6-color-surface-muted);
+}
+.student-parent-hub .parent-hub-attendance-strip strong {
+  color: var(--v6-color-text);
+  font-size: var(--v6-text-xl);
+  font-variant-numeric: tabular-nums;
+}
+.student-parent-hub .parent-hub-attendance-strip span {
+  color: var(--v6-color-text-muted);
+  font-size: var(--v6-text-xs);
+  font-weight: 700;
+}
+.student-parent-hub .parent-hub-summary-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: var(--v6-space-3);
+  margin-bottom: var(--v6-space-8);
+}
+.student-parent-hub .parent-hub-recent-reports {
+  margin-top: var(--v6-space-7);
+}
+.student-parent-hub .parent-hub-recent-reports .parent-hub-report {
+  padding: var(--v6-space-5) var(--v6-space-6);
+}
+.student-parent-hub .parent-hub-report-dates {
+  display: grid;
+  justify-items: end;
+  gap: var(--v6-space-1);
+  color: var(--v6-color-text-muted);
+  font-size: var(--v6-text-xs);
+  text-align: right;
+}
+.student-parent-hub .parent-hub-report-dates time {
+  color: var(--v6-color-text);
+  font-weight: 700;
+}
+.student-parent-hub .parent-hub-archive-disclosure,
+.student-parent-hub .parent-hub-section-disclosure {
+  border: 1px solid var(--v6-color-border);
+  border-radius: var(--v6-radius-lg);
+  background: var(--v6-color-surface);
+}
+.student-parent-hub .parent-hub-archive-disclosure {
+  margin-top: var(--v6-space-4);
+  padding: var(--v6-space-2) var(--v6-space-4);
+}
+.student-parent-hub .parent-hub-archive-disclosure > summary,
+.student-parent-hub .parent-hub-section-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--v6-space-3);
+  min-height: 54px;
+  cursor: pointer;
+  color: var(--v6-color-text);
+  font-size: var(--v6-text-sm);
+  font-weight: 750;
+  list-style-position: inside;
+}
+.student-parent-hub .parent-hub-section-disclosure {
+  margin-top: var(--v6-space-3);
+  padding: var(--v6-space-2) var(--v6-space-5);
+}
+.student-parent-hub .parent-hub-section-disclosure > summary > span:first-child {
+  display: grid;
+  gap: var(--v6-space-1);
+}
+.student-parent-hub .parent-hub-section-disclosure > summary strong {
+  font-size: var(--v6-text-base);
+}
+.student-parent-hub .parent-hub-section-disclosure > summary small {
+  color: var(--v6-color-text-muted);
+  font-size: var(--v6-text-xs);
+  font-weight: 500;
+}
+.student-parent-hub .parent-hub-section-disclosure[open] {
+  padding-bottom: var(--v6-space-5);
+}
+.student-parent-hub .parent-hub-section-disclosure > .parent-hub-report-list,
+.student-parent-hub .parent-hub-section-disclosure > .parent-hub-topic-list {
+  margin-top: var(--v6-space-3);
+}
+.student-parent-hub .parent-hub-archive-subsection {
+  display: grid;
+  gap: var(--v6-space-3);
+  margin-top: var(--v6-space-5);
+  padding-top: var(--v6-space-4);
+  border-top: 1px solid var(--v6-color-border);
+}
+.student-parent-hub .parent-hub-archive-subsection > h3 {
+  margin: 0;
+  color: var(--v6-color-text);
+  font-size: var(--v6-text-lg);
+}
+.student-parent-hub .parent-hub-archive-subsection h4 {
+  margin: 0;
+  color: var(--v6-color-text);
+  font-size: var(--v6-text-base);
+}
+.student-parent-hub .parent-hub-archive-subsection .parent-hub-report-heading small {
+  color: var(--v6-color-text-muted);
+  font-size: var(--v6-text-xs);
+}
+.student-parent-hub .parent-hub-topic-quick small,
+.student-parent-hub .parent-hub-detail-grid small {
+  letter-spacing: 0;
+}
+@media (max-width: 760px) {
+  .student-parent-hub .parent-hub-overview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .student-parent-hub .parent-hub-overview-grid > .parent-hub-overview.bento-span-2 {
+    grid-column: auto;
+  }
+  .student-parent-hub .parent-hub-summary-stats {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .student-parent-hub .parent-hub-report-dates {
+    justify-items: start;
+    text-align: left;
+  }
+  .student-parent-hub .parent-hub-section-disclosure {
+    padding-inline: var(--v6-space-3);
+  }
+}
