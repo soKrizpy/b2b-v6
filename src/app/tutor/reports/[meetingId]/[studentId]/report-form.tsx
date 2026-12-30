@@ -240,7 +240,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
                   role="radio"
                   aria-checked={ratings[key] === value}
                   aria-label={`${value} dari 5 bintang`}
-                  disabled={busy}
+                  disabled={busy || status === "submitted"}
                   onClick={() => setRatings((current) => ({ ...current, [key]: value }))}
                   style={{
                     minWidth: 48, minHeight: 48,
@@ -267,6 +267,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
                   type="button"
                   aria-pressed={active}
                   onClick={() => toggleCompetency(item)}
+                  disabled={busy || status === "submitted"}
                   className={active ? "mpin-button" : "mpin-button mpin-button-secondary"}
                 >
                   {active ? <><span aria-hidden="true">✓ </span>{item}</> : item}
@@ -280,10 +281,11 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
               maxLength={80}
               value={customCompetency}
               onChange={(event) => setCustomCompetency(event.target.value)}
+              disabled={busy || status === "submitted"}
               placeholder="Tambah kompetensi lain..."
               style={{ ...controlStyle, width: "auto", flex: "1 1 220px" }}
             />
-            <button type="button" className="mpin-button mpin-button-secondary" onClick={addCustomCompetency} disabled={!customCompetency.trim()}>
+            <button type="button" className="mpin-button mpin-button-secondary" onClick={addCustomCompetency} disabled={busy || status === "submitted" || !customCompetency.trim()}>
               Tambah Chip
             </button>
           </div>
@@ -291,7 +293,7 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
 
         <label style={fieldStyle}>
           <strong>Materi dan aktivitas yang diajarkan (opsional)</strong>
-          <textarea rows={3} maxLength={4000} value={taughtContent} onChange={(event) => setTaughtContent(event.target.value)} style={controlStyle} />
+          <textarea rows={3} maxLength={4000} value={taughtContent} onChange={(event) => setTaughtContent(event.target.value)} disabled={busy || status === "submitted"} style={controlStyle} />
         </label>
 
         <label style={fieldStyle}>
@@ -300,16 +302,21 @@ export default function TutorReportForm({ meeting, student, topic, report: initi
           <textarea
             rows={4} maxLength={2000} required value={tutorNote}
             onChange={(event) => setTutorNote(event.target.value)}
+            disabled={busy || status === "submitted"}
             placeholder="Contoh: Joni menunjukkan rasa ingin tahu yang baik dan berani mencoba beberapa solusi saat menemukan kesulitan..."
             style={controlStyle}
           />
         </label>
 
         <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-          <button type="submit" disabled={busy} className="mpin-button">{busy ? "Menyimpan..." : "Simpan Draf"}</button>
-          <button type="button" disabled={busy || !canSubmit} onClick={submitReport} className="mpin-button mpin-button-secondary">Kirim Laporan</button>
+          <button type="submit" disabled={busy || status === "submitted"} className="mpin-button">{busy ? "Menyimpan..." : "Simpan Draf"}</button>
+          <button type="button" disabled={busy || !canSubmit || status === "submitted"} onClick={submitReport} className="mpin-button mpin-button-secondary">Kirim Laporan</button>
         </div>
-        {!completeRatings && <p style={{ fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)" }}>Lengkapi kelima rating sebelum mengirim laporan.</p>}
+        {status === "submitted" ? (
+          <p role="status" style={{ fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)" }}>Laporan terkirim. Formulir ini hanya dapat dibaca.</p>
+        ) : !canSubmit ? (
+          <p style={{ fontSize: 13, color: "var(--v6-color-text-muted, #5E6B64)" }}>Lengkapi 5 bintang dan Catatan Tutor untuk mengirim.</p>
+        ) : null}
       </form>
 
       {latestProject && status === "submitted" && !latestProject.review && (
