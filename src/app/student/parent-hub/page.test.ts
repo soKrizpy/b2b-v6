@@ -165,6 +165,30 @@ describe("Student Parent Hub server boundary", () => {
     expect(html).not.toContain("data:text/html");
   });
 
+  it("renders the three-layer parent-friendly summary without duplicated topic or tutor feedback blocks", async () => {
+    mocks.getBeginToScratchTopicList.mockResolvedValue({
+      module: { id: 29, title: "Scratch Beginner" },
+      topics: [{
+        id: 101, title: "Topik 1", order_index: 1, status: "Belum dimulai", stageCount: 0,
+        hasSubmission: false, reportStatus: "pending", bestScore: null, attemptCount: 0,
+        attemptHistory: [], tutorEvaluation: null, tutorNote: null,
+      }],
+    });
+    const html = renderToStaticMarkup(await StudentParentHubPage());
+    expect(html).toContain("Progres modul belajar");
+    expect(html).toContain("Kehadiran");
+    expect(html).toContain("Menunggu Tutor");
+    expect(html).toContain("Proyek disetujui");
+    expect(html).toContain("Perlu revisi");
+    expect(html).toContain("Catatan Tutor Terbaru");
+    expect(html).toContain("Perkembangan per Topik &amp; Proyek");
+    expect(html).toContain("Riwayat Kehadiran");
+    expect(html).toContain("Laporan Bulanan, Sertifikat &amp; Ujian Akhir Modul");
+    expect(html).not.toContain("Ringkasan Pencapaian Final Boss");
+    expect(html).not.toContain("Tautan berbagi aman tidak tersedia pada riwayat ini.");
+    expect((html.match(/Topik selesai/g) ?? []).length).toBe(1);
+  });
+
   it("does not issue project-history queries when no released topics exist", async () => {
     mocks.getBeginToScratchTopicList.mockResolvedValue({
       module: { id: 29, title: "Scratch Beginner" }, topics: [],
