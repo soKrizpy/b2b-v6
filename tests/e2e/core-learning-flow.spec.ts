@@ -621,6 +621,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,/);
     await expect(page.getByRole("heading", { level: 2, name: "Jadwal kelas hari ini" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "Siswa yang perlu dinilai" })).toBeVisible();
+    await expect(page.locator(".tutor-dashboard-metrics.bento-grid-3 > .tutor-dashboard-metric")).toHaveCount(3);
+    await expect(page.locator(".tutor-dashboard-flow.bento-grid-3 > .tutor-dashboard-agenda.bento-span-2")).toBeVisible();
     await captureResponsiveScreenshots(page, testInfo, "tutor-dashboard");
 
     await page.goto("/tutor/reports");
@@ -721,8 +723,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     // 7. Parent Hub harus menampilkan laporan dan Catatan Tutor yang baru dikirim untuk Joni.
     await page.goto("/student/parent-hub");
-    await expect(page.getByRole("heading", { name: "Laporan Sesi Tutor" })).toBeVisible();
-    const tutorReportRegion = page.getByRole("region", { name: "Laporan Sesi Tutor" });
+    await expect(page.getByRole("heading", { name: "Catatan Tutor Terbaru" })).toBeVisible();
+    const tutorReportRegion = page.getByRole("region", { name: "Catatan Tutor terbaru" });
     const latestTutorReport = tutorReportRegion.locator(".parent-hub-report").first();
     await expect(latestTutorReport.getByText(e2eTutorNote, { exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Perkembangan Belajar" })).toBeVisible();
@@ -809,7 +811,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(adminSidebar.locator(".workspace-nav-copy").first()).toBeVisible();
     await expect(compactLogout.locator("span")).toBeVisible();
     await expect(page.getByText("NAVIGASI CEPAT")).toHaveCount(0);
-    await expect(page.getByRole("heading", { name: "Aksi cepat" })).toHaveCount(0);
+    await expect(page.getByRole("heading", { name: "Perlu Perhatian" })).toBeVisible();
+    await expect(page.locator(".admin-overview-shortcuts a", { hasText: "Buat jadwal kelas" })).toHaveCount(0);
     await expect(page.getByRole("link", { name: /Buat jadwal kelas/ })).toHaveAttribute("href", "/admin/schedule");
     await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
 

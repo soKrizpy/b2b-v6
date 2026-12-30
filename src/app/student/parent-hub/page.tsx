@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
+import { formatJakartaDate } from "@/lib/date-format";
 import { AuthorizationError, requireStudent } from "@/lib/auth/require-admin";
 import { getBeginToScratchTopicList } from "@/lib/lesson-engine/student";
 import { SCRATCH_BEGINNER_MODULE_ID } from "@/lib/constants/curriculum";
 import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { attachParentHubProjectReviews } from "@/lib/student/parent-hub";
+import { addParentHubModuleContext, attachParentHubProjectReviews, buildParentHubAttendance, buildParentHubFinalBossSummary, filterParentHubStudentRows, filterPublishedParentHubReports, filterSubmittedParentHubReports } from "@/lib/student/parent-hub";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import { logPerf } from "@/lib/perf-log";
 import { StudioEmptyIllustration } from "@/components/ui/studio-illustrations";
@@ -24,19 +25,12 @@ function safeHttpUrl(value: string | null): string | null {
   }
 }
 
-function formatDate(value: string): string {
-  const date = new Date(value);
-  return Number.isNaN(date.getTime()) ? "Tanggal tidak tersedia" : date.toLocaleDateString("id-ID", {
-    day: "numeric", month: "long", year: "numeric",
-  });
-}
-
 export default async function StudentParentHubPage() {
   let user;
   try {
     ({ user } = await requireStudent());
   } catch (error) {
-    if (error instanceof AuthorizationError) redirect("/student/login");
+    if (error instanceof AuthorizationError) redirect("/akses-ditolak");
     throw error;
   }
 
@@ -51,7 +45,7 @@ export default async function StudentParentHubPage() {
     : primaryModule.title;
   const data = {
     module: { ...primaryModule, title: moduleTitle },
-    topics: moduleLists.flatMap((item) => item.topics),
+    topics: addParentHubModuleContext(moduleLists),
   };
   const topicIds = data.topics.map((topic) => Number(topic.id)).filter(Number.isSafeInteger);
   const admin = createSupabaseAdminClient();
@@ -85,9 +79,8 @@ export default async function StudentParentHubPage() {
         ? operationalTopic
         : topicRelation?.title ?? null,
     };
-  }).filter((report) =>
-    report.status === "submitted" && typeof report.submitted_at === "string" && Boolean(report.submitted_at)
-  );
+  });
+  const visibleSubmittedReports = filterSubmittedParentHubReports(submittedReports);
   logPerf({
     event: "b2b_perf", route: "/student/parent-hub", phase: "submitted_session_reports",
     duration_ms: Math.round(performance.now() - reportsStartedAt),
@@ -135,6 +128,60 @@ export default async function StudentParentHubPage() {
     );
   }
 
+
+  // Attendance is counted only after an Admin has explicitly recorded it.
+  // The student_id filter is applied at the query boundary and rechecked in the helper.
+  const attendanceRowsResult = await admin.from("meeting_students")
+    .select("meeting_id,student_id,attendance_status,attendance_recorded_at")
+    .eq("student_id", user.id)
+    .not("attendance_recorded_at", "is", null)
+    .limit(1000);
+  if (attendanceRowsResult.error) throw new Error("Unable to load Parent Hub attendance.");
+  const safeAttendanceRows = filterParentHubStudentRows(attendanceRowsResult.data ?? [], user.id);
+  const attendanceMeetingIds = [...new Set(safeAttendanceRows.map((row) => Number(row.meeting_id)).filter(Number.isSafeInteger))];
+  const attendanceMeetingsResult = attendanceMeetingIds.length
+    ? await admin.from("meetings").select("id,title,meeting_date,completion_status,deleted_at")
+        .in("id", attendanceMeetingIds).lte("meeting_date", new Date().toISOString())
+        .not("completion_status", "in", '("cancelled","soft_deleted")').is("deleted_at", null)
+    : { data: [], error: null };
+  if (attendanceMeetingsResult.error) throw new Error("Unable to load Parent Hub attendance meetings.");
+  const attendance = buildParentHubAttendance(safeAttendanceRows, attendanceMeetingsResult.data ?? []);
+
+  const { data: monthlyReportRows, error: monthlyReportsError } = await admin.from("monthly_evaluations")
+    .select("student_id,period,summary,status,published_at")
+    .eq("student_id", user.id).eq("status", "published")
+    .order("period", { ascending: false }).limit(24);
+  if (monthlyReportsError) throw new Error("Unable to load published monthly reports.");
+  const publishedMonthlyReports = filterPublishedParentHubReports(monthlyReportRows ?? [], user.id);
+
+  const { data: certificateRows, error: certificatesError } = await admin.from("certificates")
+    .select("student_id,module_id,score,tier,certificate_number,issued_at,verification_token")
+    .eq("student_id", user.id)
+    .order("issued_at", { ascending: false }).limit(100);
+  if (certificatesError) throw new Error("Unable to load Parent Hub certificates.");
+  const safeCertificates = filterParentHubStudentRows(certificateRows ?? [], user.id);
+
+  const activeModules = enrolledModules.filter((module) => module.status === "active");
+  const activeModuleIds = activeModules.map((module) => Number(module.id)).filter(Number.isSafeInteger);
+  const assessmentsResult = activeModuleIds.length
+    ? await admin.from("module_assessments").select("id,module_id,title").in("module_id", activeModuleIds).limit(100)
+    : { data: [], error: null };
+  if (assessmentsResult.error) throw new Error("Unable to load active-module Final Boss assessments.");
+  const assessmentIds = (assessmentsResult.data ?? []).map((assessment) => Number(assessment.id)).filter(Number.isSafeInteger);
+  const finalBossAttemptsResult = assessmentIds.length
+    ? await admin.from("module_assessment_attempts")
+        .select("student_id,assessment_id,attempt_number,score,best_score,submitted_at")
+        .eq("student_id", user.id).in("assessment_id", assessmentIds)
+        .order("submitted_at", { ascending: false }).limit(500)
+    : { data: [], error: null };
+  if (finalBossAttemptsResult.error) throw new Error("Unable to load Parent Hub Final Boss attempts.");
+  const finalBossModules = buildParentHubFinalBossSummary(
+    activeModules.map((module) => ({ id: module.id, title: module.title })),
+    assessmentsResult.data ?? [],
+    finalBossAttemptsResult.data ?? [],
+    user.id,
+  );
+
   const completedTopicCount = data.topics.filter((topic) => topic.status === "Evaluasi selesai").length;
   const waitingTutorCount = data.topics.filter((topic) => topic.hasSubmission && topic.reportStatus !== "submitted").length;
   const approvedVersionCount = projectHistory.filter((project) => project.review?.decision === "approved").length;
@@ -151,248 +198,246 @@ export default async function StudentParentHubPage() {
     ? Math.round((completedTopicCount / data.topics.length) * 100)
     : 0;
 
+  const recentReports = visibleSubmittedReports.slice(0, 3);
+  const olderReports = visibleSubmittedReports.slice(3);
+
+  const renderReport = (report: (typeof visibleSubmittedReports)[number]) => {
+    const evaluation = report.evaluation && typeof report.evaluation === "object"
+      ? report.evaluation as Record<string, unknown> : {};
+    const reportTopic = typeof report.topic === "string" && report.topic.trim()
+      ? report.topic : "Materi #" + report.topic_id;
+    return (
+      <article className="parent-hub-report" key={String(report.id)}>
+        <div className="parent-hub-report-heading">
+          <div><h3>{reportTopic}</h3></div>
+          <div className="parent-hub-report-dates">
+            {typeof report.session_date === "string" && report.session_date && (
+              <span>Pertemuan <time dateTime={report.session_date}>{formatJakartaDate(report.session_date)}</time></span>
+            )}
+            <span>Dikirim <time dateTime={String(report.submitted_at)}>{formatJakartaDate(String(report.submitted_at))}</time></span>
+          </div>
+        </div>
+        {typeof report.taught_content === "string" && report.taught_content.trim() && (
+          <p className="parent-hub-report-content">{report.taught_content}</p>
+        )}
+        <div className="parent-hub-tutor-note">
+          <strong>Catatan Tutor</strong>
+          <p>{typeof report.tutor_note === "string" && report.tutor_note.trim()
+            ? report.tutor_note : "Tidak ada catatan tertulis."}</p>
+        </div>
+        <details className="parent-hub-disclosure">
+          <summary>Lihat penilaian kompetensi</summary>
+          <div className="parent-hub-rating-list">
+            {([
+              ["participation", "Keaktifan"],
+              ["problem_solving", "Pemecahan Masalah"],
+              ["understanding", "Pemahaman Materi"],
+              ["creativity", "Kreativitas"],
+              ["independence", "Kemandirian"],
+            ] as const).map(([key, label]) => {
+              const rawScore = evaluation[key];
+              const score = typeof rawScore === "number" && Number.isFinite(rawScore) && rawScore >= 1 && rawScore <= 5
+                ? Math.round(rawScore) : null;
+              return (
+                <div className="parent-hub-rating-row" key={key}>
+                  <span>{label}</span>
+                  {score === null ? <span className="parent-hub-muted">Belum dinilai</span> : (
+                    <span className="parent-hub-stars" aria-label={score + " dari 5 bintang"}>
+                      {"★".repeat(score)}{"☆".repeat(5 - score)} <small>({score}/5)</small>
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </details>
+      </article>
+    );
+  };
+
   return (
     <main className="page student-parent-hub">
       <header className="parent-hub-header">
         <div>
-          <p className="mpin-eyebrow">BITS2BYTES · LAPORAN BELAJAR</p>
           <h1>Perkembangan Belajar</h1>
           <p>Ringkasan perjalanan belajar, masukan Tutor, dan karya yang sudah dibuat.</p>
         </div>
       </header>
 
-      <section className="parent-hub-overview" aria-label="Ringkasan belajar">
-        <div className="parent-hub-overview-copy">
-          <span className="parent-hub-overline">MODUL PEMBELAJARAN</span>
-          <h2>{data.module.title}</h2>
-          <p>{data.topics.length} topik dalam perjalanan belajar ini.</p>
-        </div>
-        <div className="parent-hub-completion">
-          <div className="parent-hub-completion-label">
-            <span>Topik selesai</span>
-            <strong>{completedTopicCount} <small>/ {data.topics.length}</small></strong>
+      <section className="bento-grid-3 parent-hub-overview-grid" aria-label="Ringkasan belajar">
+        <article className="parent-hub-overview bento-span-2">
+          <div className="parent-hub-overview-copy">
+            <span className="parent-hub-overline">Progres modul belajar</span>
+            <h2>{data.module.title}</h2>
+            <p>{completionPercent === 100
+              ? "Semua topik pada modul ini sudah selesai. Hebat!"
+              : completedTopicCount > 0
+                ? "Perjalanan belajar terus berjalan. Setiap topik membawa kemampuan baru."
+                : "Perjalanan belajar dimulai dari satu topik kecil. Ayo bertumbuh bersama."}</p>
           </div>
-          <div
-            className="parent-hub-progress-track"
-            role="progressbar"
-            aria-label="Progres penyelesaian topik"
-            aria-valuemin={0}
-            aria-valuemax={data.topics.length}
-            aria-valuenow={completedTopicCount}
-          >
-            <span style={{ width: completionPercent + "%" }} />
+          <div className="parent-hub-completion">
+            <div className="parent-hub-completion-label">
+              <span>Topik selesai</span>
+              <strong>{completedTopicCount}<small>/{data.topics.length}</small></strong>
+            </div>
+            <div className="parent-hub-progress-track" role="progressbar" aria-label="Progres penyelesaian topik"
+              aria-valuemin={0} aria-valuemax={data.topics.length} aria-valuenow={completedTopicCount}>
+              <span style={{ width: completionPercent + "%" }} />
+            </div>
           </div>
-          <small>{completionPercent}% dari seluruh topik telah selesai dievaluasi</small>
-        </div>
+        </article>
+        <article className="parent-hub-attendance-card">
+          <h2>Kehadiran</h2>
+          <div className="parent-hub-attendance-strip">
+            <div><strong>{attendance.totals.hadir}</strong><span>Hadir</span></div>
+            <div><strong>{attendance.totals.telat}</strong><span>Telat</span></div>
+            <div><strong>{attendance.totals.absen}</strong><span>Absen</span></div>
+          </div>
+          <p>Catatan pertemuan yang sudah dicatat.</p>
+        </article>
       </section>
 
-      <section className="parent-hub-stats" aria-label="Ringkasan perkembangan">
+      <section className="parent-hub-stats parent-hub-summary-stats" aria-label="Ringkasan perkembangan">
         {[
-          { label: "Topik selesai", value: String(completedTopicCount), note: "Evaluasi tuntas" },
           { label: "Menunggu Tutor", value: String(waitingTutorCount), note: "Laporan sesi" },
           { label: "Proyek disetujui", value: String(approvedVersionCount), note: "Versi proyek" },
           { label: "Perlu revisi", value: String(revisionVersionCount), note: "Masukan Tutor" },
         ].map((item) => (
           <article className="parent-hub-stat" key={item.label}>
-            <span>{item.label}</span>
-            <strong>{item.value}</strong>
-            <small>{item.note}</small>
+            <span>{item.label}</span><strong>{item.value}</strong><small>{item.note}</small>
           </article>
         ))}
       </section>
 
-      <section className="parent-hub-section" aria-label="Laporan Sesi Tutor">
+      <section className="parent-hub-section parent-hub-recent-reports" aria-label="Catatan Tutor terbaru">
         <div className="parent-hub-section-heading">
-          <div>
-            <p className="mpin-eyebrow">CATATAN PERKEMBANGAN</p>
-            <h2>Laporan Sesi Tutor</h2>
-            <p>Masukan Tutor setelah sesi belajar berlangsung.</p>
-          </div>
-          <span className="parent-hub-count">{submittedReports.length} laporan</span>
+          <div><h2>Catatan Tutor Terbaru</h2><p>Masukan setelah sesi belajar berlangsung.</p></div>
+          <span className="parent-hub-count">{visibleSubmittedReports.length} laporan</span>
         </div>
-        {submittedReports.length === 0 ? (
-          <div className="studio-empty-state">
-            <StudioEmptyIllustration variant="reports" />
-            <p>Belum ada laporan sesi yang dikirim Tutor.</p>
-          </div>
+        {recentReports.length ? (
+          <div className="parent-hub-report-list">{recentReports.map(renderReport)}</div>
         ) : (
-          <div className="parent-hub-report-list">
-            {submittedReports.map((report) => {
-              const evaluation = report.evaluation && typeof report.evaluation === "object"
-                ? report.evaluation as Record<string, unknown> : {};
-              const reportTopic = typeof report.topic === "string" && report.topic.trim()
-                ? report.topic : "Materi #" + report.topic_id;
-              return (
-                <article className="parent-hub-report" key={String(report.id)}>
-                  <div className="parent-hub-report-heading">
-                    <div>
-                      <span className="parent-hub-overline">SESI TUTOR · TERKIRIM</span>
-                      <h3>{reportTopic}</h3>
-                    </div>
-                    <time>{formatDate(String(report.submitted_at))}</time>
-                  </div>
-                  {typeof report.taught_content === "string" && report.taught_content.trim() && (
-                    <p className="parent-hub-report-content">{report.taught_content}</p>
-                  )}
-                  <div className="parent-hub-tutor-note">
-                    <strong>Catatan Tutor</strong>
-                    <p>{typeof report.tutor_note === "string" && report.tutor_note.trim()
-                      ? report.tutor_note : "Tidak ada catatan tertulis."}</p>
-                  </div>
-                  <details className="parent-hub-disclosure">
-                    <summary>Lihat penilaian kompetensi</summary>
-                    <div className="parent-hub-rating-list">
-                      {([
-                        ["participation", "Keaktifan"],
-                        ["problem_solving", "Pemecahan Masalah"],
-                        ["understanding", "Pemahaman Materi"],
-                        ["creativity", "Kreativitas"],
-                        ["independence", "Kemandirian"],
-                      ] as const).map(([key, label]) => {
-                        const rawScore = evaluation[key];
-                        const score = typeof rawScore === "number" && Number.isFinite(rawScore) && rawScore >= 1 && rawScore <= 5
-                          ? Math.round(rawScore) : null;
-                        return (
-                          <div className="parent-hub-rating-row" key={key}>
-                            <span>{label}</span>
-                            {score === null ? <span className="parent-hub-muted">Belum dinilai</span> : (
-                              <span className="parent-hub-stars" aria-label={score + " dari 5 bintang"}>
-                                {"★".repeat(score)}{"☆".repeat(5 - score)} <small>({score}/5)</small>
-                              </span>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </details>
-                </article>
-              );
-            })}
-          </div>
+          <div className="studio-empty-state"><StudioEmptyIllustration variant="reports" /><p>Belum ada laporan sesi yang dikirim Tutor.</p></div>
+        )}
+        {olderReports.length > 0 && (
+          <details className="parent-hub-archive-disclosure">
+            <summary>Lihat riwayat laporan sebelumnya ({olderReports.length})</summary>
+            <div className="parent-hub-report-list">{olderReports.map(renderReport)}</div>
+          </details>
         )}
       </section>
 
-      <section className="parent-hub-section parent-hub-topics" aria-label="Perkembangan per topik">
-        <div className="parent-hub-section-heading">
-          <div>
-            <p className="mpin-eyebrow">JEJAK PEMBELAJARAN</p>
-            <h2>Perkembangan per Topik</h2>
-            <p>Pilih topik untuk melihat progres, hasil kuis, dan riwayat proyek.</p>
-          </div>
-          <span className="parent-hub-count">{data.topics.length} topik</span>
-        </div>
-        {data.topics.length === 0 ? (
-          <div className="studio-empty-state">
-            <StudioEmptyIllustration variant="modules" />
-            <p>Belum ada topik yang tersedia untuk siswa ini.</p>
-          </div>
-        ) : (
-          <div className="parent-hub-topic-list">
-            {data.topics.map((topic) => {
-              const topicProjects = projectsByTopic.get(Number(topic.id)) ?? [];
-              const evaluation = topic.tutorEvaluation as Record<string, unknown> | null;
-              return (
-                <article className="parent-hub-topic" key={topic.id}>
-                  <div className="parent-hub-topic-main">
-                    <span className="parent-hub-topic-number">TOPIK {topic.order_index + 1}</span>
-                    <div className="parent-hub-topic-title">
-                      <h3>{topic.title}</h3>
-                      <span>{topic.status}</span>
-                    </div>
-                    <div className="parent-hub-topic-quick">
-                      <div><small>TAHAP</small><strong>{topic.stageCount}/6</strong></div>
-                      <div><small>NILAI TERBAIK</small><strong>{topic.bestScore === null ? "—" : topic.bestScore + "/100"}</strong></div>
-                      <div><small>PROYEK</small><strong>{topic.hasSubmission ? "Terkumpul" : "Belum ada"}</strong></div>
-                    </div>
-                  </div>
-                  <details className="parent-hub-disclosure parent-hub-topic-details">
-                    <summary>Lihat detail topik</summary>
-                    <div className="parent-hub-topic-detail-body">
-                      <div className="parent-hub-detail-grid">
-                        <div><small>PROGRES BELAJAR</small><p>{topic.stageCount} dari 6 tahap · {topic.status}</p></div>
-                        <div><small>LAPORAN TUTOR</small><p>{topic.reportStatus === "submitted" ? "Sudah dikirim" : topic.hasSubmission ? "Menunggu laporan Tutor" : "Belum ada laporan"}</p></div>
-                        <div><small>KESEMPATAN KUIS</small><p>{topic.attemptCount} dari 2 kesempatan digunakan</p></div>
+      <section className="parent-hub-section parent-hub-archive-section" aria-label="Arsip dan detail">
+        <details className="parent-hub-section-disclosure">
+          <summary><span><strong>Perkembangan per Topik &amp; Proyek</strong><small>Hasil kuis, riwayat proyek, dan materi belajar</small></span><span className="parent-hub-count">{data.topics.length} topik</span></summary>
+          {data.topics.length === 0 ? (
+            <div className="studio-empty-state"><StudioEmptyIllustration variant="modules" /><p>Belum ada topik yang tersedia untuk siswa ini.</p></div>
+          ) : (
+            <div className="parent-hub-topic-list">
+              {data.topics.map((topic) => {
+                const topicProjects = projectsByTopic.get(Number(topic.id)) ?? [];
+                return (
+                  <article className="parent-hub-topic" key={topic.id}>
+                    <div className="parent-hub-topic-main">
+                      <span className="parent-hub-topic-number">Topik {topic.order_index + 1}</span>
+                      <div className="parent-hub-topic-title"><h3>{topic.title}</h3><span>{topic.moduleTitle}</span></div>
+                      <div className="parent-hub-topic-quick">
+                        <div><small>PROGRES</small><strong>{topic.stageCount}/6 tahap</strong></div>
+                        <div><small>NILAI TERBAIK</small><strong>{topic.bestScore === null ? "—" : topic.bestScore + "/100"}</strong></div>
+                        <div><small>PROYEK</small><strong>{topic.hasSubmission ? "Terkumpul" : "Belum ada"}</strong></div>
                       </div>
-
-                      {topic.reportStatus === "submitted" && (topic.tutorNote || evaluation) && (
-                        <section className="parent-hub-topic-feedback">
-                          <h4>Penilaian Tutor</h4>
-                          {([
-                            ["participation", "Keaktifan"],
-                            ["problem_solving", "Pemecahan Masalah"],
-                            ["understanding", "Pemahaman Materi"],
-                            ["creativity", "Kreativitas"],
-                            ["independence", "Kemandirian"],
-                          ] as const).map(([key, label]) => {
-                            const rawScore = evaluation?.[key];
-                            const score = typeof rawScore === "number" && Number.isFinite(rawScore) && rawScore >= 1 && rawScore <= 5
-                              ? Math.round(rawScore) : null;
-                            return (
-                              <div className="parent-hub-rating-row" key={key}>
-                                <span>{label}</span>
-                                {score === null ? <span className="parent-hub-muted">Belum dinilai</span> : (
-                                  <span className="parent-hub-stars" aria-label={score + " dari 5 bintang"}>
-                                    {"★".repeat(score)}{"☆".repeat(5 - score)} <small>({score}/5)</small>
-                                  </span>
-                                )}
-                              </div>
-                            );
-                          })}
-                          <div className="parent-hub-topic-note">
-                            <strong>Catatan Tutor</strong>
-                            <p>{topic.tutorNote || "Belum ada catatan tertulis dari Tutor."}</p>
-                          </div>
-                        </section>
-                      )}
-
-                      {topic.attemptHistory.length > 0 && (
-                        <div className="parent-hub-topic-history">
-                          <h4>Riwayat Kuis</h4>
-                          <ul>
-                            {topic.attemptHistory.map((attempt) => (
-                              <li key={attempt.attemptNumber}>Percobaan {attempt.attemptNumber}: {attempt.score}/100</li>
-                            ))}
-                          </ul>
-                          {topic.attemptCount === 1 && <small>Nilai di atas adalah nilai terbaik sementara.</small>}
+                    </div>
+                    <details className="parent-hub-disclosure parent-hub-topic-details">
+                      <summary>Lihat detail topik</summary>
+                      <div className="parent-hub-topic-detail-body">
+                        <div className="parent-hub-detail-grid">
+                          <div><small>STATUS BELAJAR</small><p>{topic.status}</p></div>
+                          <div><small>LAPORAN TUTOR</small><p>{topic.reportStatus === "submitted" ? "Sudah dikirim" : topic.hasSubmission ? "Menunggu laporan Tutor" : "Belum ada laporan"}</p></div>
+                          <div><small>KESEMPATAN KUIS</small><p>{topic.attemptCount} dari 2 kesempatan digunakan</p></div>
                         </div>
-                      )}
-
-                      <div className="parent-hub-topic-history">
-                        <h4>Riwayat Proyek</h4>
-                        {topicProjects.length === 0 ? (
-                          <p>Belum ada riwayat proyek yang tercatat.</p>
-                        ) : (
-                          <div className="parent-hub-project-list">
-                            {topicProjects.map((project) => (
-                              <article className="parent-hub-project" key={project.id}>
-                                <div className="parent-hub-project-heading">
-                                  <strong>Versi {project.version}</strong>
-                                  <time>{formatDate(project.submitted_at)}</time>
-                                </div>
-                                {project.submission_note && <p>{project.submission_note}</p>}
-                                {safeHttpUrl(project.submission_url) && (
-                                  <a href={safeHttpUrl(project.submission_url)!} target="_blank" rel="noreferrer">Buka hasil proyek</a>
-                                )}
-                                {project.review ? (
-                                  <div className="parent-hub-project-review">
-                                    <strong>{project.review.decision === "approved" ? "Disetujui Tutor" : "Perlu revisi"}</strong>
-                                    <p>{project.review.feedback}</p>
-                                    <small>Ditinjau {formatDate(project.review.reviewed_at)}</small>
-                                  </div>
-                                ) : <p className="parent-hub-muted">Menunggu penilaian Tutor.</p>}
-                              </article>
-                            ))}
+                        {topic.attemptHistory.length > 0 && (
+                          <div className="parent-hub-topic-history">
+                            <h4>Riwayat Kuis</h4>
+                            <ul>{topic.attemptHistory.map((attempt) => <li key={attempt.attemptNumber}>Percobaan {attempt.attemptNumber}: {attempt.score}/100</li>)}</ul>
+                            {topic.attemptCount === 1 && <small>Nilai di atas adalah nilai terbaik sementara.</small>}
                           </div>
                         )}
+                        <div className="parent-hub-topic-history">
+                          <h4>Riwayat Proyek</h4>
+                          {topicProjects.length === 0 ? <p>Belum ada riwayat proyek yang tercatat.</p> : (
+                            <div className="parent-hub-project-list">
+                              {topicProjects.map((project) => (
+                                <article className="parent-hub-project" key={project.id}>
+                                  <div className="parent-hub-project-heading"><strong>Versi {project.version}</strong><time>{formatJakartaDate(project.submitted_at)}</time></div>
+                                  {project.submission_note && <p>{project.submission_note}</p>}
+                                  {safeHttpUrl(project.submission_url) && <a href={safeHttpUrl(project.submission_url)!} target="_blank" rel="noreferrer">Buka hasil proyek</a>}
+                                  {project.review ? (
+                                    <div className="parent-hub-project-review">
+                                      <strong>{project.review.decision === "approved" ? "Disetujui Tutor" : "Perlu revisi"}</strong>
+                                      <p>{project.review.feedback}</p><small>Ditinjau {formatJakartaDate(project.review.reviewed_at)}</small>
+                                    </div>
+                                  ) : <p className="parent-hub-muted">Menunggu penilaian Tutor.</p>}
+                                </article>
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                        <Link className="parent-hub-reopen-link" href={"/student/lessons/" + topic.id}>Buka kembali materi</Link>
                       </div>
-                      <Link className="parent-hub-reopen-link" href={"/student/lessons/" + topic.id}>Buka kembali materi</Link>
-                    </div>
-                  </details>
-                </article>
-              );
-            })}
+                    </details>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </details>
+
+        <details className="parent-hub-section-disclosure">
+          <summary><span><strong>Riwayat Kehadiran</strong><small>Pertemuan terbaru beserta status kehadiran</small></span></summary>
+          {attendance.recent.length ? (
+            <div className="parent-hub-report-list">{attendance.recent.map((item) => (
+              <article className="parent-hub-report" key={item.meetingId}>
+                <div className="parent-hub-report-heading"><h3>{item.title}</h3><span>{item.status === "hadir" ? "Hadir" : item.status === "telat" ? "Telat" : "Absen"}</span></div>
+                <time>{formatJakartaDate(item.meetingDate)}</time>
+              </article>
+            ))}</div>
+          ) : <div className="studio-empty-state"><p>Belum ada riwayat kehadiran yang tercatat.</p></div>}
+        </details>
+
+        <details className="parent-hub-section-disclosure">
+          <summary><span><strong>Laporan Bulanan, Sertifikat &amp; Ujian Akhir Modul</strong><small>Arsip laporan, pencapaian, dan tantangan akhir modul</small></span></summary>
+          <div className="parent-hub-archive-subsection">
+            <h3>Laporan Belajar Bulanan</h3>
+            {publishedMonthlyReports.length ? <div className="parent-hub-report-list">
+              {publishedMonthlyReports.map((report) => <article className="parent-hub-report" key={report.period}>
+                <div className="parent-hub-report-heading"><h4>Periode {report.period}</h4><time>{report.published_at ? formatJakartaDate(report.published_at) : "Tanggal tidak tersedia"}</time></div>
+                <p>{report.summary?.trim() || "Tidak ada ringkasan tertulis."}</p>
+              </article>)}
+            </div> : <p className="parent-hub-muted">Belum ada laporan bulanan yang dipublikasikan.</p>}
           </div>
-        )}
+          <div className="parent-hub-archive-subsection">
+            <h3>Sertifikat</h3>
+            {safeCertificates.length ? <div className="parent-hub-report-list">
+              {safeCertificates.map((certificate) => <article className="parent-hub-report" key={certificate.certificate_number}>
+                <div className="parent-hub-report-heading"><div><h4>{certificate.tier} · {certificate.score}/100</h4><small>Nomor sertifikat: {certificate.certificate_number}</small></div><time>{formatJakartaDate(certificate.issued_at)}</time></div>
+                {typeof certificate.verification_token === "string" && certificate.verification_token.trim()
+                  ? <Link href={"/verify/certificate/" + encodeURIComponent(certificate.verification_token)}>Verifikasi sertifikat</Link>
+                  : <p className="parent-hub-muted">Tautan verifikasi tidak tersedia.</p>}
+              </article>)}
+            </div> : <p className="parent-hub-muted">Belum ada sertifikat yang diterbitkan.</p>}
+          </div>
+          <div className="parent-hub-archive-subsection">
+            <h3>Ujian Akhir Modul</h3>
+            <p className="parent-hub-muted">Tantangan akhir modul / Final Boss.</p>
+            {finalBossModules.length ? <div className="parent-hub-report-list">
+              {finalBossModules.map((module) => <article className="parent-hub-report" key={module.id}>
+                <div className="parent-hub-report-heading"><h4>{module.title}</h4><span>{module.status}</span></div>
+                <div className="parent-hub-detail-grid"><div><small>JUMLAH PERCOBAAN</small><p>{module.attempts}</p></div><div><small>NILAI TERBAIK</small><p>{module.bestScore === null ? "Belum ada nilai" : module.bestScore + "/100"}</p></div></div>
+                {module.latestSubmittedAt && <small>Percobaan terakhir: {formatJakartaDate(module.latestSubmittedAt)}</small>}
+              </article>)}
+            </div> : <p className="parent-hub-muted">Belum ada modul aktif untuk ujian akhir modul.</p>}
+          </div>
+        </details>
       </section>
     </main>
   );

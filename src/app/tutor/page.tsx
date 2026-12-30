@@ -167,7 +167,7 @@ export default async function TutorHomePage() {
         </div>
       </header>
 
-      <section className="tutor-dashboard-metrics" aria-label="Ringkasan aktivitas hari ini">
+      <section className="tutor-dashboard-metrics bento-grid-3" aria-label="Ringkasan aktivitas hari ini">
         <Link href="/tutor/reports" prefetch className="tutor-dashboard-metric">
           <span>Siswa bimbingan</span>
           <strong>{(assignmentCount.count ?? 0).toLocaleString("id-ID")}</strong>
@@ -185,7 +185,7 @@ export default async function TutorHomePage() {
         </a>
       </section>
 
-      <div className="tutor-dashboard-flow"><section className="tutor-dashboard-section tutor-dashboard-agenda" id="jadwal-tutor">
+      <div className="tutor-dashboard-flow bento-grid-3"><section className="tutor-dashboard-section tutor-dashboard-agenda bento-span-2" id="jadwal-tutor">
         <div className="tutor-dashboard-section-heading">
           <div><p className="mpin-eyebrow">AGENDA · {todayLabel}</p><h2>Jadwal kelas hari ini</h2></div>
           <span>{(meetingResult.count ?? classes.length).toLocaleString("id-ID")} kelas</span>

@@ -59,8 +59,8 @@ export default async function AdminOverviewPage() {
       <div className="admin-overview-section-title">
         <div><p className="mpin-eyebrow">SEKILAS OPERASIONAL</p><h2 id="overview-summary-heading">Ringkasan hari ini</h2></div>
       </div>
-      <div className="admin-operations-metrics admin-overview-metrics">
-        {metrics.map((metric) => <article className="admin-operations-metric" key={metric.label}>
+      <div className="admin-operations-metrics admin-overview-metrics bento-grid-5">
+        {metrics.map((metric) => <article className={`admin-operations-metric ${metric.value > 0 && (metric.label === "Sesi belum dilaporkan" || metric.label === "Tagihan belum lunas") ? "bento-priority" : ""}`} key={metric.label}>
           <span>{metric.label}</span>
           <strong>{metric.value.toLocaleString("id-ID")}</strong>
           <Link href={metric.href}>{metric.linkLabel} <span aria-hidden="true">→</span></Link>
@@ -68,8 +68,8 @@ export default async function AdminOverviewPage() {
       </div>
     </section>
 
-    <div className="admin-overview-workspace">
-      <section className="admin-operations-section admin-overview-agenda" aria-labelledby="today-classes-heading">
+    <div className="admin-overview-workspace bento-grid-3">
+      <section className="admin-operations-section admin-overview-agenda bento-span-2" aria-labelledby="today-classes-heading">
         <div className="admin-operations-section-heading">
           <div><p className="mpin-eyebrow">AGENDA · {todayLabel}</p><h2 id="today-classes-heading">Kelas hari ini</h2></div>
           <span className="admin-operations-live">{todayClasses.length} kelas</span>
@@ -94,7 +94,31 @@ export default async function AdminOverviewPage() {
         )}
       </section>
 
-
+      <aside className="admin-overview-shortcuts" aria-labelledby="overview-shortcuts-heading">
+        <div>
+          <p className="mpin-eyebrow">TINDAKAN CEPAT</p>
+          <h2 id="overview-shortcuts-heading">Perlu Perhatian</h2>
+        </div>
+        {(() => {
+          const attentionItems = [
+            { label: "Sesi belum dilaporkan", value: incompleteSessionCount, href: "/admin/schedule", detail: "Tinjau jadwal dan laporan sesi" },
+            { label: "Tagihan belum lunas", value: summary.unpaidInvoices, href: "/admin/operations/billing", detail: "Periksa status pembayaran" },
+            { label: "Laporan bulanan tertunda", value: summary.monthlyPendingReports, href: "/admin/operations/reports", detail: "Tinjau laporan operasional" },
+          ].filter((item) => item.value > 0);
+          return attentionItems.length === 0 ? (
+            <p className="admin-overview-shortcuts-empty" role="status">Semua beres — tidak ada tindakan tertunda.</p>
+          ) : (
+            <nav aria-label="Tautan perhatian dan aksi cepat">
+              {attentionItems.map((item) => (
+                <Link href={item.href} key={item.label}>
+                  <span><strong>{item.label} · {item.value.toLocaleString("id-ID")}</strong><small>{item.detail}</small></span>
+                  <span className="admin-overview-shortcut-arrow" aria-hidden="true">→</span>
+                </Link>
+              ))}
+            </nav>
+          );
+        })()}
+      </aside>
     </div>
   </main>;
 }
