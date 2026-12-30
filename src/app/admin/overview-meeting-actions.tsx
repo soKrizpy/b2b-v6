@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
-type Props = { meetingId: number; version: number; meetingDate: string; status: string | null; hasAttendance: boolean; linkUrl: string | null; topicId: number | null; studentReportStatuses: Array<{ studentId: string; studentName: string; status: "missing" | "draft" | "submitted" }>; reportStatusVisible: boolean };
+type Props = { meetingId: number; version: number; meetingDate: string; status: string | null; hasAttendance: boolean; linkUrl: string | null; topicId: number | null; studentReportStatuses: Array<{ studentId: string; studentName: string; status: "missing" | "draft" | "submitted"; backupAvailable: boolean; backupBlockReason: string | null }>; reportStatusVisible: boolean };
 
 export default function OverviewMeetingActions({ meetingId, version, meetingDate, status, hasAttendance, linkUrl, topicId, studentReportStatuses, reportStatusVisible }: Props) {
   const router = useRouter();
@@ -57,7 +57,12 @@ export default function OverviewMeetingActions({ meetingId, version, meetingDate
       <section className="admin-session-report-status" aria-label="Status laporan sesi (read-only)">
         <strong>Status Laporan Sesi · Read-only</strong>
         {studentReportStatuses.length ? studentReportStatuses.map((student) => (
-          <p key={student.studentId}>{student.studentName}: {student.status === "submitted" ? "Terkirim" : student.status === "draft" ? "Draft" : "Belum Dilaporkan"}</p>
+          <div key={student.studentId} className="admin-session-report-student">
+            <p>{student.studentName}: {student.status === "submitted" ? "Laporan terkirim" : student.status === "draft" ? "Draft" : "Belum Dilaporkan"}</p>
+            {student.status === "submitted" ? null : student.backupAvailable ? (
+              <Link className="mpin-button" href={`/admin/session-reports/${meetingId}/${student.studentId}`}>Isi Laporan (Backup)</Link>
+            ) : <small className="admin-operations-note">{student.backupBlockReason}</small>}
+          </div>
         )) : <p>Belum ada siswa yang ditautkan ke sesi ini.</p>}
       </section>
     ) : null}
