@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import QRCode from "qrcode";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
+import { getAdminCertificateSignatureUrl } from "@/lib/admin/certificate-signature";
 import CertificateTemplate, { type CertificateTier } from "@/components/certificates/CertificateTemplate";
 import workspace from "@/components/certificates/CertificateWorkspace.module.css";
 import PrintCertificateButton from "../[certificateId]/print/print-button";
@@ -16,14 +17,14 @@ export const metadata: Metadata = {
 
 const TIERS: CertificateTier[] = ["excellent", "achievement", "completion", "participant"];
 const TIER_LABEL: Record<CertificateTier, string> = {
-  excellent: "Unggul",
-  achievement: "Berprestasi",
-  completion: "Penyelesaian",
-  participant: "Partisipasi",
+  excellent: "Excellent",
+  achievement: "Achievement",
+  completion: "Completion",
+  participant: "Participation",
 };
 const SAMPLE_SCORES: Partial<Record<CertificateTier, number>> = {
   excellent: 96,
-  achievement: 82,
+  achievement: 76,
   participant: 48,
 };
 
@@ -54,11 +55,14 @@ export default async function CertificateTemplatePreviewPage({
     : "excellent";
   const verificationPath = "/verify/certificate/00000000-0000-4000-8000-000000000001";
   const verificationUrl = `${await resolveOrigin()}${verificationPath}`;
-  const qrDataUrl = await QRCode.toDataURL(verificationUrl, {
-    margin: 1,
-    width: 180,
-    color: { dark: "#102B55", light: "#FFFFFF" },
-  });
+  const [qrDataUrl, signatureImageUrl] = await Promise.all([
+    QRCode.toDataURL(verificationUrl, {
+      margin: 1,
+      width: 180,
+      color: { dark: "#102B55", light: "#FFFFFF" },
+    }),
+    getAdminCertificateSignatureUrl(),
+  ]);
 
   return (
     <main className={workspace.workspace}>
@@ -90,13 +94,14 @@ export default async function CertificateTemplatePreviewPage({
         <CertificateTemplate
           certificateNumber="B2B-20261231-PREVIEW01"
           recipientName="Nadia Pratama"
-          moduleTitle="Scratch Creative Explorer · Contoh Modul"
+          moduleTitle="Scratch Creative Explorer · Sample Module"
           tier={tier}
           score={SAMPLE_SCORES[tier] ?? null}
           issueSource={tier === "completion" ? "manual" : "assessment"}
           issuedAt="2026-12-31T05:00:00.000Z"
-          issuerName="Tim Akademik Bits2Bytes"
+          issuerName={null}
           verificationQrDataUrl={qrDataUrl}
+          signatureImageUrl={signatureImageUrl}
           preview
         />
       </section>
