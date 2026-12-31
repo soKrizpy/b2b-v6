@@ -5,6 +5,7 @@ import type { Metadata } from "next";
 import QRCode from "qrcode";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import CertificateTemplate, { type CertificateTier } from "@/components/certificates/CertificateTemplate";
+import workspace from "@/components/certificates/CertificateWorkspace.module.css";
 import PrintCertificateButton from "../[certificateId]/print/print-button";
 
 export const dynamic = "force-dynamic";
@@ -60,23 +61,23 @@ export default async function CertificateTemplatePreviewPage({
   });
 
   return (
-    <main className="cert-preview-page">
-      <header className="cert-preview-toolbar no-print">
-        <div>
+    <main className={workspace.workspace}>
+      <header className={workspace.previewToolbar + " no-print"}>
+        <div className={workspace.previewHeading}>
           <p className="mpin-eyebrow">BITS2BYTES · ADMIN</p>
           <h1>Pratinjau Template Sertifikat</h1>
           <p>Contoh fiktif untuk memeriksa tampilan keempat predikat. Tidak tersimpan sebagai sertifikat.</p>
         </div>
-        <div className="cert-preview-actions">
+        <div className={workspace.previewActions}>
           <PrintCertificateButton />
           <Link className="mpin-button mpin-button-secondary" href="/admin/operations/certificates">Kembali ke sertifikat</Link>
         </div>
-        <nav className="cert-preview-switcher" aria-label="Pilih predikat sertifikat">
+        <nav className={workspace.switcher} aria-label="Pilih predikat sertifikat">
           {TIERS.map((item) => (
             <Link
               key={item}
               href={`/admin/operations/certificates/preview?tier=${item}`}
-              className={`cert-preview-tier ${item === tier ? "is-active" : ""}`}
+              className={`${workspace.tierLink} ${item === tier ? workspace.tierLinkActive : ""}`}
               aria-current={item === tier ? "page" : undefined}
             >
               {TIER_LABEL[item]}
@@ -85,7 +86,7 @@ export default async function CertificateTemplatePreviewPage({
         </nav>
       </header>
 
-      <section className="cert-preview-stage" aria-label="Contoh sertifikat A4 landscape">
+      <section className={workspace.stage} aria-label="Contoh sertifikat A4 landscape">
         <CertificateTemplate
           certificateNumber="B2B-20261231-PREVIEW01"
           recipientName="Nadia Pratama"
