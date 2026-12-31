@@ -53,8 +53,9 @@ describe("Admin certificate template preview", () => {
     expect(html).toContain("B2B-20261231-PREVIEW01");
     expect(html).toContain("Nadia Pratama");
     expect(html).toContain(label);
-    if (tier === "achievement") expect(html).toContain("76/100");
-    if (tier === "completion") expect(html).not.toContain("Score");
+    expect(html).not.toMatch(/(?:Score|Nilai)\\s*\\d+\\/100/);
+    expect(html).toContain("Scan to verify score &amp; learning details");
+    expect(html).toContain('src="/logo/b2b-green-256.webp"');
     expect(html).toContain("Dwi Santoso S.T.");
     expect(html).toContain("DUMMYQR");
     expect(mocks.toDataURL).toHaveBeenCalledWith(
