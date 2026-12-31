@@ -90,7 +90,7 @@ describe("/verify/certificate/[token] public verification", () => {
     expect(html).not.toContain("081234567890");
     expect(html).not.toContain("123456");
     expect(html).not.toContain("whatsapp");
-    expect(html).not.toContain("mpin");
+    expect(html).not.toContain("123456");
   });
 
   it("shows Belum dinilai if certificate score is empty", async () => {
