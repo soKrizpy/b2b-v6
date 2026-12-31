@@ -27,7 +27,7 @@ describe("Admin certificate template preview", () => {
     process.env.NEXT_PUBLIC_SITE_URL = "https://bits2bytes.example";
     mocks.requireAdmin.mockResolvedValue({ user: { id: "admin-preview" } });
     mocks.toDataURL.mockResolvedValue("data:image/png;base64,DUMMYQR");
-    mocks.headers.mockResolvedValue(new Headers({ host: "localhost:3000" }));
+    mocks.headers.mockResolvedValue(new Headers({ host: "preview.bits2bytes.example", "x-forwarded-proto": "https" }));
   });
 
   it("requires Admin before generating a preview QR", async () => {
@@ -52,7 +52,7 @@ describe("Admin certificate template preview", () => {
     expect(html).toContain(label);
     expect(html).toContain("DUMMYQR");
     expect(mocks.toDataURL).toHaveBeenCalledWith(
-      "https://bits2bytes.example/verify/certificate/preview-example-not-valid",
+      "https://preview.bits2bytes.example/verify/certificate/00000000-0000-4000-8000-000000000001",
       expect.objectContaining({ margin: 1 }),
     );
   });
