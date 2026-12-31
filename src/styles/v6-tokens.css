@@ -1102,3 +1102,17 @@ html[data-theme="dark"] .v6-auth-brand-mark--dark { display: block; }
 .admin-lesson-topic-count { flex:0 1 auto; min-width:0; max-width:100%; white-space:normal; overflow-wrap:anywhere; text-align:right; }
 @media (max-width:980px) { .admin-lesson-program-grid { grid-template-columns:minmax(0,1fr); } }
 @media (max-width:760px) { .admin-operations-workspace-groups { grid-template-columns:minmax(0,1fr); } .admin-operations-workspace-group { padding:var(--v6-space-4); } .admin-lesson-program-card > summary.admin-lesson-module-summary { padding:var(--v6-space-3); padding-right:calc(var(--v6-space-3) + 12px); } .admin-lesson-topic-count { font-size:var(--v6-text-xs); } }
+
+
+/* Admin Operations — override the legacy module-list grid at its actual specificity. */
+@media (min-width: 1024px) {
+  .admin-operations-module-list.admin-operations-workspace-groups {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .admin-operations-module-list.admin-operations-workspace-groups {
+    grid-template-columns: 1fr;
+  }
+}
