@@ -113,7 +113,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
     <section className="admin-schedule-calendar" aria-label="Kalender jadwal">
       <div className="admin-schedule-calendar-header">
         <div><p className="mpin-eyebrow">KALENDER KELAS</p><h2>{monthLabel(month)}</h2></div>
-        <div className="admin-schedule-month-actions"><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(-1)} aria-label="Bulan sebelumnya">‹</button><button type="button" className="mpin-button mpin-button-secondary admin-schedule-today-button" onClick={goToToday}>Today</button><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(1)} aria-label="Bulan berikutnya">›</button><button type="button" className="mpin-button" onClick={() => startCreate()}>+ Tambah jadwal</button></div>
+        <div className="admin-schedule-month-actions"><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(-1)} aria-label="Bulan sebelumnya">‹</button><button type="button" className="mpin-button mpin-button-secondary admin-schedule-today-button" onClick={goToToday}>Hari ini</button><button type="button" className="mpin-button mpin-button-secondary" onClick={() => shiftMonth(1)} aria-label="Bulan berikutnya">›</button><button type="button" className="mpin-button" onClick={() => startCreate()}>+ Tambah jadwal</button></div>
       </div>
       <div className="admin-schedule-grid">
         {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map(day => <div className="admin-schedule-weekday" key={day}>{day}</div>)}
@@ -137,7 +137,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
       </form>
     </section> : null}
     <section className="admin-schedule-day-panel">
-      <div className="admin-schedule-section-heading"><div><p className="mpin-eyebrow">AGENDA HARIAN</p><h2>{new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeZone: "UTC" }).format(new Date(selectedDate + "T12:00:00Z"))}</h2></div><button type="button" className="mpin-button mpin-button-secondary" onClick={() => startCreate()}>+ Tambah di tanggal ini</button></div>
+      <div className="admin-schedule-section-heading"><div><p className="mpin-eyebrow">AGENDA HARIAN</p><h2>{new Intl.DateTimeFormat("id-ID", { dateStyle: "full", timeZone: "UTC" }).format(new Date(selectedDate + "T12:00:00Z"))}</h2></div><button type="button" className="mpin-button mpin-button-secondary admin-schedule-add-secondary" onClick={() => startCreate()}>Tambah jadwal pada tanggal ini</button></div>
       {pendingRemove ? (
         <div className="mpin-warning" role="alertdialog" aria-label="Konfirmasi arsipkan jadwal" style={{ marginBottom: 12 }}>
           <p style={{ margin: "0 0 8px" }}>Hapus jadwal “{pendingRemove.title}”? Data akan diarsipkan, bukan dihapus permanen.</p>
@@ -168,11 +168,11 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
           </div>
         </div>
         {item.reportStatusVisible ? (
-          <div className="admin-session-report-status" aria-label="Status laporan sesi (read-only)">
-            <strong>Status Laporan Sesi · Read-only</strong>
+          <div className="admin-session-report-status" aria-label="Status laporan sesi (hanya lihat)">
+            <strong>Status laporan sesi · Hanya lihat</strong>
             {item.studentReportStatuses.length ? item.studentReportStatuses.map(student => (
               <div key={student.studentId} className="admin-session-report-student">
-                <p>{student.studentName}: {student.status === "submitted" ? "Laporan terkirim" : student.status === "draft" ? "Draft" : "Belum Dilaporkan"}</p>
+                <p>{student.studentName}: {student.status === "submitted" ? "Laporan terkirim" : student.status === "draft" ? "Draft" : "Belum dilaporkan"}</p>
                 {student.status === "submitted" ? null : student.backupAvailable ? (
                   <a className="mpin-button" href={`/admin/session-reports/${item.id}/${student.studentId}`}>Isi Laporan (Backup)</a>
                 ) : <small className="admin-operations-note">{student.backupBlockReason}</small>}
