@@ -1,3 +1,13 @@
+## 2026-12-31 — Admin certificate print redesign and sample preview
+
+- Extracted the official print artwork into a shared certificate component used by both the existing certificate print route and the Admin-only sample preview.
+- Redesigned the certificate as A4 landscape (297 × 210 mm) with navy/lime Bits2Bytes branding, a clean sans-serif typography system, recipient underline, Indonesian tier labels, and a three-column footer with number/date, QR verification, and issuer signature.
+- Added a fictional Admin preview route with query-controlled views for all four tiers and `noindex,nofollow`. The sample uses a deliberately invalid preview-only verification token and does not read/write certificate or student records.
+- The existing print route keeps its `requireAdmin()` guard and `getAdminCertificateById()` data source. The certificate registry now links to the preview.
+- Added unit tests for the shared template and preview authorization/tier handling, updated print-page tests, and an authenticated Playwright scenario for all four preview tiers.
+- UI, tests, and documentation only. No database/schema/migration/RLS/RPC, Auth/MPIN, secrets, environment variables, package dependencies, merge, or Production deployment changes.
+- PR #45 is open from `preview` to `main`; keep it unmerged until owner approval. Verification status is tracked against the exact Preview commit and must be reported separately for typecheck, unit tests, build, E2E, and migration smoke.
+
 ## 2026-12-28 — Admin Detail MPIN validation regression
 
 - Fixed over-escaped regular expressions in the Admin student-detail MPIN manager. The old patterns matched literal backslash sequences instead of six ASCII digits and did not strip non-digit input.
