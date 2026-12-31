@@ -24,50 +24,6 @@
 .sheet[data-tier="completion"] { --tier-accent: #0F8B8D; --tier-secondary: #102B55; --tier-soft: rgba(15, 139, 141, .11); }
 .sheet[data-tier="participant"] { --tier-accent: #4F6D8A; --tier-secondary: #102B55; --tier-soft: rgba(79, 109, 138, .10); }
 
-/* Quiet geometric watermark: always behind readable content and the QR. */
-.sheet::before {
-  position: absolute;
-  z-index: 0;
-  inset: 0;
-  content: "";
-  opacity: .065;
-  pointer-events: none;
-  background-image:
-    radial-gradient(circle at 1px 1px, var(--tier-secondary) 1px, transparent 1.5px),
-    linear-gradient(45deg, transparent 48.8%, var(--tier-accent) 49.5%, var(--tier-accent) 50.5%, transparent 51.2%);
-  background-size: 24px 24px, 72px 72px;
-  background-position: 12px 12px, center;
-}
-.sheet[data-tier="excellent"]::before {
-  opacity: .055;
-  background-image:
-    radial-gradient(circle, var(--tier-accent) 1px, transparent 1.6px),
-    repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 14deg, var(--tier-accent) 14.5deg 15deg, transparent 15.5deg 30deg);
-  background-size: 26px 26px, 230px 230px;
-  background-position: 13px 13px, 82% 45%;
-}
-.sheet[data-tier="achievement"]::before {
-  opacity: .055;
-  background-image:
-    linear-gradient(30deg, transparent 47%, var(--tier-secondary) 48%, var(--tier-secondary) 49%, transparent 50%),
-    linear-gradient(150deg, transparent 47%, var(--tier-accent) 48%, var(--tier-accent) 49%, transparent 50%);
-  background-size: 34px 58px;
-}
-.sheet[data-tier="completion"]::before {
-  opacity: .05;
-  background-image:
-    radial-gradient(circle, transparent 0 20px, var(--tier-accent) 20.5px 21px, transparent 21.5px 34px, var(--tier-accent) 34.5px 35px, transparent 35.5px);
-  background-size: 150px 150px;
-  background-position: 88% 52%;
-}
-.sheet[data-tier="participant"]::before {
-  opacity: .06;
-  background-image:
-    radial-gradient(circle, var(--tier-secondary) 1px, transparent 1.6px),
-    repeating-linear-gradient(135deg, transparent 0 13px, var(--tier-accent) 13.5px 14px, transparent 14.5px 27px);
-  background-size: 18px 18px, 58px 58px;
-}
-
 .frame {
   position: absolute;
   z-index: 0;
@@ -149,15 +105,14 @@
   top: 25px;
   bottom: 25px;
   left: 25px;
-  width: 42px;
+  width: 58px;
   height: calc(100% - 50px);
-  color: var(--tier-accent);
-  opacity: .10;
+  opacity: 1;
   pointer-events: none;
-  mask-image: linear-gradient(to right, #000 0%, #000 42%, transparent 100%);
+  border-right: 1px solid rgba(16, 43, 85, .55);
+  box-shadow: 5px 0 12px rgba(16, 43, 85, .07);
 }
-.sheet[data-tier="achievement"] .batikSideLeft { color: var(--tier-secondary); opacity: .11; }
-.sheet[data-tier="participant"] .batikSideLeft { color: var(--tier-secondary); opacity: .10; }
+.sheet[data-tier="achievement"] .batikSideLeft { color: #1E8A5B; }
 
 .brand {
   position: relative;
@@ -244,7 +199,7 @@
 .qrBlock { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #53647B; font-size: 8px; font-weight: 750; text-align: center; }
 .qrBlock img { display: block; width: 82px; height: 82px; object-fit: contain; }
 .qrBlock span { max-width: 150px; line-height: 1.35; }
-.signature { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding-right: 44px; padding-bottom: 14px; box-sizing: border-box; text-align: right; }
+.signature { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding-right: 58px; padding-bottom: 20px; box-sizing: border-box; text-align: right; }
 .signature strong { color: #102B55; font-size: 11px; }
 .signature i { display: block; width: 72%; max-width: 190px; margin-top: 4px; border-top: 1px solid #AAB7C7; }
 .signature small { color: #718096; font-size: 8px; }
@@ -267,8 +222,8 @@
 .cornerAccent {
   position: absolute;
   z-index: 0;
-  right: 22px;
-  bottom: 22px;
+  right: 17px;
+  bottom: 17px;
   width: 26px;
   height: 26px;
   border: 2px solid var(--tier-accent);
@@ -309,9 +264,8 @@
     page-break-after: avoid; break-after: avoid-page;
     -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
   }
-  .sheet::before { opacity: .055; }
   .frame { inset: 4mm !important; }
-  .batikSideLeft { top: 5mm; bottom: 5mm; left: 5mm; width: 11mm; height: calc(100% - 10mm); opacity: .09; }
+  .batikSideLeft { top: 5mm; bottom: 5mm; left: 5mm; width: 15mm; height: calc(100% - 10mm); opacity: 1; }
   .frame::before, .frame::after { width: 14mm; height: 14mm; }
   .brandLogo { width: 11mm; height: 11mm; }
   .brand p { font-size: 9pt; }
@@ -323,8 +277,8 @@
   .qrBlock img { width: 25mm; height: 25mm; }
   .footer { grid-template-columns: minmax(0, 1fr) 34mm minmax(0, 1fr); }
   .previewMark { top: 8mm; right: 18mm; }
-  .cornerAccent { right: 6mm; bottom: 6mm; width: 7mm; height: 7mm; }
-  .signature { padding-right: 14mm; padding-bottom: 4mm; }
+  .cornerAccent { right: 5mm; bottom: 5mm; width: 6mm; height: 6mm; }
+  .signature { padding-right: 18mm; padding-bottom: 6mm; }
   .signatureImage { height: 12mm; }
   :global(body):has(.sheet) :global(.no-print),
   :global(body):has(.sheet) :global(.admin-sidebar),
