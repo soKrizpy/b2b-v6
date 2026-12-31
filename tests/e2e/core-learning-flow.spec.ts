@@ -892,7 +892,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       if (tier.score) {
         await expect(page.getByText(tier.score, { exact: false })).toBeVisible();
       } else {
-        await expect(page.getByText(/Nilai\s*\d+\/100/)).toHaveCount(0);
+        await expect(page.getByText(/Score\s*\d+\/100/)).toHaveCount(0);
       }
       const certificatePreviewScreenshot = await page.screenshot({ fullPage: true, animations: "disabled" });
       await testInfo.attach(`admin-certificate-preview-${tier.query}`, {
