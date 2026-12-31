@@ -20,22 +20,22 @@ const TIER_COPY: Record<CertificateTier, { label: string; title: string; descrip
   excellent: {
     label: "Excellent",
     title: "Certificate of Excellence",
-    description: "for outstanding performance and exceptional dedication in completing the learning module",
+    description: "For outstanding mastery, creativity, and dedication in successfully completing the learning module",
   },
   achievement: {
     label: "Achievement",
     title: "Certificate of Achievement",
-    description: "for demonstrated achievement, effort, and commitment throughout the learning module",
+    description: "For remarkable skill growth, perseverance, and strong achievement throughout the learning module",
   },
   completion: {
     label: "Completion",
     title: "Certificate of Completion",
-    description: "for active participation and successful completion of the workshop or learning activities",
+    description: "For active engagement, curiosity, and successfully completing every session of this learning program",
   },
   participant: {
     label: "Participation",
     title: "Certificate of Participation",
-    description: "in recognition of participation in the learning module and its activities",
+    description: "With warm appreciation for your enthusiasm, curiosity, and active participation throughout this learning journey",
   },
 };
 
@@ -43,6 +43,7 @@ function TierEmblem({ tier }: { tier: CertificateTier }) {
   if (tier === "excellent") {
     return (
       <svg className={styles.emblem} viewBox="0 0 48 48" role="img" aria-label="Gold excellence seal">
+        <circle cx="24" cy="21" r="19" fill="none" stroke="currentColor" strokeWidth="1" />
         <circle cx="24" cy="21" r="15" fill="none" stroke="currentColor" strokeWidth="2" />
         <circle cx="24" cy="21" r="11" fill="none" stroke="currentColor" strokeWidth="1" />
         <path d="m24 11 2.8 6 6.6.8-4.8 4.7 1.2 6.6-5.8-3.2-5.8 3.2 1.2-6.6-4.8-4.7 6.6-.8L24 11Z" fill="currentColor" />
@@ -53,8 +54,8 @@ function TierEmblem({ tier }: { tier: CertificateTier }) {
   if (tier === "achievement") {
     return (
       <svg className={styles.emblem} viewBox="0 0 48 48" role="img" aria-label="Achievement geometric ribbon">
-        <path d="M24 4 43 16v16L24 44 5 32V16L24 4Z" fill="none" stroke="currentColor" strokeWidth="2.5" />
-        <path d="m24 12 11 12-11 12L13 24 24 12Z" fill="currentColor" opacity=".2" />
+        <path d="M24 3 44 15v18L24 45 4 33V15L24 3Z" fill="none" stroke="currentColor" strokeWidth="2.5" />
+        <path d="M24 9 38 17v14L24 39 10 31V17L24 9Z" fill="currentColor" opacity=".15" />
         <path d="m17 24 5 5 10-11" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
@@ -62,15 +63,17 @@ function TierEmblem({ tier }: { tier: CertificateTier }) {
   if (tier === "completion") {
     return (
       <svg className={styles.emblem} viewBox="0 0 48 48" role="img" aria-label="Completion milestone emblem">
-        <circle cx="24" cy="24" r="18" fill="none" stroke="currentColor" strokeWidth="2.5" />
-        <circle cx="24" cy="24" r="12" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 3" />
+        <circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" strokeWidth="1" />
+        <circle cx="24" cy="24" r="16" fill="none" stroke="currentColor" strokeWidth="2.5" />
+        <circle cx="24" cy="24" r="11" fill="none" stroke="currentColor" strokeWidth="1" />
         <path d="m16 24 5.5 5.5L33 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     );
   }
   return (
     <svg className={styles.emblem} viewBox="0 0 48 48" role="img" aria-label="Participation geometric emblem">
-      <path d="M8 8h12M8 8v12M40 8H28M40 8v12M8 40h12M8 40V28M40 40H28M40 40V28" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M5 5h14M5 5v14M43 5H29M43 5v14M5 43h14M5 43V29M43 43H29M43 43V29" fill="none" stroke="currentColor" strokeWidth="2" />
+      <path d="M11 11h26v26H11z" fill="none" stroke="currentColor" strokeWidth="1" />
       {Array.from({ length: 9 }, (_, index) => (
         <circle key={index} cx={17 + (index % 3) * 7} cy={17 + Math.floor(index / 3) * 7} r="1.8" fill="currentColor" />
       ))}
