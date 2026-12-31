@@ -1,0 +1,104 @@
+import Link from "next/link";
+import { headers } from "next/headers";
+import { redirect } from "next/navigation";
+import type { Metadata } from "next";
+import QRCode from "qrcode";
+import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
+import CertificateTemplate, { type CertificateTier } from "@/components/certificates/CertificateTemplate";
+import PrintCertificateButton from "../[certificateId]/print/print-button";
+
+export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Pratinjau Template Sertifikat | Bits2Bytes",
+  robots: { index: false, follow: false },
+};
+
+const TIERS: CertificateTier[] = ["excellent", "achievement", "completion", "participant"];
+const TIER_LABEL: Record<CertificateTier, string> = {
+  excellent: "Unggul",
+  achievement: "Berprestasi",
+  completion: "Penyelesaian",
+  participant: "Partisipasi",
+};
+const SAMPLE_SCORES: Partial<Record<CertificateTier, number>> = {
+  excellent: 96,
+  achievement: 82,
+  participant: 48,
+};
+
+async function resolveOrigin(): Promise<string> {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
+  if (configured) return configured;
+  const requestHeaders = await headers();
+  const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
+  const proto = requestHeaders.get("x-forwarded-proto") ?? "https";
+  return host ? `${proto}://${host}` : "https://bits2bytes.vercel.app";
+}
+
+export default async function CertificateTemplatePreviewPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ tier?: string }>;
+}) {
+  try {
+    await requireAdmin();
+  } catch (error) {
+    if (error instanceof AuthorizationError) redirect("/admin/login");
+    throw error;
+  }
+
+  const params = await searchParams;
+  const tier: CertificateTier = TIERS.includes(params.tier as CertificateTier)
+    ? params.tier as CertificateTier
+    : "excellent";
+  const verificationPath = "/verify/certificate/preview-example-not-valid";
+  const verificationUrl = `${await resolveOrigin()}${verificationPath}`;
+  const qrDataUrl = await QRCode.toDataURL(verificationUrl, {
+    margin: 1,
+    width: 180,
+    color: { dark: "#102B55", light: "#FFFFFF" },
+  });
+
+  return (
+    <main className="cert-preview-page">
+      <header className="cert-preview-toolbar no-print">
+        <div>
+          <p className="mpin-eyebrow">BITS2BYTES · ADMIN</p>
+          <h1>Pratinjau Template Sertifikat</h1>
+          <p>Contoh fiktif untuk memeriksa tampilan keempat predikat. Tidak tersimpan sebagai sertifikat.</p>
+        </div>
+        <div className="cert-preview-actions">
+          <PrintCertificateButton />
+          <Link className="mpin-button mpin-button-secondary" href="/admin/operations/certificates">Kembali ke sertifikat</Link>
+        </div>
+        <nav className="cert-preview-switcher" aria-label="Pilih predikat sertifikat">
+          {TIERS.map((item) => (
+            <Link
+              key={item}
+              href={`/admin/operations/certificates/preview?tier=${item}`}
+              className={`cert-preview-tier ${item === tier ? "is-active" : ""}`}
+              aria-current={item === tier ? "page" : undefined}
+            >
+              {TIER_LABEL[item]}
+            </Link>
+          ))}
+        </nav>
+      </header>
+
+      <section className="cert-preview-stage" aria-label="Contoh sertifikat A4 landscape">
+        <CertificateTemplate
+          certificateNumber="B2B-20261231-PREVIEW01"
+          recipientName="Nadia Pratama"
+          moduleTitle="Scratch Creative Explorer · Contoh Modul"
+          tier={tier}
+          score={SAMPLE_SCORES[tier] ?? null}
+          issueSource={tier === "completion" ? "manual" : "assessment"}
+          issuedAt="2026-12-31T05:00:00.000Z"
+          issuerName="Tim Akademik Bits2Bytes"
+          verificationQrDataUrl={qrDataUrl}
+          preview
+        />
+      </section>
+    </main>
+  );
+}
