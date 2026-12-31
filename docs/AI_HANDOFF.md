@@ -2,13 +2,16 @@
 
 ## Admin certificate template redesign — 2026-12-31
 
-- Extracted the print artwork into the shared server component `src/components/certificates/CertificateTemplate.tsx`; both the official certificate print page and the sample preview render the same component.
-- Added `CertificateWorkspace.module.css` and `CertificateTemplate.module.css`. Print layout declares A4 landscape with zero page margin, hides surrounding navigation/toolbar, and requests exact color printing. CSS Module global print selectors are scoped through the local certificate sheet to avoid the pure-selector build error.
-- Added Admin-only `/admin/operations/certificates/preview?tier=excellent|achievement|completion|participant` with fictional data and `noindex,nofollow`. QR token is deliberately non-valid and is not inserted into the database.
-- Added the registry link, reusable component tests, preview authorization/tier tests, print-page regression updates, and authenticated Playwright coverage for the preview tier switcher.
-- Scope is frontend/UI/tests/docs only. No Supabase/database, schema, migrations, RLS, RPC, Auth/MPIN, secrets, environment variables, dependencies, or Production deployment changes.
-- PR: https://github.com/soKrizpy/b2b-v6/pull/45. Keep it open and unmerged pending owner review; do not deploy Production.
-
+- Shared A4 landscape certificate artwork is rendered by `src/components/certificates/CertificateTemplate.tsx` on both official print and Admin preview routes. The Admin preview is protected by `requireAdmin()`, uses fictional data and a non-valid dummy verification token, and declares `noindex,nofollow`.
+- Visible English titles/labels: Certificate of Excellence / Excellent, Certificate of Achievement / Achievement, Certificate of Completion / Completion, and Certificate of Participation / Participation. Keep the internal tier value `participant` unchanged for the existing database CHECK constraint and Final Boss RPC.
+- Preview Achievement sample is 76/100. Completion hides scores in the print template, Admin registry, and public verification page.
+- Tier print accents are gold/amber (Excellent), Bits2Bytes lime/emerald (Achievement), teal (Completion), and steel/slate (Participation), harmonized with navy `#102B55`. Print requests exact color output.
+- Footer keeps a specific stored issuer name when present, otherwise uses Dwi Santoso S.T. with sublabel Tim Akademik Bits2Bytes.
+- Admin signature upload supports PNG/WebP only, maximum 1 MiB, with file-signature validation. The private image is displayed proportionally above the signer line; the UI supports preview, replace, and delete. API mutations require `requireAdmin()` and same-origin checks; the existing server-side Supabase admin client is used.
+- Owner explicitly authorized this narrowly scoped additive Storage migration for the signature feature: `supabase/migrations/20261231190000_certificate_signature_storage.sql` creates private bucket `b2b-certificate-assets`, enables Storage object RLS, and adds a `service_role`-only policy. No new application table is created. **The migration is committed but not applied to Supabase**; apply it through the approved migration workflow before first upload. Do not broaden this exception to other Supabase mutations.
+- No changes to `public.certificates` rows/schema, Final Boss RPC, Auth/MPIN, existing secrets/environment variables, dependencies, or Production. The design uses existing Supabase Storage and remains suitable for Free Tier quotas.
+- Exact Preview head `6081c0bc44057261eb34764c9afaad5147b87e05`: typecheck PASS, 650 unit tests / 117 files PASS, Next.js production build PASS, Python 3.12/3.13 PASS, migration-smoke PASS, Playwright E2E PASS, and Vercel Preview READY at https://bits2bytes-mxo2s76v0-sokrizpys-projects.vercel.app.
+- PR #45: https://github.com/soKrizpy/b2b-v6/pull/45. Keep it open and unmerged; no Production deployment.
 
 ## Shared logout stale-session recovery — 2026-12-28
 
@@ -105,7 +108,7 @@
 
 - ChatGPT owns curriculum, UI/UX, and owner-approved INTERNAL Bits2Bytes curriculum integration: application-level read/query paths, content mapping, Admin module visibility/editor presentation, and wiring into the existing Lesson Engine.
 - This is not an external MIT App Inventor integration; students use MIT App Inventor independently.
-- ChatGPT may not mutate Supabase or create/change schema/tables/rows/SQL/migrations/RPC/triggers/RLS/Storage, Auth/security/authorization, MPIN, secrets, Vercel/infrastructure, CI/CD, or Production. Do not guess module IDs or create mock data. Any missing database object requires separate owner authorization.
+- ChatGPT may not mutate Supabase or create/change schema/tables/rows/SQL/migrations/RPC/triggers/RLS/Storage, Auth/security/authorization, MPIN, secrets, Vercel/infrastructure, CI/CD, or Production without explicit, task-scoped owner authorization. The only certificate-specific exception currently approved is the additive Storage bucket/policy migration documented above; it is not authorization for any other Supabase mutation. Do not guess module IDs or create mock data.
 - The primary development agent retains database/Supabase operations, Auth/security, secrets/environment, Vercel/infrastructure, CI/CD, and security-sensitive cross-layer work. Merge/deploy still requires explicit owner approval.
 - This supersedes the older aturan lama GAS/Claude yang membagi kurikulum dan UI/UX. Follow `AGENTS.md` and `docs/AI_AGENT_RESPONSIBILITIES.md` as the current authority.
 
