@@ -21,27 +21,24 @@ describe("CertificateTemplate", () => {
     ["achievement", "Achievement", "Certificate of Achievement"],
     ["completion", "Completion", "Certificate of Completion"],
     ["participant", "Participation", "Certificate of Participation"],
-  ])("renders the %s tier in English", (tier, label, title) => {
+  ])("renders the %s tier in English without exposing a score", (tier, label, title) => {
     const html = renderToStaticMarkup(createElement(CertificateTemplate, { ...base, tier }));
     expect(html).toContain(label);
     expect(html).toContain(title);
     expect(html).toContain("Nadia Pratama");
     expect(html).toContain("B2B-20261231-PREVIEW01");
-    expect(html).toContain("Scan to verify");
+    expect(html).toContain("Scan to verify score &amp; learning details");
     expect(html).toContain("PRATINJAU · CONTOH");
-  });
-
-  it("omits the score for a completion certificate", () => {
-    const html = renderToStaticMarkup(
-      createElement(CertificateTemplate, { ...base, tier: "completion", issueSource: "manual", score: null }),
-    );
+    expect(html).toContain('src="/logo/b2b-green-256.webp"');
+    expect(html).toContain('alt="Logo resmi Bits2Bytes"');
     expect(html).not.toContain("Score");
+    expect(html).not.toContain("96/100");
   });
 
-  it("shows the score for an assessment certificate", () => {
-    const html = renderToStaticMarkup(createElement(CertificateTemplate, { ...base, tier: "excellent" }));
-    expect(html).toContain("Score");
-    expect(html).toContain("96/100");
+  it("does not render any score even when a numeric score is supplied", () => {
+    const html = renderToStaticMarkup(createElement(CertificateTemplate, { ...base, tier: "achievement", score: 76 }));
+    expect(html).not.toMatch(/(?:Score|Nilai)\s*\d+\/100/);
+    expect(html).not.toContain("76/100");
   });
 
   it("uses the Admin fallback when no issuer is stored", () => {
