@@ -237,7 +237,7 @@
   position: absolute;
   z-index: 1;
   top: 29px;
-  right: 34px;
+  right: 72px;
   padding: 5px 10px;
   border: 1px solid rgba(16, 43, 85, .2);
   border-radius: 999px;
@@ -304,7 +304,7 @@
   .module { font-size: 17pt; }
   .qrBlock img { width: 25mm; height: 25mm; }
   .footer { grid-template-columns: minmax(0, 1fr) 34mm minmax(0, 1fr); }
-  .previewMark { top: 8mm; right: 10mm; }
+  .previewMark { top: 8mm; right: 18mm; }
   .cornerAccent { right: 5mm; bottom: 5mm; width: 9mm; height: 9mm; }
   .signatureImage { height: 12mm; }
   :global(body):has(.sheet) :global(.no-print),
