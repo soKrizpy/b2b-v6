@@ -2,15 +2,16 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import { getAdminCertificates } from "@/lib/admin/certificates";
+import CertificateSignaturePanel from "@/components/certificates/CertificateSignaturePanel";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const tierLabel = (tier: string) => ({
-  excellent: "Unggul",
-  achievement: "Berprestasi",
-  completion: "Penyelesaian",
-  participant: "Partisipasi",
+  excellent: "Excellent",
+  achievement: "Achievement",
+  completion: "Completion",
+  participant: "Participation",
 }[tier] ?? "Perlu diperiksa");
 
 const sourceLabel = (source: string) => source === "assessment" ? "Final Boss" : source === "manual" ? "Manual oleh Admin" : "Sumber tidak dikenal";
@@ -41,6 +42,8 @@ export default async function AdminCertificatesPage() {
           <Link className="mpin-button mpin-button-secondary" href="/admin/operations">Kembali ke Operasional</Link>
         </div>
       </header>
+
+      <CertificateSignaturePanel />
 
       <section className="admin-operations-metrics" aria-label="Ringkasan sertifikat">
         <article className="admin-operations-metric"><span>Total sertifikat</span><strong>{certificates.length.toLocaleString("id-ID")}</strong></article>
