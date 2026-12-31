@@ -7,10 +7,10 @@ export const dynamic = "force-dynamic";
 export const revalidate = 0;
 
 const tierLabel = (tier: string) => ({
-  excellent: "Excellent",
-  achievement: "Achievement",
-  completion: "Completion",
-  participant: "Participant",
+  excellent: "Unggul",
+  achievement: "Berprestasi",
+  completion: "Penyelesaian",
+  participant: "Partisipasi",
 }[tier] ?? "Perlu diperiksa");
 
 const sourceLabel = (source: string) => source === "assessment" ? "Final Boss" : source === "manual" ? "Manual oleh Admin" : "Sumber tidak dikenal";
@@ -37,6 +37,7 @@ export default async function AdminCertificatesPage() {
           <p>Daftar sertifikat yang sudah diterbitkan dan tautan verifikasi publik.</p>
         </div>
         <div className="admin-operations-actions">
+          <Link className="mpin-button mpin-button-secondary" href="/admin/operations/certificates/preview">Pratinjau Template</Link>
           <Link className="mpin-button mpin-button-secondary" href="/admin/operations">Kembali ke Operasional</Link>
         </div>
       </header>
