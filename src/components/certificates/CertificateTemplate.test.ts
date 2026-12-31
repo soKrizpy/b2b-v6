@@ -40,7 +40,7 @@ describe("CertificateTemplate", () => {
     expect(html).toContain("PRATINJAU · CONTOH");
     expect(html).toContain('src="/logo/b2b-green-256.webp"');
     expect(html).toContain('alt="Logo resmi Bits2Bytes"');
-    expect(html).toContain("certificate-batik-kawung");
+    expect(html).toContain("certificate-batik-b2b");
     expect(html).not.toContain("Score");
     expect(html).not.toContain("96/100");
   });
@@ -75,10 +75,10 @@ describe("CertificateTemplate", () => {
     expect(css).not.toContain(".sheet::before");
     expect(css).not.toContain("repeating-conic-gradient");
     expect(css).toContain("width: 15mm; height: calc(100% - 10mm); opacity: 1;");
-    expect(css).toMatch(/\.signature\s*\{[^}]*padding-right:\s*44px;[^}]*padding-bottom:\s*14px/);
+    expect(css).toMatch(/\.signature\s*\{[^}]*padding-right:\s*58px;[^}]*padding-bottom:\s*20px/);
     expect(css).toContain(".signature { padding-right: 18mm; padding-bottom: 6mm; }");
     expect(css).toMatch(/print-color-adjust:\s*exact\s*!important/);
-    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*right:\s*22px;[^}]*bottom:\s*22px/);
+    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*right:\s*17px;[^}]*bottom:\s*17px/);
   });
 
   it("uses the Admin fallback when no issuer is stored", () => {
