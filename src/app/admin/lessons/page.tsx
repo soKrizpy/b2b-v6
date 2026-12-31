@@ -7,6 +7,12 @@ import ModuleDeleteButton from "./module-delete-button";
 
 export const dynamic = "force-dynamic";
 
+function ProgramIcon({ name }: { name: "scratch" | "python" | "app-inventor" }) {
+  return <svg className="admin-lesson-program-icon" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+    {name === "scratch" ? <><path d="M7 13 8.5 5l6 5M25 13 23.5 5l-6 5" /><path d="M6 17a10 10 0 0 0 20 0c0-5.5-4.5-9-10-9S6 11.5 6 17Z" /><path d="M12 17h.01M20 17h.01M13 22c2 1.5 4 1.5 6 0" /></> : name === "python" ? <><path d="M16 4c-5 0-7 2-7 6v4h9v3H8c-3 0-5 2-5 5s2 6 6 6h5v-5h-3" /><path d="M16 28c5 0 7-2 7-6v-4h-9v-3h10c3 0 5-2 5-5s-2-6-6-6h-5v5h3" /><path d="M13 8h.01M20 24h.01" /></> : <><rect x="8" y="3.5" width="16" height="25" rx="3" /><path d="M12 7h8M14 24.5h4" /><path d="m13 15 3-3 3 3M16 12v7" /></>}
+  </svg>;
+}
+
 export default async function AdminLessonsPage(props: { searchParams?: Promise<{ topicId?: string }> }) {
   try { await requireAdmin(); }
   catch (error) {
@@ -45,9 +51,9 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
     return { module, topics };
   }));
   const programs = [
-    { key: "scratch", title: "Scratch", description: "Belajar logika dan kreativitas lewat pemrograman visual.", icon: "🐱", match: (title: string) => title.startsWith("Scratch ") },
-    { key: "python", title: "Python", description: "Belajar pemrograman teks, dari dasar hingga proyek tingkat lanjut.", icon: "🐍", match: (title: string) => title.startsWith("Python ") },
-    { key: "app-inventor", title: "MIT App Inventor", description: "Membuat aplikasi Android dengan blok pemrograman.", icon: "📱", match: (title: string) => title.startsWith("MIT App Inventor ") },
+    { key: "scratch", title: "Scratch", description: "Belajar logika dan kreativitas lewat pemrograman visual.", icon: "scratch" as const, match: (title: string) => title.startsWith("Scratch ") },
+    { key: "python", title: "Python", description: "Belajar pemrograman teks, dari dasar hingga proyek tingkat lanjut.", icon: "python" as const, match: (title: string) => title.startsWith("Python ") },
+    { key: "app-inventor", title: "MIT App Inventor", description: "Membuat aplikasi Android dengan blok pemrograman.", icon: "app-inventor" as const, match: (title: string) => title.startsWith("MIT App Inventor ") },
   ].map((program) => ({
     ...program,
     modules: sections.filter(({ module }) => program.match(module.title)),
@@ -55,7 +61,7 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
 
   return <main className="page admin-lessons-page">
     <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · ADMIN</p><h1>Materi &amp; Proyek</h1><p>Kelola materi, proyek, dan informasi kurikulum tanpa mengubah progres siswa.</p></div></header>
-    <div className="admin-lesson-program-grid" style={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 18, alignItems: "start" }}>
+    <div className="admin-lesson-program-grid">
       {programs.map((program) => {
         const programTopicCount = program.modules.reduce((total, item) => total + item.topics.length, 0);
         const programHasRequestedTopic = program.modules.some(({ topics }) => topics.some((topic) => topic.id === requestedTopicId));
@@ -63,7 +69,7 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
           <summary className="admin-lesson-module-summary">
             <span style={{ display: "grid", gap: 6 }}>
               <span style={{ display: "flex", alignItems: "center", gap: 9 }}>
-                <span aria-hidden="true" style={{ fontSize: 24 }}>{program.icon}</span>
+                <ProgramIcon name={program.icon} />
                 <strong className="admin-lesson-module-summary-title">{program.title}</strong>
               </span>
               <span style={{ fontSize: 13, fontWeight: 400, opacity: 0.78 }}>{program.description}</span>
