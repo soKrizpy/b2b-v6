@@ -64,7 +64,7 @@ describe("CertificateTemplate", () => {
     expect(css).toMatch(/\.frame\s*\{[^}]*z-index:\s*0/s);
     expect(css).toMatch(/\.frame\s*\{[^}]*pointer-events:\s*none/s);
     expect(css).toMatch(/\.footer\s*\{[^}]*z-index:\s*1/s);
-    expect(css).toMatch(/print-color-adjust:\s*exact\s*!important/);
+    expect(css).toMatch(/\\.previewMark\\s*\\{[^}]*right:\\s*72px/s);\n    expect(css).toContain(".previewMark { top: 8mm; right: 18mm; }");\n    expect(css).toMatch(/print-color-adjust:\s*exact\s*!important/);
     expect(css).toMatch(/\.cornerAccent\s*\{[^}]*right:\s*17px;[^}]*bottom:\s*17px/s);
   });
 
