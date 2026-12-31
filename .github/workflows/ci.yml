@@ -61,7 +61,7 @@ jobs:
         run: python scripts/qa/check_python_curriculum_syntax.py --module both
 
   e2e:
-    if: github.event_name == 'push' && github.ref == 'refs/heads/preview'
+    if: (github.event_name == 'push' && github.ref == 'refs/heads/preview') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'preview')
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
@@ -189,53 +189,26 @@ jobs:
 
   e2e-pr-gate:
     if: github.event_name == 'pull_request' && github.base_ref == 'main'
+    needs: [e2e]
     runs-on: ubuntu-24.04
-    timeout-minutes: 40
-    permissions:
-      actions: read
-      contents: read
-    env:
-      GH_TOKEN: ${{ github.token }}
-      PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
-      PR_HEAD_REF: ${{ github.head_ref }}
+    timeout-minutes: 5
     steps:
-      - name: Require Preview as the PR source
+      - name: Require Preview as the PR source and successful exact-commit E2E
         shell: bash
+        env:
+          PR_HEAD_REF: ${{ github.head_ref }}
+          E2E_RESULT: ${{ needs.e2e.result }}
         run: |
           set -euo pipefail
           if [ "$PR_HEAD_REF" != "preview" ]; then
             echo "::error::PRs into main must come from the preview branch."
             exit 1
           fi
-      - name: Require a successful Playwright run for this exact commit
-        shell: bash
-        run: |
-          set -euo pipefail
-          for attempt in $(seq 1 120); do
-            runs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/ci.yml/runs?head_sha=${PR_HEAD_SHA}&per_page=100")"
-            run_id="$(jq -r --arg sha "$PR_HEAD_SHA" '[.workflow_runs[] | select(.head_sha == $sha and .head_branch == "preview" and .event == "push")] | sort_by(.created_at) | last | .id // empty' <<< "$runs")"
-            if [ -n "$run_id" ]; then
-              run="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}")"
-              status="$(jq -r '.status' <<< "$run")"
-              if [ "$status" = "completed" ]; then
-                jobs="$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${run_id}/jobs?per_page=100")"
-                e2e_result="$(jq -r '[.jobs[] | select(.name == "e2e")][0].conclusion // "missing" ' <<< "$jobs")"
-                playwright_result="$(jq -r '[.jobs[] | select(.name == "e2e") | .steps[] | select(.name == "Run Playwright E2E")][0].conclusion // "missing"' <<< "$jobs")"
-                if [ "$e2e_result" = "success" ] && [ "$playwright_result" = "success" ]; then
-                  echo "Playwright passed for exact Preview commit $PR_HEAD_SHA (run $run_id)."
-                  exit 0
-                fi
-                echo "::error::Preview E2E is not a valid PASS for $PR_HEAD_SHA (job=$e2e_result, Playwright step=$playwright_result; run=$run_id)."
-                exit 1
-              fi
-              echo "Waiting for Preview E2E run $run_id to complete (attempt $attempt/120; status=$status)."
-            else
-              echo "Waiting for a Preview push run for $PR_HEAD_SHA (attempt $attempt/120)."
-            fi
-            sleep 15
-          done
-          echo "::error::No completed successful Playwright run found for exact Preview commit $PR_HEAD_SHA within 30 minutes."
-          exit 1
+          if [ "$E2E_RESULT" != "success" ]; then
+            echo "::error::Playwright E2E must pass for this exact PR head commit (result=$E2E_RESULT)."
+            exit 1
+          fi
+          echo "Playwright E2E passed for the exact Preview PR head commit."
 
   migration-smoke:
     runs-on: ubuntu-latest
@@ -337,6 +310,18 @@ jobs:
 
       - name: Verify operational Lesson Engine schema and archive isolation
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/lesson_engine_operational_smoke.sql
+
+      - name: Create isolated Admin session report backup database
+        run: createdb session_report_backup_test
+
+      - name: Create Admin session report backup fixture
+        run: PGDATABASE=session_report_backup_test psql -v ON_ERROR_STOP=1 -f supabase/tests/session_report_backup_fixture.sql
+
+      - name: Apply Admin session report backup migration to disposable PostgreSQL
+        run: PGDATABASE=session_report_backup_test psql -v ON_ERROR_STOP=1 -f supabase/migrations/20261231120000_admin_session_report_backup.sql
+
+      - name: Verify Admin session report backup time gate, validation, audit, role, and Tutor attribution
+        run: PGDATABASE=session_report_backup_test psql -v ON_ERROR_STOP=1 -f supabase/tests/session_report_backup_smoke.sql
 
       - name: Create disposable billing schema fixture
         run: psql -v ON_ERROR_STOP=1 -f supabase/tests/billing_draft_generation_fixture.sql

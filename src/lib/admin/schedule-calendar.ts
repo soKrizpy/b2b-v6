@@ -6,6 +6,7 @@ import {
   getAdminSessionReportWindow,
   type AdminSessionReportRange,
 } from "@/lib/admin/session-report-range";
+import { getAdminReportBackupBlockReason } from "@/lib/admin/session-report-backup";
 
 export type SchedulePerson = { id: string; name: string };
 export type ScheduleTopic = { id: number; title: string; moduleTitle: string };
@@ -14,7 +15,7 @@ export type ScheduleCalendarEvent = {
   teacherId: string | null; tutorName: string; studentIds: string[]; studentNames: string[];
   topicId: number | null; topicTitle: string | null; linkUrl: string | null;
   status: string | null; version: number; hasAttendance: boolean;
-  studentReportStatuses: Array<{ studentId: string; studentName: string; status: "missing" | "draft" | "submitted" }>;
+  studentReportStatuses: Array<{ studentId: string; studentName: string; status: "missing" | "draft" | "submitted"; backupAvailable: boolean; backupBlockReason: string | null }>;
   reportStatusVisible: boolean;
 };
 
@@ -30,7 +31,7 @@ export async function getAdminScheduleCalendar(month: string) {
   const admin = createSupabaseAdminClient();
 
   const [meetingsResult, peopleResult, topicsResult] = await Promise.all([
-    admin.from("meetings").select("id,title,meeting_date,duration_minutes,teacher_id,completion_status,version,topic_id,link_url")
+    admin.from("meetings").select("id,title,meeting_date,duration_minutes,teacher_id,completion_status,version,topic_id,module_id,link_url")
       .is("deleted_at", null).gte("meeting_date", from).lt("meeting_date", to)
       .order("meeting_date", { ascending: true }).limit(500),
     admin.from("profiles").select("id,full_name,role")
@@ -61,7 +62,8 @@ export async function getAdminScheduleCalendar(month: string) {
     .map((person) => ({ id: person.id, name: person.full_name?.trim() || "Siswa tanpa nama" }));
 
   const ids = meetingsResult.data.map((meeting) => meeting.id);
-  const reportTable = isOperationalLessonEngineEnabled() ? "session_reports" : "stage3_test_session_reports";
+  const operationalReportsReady = isOperationalLessonEngineEnabled();
+  const reportTable = operationalReportsReady ? "session_reports" : "stage3_test_session_reports";
   const [links, attendance, reports] = ids.length ? await Promise.all([
     admin.from("meeting_students").select("meeting_id,student_id").in("meeting_id", ids),
     admin.from("meeting_students").select("meeting_id,attendance_recorded_at")
@@ -69,6 +71,19 @@ export async function getAdminScheduleCalendar(month: string) {
     admin.from(reportTable).select("meeting_id,student_id,status").in("meeting_id", ids),
   ]) : [{ data: [], error: null }, { data: [], error: null }, { data: [], error: null }];
   if (links.error || attendance.error || reports.error) throw new Error("Unable to load calendar participants and report status.");
+
+  const allStudentIds = [...new Set((links.data ?? []).map((row) => String(row.student_id)))];
+  const enrollmentModuleIds = [...new Set(topicsResult.data
+    .filter((topic) => activeModules.has(Number(topic.module_id)))
+    .map((topic) => Number(topic.module_id)))];
+  const { data: enrollments, error: enrollmentError } = allStudentIds.length && enrollmentModuleIds.length
+    ? await admin.from("student_modules").select("student_id,module_id")
+        .in("student_id", allStudentIds).in("module_id", enrollmentModuleIds).eq("status", "active")
+    : { data: [], error: null };
+  if (enrollmentError) throw new Error("Unable to verify student module enrollments.");
+  const activeEnrollmentKeys = new Set((enrollments ?? []).map((row) => String(row.student_id) + ":" + String(row.module_id)));
+  const topicById = new Map(topicsResult.data.map((topic) => [Number(topic.id), topic]));
+  const now = new Date();
 
   const names = new Map(peopleResult.data.map((person) => [
     person.id, person.full_name?.trim() || "Nama belum tersedia",
@@ -86,6 +101,10 @@ export async function getAdminScheduleCalendar(month: string) {
   const events: ScheduleCalendarEvent[] = meetingsResult.data.map((meeting) => {
     const studentIds = studentsByMeeting.get(meeting.id) ?? [];
     const topicId = meeting.topic_id == null ? null : Number(meeting.topic_id);
+    const topic = topicId === null ? null : topicById.get(topicId);
+    const topicModuleId = topic ? Number(topic.module_id) : null;
+    const topicReady = Boolean(topic && activeModules.has(topicModuleId!) &&
+      (meeting.module_id == null || Number(meeting.module_id) === topicModuleId));
     return {
       id: meeting.id, title: meeting.title, meetingDate: meeting.meeting_date,
       durationMinutes: meeting.duration_minutes, teacherId: meeting.teacher_id,
@@ -98,7 +117,17 @@ export async function getAdminScheduleCalendar(month: string) {
       studentReportStatuses: studentIds.map((studentId) => {
         const rawStatus = reportStatusByKey.get(String(meeting.id) + ":" + studentId);
         const status = normalizeStudentSessionReportStatus(rawStatus);
-        return { studentId, studentName: names.get(studentId) ?? "Siswa tidak ditemukan", status };
+        const hasActiveEnrollment = Boolean(topicModuleId && activeEnrollmentKeys.has(studentId + ":" + topicModuleId));
+        const backupBlockReason = status === "submitted" ? null : !operationalReportsReady
+          ? "Penyimpanan laporan operasional belum aktif."
+          : getAdminReportBackupBlockReason({
+          meetingDate: String(meeting.meeting_date), now, topicReady, hasActiveEnrollment,
+        });
+        return {
+          studentId, studentName: names.get(studentId) ?? "Siswa tidak ditemukan", status,
+          backupAvailable: status !== "submitted" && backupBlockReason === null,
+          backupBlockReason,
+        };
       }),
     };
   });
