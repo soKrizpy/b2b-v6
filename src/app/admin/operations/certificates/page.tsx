@@ -66,7 +66,7 @@ export default async function AdminCertificatesPage() {
                 <span className="admin-operations-live">{tierLabel(certificate.tier)}</span>
               </div>
               <div className="admin-billing-totals">
-                <div><span>Nilai</span><strong>{certificate.score}/100</strong></div>
+                <div><span>Nilai</span><strong>{certificate.tier === "completion" ? "Tidak ditampilkan" : `${certificate.score}/100`}</strong></div>
                 <div><span>Sumber penerbitan</span><strong>{sourceLabel(certificate.issueSource)}</strong></div>
                 <div><span>Diterbitkan oleh</span><strong>{certificate.issuerName ?? "Penerbit tidak tercatat"}</strong></div>
               </div>
