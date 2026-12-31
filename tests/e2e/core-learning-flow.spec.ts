@@ -885,15 +885,15 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       await expect(page.getByText("Nadia Pratama", { exact: true })).toBeVisible();
       await expect(page.getByText("B2B-20261231-PREVIEW01", { exact: true })).toBeVisible();
       await expect(page.getByText("Scratch Creative Explorer · Sample Module", { exact: true })).toBeVisible();
-      await expect(page.getByText("Scan to verify", { exact: true })).toBeVisible();
+      await expect(page.getByText("Scan to verify score & learning details", { exact: true })).toBeVisible();
       await expect(page.getByRole("img", { name: "QR Code verifikasi sertifikat" })).toBeVisible();
+      await expect(page.getByRole("img", { name: "Logo resmi Bits2Bytes" })).toHaveAttribute("src", "/logo/b2b-green-256.webp");
+      await expect(page.locator(".certificate-score, .score")).toHaveCount(0);
+      await expect(page.getByText(/(?:Score|Nilai)\\s*\\d+\\/100/)).toHaveCount(0);
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex.*nofollow|nofollow.*noindex/);
       await expect(page.getByRole("link", { name: tier.label })).toHaveAttribute("aria-current", "page");
-      if (tier.score) {
-        await expect(page.getByText(tier.score, { exact: false })).toBeVisible();
-      } else {
-        await expect(page.getByText(/Score\s*\d+\/100/)).toHaveCount(0);
-      }
+      // Scores remain available only on the QR verification page, never on the printable sheet.
+      await expect(page.locator(".score")).toHaveCount(0);
       const certificatePreviewScreenshot = await page.screenshot({ fullPage: true, animations: "disabled" });
       await testInfo.attach(`admin-certificate-preview-${tier.query}`, {
         body: certificatePreviewScreenshot,
