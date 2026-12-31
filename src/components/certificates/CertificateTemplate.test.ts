@@ -40,6 +40,7 @@ describe("CertificateTemplate", () => {
     expect(html).toContain("PRATINJAU · CONTOH");
     expect(html).toContain('src="/logo/b2b-green-256.webp"');
     expect(html).toContain('alt="Logo resmi Bits2Bytes"');
+    expect(html).toContain("certificate-batik-kawung");
     expect(html).not.toContain("Score");
     expect(html).not.toContain("96/100");
   });
