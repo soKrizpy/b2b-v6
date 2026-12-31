@@ -59,15 +59,15 @@ describe("CertificateTemplate", () => {
 
   it("keeps corner ornaments behind the content and outside the footer safe area", () => {
     const css = readFileSync(new URL("./CertificateTemplate.module.css", import.meta.url), "utf8");
-    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*z-index:\s*0/s);
-    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*pointer-events:\s*none/s);
-    expect(css).toMatch(/\.frame\s*\{[^}]*z-index:\s*0/s);
-    expect(css).toMatch(/\.frame\s*\{[^}]*pointer-events:\s*none/s);
-    expect(css).toMatch(/\.footer\s*\{[^}]*z-index:\s*1/s);
-    expect(css).toMatch(/\.previewMark\s*\{[^}]*right:\s*72px/s);
+    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*z-index:\s*0/);
+    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*pointer-events:\s*none/);
+    expect(css).toMatch(/\.frame\s*\{[^}]*z-index:\s*0/);
+    expect(css).toMatch(/\.frame\s*\{[^}]*pointer-events:\s*none/);
+    expect(css).toMatch(/\.footer\s*\{[^}]*z-index:\s*1/);
+    expect(css).toMatch(/\.previewMark\s*\{[^}]*right:\s*72px/);
     expect(css).toContain(".previewMark { top: 8mm; right: 18mm; }");
     expect(css).toMatch(/print-color-adjust:\s*exact\s*!important/);
-    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*right:\s*17px;[^}]*bottom:\s*17px/s);
+    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*right:\s*17px;[^}]*bottom:\s*17px/);
   });
 
   it("uses the Admin fallback when no issuer is stored", () => {
