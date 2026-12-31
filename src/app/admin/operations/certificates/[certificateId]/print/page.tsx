@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import QRCode from "qrcode";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import { getAdminCertificateById } from "@/lib/admin/certificates";
+import { getAdminCertificateSignatureUrl } from "@/lib/admin/certificate-signature";
 import CertificateTemplate, { type CertificateTier } from "@/components/certificates/CertificateTemplate";
 import workspace from "@/components/certificates/CertificateWorkspace.module.css";
 import PrintCertificateButton from "./print-button";
@@ -50,12 +51,14 @@ export default async function AdminCertificatePrintPage({
 
   const origin = await resolveOrigin();
   if (!origin) notFound();
-  const verificationUrl = `${origin}${certificate.verificationPath}`;
-  const qrDataUrl = await QRCode.toDataURL(verificationUrl, {
-    margin: 1,
-    width: 180,
-    color: { dark: "#102B55", light: "#FFFFFF" },
-  });
+  const [qrDataUrl, signatureImageUrl] = await Promise.all([
+    QRCode.toDataURL(`${origin}${certificate.verificationPath}`, {
+      margin: 1,
+      width: 180,
+      color: { dark: "#102B55", light: "#FFFFFF" },
+    }),
+    getAdminCertificateSignatureUrl(),
+  ]);
 
   return (
     <main className={workspace.workspace}>
@@ -73,6 +76,7 @@ export default async function AdminCertificatePrintPage({
         issuedAt={certificate.issuedAt}
         issuerName={certificate.issuerName}
         verificationQrDataUrl={qrDataUrl}
+        signatureImageUrl={signatureImageUrl}
       />
     </main>
   );
