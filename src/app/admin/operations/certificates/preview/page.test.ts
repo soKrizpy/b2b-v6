@@ -67,7 +67,7 @@ describe("Admin certificate template preview", () => {
     const html = renderToStaticMarkup(await CertificateTemplatePreviewPage({
       searchParams: Promise.resolve({ tier: "not-a-tier" }),
     }));
-    expect(html).toContain("Unggul");
+    expect(html).toContain("Excellent");
   });
 
   it("is excluded from search indexing", () => {
