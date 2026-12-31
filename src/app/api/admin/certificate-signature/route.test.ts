@@ -20,7 +20,7 @@ vi.mock("@/lib/supabase/admin", () => ({
 }));
 vi.mock("@/lib/admin/certificate-signature", () => ({
   CERTIFICATE_SIGNATURE_BUCKET: "b2b-certificate-assets",
-  CERTIFICATE_SIGNATURE_PATHS: ["admin-signature.png", "admin-signature.webp"],
+  CERTIFICATE_SIGNATURE_PATH: "admin-signature",
   getAdminCertificateSignatureUrl: mocks.signatureUrl,
 }));
 
@@ -56,11 +56,10 @@ describe("Admin certificate signature API", () => {
   it("accepts valid PNG bytes and stores them privately", async () => {
     const response = await POST(uploadRequest(new File([png], "signature.png", { type: "image/png" })));
     expect(response.status).toBe(200);
-    expect(mocks.upload).toHaveBeenCalledWith("admin-signature.png", png, expect.objectContaining({
+    expect(mocks.upload).toHaveBeenCalledWith("admin-signature", png, expect.objectContaining({
       contentType: "image/png",
       upsert: true,
     }));
-    expect(mocks.remove).toHaveBeenCalledWith(["admin-signature.webp"]);
   });
 
   it("rejects SVG even when submitted as a file", async () => {
@@ -90,6 +89,6 @@ describe("Admin certificate signature API", () => {
       headers: { origin: "https://bits2bytes.example" },
     }));
     expect(response.status).toBe(200);
-    expect(mocks.remove).toHaveBeenCalledWith(["admin-signature.png", "admin-signature.webp"]);
+    expect(mocks.remove).toHaveBeenCalledWith(["admin-signature"]);
   });
 });
