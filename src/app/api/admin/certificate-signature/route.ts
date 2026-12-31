@@ -4,7 +4,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isSameOriginRequest } from "@/lib/security/request-origin";
 import {
   CERTIFICATE_SIGNATURE_BUCKET,
-  CERTIFICATE_SIGNATURE_PATHS,
+  CERTIFICATE_SIGNATURE_PATH,
   getAdminCertificateSignatureUrl,
 } from "@/lib/admin/certificate-signature";
 
@@ -61,16 +61,13 @@ export async function POST(request: Request) {
     }
 
     const admin = createSupabaseAdminClient();
-    const path = candidate.type === "image/png" ? CERTIFICATE_SIGNATURE_PATHS[0] : CERTIFICATE_SIGNATURE_PATHS[1];
-    const { error } = await admin.storage.from(CERTIFICATE_SIGNATURE_BUCKET).upload(path, bytes, {
+    const { error } = await admin.storage.from(CERTIFICATE_SIGNATURE_BUCKET).upload(CERTIFICATE_SIGNATURE_PATH, bytes, {
       contentType: candidate.type,
       cacheControl: "3600",
       upsert: true,
     });
     if (error) return json(503, { error: "Tanda tangan gagal disimpan. Pastikan migrasi bucket sudah dijalankan." });
 
-    const obsolete = CERTIFICATE_SIGNATURE_PATHS.filter((item) => item !== path);
-    await admin.storage.from(CERTIFICATE_SIGNATURE_BUCKET).remove([...obsolete]);
     return json(200, { success: true, signatureUrl: await getAdminCertificateSignatureUrl() });
   } catch (error) {
     if (error instanceof AuthorizationError) return json(error.status, { error: "Akses Admin diperlukan." });
@@ -83,7 +80,7 @@ export async function DELETE(request: Request) {
   try {
     await requireAdmin();
     const admin = createSupabaseAdminClient();
-    const { error } = await admin.storage.from(CERTIFICATE_SIGNATURE_BUCKET).remove([...CERTIFICATE_SIGNATURE_PATHS]);
+    const { error } = await admin.storage.from(CERTIFICATE_SIGNATURE_BUCKET).remove([CERTIFICATE_SIGNATURE_PATH]);
     if (error) return json(503, { error: "Tanda tangan belum dapat dihapus." });
     return json(200, { success: true, signatureUrl: null });
   } catch (error) {
