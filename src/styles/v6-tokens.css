@@ -1071,3 +1071,26 @@ html[data-theme="dark"] .v6-auth-brand-mark--dark { display: block; }
   }
 }
 
+
+
+/* Admin De-AI polish — restrained hierarchy and clean operational lists. */
+.admin-operations-workspace-groups { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:var(--v6-space-4); }
+.admin-operations-workspace-group { display:flex; flex-direction:column; min-width:0; padding:var(--v6-space-5); }
+.admin-operations-workspace-group > div:first-child h3 { margin:0; color:var(--v6-color-text); }
+.admin-operations-workspace-group > div:first-child p { margin:var(--v6-space-2) 0 0; color:var(--v6-color-text-muted); font-size:var(--v6-text-sm); line-height:var(--v6-leading-normal); }
+.admin-operations-workspace-links { display:grid; gap:0; margin-top:var(--v6-space-4); }
+.admin-operations-workspace-link { display:flex; align-items:center; justify-content:space-between; gap:var(--v6-space-3); min-width:0; padding:var(--v6-space-3) 0; border:0; border-top:1px solid var(--v6-color-border); border-radius:0; color:var(--v6-color-text); text-decoration:none; transition:color var(--v6-transition-fast),background-color var(--v6-transition-fast); }
+.admin-operations-workspace-link:hover { color:var(--v6-color-primary); background:var(--v6-color-surface-muted); text-decoration:none; }
+.admin-operations-workspace-link > span:first-child { display:grid; gap:var(--v6-space-1); min-width:0; }
+.admin-operations-workspace-link strong { font-size:var(--v6-text-sm); }
+.admin-operations-workspace-link small { color:var(--v6-color-text-muted); font-size:var(--v6-text-xs); line-height:1.45; }
+.admin-operations-metric-note { margin:var(--v6-space-3) 0 0; color:var(--v6-color-text-muted); font-size:var(--v6-text-xs); }
+.admin-schedule-grid .admin-schedule-day small { white-space:nowrap; font-size:clamp(9px,1vw,11px); }
+.admin-schedule-add-secondary { opacity:.88; }
+.admin-lesson-program-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--v6-space-4); align-items:start; }
+.admin-lesson-program-card { min-width:0; }
+.admin-lesson-program-card > summary.admin-lesson-module-summary { align-items:center; gap:var(--v6-space-3); padding:var(--v6-space-4); }
+.admin-lesson-program-icon { width:27px; height:27px; flex:0 0 27px; fill:none; stroke:var(--v6-color-primary); stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+.admin-lesson-topic-count { flex:0 0 auto; white-space:nowrap; }
+@media (max-width:980px) { .admin-operations-workspace-groups,.admin-lesson-program-grid { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:680px) { .admin-operations-workspace-groups,.admin-lesson-program-grid { grid-template-columns:minmax(0,1fr); } .admin-operations-workspace-group { padding:var(--v6-space-4); } .admin-lesson-program-card > summary.admin-lesson-module-summary { padding:var(--v6-space-3); } .admin-lesson-topic-count { font-size:var(--v6-text-xs); } }

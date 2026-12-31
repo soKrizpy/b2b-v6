@@ -64,14 +64,14 @@ export default async function AdminOverviewPage({
       <div>
         <h1>Beranda</h1>
         <p className="admin-overview-date">{todayLabel}</p>
-        <p className="admin-overview-intro">Semua hal penting untuk mengelola kegiatan belajar, dalam satu tempat.</p>
+        <p className="admin-overview-intro">Pantau jadwal hari ini dan laporan yang perlu ditindak.</p>
       </div>
       <Link className="mpin-button admin-overview-primary-action" href="/admin/schedule">+ Buat jadwal kelas</Link>
     </header>
 
     <section className="admin-operations-section admin-overview-summary" aria-labelledby="overview-summary-heading">
       <div className="admin-overview-section-title">
-        <div><p className="mpin-eyebrow">SEKILAS OPERASIONAL</p><h2 id="overview-summary-heading">Ringkasan hari ini</h2></div>
+        <div><h2 id="overview-summary-heading">Ringkasan hari ini</h2></div>
       </div>
       <nav className="admin-report-range-filter" aria-label="Rentang sesi belum dilaporkan">
         <span>Rentang pantauan:</span>
@@ -97,7 +97,7 @@ export default async function AdminOverviewPage({
     <div className="admin-overview-workspace bento-grid-3">
       <section className="admin-operations-section admin-overview-agenda bento-span-2" aria-labelledby="today-classes-heading">
         <div className="admin-operations-section-heading">
-          <div><p className="mpin-eyebrow">AGENDA · {todayLabel}</p><h2 id="today-classes-heading">Kelas hari ini</h2></div>
+          <div><h2 id="today-classes-heading">Kelas hari ini</h2></div>
           <span className="admin-operations-live">{todayClasses.length} kelas</span>
         </div>
         {todayClasses.length === 0 ? (
@@ -122,8 +122,8 @@ export default async function AdminOverviewPage({
 
       <aside className="admin-overview-shortcuts" aria-labelledby="overview-shortcuts-heading">
         <div>
-          <p className="mpin-eyebrow">TINDAKAN CEPAT</p>
-          <h2 id="overview-shortcuts-heading">Perlu Perhatian</h2>
+          
+          <h2 id="overview-shortcuts-heading">Perlu perhatian</h2>
         </div>
         {(() => {
           const attentionItems = [

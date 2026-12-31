@@ -12,7 +12,7 @@ const groups = [
     description: "Kelola sesi belajar, presensi, dan pembagian Tutor.",
     links: [
       { label: "Kelas & Presensi", description: "Daftar sesi, presensi, dan status kelas", href: "/admin/operations/meetings" },
-      { label: "Penugasan Tutor", description: "Penugasan Tutor dan riwayat siswa", href: "/admin/operations/assignments" },
+      { label: "Penugasan Tutor", description: "Atur Tutor untuk siswa dan lihat riwayat penugasannya", href: "/admin/operations/assignments" },
     ],
   },
   {
@@ -21,7 +21,7 @@ const groups = [
     description: "Kelola tagihan dan evaluasi bulanan keluarga.",
     links: [
       { label: "Invoice & Pembayaran", description: "Tagihan, rincian sesi, dan status pembayaran", href: "/admin/operations/billing" },
-      { label: "Laporan Progres Bulanan", description: "Review dan publikasi laporan bulanan", href: "/admin/operations/reports" },
+      { label: "Laporan Progres Bulanan", description: "Tinjau dan publikasikan laporan bulanan", href: "/admin/operations/reports" },
     ],
   },
   {
@@ -39,6 +39,7 @@ export default async function AdminOperationsPage() {
   catch (error) { if (error instanceof AuthorizationError) redirect("/admin/login"); throw error; }
 
   const overview = await getOperationsOverview();
+  const ungroupedMeetings = overview.meetings - overview.scheduledMeetings - overview.completedMeetings;
   const metrics = [
     { label: "Total sesi", value: overview.meetings },
     { label: "Sesi terjadwal", value: overview.scheduledMeetings },
@@ -51,20 +52,21 @@ export default async function AdminOperationsPage() {
   return <main className="page admin-operations">
     <header className="admin-operations-header">
       <div>
-        <p className="mpin-eyebrow">BITS2BYTES · ADMIN</p>
+        
         <h1>Operasional</h1>
         <p>Ringkasan aktivitas dan pintasan ke area kerja Admin.</p>
       </div>
     </header>
     <section className="admin-operations-section" aria-labelledby="operations-overview-title">
       <div className="admin-operations-section-heading">
-        <div><p className="mpin-eyebrow">RINGKASAN</p><h2 id="operations-overview-title">Aktivitas operasional</h2></div>
+        <div><h2 id="operations-overview-title">Aktivitas operasional</h2></div>
       </div>
       <div className="admin-operations-metrics">{metrics.map((metric) => <article className="admin-operations-metric" key={metric.label}><span>{metric.label}</span><strong>{metric.value.toLocaleString("id-ID")}</strong></article>)}</div>
+      {ungroupedMeetings !== 0 ? <p className="admin-operations-metric-note">{ungroupedMeetings > 0 ? `Ada ${ungroupedMeetings.toLocaleString("id-ID")} sesi dengan status lain atau belum dikelompokkan.` : "Jumlah sesi terjadwal dan selesai melebihi total sesi. Periksa kembali data status."}</p> : null}
     </section>
     <section className="admin-operations-section" aria-labelledby="operations-workspaces-title">
       <div className="admin-operations-section-heading">
-        <div><p className="mpin-eyebrow">AREA KERJA</p><h2 id="operations-workspaces-title">Pilih kebutuhan</h2></div>
+        <div><h2 id="operations-workspaces-title">Pilih kebutuhan</h2></div>
       </div>
       <div className="admin-operations-module-list admin-operations-workspace-groups">
         {groups.map((group) => <article className="admin-operations-module admin-operations-workspace-group" key={group.id}>
