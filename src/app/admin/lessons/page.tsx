@@ -60,15 +60,15 @@ export default async function AdminLessonsPage(props: { searchParams?: Promise<{
   })).filter((program) => program.modules.length > 0);
 
   return <main className="page admin-lessons-page">
-    <header className="admin-operations-header"><div><p className="mpin-eyebrow">BITS2BYTES · ADMIN</p><h1>Materi &amp; Proyek</h1><p>Kelola materi, proyek, dan informasi kurikulum tanpa mengubah progres siswa.</p></div></header>
+    <header className="admin-operations-header"><div><h1>Materi &amp; Proyek</h1><p>Kelola materi, proyek, dan informasi kurikulum tanpa mengubah progres siswa.</p></div></header>
     <div className="admin-lesson-program-grid">
       {programs.map((program) => {
         const programTopicCount = program.modules.reduce((total, item) => total + item.topics.length, 0);
         const programHasRequestedTopic = program.modules.some(({ topics }) => topics.some((topic) => topic.id === requestedTopicId));
         return <details key={program.key} className="admin-lesson-module-card admin-lesson-program-card" open={programHasRequestedTopic}>
           <summary className="admin-lesson-module-summary">
-            <span style={{ display: "grid", gap: 6 }}>
-              <span style={{ display: "flex", alignItems: "center", gap: 9 }}>
+            <span className="admin-lesson-program-summary-main">
+              <span className="admin-lesson-program-summary-title-row">
                 <ProgramIcon name={program.icon} />
                 <strong className="admin-lesson-module-summary-title">{program.title}</strong>
               </span>
