@@ -280,8 +280,7 @@
 }
 
 @media print {
-  :global(html),
-  :global(body) {
+  :global(body):has(.sheet) {
     width: 297mm !important;
     height: 210mm !important;
     margin: 0 !important;
@@ -289,7 +288,7 @@
     background: #fff !important;
   }
 
-  :global(body *) {
+  :global(body):has(.sheet) * {
     visibility: hidden;
   }
 
@@ -299,7 +298,8 @@
   }
 
   .sheet {
-    position: absolute;
+    position: fixed;
+    z-index: 999999;
     inset: 0 auto auto 0;
     width: 297mm !important;
     height: 210mm !important;
@@ -325,14 +325,15 @@
   .qrBlock img { width: 25mm; height: 25mm; }
   .footer { grid-template-columns: minmax(0, 1fr) 30mm minmax(0, 1fr); }
   .previewMark { top: 8mm; right: 10mm; }
-  :global(.no-print),
-  :global(.admin-sidebar),
-  :global(.admin-topbar),
-  :global(.admin-mobile-nav),
-  :global(.admin-bottom-nav),
-  :global(.admin-navigation),
-  :global(.admin-workspace-header),
-  :global(.admin-shell-header) {
+
+  :global(body):has(.sheet) :global(.no-print),
+  :global(body):has(.sheet) :global(.admin-sidebar),
+  :global(body):has(.sheet) :global(.admin-topbar),
+  :global(body):has(.sheet) :global(.admin-mobile-nav),
+  :global(body):has(.sheet) :global(.admin-bottom-nav),
+  :global(body):has(.sheet) :global(.admin-navigation),
+  :global(body):has(.sheet) :global(.admin-workspace-header),
+  :global(body):has(.sheet) :global(.admin-shell-header) {
     display: none !important;
   }
 }
