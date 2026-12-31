@@ -1116,3 +1116,37 @@ html[data-theme="dark"] .v6-auth-brand-mark--dark { display: block; }
     grid-template-columns: 1fr;
   }
 }
+
+/* Admin Lessons — expanded program editor layout and bounded topic navigation. */
+.admin-lesson-program-grid.admin-lesson-program-grid {
+  align-items: start;
+}
+.admin-lesson-program-grid.admin-lesson-program-grid > details.admin-lesson-program-card[open] {
+  grid-column: 1 / -1;
+  height: auto;
+}
+@media (min-width: 901px) {
+  .admin-topic-editor.admin-topic-editor {
+    grid-template-columns: minmax(220px, 260px) minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .admin-topic-list.admin-topic-list {
+    max-height: 620px;
+    overflow-y: auto;
+  }
+}
+@media (max-width: 900px) {
+  .admin-topic-editor.admin-topic-editor {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+  }
+  .admin-topic-list.admin-topic-list {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+.admin-topic-form.admin-topic-form {
+  min-width: 0;
+}
