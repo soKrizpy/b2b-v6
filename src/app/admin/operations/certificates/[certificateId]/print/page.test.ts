@@ -73,7 +73,9 @@ describe("Admin certificate print page", () => {
     expect(html).toContain("Contoh Siswa");
     expect(html).toContain("Begin to Scratch");
     expect(html).toContain("Achievement");
-    expect(html).toContain("82/100");
+    expect(html).not.toContain("82/100");
+    expect(html).toContain("Scan to verify score &amp; learning details");
+    expect(html).toContain('src="/logo/b2b-green-256.webp"');
     expect(html).toContain("B2B-2026-0007");
     expect(html).toContain("Dwi Santoso S.T.");
     expect(html).toContain("Tim Akademik Bits2Bytes");
