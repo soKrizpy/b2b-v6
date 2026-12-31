@@ -1,5 +1,6 @@
 .sheet {
   --tier-accent: #B7E432;
+  --tier-secondary: #1E8A5B;
   --tier-soft: rgba(183, 228, 50, .12);
   position: relative;
   isolation: isolate;
@@ -18,46 +19,132 @@
   font-family: var(--v6-font-sans, "Nunito", "Segoe UI", Arial, sans-serif);
 }
 
-.sheet[data-tier="excellent"] { --tier-accent: #C89B2B; --tier-soft: rgba(200, 155, 43, .12); }
-.sheet[data-tier="achievement"] { --tier-accent: #1E8A5B; --tier-soft: rgba(183, 228, 50, .17); }
-.sheet[data-tier="completion"] { --tier-accent: #0F8B8D; --tier-soft: rgba(15, 139, 141, .11); }
-.sheet[data-tier="participant"] { --tier-accent: #4F6D8A; --tier-soft: rgba(79, 109, 138, .11); }
+.sheet[data-tier="excellent"] { --tier-accent: #C89B2B; --tier-secondary: #102B55; --tier-soft: rgba(200, 155, 43, .12); }
+.sheet[data-tier="achievement"] { --tier-accent: #B7E432; --tier-secondary: #1E8A5B; --tier-soft: rgba(183, 228, 50, .14); }
+.sheet[data-tier="completion"] { --tier-accent: #0F8B8D; --tier-secondary: #102B55; --tier-soft: rgba(15, 139, 141, .11); }
+.sheet[data-tier="participant"] { --tier-accent: #4F6D8A; --tier-secondary: #102B55; --tier-soft: rgba(79, 109, 138, .10); }
+
+/* Quiet geometric watermark: always behind readable content and the QR. */
+.sheet::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  content: "";
+  opacity: .065;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 1px 1px, var(--tier-secondary) 1px, transparent 1.5px),
+    linear-gradient(45deg, transparent 48.8%, var(--tier-accent) 49.5%, var(--tier-accent) 50.5%, transparent 51.2%);
+  background-size: 24px 24px, 72px 72px;
+  background-position: 12px 12px, center;
+}
+.sheet[data-tier="excellent"]::before {
+  opacity: .055;
+  background-image:
+    radial-gradient(circle, var(--tier-accent) 1px, transparent 1.6px),
+    repeating-conic-gradient(from 0deg at 50% 50%, transparent 0deg 14deg, var(--tier-accent) 14.5deg 15deg, transparent 15.5deg 30deg);
+  background-size: 26px 26px, 230px 230px;
+  background-position: 13px 13px, 82% 45%;
+}
+.sheet[data-tier="achievement"]::before {
+  opacity: .055;
+  background-image:
+    linear-gradient(30deg, transparent 47%, var(--tier-secondary) 48%, var(--tier-secondary) 49%, transparent 50%),
+    linear-gradient(150deg, transparent 47%, var(--tier-accent) 48%, var(--tier-accent) 49%, transparent 50%);
+  background-size: 34px 58px;
+}
+.sheet[data-tier="completion"]::before {
+  opacity: .05;
+  background-image:
+    radial-gradient(circle, transparent 0 20px, var(--tier-accent) 20.5px 21px, transparent 21.5px 34px, var(--tier-accent) 34.5px 35px, transparent 35.5px);
+  background-size: 150px 150px;
+  background-position: 88% 52%;
+}
+.sheet[data-tier="participant"]::before {
+  opacity: .06;
+  background-image:
+    radial-gradient(circle, var(--tier-secondary) 1px, transparent 1.6px),
+    repeating-linear-gradient(135deg, transparent 0 13px, var(--tier-accent) 13.5px 14px, transparent 14.5px 27px);
+  background-size: 18px 18px, 58px 58px;
+}
 
 .frame {
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 14px;
-  border: 1px solid rgba(16, 43, 85, .2);
+  border: 3px double rgba(16, 43, 85, .34);
   pointer-events: none;
+  background:
+    linear-gradient(var(--tier-accent), var(--tier-accent)) left top / 48px 3px no-repeat,
+    linear-gradient(var(--tier-accent), var(--tier-accent)) left top / 3px 48px no-repeat,
+    linear-gradient(var(--tier-accent), var(--tier-accent)) right top / 48px 3px no-repeat,
+    linear-gradient(var(--tier-accent), var(--tier-accent)) right top / 3px 48px no-repeat,
+    linear-gradient(var(--tier-accent), var(--tier-accent)) left bottom / 48px 3px no-repeat,
+    linear-gradient(var(--tier-accent), var(--tier-accent)) left bottom / 3px 48px no-repeat,
+    linear-gradient(var(--tier-accent), var(--tier-accent)) right bottom / 48px 3px no-repeat,
+    linear-gradient(var(--tier-accent), var(--tier-accent)) right bottom / 3px 48px no-repeat;
 }
-.frame::before, .frame::after {
+.frame::before,
+.frame::after {
   position: absolute;
   content: "";
-  width: 76px;
-  height: 76px;
-  border-color: var(--tier-accent);
-  border-style: solid;
+  width: 38px;
+  height: 38px;
+  border: 2px solid var(--tier-accent);
+  pointer-events: none;
 }
-.frame::before { top: -1px; left: -1px; border-width: 4px 0 0 4px; }
-.frame::after { right: -1px; bottom: -1px; border-width: 0 4px 4px 0; }
+.frame::before { top: 5px; left: 5px; border-right: 0; border-bottom: 0; }
+.frame::after { right: 5px; bottom: 5px; border-left: 0; border-top: 0; }
 
-.sheet[data-tier="excellent"] .frame { border: 1px solid rgba(200, 155, 43, .48); }
+.sheet[data-tier="excellent"] .frame {
+  border: 4px double rgba(200, 155, 43, .56);
+  box-shadow: inset 0 0 0 4px rgba(200, 155, 43, .08);
+}
 .sheet[data-tier="excellent"] .frame::before,
 .sheet[data-tier="excellent"] .frame::after {
-  width: 86px; height: 86px;
-  box-shadow: 5px 5px 0 -2px #fff, 7px 7px 0 -2px var(--tier-accent);
+  width: 48px;
+  height: 48px;
+  border-width: 3px;
+  box-shadow: 4px 4px 0 -2px #fff, 6px 6px 0 -2px var(--tier-accent);
 }
-.sheet[data-tier="achievement"] .frame { border: 2px solid rgba(30, 138, 91, .45); }
+.sheet[data-tier="achievement"] .frame {
+  border: 3px solid rgba(30, 138, 91, .48);
+  box-shadow: inset 0 0 0 4px rgba(183, 228, 50, .12);
+}
 .sheet[data-tier="achievement"] .frame::before,
-.sheet[data-tier="achievement"] .frame::after { width: 64px; height: 64px; border-width: 5px 0 0 5px; }
-.sheet[data-tier="completion"] .frame { border: 3px double rgba(15, 139, 141, .48); border-radius: 18px; }
+.sheet[data-tier="achievement"] .frame::after {
+  width: 42px;
+  height: 42px;
+  border-width: 4px;
+  border-color: var(--tier-secondary);
+}
+.sheet[data-tier="completion"] .frame {
+  border: 4px double rgba(15, 139, 141, .5);
+  border-radius: 16px;
+  box-shadow: inset 0 0 0 4px rgba(15, 139, 141, .055);
+}
 .sheet[data-tier="completion"] .frame::before,
-.sheet[data-tier="completion"] .frame::after { width: 70px; height: 70px; border-radius: 14px; border-width: 3px 0 0 3px; }
-.sheet[data-tier="participant"] .frame { border: 1px solid rgba(79, 109, 138, .4); }
+.sheet[data-tier="completion"] .frame::after {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  border-width: 3px;
+}
+.sheet[data-tier="participant"] .frame {
+  border: 3px double rgba(79, 109, 138, .5);
+  box-shadow: inset 0 0 0 4px rgba(79, 109, 138, .055);
+}
 .sheet[data-tier="participant"] .frame::before,
-.sheet[data-tier="participant"] .frame::after { width: 54px; height: 54px; border-width: 2px 0 0 2px; }
+.sheet[data-tier="participant"] .frame::after {
+  width: 40px;
+  height: 40px;
+  border-width: 3px;
+  border-color: var(--tier-secondary);
+}
 
 .brand {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,9 +156,17 @@
 .brand p { margin: 0; font-size: clamp(9px, .95vw, 12px); font-weight: 850; letter-spacing: .19em; }
 .brand p span { color: #91B51B; }
 
-.content { position: relative; width: 100%; text-align: center; margin: .8% auto 1.2%; }
-.emblemWrap { display: flex; justify-content: center; margin: 0 auto 5px; color: var(--tier-accent); }
-.emblem { display: block; width: 38px; height: 38px; }
+.content {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  text-align: center;
+  margin: .8% auto 1.2%;
+  padding-inline: 2.5%;
+  box-sizing: border-box;
+}
+.emblemWrap { display: flex; justify-content: center; margin: 0 auto 5px; color: var(--tier-secondary); }
+.emblem { display: block; width: 42px; height: 42px; }
 .kicker { margin: 0 0 8px; color: #718096; font-size: clamp(8px, .82vw, 10px); font-weight: 850; letter-spacing: .25em; }
 .title { margin: 0; color: #102B55; font-size: clamp(25px, 3.25vw, 42px); line-height: 1.14; font-weight: 900; letter-spacing: -.045em; }
 .intro { margin: 1.7% 0 .55%; color: #64748B; font-size: clamp(10px, 1.05vw, 14px); font-weight: 600; }
@@ -87,7 +182,15 @@
   font-weight: 900;
   letter-spacing: -.035em;
 }
-.description { margin: 1.1% 0 .45%; color: #64748B; font-size: clamp(9px, .95vw, 12px); line-height: 1.5; }
+.description {
+  max-width: 760px;
+  margin: 1.1% auto .55%;
+  color: #52647D;
+  font-size: clamp(9px, .95vw, 12px);
+  line-height: 1.55;
+  font-weight: 650;
+  text-wrap: balance;
+}
 .module { margin: 0; color: #17243a; font-size: clamp(15px, 1.65vw, 21px); line-height: 1.3; font-weight: 850; }
 .achievement {
   display: inline-flex;
@@ -99,14 +202,24 @@
   border-radius: 999px;
   background: var(--tier-soft);
 }
-.sheet[data-tier="excellent"] .achievement { border-radius: 8px; box-shadow: 0 0 0 2px rgba(200, 155, 43, .12); }
-.sheet[data-tier="achievement"] .achievement { border-radius: 6px; border-width: 2px; }
-.sheet[data-tier="completion"] .achievement { border-radius: 12px 12px 4px 4px; }
-.sheet[data-tier="participant"] .achievement { border-radius: 4px; border-style: dashed; }
+.sheet[data-tier="excellent"] .achievement { border-radius: 8px; box-shadow: 0 0 0 2px rgba(200, 155, 43, .12), inset 0 0 0 2px rgba(200, 155, 43, .1); }
+.sheet[data-tier="achievement"] .achievement { border-radius: 6px 14px 6px 14px; border-width: 2px; }
+.sheet[data-tier="completion"] .achievement { border-radius: 18px 18px 5px 5px; }
+.sheet[data-tier="participant"] .achievement { border-radius: 6px; border-style: solid; box-shadow: inset 0 -3px 0 rgba(79, 109, 138, .12); }
 .tierLabel { color: #718096; font-size: 8px; font-weight: 900; letter-spacing: .15em; }
-.tier { color: var(--tier-accent); font-size: 12px; font-weight: 900; }
+.tier { color: var(--tier-secondary); font-size: 12px; font-weight: 900; }
 
-.footer { display: grid; grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr); align-items: end; gap: 24px; width: 100%; color: #334155; font-size: 10px; }
+.footer {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px minmax(0, 1fr);
+  align-items: end;
+  gap: 24px;
+  width: 100%;
+  color: #334155;
+  font-size: 10px;
+}
 .footerMeta p { display: flex; flex-direction: column; gap: 4px; margin: 0 0 9px; }
 .footerMeta p:last-child { margin-bottom: 0; }
 .footerMeta span, .signature > span { color: #718096; font-size: 8px; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
@@ -120,22 +233,51 @@
 .signature small { color: #718096; font-size: 8px; }
 .signatureImage { display: block; width: 72%; max-width: 190px; height: 42px; object-fit: contain; object-position: right bottom; margin-top: 8px; }
 
-.previewMark { position: absolute; top: 29px; right: 34px; padding: 5px 10px; border: 1px solid rgba(16, 43, 85, .2); border-radius: 999px; background: rgba(183, 228, 50, .16); color: #526D0C; font-size: 8px; font-weight: 900; letter-spacing: .13em; }
+.previewMark {
+  position: absolute;
+  z-index: 1;
+  top: 29px;
+  right: 34px;
+  padding: 5px 10px;
+  border: 1px solid rgba(16, 43, 85, .2);
+  border-radius: 999px;
+  background: rgba(183, 228, 50, .16);
+  color: #526D0C;
+  font-size: 8px;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
 .cornerAccent {
   position: absolute;
-  right: -48px;
-  top: -62px;
-  z-index: -1;
-  width: 170px;
-  height: 170px;
-  border: 1px solid color-mix(in srgb, var(--tier-accent) 34%, white);
+  z-index: 0;
+  right: 17px;
+  bottom: 17px;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--tier-accent);
   border-radius: 50%;
-  box-shadow: 0 0 0 16px var(--tier-soft), 0 0 0 34px rgba(16, 43, 85, .025);
+  pointer-events: none;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--tier-accent), 0 0 0 10px var(--tier-soft);
 }
-.sheet[data-tier="excellent"] .cornerAccent { border: 3px double var(--tier-accent); border-radius: 50%; box-shadow: 0 0 0 7px #fff, 0 0 0 9px var(--tier-accent), 0 0 0 24px var(--tier-soft); }
-.sheet[data-tier="achievement"] .cornerAccent { border: 3px solid var(--tier-accent); border-radius: 8px; transform: rotate(45deg); }
-.sheet[data-tier="completion"] .cornerAccent { border: 4px double var(--tier-accent); border-radius: 30%; }
-.sheet[data-tier="participant"] .cornerAccent { border: 1px dashed var(--tier-accent); border-radius: 0; transform: rotate(45deg); }
+.sheet[data-tier="excellent"] .cornerAccent {
+  border: 3px double var(--tier-accent);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--tier-accent), 0 0 0 9px var(--tier-soft);
+}
+.sheet[data-tier="achievement"] .cornerAccent {
+  border-radius: 5px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--tier-secondary), 0 0 0 9px var(--tier-soft);
+}
+.sheet[data-tier="completion"] .cornerAccent {
+  border: 3px double var(--tier-accent);
+  border-radius: 35%;
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--tier-accent), 0 0 0 9px var(--tier-soft);
+}
+.sheet[data-tier="participant"] .cornerAccent {
+  border-radius: 7px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--tier-secondary), 0 0 0 9px var(--tier-soft);
+}
 
 @page { size: A4 landscape; margin: 0; }
 @media print {
@@ -150,17 +292,20 @@
     page-break-after: avoid; break-after: avoid-page;
     -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
   }
+  .sheet::before { opacity: .055; }
   .frame { inset: 4mm !important; }
-  .frame::before, .frame::after { width: 20mm; height: 20mm; }
+  .frame::before, .frame::after { width: 14mm; height: 14mm; }
   .brandLogo { width: 11mm; height: 11mm; }
   .brand p { font-size: 9pt; }
   .emblem { width: 10mm; height: 10mm; }
   .title { font-size: 31pt; }
   .recipient { font-size: 38pt; }
+  .description { max-width: 190mm; font-size: 9pt; }
   .module { font-size: 17pt; }
   .qrBlock img { width: 25mm; height: 25mm; }
   .footer { grid-template-columns: minmax(0, 1fr) 34mm minmax(0, 1fr); }
   .previewMark { top: 8mm; right: 10mm; }
+  .cornerAccent { right: 5mm; bottom: 5mm; width: 9mm; height: 9mm; }
   .signatureImage { height: 12mm; }
   :global(body):has(.sheet) :global(.no-print),
   :global(body):has(.sheet) :global(.admin-sidebar),
