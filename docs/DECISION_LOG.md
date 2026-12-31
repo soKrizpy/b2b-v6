@@ -1523,3 +1523,14 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Added a unit test for the workspace session subscription lifecycle.
 - No database, Supabase Auth settings, user/session records, MPIN, secrets, or Production deployment were changed. The keepalive does not override Supabase's configured inactivity or maximum-session limits; those settings are not exposed by the connected project-inspection tool.
 - Verification is pending on the exact Preview commit; authenticated E2E must use the configured dummy accounts and the isolated Preview URL, never Production.
+
+
+## 2026-12-31 — Certificate tier language, print accents, and Admin signature
+
+- Display-only certificate labels/titles are English: Excellent / Certificate of Excellence, Achievement / Certificate of Achievement, Completion / Certificate of Completion, and Participation / Certificate of Participation. The stored/query tier key remains `participant`; no database or Final Boss tier logic changes.
+- No previous per-tier certificate color rule was found in the repository. Adopted restrained print accents: warm gold for Excellent, Bits2Bytes lime/emerald for Achievement, teal for Completion, and steel/slate for Participation, all against navy `#102B55`.
+- Achievement preview score is corrected to 76/100 (within the existing 65–79 range). Completion continues to hide the score.
+- The shared template now supports optional Admin signature artwork. Default signer is Dwi Santoso S.T. / Tim Akademik Bits2Bytes; a non-empty issuer name on an existing certificate remains in use.
+- Added a private Supabase Storage bucket `b2b-certificate-assets` (1 MiB limit, PNG/WebP only) via additive migration `20261231190000_certificate_signature_storage.sql`. No new table, certificate row, RPC, Auth, MPIN, environment variable, or secret is introduced. The route uses the existing server-only Supabase admin client and `requireAdmin()`; browser clients cannot write to the bucket.
+- Owner explicitly authorized this feature and its additive migration definition. The migration is committed to `preview` but is **not applied** to Supabase by this change. Apply it through the established Supabase migration process before uploading a signature. The bucket is created by the migration; no manual bucket creation is needed.
+- PR #45 remains open and unmerged; no Production deployment. Run typecheck, tests, Next build, PR checks, and Preview deployment against the final head before claiming completion.
