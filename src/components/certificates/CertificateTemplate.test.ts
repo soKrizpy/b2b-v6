@@ -6,28 +6,28 @@ import CertificateTemplate, { type CertificateTier } from "./CertificateTemplate
 const base = {
   certificateNumber: "B2B-20261231-PREVIEW01",
   recipientName: "Nadia Pratama",
-  moduleTitle: "Scratch Creative Explorer · Contoh Modul",
+  moduleTitle: "Scratch Creative Explorer · Sample Module",
   score: 96,
   issueSource: "assessment" as const,
   issuedAt: "2026-12-31T05:00:00.000Z",
-  issuerName: "Tim Akademik Bits2Bytes",
+  issuerName: null,
   verificationQrDataUrl: "data:image/png;base64,FAKEQR",
   preview: true,
 };
 
 describe("CertificateTemplate", () => {
   it.each<[CertificateTier, string, string]>([
-    ["excellent", "Unggul", "Sertifikat Penyelesaian Modul"],
-    ["achievement", "Berprestasi", "Sertifikat Penyelesaian Modul"],
-    ["completion", "Penyelesaian", "Sertifikat Keikutsertaan / Penyelesaian"],
-    ["participant", "Partisipasi", "Sertifikat Penyelesaian Modul"],
-  ])("renders the %s tier in Indonesian", (tier, label, title) => {
+    ["excellent", "Excellent", "Certificate of Excellence"],
+    ["achievement", "Achievement", "Certificate of Achievement"],
+    ["completion", "Completion", "Certificate of Completion"],
+    ["participant", "Participation", "Certificate of Participation"],
+  ])("renders the %s tier in English", (tier, label, title) => {
     const html = renderToStaticMarkup(createElement(CertificateTemplate, { ...base, tier }));
     expect(html).toContain(label);
     expect(html).toContain(title);
     expect(html).toContain("Nadia Pratama");
     expect(html).toContain("B2B-20261231-PREVIEW01");
-    expect(html).toContain("Pindai untuk verifikasi");
+    expect(html).toContain("Scan to verify");
     expect(html).toContain("PRATINJAU · CONTOH");
   });
 
@@ -35,12 +35,12 @@ describe("CertificateTemplate", () => {
     const html = renderToStaticMarkup(
       createElement(CertificateTemplate, { ...base, tier: "completion", issueSource: "manual", score: null }),
     );
-    expect(html).not.toContain("Nilai");
+    expect(html).not.toContain("Score");
   });
 
   it("shows the score for an assessment certificate", () => {
     const html = renderToStaticMarkup(createElement(CertificateTemplate, { ...base, tier: "excellent" }));
-    expect(html).toContain("Nilai");
+    expect(html).toContain("Score");
     expect(html).toContain("96/100");
   });
 
@@ -48,6 +48,7 @@ describe("CertificateTemplate", () => {
     const html = renderToStaticMarkup(
       createElement(CertificateTemplate, { ...base, tier: "participant", issuerName: null }),
     );
-    expect(html).toContain("Admin Bits2Bytes");
+    expect(html).toContain("Dwi Santoso S.T.");
+    expect(html).toContain("Tim Akademik Bits2Bytes");
   });
 });
