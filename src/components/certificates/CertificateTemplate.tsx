@@ -12,29 +12,30 @@ export type CertificateTemplateProps = {
   issuedAt: string;
   issuerName: string | null;
   verificationQrDataUrl: string;
+  signatureImageUrl?: string | null;
   preview?: boolean;
 };
 
 const TIER_COPY: Record<CertificateTier, { label: string; title: string; description: string }> = {
   excellent: {
-    label: "Unggul",
-    title: "Sertifikat Penyelesaian Modul",
-    description: "atas pencapaian luar biasa dalam menyelesaikan modul pembelajaran",
+    label: "Excellent",
+    title: "Certificate of Excellence",
+    description: "for outstanding performance and exceptional dedication in completing the learning module",
   },
   achievement: {
-    label: "Berprestasi",
-    title: "Sertifikat Penyelesaian Modul",
-    description: "atas pencapaian dan ketekunan dalam menyelesaikan modul pembelajaran",
+    label: "Achievement",
+    title: "Certificate of Achievement",
+    description: "for demonstrated achievement, effort, and commitment throughout the learning module",
   },
   completion: {
-    label: "Penyelesaian",
-    title: "Sertifikat Keikutsertaan / Penyelesaian",
-    description: "atas partisipasi aktif dan penyelesaian rangkaian kegiatan pembelajaran",
+    label: "Completion",
+    title: "Certificate of Completion",
+    description: "for active participation and successful completion of the workshop or learning activities",
   },
   participant: {
-    label: "Partisipasi",
-    title: "Sertifikat Penyelesaian Modul",
-    description: "atas partisipasi dalam rangkaian pembelajaran modul",
+    label: "Participation",
+    title: "Certificate of Participation",
+    description: "in recognition of participation in the learning module and its activities",
   },
 };
 
@@ -59,51 +60,56 @@ export default function CertificateTemplate({
   issuedAt,
   issuerName,
   verificationQrDataUrl,
+  signatureImageUrl = null,
   preview = false,
 }: CertificateTemplateProps) {
   const copy = TIER_COPY[tier];
   const showScore = issueSource === "assessment" && tier !== "completion" && typeof score === "number";
 
   return (
-    <article className={styles.sheet} aria-label={`Sertifikat ${certificateNumber}`}>
+    <article className={styles.sheet} data-tier={tier} aria-label={copy.title + " " + certificateNumber}>
       <div className={styles.frame} aria-hidden="true" />
       {preview ? <div className={styles.previewMark}>PRATINJAU · CONTOH</div> : null}
 
       <header className={styles.brand}>
         <span className={styles.brandMark}>bits<span>2</span>bytes</span>
         <span className={styles.brandDivider} />
-        <p>BITS2BYTES <span>·</span> SERTIFIKAT DIGITAL</p>
+        <p>BITS2BYTES <span>·</span> DIGITAL CERTIFICATE</p>
       </header>
 
       <section className={styles.content}>
-        <p className={styles.kicker}>PENGHARGAAN PEMBELAJARAN</p>
+        <p className={styles.kicker}>LEARNING RECOGNITION</p>
         <h1 className={styles.title}>{copy.title}</h1>
-        <p className={styles.intro}>Dengan bangga diberikan kepada</p>
+        <p className={styles.intro}>Proudly presented to</p>
         <h2 className={styles.recipient}>{recipientName}</h2>
         <p className={styles.description}>{copy.description}</p>
         <p className={styles.module}>{moduleTitle}</p>
         <div className={styles.achievement}>
-          <span className={styles.tierLabel}>PREDIKAT</span>
+          <span className={styles.tierLabel}>DISTINCTION</span>
           <strong className={styles.tier}>{copy.label}</strong>
-          {showScore ? <span className={styles.score}>Nilai <strong>{score}/100</strong></span> : null}
+          {showScore ? <span className={styles.score}>Score <strong>{score}/100</strong></span> : null}
         </div>
       </section>
 
       <footer className={styles.footer}>
         <div className={styles.footerMeta}>
-          <p><span>Nomor sertifikat</span><strong>{certificateNumber}</strong></p>
-          <p><span>Tanggal terbit</span><strong>{formatIssuedDate(issuedAt)}</strong></p>
+          <p><span>Certificate number</span><strong>{certificateNumber}</strong></p>
+          <p><span>Date issued</span><strong>{formatIssuedDate(issuedAt)}</strong></p>
         </div>
         <div className={styles.qrBlock}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={verificationQrDataUrl} alt="QR Code verifikasi sertifikat" />
-          <span>Pindai untuk verifikasi</span>
+          <span>Scan to verify</span>
         </div>
         <div className={styles.signature}>
-          <span>Diterbitkan oleh</span>
-          <strong>{issuerName?.trim() || "Admin Bits2Bytes"}</strong>
+          <span>Authorized signature</span>
+          {signatureImageUrl ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img className={styles.signatureImage} src={signatureImageUrl} alt="Tanda tangan penerbit" />
+          ) : null}
           <i />
-          <small>Bits2Bytes · Tim Akademik</small>
+          <strong>{issuerName?.trim() || "Dwi Santoso S.T."}</strong>
+          <small>Tim Akademik Bits2Bytes</small>
         </div>
       </footer>
       <div className={styles.cornerAccent} aria-hidden="true" />
