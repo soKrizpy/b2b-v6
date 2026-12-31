@@ -142,6 +142,23 @@
   border-color: var(--tier-secondary);
 }
 
+
+.batikSideLeft {
+  position: absolute;
+  z-index: 0;
+  top: 25px;
+  bottom: 25px;
+  left: 25px;
+  width: 42px;
+  height: calc(100% - 50px);
+  color: var(--tier-accent);
+  opacity: .10;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, #000 0%, #000 42%, transparent 100%);
+}
+.sheet[data-tier="achievement"] .batikSideLeft { color: var(--tier-secondary); opacity: .11; }
+.sheet[data-tier="participant"] .batikSideLeft { color: var(--tier-secondary); opacity: .10; }
+
 .brand {
   position: relative;
   z-index: 1;
@@ -227,7 +244,7 @@
 .qrBlock { display: flex; flex-direction: column; align-items: center; gap: 5px; color: #53647B; font-size: 8px; font-weight: 750; text-align: center; }
 .qrBlock img { display: block; width: 82px; height: 82px; object-fit: contain; }
 .qrBlock span { max-width: 150px; line-height: 1.35; }
-.signature { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; text-align: right; }
+.signature { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; padding-right: 44px; padding-bottom: 14px; box-sizing: border-box; text-align: right; }
 .signature strong { color: #102B55; font-size: 11px; }
 .signature i { display: block; width: 72%; max-width: 190px; margin-top: 4px; border-top: 1px solid #AAB7C7; }
 .signature small { color: #718096; font-size: 8px; }
@@ -250,10 +267,10 @@
 .cornerAccent {
   position: absolute;
   z-index: 0;
-  right: 17px;
-  bottom: 17px;
-  width: 34px;
-  height: 34px;
+  right: 22px;
+  bottom: 22px;
+  width: 26px;
+  height: 26px;
   border: 2px solid var(--tier-accent);
   border-radius: 50%;
   pointer-events: none;
@@ -294,6 +311,7 @@
   }
   .sheet::before { opacity: .055; }
   .frame { inset: 4mm !important; }
+  .batikSideLeft { top: 5mm; bottom: 5mm; left: 5mm; width: 11mm; height: calc(100% - 10mm); opacity: .09; }
   .frame::before, .frame::after { width: 14mm; height: 14mm; }
   .brandLogo { width: 11mm; height: 11mm; }
   .brand p { font-size: 9pt; }
@@ -305,7 +323,8 @@
   .qrBlock img { width: 25mm; height: 25mm; }
   .footer { grid-template-columns: minmax(0, 1fr) 34mm minmax(0, 1fr); }
   .previewMark { top: 8mm; right: 18mm; }
-  .cornerAccent { right: 5mm; bottom: 5mm; width: 9mm; height: 9mm; }
+  .cornerAccent { right: 6mm; bottom: 6mm; width: 7mm; height: 7mm; }
+  .signature { padding-right: 14mm; padding-bottom: 4mm; }
   .signatureImage { height: 12mm; }
   :global(body):has(.sheet) :global(.no-print),
   :global(body):has(.sheet) :global(.admin-sidebar),
