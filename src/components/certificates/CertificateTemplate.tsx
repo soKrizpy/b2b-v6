@@ -1,4 +1,3 @@
-import Image from "next/image";
 import styles from "./CertificateTemplate.module.css";
 
 export type CertificateTier = "excellent" | "achievement" | "completion" | "participant";
@@ -71,7 +70,7 @@ export default function CertificateTemplate({
       {preview ? <div className={styles.previewMark}>PRATINJAU · CONTOH</div> : null}
 
       <header className={styles.brand}>
-        <span className={styles.brandMark}>b<span>2</span>b</span>
+        <span className={styles.brandMark}>bits<span>2</span>bytes</span>
         <span className={styles.brandDivider} />
         <p>BITS2BYTES <span>·</span> SERTIFIKAT DIGITAL</p>
       </header>
