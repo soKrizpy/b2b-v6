@@ -168,7 +168,7 @@ Gunakan label berikut untuk teks yang tampil ke pengguna. Label lama di bagian l
 | Tautan jadwal | **Link kelas** |
 | Tanggal | Format Indonesia dengan zona Asia/Jakarta, misalnya "13 Desember 2026" |
 
-Istilah yang sengaja dipertahankan: **Invoice** (umum di dunia bisnis), **Final Boss** (nama fitur), dan tingkat sertifikat **Excellent**, **Achievement**, **Participant**, **Completion** (sesuai desain sertifikat).
+Istilah yang sengaja dipertahankan: **Invoice** (umum di dunia bisnis), **Final Boss** (nama fitur), dan tingkat sertifikat **Excellent**, **Achievement**, **Completion**, **Participation** (sesuai desain sertifikat).
 
 Nilai data yang disimpan (misalnya status "Quiz tersedia" atau kunci kriteria `problem_solving`) tidak diubah; hanya teks yang tampil di layar yang mengikuti glosarium ini.
 
@@ -255,3 +255,12 @@ Nilai data yang disimpan (misalnya status "Quiz tersedia" atau kunci kriteria `p
 - Exit/Logout/Keluar controls use danger red in both modes, including their icons and labels.
 - Collapsed desktop sidebars show icons only; keep accessible names and tooltips. This includes the logout control. Expanding restores labels. Tablet/mobile compact navigation remains unchanged.
 - This rule supersedes earlier conflicting progress/star accent notes while leaving the Light Blue / Dark Violet primary colors intact.
+
+
+## 15. Certificate tier presentation — 2026-12-31
+
+- Certificate titles and visible tier labels are English: **Certificate of Excellence / Excellent**, **Certificate of Achievement / Achievement**, **Certificate of Completion / Completion**, and **Certificate of Participation / Participation**.
+- The internal tier key remains unchanged: `excellent`, `achievement`, `completion`, and `participant`. In particular, the database/query value `participant` must never be renamed to `participation`.
+- Certificate-only print accents harmonize with Bits2Bytes navy `#102B55`: Excellent uses warm gold/amber with a restrained double-corner seal; Achievement uses Bits2Bytes lime/emerald with a geometric ribbon treatment; Completion uses teal with a milestone-style double frame; Participation uses soft steel/slate with minimal dashed geometry.
+- Use `print-color-adjust: exact`; preserve high contrast and restrained A4 landscape print density. Completion certificates do not display a numeric score.
+- Signature artwork is optional. When present, contain it proportionally above the signature line. The printed signer fallback is **Dwi Santoso S.T.**, sublabel **Tim Akademik Bits2Bytes**; a stored issuer name remains authoritative when present.
