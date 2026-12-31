@@ -28,12 +28,12 @@ const SAMPLE_SCORES: Partial<Record<CertificateTier, number>> = {
 };
 
 async function resolveOrigin(): Promise<string> {
-  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
-  if (configured) return configured;
   const requestHeaders = await headers();
   const host = requestHeaders.get("x-forwarded-host") ?? requestHeaders.get("host");
   const proto = requestHeaders.get("x-forwarded-proto") ?? "https";
-  return host ? `${proto}://${host}` : "https://bits2bytes.vercel.app";
+  if (host) return `${proto}://${host}`;
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim().replace(/\/$/, "");
+  return configured || "https://bits2bytes.vercel.app";
 }
 
 export default async function CertificateTemplatePreviewPage({
@@ -52,7 +52,7 @@ export default async function CertificateTemplatePreviewPage({
   const tier: CertificateTier = TIERS.includes(params.tier as CertificateTier)
     ? params.tier as CertificateTier
     : "excellent";
-  const verificationPath = "/verify/certificate/preview-example-not-valid";
+  const verificationPath = "/verify/certificate/00000000-0000-4000-8000-000000000001";
   const verificationUrl = `${await resolveOrigin()}${verificationPath}`;
   const qrDataUrl = await QRCode.toDataURL(verificationUrl, {
     margin: 1,
