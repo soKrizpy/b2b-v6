@@ -1,5 +1,15 @@
 # AI Handoff — Current State (2026-12-16)
 
+## Admin certificate template redesign — 2026-12-31
+
+- Extracted the print artwork into the shared server component `src/components/certificates/CertificateTemplate.tsx`; both the official certificate print page and the sample preview render the same component.
+- Added `CertificateWorkspace.module.css` and `CertificateTemplate.module.css`. Print layout declares A4 landscape with zero page margin, hides surrounding navigation/toolbar, and requests exact color printing. CSS Module global print selectors are scoped through the local certificate sheet to avoid the pure-selector build error.
+- Added Admin-only `/admin/operations/certificates/preview?tier=excellent|achievement|completion|participant` with fictional data and `noindex,nofollow`. QR token is deliberately non-valid and is not inserted into the database.
+- Added the registry link, reusable component tests, preview authorization/tier tests, print-page regression updates, and authenticated Playwright coverage for the preview tier switcher.
+- Scope is frontend/UI/tests/docs only. No Supabase/database, schema, migrations, RLS, RPC, Auth/MPIN, secrets, environment variables, dependencies, or Production deployment changes.
+- PR: https://github.com/soKrizpy/b2b-v6/pull/45. Keep it open and unmerged pending owner review; do not deploy Production.
+
+
 ## Shared logout stale-session recovery — 2026-12-28
 
 - Owner explicitly authorized this narrow Auth/session exception: repair only the shared `POST /api/session/logout` stale-refresh-token path on `preview`.
