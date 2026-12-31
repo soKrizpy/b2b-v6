@@ -12,7 +12,7 @@ const tierLabel = (tier: string) => ({
   excellent: "Excellent",
   achievement: "Achievement",
   completion: "Completion",
-  participant: "Participant",
+  participant: "Participation",
 }[tier] ?? "Tidak diketahui");
 
 const dateLabel = (value: string) => new Date(value).toLocaleDateString("id-ID", {
@@ -64,10 +64,12 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
           <div><span>Nomor sertifikat</span><strong>{certificate.certificate_number}</strong></div>
           <div><span>Nama penerima</span><strong>{profileResult.data?.full_name?.trim() || "Nama belum tersedia"}</strong></div>
           <div><span>Program</span><strong>{moduleResult.data.title}</strong></div>
-          <div>
-            <span>Nilai</span>
-            <strong>{typeof certificate.score === "number" && Number.isFinite(certificate.score) ? `${certificate.score}/100` : "Belum dinilai"}</strong>
-          </div>
+          {certificate.tier !== "completion" ? (
+            <div>
+              <span>Nilai</span>
+              <strong>{typeof certificate.score === "number" && Number.isFinite(certificate.score) ? `${certificate.score}/100` : "Belum dinilai"}</strong>
+            </div>
+          ) : null}
           <div><span>Predikat</span><strong>{tierLabel(certificate.tier)}</strong></div>
           <div><span>Tanggal terbit</span><strong>{dateLabel(certificate.issued_at)}</strong></div>
         </div>
