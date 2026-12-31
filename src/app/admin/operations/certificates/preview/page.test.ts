@@ -53,7 +53,10 @@ describe("Admin certificate template preview", () => {
     expect(html).toContain("B2B-20261231-PREVIEW01");
     expect(html).toContain("Nadia Pratama");
     expect(html).toContain(label);
-    expect(html).not.toMatch(/(?:Score|Nilai)\\s*\\d+\\/100/);
+    expect(html).not.toContain("Score");
+    expect(html).not.toContain("96/100");
+    expect(html).not.toContain("76/100");
+    expect(html).not.toContain("48/100");
     expect(html).toContain("Scan to verify score &amp; learning details");
     expect(html).toContain('src="/logo/b2b-green-256.webp"');
     expect(html).toContain("Dwi Santoso S.T.");
