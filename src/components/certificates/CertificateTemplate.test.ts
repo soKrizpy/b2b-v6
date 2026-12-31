@@ -73,7 +73,7 @@ describe("CertificateTemplate", () => {
     expect(css).toMatch(/\.signature\s*\{[^}]*padding-right:\s*44px;[^}]*padding-bottom:\s*14px/);
     expect(css).toContain(".signature { padding-right: 14mm; padding-bottom: 4mm; }");
     expect(css).toMatch(/print-color-adjust:\s*exact\s*!important/);
-    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*right:\s*17px;[^}]*bottom:\s*17px/);
+    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*right:\s*22px;[^}]*bottom:\s*22px/);
   });
 
   it("uses the Admin fallback when no issuer is stored", () => {
