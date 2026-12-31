@@ -862,5 +862,38 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     await page.goto("/admin/operations/reports", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: "Laporan Progres Bulanan" })).toBeVisible();
+
+    // 9. Pratinjau sertifikat Admin harus memakai data dummy dan mendukung keempat predikat.
+    await page.goto("/admin/operations/certificates");
+    await expect(page.getByRole("heading", { name: "Sertifikat", exact: true })).toBeVisible();
+    const templatePreviewLink = page.getByRole("link", { name: "Pratinjau Template" });
+    await expect(templatePreviewLink).toBeVisible();
+    await templatePreviewLink.click();
+    await expect(page.getByRole("heading", { name: "Pratinjau Template Sertifikat" })).toBeVisible();
+
+    const certificateTiers = [
+      { query: "excellent", label: "Unggul", title: "Sertifikat Penyelesaian Modul", score: "96/100" },
+      { query: "achievement", label: "Berprestasi", title: "Sertifikat Penyelesaian Modul", score: "82/100" },
+      { query: "completion", label: "Penyelesaian", title: "Sertifikat Keikutsertaan / Penyelesaian", score: null },
+      { query: "participant", label: "Partisipasi", title: "Sertifikat Penyelesaian Modul", score: "48/100" },
+    ] as const;
+
+    for (const tier of certificateTiers) {
+      await page.goto(`/admin/operations/certificates/preview?tier=${tier.query}`);
+      await expect(page.getByRole("heading", { level: 1, name: tier.title })).toBeVisible();
+      await expect(page.getByText("PRATINJAU · CONTOH")).toBeVisible();
+      await expect(page.getByText("Nadia Pratama", { exact: true })).toBeVisible();
+      await expect(page.getByText("B2B-20261231-PREVIEW01", { exact: true })).toBeVisible();
+      await expect(page.getByText("Scratch Creative Explorer · Contoh Modul", { exact: true })).toBeVisible();
+      await expect(page.getByText("Pindai untuk verifikasi", { exact: true })).toBeVisible();
+      await expect(page.getByRole("img", { name: "QR Code verifikasi sertifikat" })).toBeVisible();
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex.*nofollow|nofollow.*noindex/);
+      await expect(page.getByRole("link", { name: tier.label })).toHaveAttribute("aria-current", "page");
+      if (tier.score) {
+        await expect(page.getByText(tier.score, { exact: false })).toBeVisible();
+      } else {
+        await expect(page.getByText(/Nilai\s*\d+\/100/)).toHaveCount(0);
+      }
+    }
   });
 });
