@@ -646,10 +646,6 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     }
 
     const radiogroups = page.locator('[role="radiogroup"]');
-    const groupCount = await radiogroups.count();
-    for (let idx = 0; idx < groupCount; idx += 1) {
-      await radiogroups.nth(idx).getByRole("radio", { name: "5 dari 5 bintang" }).click();
-    }
     const firstRatingStar = radiogroups.first().getByRole("radio", { name: "5 dari 5 bintang" });
     const starStyle = await firstRatingStar.evaluate((element) => ({
       fill: getComputedStyle(element).color,
@@ -661,18 +657,31 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     expect(starStyle.outlineWidth).toBe("1px");
 
     const tutorNoteField = page.getByLabel(/Catatan Tutor/i);
-    // Selalu tulis marker unik/deterministik agar draft lama dari run sebelumnya
-    // tidak membuat assertion Parent Hub membandingkan catatan yang salah.
-    const e2eTutorNote = `Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi. (Uji E2E Joni ${Date.now()})`;
-    await tutorNoteField.fill(e2eTutorNote);
+    let e2eTutorNote: string;
+    if (await tutorNoteField.isDisabled()) {
+      // Akun dummy dan database E2E bersifat persisten. Jika run sebelumnya
+      // sudah mengirim laporan, pertahankan immutable report dan verifikasi
+      // tampilan read-only; jangan mencoba menyimpan/mengirim ulang.
+      await expect(page.getByRole("status").filter({ hasText: /Laporan terkirim/i })).toBeVisible();
+      e2eTutorNote = await tutorNoteField.inputValue();
+      expect(e2eTutorNote.trim(), "Laporan terkirim harus tetap memiliki Catatan Tutor").not.toBe("");
+    } else {
+      const groupCount = await radiogroups.count();
+      for (let idx = 0; idx < groupCount; idx += 1) {
+        await radiogroups.nth(idx).getByRole("radio", { name: "5 dari 5 bintang" }).click();
+      }
+      // Gunakan marker unik hanya saat laporan masih dapat diedit.
+      e2eTutorNote = `Perkembangan belajar sangat baik dan aktif mencoba solusi selama sesi. (Uji E2E Joni ${Date.now()})`;
+      await tutorNoteField.fill(e2eTutorNote);
 
-    await page.getByRole("button", { name: "Simpan Draf" }).click();
-    await expect(page.getByText(/Draf laporan tersimpan/i)).toBeVisible();
+      await page.getByRole("button", { name: "Simpan Draf" }).click();
+      await expect(page.getByText(/Draf laporan tersimpan/i)).toBeVisible();
 
-    const submitReportButton = page.getByRole("button", { name: "Kirim Laporan" });
-    await expect(submitReportButton).toBeEnabled();
-    await submitReportButton.click();
-    await expect(page.getByText(/Laporan berhasil dikirim/i)).toBeVisible();
+      const submitReportButton = page.getByRole("button", { name: "Kirim Laporan" });
+      await expect(submitReportButton).toBeEnabled();
+      await submitReportButton.click();
+      await expect(page.getByText(/Laporan berhasil dikirim/i)).toBeVisible();
+    }
 
     const approveButton = page.getByRole("button", { name: "Setujui Proyek" });
     if (await approveButton.isVisible()) {
