@@ -108,6 +108,17 @@ export default function CertificateTemplate({
   return (
     <article className={styles.sheet} data-tier={tier} aria-label={copy.title + " " + certificateNumber}>
       <div className={styles.frame} aria-hidden="true" />
+      <svg className={styles.batikSideLeft} viewBox="0 0 72 900" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <pattern id="certificate-batik-kawung" width="72" height="72" patternUnits="userSpaceOnUse">
+            <path d="M36 5C27 14 27 25 36 36 45 25 45 14 36 5ZM36 67C27 58 27 47 36 36 45 47 45 58 36 67ZM5 36C14 27 25 27 36 36 25 45 14 45 5 36ZM67 36C58 27 47 27 36 36 47 45 58 45 67 36Z" fill="none" stroke="currentColor" strokeWidth="1.7" />
+            <path d="M36 18 54 36 36 54 18 36Z" fill="none" stroke="currentColor" strokeWidth="1.1" />
+            <circle cx="36" cy="36" r="3" fill="currentColor" />
+            <path d="M0 0 9 9M63 63 72 72M72 0 63 9M9 63 0 72" fill="none" stroke="currentColor" strokeWidth="1" />
+          </pattern>
+        </defs>
+        <rect width="72" height="900" fill="url(#certificate-batik-kawung)" />
+      </svg>
       {preview ? <div className={styles.previewMark}>PRATINJAU · CONTOH</div> : null}
 
       <header className={styles.brand}>
