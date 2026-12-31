@@ -84,7 +84,7 @@ describe("/verify/certificate/[token] public verification", () => {
           student_id: STUDENT_ID,
           module_id: 1,
           score: null,
-          tier: "completion",
+          tier: "achievement",
           certificate_number: "B2B-2026-0002",
           issued_at: "2026-12-05T00:00:00Z",
         },
@@ -95,6 +95,28 @@ describe("/verify/certificate/[token] public verification", () => {
     );
     expect(html).toContain("Belum dinilai");
     expect(html).not.toContain("null/100");
+  });
+
+
+  it("hides scores for completion certificates", async () => {
+    mocks.createSupabaseAdminClient.mockReturnValue(
+      makeAdminClient({
+        certificate: {
+          student_id: STUDENT_ID,
+          module_id: 1,
+          score: 76,
+          tier: "completion",
+          certificate_number: "B2B-2026-0003",
+          issued_at: "2026-12-05T00:00:00Z",
+        },
+      })
+    );
+    const html = renderToStaticMarkup(
+      await VerifyCertificatePage({ params: Promise.resolve({ token: VALID_TOKEN }) })
+    );
+    expect(html).toContain("Completion");
+    expect(html).not.toContain("76/100");
+    expect(html).not.toContain("Belum dinilai");
   });
 
   it("rejects malformed or unknown tokens with notFound", async () => {
