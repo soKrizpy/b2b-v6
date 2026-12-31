@@ -8,13 +8,8 @@ values (
   1048576,
   array['image/png', 'image/webp']::text[]
 )
-on conflict (id) do update
-set
-  public = false,
-  file_size_limit = 1048576,
-  allowed_mime_types = array['image/png', 'image/webp']::text[];
+on conflict (id) do nothing;
 
-drop policy if exists "certificate signature service role only" on storage.objects;
 create policy "certificate signature service role only"
 on storage.objects
 for all
