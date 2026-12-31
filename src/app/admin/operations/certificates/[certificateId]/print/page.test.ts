@@ -5,6 +5,7 @@ import { AuthorizationError } from "@/lib/auth/require-admin";
 const mocks = vi.hoisted(() => ({
   requireAdmin: vi.fn(),
   getAdminCertificateById: vi.fn(),
+  getSignatureUrl: vi.fn(),
   toDataURL: vi.fn(),
   headers: vi.fn(),
   redirect: vi.fn((path: string) => { throw new Error("REDIRECT:" + path); }),
@@ -16,6 +17,7 @@ vi.mock("@/lib/auth/require-admin", async (importOriginal) => {
   return { ...actual, requireAdmin: mocks.requireAdmin };
 });
 vi.mock("@/lib/admin/certificates", () => ({ getAdminCertificateById: mocks.getAdminCertificateById }));
+vi.mock("@/lib/admin/certificate-signature", () => ({ getAdminCertificateSignatureUrl: mocks.getSignatureUrl }));
 vi.mock("qrcode", () => ({ default: { toDataURL: mocks.toDataURL } }));
 vi.mock("next/headers", () => ({ headers: mocks.headers }));
 vi.mock("next/navigation", () => ({ redirect: mocks.redirect, notFound: mocks.notFound }));
@@ -45,6 +47,7 @@ describe("Admin certificate print page", () => {
     process.env.NEXT_PUBLIC_SITE_URL = "https://bits2bytes.vercel.app";
     mocks.requireAdmin.mockResolvedValue({ user: { id: "admin-1" } });
     mocks.getAdminCertificateById.mockResolvedValue(certificate);
+    mocks.getSignatureUrl.mockResolvedValue("https://signed.example/signature.png");
     mocks.toDataURL.mockResolvedValue("data:image/png;base64,QR");
     mocks.headers.mockResolvedValue(new Headers({ host: "localhost:3000" }));
   });
@@ -69,10 +72,12 @@ describe("Admin certificate print page", () => {
     const html = await render("7");
     expect(html).toContain("Contoh Siswa");
     expect(html).toContain("Begin to Scratch");
-    expect(html).toContain("Berprestasi");
+    expect(html).toContain("Achievement");
     expect(html).toContain("82/100");
     expect(html).toContain("B2B-2026-0007");
-    expect(html).toContain("Admin Bits2Bytes");
+    expect(html).toContain("Dwi Santoso S.T.");
+    expect(html).toContain("Tim Akademik Bits2Bytes");
+    expect(html).toContain("https://signed.example/signature.png");
     expect(html).toContain("data:image/png;base64,QR");
     expect(mocks.toDataURL).toHaveBeenCalledWith(
       "https://bits2bytes.vercel.app/verify/certificate/token-abc",
