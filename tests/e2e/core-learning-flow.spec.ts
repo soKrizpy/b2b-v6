@@ -894,6 +894,11 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       } else {
         await expect(page.getByText(/Nilai\s*\d+\/100/)).toHaveCount(0);
       }
+      const certificatePreviewScreenshot = await page.screenshot({ fullPage: true, animations: "disabled" });
+      await testInfo.attach(`admin-certificate-preview-${tier.query}`, {
+        body: certificatePreviewScreenshot,
+        contentType: "image/png",
+      });
     }
   });
 });
