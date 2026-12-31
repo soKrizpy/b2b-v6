@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 4.2% 6.2% 3.7%;
+  padding: 4.2% 6.2% 3.7% 10.5%;
   color: #17243a;
   background: #fff;
   box-shadow: 0 22px 64px rgba(16, 43, 85, .16);
@@ -260,7 +260,7 @@
     position: fixed; z-index: 999999; inset: 0 auto auto 0;
     width: 297mm !important; height: 210mm !important; min-height: 210mm !important;
     max-width: none !important; aspect-ratio: auto !important;
-    padding: 13mm 18mm 11mm !important; box-shadow: none !important;
+    padding: 13mm 18mm 11mm 35mm !important; box-shadow: none !important;
     page-break-after: avoid; break-after: avoid-page;
     -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
   }
