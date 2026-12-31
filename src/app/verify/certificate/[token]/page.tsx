@@ -43,11 +43,19 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
   const admin = createSupabaseAdminClient();
   const { data: certificate, error } = await admin
     .from("certificates")
-    .select("student_id,module_id,score,tier,certificate_number,issued_at,learning_record")
+    .select("student_id,module_id,score,tier,certificate_number,issued_at")
     .eq("verification_token", token)
     .maybeSingle();
 
   if (error || !certificate) notFound();
+
+  // learning_record is optional across existing certificate records/schemas.
+  // Read it separately so certificates created before that field remain verifiable.
+  const { data: learningRecordResult } = await admin
+    .from("certificates")
+    .select("learning_record")
+    .eq("verification_token", token)
+    .maybeSingle();
 
   const [profileResult, moduleResult] = await Promise.all([
     admin.from("profiles").select("full_name").eq("id", certificate.student_id).maybeSingle(),
@@ -55,7 +63,7 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
   ]);
   if (profileResult.error || moduleResult.error || !moduleResult.data) notFound();
 
-  const topics = learningTopics(certificate.learning_record);
+  const topics = learningTopics(learningRecordResult?.learning_record);
 
   return (
     <main className="page studio-public-stage" style={{ maxWidth: 760, margin: "0 auto", padding: "32px 18px" }}>
