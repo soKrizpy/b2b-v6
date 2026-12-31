@@ -1,5 +1,6 @@
 import { createElement } from "react";
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import CertificateTemplate, { type CertificateTier } from "./CertificateTemplate";
 
@@ -15,6 +16,13 @@ const base = {
   preview: true,
 };
 
+const descriptions: Record<CertificateTier, string> = {
+  excellent: "For outstanding mastery, creativity, and dedication in successfully completing the learning module",
+  achievement: "For remarkable skill growth, perseverance, and strong achievement throughout the learning module",
+  completion: "For active engagement, curiosity, and successfully completing every session of this learning program",
+  participant: "With warm appreciation for your enthusiasm, curiosity, and active participation throughout this learning journey",
+};
+
 describe("CertificateTemplate", () => {
   it.each<[CertificateTier, string, string]>([
     ["excellent", "Excellent", "Certificate of Excellence"],
@@ -25,6 +33,7 @@ describe("CertificateTemplate", () => {
     const html = renderToStaticMarkup(createElement(CertificateTemplate, { ...base, tier }));
     expect(html).toContain(label);
     expect(html).toContain(title);
+    expect(html).toContain(descriptions[tier]);
     expect(html).toContain("Nadia Pratama");
     expect(html).toContain("B2B-20261231-PREVIEW01");
     expect(html).toContain("Scan to verify score &amp; learning details");
@@ -39,6 +48,24 @@ describe("CertificateTemplate", () => {
     const html = renderToStaticMarkup(createElement(CertificateTemplate, { ...base, tier: "achievement", score: 76 }));
     expect(html).not.toMatch(/(?:Score|Nilai)\s*\d+\/100/);
     expect(html).not.toContain("76/100");
+  });
+
+  it("keeps the four tier descriptions warm and concise", () => {
+    for (const description of Object.values(descriptions)) {
+      expect(description.length).toBeLessThanOrEqual(120);
+      expect(description).not.toMatch(/[.!?]$/);
+    }
+  });
+
+  it("keeps corner ornaments behind the content and outside the footer safe area", () => {
+    const css = readFileSync(new URL("./CertificateTemplate.module.css", import.meta.url), "utf8");
+    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*z-index:\s*0/s);
+    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*pointer-events:\s*none/s);
+    expect(css).toMatch(/\.frame\s*\{[^}]*z-index:\s*0/s);
+    expect(css).toMatch(/\.frame\s*\{[^}]*pointer-events:\s*none/s);
+    expect(css).toMatch(/\.footer\s*\{[^}]*z-index:\s*1/s);
+    expect(css).toMatch(/print-color-adjust:\s*exact\s*!important/);
+    expect(css).toMatch(/\.cornerAccent\s*\{[^}]*right:\s*17px;[^}]*bottom:\s*17px/s);
   });
 
   it("uses the Admin fallback when no issuer is stored", () => {
