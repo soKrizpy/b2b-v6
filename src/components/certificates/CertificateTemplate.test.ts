@@ -66,6 +66,11 @@ describe("CertificateTemplate", () => {
     expect(css).toMatch(/\.footer\s*\{[^}]*z-index:\s*1/);
     expect(css).toMatch(/\.previewMark\s*\{[^}]*right:\s*72px/);
     expect(css).toContain(".previewMark { top: 8mm; right: 18mm; }");
+    expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*z-index:\s*0/);
+    expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*pointer-events:\s*none/);
+    expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*opacity:\s*\.10/);
+    expect(css).toMatch(/\.signature\s*\{[^}]*padding-right:\s*44px;[^}]*padding-bottom:\s*14px/);
+    expect(css).toContain(".signature { padding-right: 14mm; padding-bottom: 4mm; }");
     expect(css).toMatch(/print-color-adjust:\s*exact\s*!important/);
     expect(css).toMatch(/\.cornerAccent\s*\{[^}]*right:\s*17px;[^}]*bottom:\s*17px/);
   });
