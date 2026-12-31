@@ -26,13 +26,13 @@ import CertificatePrintPage from "./page";
 const certificate = {
   id: 7,
   certificateNumber: "B2B-2026-0007",
-  studentName: "Joni",
+  studentName: "Contoh Siswa",
   moduleTitle: "Begin to Scratch",
   score: 82,
   tier: "achievement",
   issueSource: "assessment",
   issuedAt: "2026-12-10T03:00:00Z",
-  issuerName: "Dwi San",
+  issuerName: null,
   verificationPath: "/verify/certificate/token-abc",
   verificationToken: "token-abc",
 };
@@ -65,12 +65,14 @@ describe("Admin certificate print page", () => {
     await expect(render("999")).rejects.toThrow("NOT_FOUND");
   });
 
-  it("renders the stored tier, score, number and a QR pointing to verification", async () => {
+  it("renders stored certificate data and a QR pointing to its verification route", async () => {
     const html = await render("7");
-    expect(html).toContain("Joni");
+    expect(html).toContain("Contoh Siswa");
     expect(html).toContain("Begin to Scratch");
-    expect(html).toContain("Predikat Achievement · Nilai 82/100");
+    expect(html).toContain("Berprestasi");
+    expect(html).toContain("82/100");
     expect(html).toContain("B2B-2026-0007");
+    expect(html).toContain("Admin Bits2Bytes");
     expect(html).toContain("data:image/png;base64,QR");
     expect(mocks.toDataURL).toHaveBeenCalledWith(
       "https://bits2bytes.vercel.app/verify/certificate/token-abc",
