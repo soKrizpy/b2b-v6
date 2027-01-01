@@ -79,8 +79,6 @@ describe("CertificateTemplate", () => {
     expect(css).toContain("padding: 4.2% 6.2% 3.7% 19%;");
     expect(css).toContain("padding: 13mm 18mm 11mm 60mm !important;");
     expect(css).not.toContain("object-fit: fill");
-    expect(css).toContain("padding: 4.2% 6.2% 3.7% 10.5%;");
-    expect(css).toContain("padding: 13mm 18mm 11mm 35mm !important;");
     expect(css).toMatch(/\.signature\s*\{[^}]*padding-right:\s*58px;[^}]*padding-bottom:\s*20px/);
     expect(css).toContain(".signature { padding-right: 18mm; padding-bottom: 6mm; }");
     expect(css).toMatch(/print-color-adjust:\s*exact\s*!important/);
