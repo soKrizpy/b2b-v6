@@ -109,7 +109,7 @@ export default async function StudentHomePage() {
         <p className="mpin-eyebrow">RUANG BELAJAR</p>
         <h2 id="student-dashboard-shortcuts-title">Laporan Belajar</h2>
         <p>Lihat rangkuman kegiatan dan perkembangan belajarmu.</p>
-        <Link className="student-dashboard-secondary" href="/student/parent-hub">Buka Parent Hub</Link>
+        <Link className="student-dashboard-primary student-dashboard-report-link" href="/student/parent-hub">Buka Laporan Belajar</Link>
       </aside>
       </div>
     </main>

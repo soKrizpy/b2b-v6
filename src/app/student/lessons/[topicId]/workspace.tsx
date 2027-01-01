@@ -756,7 +756,7 @@ export default function LessonWorkspace({
               submission: "🏁",
             };
             return (
-              <div key={key} style={{ display: "flex", alignItems: "center", flex: "0 0 auto" }}>
+              <div key={key} style={{ display: "flex", alignItems: "flex-start", flex: "0 0 auto" }}>
                 <button
                   type="button"
                   disabled={!canJump || targetStep < 0 || busy}
@@ -807,10 +807,10 @@ export default function LessonWorkspace({
                   >
                     {done ? "⭐" : nodeIcon[key]}
                   </span>
-                  <strong style={{ fontSize: 12, lineHeight: 1.25, textAlign: "center" }}>
-                    {key === "challenge" ? "Bonus" : stageLabels[key]}
+                  <strong style={{ minHeight: 30, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, lineHeight: 1.25, textAlign: "center" }}>
+                    {key === "challenge" ? "Bonus · Opsional" : stageLabels[key]}
                   </strong>
-                  <small style={{ fontSize: 10, lineHeight: 1.2, textAlign: "center", color: isCurrent ? "var(--v6-color-primary-text, var(--v6-color-primary, #125FC0))" : "var(--v6-color-text-muted, #5E6B64)" }}>
+                  <small style={{ minHeight: 24, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 10, lineHeight: 1.2, textAlign: "center", color: isCurrent ? "var(--v6-color-primary-text, var(--v6-color-primary, #125FC0))" : "var(--v6-color-text-muted, #5E6B64)" }}>
                     {key === "reflection"
                       ? (reflectionDone ? "✓ Ada cerita" : canJump ? "Opsional" : "🔒 Terkunci")
                       : done ? "✓ Selesai" : isCurrent ? "● Misi aktif" : "🔒 Terkunci"}
@@ -824,7 +824,7 @@ export default function LessonWorkspace({
                       height: 5,
                       flex: "0 0 20px",
                       borderRadius: 99,
-                      margin: "0 -2px 34px",
+                      margin: "27px -2px 0",
                       background: done ? "var(--v6-color-success, #22c55e)" : "var(--border, #cbd5e1)",
                     }}
                   />
