@@ -228,7 +228,7 @@ export default async function TutorHomePage() {
                     ) : meeting.students.map((student) => (
                       <div className="tutor-class-report-item" key={student.id}>
                         <span className={"tutor-class-report-status" + (student.reportStatus === "submitted" ? " is-submitted" : student.reportStatus === "draft" ? " is-draft" : " is-missing")}>
-                          {student.reportStatus === "submitted" ? "Terkirim" : student.reportStatus === "draft" ? "Draft" : "Belum Dilaporkan"} · {student.name}
+                          {student.name} · {student.reportStatus === "submitted" ? "Terkirim" : student.reportStatus === "draft" ? "Draft" : "Belum Dilaporkan"}
                         </span>
                         {student.reportStatus === "submitted" ? (
                           <strong className="tutor-class-report-status is-submitted">Laporan terkirim</strong>
