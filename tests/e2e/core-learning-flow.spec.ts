@@ -815,7 +815,8 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       { value: "all", label: "Semua riwayat", href: "/admin?reportRange=all" },
     ];
     for (const range of reportRanges) {
-      await page.goto(range.href, { waitUntil: "domcontentloaded", timeout: 30000 });
+      await page.goto(range.href, { waitUntil: "commit", timeout: 30000 });
+      await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
       expect(new URL(page.url()).searchParams.get("reportRange")).toBe(range.value);
       const rangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
       await expect(rangeNav.getByRole("link", { name: range.label, exact: true })).toHaveAttribute("aria-current", "page");
@@ -830,14 +831,15 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       );
       await expect(incompleteReportMetric.locator("strong")).toHaveText(/[0-9]+/);
     }
-    await page.goto("/admin?reportRange=unknown", { waitUntil: "domcontentloaded", timeout: 30000 });
+    await page.goto("/admin?reportRange=unknown", { waitUntil: "commit", timeout: 30000 });
+    await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
     const fallbackRangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
     await expect(fallbackRangeNav.getByRole("link", { name: "7 hari terakhir", exact: true })).toHaveAttribute("aria-current", "page");
     const fallbackMetric = page.locator(".admin-operations-metric").filter({
       has: page.locator("span", { hasText: "Sesi belum dilaporkan" }),
     });
     await expect(fallbackMetric.locator("span").first()).toHaveText("Sesi belum dilaporkan · 7 hari terakhir");
-    await page.goto("/admin", { waitUntil: "domcontentloaded", timeout: 30000 });
+    // Tetap di dashboard; query fallback tidak mengubah layout sidebar.
     const collapseSidebar = page.getByRole("button", { name: "Ciutkan navigasi" });
     await collapseSidebar.click();
     const adminSidebar = page.locator(".admin-sidebar");
