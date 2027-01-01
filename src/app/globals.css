@@ -8536,19 +8536,19 @@ html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-content .admin-cert
 }
 .tutor-class-report-item > .tutor-class-report-status { min-width: 0; }
 .tutor-class-report-item > .tutor-class-report-note { overflow-wrap: anywhere; }
-.tutor-dashboard-class-buttons .tutor-destructive-button {
+html:not([data-mode="dark"]):not([data-theme="dark"]) .tutor-content .tutor-dashboard-class-buttons .mpin-button.mpin-button-secondary.tutor-destructive-button {
   border-color: #FECACA;
-  background: #FFF7F7;
+  background: #FEF2F2;
   color: #B91C1C;
 }
-.tutor-dashboard-class-buttons .tutor-destructive-button:hover:not(:disabled) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) .tutor-content .tutor-dashboard-class-buttons .mpin-button.mpin-button-secondary.tutor-destructive-button:hover:not(:disabled) {
   border-color: #FCA5A5;
   background: #FEE2E2;
   color: #991B1B;
 }
-html:not([data-mode="dark"]):not([data-theme="dark"]) .tutor-sidebar .admin-sidebar-nav a:hover,
-html:not([data-mode="dark"]):not([data-theme="dark"]) .tutor-sidebar .admin-sidebar-nav a:focus-visible {
-  background: #E8F1FF;
+html:not([data-mode="dark"]):not([data-theme="dark"]) body .tutor-sidebar .admin-sidebar-nav a:hover,
+html:not([data-mode="dark"]):not([data-theme="dark"]) body .tutor-sidebar .admin-sidebar-nav a:focus-visible {
+  background: #F1F5F9;
   color: #125FC0;
 }
 @media (max-width: 680px) {
