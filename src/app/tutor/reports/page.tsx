@@ -36,7 +36,7 @@ export default async function TutorReportsPage({ searchParams }: { searchParams?
     <main className="page tutor-reports-page">
       <header className="tutor-reports-header">
         <div>
-          <p className="mpin-eyebrow">BITS2BYTES · AREA TUTOR</p>
+          <p className="mpin-eyebrow">BITS2BYTES · RUANG TUTOR</p>
           <h1>{meetingId ? meetingContext?.title || "Laporan Sesi" : "Laporan Sesi"}</h1>
           <p>Kelola laporan sesi setiap peserta dan review proyek siswa bimbinganmu.</p>
           {meetingId && reportTargets.length === 0 ? <p className="tutor-report-summary" role="status">Belum ada peserta yang memenuhi syarat laporan untuk sesi ini. Pastikan topik sudah dipublikasikan dan peserta memiliki enrollment modul aktif.</p> : <p className="tutor-report-summary" role="status"><strong>{notSubmittedCount} peserta</strong> dari {notSubmittedMeetingCount} pertemuan belum mengirim laporan · {missingCount} belum dibuat · {draftCount} draft tersimpan</p>}
