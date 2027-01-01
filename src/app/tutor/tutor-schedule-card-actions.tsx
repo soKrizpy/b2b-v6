@@ -71,11 +71,11 @@ export default function TutorScheduleCardActions(props: Props) {
       ? <a className="mpin-button" href={props.linkUrl} target="_blank" rel="noopener noreferrer">Masuk</a>
       : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Link kelas belum ditambahkan">Masuk</button>}
     {props.topicId
-      ? <button type="button" className="mpin-button mpin-button-secondary" onClick={() => void openTopic()} disabled={opening}>{opening ? "Membuka topik..." : "Buka topik"}</button>
+      ? <button type="button" className="mpin-button mpin-button-secondary" onClick={() => void openTopic()} disabled={opening} title="Pilih dan publikasikan topik kelas terlebih dahulu">{opening ? "Membuka topik..." : "Buka topik"}</button>
       : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Topik belum dipilih">Buka topik</button>}
     {editable ? <>
       <Link className="mpin-button mpin-button-secondary" href={`/tutor/schedule/${props.meetingId}`}>Edit</Link>
-      <button type="button" className="mpin-button mpin-button-secondary" onClick={() => void remove()} disabled={busy}>
+      <button type="button" className="mpin-button mpin-button-secondary tutor-destructive-button" onClick={() => void remove()} disabled={busy}>
         {busy ? "Menghapus..." : "Hapus"}
       </button>
     </> : <small className="admin-operations-note">Jadwal tidak bisa diubah atau dihapus setelah presensi dicatat atau sesi selesai.</small>}
