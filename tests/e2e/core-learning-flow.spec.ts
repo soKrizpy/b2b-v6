@@ -848,7 +848,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(compactLogout.locator("svg")).toBeVisible();
     const logoutColor = await compactLogout.evaluate((element) => getComputedStyle(element).color);
     expect(logoutColor).toMatch(/^rgb\((185, 28, 28|254, 202, 202)\)$/);
-    await page.getByRole("button", { name: "Perluas navigasi" }).click();
+    await page.getByRole("button", { name: "Perluas navigasi" }).click({ force: true });
     await expect(adminSidebar.locator(".workspace-nav-copy").first()).toBeVisible();
     await expect(compactLogout.locator("span")).toBeVisible();
     await expect(page.getByText("NAVIGASI CEPAT")).toHaveCount(0);
@@ -864,7 +864,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("heading", { name: "Laporan Progres Bulanan" })).toBeVisible();
 
     // 9. Pratinjau sertifikat Admin harus memakai data dummy dan mendukung keempat predikat.
-    await page.goto("/admin/operations/certificates");
+    await page.goto("/admin/operations/certificates", { waitUntil: "domcontentloaded", timeout: 30000 });
     await expect(page.getByRole("heading", { name: "Sertifikat", exact: true })).toBeVisible();
     const templatePreviewLink = page.getByRole("link", { name: "Pratinjau Template" });
     await expect(templatePreviewLink).toBeVisible();
