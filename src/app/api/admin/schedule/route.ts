@@ -83,12 +83,16 @@ type AdminClient = ReturnType<typeof createSupabaseAdminClient>;
 async function rollbackAutoEnrollment(admin: AdminClient, plans: AutoEnrollmentPlan[]) {
   let restored = true;
   for (const plan of [...plans].reverse()) {
-    const { error, data } = await admin.rpc("set_student_module_status", {
-      p_student_id: plan.studentId,
-      p_module_id: plan.previousModuleId ?? plan.moduleId,
-      p_status: plan.previousModuleId === null ? "paused" : "active",
-    });
-    if (error || data !== true) restored = false;
+    try {
+      const { error, data } = await admin.rpc("set_student_module_status", {
+        p_student_id: plan.studentId,
+        p_module_id: plan.previousModuleId ?? plan.moduleId,
+        p_status: plan.previousModuleId === null ? "paused" : "active",
+      });
+      if (error || data !== true) restored = false;
+    } catch {
+      restored = false;
+    }
   }
   return restored;
 }
@@ -139,12 +143,25 @@ async function prepareAutoEnrollment(body: Body): Promise<{
 
   const applied: AutoEnrollmentPlan[] = [];
   for (const plan of plans) {
-    const { data, error } = await admin.rpc("set_student_module_status", {
-      p_student_id: plan.studentId,
-      p_module_id: plan.moduleId,
-      p_status: "active",
-    });
-    if (error || data !== true) {
+    try {
+      const { data, error } = await admin.rpc("set_student_module_status", {
+        p_student_id: plan.studentId,
+        p_module_id: plan.moduleId,
+        p_status: "active",
+      });
+      if (error || data !== true) {
+        const restored = await rollbackAutoEnrollment(admin, applied);
+        return {
+          plans: [],
+          response: json(503, {
+            error: restored
+              ? "Modul siswa gagal diaktifkan. Tidak ada jadwal yang dibuat; status enrollment sebelumnya dipulihkan."
+              : "Modul siswa gagal diaktifkan dan pemulihan sebagian tidak berhasil. Periksa enrollment siswa sebelum membuat jadwal.",
+          }),
+        };
+      }
+      applied.push(plan);
+    } catch {
       const restored = await rollbackAutoEnrollment(admin, applied);
       return {
         plans: [],
@@ -155,14 +172,17 @@ async function prepareAutoEnrollment(body: Body): Promise<{
         }),
       };
     }
-    applied.push(plan);
   }
   return { plans: applied };
 }
 
 async function restoreEnrollmentAfterScheduleFailure(plans: AutoEnrollmentPlan[]) {
   if (!plans.length) return true;
-  return rollbackAutoEnrollment(createSupabaseAdminClient(), plans);
+  try {
+    return await rollbackAutoEnrollment(createSupabaseAdminClient(), plans);
+  } catch {
+    return false;
+  }
 }
 
 function rpcScheduleFields(body: Body) {
