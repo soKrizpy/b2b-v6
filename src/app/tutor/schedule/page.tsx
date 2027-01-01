@@ -88,7 +88,7 @@ export default async function TutorSchedulePage() {
 
       <section className="tutor-dashboard-section" aria-labelledby="tutor-upcoming-schedule">
         <div className="tutor-dashboard-section-heading">
-          <div><p className="mpin-eyebrow">AGENDA · MULAI {today}</p><h2 id="tutor-upcoming-schedule">Jadwal mendatang</h2></div>
+          <div><p className="mpin-eyebrow">Agenda · Mulai {new Date(today + "T00:00:00+07:00").toLocaleDateString("id-ID", { timeZone: "Asia/Jakarta", day: "numeric", month: "long", year: "numeric" })}</p><h2 id="tutor-upcoming-schedule">Jadwal mendatang</h2></div>
           <span>{rows.length} kelas</span>
         </div>
         {rows.length === 0 ? (
