@@ -16,6 +16,8 @@ function setup(input: {
   profilesError?: Error | null;
   studentsError?: Error | null;
   totalCount?: number;
+  assignments?: Array<{ student_id: string; module_id: number }>;
+  modules?: Array<{ id: number; title: string }>;
 } = {}) {
   const allProfiles = input.profiles ?? [
     { id: "student-1", full_name: "  Joni  " },
@@ -50,21 +52,40 @@ function setup(input: {
   });
   const studentSelect = vi.fn().mockReturnValue({ in: studentIn });
 
+  const assignmentEq = vi.fn().mockResolvedValue({
+    data: input.assignments ?? [],
+    error: null,
+  });
+  const assignmentIn = vi.fn(() => ({ eq: assignmentEq }));
+  const assignmentSelect = vi.fn(() => ({ in: assignmentIn }));
+
+  const moduleEq = vi.fn().mockResolvedValue({
+    data: input.modules ?? [],
+    error: null,
+  });
+  const moduleIn = vi.fn(() => ({ eq: moduleEq }));
+  const moduleSelect = vi.fn(() => ({ in: moduleIn }));
+
   const from = vi.fn((table: string) => {
     if (table === "profiles") return { select: profileSelect };
     if (table === "students") return { select: studentSelect };
+    if (table === "student_modules") return { select: assignmentSelect };
+    if (table === "modules") return { select: moduleSelect };
     throw new Error("Unexpected table");
   });
   mocks.createSupabaseAdminClient.mockReturnValue({ from });
 
-  return { from, profileEq, profileRange, profileSelect, studentSelect, studentIn };
+  return { from, profileEq, profileRange, profileSelect, studentSelect, studentIn, assignmentEq, moduleEq };
 }
 
 beforeEach(() => vi.clearAllMocks());
 
 describe("listAdminStudents", () => {
-  it("loads only student profiles and joins details in one batched query", async () => {
-    const fakes = setup();
+  it("loads student details and active module titles in batched queries", async () => {
+    const fakes = setup({
+      assignments: [{ student_id: "student-1", module_id: 29 }],
+      modules: [{ id: 29, title: "Scratch Beginner" }],
+    });
     await expect(listAdminStudents()).resolves.toEqual([
       {
         id: "student-1",
@@ -72,6 +93,7 @@ describe("listAdminStudents", () => {
         role: "student",
         whatsapp: "08123456789",
         gradeLevel: "5",
+        activeModuleTitle: "Scratch Beginner",
       },
       {
         id: "student-2",
@@ -79,14 +101,17 @@ describe("listAdminStudents", () => {
         role: "student",
         whatsapp: undefined,
         gradeLevel: undefined,
+        activeModuleTitle: undefined,
       },
     ]);
-    expect(fakes.from).toHaveBeenCalledTimes(2);
+    expect(fakes.from).toHaveBeenCalledTimes(4);
     expect(fakes.profileEq).toHaveBeenCalledWith("role", "student");
     expect(fakes.studentIn).toHaveBeenCalledWith("id", ["student-1", "student-2"]);
+    expect(fakes.assignmentEq).toHaveBeenCalledWith("status", "active");
+    expect(fakes.moduleEq).toHaveBeenCalledWith("is_active", true);
   });
 
-  it("skips the student-details query when no student profiles exist", async () => {
+  it("skips detail queries when no student profiles exist", async () => {
     const fakes = setup({ profiles: [] });
     await expect(listAdminStudents()).resolves.toEqual([]);
     expect(fakes.from).toHaveBeenCalledTimes(1);
@@ -99,7 +124,7 @@ describe("listAdminStudents", () => {
 
   it("fails closed when the student-details query fails", async () => {
     setup({ studentsError: new Error("database unavailable") });
-    await expect(listAdminStudents()).rejects.toThrow("Unable to load student details.");
+    await expect(listAdminStudents()).rejects.toThrow("Unable to load student details and active modules.");
   });
 });
 
