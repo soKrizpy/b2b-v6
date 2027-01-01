@@ -2,6 +2,8 @@
 import { useState, type FormEvent } from "react";
 import type { AdminStudentEditorData } from "@/lib/admin/student-editor";
 import MpinManager from "../mpin/mpin-manager";
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
+import { getNextModuleId } from "@/lib/admin/module-progression";
 
 export default function StudentEditor({ student, mpinEnabled }: { student: AdminStudentEditorData; mpinEnabled: boolean }) {
   const [fullName, setFullName] = useState(student.fullName);
@@ -14,7 +16,7 @@ export default function StudentEditor({ student, mpinEnabled }: { student: Admin
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy("profile"); setError(""); setNotice("");
     try {
-      const response = await fetch(`/api/admin/students/${encodeURIComponent(student.id)}`, {
+      const response = await fetchWithAdminSessionRecovery(`/api/admin/students/${encodeURIComponent(student.id)}`, {
         method: "PATCH", cache: "no-store", credentials: "same-origin",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ fullName, grade, whatsapp }),
       });
@@ -28,7 +30,7 @@ export default function StudentEditor({ student, mpinEnabled }: { student: Admin
   async function setModuleStatus(moduleId: string, status: "active" | "paused") {
     setBusy(moduleId); setError(""); setNotice("");
     try {
-      const response = await fetch(`/api/admin/students/${encodeURIComponent(student.id)}`, {
+      const response = await fetchWithAdminSessionRecovery(`/api/admin/students/${encodeURIComponent(student.id)}`, {
         method: "POST", cache: "no-store", credentials: "same-origin",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ moduleId, status }),
       });
@@ -43,7 +45,7 @@ export default function StudentEditor({ student, mpinEnabled }: { student: Admin
   async function pauseAll() {
     setBusy("all"); setError(""); setNotice("");
     try {
-      const response = await fetch(`/api/admin/students/${encodeURIComponent(student.id)}`, {
+      const response = await fetchWithAdminSessionRecovery(`/api/admin/students/${encodeURIComponent(student.id)}`, {
         method: "POST", cache: "no-store", credentials: "same-origin",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ deactivateAll: true }),
       });
@@ -72,17 +74,26 @@ export default function StudentEditor({ student, mpinEnabled }: { student: Admin
     </section>
     <section className="mpin-form">
       <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",gap:12,flexWrap:"wrap"}}>
-        <div><h2>Daftar modul siswa</h2><p className="mpin-description">Setiap modul memiliki status sendiri. Perubahan satu modul tidak memengaruhi modul lain.</p></div>
-        <button className="mpin-button mpin-button-secondary" type="button" onClick={pauseAll} disabled={busy !== "" || !student.modules.some((module) => module.status === "active")}>{busy === "all" ? "Menyimpan..." : "Jeda Semua"}</button>
+        <div><h2>Modul belajar aktif</h2><p className="mpin-description">Pilih satu modul aktif untuk siswa. Pergantian modul dilakukan atomik; modul sebelumnya otomatis dijeda dan riwayat belajar tetap tersimpan.</p></div>
+        <button className="mpin-button mpin-button-secondary" type="button" onClick={pauseAll} disabled={busy !== "" || student.activeModuleIds.length === 0}>{busy === "all" ? "Menyimpan..." : "Jeda Semua"}</button>
       </div>
-      {student.modules.length === 0 ? <p className="mpin-warning">Belum ada modul yang dipublikasikan.</p> : <div style={{display:"grid",gap:10,marginTop:14}}>
-        {student.modules.map((module) => <article className="admin-student-module-row" key={module.id}>
-          <div className="admin-student-module-copy"><strong>{module.title}</strong><span className={"admin-student-module-status " + (module.status === "active" ? "is-active" : module.status === "paused" ? "is-paused" : "is-unassigned")}>{module.status === "active" ? "Aktif" : module.status === "paused" ? "Pause" : "Belum terdaftar"}</span></div>
-          <button className={"mpin-button admin-student-module-action " + (module.status === "active" ? "is-pause" : "is-activate")} type="button" disabled={busy !== ""} onClick={() => setModuleStatus(module.id, module.status === "active" ? "paused" : "active")}>
-            {busy === module.id ? "Menyimpan..." : module.status === "active" ? "Pause" : module.status === "paused" ? "Aktifkan" : "Daftarkan & Aktifkan"}
-          </button>
-        </article>)}
-      </div>}
+      {student.activeModuleIds.length > 1 ? <p className="mpin-warning">Ditemukan lebih dari satu modul aktif lama. Pilih modul yang benar untuk merapikan statusnya.</p> : null}
+      {student.activeModuleIds.length === 0 ? <p className="mpin-warning">Siswa belum memiliki modul aktif.</p> : <p className="admin-student-module-status is-active">Aktif: {student.modules.find(module => student.activeModuleIds.includes(module.id))?.title ?? "Modul tidak ditemukan"}</p>}
+      <label htmlFor="student-active-module">Ganti modul aktif</label>
+      <select id="student-active-module" value={student.activeModuleIds[0] ?? ""} disabled={busy !== "" || student.modules.length === 0}
+        onChange={event => { if (event.target.value) void setModuleStatus(event.target.value, "active"); }}>
+        <option value="">Pilih modul aktif</option>
+        {student.modules.map(module => <option key={module.id} value={module.id}>{module.title}</option>)}
+      </select>
+      {(() => {
+        const current = Number(student.activeModuleIds[0]);
+        const nextId = getNextModuleId(current, student.modules.map(module => module.id));
+        const next = nextId === null ? null : student.modules.find(module => Number(module.id) === nextId);
+        return next ? <button className="mpin-button" type="button" disabled={busy !== "" || !current}
+          onClick={() => { if (window.confirm(`Naik level ke ${next.title}? Modul sebelumnya akan dijeda, sementara riwayat belajar tetap tersimpan.`)) void setModuleStatus(String(next.id), "active"); }}>
+          {busy === String(next.id) ? "Menyimpan..." : "Naik Level"}
+        </button> : null;
+      })()}
     </section>
     {notice ? <p className="mpin-message" role="status">{notice}</p> : null}
     {error ? <p className="mpin-error" role="alert">{error}</p> : null}

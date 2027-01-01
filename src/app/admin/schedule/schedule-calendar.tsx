@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
-import type { ScheduleCalendarEvent, SchedulePerson, ScheduleTopic } from "@/lib/admin/schedule-calendar";
+import type { ScheduleCalendarEvent, SchedulePerson, ScheduleTopic, StudentScheduleDefault } from "@/lib/admin/schedule-calendar";
+import Link from "next/link";
 import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import {
   clearScheduleDraft,
@@ -10,7 +11,7 @@ import {
   writeScheduleDraft,
 } from "@/lib/admin/schedule-draft";
 
-type Props = { month: string; initialSelectedDate: string; initialEditId?: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[] };
+type Props = { month: string; initialSelectedDate: string; initialEditId?: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[]; studentScheduleDefaults: Record<string, StudentScheduleDefault | null> };
 type Draft = { title: string; date: string; time: string; duration: string; tutorId: string; studentIds: string[]; topicId: string; linkUrl: string; seriesCount: string };
 const emptyDraft = (date: string): Draft => ({ title: "", date, time: "09:00", duration: "60", tutorId: "", studentIds: [], topicId: "", linkUrl: "", seriesCount: "1" });
 const dateKey = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date(iso));
@@ -24,7 +25,7 @@ const getDraftStorage = () => {
   catch { return undefined; }
 };
 
-export default function ScheduleCalendar({ month, initialSelectedDate, initialEditId, events, tutors, students, topics }: Props) {
+export default function ScheduleCalendar({ month, initialSelectedDate, initialEditId, events, tutors, students, topics, studentScheduleDefaults }: Props) {
   const router = useRouter();
   const [selectedDate, setSelectedDate] = useState(() => initialSelectedDate);
   const [editing, setEditing] = useState<ScheduleCalendarEvent | null>(null);
@@ -186,7 +187,9 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
         <label>Topik pertemuan<select value={draft.topicId} onChange={e => setDraft({ ...draft, topicId: e.target.value })}><option value="">Pilih topik (opsional)</option>{topics.map(topic => <option value={topic.id} key={topic.id}>{topic.moduleTitle} · {topic.title}</option>)}</select></label>
         <label>Link kelas<input type="url" maxLength={2048} value={draft.linkUrl} onChange={e => setDraft({ ...draft, linkUrl: e.target.value })} placeholder="https://..." /><small>Masukkan tautan kelas dari platform yang digunakan.</small></label>
         <label>Tutor<select required value={draft.tutorId} onChange={e => setDraft({ ...draft, tutorId: e.target.value })}><option value="">Pilih Tutor</option>{tutors.map(t => <option value={t.id} key={t.id}>{t.name}</option>)}</select></label>
-        <label>Siswa (pilih satu atau lebih)<select multiple required size={Math.min(6, Math.max(3, students.length))} value={draft.studentIds} onChange={e => setDraft({ ...draft, studentIds: Array.from(e.target.selectedOptions, o => o.value) })}>{students.map(s => <option value={s.id} key={s.id}>{s.name}</option>)}</select><small>Pilih 1–20 siswa. Gunakan Ctrl (Windows) untuk memilih lebih dari satu.</small></label>
+        <label>Siswa (pilih satu atau lebih)<select multiple required size={Math.min(6, Math.max(3, students.length))} value={draft.studentIds} onChange={e => { const studentIds = Array.from(e.target.selectedOptions, o => o.value); const enrollment = studentIds.length === 1 ? studentScheduleDefaults[studentIds[0]] : null; setDraft(current => ({ ...current, studentIds, ...(enrollment ? { topicId: enrollment.topicId ?? "" } : {}) })); }}>{students.map(s => <option value={s.id} key={s.id}>{s.name}</option>)}</select><small>Pilih 1–20 siswa. Gunakan Ctrl (Windows) untuk memilih lebih dari satu.</small></label>
+        {draft.studentIds.length === 1 && !studentScheduleDefaults[draft.studentIds[0]] ? <p className="mpin-warning">Siswa ini belum memiliki modul aktif. <Link href="/admin/students">Atur modul siswa</Link>.</p> : null}
+        {draft.studentIds.length === 1 && studentScheduleDefaults[draft.studentIds[0]] ? <p className="admin-operations-note">Modul aktif: {studentScheduleDefaults[draft.studentIds[0]]?.moduleTitle}. Topik berikutnya terisi otomatis jika tersedia; Anda tetap dapat mengubahnya.</p> : null}
         {error ? <p className="mpin-error" role="alert">{error}</p> : null}
         <div className="admin-operations-actions"><button className="mpin-button" type="submit" disabled={busy}>{busy ? "Menyimpan..." : editing ? "Simpan perubahan" : "Buat jadwal"}</button><button className="mpin-button mpin-button-secondary" type="button" onClick={cancelForm} disabled={busy}>Batal</button></div>
       </form>
