@@ -1018,3 +1018,11 @@ Persetujuan pemilik pada 2026-12-27 saat ini mencakup penetapan keputusan dan pe
 Lihat [AUTH_AND_MPIN](docs/AUTH_AND_MPIN.md), [Admin MPIN API](docs/ADMIN_MPIN_API.md), [MPIN Login Flow](docs/MPIN_LOGIN_FLOW.md), dan [MPIN Key Management](docs/MPIN_KEY_MANAGEMENT.md).
 
 - Supabase migration `20261227050144_student_mpin_clear_legacy_hash_after_enrollment` is applied. It clears a student's legacy bcrypt value only in the same transaction that stores that student's encrypted MPIN. Existing hash-only accounts remain untouched until Admin assigns a new MPIN. Production login/Admin gates remain unchanged.
+
+
+## Admin Production QA — Batch 1 (2027-01-01)
+
+- Fixed schedule edit-form navigation, literal escaped newline artifacts, student grade-label normalization, and the duplicate header logout on Billing → Tariffs.
+- Operations KPIs now count distinct tutors with active student assignments and exclude soft-deleted meetings consistently with the Meetings list. The audited discrepancy was 6 assignment rows vs 2 distinct tutor accounts, and 549 all-status meeting rows vs 542 non-archived meetings (7 soft-deleted rows).
+- Improved Meetings filter/action layout, finalization-reason textarea width, return navigation, certificate signature-panel spacing, and the four-column desktop / two-column tablet report KPI grid.
+- Frontend, tests, and documentation only. No database, migrations, RLS, RPC, Auth, MPIN, secrets, or environment variables changed. No merge or Production deployment is part of this QA batch.

@@ -19,6 +19,11 @@ function parsePositiveInt(raw: string | undefined, fallback: number): number {
   return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : fallback;
 }
 
+function formatGradeLevel(value: string): string {
+  const normalized = value.trim().replace(/^(?:kelas\s+)+/i, "").trim();
+  return normalized ? `Kelas ${normalized}` : "Kelas belum diatur";
+}
+
 function buildPageHref(page: number, pageSize: number, search: string): string {
   const params = new URLSearchParams();
   params.set("page", String(page));
@@ -135,7 +140,7 @@ export default async function AdminStudentsPage({
                     </div>
                     <div className="admin-student-contact" role="cell">
                       {student.whatsapp ? <span>{student.whatsapp}</span> : <span className="admin-student-muted">Nomor belum tersedia</span>}
-                      {student.gradeLevel ? <small>Kelas {student.gradeLevel}</small> : <small className="admin-student-muted">Kelas belum diatur</small>}
+                      {student.gradeLevel ? <small>{formatGradeLevel(student.gradeLevel)}</small> : <small className="admin-student-muted">Kelas belum diatur</small>}
                     </div>
                     <div className="admin-student-mpin-cell" role="cell">
                       <AdminStudentMpinReveal studentId={student.id} />

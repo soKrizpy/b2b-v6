@@ -7,7 +7,7 @@ export type OperationsOverview = {
   scheduledMeetings: number;
   completedMeetings: number;
   attendanceRows: number;
-  activeAssignments: number;
+  activeTutors: number;
   invoices: number;
   draftInvoices: number;
   issuedInvoices: number;
@@ -28,6 +28,28 @@ async function countRows(
   return count ?? 0;
 }
 
+async function countMeetingRows(
+  client: ReturnType<typeof createSupabaseAdminClient>, status?: string,
+): Promise<number> {
+  let query = client.from("meetings").select("id", { count: "exact", head: true }).is("deleted_at", null);
+  if (status) query = query.eq("completion_status", status);
+  const { count, error } = await query;
+  if (error) throw new Error("Unable to load the Admin Operations overview.");
+  return count ?? 0;
+}
+
+async function countUniqueActiveTutors(client: ReturnType<typeof createSupabaseAdminClient>): Promise<number> {
+  const tutorIds = new Set<string>();
+  const pageSize = 1000;
+  for (let from = 0; ; from += pageSize) {
+    const { data, error } = await client.from("tutor_student_assignments").select("tutor_id").eq("status", "active").range(from, from + pageSize - 1);
+    if (error) throw new Error("Unable to load active tutor accounts.");
+    for (const row of data ?? []) if (typeof row.tutor_id === "string" && row.tutor_id) tutorIds.add(row.tutor_id);
+    if (!data || data.length < pageSize) break;
+  }
+  return tutorIds.size;
+}
+
 /** Counts only: no operational records or personal data are fetched for the overview. */
 export async function getOperationsOverview(): Promise<OperationsOverview> {
   const client = createSupabaseAdminClient();
@@ -36,7 +58,7 @@ export async function getOperationsOverview(): Promise<OperationsOverview> {
     scheduledMeetings,
     completedMeetings,
     attendanceRows,
-    activeAssignments,
+    activeTutors,
     invoices,
     draftInvoices,
     issuedInvoices,
@@ -44,11 +66,11 @@ export async function getOperationsOverview(): Promise<OperationsOverview> {
     certificates,
     invoiceItems,
   ] = await Promise.all([
-    countRows(client, "meetings"),
-    countRows(client, "meetings", { column: "completion_status", value: "scheduled" }),
-    countRows(client, "meetings", { column: "completion_status", value: "selesai" }),
+    countMeetingRows(client),
+    countMeetingRows(client, "scheduled"),
+    countMeetingRows(client, "selesai"),
     countRows(client, "meeting_students"),
-    countRows(client, "tutor_student_assignments", { column: "status", value: "active" }),
+    countUniqueActiveTutors(client),
     countRows(client, "invoices"),
     countRows(client, "invoices", { column: "status", value: "draft" }),
     countRows(client, "invoices", { column: "status", value: "sent" }),
@@ -62,7 +84,7 @@ export async function getOperationsOverview(): Promise<OperationsOverview> {
     scheduledMeetings,
     completedMeetings,
     attendanceRows,
-    activeAssignments,
+    activeTutors,
     invoices,
     draftInvoices,
     issuedInvoices,

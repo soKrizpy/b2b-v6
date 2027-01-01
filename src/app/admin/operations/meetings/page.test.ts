@@ -1,3 +1,4 @@
+import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthorizationError } from "@/lib/auth/require-admin";
 
@@ -37,6 +38,14 @@ describe("Admin Meeting Operations authorization", () => {
     mocks.requireAdmin.mockRejectedValue(new Error("profile lookup failed"));
     await expect(AdminMeetingsPage({ searchParams })).rejects.toThrow("profile lookup failed");
     expect(mocks.redirect).not.toHaveBeenCalled();
+  });
+
+  it("provides a return path to the Operations overview and a dedicated filter layout", async () => {
+    const page = await AdminMeetingsPage({ searchParams });
+    const html = renderToStaticMarkup(page);
+    expect(html).toContain("Kembali ke Operasional");
+    expect(html).toContain("admin-meeting-filters");
+    expect(html).toContain("admin-meeting-filter-actions");
   });
 
   it("loads meeting records only after Admin authorization", async () => {

@@ -53,7 +53,7 @@ describe("Admin dashboard server-page authorization and pagination", () => {
       displayName: `Siswa ${index + 1}`,
       role: "student" as const,
       whatsapp: "081234567890",
-      gradeLevel: "5",
+      gradeLevel: index === 0 ? "Kelas Kelas 10" : "5",
     }));
     mocks.listAdminStudentsPage.mockResolvedValue({
       students: twentyFive,
@@ -78,6 +78,8 @@ describe("Admin dashboard server-page authorization and pagination", () => {
     expect(html).toContain("Menampilkan 25 dari 32 siswa (Halaman 1 dari 2)");
     expect(html).toContain("Berikutnya");
     expect(html).toContain("Buka Topik");
+    expect(html).toContain("<small>Kelas 10</small>");
+    expect(html).not.toContain("Kelas Kelas 10");
     expect(html).not.toMatch(/\b\d{6}\b/);
   });
 });

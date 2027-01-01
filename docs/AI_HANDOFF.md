@@ -1267,3 +1267,12 @@ No student enrollment/assignment/schedule rows were created or changed in this a
 - Added a unit test for the workspace session subscription lifecycle.
 - No database, Supabase Auth settings, user/session records, MPIN, secrets, or Production deployment were changed. The keepalive does not override Supabase's configured inactivity or maximum-session limits; those settings are not exposed by the connected project-inspection tool.
 - Verification is pending on the exact Preview commit; authenticated E2E must use the configured dummy accounts and the isolated Preview URL, never Production.
+
+
+## Admin Production QA Batch 1 — 2027-01-01
+
+- Scope: /admin/schedule, /admin/students, Billing → Tariffs, Operations overview/Meetings, Certificates, and Reports.
+- Root cause confirmed in application query code: Tutor aktif counted active tutor_student_assignments rows (6), not unique tutor_id values (2). Total sesi counted every meetings row (549), while the Meetings list filters deleted_at IS NULL (542); seven soft-deleted sessions caused the mismatch.
+- Changes normalize repeated Kelas prefixes at render time, remove literal escaped newline text from schedule fields, scroll/focus the edit form, remove duplicate header logout, align Operations KPI query scopes, and improve responsive layout/filter controls.
+- No database/schema/migration/RLS/RPC/Auth/MPIN/secrets/environment mutation. Work remains on preview; no Production deploy or merge.
+- Verification must be reported against the exact final Preview commit, including typecheck, unit tests, Next production build, push E2E, PR gate, and Vercel Preview READY.

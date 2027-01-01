@@ -1534,3 +1534,11 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Added a private Supabase Storage bucket `b2b-certificate-assets` (1 MiB limit, PNG/WebP only) via additive migration `20261231190000_certificate_signature_storage.sql`. No new table, certificate row, RPC, Auth, MPIN, environment variable, or secret is introduced. The route uses the existing server-only Supabase admin client and `requireAdmin()`; browser clients cannot write to the bucket.
 - Owner explicitly authorized this feature and its additive migration definition. The migration is committed to `preview` but is **not applied** to Supabase by this change. Apply it through the established Supabase migration process before uploading a signature. The bucket is created by the migration; no manual bucket creation is needed.
 - PR #45 remains open and unmerged; no Production deployment. Run typecheck, tests, Next build, PR checks, and Preview deployment against the final head before claiming completion.
+
+
+## 2027-01-01 — Admin Production QA Batch 1
+
+- Tutor aktif is defined as the count of distinct tutor accounts (tutor_id) represented by active tutor-student assignments, not the number of assignment rows.
+- Operations Total sesi uses the same non-archived meeting scope as /admin/operations/meetings (deleted_at IS NULL). The observed 549 vs 542 difference was seven soft-deleted meeting rows.
+- Student grade labels are normalized only for presentation; no stored values are changed. Schedule edit navigation uses smooth scrolling and focus, respecting reduced-motion preferences.
+- All changes are frontend/query-read-path/tests/docs only. No database, migration, RLS, RPC, Auth, MPIN, secrets, environment variables, merge, or Production deployment changes.

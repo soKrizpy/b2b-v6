@@ -1,3 +1,4 @@
+import { renderToStaticMarkup } from "react-dom/server";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthorizationError } from "@/lib/auth/require-admin";
 
@@ -19,8 +20,8 @@ vi.mock("@/components/session-logout-button", () => ({ default: () => null }));
 import AdminOperationsPage from "./page";
 
 const overview = {
-  meetings: 530, scheduledMeetings: 4, completedMeetings: 500,
-  attendanceRows: 540, activeAssignments: 7, invoices: 27,
+  meetings: 542, scheduledMeetings: 4, completedMeetings: 500,
+  attendanceRows: 540, activeTutors: 2, invoices: 27,
   draftInvoices: 2, issuedInvoices: 3, payments: 0,
   certificates: 2, invoiceItems: 43,
 };
@@ -46,6 +47,10 @@ describe("Admin Operations authorization and overview", () => {
 
   it("loads counts only after the Admin guard succeeds and exposes only one link per module", async () => {
     const page = await AdminOperationsPage();
+    const html = renderToStaticMarkup(page);
+    expect(html).toContain("542");
+    expect(html).toContain("Tutor aktif");
+    expect(html).toContain("<strong>2</strong>");
     expect(mocks.requireAdmin).toHaveBeenCalledOnce();
     expect(mocks.getOperationsOverview).toHaveBeenCalledOnce();
     expect(page).toBeTruthy();

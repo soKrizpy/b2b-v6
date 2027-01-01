@@ -69,7 +69,7 @@ export default function CertificateSignaturePanel() {
   }
 
   return (
-    <section className="admin-operations-note" aria-labelledby="certificate-signature-heading">
+    <section className="admin-operations-note admin-certificate-signature-panel" aria-labelledby="certificate-signature-heading">
       <strong id="certificate-signature-heading">Tanda tangan sertifikat</strong>
       <p>Unggah tanda tangan Admin berformat PNG atau WebP (maksimal 1 MB). Latar transparan disarankan.</p>
       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>

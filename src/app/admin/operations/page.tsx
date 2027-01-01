@@ -44,7 +44,7 @@ export default async function AdminOperationsPage() {
     { label: "Total sesi", value: overview.meetings },
     { label: "Sesi terjadwal", value: overview.scheduledMeetings },
     { label: "Sesi selesai", value: overview.completedMeetings },
-    { label: "Tutor aktif", value: overview.activeAssignments },
+    { label: "Tutor aktif", value: overview.activeTutors },
     { label: "Total invoice", value: overview.invoices },
     { label: "Invoice terkirim", value: overview.issuedInvoices },
   ];
