@@ -736,7 +736,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     const tutorReportRegion = page.getByRole("region", { name: "Catatan Tutor terbaru" });
     const latestTutorReport = tutorReportRegion.locator(".parent-hub-report").first();
     await expect(latestTutorReport.getByText(e2eTutorNote, { exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Perkembangan Belajar" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Laporan Belajar" })).toBeVisible();
     const parentProgressFill = page.locator(".parent-hub-progress-track > span").first();
     await expect(parentProgressFill, "Parent Hub progress fill must be lime").toBeVisible();
     await expect(parentProgressFill).toHaveCSS("background-color", "rgb(183, 228, 50)");

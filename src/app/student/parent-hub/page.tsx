@@ -259,7 +259,7 @@ export default async function StudentParentHubPage() {
     <main className="page student-parent-hub">
       <header className="parent-hub-header">
         <div>
-          <h1>Perkembangan Belajar</h1>
+          <h1>Laporan Belajar</h1>
           <p>Ringkasan perjalanan belajar, masukan Tutor, dan karya yang sudah dibuat.</p>
         </div>
       </header>
