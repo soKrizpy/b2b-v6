@@ -64,7 +64,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
     ? draft.studentIds.filter(studentId => shouldAutoEnrollModule({
       topicModuleId: selectedTopic.moduleId,
       activeModuleId: studentScheduleDefaults[studentId] ? Number(studentScheduleDefaults[studentId]?.moduleId) : null,
-      enabled: draft.autoEnrollModule !== false,
+      enabled: true,
     }))
     : [];
   const shiftMonth = (delta: number) => {
@@ -87,7 +87,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
   const startCreate = (date = selectedDate) => {
     const key = scheduleDraftStorageKey(month, "new-" + date);
     const saved = readScheduleDraft(getDraftStorage(), key);
-    setEditing(null); setPendingRemove(null); setDraft(saved ?? emptyDraft(date));
+    setEditing(null); setPendingRemove(null); setDraft(saved ? { ...saved, autoEnrollModule: saved.autoEnrollModule !== false } : emptyDraft(date));
     setDraftKey(key); setDraftReady(true);
     setError(""); setNotice(""); setFormOpen(true);
   };
@@ -112,7 +112,8 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
     setPendingRemove(null);
     const key = scheduleDraftStorageKey(month, "edit-" + item.id);
     const serverDraft = { title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "", seriesCount: "1", autoEnrollModule: true };
-    setDraft(readScheduleDraft(getDraftStorage(), key) ?? serverDraft);
+    const savedDraft = readScheduleDraft(getDraftStorage(), key);
+    setDraft(savedDraft ? { ...savedDraft, autoEnrollModule: savedDraft.autoEnrollModule !== false } : serverDraft);
     setDraftKey(key);
     setDraftReady(true);
     setError(""); setNotice(""); setFormOpen(true);
@@ -138,7 +139,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
   const startEdit = (item: ScheduleCalendarEvent) => {
     setEditing(item); setPendingRemove(null);
     const key = scheduleDraftStorageKey(month, "edit-" + item.id);
-    const serverDraft = { title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "", seriesCount: "1" };
+    const serverDraft = { title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "", seriesCount: "1", autoEnrollModule: true };
     setDraft(readScheduleDraft(getDraftStorage(), key) ?? serverDraft);
     setDraftKey(key); setDraftReady(true);
     setError(""); setNotice(""); setFormOpen(true);
@@ -196,7 +197,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
         <label>Topik pertemuan<select value={draft.topicId} onChange={e => setDraft({ ...draft, topicId: e.target.value })}><option value="">Pilih topik (opsional)</option>{topics.map(topic => <option value={topic.id} key={topic.id}>{topic.moduleTitle} · {topic.title}</option>)}</select></label>
         {selectedTopic && draft.studentIds.length > 0 && studentsToAutoEnroll.length > 0 ? <p className="admin-operations-note" role="status">
           {draft.autoEnrollModule !== false
-            ? `Saat jadwal disimpan, modul aktif ${studentsToAutoEnroll.length === 1 ? "siswa" : "siswa-siswa yang dipilih"} akan berpindah ke ${selectedTopic.moduleTitle}.`
+            ? `Saat jadwal disimpan, modul aktif ${studentsToAutoEnroll.length + " siswa"} akan berpindah ke ${selectedTopic.moduleTitle}.`
             : `Topik berasal dari ${selectedTopic.moduleTitle}, tetapi auto-enroll dimatikan. Modul aktif siswa tidak akan berubah.`}
         </p> : null}
         <label className="admin-schedule-auto-enroll-option">
