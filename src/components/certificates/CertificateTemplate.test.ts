@@ -58,7 +58,7 @@ describe("CertificateTemplate", () => {
   it("keeps the four tier descriptions warm and concise", () => {
     for (const description of Object.values(descriptions)) {
       expect(description.length).toBeLessThanOrEqual(120);
-      expect(description).toMatch(/\\.$/);
+      expect(description).toMatch(/\.$/);
     }
   });
 
