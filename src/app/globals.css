@@ -8563,16 +8563,54 @@ html[data-mode="light"] body .tutor-sidebar .tutor-sidebar-nav > .workspace-nav-
 
 
 /* Student + Parent Hub QA polish (2027-01): preserve content, improve layout affordances. */
-.lesson-slide-mode .lesson-slide-progress { position:relative; z-index:2; overflow:visible; }
-.lesson-slide-mode .lesson-stage-card { position:relative; z-index:1; overflow:visible; }
+/* Keep the current lesson card above the progress panel so its top-edge accent
+   can render without being painted underneath the previous panel. */
+.lesson-slide-mode .lesson-slide-progress { position:relative; z-index:1; overflow:visible; }
+.lesson-slide-mode .lesson-stage-card {
+  position:relative;
+  z-index:3;
+  overflow:visible;
+  margin-top:20px !important;
+}
 .lesson-slide-mode .quest-workflow-map > div { align-items:flex-start !important; }
 .lesson-slide-mode .quest-workflow-map > div > button { min-height:126px !important; }
 .lesson-slide-mode .quest-workflow-map > div > button > strong { min-height:30px; }
 .lesson-slide-mode .quest-workflow-map > div > button > small { min-height:24px; }
 .lesson-slide-mode .quest-workflow-map > div > span[aria-hidden="true"] { margin-top:27px !important; margin-bottom:0 !important; }
 @media (min-width:961px) { .quest-topic-card-grid { grid-template-columns:repeat(4,minmax(0,1fr)); } }
-.quest-topic-card-top { min-height:30px; align-items:center; }
-.quest-topic-card-kicker { min-height:24px; display:inline-flex; align-items:center; }
+.quest-topic-card-top {
+  min-height:30px;
+  align-items:flex-start;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  row-gap:6px;
+}
+.quest-topic-card-kicker {
+  min-height:24px;
+  display:inline-flex;
+  align-items:center;
+  flex:1 1 112px;
+  min-width:0;
+  font-size:9px;
+  letter-spacing:.08em;
+  line-height:1.3;
+}
+.quest-topic-card-status {
+  flex:0 0 auto;
+  max-width:none;
+  padding:5px 8px;
+  font-size:10px;
+  white-space:nowrap;
+}
+@media (min-width:961px) {
+  .quest-topic-card { padding:15px; }
+  .quest-topic-card-copy strong {
+    font-size:15px;
+    overflow-wrap:normal;
+    word-break:normal;
+    hyphens:manual;
+  }
+}
 .student-upcoming-date { align-items:flex-start; flex-direction:column; gap:5px; }
 .student-upcoming-date > span { display:block; width:100%; overflow-wrap:normal; line-height:1.45; }
 .student-upcoming-date > strong { display:block; line-height:1.25; }
