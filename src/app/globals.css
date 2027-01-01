@@ -8405,7 +8405,7 @@ html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .le
 
 
 /* Admin QA Batch 1 — schedule, meeting filters, certificate and report layouts. */
-.admin-schedule-form-card { scroll-margin-top: 20px; }
+.admin-schedule-form-card { scroll-margin-top: 96px; }
 .admin-schedule-form-card h2:focus { outline: 2px solid var(--palette-primary, #7C5CE7); outline-offset: 4px; border-radius: 4px; }
 .admin-meeting-filters {
   display: grid !important;
@@ -8431,4 +8431,88 @@ html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .le
   .admin-meeting-filter-actions { grid-column: auto; }
   .admin-meeting-filter-actions .mpin-button { flex: 1 1 auto; }
   .admin-reports-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* UI polish Batch 2 — light-mode neutral actions and consistent blue hover states.
+   Keep this after the legacy theme rules: v6-tokens.css is imported at line 1. */
+html:not([data-mode="dark"]) .mpin-button-secondary,
+html:not([data-mode="dark"]) .admin-content .mpin-button.mpin-button-secondary,
+html:not([data-mode="dark"]) .tutor-content .mpin-button.mpin-button-secondary,
+html:not([data-mode="dark"]) .student-content .mpin-button.mpin-button-secondary {
+  background: #FFFFFF;
+  border: 1px solid #DCE4DE;
+  color: #18211D;
+}
+html:not([data-mode="dark"]) .mpin-button-secondary:hover:not(:disabled),
+html:not([data-mode="dark"]) .admin-content .mpin-button.mpin-button-secondary:hover:not(:disabled),
+html:not([data-mode="dark"]) .tutor-content .mpin-button.mpin-button-secondary:hover:not(:disabled),
+html:not([data-mode="dark"]) .student-content .mpin-button.mpin-button-secondary:hover:not(:disabled) {
+  background: #E8F1FF;
+  border-color: #93C5FD;
+  color: #125FC0;
+}
+
+/* Primary hover: one explicit blue state, no stacked brightness filter. */
+html:not([data-mode="dark"]) :is(.admin-content,.tutor-content,.student-content) .mpin-button:not(.mpin-button-secondary):not(.workspace-logout-button):hover:not(:disabled) {
+  background: #0F5FC4;
+  border-color: #0F5FC4;
+  filter: none;
+  box-shadow: 0 3px 9px rgba(15, 95, 196, .18);
+}
+html:not([data-mode="dark"]) .admin-operations-workspace-link:hover {
+  background: #E8F1FF;
+  border-color: #93C5FD;
+}
+
+/* Restore a clear, quiet hover affordance on dashboard cards in light mode. */
+html:not([data-mode="dark"]) .admin-content .admin-operations-metric {
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+html:not([data-mode="dark"]) .admin-content .admin-operations-metric:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 5px 16px rgba(15, 23, 42, .07);
+}
+html:not([data-mode="dark"]) .admin-content :is(.admin-lesson-program-card,.admin-lesson-module-card) {
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+html:not([data-mode="dark"]) .admin-content :is(.admin-lesson-program-card,.admin-lesson-module-card):hover {
+  border-color: #93C5FD;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .08);
+  transform: translateY(-2px);
+}
+
+.admin-lesson-topic-count {
+  border: 1px solid #DCE4DE;
+  color: #334155;
+}
+
+/* Certificate signature upload: clean white container and blue file action. */
+html:not([data-mode="dark"]) .admin-content .admin-certificate-signature-panel input[type="file"] {
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 6px 8px;
+  border: 1px solid #DCE4DE;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #18211D;
+}
+html:not([data-mode="dark"]) .admin-content .admin-certificate-signature-panel input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 7px 12px;
+  border: 1px solid #93C5FD;
+  border-radius: 7px;
+  background: #E8F1FF;
+  color: #125FC0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+html:not([data-mode="dark"]) .admin-content .admin-certificate-signature-panel input[type="file"]::file-selector-button:hover {
+  background: #DCEBFF;
+  border-color: #60A5FA;
+}
+
+.admin-schedule-form-card {
+  scroll-margin-top: 96px;
 }
