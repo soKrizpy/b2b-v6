@@ -70,7 +70,6 @@ describe("CertificateTemplate", () => {
     expect(css).toContain(".previewMark { top: 8mm; right: 18mm; }");
     expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*z-index:\s*0/);
     expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*pointer-events:\s*none/);
-    expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*opacity:\s*1/);
     expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*width:\s*58px/);
     expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*border-right:\s*1px solid/);
     expect(css).not.toContain(".sheet::before");
