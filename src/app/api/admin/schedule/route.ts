@@ -213,23 +213,41 @@ export async function POST(request: Request) {
     if (enrollment.response) return enrollment.response;
     if (Number(seriesCount) > 1) {
       const fields = rpcScheduleFields(body);
-      const { data, error } = await supabase.rpc("admin_create_weekly_group_series", {
-        p_title: fields.p_title,
-        p_start_at: fields.p_meeting_date,
-        p_session_count: Number(seriesCount),
-        p_duration_minutes: fields.p_duration_minutes,
-        p_teacher_id: fields.p_teacher_id,
-        p_student_ids: fields.p_student_ids,
-        p_link_url: fields.p_link_url,
-        p_topic_id: fields.p_topic_id,
-      });
+      let result;
+      try {
+        result = await supabase.rpc("admin_create_weekly_group_series", {
+          p_title: fields.p_title,
+          p_start_at: fields.p_meeting_date,
+          p_session_count: Number(seriesCount),
+          p_duration_minutes: fields.p_duration_minutes,
+          p_teacher_id: fields.p_teacher_id,
+          p_student_ids: fields.p_student_ids,
+          p_link_url: fields.p_link_url,
+          p_topic_id: fields.p_topic_id,
+        });
+      } catch {
+        const restored = await restoreEnrollmentAfterScheduleFailure(enrollment.plans);
+        return restored
+          ? json(503, { error: "Jadwal gagal disimpan. Status enrollment sebelumnya dipulihkan; silakan coba lagi." })
+          : json(503, { error: "Jadwal gagal disimpan dan pemulihan modul siswa tidak berhasil. Periksa enrollment siswa sebelum mencoba lagi." });
+      }
+      const { data, error } = result;
       if (error) {
         const restored = await restoreEnrollmentAfterScheduleFailure(enrollment.plans);
         return restored ? mapError(error) : json(503, { error: "Jadwal gagal disimpan dan pemulihan modul siswa tidak berhasil. Periksa enrollment siswa sebelum mencoba lagi." });
       }
       return json(200, { success: true, series: data, autoEnrolledStudentCount: enrollment.plans.length });
     }
-    const { data, error } = await supabase.rpc("admin_create_scheduled_meeting", rpcScheduleFields(body));
+    let result;
+    try {
+      result = await supabase.rpc("admin_create_scheduled_meeting", rpcScheduleFields(body));
+    } catch {
+      const restored = await restoreEnrollmentAfterScheduleFailure(enrollment.plans);
+      return restored
+        ? json(503, { error: "Jadwal gagal disimpan. Status enrollment sebelumnya dipulihkan; silakan coba lagi." })
+        : json(503, { error: "Jadwal gagal disimpan dan pemulihan modul siswa tidak berhasil. Periksa enrollment siswa sebelum mencoba lagi." });
+    }
+    const { data, error } = result;
     if (error) {
       const restored = await restoreEnrollmentAfterScheduleFailure(enrollment.plans);
       return restored ? mapError(error) : json(503, { error: "Jadwal gagal disimpan dan pemulihan modul siswa tidak berhasil. Periksa enrollment siswa sebelum mencoba lagi." });
@@ -261,11 +279,20 @@ export async function PATCH(request: Request) {
     await requireAdmin(supabase);
     const enrollment = await prepareAutoEnrollment(body);
     if (enrollment.response) return enrollment.response;
-    const { data, error } = await supabase.rpc("admin_update_scheduled_meeting", {
-      p_meeting_id: body.meetingId,
-      p_expected_version: body.expectedVersion,
-      ...rpcScheduleFields(body),
-    });
+    let result;
+    try {
+      result = await supabase.rpc("admin_update_scheduled_meeting", {
+        p_meeting_id: body.meetingId,
+        p_expected_version: body.expectedVersion,
+        ...rpcScheduleFields(body),
+      });
+    } catch {
+      const restored = await restoreEnrollmentAfterScheduleFailure(enrollment.plans);
+      return restored
+        ? json(503, { error: "Jadwal gagal diperbarui. Status enrollment sebelumnya dipulihkan; silakan coba lagi." })
+        : json(503, { error: "Jadwal gagal diperbarui dan pemulihan modul siswa tidak berhasil. Periksa enrollment siswa sebelum mencoba lagi." });
+    }
+    const { data, error } = result;
     if (error) {
       const restored = await restoreEnrollmentAfterScheduleFailure(enrollment.plans);
       return restored ? mapError(error) : json(503, { error: "Jadwal gagal diperbarui dan pemulihan modul siswa tidak berhasil. Periksa enrollment siswa sebelum mencoba lagi." });
