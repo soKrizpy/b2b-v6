@@ -8516,3 +8516,44 @@ html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-content .admin-cert
 .admin-schedule-form-card {
   scroll-margin-top: 96px;
 }
+
+
+/* Tutor QA — keep student names readable beside the module controls at desktop widths. */
+.tutor-class-student { align-items: flex-start; }
+.tutor-class-student > strong {
+  flex: 0 0 180px;
+  min-width: 180px;
+  white-space: nowrap;
+  overflow-wrap: normal;
+}
+.tutor-class-student > section { min-width: 360px; }
+.tutor-class-report-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 12px;
+  min-width: 0;
+}
+.tutor-class-report-item > .tutor-class-report-status { min-width: 0; }
+.tutor-class-report-item > .tutor-class-report-note { overflow-wrap: anywhere; }
+.tutor-dashboard-class-buttons .tutor-destructive-button {
+  border-color: #FECACA;
+  background: #FFF7F7;
+  color: #B91C1C;
+}
+.tutor-dashboard-class-buttons .tutor-destructive-button:hover:not(:disabled) {
+  border-color: #FCA5A5;
+  background: #FEE2E2;
+  color: #991B1B;
+}
+html:not([data-mode="dark"]):not([data-theme="dark"]) .tutor-sidebar .admin-sidebar-nav a:hover,
+html:not([data-mode="dark"]):not([data-theme="dark"]) .tutor-sidebar .admin-sidebar-nav a:focus-visible {
+  background: #E8F1FF;
+  color: #125FC0;
+}
+@media (max-width: 680px) {
+  .tutor-class-student { flex-wrap: wrap; }
+  .tutor-class-student > strong { flex: 1 1 100%; min-width: 0; }
+  .tutor-class-student > section { min-width: 0; }
+  .tutor-class-report-item { grid-template-columns: minmax(0, 1fr); }
+}
