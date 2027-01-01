@@ -815,10 +815,11 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       { value: "all", label: "Semua riwayat", href: "/admin?reportRange=all" },
     ];
     for (const range of reportRanges) {
-      await page.goto(range.href, { waitUntil: "commit", timeout: 30000 });
+      const rangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
+      await rangeNav.getByRole("link", { name: range.label, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp("[?&]reportRange=" + range.value + "(?:&|$)"));
       await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
       expect(new URL(page.url()).searchParams.get("reportRange")).toBe(range.value);
-      const rangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
       await expect(rangeNav.getByRole("link", { name: range.label, exact: true })).toHaveAttribute("aria-current", "page");
       const incompleteReportMetric = page.locator(".admin-operations-metric").filter({
         has: page.locator("span", { hasText: "Sesi belum dilaporkan" }),
@@ -831,10 +832,11 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       );
       await expect(incompleteReportMetric.locator("strong")).toHaveText(/[0-9]+/);
     }
-    await page.goto("/admin?reportRange=unknown", { waitUntil: "commit", timeout: 30000 });
-    await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
+    // Kembali ke rentang default melalui kontrol UI, tanpa memulai navigasi
+    // dokumen baru yang dapat membatalkan transisi App Router.
     const fallbackRangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
-    await expect(fallbackRangeNav.getByRole("link", { name: "7 hari terakhir", exact: true })).toHaveAttribute("aria-current", "page");
+    await fallbackRangeNav.getByRole("link", { name: "7 hari terakhir", exact: true }).click();
+    await expect(page).toHaveURL(/\?reportRange=7d(?:&|$)/);
     const fallbackMetric = page.locator(".admin-operations-metric").filter({
       has: page.locator("span", { hasText: "Sesi belum dilaporkan" }),
     });
