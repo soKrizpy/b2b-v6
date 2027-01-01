@@ -24,12 +24,12 @@ const descriptions: Record<CertificateTier, string> = {
 };
 
 describe("CertificateTemplate", () => {
-  it.each<[CertificateTier, string, string]>([
-    ["excellent", "Excellent", "Certificate of Excellence"],
-    ["achievement", "Achievement", "Certificate of Achievement"],
-    ["completion", "Completion", "Certificate of Completion"],
-    ["participant", "Participation", "Certificate of Participation"],
-  ])("renders the %s tier in English without exposing a score", (tier, label, title) => {
+  it.each<[CertificateTier, string, string, string]>([
+    ["excellent", "Excellent", "Certificate of Excellence", "/certificate/emas.webp"],
+    ["achievement", "Achievement", "Certificate of Achievement", "/certificate/emerald.webp"],
+    ["completion", "Completion", "Certificate of Completion", "/certificate/teal.webp"],
+    ["participant", "Participation", "Certificate of Participation", "/certificate/slate-blue.webp"],
+  ])("renders the %s tier in English without exposing a score", (tier, label, title, batikAsset) => {
     const html = renderToStaticMarkup(createElement(CertificateTemplate, { ...base, tier }));
     expect(html).toContain(label);
     expect(html).toContain(title);
@@ -41,6 +41,7 @@ describe("CertificateTemplate", () => {
     expect(html).toContain('src="/logo/b2b-green-256.webp"');
     expect(html).toContain('alt="Logo resmi Bits2Bytes"');
     expect(html).toContain(`data-testid="certificate-batik"`);
+    expect(html).toContain(`src="${batikAsset}"`);
     expect(html).not.toContain("Score");
     expect(html).not.toContain("96/100");
   });
