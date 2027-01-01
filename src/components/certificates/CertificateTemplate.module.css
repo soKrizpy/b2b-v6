@@ -112,8 +112,6 @@
   object-fit: contain;
   object-position: left center;
   pointer-events: none;
-  border-right: 1px solid rgba(16, 43, 85, .55);
-  box-shadow: 5px 0 12px rgba(16, 43, 85, .07);
 }
 
 .brand {
