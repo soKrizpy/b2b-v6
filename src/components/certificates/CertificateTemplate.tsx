@@ -20,22 +20,22 @@ const TIER_COPY: Record<CertificateTier, { label: string; title: string; descrip
   excellent: {
     label: "Excellent",
     title: "Certificate of Excellence",
-    description: "For outstanding mastery, creativity, and dedication in successfully completing the learning module",
+    description: "For completing the module with strong problem-solving and standout project work.",
   },
   achievement: {
     label: "Achievement",
     title: "Certificate of Achievement",
-    description: "For remarkable skill growth, perseverance, and strong achievement throughout the learning module",
+    description: "For completing all lessons and showing steady progress throughout the module.",
   },
   completion: {
     label: "Completion",
     title: "Certificate of Completion",
-    description: "For active engagement, curiosity, and successfully completing every session of this learning program",
+    description: "For taking part in every session and completing this workshop program.",
   },
   participant: {
     label: "Participation",
     title: "Certificate of Participation",
-    description: "With warm appreciation for your enthusiasm, curiosity, and active participation throughout this learning journey",
+    description: "For joining the sessions with curiosity and completing this learning experience.",
   },
 };
 
@@ -83,8 +83,8 @@ function TierEmblem({ tier }: { tier: CertificateTier }) {
 
 function formatIssuedDate(value: string): string {
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "Tanggal tidak tersedia";
-  return new Intl.DateTimeFormat("id-ID", {
+  if (Number.isNaN(date.getTime())) return "Date unavailable";
+  return new Intl.DateTimeFormat("en-US", {
     day: "numeric",
     month: "long",
     year: "numeric",
@@ -133,7 +133,6 @@ export default function CertificateTemplate({
 
       <section className={styles.content}>
         <div className={styles.emblemWrap}><TierEmblem tier={tier} /></div>
-        <p className={styles.kicker}>LEARNING RECOGNITION</p>
         <h1 className={styles.title}>{copy.title}</h1>
         <p className={styles.intro}>Proudly presented to</p>
         <h2 className={styles.recipient}>{recipientName}</h2>
@@ -163,7 +162,7 @@ export default function CertificateTemplate({
           ) : null}
           <i />
           <strong>{issuerName?.trim() || "Dwi Santoso S.T."}</strong>
-          <small>Tim Akademik Bits2Bytes</small>
+          <small>Academic Team, Bits2Bytes</small>
         </div>
       </footer>
       <div className={styles.cornerAccent} aria-hidden="true" />
