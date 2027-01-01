@@ -40,7 +40,7 @@ describe("CertificateTemplate", () => {
     expect(html).toContain("PRATINJAU · CONTOH");
     expect(html).toContain('src="/logo/b2b-green-256.webp"');
     expect(html).toContain('alt="Logo resmi Bits2Bytes"');
-    expect(html).toContain("certificate-batik-b2b");
+    expect(html).toContain(`data-testid="certificate-batik"`);
     expect(html).not.toContain("Score");
     expect(html).not.toContain("96/100");
   });
@@ -74,7 +74,7 @@ describe("CertificateTemplate", () => {
     expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*border-right:\s*1px solid/);
     expect(css).not.toContain(".sheet::before");
     expect(css).not.toContain("repeating-conic-gradient");
-    expect(css).toContain("width: 15mm; height: calc(100% - 10mm); opacity: 1;");
+    expect(css).toContain("width: 15mm; height: calc(100% - 10mm); object-fit: fill;");
     expect(css).toContain("padding: 4.2% 6.2% 3.7% 10.5%;");
     expect(css).toContain("padding: 13mm 18mm 11mm 35mm !important;");
     expect(css).toMatch(/\.signature\s*\{[^}]*padding-right:\s*58px;[^}]*padding-bottom:\s*20px/);

@@ -107,12 +107,12 @@
   left: 25px;
   width: 58px;
   height: calc(100% - 50px);
-  opacity: 1;
+  display: block;
+  object-fit: fill;
   pointer-events: none;
   border-right: 1px solid rgba(16, 43, 85, .55);
   box-shadow: 5px 0 12px rgba(16, 43, 85, .07);
 }
-.sheet[data-tier="achievement"] .batikSideLeft { color: #1E8A5B; }
 
 .brand {
   position: relative;
@@ -265,7 +265,7 @@
     -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
   }
   .frame { inset: 4mm !important; }
-  .batikSideLeft { top: 5mm; bottom: 5mm; left: 5mm; width: 15mm; height: calc(100% - 10mm); opacity: 1; }
+  .batikSideLeft { top: 5mm; bottom: 5mm; left: 5mm; width: 15mm; height: calc(100% - 10mm); object-fit: fill; }
   .frame::before, .frame::after { width: 14mm; height: 14mm; }
   .brandLogo { width: 11mm; height: 11mm; }
   .brand p { font-size: 9pt; }

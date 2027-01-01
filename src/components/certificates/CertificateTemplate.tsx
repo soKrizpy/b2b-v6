@@ -108,21 +108,20 @@ export default function CertificateTemplate({
   return (
     <article className={styles.sheet} data-tier={tier} aria-label={copy.title + " " + certificateNumber}>
       <div className={styles.frame} aria-hidden="true" />
-      <svg className={styles.batikSideLeft} viewBox="0 0 72 900" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <pattern id="certificate-batik-b2b" width="72" height="90" patternUnits="userSpaceOnUse">
-            <path d="M36 4 60 27 36 50 12 27Z M36 40 60 63 36 86 12 63Z" fill="none" stroke="var(--tier-secondary)" strokeWidth="5" />
-            <path d="M36 15 48 27 36 39 24 27Z M36 51 48 63 36 75 24 63Z" fill="none" stroke="#fff" strokeWidth="2" />
-            <path d="M4 0 20 16 4 32M68 0 52 16 68 32M4 58 20 74 4 90M68 58 52 74 68 90" fill="none" stroke="var(--tier-secondary)" strokeWidth="3" />
-            <path d="M36 23 40 27 36 31 32 27ZM36 59 40 63 36 67 32 63Z" fill="#102B55" />
-            <circle cx="8" cy="45" r="3" fill="#102B55" />
-            <circle cx="64" cy="45" r="3" fill="#102B55" />
-          </pattern>
-        </defs>
-        <rect width="72" height="900" fill="var(--tier-accent)" />
-        <rect width="72" height="900" fill="url(#certificate-batik-b2b)" />
-        <path d="M69 0V900" stroke="#102B55" strokeWidth="3" />
-      </svg>
+      {/* Tier-specific public artwork stays crisp in screen and print output. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        className={styles.batikSideLeft}
+        src={({
+          excellent: "/certificate/emas.webp",
+          achievement: "/certificate/emerald.webp",
+          completion: "/certificate/teal.webp",
+          participant: "/certificate/slate-blue.webp",
+        } satisfies Record<CertificateTier, string>)[tier]}
+        alt=""
+        aria-hidden="true"
+        data-testid="certificate-batik"
+      />
       {preview ? <div className={styles.previewMark}>PRATINJAU · CONTOH</div> : null}
 
       <header className={styles.brand}>
