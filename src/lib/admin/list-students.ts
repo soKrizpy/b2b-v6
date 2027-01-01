@@ -8,6 +8,7 @@ export type AdminListedStudent = {
   role: "student";
   whatsapp?: string;
   gradeLevel?: string;
+  activeModuleTitle?: string;
 };
 
 export const ADMIN_STUDENTS_MAX_PAGE_SIZE = 25;
@@ -31,18 +32,28 @@ async function hydrateStudentDetails(
   if (profiles.length === 0) return [];
 
   const studentIds = profiles.map((profile) => profile.id);
-  const { data: studentDetails, error: studentsError } = await admin
-    .from("students")
-    .select("id, grade, whatsapp")
-    .in("id", studentIds);
-
-  if (studentsError || !Array.isArray(studentDetails)) {
-    throw new Error("Unable to load student details.");
+  const [{ data: studentDetails, error: studentsError }, { data: activeAssignments, error: assignmentsError }] = await Promise.all([
+    admin.from("students").select("id, grade, whatsapp").in("id", studentIds),
+    admin.from("student_modules").select("student_id,module_id").in("student_id", studentIds).eq("status", "active"),
+  ]);
+  if (studentsError || !Array.isArray(studentDetails) || assignmentsError) {
+    throw new Error("Unable to load student details and active modules.");
   }
-
-  const detailsById = new Map(
-    studentDetails.map((student) => [student.id, student]),
-  );
+  const moduleIds = [...new Set((activeAssignments ?? []).map(row => Number(row.module_id)).filter(Number.isSafeInteger))];
+  const { data: activeModules, error: modulesError } = moduleIds.length
+    ? await admin.from("modules").select("id,title").in("id", moduleIds).eq("is_active", true)
+    : { data: [], error: null };
+  if (modulesError) throw new Error("Unable to load active module names.");
+  const detailsById = new Map(studentDetails.map(student => [student.id, student]));
+  const titleByModuleId = new Map((activeModules ?? []).map(module => [String(module.id), String(module.title)]));
+  const activeModuleByStudent = new Map<string, string[]>();
+  for (const assignment of activeAssignments ?? []) {
+    const title = titleByModuleId.get(String(assignment.module_id));
+    if (!title) continue;
+    const titles = activeModuleByStudent.get(String(assignment.student_id)) ?? [];
+    titles.push(title);
+    activeModuleByStudent.set(String(assignment.student_id), titles);
+  }
 
   return profiles.map((profile) => {
     const details = detailsById.get(profile.id);
@@ -52,6 +63,7 @@ async function hydrateStudentDetails(
       role: "student" as const,
       whatsapp: details?.whatsapp ?? undefined,
       gradeLevel: details?.grade ?? undefined,
+      activeModuleTitle: activeModuleByStudent.get(profile.id)?.join(", ") ?? undefined,
     };
   });
 }

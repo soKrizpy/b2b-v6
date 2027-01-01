@@ -129,6 +129,7 @@ export default async function AdminStudentsPage({
               <div className="admin-students-table-head" role="row">
                 <span role="columnheader">Siswa</span>
                 <span role="columnheader">Kontak & kelas</span>
+                <span role="columnheader">Modul aktif</span>
                 <span role="columnheader">MPIN</span>
                 <span role="columnheader">Aksi</span>
               </div>
@@ -141,6 +142,9 @@ export default async function AdminStudentsPage({
                     <div className="admin-student-contact" role="cell">
                       {student.whatsapp ? <span>{student.whatsapp}</span> : <span className="admin-student-muted">Nomor belum tersedia</span>}
                       {student.gradeLevel ? <small>{formatGradeLevel(student.gradeLevel)}</small> : <small className="admin-student-muted">Kelas belum diatur</small>}
+                    </div>
+                    <div className="admin-student-contact" role="cell">
+                      {student.activeModuleTitle ? <span>{student.activeModuleTitle}</span> : <span className="admin-student-muted">Belum ada modul aktif</span>}
                     </div>
                     <div className="admin-student-mpin-cell" role="cell">
                       <AdminStudentMpinReveal studentId={student.id} />
