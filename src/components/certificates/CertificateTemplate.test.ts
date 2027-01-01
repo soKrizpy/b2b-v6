@@ -77,7 +77,8 @@ describe("CertificateTemplate", () => {
     expect(css).not.toContain("repeating-conic-gradient");
     expect(css).toContain("width: auto; height: calc(100% - 10mm); aspect-ratio: 1 / 4; object-fit: contain; object-position: left center;");
     expect(css).toContain("height: calc(100% - 50px);");
-    expect(css).toContain("padding: 4.2% 6.2% 3.7% 19%;");
+    expect(css).toContain("padding: 4.2% 6.2% 3.7% calc(19% + 16px);");
+    expect(css).toContain("padding: 13mm 18mm 11mm calc(60mm + 16px) !important;");
     expect(css).toContain("padding: 13mm 18mm 11mm 60mm !important;");
     expect(css).not.toContain("object-fit: fill");
     expect(css).toMatch(/\.signature\s*\{[^}]*padding-right:\s*58px;[^}]*padding-bottom:\s*20px/);
