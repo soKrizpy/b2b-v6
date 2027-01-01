@@ -12,12 +12,29 @@ const tierLabel = (tier: string) => ({
   excellent: "Excellent",
   achievement: "Achievement",
   completion: "Completion",
-  participant: "Participant",
+  participant: "Participation",
 }[tier] ?? "Tidak diketahui");
 
 const dateLabel = (value: string) => new Date(value).toLocaleDateString("id-ID", {
   day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta",
 });
+
+function learningTopics(record: unknown): string[] {
+  const source = Array.isArray(record)
+    ? record
+    : record && typeof record === "object" && Array.isArray((record as { topics?: unknown }).topics)
+      ? (record as { topics: unknown[] }).topics
+      : [];
+
+  return source.flatMap((item) => {
+    if (typeof item === "string") return item.trim() ? [item.trim()] : [];
+    if (!item || typeof item !== "object") return [];
+    const entry = item as Record<string, unknown>;
+    const title = [entry.topic_title, entry.title, entry.topic, entry.label]
+      .find((value): value is string => typeof value === "string" && value.trim().length > 0);
+    return title ? [title.trim()] : [];
+  }).slice(0, 32);
+}
 
 export default async function VerifyCertificatePage({ params }: { params: Promise<{ token: string }> }) {
   const { token } = await params;
@@ -32,11 +49,21 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
 
   if (error || !certificate) notFound();
 
+  // learning_record is optional across existing certificate records/schemas.
+  // Read it separately so certificates created before that field remain verifiable.
+  const { data: learningRecordResult } = await admin
+    .from("certificates")
+    .select("learning_record")
+    .eq("verification_token", token)
+    .maybeSingle();
+
   const [profileResult, moduleResult] = await Promise.all([
     admin.from("profiles").select("full_name").eq("id", certificate.student_id).maybeSingle(),
     admin.from("modules").select("title").eq("id", certificate.module_id).maybeSingle(),
   ]);
   if (profileResult.error || moduleResult.error || !moduleResult.data) notFound();
+
+  const topics = learningTopics(learningRecordResult?.learning_record);
 
   return (
     <main className="page studio-public-stage" style={{ maxWidth: 760, margin: "0 auto", padding: "32px 18px" }}>
@@ -71,7 +98,19 @@ export default async function VerifyCertificatePage({ params }: { params: Promis
           <div><span>Predikat</span><strong>{tierLabel(certificate.tier)}</strong></div>
           <div><span>Tanggal terbit</span><strong>{dateLabel(certificate.issued_at)}</strong></div>
         </div>
-        <p style={{ marginBottom: 0, color: "var(--v6-color-text-muted, #5E6B64)", fontSize: 13 }}>Verifikasi dilakukan langsung terhadap catatan sertifikat bits2bytes. Data akun dan informasi internal siswa tidak ditampilkan.</p>
+        <section aria-labelledby="certificate-learning-details" style={{ marginTop: 20 }}>
+          <h2 id="certificate-learning-details" style={{ margin: "0 0 10px", fontSize: 16 }}>Detail pembelajaran</h2>
+          {topics.length ? (
+            <ul style={{ margin: 0, paddingLeft: 22, display: "grid", gap: 6 }}>
+              {topics.map((topic, index) => <li key={index}>{topic}</li>)}
+            </ul>
+          ) : (
+            <p style={{ margin: 0, color: "var(--v6-color-text-muted, #5E6B64)", fontSize: 13 }}>
+              Detail pembelajaran tidak tersedia pada catatan sertifikat ini.
+            </p>
+          )}
+        </section>
+        <p style={{ marginBottom: 0, marginTop: 18, color: "var(--v6-color-text-muted, #5E6B64)", fontSize: 13 }}>Verifikasi dilakukan langsung terhadap catatan sertifikat bits2bytes. Data akun dan informasi internal siswa tidak ditampilkan.</p>
       </section>
     </main>
   );

@@ -1,0 +1,110 @@
+.workspace {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 28px 24px 40px;
+  background: #F2F5F9;
+  color: #17243a;
+  font-family: var(--v6-font-sans, "Nunito", "Segoe UI", Arial, sans-serif);
+}
+
+.toolbar {
+  width: min(1123px, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.previewToolbar {
+  width: min(1123px, 100%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 18px 24px;
+}
+
+.previewHeading h1 {
+  margin: 2px 0 5px;
+  color: #102B55;
+  font-size: clamp(22px, 3vw, 30px);
+  line-height: 1.2;
+  font-weight: 850;
+}
+
+.previewHeading p:last-child {
+  margin: 0;
+  color: #64748B;
+  font-size: 13px;
+}
+
+.previewActions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.switcher {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 5px;
+  border: 1px solid #DCE5EF;
+  border-radius: 14px;
+  background: #fff;
+  width: fit-content;
+}
+
+.tierLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: 10px;
+  color: #53647B;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.tierLink:hover { background: #F2F6FA; color: #102B55; }
+.tierLinkActive { background: #102B55; color: #fff; }
+.tierLinkActive:hover { background: #193D70; color: #fff; }
+
+.stage {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 760px) {
+  .workspace { padding: 18px 12px 28px; gap: 14px; }
+  .previewToolbar { grid-template-columns: minmax(0, 1fr); }
+  .previewActions { justify-content: flex-start; }
+  .switcher { width: 100%; }
+  .tierLink { flex: 1 1 calc(50% - 8px); }
+}
+
+@media print {
+  .workspace {
+    display: block !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #fff !important;
+  }
+  .toolbar,
+  .previewToolbar,
+  .previewActions,
+  .switcher {
+    display: none !important;
+  }
+}

@@ -48,7 +48,7 @@ beforeEach(() => {
 });
 
 describe("/verify/certificate/[token] public verification", () => {
-  it("displays certificate authenticity status and public details without exposing unnecessary personal data", async () => {
+  it("shows score, tier, module, issue date and learning details without exposing private account data", async () => {
     mocks.createSupabaseAdminClient.mockReturnValue(
       makeAdminClient({
         certificate: {
@@ -58,6 +58,16 @@ describe("/verify/certificate/[token] public verification", () => {
           tier: "excellent",
           certificate_number: "B2B-2026-0001",
           issued_at: "2026-12-05T00:00:00Z",
+          learning_record: [
+            { topic_title: "Variables and Sequences" },
+            { title: "Events and Interaction" },
+          ],
+        },
+        profile: {
+          full_name: "Siti Aminah",
+          email: "siti.private@example.com",
+          whatsapp: "081234567890",
+          mpin: "123456",
         },
       })
     );
@@ -71,10 +81,16 @@ describe("/verify/certificate/[token] public verification", () => {
     expect(html).toContain("Begin to Scratch");
     expect(html).toContain("92/100");
     expect(html).toContain("Excellent");
+    expect(html).toContain("5 Desember 2026");
+    expect(html).toContain("Detail pembelajaran");
+    expect(html).toContain("Variables and Sequences");
+    expect(html).toContain("Events and Interaction");
     expect(html).not.toContain(STUDENT_ID);
-    expect(html).not.toMatch(/\b\d{6}\b/);
+    expect(html).not.toContain("siti.private@example.com");
+    expect(html).not.toContain("081234567890");
+    expect(html).not.toContain("123456");
     expect(html).not.toContain("whatsapp");
-    expect(html).not.toContain("@");
+    expect(html).not.toContain("123456");
   });
 
   it("shows Belum dinilai if certificate score is empty", async () => {
@@ -84,9 +100,10 @@ describe("/verify/certificate/[token] public verification", () => {
           student_id: STUDENT_ID,
           module_id: 1,
           score: null,
-          tier: "completion",
+          tier: "achievement",
           certificate_number: "B2B-2026-0002",
           issued_at: "2026-12-05T00:00:00Z",
+          learning_record: null,
         },
       })
     );
@@ -94,7 +111,30 @@ describe("/verify/certificate/[token] public verification", () => {
       await VerifyCertificatePage({ params: Promise.resolve({ token: VALID_TOKEN }) })
     );
     expect(html).toContain("Belum dinilai");
+    expect(html).toContain("Detail pembelajaran tidak tersedia");
     expect(html).not.toContain("null/100");
+  });
+
+  it("keeps the numeric score available on verification for completion certificates", async () => {
+    mocks.createSupabaseAdminClient.mockReturnValue(
+      makeAdminClient({
+        certificate: {
+          student_id: STUDENT_ID,
+          module_id: 1,
+          score: 76,
+          tier: "completion",
+          certificate_number: "B2B-2026-0003",
+          issued_at: "2026-12-05T00:00:00Z",
+          learning_record: ["Workshop practice"],
+        },
+      })
+    );
+    const html = renderToStaticMarkup(
+      await VerifyCertificatePage({ params: Promise.resolve({ token: VALID_TOKEN }) })
+    );
+    expect(html).toContain("Completion");
+    expect(html).toContain("76/100");
+    expect(html).toContain("Workshop practice");
   });
 
   it("rejects malformed or unknown tokens with notFound", async () => {

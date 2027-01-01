@@ -862,5 +862,41 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
 
     await page.goto("/admin/operations/reports", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: "Laporan Progres Bulanan" })).toBeVisible();
+
+    // 9. Pratinjau sertifikat Admin harus memakai data dummy dan mendukung keempat predikat.
+    await page.goto("/admin/operations/certificates");
+    await expect(page.getByRole("heading", { name: "Sertifikat", exact: true })).toBeVisible();
+    const templatePreviewLink = page.getByRole("link", { name: "Pratinjau Template" });
+    await expect(templatePreviewLink).toBeVisible();
+    await templatePreviewLink.click();
+    await expect(page.getByRole("heading", { name: "Pratinjau Template Sertifikat" })).toBeVisible();
+
+    const certificateTiers = [
+      { query: "excellent", label: "Excellent", title: "Certificate of Excellence", score: "96/100" },
+      { query: "achievement", label: "Achievement", title: "Certificate of Achievement", score: "76/100" },
+      { query: "completion", label: "Completion", title: "Certificate of Completion", score: null },
+      { query: "participant", label: "Participation", title: "Certificate of Participation", score: "48/100" },
+    ] as const;
+
+    for (const tier of certificateTiers) {
+      await page.goto(`/admin/operations/certificates/preview?tier=${tier.query}`);
+      await expect(page.getByRole("heading", { level: 1, name: tier.title })).toBeVisible();
+      await expect(page.getByText("PRATINJAU · CONTOH")).toBeVisible();
+      await expect(page.getByText("Nadia Pratama", { exact: true })).toBeVisible();
+      await expect(page.getByText("B2B-20261231-PREVIEW01", { exact: true })).toBeVisible();
+      await expect(page.getByText("Scratch Creative Explorer · Sample Module", { exact: true })).toBeVisible();
+      await expect(page.getByText("Scan to verify score & learning details", { exact: true })).toBeVisible();
+      await expect(page.getByRole("img", { name: "QR Code verifikasi sertifikat" })).toBeVisible();
+      await expect(page.getByRole("img", { name: "Logo resmi Bits2Bytes" })).toHaveAttribute("src", "/logo/b2b-green-256.webp");
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex.*nofollow|nofollow.*noindex/);
+      await expect(page.getByRole("link", { name: tier.label })).toHaveAttribute("aria-current", "page");
+      // Scores remain available only on the QR verification page, never on the printable sheet.
+      await expect(page.getByText(/(?:Score|Nilai)\s*\d+\/100/)).toHaveCount(0);
+      const certificatePreviewScreenshot = await page.screenshot({ fullPage: true, animations: "disabled" });
+      await testInfo.attach(`admin-certificate-preview-${tier.query}`, {
+        body: certificatePreviewScreenshot,
+        contentType: "image/png",
+      });
+    }
   });
 });
