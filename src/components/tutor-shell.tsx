@@ -18,7 +18,7 @@ export default function TutorShell({ children }: Readonly<{ children: React.Reac
       <a className="v6-skip-link" href="#main-content">Lewati ke konten utama</a>
       <aside id="tutor-sidebar" className="tutor-sidebar admin-sidebar" aria-label="Navigasi Tutor">
         <SidebarCollapseToggle workspace="tutor" />
-        <p className="admin-nav-label">AREA KERJA</p>
+        <p className="admin-nav-label">RUANG TUTOR</p>
         <WorkspaceNav items={navigation} className="admin-sidebar-nav tutor-sidebar-nav" mobileAction={<div className="admin-sidebar-footer"><span>AKUN TUTOR</span><SessionLogoutButton loginPath="/tutor/login" /></div>} />
       </aside>
       <div className="tutor-main-column">
