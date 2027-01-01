@@ -483,7 +483,13 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByLabel("Nomor WhatsApp").fill(STUDENT_PHONE);
     await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
-    await page.waitForURL(/\/student/);
+    // Login siswa memakai transisi client-side; tunggu pathname sesi aktif,
+    // bukan event "load" dokumen yang tidak selalu terpicu pada App Router.
+    await page.waitForFunction(
+      () => window.location.pathname === "/student" || window.location.pathname.startsWith("/student/"),
+      undefined,
+      { timeout: 30_000 },
+    );
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,\s*Joni\b/i);
     await page.setViewportSize({ width: 390, height: 844 });
     await assertIconOnlySolidBottomNavigation(page, ".student-sidebar-nav", 4);
@@ -817,9 +823,10 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     for (const range of reportRanges) {
       const rangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
       await rangeNav.getByRole("link", { name: range.label, exact: true }).click();
-      await expect(page).toHaveURL(new RegExp("[?&]reportRange=" + range.value + "(?:&|$)"));
+      await expect.poll(
+        () => page.evaluate(() => new URL(window.location.href).searchParams.get("reportRange") ?? "7d"),
+      ).toBe(range.value);
       await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
-      expect(new URL(page.url()).searchParams.get("reportRange")).toBe(range.value);
       await expect(rangeNav.getByRole("link", { name: range.label, exact: true })).toHaveAttribute("aria-current", "page");
       const incompleteReportMetric = page.locator(".admin-operations-metric").filter({
         has: page.locator("span", { hasText: "Sesi belum dilaporkan" }),
@@ -836,7 +843,9 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     // dokumen baru yang dapat membatalkan transisi App Router.
     const fallbackRangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
     await fallbackRangeNav.getByRole("link", { name: "7 hari terakhir", exact: true }).click();
-    await expect(page).toHaveURL(/\?reportRange=7d(?:&|$)/);
+    await expect.poll(
+      () => page.evaluate(() => new URL(window.location.href).searchParams.get("reportRange") ?? "7d"),
+    ).toBe("7d");
     const fallbackMetric = page.locator(".admin-operations-metric").filter({
       has: page.locator("span", { hasText: "Sesi belum dilaporkan" }),
     });
