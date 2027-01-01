@@ -12,7 +12,7 @@
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 4.2% 6.2% 3.7% 10.5%;
+  padding: 4.2% 6.2% 3.7% 19%;
   color: #17243a;
   background: #fff;
   box-shadow: 0 22px 64px rgba(16, 43, 85, .16);
@@ -105,10 +105,12 @@
   top: 25px;
   bottom: 25px;
   left: 25px;
-  width: 58px;
+  width: auto;
   height: calc(100% - 50px);
+  aspect-ratio: 1 / 4;
   display: block;
-  object-fit: fill;
+  object-fit: contain;
+  object-position: left center;
   pointer-events: none;
   border-right: 1px solid rgba(16, 43, 85, .55);
   box-shadow: 5px 0 12px rgba(16, 43, 85, .07);
@@ -260,12 +262,12 @@
     position: fixed; z-index: 999999; inset: 0 auto auto 0;
     width: 297mm !important; height: 210mm !important; min-height: 210mm !important;
     max-width: none !important; aspect-ratio: auto !important;
-    padding: 13mm 18mm 11mm 35mm !important; box-shadow: none !important;
+    padding: 13mm 18mm 11mm 60mm !important; box-shadow: none !important;
     page-break-after: avoid; break-after: avoid-page;
     -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
   }
   .frame { inset: 4mm !important; }
-  .batikSideLeft { top: 5mm; bottom: 5mm; left: 5mm; width: 15mm; height: calc(100% - 10mm); object-fit: fill; }
+  .batikSideLeft { top: 5mm; bottom: 5mm; left: 5mm; width: auto; height: calc(100% - 10mm); aspect-ratio: 1 / 4; object-fit: contain; object-position: left center; }
   .frame::before, .frame::after { width: 14mm; height: 14mm; }
   .brandLogo { width: 11mm; height: 11mm; }
   .brand p { font-size: 9pt; }
