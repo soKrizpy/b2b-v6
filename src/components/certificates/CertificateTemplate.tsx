@@ -106,7 +106,7 @@ export default function CertificateTemplate({
   const copy = TIER_COPY[tier];
 
   return (
-    <article className={styles.sheet} data-tier={tier} aria-label={copy.title + " " + certificateNumber}>
+    <article className={styles.sheet} data-testid="certificate-sheet" data-tier={tier} aria-label={copy.title + " " + certificateNumber}>
       <div className={styles.frame} aria-hidden="true" />
       {/* Tier-specific public artwork stays crisp in screen and print output. */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
