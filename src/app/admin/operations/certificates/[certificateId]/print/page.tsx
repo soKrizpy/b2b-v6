@@ -63,7 +63,7 @@ export default async function AdminCertificatePrintPage({
   return (
     <main className={workspace.workspace}>
       <div className={workspace.toolbar + " no-print"}>
-        <PrintCertificateButton />
+        <PrintCertificateButton certificateNumber={certificate.certificateNumber} />
         <a className="mpin-button mpin-button-secondary" href="/admin/operations/certificates">Kembali ke registri</a>
       </div>
       <CertificateTemplate
