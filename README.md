@@ -1026,3 +1026,12 @@ Lihat [AUTH_AND_MPIN](docs/AUTH_AND_MPIN.md), [Admin MPIN API](docs/ADMIN_MPIN_A
 - Operations KPIs now count distinct tutors with active student assignments and exclude soft-deleted meetings consistently with the Meetings list. The audited discrepancy was 6 assignment rows vs 2 distinct tutor accounts, and 549 all-status meeting rows vs 542 non-archived meetings (7 soft-deleted rows).
 - Improved Meetings filter/action layout, finalization-reason textarea width, return navigation, certificate signature-panel spacing, and the four-column desktop / two-column tablet report KPI grid.
 - Frontend, tests, and documentation only. No database, migrations, RLS, RPC, Auth, MPIN, secrets, or environment variables changed. No merge or Production deployment is part of this QA batch.
+
+
+## Admin schedule session recovery — 2027-01-01
+
+- Admin schedule create/update (POST/PATCH) and schedule archive (DELETE) use the shared cookie-authenticated fetchWithAdminSessionRecovery helper.
+- Concurrent 401 responses share one Supabase refreshSession() attempt and each original request is retried at most once. 403, validation failures, and other errors are not retried. The API continues to validate the Admin role server-side and distinguishes unauthenticated (401) from forbidden (403).
+- The Admin workspace keeps the Supabase browser client subscribed for the workspace lifetime; Supabase Auth owns its cross-tab session broadcast and cookie persistence. Schedule requests use same-origin cookies, not a manually cached Bearer token.
+- The schedule form draft is stored in tab-scoped sessionStorage, keyed by month and schedule target. A failed refresh/401 leaves it intact; successful save or explicit cancel clears it. No credentials or tokens are stored in the draft.
+- No schema, migration, RLS, RPC, Auth configuration, secrets, environment, or Production changes.

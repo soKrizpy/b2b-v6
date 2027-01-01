@@ -1276,3 +1276,14 @@ No student enrollment/assignment/schedule rows were created or changed in this a
 - Changes normalize repeated Kelas prefixes at render time, remove literal escaped newline text from schedule fields, scroll/focus the edit form, remove duplicate header logout, align Operations KPI query scopes, and improve responsive layout/filter controls.
 - No database/schema/migration/RLS/RPC/Auth/MPIN/secrets/environment mutation. Work remains on preview; no Production deploy or merge.
 - Verification must be reported against the exact final Preview commit, including typecheck, unit tests, Next production build, push E2E, PR gate, and Vercel Preview READY.
+
+
+## Admin schedule cookie-session recovery — 2027-01-01
+
+- Root cause: ScheduleCalendar.submit() used plain fetch() for POST and PATCH, while schedule deletion already used fetchWithAdminSessionRecovery. A stale SSR auth cookie therefore surfaced the endpoint's 401 without the existing browser refresh/retry path.
+- Updated the shared helper with a module-scoped single-flight refresh lock and one retry maximum. It leaves 403 and all non-401 responses untouched; if refresh fails, the original 401 is returned.
+- Admin schedule create/update/archive now use the helper. The Admin shell already mounts WorkspaceSessionKeeper, which keeps Supabase's browser client subscribed; Supabase's own auth client handles cross-tab session broadcasts and cookie persistence. No Bearer token is cached or sent by the schedule UI.
+- Added tab-scoped schedule draft persistence in sessionStorage, keyed by month + edit/create target. Failed auth recovery preserves the draft; successful save and explicit cancel clear it.
+- Endpoint auth/validation was audited and left unchanged: requireAdmin() returns 401 for no valid user and 403 for an authenticated non-Admin; same-origin and payload checks remain server-side.
+- Additional direct-fetch Admin mutations were found in student/tutor management, billing, assignments, attendance/lifecycle, reports, lesson editing/release, certificate signature, and password controls. They are outside this schedule-only patch and were not modified. The overview schedule archive action was aligned with the shared helper because it calls the same schedule DELETE endpoint.
+- No DB/schema/migration/RLS/RPC/secret/environment/Production changes. Preview-only; PR required; no merge or Production deployment.
