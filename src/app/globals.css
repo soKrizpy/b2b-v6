@@ -8546,10 +8546,13 @@ html:not([data-mode="dark"]):not([data-theme="dark"]) .tutor-content .tutor-dash
   background: #FEE2E2;
   color: #991B1B;
 }
-html:not([data-mode="dark"]):not([data-theme="dark"]) body .tutor-sidebar .admin-sidebar-nav a:hover,
-html:not([data-mode="dark"]):not([data-theme="dark"]) body .tutor-sidebar .admin-sidebar-nav a:focus-visible {
-  background: #F1F5F9;
-  color: #125FC0;
+/* Final Tutor sidebar hover override: use the actual Tutor nav selector and
+   beat later workspace-nav rules without changing the active destination. */
+html[data-mode="light"] body .tutor-sidebar .tutor-sidebar-nav > .workspace-nav-link:hover:not(.is-active),
+html[data-mode="light"] body .tutor-sidebar .tutor-sidebar-nav > .workspace-nav-link:focus-visible:not(.is-active) {
+  background: #F1F5F9 !important;
+  background-color: #F1F5F9 !important;
+  color: #125FC0 !important;
 }
 @media (max-width: 680px) {
   .tutor-class-student { flex-wrap: wrap; }
