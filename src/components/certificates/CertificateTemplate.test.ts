@@ -94,3 +94,21 @@ describe("CertificateTemplate", () => {
     expect(html).toContain("Tim Akademik Bits2Bytes");
   });
 });
+
+describe("Certificate PNG download control", () => {
+  it("exports only the certificate sheet as a high-resolution PNG without browser print", () => {
+    const source = readFileSync(
+      new URL("../../app/admin/operations/certificates/[certificateId]/print/print-button.tsx", import.meta.url),
+      "utf8",
+    );
+    expect(source).toContain('document.querySelector<HTMLElement>(\'[data-testid="certificate-sheet"]\')');
+    expect(source).toContain('await document.fonts.ready');
+    expect(source).toContain('await toPng(sheet, {');
+    expect(source).toContain('pixelRatio: 3');
+    expect(source).toContain('backgroundColor: "#ffffff"');
+    expect(source).toContain('"Menyiapkan PNG..."');
+    expect(source).toContain('link.download = `${certificateNumber}${tier ? `-${tier}` : ""}.png`');
+    expect(source).toContain('await import("html-to-image")');
+    expect(source).not.toContain("window.print()");
+  });
+});
