@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { ScheduleCalendarEvent, SchedulePerson, ScheduleTopic } from "@/lib/admin/schedule-calendar";
 import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
@@ -24,6 +24,8 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const formCardRef = useRef<HTMLElement>(null);
+  const formHeadingRef = useRef<HTMLHeadingElement>(null);
   const days = useMemo(() => {
     const [year, m] = month.split("-").map(Number);
     const first = new Date(Date.UTC(year, m - 1, 1));
@@ -81,6 +83,14 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
     setDraft({ title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "", seriesCount: "1" });
     setError(""); setNotice(""); setFormOpen(true);
   }, [initialEditId, events]);
+  useEffect(() => {
+    if (!formOpen || !editing) return;
+    const frame = window.requestAnimationFrame(() => {
+      formCardRef.current?.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      formHeadingRef.current?.focus({ preventScroll: true });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, [formOpen, editing]);
   const startEdit = (item: ScheduleCalendarEvent) => {
     setEditing(item); setPendingRemove(null);
     setDraft({ title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "", seriesCount: "1" });
@@ -125,12 +135,15 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
         })}
       </div>
     </section>
-    {formOpen ? <section className="admin-schedule-form-card">
-      <div className="admin-schedule-section-heading"><div><p className="mpin-eyebrow">{editing ? "EDIT JADWAL" : "JADWAL BARU"}</p><h2>{editing ? "Perbarui jadwal" : "Tambah jadwal kelas"}</h2></div><button type="button" className="mpin-button mpin-button-secondary" onClick={() => setFormOpen(false)}>Tutup</button></div>
+    {formOpen ? <section ref={formCardRef} className="admin-schedule-form-card">
+      <div className="admin-schedule-section-heading"><div><p className="mpin-eyebrow">{editing ? "EDIT JADWAL" : "JADWAL BARU"}</p><h2 ref={formHeadingRef} tabIndex={-1}>{editing ? "Perbarui jadwal" : "Tambah jadwal kelas"}</h2></div><button type="button" className="mpin-button mpin-button-secondary" onClick={() => setFormOpen(false)}>Tutup</button></div>
       <form className="admin-schedule-form" onSubmit={submit}>
         <label>Nama kelas<input required minLength={3} maxLength={120} value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} placeholder="Contoh: Scratch — Kelompok A"/></label>
         <div className="admin-schedule-form-row"><label>Tanggal<input type="date" required value={draft.date} onChange={e => setDraft({ ...draft, date: e.target.value })}/></label><label>Waktu (WIB)<input type="time" required value={draft.time} onChange={e => setDraft({ ...draft, time: e.target.value })}/></label><label>Durasi<select value={draft.duration} onChange={e => setDraft({ ...draft, duration: e.target.value })}><option value="30">30 menit</option><option value="45">45 menit</option><option value="60">60 menit</option><option value="90">90 menit</option><option value="120">120 menit</option><option value="180">180 menit</option><option value="240">240 menit</option></select></label></div>
-        <label>Jumlah pertemuan mingguan<input type="number" min={1} max={52} step={1} required disabled={Boolean(editing)} value={draft.seriesCount} onChange={e => setDraft({ ...draft, seriesCount: e.target.value })} /><small>1 = satu pertemuan. 2–52 = dibuat setiap 7 hari pada hari dan jam yang sama, untuk Tutor dan seluruh siswa yang dipilih.</small></label>\n        <label>Topik pertemuan<select value={draft.topicId} onChange={e => setDraft({ ...draft, topicId: e.target.value })}><option value="">Pilih topik (opsional)</option>{topics.map(topic => <option value={topic.id} key={topic.id}>{topic.moduleTitle} · {topic.title}</option>)}</select></label>\n        <label>Link kelas<input type="url" maxLength={2048} value={draft.linkUrl} onChange={e => setDraft({ ...draft, linkUrl: e.target.value })} placeholder="https://..." /><small>Masukkan tautan kelas dari platform yang digunakan.</small></label>\n        <label>Tutor<select required value={draft.tutorId} onChange={e => setDraft({ ...draft, tutorId: e.target.value })}><option value="">Pilih Tutor</option>{tutors.map(t => <option value={t.id} key={t.id}>{t.name}</option>)}</select></label>
+        <label>Jumlah pertemuan mingguan<input type="number" min={1} max={52} step={1} required disabled={Boolean(editing)} value={draft.seriesCount} onChange={e => setDraft({ ...draft, seriesCount: e.target.value })} /><small>1 = satu pertemuan. 2–52 = dibuat setiap 7 hari pada hari dan jam yang sama, untuk Tutor dan seluruh siswa yang dipilih.</small></label>
+        <label>Topik pertemuan<select value={draft.topicId} onChange={e => setDraft({ ...draft, topicId: e.target.value })}><option value="">Pilih topik (opsional)</option>{topics.map(topic => <option value={topic.id} key={topic.id}>{topic.moduleTitle} · {topic.title}</option>)}</select></label>
+        <label>Link kelas<input type="url" maxLength={2048} value={draft.linkUrl} onChange={e => setDraft({ ...draft, linkUrl: e.target.value })} placeholder="https://..." /><small>Masukkan tautan kelas dari platform yang digunakan.</small></label>
+        <label>Tutor<select required value={draft.tutorId} onChange={e => setDraft({ ...draft, tutorId: e.target.value })}><option value="">Pilih Tutor</option>{tutors.map(t => <option value={t.id} key={t.id}>{t.name}</option>)}</select></label>
         <label>Siswa (pilih satu atau lebih)<select multiple required size={Math.min(6, Math.max(3, students.length))} value={draft.studentIds} onChange={e => setDraft({ ...draft, studentIds: Array.from(e.target.selectedOptions, o => o.value) })}>{students.map(s => <option value={s.id} key={s.id}>{s.name}</option>)}</select><small>Pilih 1–20 siswa. Gunakan Ctrl (Windows) untuk memilih lebih dari satu.</small></label>
         {error ? <p className="mpin-error" role="alert">{error}</p> : null}
         <div className="admin-operations-actions"><button className="mpin-button" type="submit" disabled={busy}>{busy ? "Menyimpan..." : editing ? "Simpan perubahan" : "Buat jadwal"}</button><button className="mpin-button mpin-button-secondary" type="button" onClick={() => setFormOpen(false)} disabled={busy}>Batal</button></div>

@@ -6,7 +6,6 @@ vi.mock("@/lib/admin/billing-tariffs",()=>({getBillingTariffs:mocks.getBillingTa
 vi.mock("next/navigation",()=>({redirect:mocks.redirect}));
 vi.mock("next/link",()=>({default:"a"}));
 vi.mock("./tariff-manager",()=>({default:()=>null}));
-vi.mock("@/components/session-logout-button",()=>({default:()=>null}));
 import Page from "./page";
 beforeEach(()=>{vi.clearAllMocks();mocks.requireAdmin.mockResolvedValue({user:{id:"admin"}});mocks.getBillingTariffs.mockResolvedValue([{studentId:"student-1",studentName:"Joni",amountPerSession:null,updatedAt:null}]);});
 describe("Admin billing tariffs page",()=>{

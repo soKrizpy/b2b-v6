@@ -26,7 +26,7 @@ export default function MeetingLifecycleManager(props:Props){
   {props.cancelledAt?<p className="admin-operations-note">Dibatalkan {formatJakartaDateTime(props.cancelledAt)} oleh {props.cancelledByName??"Admin tidak diketahui"} · Alasan: {props.cancellationReason||"Tidak tercatat"}</p>:null}
   {canChange?<div className="admin-tariff-form">
    <label htmlFor={"meeting-reason-"+props.meetingId}>Alasan / catatan finalisasi (wajib untuk Terlewat dan Dibatalkan)</label>
-   <textarea id={"meeting-reason-"+props.meetingId} rows={2} maxLength={500} value={reason} onChange={event=>setReason(event.target.value)} placeholder="Contoh: Tutor berhalangan dan sesi tidak terlaksana." disabled={busy}/>
+   <textarea className="admin-meeting-finalization-reason" id={"meeting-reason-"+props.meetingId} rows={3} maxLength={500} value={reason} onChange={event=>setReason(event.target.value)} placeholder="Contoh: Tutor berhalangan dan sesi tidak terlaksana." disabled={busy}/>
    <div className="admin-operations-actions">
     <button type="button" className="mpin-button" disabled={busy||!canComplete} onClick={()=>void transition("selesai")}>{busy?"Memproses...":"Tandai Selesai"}</button>
     <button type="button" className="mpin-button mpin-button-secondary" disabled={busy||reason.trim().length<5} onClick={()=>void transition("terlewat")}>Tandai Terlewat</button>

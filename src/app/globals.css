@@ -1658,22 +1658,22 @@ html[data-theme="emerald"]:not([data-mode="dark"]) {
   --text-primary:#143528; --text-secondary:#355c49; --text-muted:#557767; --text-subtle:#7e9b8b;
   --border-subtle:#c5e5d3; --border-strong:#a6d3ba;
 }
-html:not([data-mode="dark"]) :is(.admin-shell,.tutor-shell,.student-shell) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-shell,.tutor-shell,.student-shell) {
   background:var(--surface-canvas);
   color:var(--text-primary);
 }
-html:not([data-mode="dark"]) :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) {
   background:var(--surface-sidebar);
   border-color:var(--border-subtle);
 }
-html:not([data-mode="dark"]) :is(.admin-topbar,.tutor-topbar,.student-topbar) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-topbar,.tutor-topbar,.student-topbar) {
   background:var(--surface-default);
   border-color:var(--border-subtle);
 }
-html:not([data-mode="dark"]) :is(.admin-content,.tutor-content,.student-content) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-content,.tutor-content,.student-content) {
   color:var(--text-primary);
 }
-html:not([data-mode="dark"]) :is(.admin-content,.tutor-content,.student-content) :is(
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-content,.tutor-content,.student-content) :is(
   .mpin-card,.admin-student-row,.admin-operations-metric,.admin-operations-module,
   .admin-meeting-card,.admin-assignment-form,.admin-assignment-row,
   .admin-schedule-calendar,.admin-schedule-form-card,.admin-schedule-day-panel,
@@ -1688,24 +1688,24 @@ html:not([data-mode="dark"]) :is(.admin-content,.tutor-content,.student-content)
   border-color:var(--border-subtle);
   color:var(--text-primary);
 }
-html:not([data-mode="dark"]) :is(.admin-sidebar-link,.tutor-sidebar-link,.student-sidebar-link):hover,
-html:not([data-mode="dark"]) :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-link.is-active {
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-sidebar-link,.tutor-sidebar-link,.student-sidebar-link):hover,
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav) .workspace-nav-link.is-active {
   background:var(--theme-tint);
   color:var(--theme-accent-strong);
 }
-html:not([data-mode="dark"]) .student-content .student-dashboard-stat:nth-child(2) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) .student-content .student-dashboard-stat:nth-child(2) {
   background:var(--theme-secondary-tint);
   border-color:var(--theme-secondary-border);
 }
-html:not([data-mode="dark"]) .student-content .student-dashboard-stat:nth-child(3) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) .student-content .student-dashboard-stat:nth-child(3) {
   background:var(--theme-tertiary-tint);
   border-color:var(--theme-tertiary-border);
 }
-html:not([data-mode="dark"]) .student-content .student-dashboard-panel {
+html:not([data-mode="dark"]):not([data-theme="dark"]) .student-content .student-dashboard-panel {
   background:var(--theme-secondary-tint);
   border-color:var(--theme-secondary-border);
 }
-html:not([data-mode="dark"]) .student-content .student-dashboard-achievements {
+html:not([data-mode="dark"]):not([data-theme="dark"]) .student-content .student-dashboard-achievements {
   background:var(--theme-tertiary-tint);
   border-color:var(--theme-tertiary-border);
 }
@@ -2248,10 +2248,10 @@ html[data-mode="dark"] :is(.admin-shell,.tutor-shell,.student-shell) { backgroun
 html[data-mode="dark"] :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) { background:var(--palette-sidebar); border-color:var(--palette-border); }
 html[data-mode="dark"] :is(.admin-topbar,.tutor-topbar,.student-topbar) { background:var(--palette-sidebar); border-color:var(--palette-border); }
 html[data-mode="dark"] :is(.admin-content,.tutor-content,.student-content) { background:var(--palette-canvas); color:var(--palette-text); }
-html:not([data-mode="dark"]) :is(.admin-shell,.tutor-shell,.student-shell) { background:var(--palette-canvas); color:var(--palette-text); }
-html:not([data-mode="dark"]) :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) { background:var(--palette-sidebar); border-color:var(--palette-border); }
-html:not([data-mode="dark"]) :is(.admin-topbar,.tutor-topbar,.student-topbar) { background:var(--palette-surface); border-color:var(--palette-border); }
-html:not([data-mode="dark"]) :is(.admin-content,.tutor-content,.student-content) { background:var(--palette-canvas); color:var(--palette-text); }
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-shell,.tutor-shell,.student-shell) { background:var(--palette-canvas); color:var(--palette-text); }
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) { background:var(--palette-sidebar); border-color:var(--palette-border); }
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-topbar,.tutor-topbar,.student-topbar) { background:var(--palette-surface); border-color:var(--palette-border); }
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-content,.tutor-content,.student-content) { background:var(--palette-canvas); color:var(--palette-text); }
 html :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) :is(a,small,span) { color:var(--palette-text); }
 html :is(.admin-content,.tutor-content,.student-content) :is(.mpin-card,.admin-student-row,.admin-operations-metric,.admin-operations-module,.admin-meeting-card,.admin-assignment-form,.admin-assignment-row,.admin-schedule-calendar,.admin-schedule-form-card,.admin-schedule-day-panel,.admin-today-class-card,.admin-lesson-module-card,.admin-topic-form,.tutor-dashboard-metric,.tutor-dashboard-section,.tutor-class-header,.tutor-class-roster,.tutor-report-target,.student-dashboard-stat,.student-dashboard-panel,.student-lessons-module,.student-lessons-empty,.student-lessons-card,.lesson-workspace > header,.lesson-node,.student-parent-hub article,.student-quiz-summary,.student-quiz-panel) { background:var(--palette-surface); border-color:var(--palette-border); color:var(--palette-text); }
 html :is(.admin-content,.tutor-content,.student-content) :is(h1,h2,h3,h4,strong,th,p,label,small,dt,dd) { color:var(--palette-text); }
@@ -2662,11 +2662,11 @@ html[data-theme][data-mode="light"] .student-dashboard-progress-track span {
 
 
 /* Light Mode — strengthen workspace sidebar separation without changing gemstone colors. */
-html:not([data-mode="dark"]) :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) {
   border-right:1px solid color-mix(in srgb,var(--palette-border) 72%,var(--palette-secondary) 28%);
 }
 @media (max-width:760px) {
-  html:not([data-mode="dark"]) :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) {
+  html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-sidebar,.tutor-sidebar,.student-sidebar) {
     border-right:0;
     border-bottom:1px solid color-mix(in srgb,var(--palette-border) 72%,var(--palette-secondary) 28%);
   }
@@ -5111,7 +5111,7 @@ html[data-mode="dark"] .studio-cert-plaque {
 /* ==========================================================================
    Audit UI/UX Polish (Contrast, Touch Targets >= 48px, Mobile Wrapping)
    ========================================================================== */
-html:not([data-mode="dark"]) :is(.student-brand-accent, .site-brand-accent) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.student-brand-accent, .site-brand-accent) {
   color: #3F6212 !important;
 }
 
@@ -5375,7 +5375,7 @@ html[data-mode="dark"] .workspace-brand-logo--light { display:none !important; }
 html[data-mode="dark"] .workspace-brand-logo--dark { display:block !important; }
 
 /* Light mode wordmark uses the brand blue rather than the legacy dark palette text. */
-html:not([data-mode="dark"]) :is(.admin-brand strong,.tutor-brand strong,.student-brand strong) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-brand strong,.tutor-brand strong,.student-brand strong) {
   color:#1677E8 !important;
 }
 html[data-mode="dark"] :is(.admin-brand strong,.tutor-brand strong,.student-brand strong) {
@@ -5397,15 +5397,15 @@ html[data-mode="dark"] :is(.admin-brand strong,.tutor-brand strong,.student-bran
 .workspace-brand-logo--dark { display:none !important; }
 html[data-mode="dark"] .workspace-brand-logo--light { display:none !important; }
 html[data-mode="dark"] .workspace-brand-logo--dark { display:block !important; }
-html:not([data-mode="dark"]) .student-brand strong,
-html:not([data-mode="dark"]) .admin-brand strong,
-html:not([data-mode="dark"]) .tutor-brand strong {
+html:not([data-mode="dark"]):not([data-theme="dark"]) .student-brand strong,
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-brand strong,
+html:not([data-mode="dark"]):not([data-theme="dark"]) .tutor-brand strong {
   color:#142B4F !important;
   -webkit-text-fill-color:#142B4F !important;
 }
-html:not([data-mode="dark"]) .student-brand .student-brand-accent,
-html:not([data-mode="dark"]) .admin-brand .site-brand-accent,
-html:not([data-mode="dark"]) .tutor-brand .site-brand-accent {
+html:not([data-mode="dark"]):not([data-theme="dark"]) .student-brand .student-brand-accent,
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-brand .site-brand-accent,
+html:not([data-mode="dark"]):not([data-theme="dark"]) .tutor-brand .site-brand-accent {
   color:#84CC16 !important;
   -webkit-text-fill-color:#84CC16 !important;
 }
@@ -6367,11 +6367,11 @@ html[data-mode="dark"] .v6-auth-brand-tagline {
 
 
 /* Owner-requested wordmark and placeholder refinement — Light/Dark. */
-html:not([data-mode="dark"]) :is(.v6-auth-brand-header .v6-auth-brand strong,.admin-brand strong,.tutor-brand strong,.student-brand strong) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.v6-auth-brand-header .v6-auth-brand strong,.admin-brand strong,.tutor-brand strong,.student-brand strong) {
   color:#142B4F !important;
   -webkit-text-fill-color:#142B4F !important;
 }
-html:not([data-mode="dark"]) :is(.v6-auth-brand-header .v6-auth-brand .site-brand-accent,.admin-brand .site-brand-accent,.tutor-brand .site-brand-accent,.student-brand .student-brand-accent) {
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.v6-auth-brand-header .v6-auth-brand .site-brand-accent,.admin-brand .site-brand-accent,.tutor-brand .site-brand-accent,.student-brand .student-brand-accent) {
   color:#84CC16 !important;
   -webkit-text-fill-color:#84CC16 !important;
 }
@@ -8402,3 +8402,117 @@ html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .le
 .scratch-block--other { background:#64748B; }
 .scratch-block-reporter { display:inline-flex; align-items:center; margin:0 2px; padding:2px 7px; border:1px solid rgba(18,59,18,.24); border-radius:999px; background:#59C059; color:#123B12; font-weight:800; white-space:pre; vertical-align:middle; }
 @media(max-width:640px) { .scratch-block-preview { padding:12px; } .scratch-block-row { min-height:36px; padding:7px 10px; font-size:12px; } }
+
+
+/* Admin QA Batch 1 — schedule, meeting filters, certificate and report layouts. */
+.admin-schedule-form-card { scroll-margin-top: 96px; }
+.admin-schedule-form-card h2:focus { outline: 2px solid var(--palette-primary, #7C5CE7); outline-offset: 4px; border-radius: 4px; }
+.admin-meeting-filters {
+  display: grid !important;
+  grid-template-columns: minmax(190px, 1.5fr) repeat(3, minmax(135px, 1fr)) auto;
+  align-items: end;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.admin-meeting-filters > label { min-width: 0; }
+.admin-meeting-filter-actions { display: flex; flex-wrap: nowrap; align-items: end; gap: 8px; white-space: nowrap; }
+.admin-meeting-filter-actions .mpin-button { flex: 0 0 auto; white-space: nowrap; }
+.admin-meeting-lifecycle .admin-tariff-form > label { display: block; width: 100%; }
+.admin-meeting-finalization-reason { display: block; box-sizing: border-box; width: 100%; min-height: 104px; resize: vertical; }
+.admin-certificate-signature-panel { margin-bottom: 24px; }
+.admin-reports-metrics { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1024px) {
+  .admin-meeting-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .admin-meeting-filter-actions { grid-column: 1 / -1; }
+  .admin-reports-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .admin-meeting-filters { grid-template-columns: minmax(0, 1fr); }
+  .admin-meeting-filter-actions { grid-column: auto; }
+  .admin-meeting-filter-actions .mpin-button { flex: 1 1 auto; }
+  .admin-reports-metrics { grid-template-columns: minmax(0, 1fr); }
+}
+
+
+/* UI polish Batch 2 — light-mode neutral actions and consistent blue hover states.
+   Keep this after the legacy theme rules: v6-tokens.css is imported at line 1. */
+html:not([data-mode="dark"]):not([data-theme="dark"]) .mpin-button-secondary,
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-content .mpin-button.mpin-button-secondary,
+html:not([data-mode="dark"]):not([data-theme="dark"]) .tutor-content .mpin-button.mpin-button-secondary,
+html:not([data-mode="dark"]):not([data-theme="dark"]) .student-content .mpin-button.mpin-button-secondary {
+  background: #FFFFFF;
+  border: 1px solid #DCE4DE;
+  color: #18211D;
+}
+html:not([data-mode="dark"]):not([data-theme="dark"]) .mpin-button-secondary:hover:not(:disabled),
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-content .mpin-button.mpin-button-secondary:hover:not(:disabled),
+html:not([data-mode="dark"]):not([data-theme="dark"]) .tutor-content .mpin-button.mpin-button-secondary:hover:not(:disabled),
+html:not([data-mode="dark"]):not([data-theme="dark"]) .student-content .mpin-button.mpin-button-secondary:hover:not(:disabled) {
+  background: #E8F1FF;
+  border-color: #93C5FD;
+  color: #125FC0;
+}
+
+/* Primary hover: one explicit blue state, no stacked brightness filter. */
+html:not([data-mode="dark"]):not([data-theme="dark"]) :is(.admin-content,.tutor-content,.student-content) .mpin-button:not(.mpin-button-secondary):not(.workspace-logout-button):hover:not(:disabled) {
+  background: #0F5FC4;
+  border-color: #0F5FC4;
+  filter: none;
+  box-shadow: 0 3px 9px rgba(15, 95, 196, .18);
+}
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-operations-workspace-link:hover {
+  background: #E8F1FF;
+  border-color: #93C5FD;
+}
+
+/* Restore a clear, quiet hover affordance on dashboard cards in light mode. */
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-content .admin-operations-metric {
+  transition: border-color .16s ease, box-shadow .16s ease;
+}
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-content .admin-operations-metric:hover {
+  border-color: #CBD5E1;
+  box-shadow: 0 5px 16px rgba(15, 23, 42, .07);
+}
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-content :is(.admin-lesson-program-card,.admin-lesson-module-card) {
+  transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+}
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-content :is(.admin-lesson-program-card,.admin-lesson-module-card):hover {
+  border-color: #93C5FD;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .08);
+  transform: translateY(-2px);
+}
+
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-lesson-topic-count {
+  border: 1px solid #DCE4DE;
+  color: #334155;
+}
+
+/* Certificate signature upload: clean white container and blue file action. */
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-content .admin-certificate-signature-panel input[type="file"] {
+  box-sizing: border-box;
+  min-height: 46px;
+  padding: 6px 8px;
+  border: 1px solid #DCE4DE;
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #18211D;
+}
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-content .admin-certificate-signature-panel input[type="file"]::file-selector-button {
+  margin-right: 10px;
+  padding: 7px 12px;
+  border: 1px solid #93C5FD;
+  border-radius: 7px;
+  background: #E8F1FF;
+  color: #125FC0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+html:not([data-mode="dark"]):not([data-theme="dark"]) .admin-content .admin-certificate-signature-panel input[type="file"]::file-selector-button:hover {
+  background: #DCEBFF;
+  border-color: #60A5FA;
+}
+
+.admin-schedule-form-card {
+  scroll-margin-top: 96px;
+}

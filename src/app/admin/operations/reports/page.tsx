@@ -23,7 +23,7 @@ export default async function AdminMonthlyReportsPage({ searchParams }: { search
       <label style={{ display: "grid", gap: 6 }}><b>Periode laporan</b><input type="month" name="period" defaultValue={period} style={{ padding: 10, borderRadius: 8, border: "1px solid var(--border, #d1d5db)", background: "var(--card, #fff)", color: "inherit" }} /></label>
       <button className="mpin-button mpin-button-secondary" type="submit">Tampilkan</button>
     </form>
-    <section className="admin-operations-metrics">
+    <section className="admin-operations-metrics admin-reports-metrics">
       <article className="admin-operations-metric"><span>Siswa dengan laporan</span><strong>{students.length}</strong></article>
       <article className="admin-operations-metric"><span>Laporan sesi terkirim</span><strong>{students.reduce((sum, row) => sum + row.sessions.length, 0)}</strong></article>
       <article className="admin-operations-metric"><span>Sudah dipublikasikan</span><strong>{students.filter((row) => row.evaluation?.status === "published").length}</strong></article>
