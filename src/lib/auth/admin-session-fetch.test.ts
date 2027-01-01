@@ -19,7 +19,7 @@ describe("Admin session recovery for protected writes", () => {
     vi.unstubAllGlobals();
   });
 
-  it("refreshes once and retries the original request after a 401", async () => {
+  it.each(["POST", "PATCH"])("refreshes once and retries a %s request after a 401", async (method) => {
     const refreshSession = vi.fn().mockResolvedValue({
       data: { session: { access_token: "fresh-session" } },
       error: null,
@@ -29,21 +29,40 @@ describe("Admin session recovery for protected writes", () => {
       .mockResolvedValueOnce(new Response("expired", { status: 401 }))
       .mockResolvedValueOnce(new Response(JSON.stringify({ success: true }), { status: 200 }));
 
-    const response = await fetchWithAdminSessionRecovery("/api/admin/schedule", {
-      method: "POST",
-      body: JSON.stringify({ title: "Kelas" }),
-    });
+    const init = { method, body: JSON.stringify({ title: "Kelas" }) };
+    const response = await fetchWithAdminSessionRecovery("/api/admin/schedule", init);
 
     expect(response.status).toBe(200);
     expect(refreshSession).toHaveBeenCalledOnce();
     expect(fetchMock).toHaveBeenCalledTimes(2);
-    expect(fetchMock).toHaveBeenNthCalledWith(2, "/api/admin/schedule", {
-      method: "POST",
-      body: JSON.stringify({ title: "Kelas" }),
-    });
+    expect(fetchMock).toHaveBeenNthCalledWith(2, "/api/admin/schedule", init);
   });
 
-  it("does not refresh or retry a non-authentication response", async () => {
+  it("coalesces concurrent 401 responses into one refresh and retries each request once", async () => {
+    let resolveRefresh!: (value: { data: { session: { access_token: string } }; error: null }) => void;
+    const refreshResult = new Promise<{ data: { session: { access_token: string } }; error: null }>((resolve) => {
+      resolveRefresh = resolve;
+    });
+    const refreshSession = vi.fn(() => refreshResult);
+    mocks.createSupabaseBrowserClient.mockReturnValue({ auth: { refreshSession } });
+    fetchMock
+      .mockResolvedValueOnce(new Response("expired-a", { status: 401 }))
+      .mockResolvedValueOnce(new Response("expired-b", { status: 401 }))
+      .mockResolvedValueOnce(new Response("ok-a", { status: 200 }))
+      .mockResolvedValueOnce(new Response("ok-b", { status: 200 }));
+
+    const first = fetchWithAdminSessionRecovery("/api/admin/schedule", { method: "PATCH" });
+    const second = fetchWithAdminSessionRecovery("/api/admin/schedule", { method: "POST" });
+    await vi.waitFor(() => expect(refreshSession).toHaveBeenCalledOnce());
+    resolveRefresh({ data: { session: { access_token: "fresh-session" } }, error: null });
+
+    const responses = await Promise.all([first, second]);
+    expect(responses.map((response) => response.status)).toEqual([200, 200]);
+    expect(refreshSession).toHaveBeenCalledOnce();
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it("does not refresh or retry a 403 response", async () => {
     const refreshSession = vi.fn();
     mocks.createSupabaseBrowserClient.mockReturnValue({ auth: { refreshSession } });
     fetchMock.mockResolvedValueOnce(new Response("forbidden", { status: 403 }));
@@ -53,6 +72,23 @@ describe("Admin session recovery for protected writes", () => {
     expect(response.status).toBe(403);
     expect(refreshSession).not.toHaveBeenCalled();
     expect(fetchMock).toHaveBeenCalledOnce();
+  });
+
+  it("does not retry more than once when the retried request is still unauthorized", async () => {
+    const refreshSession = vi.fn().mockResolvedValue({
+      data: { session: { access_token: "fresh-session" } },
+      error: null,
+    });
+    mocks.createSupabaseBrowserClient.mockReturnValue({ auth: { refreshSession } });
+    fetchMock
+      .mockResolvedValueOnce(new Response("expired", { status: 401 }))
+      .mockResolvedValueOnce(new Response("still expired", { status: 401 }));
+
+    const response = await fetchWithAdminSessionRecovery("/api/admin/schedule", { method: "PATCH" });
+
+    expect(response.status).toBe(401);
+    expect(refreshSession).toHaveBeenCalledOnce();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 
   it("keeps the original 401 when the refresh token is no longer valid", async () => {

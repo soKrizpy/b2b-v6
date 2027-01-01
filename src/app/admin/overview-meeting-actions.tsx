@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 
 type Props = { meetingId: number; version: number; meetingDate: string; status: string | null; hasAttendance: boolean; linkUrl: string | null; topicId: number | null; studentReportStatuses: Array<{ studentId: string; studentName: string; status: "missing" | "draft" | "submitted"; backupAvailable: boolean; backupBlockReason: string | null }>; reportStatusVisible: boolean };
 
@@ -43,7 +44,7 @@ export default function OverviewMeetingActions({ meetingId, version, meetingDate
     if (!window.confirm("Hapus dan arsipkan jadwal ini? Data kelas tidak dihapus permanen.")) return;
     setBusy(true); setError("");
     try {
-      const response = await fetch("/api/admin/schedule", { method: "DELETE", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ meetingId, expectedVersion: version }) });
+      const response = await fetchWithAdminSessionRecovery("/api/admin/schedule", { method: "DELETE", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ meetingId, expectedVersion: version }) });
       const result = await response.json() as { success?: boolean; error?: string };
       if (!response.ok || !result.success) throw new Error(result.error || "Jadwal belum dapat dihapus.");
       router.refresh();

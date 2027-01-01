@@ -1542,3 +1542,13 @@ This is the consolidated status for the Bits2Bytes v6 work carried out from 2026
 - Operations Total sesi uses the same non-archived meeting scope as /admin/operations/meetings (deleted_at IS NULL). The observed 549 vs 542 difference was seven soft-deleted meeting rows.
 - Student grade labels are normalized only for presentation; no stored values are changed. Schedule edit navigation uses smooth scrolling and focus, respecting reduced-motion preferences.
 - All changes are frontend/query-read-path/tests/docs only. No database, migration, RLS, RPC, Auth, MPIN, secrets, environment variables, merge, or Production deployment changes.
+
+
+## 2027-01-01 — Admin schedule cookie-session recovery
+
+- Confirmed the schedule save regression: ScheduleCalendar.submit() used raw fetch() for both create (POST) and edit (PATCH), while archive already used the shared recovery helper.
+- Reuse cookie-backed Supabase SSR auth; do not introduce a Bearer-token path or weaken server role checks. Refresh attempts are single-flight and a failed request is retried no more than once, only after 401.
+- Persist the in-progress schedule form in tab-scoped sessionStorage; retain it after failed refresh/401, and clear only after successful save or explicit cancel.
+- Keep the existing Admin workspace auth subscription. Supabase Auth's browser client owns cross-tab synchronization; schedule API requests send same-origin cookies rather than an in-memory Bearer token.
+- The schedule endpoint already distinguishes unauthenticated 401 from forbidden 403 and validates same-origin/payload before mutation; no endpoint/RPC/schema changes were needed.
+- Scope: schedule create/update/archive UI + shared request helper + regression tests/docs on preview. No DB, migrations, RLS, RPC, secrets, environment, merge, or Production deployment.

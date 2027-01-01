@@ -3,6 +3,12 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import type { ScheduleCalendarEvent, SchedulePerson, ScheduleTopic } from "@/lib/admin/schedule-calendar";
 import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
+import {
+  clearScheduleDraft,
+  readScheduleDraft,
+  scheduleDraftStorageKey,
+  writeScheduleDraft,
+} from "@/lib/admin/schedule-draft";
 
 type Props = { month: string; initialSelectedDate: string; initialEditId?: string; events: ScheduleCalendarEvent[]; tutors: SchedulePerson[]; students: SchedulePerson[]; topics: ScheduleTopic[] };
 type Draft = { title: string; date: string; time: string; duration: string; tutorId: string; studentIds: string[]; topicId: string; linkUrl: string; seriesCount: string };
@@ -13,6 +19,10 @@ const monthLabel = (month: string) => new Intl.DateTimeFormat("id-ID", { month: 
 const statusTone = (status: string | null) => status === "scheduled" ? "is-scheduled" : status === "selesai" ? "is-completed" : status === "terlewat" ? "is-overdue" : status === "cancelled" ? "is-cancelled" : "is-neutral";
 const statusLabel = (status: string | null) => status === "scheduled" ? "Terjadwal" : status === "selesai" ? "Selesai" : status === "terlewat" ? "Terlewat" : status === "cancelled" ? "Dibatalkan" : status ?? "—";
 const makeLocalDateTime = (date: string, time: string) => new Date(date + "T" + time + ":00+07:00").toISOString();
+const getDraftStorage = () => {
+  try { return typeof window === "undefined" ? undefined : window.sessionStorage; }
+  catch { return undefined; }
+};
 
 export default function ScheduleCalendar({ month, initialSelectedDate, initialEditId, events, tutors, students, topics }: Props) {
   const router = useRouter();
@@ -24,6 +34,8 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [draftKey, setDraftKey] = useState<string | null>(null);
+  const [draftReady, setDraftReady] = useState(false);
   const formCardRef = useRef<HTMLElement>(null);
   const formHeadingRef = useRef<HTMLHeadingElement>(null);
   const days = useMemo(() => {
@@ -55,13 +67,19 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
     setEditing(null);
     setPendingRemove(null);
     setDraft(emptyDraft(todayDate));
+    setDraftKey(null);
+    setDraftReady(false);
     setFormOpen(false);
     setError("");
     setNotice("");
     router.push("/admin/schedule?month=" + todayDate.slice(0, 7) + "&day=" + Number(todayDate.slice(-2)));
   };
   const startCreate = (date = selectedDate) => {
-    setEditing(null); setPendingRemove(null); setDraft(emptyDraft(date)); setError(""); setNotice(""); setFormOpen(true);
+    const key = scheduleDraftStorageKey(month, "new-" + date);
+    const saved = readScheduleDraft(getDraftStorage(), key);
+    setEditing(null); setPendingRemove(null); setDraft(saved ?? emptyDraft(date));
+    setDraftKey(key); setDraftReady(true);
+    setError(""); setNotice(""); setFormOpen(true);
   };
   useEffect(() => {
     const nextDate = initialSelectedDate;
@@ -69,6 +87,8 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
     setEditing(null);
     setPendingRemove(null);
     setDraft(emptyDraft(nextDate));
+    setDraftKey(null);
+    setDraftReady(false);
     setFormOpen(false);
     setError("");
     setNotice("");
@@ -80,9 +100,23 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
     setSelectedDate(dateKey(item.meetingDate));
     setEditing(item);
     setPendingRemove(null);
-    setDraft({ title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "", seriesCount: "1" });
+    const key = scheduleDraftStorageKey(month, "edit-" + item.id);
+    const serverDraft = { title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "", seriesCount: "1" };
+    setDraft(readScheduleDraft(getDraftStorage(), key) ?? serverDraft);
+    setDraftKey(key);
+    setDraftReady(true);
     setError(""); setNotice(""); setFormOpen(true);
-  }, [initialEditId, events]);
+  }, [initialEditId, events, month]);
+  useEffect(() => {
+    if (!formOpen || !draftReady || !draftKey) return;
+    writeScheduleDraft(getDraftStorage(), draftKey, draft);
+  }, [draft, draftKey, draftReady, formOpen]);
+  const cancelForm = () => {
+    if (draftKey) clearScheduleDraft(getDraftStorage(), draftKey);
+    setDraftKey(null); setDraftReady(false); setFormOpen(false); setEditing(null);
+    setError("");
+    if (initialEditId) router.replace("/admin/schedule?month=" + month + "&day=" + Number(selectedDate.slice(-2)));
+  };
   useEffect(() => {
     if (!formOpen || !editing) return;
     const frame = window.requestAnimationFrame(() => {
@@ -93,18 +127,26 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
   }, [formOpen, editing]);
   const startEdit = (item: ScheduleCalendarEvent) => {
     setEditing(item); setPendingRemove(null);
-    setDraft({ title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "", seriesCount: "1" });
+    const key = scheduleDraftStorageKey(month, "edit-" + item.id);
+    const serverDraft = { title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "", seriesCount: "1" };
+    setDraft(readScheduleDraft(getDraftStorage(), key) ?? serverDraft);
+    setDraftKey(key); setDraftReady(true);
     setError(""); setNotice(""); setFormOpen(true);
   };
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError(""); setNotice("");
+    if (draftKey) writeScheduleDraft(getDraftStorage(), draftKey, draft);
     try {
       const payload = { title: draft.title.trim(), meetingDate: makeLocalDateTime(draft.date, draft.time), durationMinutes: Number(draft.duration), tutorId: draft.tutorId, studentIds: draft.studentIds, topicId: draft.topicId ? Number(draft.topicId) : null, linkUrl: draft.linkUrl.trim() || null, seriesCount: editing ? 1 : Number(draft.seriesCount) };
-      const response = await fetch("/api/admin/schedule", { method: editing ? "PATCH" : "POST", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(editing ? { ...payload, meetingId: editing.id, expectedVersion: editing.version } : payload) });
+      const response = await fetchWithAdminSessionRecovery("/api/admin/schedule", { method: editing ? "PATCH" : "POST", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify(editing ? { ...payload, meetingId: editing.id, expectedVersion: editing.version } : payload) });
       const result = await response.json() as { success?: boolean; error?: string; series?: { session_count?: number } };
       if (!response.ok || !result.success) { setError(result.error || "Jadwal belum dapat disimpan."); return; }
       setNotice(editing ? "Jadwal berhasil diperbarui." : result.series ? `Berhasil membuat ${result.series.session_count ?? Number(draft.seriesCount)} sesi mingguan untuk grup siswa yang dipilih.` : "Jadwal berhasil ditambahkan.");
-      setFormOpen(false); setEditing(null); router.refresh();
+      if (draftKey) clearScheduleDraft(getDraftStorage(), draftKey);
+      setDraftKey(null); setDraftReady(false);
+      setFormOpen(false); setEditing(null);
+      router.replace("/admin/schedule?month=" + month + "&day=" + Number(draft.date.slice(-2)));
+      router.refresh();
     } catch { setError("Jadwal belum dapat disimpan. Periksa koneksi lalu coba lagi."); }
     finally { setBusy(false); }
   }
@@ -136,7 +178,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
       </div>
     </section>
     {formOpen ? <section ref={formCardRef} className="admin-schedule-form-card">
-      <div className="admin-schedule-section-heading"><div><p className="mpin-eyebrow">{editing ? "EDIT JADWAL" : "JADWAL BARU"}</p><h2 ref={formHeadingRef} tabIndex={-1}>{editing ? "Perbarui jadwal" : "Tambah jadwal kelas"}</h2></div><button type="button" className="mpin-button mpin-button-secondary" onClick={() => setFormOpen(false)}>Tutup</button></div>
+      <div className="admin-schedule-section-heading"><div><p className="mpin-eyebrow">{editing ? "EDIT JADWAL" : "JADWAL BARU"}</p><h2 ref={formHeadingRef} tabIndex={-1}>{editing ? "Perbarui jadwal" : "Tambah jadwal kelas"}</h2></div><button type="button" className="mpin-button mpin-button-secondary" onClick={cancelForm}>Tutup</button></div>
       <form className="admin-schedule-form" onSubmit={submit}>
         <label>Nama kelas<input required minLength={3} maxLength={120} value={draft.title} onChange={e => setDraft({ ...draft, title: e.target.value })} placeholder="Contoh: Scratch — Kelompok A"/></label>
         <div className="admin-schedule-form-row"><label>Tanggal<input type="date" required value={draft.date} onChange={e => setDraft({ ...draft, date: e.target.value })}/></label><label>Waktu (WIB)<input type="time" required value={draft.time} onChange={e => setDraft({ ...draft, time: e.target.value })}/></label><label>Durasi<select value={draft.duration} onChange={e => setDraft({ ...draft, duration: e.target.value })}><option value="30">30 menit</option><option value="45">45 menit</option><option value="60">60 menit</option><option value="90">90 menit</option><option value="120">120 menit</option><option value="180">180 menit</option><option value="240">240 menit</option></select></label></div>
@@ -146,7 +188,7 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
         <label>Tutor<select required value={draft.tutorId} onChange={e => setDraft({ ...draft, tutorId: e.target.value })}><option value="">Pilih Tutor</option>{tutors.map(t => <option value={t.id} key={t.id}>{t.name}</option>)}</select></label>
         <label>Siswa (pilih satu atau lebih)<select multiple required size={Math.min(6, Math.max(3, students.length))} value={draft.studentIds} onChange={e => setDraft({ ...draft, studentIds: Array.from(e.target.selectedOptions, o => o.value) })}>{students.map(s => <option value={s.id} key={s.id}>{s.name}</option>)}</select><small>Pilih 1–20 siswa. Gunakan Ctrl (Windows) untuk memilih lebih dari satu.</small></label>
         {error ? <p className="mpin-error" role="alert">{error}</p> : null}
-        <div className="admin-operations-actions"><button className="mpin-button" type="submit" disabled={busy}>{busy ? "Menyimpan..." : editing ? "Simpan perubahan" : "Buat jadwal"}</button><button className="mpin-button mpin-button-secondary" type="button" onClick={() => setFormOpen(false)} disabled={busy}>Batal</button></div>
+        <div className="admin-operations-actions"><button className="mpin-button" type="submit" disabled={busy}>{busy ? "Menyimpan..." : editing ? "Simpan perubahan" : "Buat jadwal"}</button><button className="mpin-button mpin-button-secondary" type="button" onClick={cancelForm} disabled={busy}>Batal</button></div>
       </form>
     </section> : null}
     <section className="admin-schedule-day-panel">
