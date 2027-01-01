@@ -78,7 +78,7 @@ describe("Admin certificate print page", () => {
     expect(html).toContain('src="/logo/b2b-green-256.webp"');
     expect(html).toContain("B2B-2026-0007");
     expect(html).toContain("Dwi Santoso S.T.");
-    expect(html).toContain("Tim Akademik Bits2Bytes");
+    expect(html).toContain("Academic Team, Bits2Bytes");
     expect(html).toContain("https://signed.example/signature.png");
     expect(html).toContain("data:image/png;base64,QR");
     expect(mocks.toDataURL).toHaveBeenCalledWith(
