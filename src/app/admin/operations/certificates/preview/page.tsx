@@ -73,7 +73,7 @@ export default async function CertificateTemplatePreviewPage({
           <p>Contoh fiktif untuk memeriksa tampilan keempat predikat. Tidak tersimpan sebagai sertifikat.</p>
         </div>
         <div className={workspace.previewActions}>
-          <PrintCertificateButton />
+          <PrintCertificateButton certificateNumber="B2B-20261231-PREVIEW01" tier={tier} />
           <Link className="mpin-button mpin-button-secondary" href="/admin/operations/certificates">Kembali ke sertifikat</Link>
         </div>
         <nav className={workspace.switcher} aria-label="Pilih predikat sertifikat">
