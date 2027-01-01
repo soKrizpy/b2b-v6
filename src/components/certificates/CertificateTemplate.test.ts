@@ -71,7 +71,8 @@ describe("CertificateTemplate", () => {
     expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*z-index:\s*0/);
     expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*pointer-events:\s*none/);
     expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*width:\s*auto/);
-    expect(css).toMatch(/\.batikSideLeft\s*\{[^}]*border-right:\s*1px solid/);
+    expect(css).not.toMatch(/\.batikSideLeft\s*\{[^}]*border-right:/);
+    expect(css).not.toMatch(/\.batikSideLeft\s*\{[^}]*box-shadow:/);
     expect(css).not.toContain(".sheet::before");
     expect(css).not.toContain("repeating-conic-gradient");
     expect(css).toContain("width: auto; height: calc(100% - 10mm); aspect-ratio: 1 / 4; object-fit: contain; object-position: left center;");
