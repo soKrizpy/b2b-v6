@@ -815,7 +815,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       { value: "all", label: "Semua riwayat", href: "/admin?reportRange=all" },
     ];
     for (const range of reportRanges) {
-      await page.goto(range.href);
+      await page.goto(range.href, { waitUntil: "domcontentloaded", timeout: 30000 });
       expect(new URL(page.url()).searchParams.get("reportRange")).toBe(range.value);
       const rangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
       await expect(rangeNav.getByRole("link", { name: range.label, exact: true })).toHaveAttribute("aria-current", "page");
@@ -830,14 +830,14 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       );
       await expect(incompleteReportMetric.locator("strong")).toHaveText(/[0-9]+/);
     }
-    await page.goto("/admin?reportRange=unknown");
+    await page.goto("/admin?reportRange=unknown", { waitUntil: "domcontentloaded", timeout: 30000 });
     const fallbackRangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
     await expect(fallbackRangeNav.getByRole("link", { name: "7 hari terakhir", exact: true })).toHaveAttribute("aria-current", "page");
     const fallbackMetric = page.locator(".admin-operations-metric").filter({
       has: page.locator("span", { hasText: "Sesi belum dilaporkan" }),
     });
     await expect(fallbackMetric.locator("span").first()).toHaveText("Sesi belum dilaporkan · 7 hari terakhir");
-    await page.goto("/admin");
+    await page.goto("/admin", { waitUntil: "domcontentloaded", timeout: 30000 });
     const collapseSidebar = page.getByRole("button", { name: "Ciutkan navigasi" });
     await collapseSidebar.click();
     const adminSidebar = page.locator(".admin-sidebar");
@@ -857,7 +857,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("link", { name: /Buat jadwal kelas/ })).toHaveAttribute("href", "/admin/schedule");
     await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
 
-    await page.goto("/admin/students");
+    await page.goto("/admin/students", { waitUntil: "domcontentloaded", timeout: 30000 });
     await expect(page.getByRole("heading", { name: "Kelola Siswa" })).toBeVisible();
 
     await page.goto("/admin/operations/reports", { waitUntil: "domcontentloaded" });
@@ -879,7 +879,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     ] as const;
 
     for (const tier of certificateTiers) {
-      await page.goto(`/admin/operations/certificates/preview?tier=${tier.query}`);
+      await page.goto(`/admin/operations/certificates/preview?tier=${tier.query}`, { waitUntil: "domcontentloaded", timeout: 30000 });
       await expect(page.getByRole("heading", { level: 1, name: tier.title })).toBeVisible();
       await expect(page.getByText("PRATINJAU · CONTOH")).toBeVisible();
       await expect(page.getByText("Nadia Pratama", { exact: true })).toBeVisible();
