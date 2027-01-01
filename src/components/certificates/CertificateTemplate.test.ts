@@ -17,10 +17,10 @@ const base = {
 };
 
 const descriptions: Record<CertificateTier, string> = {
-  excellent: "For outstanding mastery, creativity, and dedication in successfully completing the learning module",
-  achievement: "For remarkable skill growth, perseverance, and strong achievement throughout the learning module",
-  completion: "For active engagement, curiosity, and successfully completing every session of this learning program",
-  participant: "With warm appreciation for your enthusiasm, curiosity, and active participation throughout this learning journey",
+  excellent: "For completing the module with strong problem-solving and standout project work.",
+  achievement: "For completing all lessons and showing steady progress throughout the module.",
+  completion: "For taking part in every session and completing this workshop program.",
+  participant: "For joining the sessions with curiosity and completing this learning experience.",
 };
 
 describe("CertificateTemplate", () => {
@@ -38,6 +38,9 @@ describe("CertificateTemplate", () => {
     expect(html).toContain("B2B-20261231-PREVIEW01");
     expect(html).toContain("Scan to verify score &amp; learning details");
     expect(html).toContain("PRATINJAU · CONTOH");
+    expect(html).not.toContain("LEARNING RECOGNITION");
+    expect(html).toContain("December 31, 2026");
+    expect(html).toContain("Academic Team, Bits2Bytes");
     expect(html).toContain('src="/logo/b2b-green-256.webp"');
     expect(html).toContain('alt="Logo resmi Bits2Bytes"');
     expect(html).toContain(`data-testid="certificate-batik"`);
@@ -55,7 +58,7 @@ describe("CertificateTemplate", () => {
   it("keeps the four tier descriptions warm and concise", () => {
     for (const description of Object.values(descriptions)) {
       expect(description.length).toBeLessThanOrEqual(120);
-      expect(description).not.toMatch(/[.!?]$/);
+      expect(description).toMatch(/\\.$/);
     }
   });
 
@@ -91,7 +94,7 @@ describe("CertificateTemplate", () => {
       createElement(CertificateTemplate, { ...base, tier: "participant", issuerName: null }),
     );
     expect(html).toContain("Dwi Santoso S.T.");
-    expect(html).toContain("Tim Akademik Bits2Bytes");
+    expect(html).toContain("Academic Team, Bits2Bytes");
   });
 });
 
