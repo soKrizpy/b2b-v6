@@ -181,7 +181,7 @@ export default async function TutorHomePage() {
         <a href="#perlu-dinilai" className="tutor-dashboard-metric">
           <span>Perlu dinilai</span>
           <strong>{studentsToAssess.length.toLocaleString("id-ID")}</strong>
-          <small>Peserta yang laporannya belum terkirim</small>
+          <small>Cakupan: jadwal hari ini</small>
         </a>
       </section>
 
@@ -228,12 +228,12 @@ export default async function TutorHomePage() {
                     ) : meeting.students.map((student) => (
                       <div className="tutor-class-report-item" key={student.id}>
                         <span className={"tutor-class-report-status" + (student.reportStatus === "submitted" ? " is-submitted" : student.reportStatus === "draft" ? " is-draft" : " is-missing")}>
-                          {student.reportStatus === "submitted" ? "Terkirim" : student.reportStatus === "draft" ? "Draft" : "Belum Dilaporkan"} · {student.name}
+                          {student.name} · {student.reportStatus === "submitted" ? "Terkirim" : student.reportStatus === "draft" ? "Draft" : "Belum Dilaporkan"}
                         </span>
                         {student.reportStatus === "submitted" ? (
                           <strong className="tutor-class-report-status is-submitted">Laporan terkirim</strong>
                         ) : student.reportBlockReason ? (
-                          <small className="tutor-class-report-note">{student.reportBlockReason}</small>
+                          <small className="tutor-class-report-note">· {student.reportBlockReason}</small>
                         ) : (
                           <Link href={"/tutor/reports/" + meeting.id + "/" + student.id} prefetch className="mpin-button">
                             {student.reportStatus === "draft" ? "Lanjutkan Laporan" : "Isi Laporan"}
