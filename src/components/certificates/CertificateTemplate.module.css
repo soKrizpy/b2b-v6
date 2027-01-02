@@ -289,3 +289,18 @@
   :global(body):has(.sheet) :global(.admin-workspace-header),
   :global(body):has(.sheet) :global(.admin-shell-header) { display: none !important; }
 }
+
+
+/* The certificate is a printed artifact: keep its ink and paper palette fixed. */
+:global(html[data-theme="dark"]) .sheet,
+:global(html[data-mode="dark"]) .sheet {
+  color:#17243A !important;
+  background:#FFFFFF !important;
+  color-scheme:light;
+}
+:global(html[data-theme="dark"]) .sheet :is(.brand,.title,.recipient,.module,.footerMeta strong,.signature strong),
+:global(html[data-mode="dark"]) .sheet :is(.brand,.title,.recipient,.module,.footerMeta strong,.signature strong) { color:#102B55 !important; }
+:global(html[data-theme="dark"]) .sheet :is(.intro,.description,.footer,.qrBlock),
+:global(html[data-mode="dark"]) .sheet :is(.intro,.description,.footer,.qrBlock) { color:#334155 !important; }
+:global(html[data-theme="dark"]) .sheet :is(.kicker,.tierLabel,.footerMeta span,.signature > span,.signature small),
+:global(html[data-mode="dark"]) .sheet :is(.kicker,.tierLabel,.footerMeta span,.signature > span,.signature small) { color:#64748B !important; }
