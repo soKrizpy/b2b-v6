@@ -3,6 +3,7 @@ import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { shouldAutoEnrollModule } from "@/lib/admin/schedule-auto-enroll";
+import { resolveScheduleModuleId } from "@/lib/admin/schedule-module-selection";
 import { isSameOriginRequest } from "@/lib/security/request-origin";
 import { readJsonBody } from "@/lib/security/read-json-body";
 
@@ -32,6 +33,9 @@ function validMeetingLink(value: unknown) {
 function validTopicId(value: unknown) {
   return value === undefined || value === null || (Number.isSafeInteger(value) && Number(value) > 0);
 }
+function validModuleId(value: unknown) {
+  return value === undefined || value === null || (Number.isSafeInteger(value) && Number(value) > 0);
+}
 
 function validPayload(body: Body) {
   return typeof body.title === "string" && body.title.trim().length >= 3 && body.title.trim().length <= 120
@@ -41,7 +45,7 @@ function validPayload(body: Body) {
     && Array.isArray(body.studentIds) && body.studentIds.length >= 1 && body.studentIds.length <= 20
     && body.studentIds.every((id) => typeof id === "string" && /^[0-9a-f-]{36}$/i.test(id))
     && new Set(body.studentIds).size === body.studentIds.length
-    && validMeetingLink(body.linkUrl) && validTopicId(body.topicId)
+    && validMeetingLink(body.linkUrl) && validTopicId(body.topicId) && validModuleId(body.moduleId)
     && (body.autoEnrollModule === undefined || typeof body.autoEnrollModule === "boolean");
 }
 
@@ -101,76 +105,55 @@ async function prepareAutoEnrollment(body: Body): Promise<{
   plans: AutoEnrollmentPlan[];
   response?: NextResponse;
 }> {
-  if (body.topicId == null || body.autoEnrollModule === false) return { plans: [] };
-
+  if (body.autoEnrollModule === false) return { plans: [] };
   const admin = createSupabaseAdminClient();
-  const topicId = Number(body.topicId);
-  const { data: topic, error: topicError } = await admin
-    .from("topics")
-    .select("id,module_id,status,published_at")
-    .eq("id", topicId)
-    .eq("status", "published")
-    .not("published_at", "is", null)
-    .maybeSingle();
-  if (topicError) return { plans: [], response: json(503, { error: "Topik belum dapat diverifikasi untuk aktivasi modul siswa." }) };
-  if (!topic) return { plans: [], response: json(404, { error: "Topik tidak ditemukan atau belum dipublikasikan." }) };
-
-  const moduleId = Number(topic.module_id);
-  const { data: module, error: moduleError } = await admin
-    .from("modules")
-    .select("id")
-    .eq("id", moduleId)
-    .eq("is_active", true)
-    .maybeSingle();
-  if (moduleError) return { plans: [], response: json(503, { error: "Modul topik belum dapat diverifikasi." }) };
-  if (!module) return { plans: [], response: json(409, { error: "Modul topik sudah tidak aktif; enrollment otomatis dibatalkan." }) };
-
+  let topicModuleId: number | null = null;
+  if (body.topicId != null) {
+    const { data: topic, error: topicError } = await admin.from("topics")
+      .select("id,module_id,status,published_at").eq("id", Number(body.topicId))
+      .eq("status", "published").not("published_at", "is", null).maybeSingle();
+    if (topicError) return { plans: [], response: json(503, { error: "Topik belum dapat diverifikasi untuk aktivasi modul siswa." }) };
+    if (!topic) return { plans: [], response: json(404, { error: "Topik tidak ditemukan atau belum dipublikasikan." }) };
+    topicModuleId = Number(topic.module_id);
+  }
+  const explicitModuleId = body.moduleId == null ? null : Number(body.moduleId);
+  if (explicitModuleId !== null && topicModuleId !== null && explicitModuleId !== topicModuleId) {
+    return { plans: [], response: json(400, { error: "Modul dan topik yang dipilih tidak sesuai." }) };
+  }
+  const moduleId = resolveScheduleModuleId({ explicitModuleId, topicModuleId });
+  if (moduleId === null) return { plans: [] };
+  const { data: module, error: moduleError } = await admin.from("modules")
+    .select("id").eq("id", moduleId).eq("is_active", true).maybeSingle();
+  if (moduleError) return { plans: [], response: json(503, { error: "Modul belum dapat diverifikasi." }) };
+  if (!module) return { plans: [], response: json(409, { error: "Modul sudah tidak aktif; enrollment otomatis dibatalkan." }) };
   const studentIds = body.studentIds as string[];
-  const { data: activeRows, error: enrollmentError } = await admin
-    .from("student_modules")
-    .select("student_id,module_id")
-    .in("student_id", studentIds)
-    .eq("status", "active");
+  const { data: activeRows, error: enrollmentError } = await admin.from("student_modules")
+    .select("student_id,module_id").in("student_id", studentIds).eq("status", "active");
   if (enrollmentError) return { plans: [], response: json(503, { error: "Status modul aktif siswa belum dapat diperiksa." }) };
-
   const activeByStudent = new Map((activeRows ?? []).map(row => [String(row.student_id), Number(row.module_id)]));
   const plans = studentIds.flatMap(studentId => {
     const previousModuleId = activeByStudent.get(studentId) ?? null;
-    return shouldAutoEnrollModule({ topicModuleId: moduleId, activeModuleId: previousModuleId, enabled: body.autoEnrollModule !== false })
-      ? [{ studentId, moduleId, previousModuleId }]
-      : [];
+    return shouldAutoEnrollModule({ topicModuleId: moduleId, activeModuleId: previousModuleId, enabled: true })
+      ? [{ studentId, moduleId, previousModuleId }] : [];
   });
-
   const applied: AutoEnrollmentPlan[] = [];
   for (const plan of plans) {
     try {
       const { data, error } = await admin.rpc("set_student_module_status", {
-        p_student_id: plan.studentId,
-        p_module_id: plan.moduleId,
-        p_status: "active",
+        p_student_id: plan.studentId, p_module_id: plan.moduleId, p_status: "active",
       });
       if (error || data !== true) {
         const restored = await rollbackAutoEnrollment(admin, applied);
-        return {
-          plans: [],
-          response: json(503, {
-            error: restored
-              ? "Modul siswa gagal diaktifkan. Tidak ada jadwal yang dibuat; status enrollment sebelumnya dipulihkan."
-              : "Modul siswa gagal diaktifkan dan pemulihan sebagian tidak berhasil. Periksa enrollment siswa sebelum membuat jadwal.",
-          }),
-        };
+        return { plans: [], response: json(503, { error: restored
+          ? "Modul siswa gagal diaktifkan. Tidak ada jadwal yang dibuat; status enrollment sebelumnya dipulihkan."
+          : "Modul siswa gagal diaktifkan dan pemulihan sebagian tidak berhasil. Periksa enrollment siswa sebelum membuat jadwal." }) };
       }
       applied.push(plan);
     } catch {
       const restored = await rollbackAutoEnrollment(admin, applied);
-      return {
-        plans: [],
-        response: json(503, {
-          error: restored
-            ? "Modul siswa gagal diaktifkan. Tidak ada jadwal yang dibuat; status enrollment sebelumnya dipulihkan."
-            : "Modul siswa gagal diaktifkan dan pemulihan sebagian tidak berhasil. Periksa enrollment siswa sebelum membuat jadwal.",
-        }),
-      };
+      return { plans: [], response: json(503, { error: restored
+        ? "Modul siswa gagal diaktifkan. Tidak ada jadwal yang dibuat; status enrollment sebelumnya dipulihkan."
+        : "Modul siswa gagal diaktifkan dan pemulihan sebagian tidak berhasil. Periksa enrollment siswa sebelum membuat jadwal." }) };
     }
   }
   return { plans: applied };
