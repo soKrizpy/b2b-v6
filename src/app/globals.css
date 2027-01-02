@@ -8822,3 +8822,20 @@ html[data-theme="dark"] .student-parent-hub .parent-hub-section-disclosure > sum
 html[data-mode="dark"] .student-parent-hub .parent-hub-section-disclosure > summary {
   border-color: color-mix(in srgb, var(--v6-color-border) 72%, transparent) !important;
 }
+
+
+/* Highest-specificity dark override for legacy Tips Belajar light-palette rules. */
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout {
+  background: color-mix(in srgb, #8A641F 24%, var(--palette-surface, #211B2D)) !important;
+  background-color: color-mix(in srgb, #8A641F 24%, var(--palette-surface, #211B2D)) !important;
+  background-image: none !important;
+  border: 1px solid #66552E !important;
+  border-left: 4px solid #D6AD55 !important;
+  color: #F6EBD0 !important;
+}
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout strong {
+  color: #F5D78E !important;
+}
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout p {
+  color: #F6EBD0 !important;
+}
