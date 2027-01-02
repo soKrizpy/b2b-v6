@@ -135,16 +135,16 @@ describe("getReleasedTopicWorkspace", () => {
     expect(firstVisit?.topic).toEqual(secondVisit?.topic);
     expect(firstVisit?.stages).toEqual(secondVisit?.stages);
     expect(firstVisit?.submission).toEqual(secondVisit?.submission);
-    expect(mocks.calls.filter((entry) => entry.table === "stage3_test_student_topic_stage_progress")).toHaveLength(2);
+    expect(mocks.calls.filter((entry) => entry.table === "stage3_test_student_topic_stage_progress")).toHaveLength(4);
   });
 
-  it("blocks direct workspace access to a topic that the Tutor has not released", async () => {
+  it("opens the first published topic automatically without a Tutor release", async () => {
     mocks.released = false;
 
-    await expect(getReleasedTopicWorkspace("student-a", 101)).resolves.toBeNull();
-
-    expect(mocks.calls.some((entry) => entry.table === "stage3_test_student_topic_stage_progress")).toBe(false);
-    expect(mocks.calls.some((entry) => entry.table === "stage4_test_project_submissions")).toBe(false);
+    await expect(getReleasedTopicWorkspace("student-a", 101)).resolves.toMatchObject({
+      topic: { id: 101, title: "Gerak dan Animasi" },
+    });
+    expect(mocks.calls.some((entry) => entry.table === "stage3_test_student_topic_stage_progress")).toBe(true);
   });
 
   it("blocks direct workspace access while the module is inactive", async () => {

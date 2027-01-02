@@ -81,6 +81,7 @@ export async function getReleasedBeginToScratchTopicIds(
     moduleActive = module?.is_active === true;
     hasAssignment = Boolean(assignment);
   }
+  if (!moduleActive || (!knownCurriculum && !hasAssignment)) return [];
   perfLog("release_curriculum_assignment_module", curriculumStartedAt, {
     topic_count: topicIds.length, has_assignment: hasAssignment, module_active: moduleActive,
     reused_curriculum: Boolean(knownCurriculum),
