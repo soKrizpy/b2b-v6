@@ -8839,3 +8839,9 @@ html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .le
 html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout p {
   color: #F6EBD0 !important;
 }
+
+/* Keep countdown values together even when dashboard layout rules wrap inline text. */
+html body span.student-countdown-days {
+  display: inline-block !important;
+  white-space: nowrap !important;
+}
