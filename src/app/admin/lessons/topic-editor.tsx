@@ -1,5 +1,7 @@
 "use client";
 
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
@@ -37,7 +39,7 @@ export default function TopicEditor({ moduleTitle, topics, initialSelectedId, re
     event.preventDefault(); if (!selected || busy) return;
     setBusy(true); setMessage(""); setError("");
     try {
-      const response = await fetch(`/api/admin/lessons/${selected.id}`, {
+      const response = await fetchWithAdminSessionRecovery(`/api/admin/lessons/${selected.id}`, {
         method: "PATCH", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           title, description,
@@ -77,7 +79,7 @@ export default function TopicEditor({ moduleTitle, topics, initialSelectedId, re
     if (!confirmed) return;
     setBusy(true); setMessage(""); setError("");
     try {
-      const response = await fetch(`/api/admin/lessons/${selected.id}`, { method: "DELETE" });
+      const response = await fetchWithAdminSessionRecovery(`/api/admin/lessons/${selected.id}`, { method: "DELETE" });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Topik belum dapat dihapus.");
       const remaining = topicList.filter((item) => item.id !== selected.id);

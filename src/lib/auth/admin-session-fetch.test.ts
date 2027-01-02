@@ -105,4 +105,30 @@ describe("Admin session recovery for protected writes", () => {
     expect(refreshSession).toHaveBeenCalledOnce();
     expect(fetchMock).toHaveBeenCalledOnce();
   });
+
+  it("reuses FormData upload fields when retrying after a 401", async () => {
+    const refreshSession = vi.fn().mockResolvedValue({
+      data: { session: { access_token: "fresh-session" } },
+      error: null,
+    });
+    mocks.createSupabaseBrowserClient.mockReturnValue({ auth: { refreshSession } });
+    fetchMock
+      .mockResolvedValueOnce(new Response("expired", { status: 401 }))
+      .mockResolvedValueOnce(new Response(JSON.stringify({ success: true }), { status: 200 }));
+
+    const body = new FormData();
+    body.set("signature", new Blob(["signature-bytes"], { type: "image/png" }), "signature.png");
+    const init: RequestInit = { method: "POST", body };
+    const response = await fetchWithAdminSessionRecovery("/api/admin/certificate-signature", init);
+
+    expect(response.status).toBe(200);
+    expect(refreshSession).toHaveBeenCalledOnce();
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock.mock.calls[0][1]?.body).toBe(body);
+    expect(fetchMock.mock.calls[1][1]?.body).toBe(body);
+    const uploaded = (fetchMock.mock.calls[1][1]?.body as FormData).get("signature") as File;
+    expect(uploaded.name).toBe("signature.png");
+    expect(uploaded.type).toBe("image/png");
+    expect(await uploaded.text()).toBe("signature-bytes");
+  });
 });

@@ -1,5 +1,7 @@
 "use client";
 
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useState } from "react";
 import type { MonthlyReportStudent } from "@/lib/admin/monthly-reports";
 import MonthlyReportEditor from "./monthly-report-editor";
@@ -30,7 +32,7 @@ export default function MonthlyReportWorkspace({ students }: { students: Monthly
     for (const student of targetStudents) {
       setProgress(`Memproses ${completed + 1} dari ${targetStudents.length}: ${student.studentName}`);
       try {
-        const response = await fetch("/api/admin/operations/reports/generate", {
+        const response = await fetchWithAdminSessionRecovery("/api/admin/operations/reports/generate", {
           method: "POST", credentials: "same-origin", cache: "no-store",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ studentId: student.studentId, monthYear: student.period }),

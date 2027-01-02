@@ -1,4 +1,6 @@
 "use client";
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { formatJakartaDateTime } from "@/lib/date-format";
@@ -17,7 +19,7 @@ export default function TariffManager({rows}:{rows:Row[]}) {
     if(!/^\d+$/.test(raw)||!Number.isSafeInteger(amount)||amount<=0||amount>1000000000){setError("Masukkan tarif per sesi berupa angka bulat lebih dari 0.");return;}
     setBusy(studentId);setError("");setNotice("");
     try {
-      const response=await fetch("/api/admin/operations/billing/tariffs",{method:"PUT",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({studentId,amountPerSession:amount})});
+      const response=await fetchWithAdminSessionRecovery("/api/admin/operations/billing/tariffs",{method:"PUT",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({studentId,amountPerSession:amount})});
       const result=await response.json() as {success?:boolean;error?:string};
       if(!response.ok||!result.success){setError(result.error||"Tarif belum dapat disimpan.");return;}
       setNotice("Tarif "+rows.find(row=>row.studentId===studentId)?.studentName+" berhasil disimpan.");

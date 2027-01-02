@@ -1,5 +1,7 @@
 "use client";
 
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useEffect, useRef, useState } from "react";
 
 type ApiPayload = { signatureUrl?: string | null; error?: string; success?: boolean };
@@ -14,7 +16,7 @@ export default function CertificateSignaturePanel() {
   async function refresh() {
     setLoading(true);
     try {
-      const response = await fetch("/api/admin/certificate-signature", { cache: "no-store" });
+      const response = await fetchWithAdminSessionRecovery("/api/admin/certificate-signature", { cache: "no-store" });
       const payload = await response.json() as ApiPayload;
       if (!response.ok) throw new Error(payload.error || "Gagal memuat tanda tangan.");
       setSignatureUrl(payload.signatureUrl ?? null);
@@ -38,7 +40,7 @@ export default function CertificateSignaturePanel() {
     try {
       const body = new FormData();
       body.set("signature", file);
-      const response = await fetch("/api/admin/certificate-signature", { method: "POST", body });
+      const response = await fetchWithAdminSessionRecovery("/api/admin/certificate-signature", { method: "POST", body });
       const payload = await response.json() as ApiPayload;
       if (!response.ok) throw new Error(payload.error || "Tanda tangan gagal disimpan.");
       setSignatureUrl(payload.signatureUrl ?? null);
@@ -56,7 +58,7 @@ export default function CertificateSignaturePanel() {
     setBusy(true);
     setMessage("");
     try {
-      const response = await fetch("/api/admin/certificate-signature", { method: "DELETE" });
+      const response = await fetchWithAdminSessionRecovery("/api/admin/certificate-signature", { method: "DELETE" });
       const payload = await response.json() as ApiPayload;
       if (!response.ok) throw new Error(payload.error || "Tanda tangan gagal dihapus.");
       setSignatureUrl(null);

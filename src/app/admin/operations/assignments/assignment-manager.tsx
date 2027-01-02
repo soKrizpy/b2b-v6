@@ -1,5 +1,7 @@
 "use client";
 
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useState, type FormEvent } from "react";
 import type { AdminTutorAssignment, AssignmentPerson } from "@/lib/admin/tutor-assignments";
 import { formatJakartaDate } from "@/lib/date-format";
@@ -23,7 +25,7 @@ export default function AssignmentManager({ tutors, students, assignments }: Pro
     if (!tutorId || !studentId) { setError("Pilih Tutor dan siswa."); return; }
     setBusyId("create");
     try {
-      const response = await fetch("/api/admin/operations/assignments", {
+      const response = await fetchWithAdminSessionRecovery("/api/admin/operations/assignments", {
         method: "POST", cache: "no-store", credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ tutorId, studentId }),
@@ -40,7 +42,7 @@ export default function AssignmentManager({ tutors, students, assignments }: Pro
     if (!window.confirm("Akhiri penugasan Tutor ini? Riwayat penugasan tetap disimpan.")) return;
     setError(""); setNotice(""); setBusyId(id);
     try {
-      const response = await fetch("/api/admin/operations/assignments", {
+      const response = await fetchWithAdminSessionRecovery("/api/admin/operations/assignments", {
         method: "PATCH", cache: "no-store", credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ assignmentId: id }),

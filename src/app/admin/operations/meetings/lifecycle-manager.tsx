@@ -1,4 +1,6 @@
 "use client";
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import {useState} from "react";
 import {useRouter} from "next/navigation";
 import { formatJakartaDateTime } from "@/lib/date-format";
@@ -14,7 +16,7 @@ export default function MeetingLifecycleManager(props:Props){
   if(!window.confirm("Yakin ingin "+label+" sesi #"+props.meetingId+"? Status final tidak dapat dibuka kembali."))return;
   setBusy(true);
   try{
-   const response=await fetch("/api/admin/operations/meetings/lifecycle",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({meetingId:props.meetingId,targetStatus:target,reason:reason.trim()})});
+   const response=await fetchWithAdminSessionRecovery("/api/admin/operations/meetings/lifecycle",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({meetingId:props.meetingId,targetStatus:target,reason:reason.trim()})});
    const result=await response.json() as {success?:boolean;error?:string};
    if(!response.ok||!result.success){setError(result.error||"Status sesi belum dapat diperbarui.");return;}
    setNotice("Status sesi berhasil diperbarui.");setReason("");router.refresh();

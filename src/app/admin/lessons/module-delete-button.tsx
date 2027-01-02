@@ -1,5 +1,7 @@
 "use client";
 
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -17,7 +19,7 @@ export default function ModuleDeleteButton({ moduleId, moduleTitle }: { moduleId
     if (!confirmed) return;
     setBusy(true); setMessage(""); setError("");
     try {
-      const response = await fetch(`/api/admin/modules/${moduleId}`, { method: "DELETE" });
+      const response = await fetchWithAdminSessionRecovery(`/api/admin/modules/${moduleId}`, { method: "DELETE" });
       const result = await response.json();
       if (!response.ok) throw new Error(result.error || "Modul belum dapat dihapus.");
       setMessage(result.message || "Modul berhasil diproses.");

@@ -1,4 +1,6 @@
 "use client";
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import {useState} from "react";
 import {useRouter} from "next/navigation";
 type Props={invoiceId:string;totalAmount:number;billableSessionCount:number;discountAmount:number;additionalCharges:number;adjustmentNote:string};
@@ -15,7 +17,7 @@ export default function InvoiceEdit({invoiceId,totalAmount,billableSessionCount,
   if(note.length>500){setError("Catatan maksimal 500 karakter.");return;}
   setBusy(true);
   try{
-   const response=await fetch("/api/admin/operations/billing/edit",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({invoiceId,discountAmount:Number(discount),additionalCharges:Number(charges),adjustmentNote:note})});
+   const response=await fetchWithAdminSessionRecovery("/api/admin/operations/billing/edit",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({invoiceId,discountAmount:Number(discount),additionalCharges:Number(charges),adjustmentNote:note})});
    const payload=await response.json() as {success?:boolean;error?:string};
    if(!response.ok||!payload.success){setError(payload.error||"Invoice Draf belum dapat diperbarui.");return;}
    setMessage("Invoice Draf berhasil diperbarui. Rincian sesi dan total dihitung ulang oleh server.");setOpen(false);router.refresh();
