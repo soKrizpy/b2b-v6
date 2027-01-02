@@ -439,7 +439,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     } else {
       // Data Joni dapat sudah terbuka oleh run E2E sebelumnya/Tutor. Jangan
       // mereset progres atau mengunci ulang; uji Admin release API secara idempotent.
-      await expect(adminTopicRow.locator(".admin-student-module-status")).toHaveText(/^(Selesai|Terbuka \\(Otomatis\\)|Terbuka \\(Manual\\))$/);
+      await expect(adminTopicRow.locator(".admin-student-module-status")).toHaveText(/^(Selesai|Terbuka \(Otomatis\)|Terbuka \(Manual\))$/);
       await expect(adminTopicRow.locator(".admin-student-module-action")).toHaveText(/^(Selesai|Sudah terbuka)$/);
       const adminReleaseResult = await page.evaluate(async ({ studentId, topicId }) => {
         const response = await fetch(`/api/admin/students/${studentId}/release-topic`, {
@@ -456,7 +456,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
         `Admin release idempotent untuk Joni gagal. HTTP ${adminReleaseResult.status}: ${adminReleaseResult.body.error ?? adminReleaseResult.body.message ?? "tanpa detail"}`,
       ).toBe(true);
       await page.reload();
-      await expect(adminTopicRow.getByText("Sudah dibuka")).toBeVisible();
+      await expect(adminTopicRow.locator(".admin-student-module-action")).toHaveText(/^(Selesai|Sudah terbuka)$/);
     }
     await signOutViaBrowser(page);
 
