@@ -19,10 +19,11 @@ describe("Quest Map node state", () => {
 });
 
 describe("Quest Map Final Boss gate", () => {
-  it("requires exactly sixteen completed topics", () => {
-    expect(canUnlockFinalBoss(Array(16).fill("completed"))).toBe(true);
-    expect(canUnlockFinalBoss(Array(15).fill("completed"))).toBe(false);
-    expect(canUnlockFinalBoss([...Array(15).fill("completed"), "in_progress"])).toBe(false);
-    expect(canUnlockFinalBoss([...Array(16).fill("completed"), "completed"])).toBe(false);
+  it("uses the published topic count supplied for each module", () => {
+    expect(canUnlockFinalBoss(Array(16).fill("completed"), 16)).toBe(true);
+    expect(canUnlockFinalBoss(Array(8).fill("completed"), 8)).toBe(true);
+    expect(canUnlockFinalBoss(Array(3).fill("completed"), 3)).toBe(true);
+    expect(canUnlockFinalBoss(Array(7).fill("completed"), 8)).toBe(false);
+    expect(canUnlockFinalBoss([...Array(7).fill("completed"), "in_progress"], 8)).toBe(false);
   });
 });

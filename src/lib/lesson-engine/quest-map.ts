@@ -31,7 +31,7 @@ export async function getStudentQuestMap(studentId: string, moduleId?: number) {
   }));
   const activeModule = selected?.status === "active";
   let finalBossAssessmentId: number | null = null;
-  if (activeModule && selected && canUnlockFinalBoss(nodes.map((node) => node.state))) {
+  if (activeModule && selected && canUnlockFinalBoss(nodes.map((node) => node.state), selected.totalTopics)) {
     const admin = createSupabaseAdminClient();
     const { data: assessment, error } = await admin.from("module_assessments")
       .select("id").eq("module_id", Number(selected.id)).maybeSingle();

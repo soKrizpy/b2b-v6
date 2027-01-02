@@ -2,7 +2,7 @@ import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import { isCompleteTutorReport } from "@/lib/lesson-engine/report-validation";
-import { resolveQuestNodeState } from "@/lib/lesson-engine/quest-map-state";
+import { resolveSequentialTopicAccess } from "@/lib/lesson-engine/sequential-topic-access";
 import { QUIZ_MAX_ATTEMPTS } from "@/lib/constants/curriculum";
 
 export type EnrolledModuleTopic = { id:number; title:string; orderIndex:number; state:"locked"|"available"|"in_progress"|"completed" };
@@ -76,18 +76,36 @@ export async function getStudentEnrolledModules(studentId:string):Promise<Studen
   for (const row of attemptResult.data??[]) { const id=Number(row.topic_id); attemptsByTopic.set(id,(attemptsByTopic.get(id)??0)+1); }
   const statusByModule=new Map(assignments.map(row=>[String(row.module_id),row.status==="active"?"active" as const:"paused" as const]));
   const activeModuleIds=new Set(availableModules.filter(module=>statusByModule.get(String(module.id))==="active").map(module=>Number(module.id)));
+  const completedTopicIds = new Set<number>();
+  const inProgressTopicIds = new Set<number>();
+  for (const topic of topicRows) {
+    const id = Number(topic.id);
+    const rows = stagesByTopic.get(id) ?? [];
+    const required = ["brief", "materials", "practice", "check", "submission"];
+    const requiredComplete = required.every(key => rows.some(row => row.stage_key === key && (row.status === "completed" || row.status === "skipped")));
+    const hasSubmission = submitted.has(id);
+    const hasReport = reportTopics.has(id);
+    const attempts = attemptsByTopic.get(id) ?? 0;
+    if (requiredComplete && hasSubmission && hasReport && attempts >= QUIZ_MAX_ATTEMPTS) completedTopicIds.add(id);
+    else if (rows.length > 0 || hasSubmission) inProgressTopicIds.add(id);
+  }
+  const accessByTopic = new Map<number, ReturnType<typeof resolveSequentialTopicAccess>[number]>();
+  for (const module of availableModules) {
+    const moduleId = Number(module.id);
+    const access = resolveSequentialTopicAccess({
+      topics: topicRows.filter(topic => Number(topic.module_id) === moduleId).map(topic => ({ id: Number(topic.id), orderIndex: Number(topic.order_index) })),
+      completedTopicIds,
+      manuallyReleasedTopicIds: released,
+      inProgressTopicIds,
+      moduleActive: activeModuleIds.has(moduleId),
+    });
+    for (const item of access) accessByTopic.set(item.topicId, item);
+  }
   const topicsByModule=new Map<number,EnrolledModuleTopic[]>();
   for (const topic of topicRows) {
-    const id=Number(topic.id); const moduleId=Number(topic.module_id); const rows=stagesByTopic.get(id)??[];
-    const required=["brief","materials","practice","check","submission"];
-    const requiredComplete=required.every(key=>rows.some(row=>row.stage_key===key&&(row.status==="completed"||row.status==="skipped")));
-    const hasSubmission=submitted.has(id); const hasReport=reportTopics.has(id); const attempts=attemptsByTopic.get(id)??0;
-    const state=resolveQuestNodeState({
-      released: activeModuleIds.has(moduleId)&&released.has(id),
-      stageCount: rows.length,
-      hasSubmission,
-      completed: requiredComplete&&hasSubmission&&hasReport&&attempts>=QUIZ_MAX_ATTEMPTS,
-    });
+    const id = Number(topic.id);
+    const moduleId = Number(topic.module_id);
+    const state = accessByTopic.get(id)?.state ?? "locked";
     const list=topicsByModule.get(moduleId)??[];
     list.push({id,title:String(topic.title),orderIndex:Number(topic.order_index),state}); topicsByModule.set(moduleId,list);
   }

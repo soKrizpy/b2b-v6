@@ -24,7 +24,7 @@ export async function POST(request: Request) {
   try {
     const { user } = await requireStudent();
     const finalBoss = await getStudentFinalBoss(user.id);
-    if (!finalBoss.unlocked) return json(403, { error: "Final Boss belum terbuka. Selesaikan seluruh 16 topik terlebih dahulu." });
+    if (!finalBoss.unlocked) return json(403, { error: "Final Boss belum terbuka. Selesaikan seluruh topik pada modul aktif terlebih dahulu." });
     if (finalBoss.questions.length !== FINAL_BOSS_QUESTION_COUNT) return json(503, { error: "Materi Final Boss belum siap." });
 
     const body = parsed.value as { answers?: unknown } | null;

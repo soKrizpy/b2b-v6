@@ -80,7 +80,7 @@ describe("getReleasedBeginToScratchTopicIds", () => {
   it("returns explicit Admin releases without widening Tutor release permissions", async () => {
     setup({ releases: [{ topic_id: 102, release_source: "admin_release", source_ref: "admin:student-a:102" }] });
 
-    await expect(getReleasedBeginToScratchTopicIds("student-a")).resolves.toEqual([102]);
+    await expect(getReleasedBeginToScratchTopicIds("student-a")).resolves.toEqual([101, 102]);
 
     const releaseQuery = mocks.queries.find((entry) => entry.table === "stage3_test_topic_release_events");
     expect(releaseQuery?.calls).toContainEqual(["in", "release_source", ["meeting", "admin_release"]]);
@@ -97,9 +97,9 @@ describe("getReleasedBeginToScratchTopicIds", () => {
     await expect(getReleasedBeginToScratchTopicIds("student-a")).resolves.toEqual([]);
   });
 
-  it("returns no released topics when Tutor release history is empty", async () => {
+  it("keeps only topic 1 automatically open when release history is empty", async () => {
     setup({ releases: [] });
-    await expect(getReleasedBeginToScratchTopicIds("student-a")).resolves.toEqual([]);
+    await expect(getReleasedBeginToScratchTopicIds("student-a")).resolves.toEqual([101]);
   });
 
   it("fails closed when curriculum, assignment, module, or release history cannot be read", async () => {
@@ -116,12 +116,22 @@ describe("getReleasedBeginToScratchTopicIds", () => {
       moduleActive: true,
     })).resolves.toEqual([]);
 
-    expect(mocks.queries.map((entry) => entry.table)).toEqual([
+    const queriedTables = mocks.queries.map((entry) => entry.table);
+    expect(queriedTables).toEqual([
       "stage3_test_topic_release_events",
+      "stage3_test_student_topic_stage_progress",
+      "stage3_test_student_topic_submissions",
+      "stage3_test_session_reports",
+      "stage3_test_topic_quiz_attempts",
       "student_modules",
     ]);
-    expect(mocks.queries.find((entry) => entry.table === "student_modules")?.calls).toContainEqual([
-      "eq", "student_id", "student-a",
-    ]);
+    expect(mocks.queries.find((entry) => entry.table === "student_modules")?.calls).toEqual(expect.arrayContaining([
+      ["eq", "student_id", "student-a"],
+      ["eq", "module_id", 29],
+      ["eq", "status", "active"],
+      ["limit", 1],
+    ]));
+    expect(queriedTables).not.toContain("topics");
+    expect(queriedTables).not.toContain("modules");
   });
 });
