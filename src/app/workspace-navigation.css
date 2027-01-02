@@ -435,3 +435,19 @@
     display: none !important;
   }
 }
+
+/* Keep the collapsed desktop sidebar icon-only after the shared desktop
+   navigation rules are applied later in this stylesheet. */
+@media (min-width: 1024px) {
+  .admin-shell[data-workspace-shell].is-sidebar-collapsed
+    :is(.admin-sidebar-nav,.tutor-sidebar-nav,.student-sidebar-nav)
+    > .workspace-nav-link > .workspace-nav-copy {
+    display: none !important;
+  }
+
+  .admin-shell[data-workspace-shell].is-sidebar-collapsed
+    .workspace-nav-mobile-action
+    :is(.workspace-logout-button,.student-logout-button) span {
+    display: none !important;
+  }
+}

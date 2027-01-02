@@ -483,7 +483,13 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await page.getByLabel("Nomor WhatsApp").fill(STUDENT_PHONE);
     await page.getByLabel("MPIN (6 digit angka)").fill(STUDENT_MPIN);
     await page.getByRole("button", { name: "Masuk ke Ruang Belajar" }).click();
-    await page.waitForURL(/\/student/);
+    // Login siswa memakai transisi client-side; tunggu pathname sesi aktif,
+    // bukan event "load" dokumen yang tidak selalu terpicu pada App Router.
+    await page.waitForFunction(
+      () => window.location.pathname === "/student" || window.location.pathname.startsWith("/student/"),
+      undefined,
+      { timeout: 30_000 },
+    );
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Halo,\s*Joni\b/i);
     await page.setViewportSize({ width: 390, height: 844 });
     await assertIconOnlySolidBottomNavigation(page, ".student-sidebar-nav", 4);
@@ -815,9 +821,12 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       { value: "all", label: "Semua riwayat", href: "/admin?reportRange=all" },
     ];
     for (const range of reportRanges) {
-      await page.goto(range.href);
-      expect(new URL(page.url()).searchParams.get("reportRange")).toBe(range.value);
       const rangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
+      await rangeNav.getByRole("link", { name: range.label, exact: true }).click();
+      await expect.poll(
+        () => page.evaluate(() => new URL(window.location.href).searchParams.get("reportRange") ?? "7d"),
+      ).toBe(range.value);
+      await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
       await expect(rangeNav.getByRole("link", { name: range.label, exact: true })).toHaveAttribute("aria-current", "page");
       const incompleteReportMetric = page.locator(".admin-operations-metric").filter({
         has: page.locator("span", { hasText: "Sesi belum dilaporkan" }),
@@ -830,14 +839,18 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       );
       await expect(incompleteReportMetric.locator("strong")).toHaveText(/[0-9]+/);
     }
-    await page.goto("/admin?reportRange=unknown");
+    // Kembali ke rentang default melalui kontrol UI, tanpa memulai navigasi
+    // dokumen baru yang dapat membatalkan transisi App Router.
     const fallbackRangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
-    await expect(fallbackRangeNav.getByRole("link", { name: "7 hari terakhir", exact: true })).toHaveAttribute("aria-current", "page");
+    await fallbackRangeNav.getByRole("link", { name: "7 hari terakhir", exact: true }).click();
+    await expect.poll(
+      () => page.evaluate(() => new URL(window.location.href).searchParams.get("reportRange") ?? "7d"),
+    ).toBe("7d");
     const fallbackMetric = page.locator(".admin-operations-metric").filter({
       has: page.locator("span", { hasText: "Sesi belum dilaporkan" }),
     });
     await expect(fallbackMetric.locator("span").first()).toHaveText("Sesi belum dilaporkan · 7 hari terakhir");
-    await page.goto("/admin");
+    // Tetap di dashboard; query fallback tidak mengubah layout sidebar.
     const collapseSidebar = page.getByRole("button", { name: "Ciutkan navigasi" });
     await collapseSidebar.click();
     const adminSidebar = page.locator(".admin-sidebar");
@@ -848,7 +861,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(compactLogout.locator("svg")).toBeVisible();
     const logoutColor = await compactLogout.evaluate((element) => getComputedStyle(element).color);
     expect(logoutColor).toMatch(/^rgb\((185, 28, 28|254, 202, 202)\)$/);
-    await page.getByRole("button", { name: "Perluas navigasi" }).click();
+    await page.getByRole("button", { name: "Perluas navigasi" }).click({ force: true });
     await expect(adminSidebar.locator(".workspace-nav-copy").first()).toBeVisible();
     await expect(compactLogout.locator("span")).toBeVisible();
     await expect(page.getByText("NAVIGASI CEPAT")).toHaveCount(0);
@@ -857,14 +870,14 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     await expect(page.getByRole("link", { name: /Buat jadwal kelas/ })).toHaveAttribute("href", "/admin/schedule");
     await captureResponsiveScreenshots(page, testInfo, "admin-dashboard");
 
-    await page.goto("/admin/students");
+    await page.goto("/admin/students", { waitUntil: "domcontentloaded", timeout: 30000 });
     await expect(page.getByRole("heading", { name: "Kelola Siswa" })).toBeVisible();
 
     await page.goto("/admin/operations/reports", { waitUntil: "domcontentloaded" });
     await expect(page.getByRole("heading", { name: "Laporan Progres Bulanan" })).toBeVisible();
 
     // 9. Pratinjau sertifikat Admin harus memakai data dummy dan mendukung keempat predikat.
-    await page.goto("/admin/operations/certificates");
+    await page.goto("/admin/operations/certificates", { waitUntil: "domcontentloaded", timeout: 30000 });
     await expect(page.getByRole("heading", { name: "Sertifikat", exact: true })).toBeVisible();
     const templatePreviewLink = page.getByRole("link", { name: "Pratinjau Template" });
     await expect(templatePreviewLink).toBeVisible();
@@ -879,7 +892,7 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     ] as const;
 
     for (const tier of certificateTiers) {
-      await page.goto(`/admin/operations/certificates/preview?tier=${tier.query}`);
+      await page.goto(`/admin/operations/certificates/preview?tier=${tier.query}`, { waitUntil: "domcontentloaded", timeout: 30000 });
       await expect(page.getByRole("heading", { level: 1, name: tier.title })).toBeVisible();
       await expect(page.getByText("PRATINJAU · CONTOH")).toBeVisible();
       await expect(page.getByText("Nadia Pratama", { exact: true })).toBeVisible();

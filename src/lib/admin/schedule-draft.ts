@@ -8,6 +8,7 @@ export type ScheduleDraft = {
   topicId: string;
   linkUrl: string;
   seriesCount: string;
+  autoEnrollModule?: boolean;
 };
 
 type DraftStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
@@ -28,7 +29,8 @@ function isScheduleDraft(value: unknown): value is ScheduleDraft {
     && draft.studentIds.every((id) => typeof id === "string")
     && typeof draft.topicId === "string"
     && typeof draft.linkUrl === "string"
-    && typeof draft.seriesCount === "string";
+    && typeof draft.seriesCount === "string"
+    && (draft.autoEnrollModule === undefined || typeof draft.autoEnrollModule === "boolean");
 }
 
 export function readScheduleDraft(storage: DraftStorage | undefined, key: string): ScheduleDraft | null {

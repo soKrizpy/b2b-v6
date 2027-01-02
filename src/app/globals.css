@@ -8651,3 +8651,9 @@ html[data-mode="light"] body .student-sidebar .student-sidebar-nav > .workspace-
   .student-parent-hub .parent-hub-section-disclosure > summary,
   .student-parent-hub .parent-hub-archive-disclosure > summary { min-height:58px; padding:11px 12px; }
 }
+
+/* Schedule module auto-enrollment opt-out control */
+
+.admin-schedule-form .admin-schedule-auto-enroll-option { display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%; padding:10px 12px; border:1px solid var(--border, #e2e8f0); border-radius:10px; background:var(--surface-subtle, #f8fafc); }
+.admin-schedule-form .admin-schedule-auto-enroll-option input[type="checkbox"] { flex:0 0 20px; width:20px; min-width:20px; min-height:20px; height:20px; margin:0; padding:0; accent-color:var(--accent-strong, #1d4ed8); }
+.admin-schedule-form .admin-schedule-auto-enroll-option span { line-height:1.45; }

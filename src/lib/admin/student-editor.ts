@@ -4,6 +4,7 @@ import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 export type AdminStudentModuleOption = { id: string; title: string; status: "active" | "paused" | null };
 export type AdminStudentEditorData = {
   id: string; fullName: string; grade: string; whatsapp: string; modules: AdminStudentModuleOption[];
+  activeModuleIds: string[];
 };
 
 export async function getAdminStudentEditor(studentId: string): Promise<AdminStudentEditorData | null> {
@@ -27,5 +28,8 @@ export async function getAdminStudentEditor(studentId: string): Promise<AdminStu
     modules: (modulesResult.data ?? []).map((module) => ({
       id: String(module.id), title: module.title, status: statusByModule.get(String(module.id)) ?? null,
     })),
+    activeModuleIds: (assignmentsResult.data ?? []).filter(row => row.status === "active")
+      .map(row => String(row.module_id))
+      .filter(id => (modulesResult.data ?? []).some(module => String(module.id) === id)),
   };
 }

@@ -93,7 +93,7 @@ test.describe("Admin Kelola Siswa visual and responsive", () => {
     await firstRow.locator(".admin-student-contact span").evaluate((element) => {
       element.textContent = "628123456789012345678901234567890";
     });
-    await firstRow.locator(".admin-student-contact small").evaluate((element) => {
+    await firstRow.locator(".admin-student-contact small").first().evaluate((element) => {
       element.textContent = "Kelas dengan keterangan yang sangat panjang untuk menguji pembungkusan teks";
     });
     await page.setViewportSize({ width: 320, height: 720 });

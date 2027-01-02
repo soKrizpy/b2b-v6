@@ -7,9 +7,13 @@ import {
   type AdminSessionReportRange,
 } from "@/lib/admin/session-report-range";
 import { getAdminReportBackupBlockReason } from "@/lib/admin/session-report-backup";
+import { getStudentEnrolledModules } from "@/lib/student/enrolled-modules";
+import { getNextIncompletePublishedTopic } from "@/lib/admin/schedule-next-topic";
 
 export type SchedulePerson = { id: string; name: string };
-export type ScheduleTopic = { id: number; title: string; moduleTitle: string };
+export type ScheduleTopic = { id: number; title: string; moduleTitle: string; moduleId: number };
+export type StudentScheduleDefault = { moduleId: string; moduleTitle: string; topicId: string | null; topicTitle: string | null };
+
 export type ScheduleCalendarEvent = {
   id: number; title: string; meetingDate: string; durationMinutes: number;
   teacherId: string | null; tutorName: string; studentIds: string[]; studentNames: string[];
@@ -54,12 +58,25 @@ export async function getAdminScheduleCalendar(month: string) {
     .map((topic) => ({
       id: Number(topic.id), title: topic.title?.trim() || "Topik tanpa judul",
       moduleTitle: activeModules.get(Number(topic.module_id)) || "Modul",
+      moduleId: Number(topic.module_id),
     }));
 
   const tutors = peopleResult.data.filter((person) => person.role === "teacher")
     .map((person) => ({ id: person.id, name: person.full_name?.trim() || "Tutor tanpa nama" }));
   const students = peopleResult.data.filter((person) => person.role === "student")
     .map((person) => ({ id: person.id, name: person.full_name?.trim() || "Siswa tanpa nama" }));
+
+  const studentScheduleDefaults: Record<string, StudentScheduleDefault | null> = {};
+  await Promise.all(students.map(async student => {
+    const enrolled = await getStudentEnrolledModules(student.id);
+    const active = enrolled.filter(module => module.status === "active");
+    const selected = active[0];
+    const nextTopic = selected ? getNextIncompletePublishedTopic(selected.topics) : null;
+    studentScheduleDefaults[student.id] = selected ? {
+      moduleId: selected.id, moduleTitle: selected.title,
+      topicId: nextTopic ? String(nextTopic.id) : null, topicTitle: nextTopic?.title ?? null,
+    } : null;
+  }));
 
   const ids = meetingsResult.data.map((meeting) => meeting.id);
   const operationalReportsReady = isOperationalLessonEngineEnabled();
@@ -131,7 +148,7 @@ export async function getAdminScheduleCalendar(month: string) {
       }),
     };
   });
-  return { events, tutors, students, topics };
+  return { events, tutors, students, topics, studentScheduleDefaults };
 }
 
 export async function getAdminIncompleteSessionReportCount(

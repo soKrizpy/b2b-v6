@@ -141,6 +141,7 @@ export default async function AdminStudentsPage({
                     <div className="admin-student-contact" role="cell">
                       {student.whatsapp ? <span>{student.whatsapp}</span> : <span className="admin-student-muted">Nomor belum tersedia</span>}
                       {student.gradeLevel ? <small>{formatGradeLevel(student.gradeLevel)}</small> : <small className="admin-student-muted">Kelas belum diatur</small>}
+                      <small>{student.activeModuleTitle ? `Modul aktif: ${student.activeModuleTitle}` : "Belum ada modul aktif"}</small>
                     </div>
                     <div className="admin-student-mpin-cell" role="cell">
                       <AdminStudentMpinReveal studentId={student.id} />
