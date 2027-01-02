@@ -116,12 +116,22 @@ describe("getReleasedBeginToScratchTopicIds", () => {
       moduleActive: true,
     })).resolves.toEqual([]);
 
-    expect(mocks.queries.map((entry) => entry.table)).toEqual([
+    const queriedTables = mocks.queries.map((entry) => entry.table);
+    expect(queriedTables).toEqual([
       "stage3_test_topic_release_events",
+      "stage3_test_student_topic_stage_progress",
+      "stage3_test_student_topic_submissions",
+      "stage3_test_session_reports",
+      "stage3_test_topic_quiz_attempts",
       "student_modules",
     ]);
-    expect(mocks.queries.find((entry) => entry.table === "student_modules")?.calls).toContainEqual([
-      "eq", "student_id", "student-a",
-    ]);
+    expect(mocks.queries.find((entry) => entry.table === "student_modules")?.calls).toEqual(expect.arrayContaining([
+      ["eq", "student_id", "student-a"],
+      ["eq", "module_id", 29],
+      ["eq", "status", "active"],
+      ["limit", 1],
+    ]));
+    expect(queriedTables).not.toContain("topics");
+    expect(queriedTables).not.toContain("modules");
   });
 });
