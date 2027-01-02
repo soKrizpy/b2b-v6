@@ -1,6 +1,7 @@
 import "server-only";
 
 import type { User } from "@supabase/supabase-js";
+import { cache } from "react";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export class AuthorizationError extends Error {
@@ -22,18 +23,38 @@ export type VerifiedProfile = {
  */
 type SessionClient = Awaited<ReturnType<typeof createSupabaseServerClient>>;
 
-export async function requireRole(
+type AuthErrorDetails = { status?: unknown; code?: unknown; name?: unknown; };
+
+function isDefinitiveAuthFailure(error: unknown): boolean {
+  if (!error || typeof error !== "object") return false;
+  const details = error as AuthErrorDetails;
+  const status = typeof details.status === "number" ? details.status
+    : typeof details.status === "string" ? Number(details.status) : undefined;
+  const code = typeof details.code === "string" ? details.code.toLowerCase() : "";
+  return status === 400 || status === 401 ||
+    details.name === "AuthSessionMissingError" || [
+      "session_not_found", "refresh_token_not_found", "invalid_jwt",
+    ].includes(code);
+}
+
+/** React.cache is request-scoped: layout + page share one verified role read. */
+const requireRoleForRequest = cache(async (
   requiredRole: "admin" | "teacher" | "student",
   existingSessionClient?: SessionClient,
-): Promise<{ user: User; profile: VerifiedProfile }> {
-  // Reuse the request-scoped client for protected RPCs so role verification
-  // and the database operation use the same refreshed SSR session.
+): Promise<{ user: User; profile: VerifiedProfile }> => {
   const sessionClient = existingSessionClient ?? await createSupabaseServerClient();
   const { data: { user }, error: userError } = await sessionClient.auth.getUser();
 
-  if (userError || !user) {
-    throw new AuthorizationError("Authentication required.", 401);
+  if (!userError && !user) throw new AuthorizationError("Authentication required.", 401);
+  if (userError) {
+    if (isDefinitiveAuthFailure(userError)) {
+      throw new AuthorizationError("Authentication required.", 401);
+    }
+    // Includes AuthRetryableFetchError, network failures, 429 and 5xx.
+    throw new Error("Authentication service temporarily unavailable.", { cause: userError });
   }
+  // Explicit narrowing after handling both error and empty-session cases.
+  if (!user) throw new AuthorizationError("Authentication required.", 401);
 
   const { data: profile, error: profileError } = await sessionClient
     .from("profiles")
@@ -41,7 +62,7 @@ export async function requireRole(
     .eq("id", user.id)
     .maybeSingle();
 
-  if (profileError) throw new Error("Unable to verify account authorization.");
+  if (profileError) throw new Error("Unable to verify account authorization.", { cause: profileError });
   if (profile?.role !== requiredRole) {
     throw new AuthorizationError("Required account role is not available.", 403);
   }
@@ -52,6 +73,13 @@ export async function requireRole(
       full_name: typeof profile.full_name === "string" ? profile.full_name : null,
     },
   };
+});
+
+export function requireRole(
+  requiredRole: "admin" | "teacher" | "student",
+  existingSessionClient?: SessionClient,
+): Promise<{ user: User; profile: VerifiedProfile }> {
+  return requireRoleForRequest(requiredRole, existingSessionClient);
 }
 
 export function requireAdmin(sessionClient?: SessionClient): Promise<{ user: User; profile: VerifiedProfile }> {

@@ -11,9 +11,10 @@ function setup(input: {
   user?: Record<string, unknown> | null;
   profileRole?: string | null;
   profileError?: Error | null;
+  authError?: Error | ({ status?: number; code?: string; name?: string } & Error) | null;
 } = {}) {
   const getUser = vi.fn().mockResolvedValue({
-    data: { user: input.user === undefined ? { id: "user-1" } : input.user }, error: null,
+    data: { user: input.user === undefined ? { id: "user-1" } : input.user }, error: input.authError ?? null,
   });
   const maybeSingle = vi.fn().mockResolvedValue({
     data: input.profileRole ? { role: input.profileRole } : null, error: input.profileError ?? null,
@@ -62,6 +63,28 @@ describe("trusted server-side role guard", () => {
     await expect(requireAdmin()).rejects.toMatchObject({ status: 401 });
     expect(fakes.from).not.toHaveBeenCalled();
     expect(fakes.getUser).toHaveBeenCalledTimes(1);
+  });
+
+  it.each([
+    ["401 status", Object.assign(new Error("invalid session"), { status: 401 })],
+    ["400 status", Object.assign(new Error("invalid session"), { status: 400 })],
+    ["session_not_found", Object.assign(new Error("missing"), { code: "session_not_found" })],
+    ["refresh_token_not_found", Object.assign(new Error("missing refresh"), { code: "refresh_token_not_found" })],
+    ["invalid_jwt", Object.assign(new Error("invalid jwt"), { code: "invalid_jwt" })],
+  ])("classifies explicit invalid-session signal (%s) as 401", async (_label, authError) => {
+    setup({ authError });
+    await expect(requireAdmin()).rejects.toMatchObject({ status: 401 });
+  });
+
+  it.each([
+    ["retryable Auth fetch", Object.assign(new Error("retry later"), { name: "AuthRetryableFetchError" })],
+    ["Auth rate limit", Object.assign(new Error("rate limited"), { status: 429 })],
+    ["Auth server failure", Object.assign(new Error("Auth unavailable"), { status: 503 })],
+    ["network failure", new TypeError("fetch failed")],
+  ])("does not classify %s as an unauthenticated session", async (_label, authError) => {
+    setup({ authError });
+    await expect(requireAdmin()).rejects.toThrow("Authentication service temporarily unavailable.");
+    await expect(requireAdmin()).rejects.not.toBeInstanceOf(AuthorizationError);
   });
 
   it("fails closed when the profile query errors", async () => {

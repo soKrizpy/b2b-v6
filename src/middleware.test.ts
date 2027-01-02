@@ -69,6 +69,31 @@ describe("protected-route Supabase session refresh middleware", () => {
     expect(response.status).toBe(200);
   });
 
+  it("skips Auth refresh for pure page prefetch requests", async () => {
+    const request = new NextRequest("https://bits2bytes.example/admin/students", {
+      headers: { "next-router-prefetch": "1" },
+    });
+    request.cookies.set(authCookie, "existing-session");
+    const response = await middleware(request);
+    expect(mocks.createServerClient).not.toHaveBeenCalled();
+    expect(response.status).toBe(200);
+  });
+
+  it("still validates protected API requests even when marked as prefetch", async () => {
+    const getUser = vi.fn().mockResolvedValue({
+      data: { user: { id: "admin-1" } }, error: null,
+    });
+    mocks.createServerClient.mockReturnValue({ auth: { getUser } });
+    const request = new NextRequest("https://bits2bytes.example/api/admin/students", {
+      headers: { purpose: "prefetch", "next-router-prefetch": "1" },
+    });
+    request.cookies.set(authCookie, "existing-session");
+    const response = await middleware(request);
+    expect(mocks.createServerClient).toHaveBeenCalledOnce();
+    expect(getUser).toHaveBeenCalledOnce();
+    expect(response.status).toBe(200);
+  });
+
   it("does not refresh sessions on public login pages", async () => {
     const request = new NextRequest("https://bits2bytes.example/admin/login");
     request.cookies.set(authCookie, "existing-session");

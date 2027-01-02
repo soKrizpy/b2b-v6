@@ -26,6 +26,14 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Speculative page prefetches must not rotate sessions. Actual navigation
+  // and all API requests retain the full Auth validation path.
+  const isApiRequest = pathname.startsWith("/api/");
+  const isPrefetchRequest =
+    request.headers.get("purpose") === "prefetch" ||
+    request.headers.get("next-router-prefetch") === "1";
+  if (isPrefetchRequest && !isApiRequest) return NextResponse.next();
+
   // Avoid a network request for visitors who have no Supabase session cookie.
   const hasAuthCookie = request.cookies
     .getAll()
