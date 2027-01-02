@@ -80,7 +80,7 @@ describe("getReleasedBeginToScratchTopicIds", () => {
   it("returns explicit Admin releases without widening Tutor release permissions", async () => {
     setup({ releases: [{ topic_id: 102, release_source: "admin_release", source_ref: "admin:student-a:102" }] });
 
-    await expect(getReleasedBeginToScratchTopicIds("student-a")).resolves.toEqual([102]);
+    await expect(getReleasedBeginToScratchTopicIds("student-a")).resolves.toEqual([101, 102]);
 
     const releaseQuery = mocks.queries.find((entry) => entry.table === "stage3_test_topic_release_events");
     expect(releaseQuery?.calls).toContainEqual(["in", "release_source", ["meeting", "admin_release"]]);

@@ -6,6 +6,7 @@ import { isCompleteTutorReport } from "@/lib/lesson-engine/report-validation";
 import { isOperationalLessonEngineEnabled } from "@/lib/lesson-engine/storage";
 import { BEGIN_TO_SCRATCH_MODULE_ID, QUIZ_MAX_ATTEMPTS } from "@/lib/constants/curriculum";
 import { logPerf } from "@/lib/perf-log";
+import { resolveSequentialTopicAccess } from "@/lib/lesson-engine/sequential-topic-access";
 
 export { BEGIN_TO_SCRATCH_MODULE_ID };
 export const LESSON_STAGE_KEYS = [
@@ -89,20 +90,65 @@ export async function getReleasedBeginToScratchTopicIds(
   const historyPromise = admin.from(operational ? "lesson_engine_topic_release_events" : "stage3_test_topic_release_events")
     .select("topic_id,release_source,source_ref").eq("student_id", studentId).in("topic_id", topicIds)
     .in("release_source", ["meeting", "admin_release"]);
+  const progressPromise = Promise.all([
+    admin.from(operational ? "lesson_engine_student_topic_stage_progress" : "stage3_test_student_topic_stage_progress")
+      .select("topic_id,stage_key,status").eq("student_id", studentId).in("topic_id", topicIds),
+    admin.from(operational ? "lesson_engine_topic_submissions" : "stage3_test_student_topic_submissions")
+      .select("topic_id,status").eq("student_id", studentId).in("topic_id", topicIds),
+    admin.from(operational ? "session_reports" : "stage3_test_session_reports")
+      .select("topic_id,status,evaluation,tutor_note,submitted_at").eq("student_id", studentId).in("topic_id", topicIds),
+    admin.from(operational ? "lesson_engine_topic_quiz_attempts" : "stage3_test_topic_quiz_attempts")
+      .select("topic_id,score,attempt_num").eq("student_id", studentId).in("topic_id", topicIds),
+  ]);
   let historicalRows: Array<{ topic_id: number; release_source: string; source_ref: string | null }>;
+  let progressRows: Awaited<typeof progressPromise>;
   if (checkAssignmentInParallel) {
-    const [{ data: historical, error: historyError }, checkedAssignment] =
-      await Promise.all([historyPromise, checkAssignmentInParallel()]);
-    if (historyError) fail("Unable to load topic release history.");
+    const [{ data: historical, error: historyError }, checkedAssignment, progress] =
+      await Promise.all([historyPromise, checkAssignmentInParallel(), progressPromise]);
+    if (historyError || progress.some(result => Boolean(result.error))) fail("Unable to load topic access progress.");
     historicalRows = historical ?? [];
     hasAssignment = checkedAssignment;
+    progressRows = progress;
   } else {
-    const { data: historical, error: historyError } = await historyPromise;
-    if (historyError) fail("Unable to load topic release history.");
+    const [{ data: historical, error: historyError }, progress] = await Promise.all([historyPromise, progressPromise]);
+    if (historyError || progress.some(result => Boolean(result.error))) fail("Unable to load topic access progress.");
     historicalRows = historical ?? [];
+    progressRows = progress;
   }
   if (!hasAssignment || !moduleActive) return [];
-  const released = new Set<number>(historicalRows.map((row) => Number(row.topic_id)));
+  const [stageResult, submissionResult, reportResult, attemptResult] = progressRows;
+  const stagesByTopic = new Map<number, Array<{stage_key:string;status:string}>>();
+  for (const row of stageResult.data ?? []) {
+    const id = Number(row.topic_id);
+    const rows = stagesByTopic.get(id) ?? [];
+    rows.push(row);
+    stagesByTopic.set(id, rows);
+  }
+  const submitted = new Set((submissionResult.data ?? []).filter(row => ["submitted", "resubmitted"].includes(String(row.status))).map(row => Number(row.topic_id)));
+  const reported = new Set((reportResult.data ?? []).filter(isCompleteTutorReport).map(row => Number(row.topic_id)));
+  const attempts = new Map<number, number>();
+  for (const row of attemptResult.data ?? []) {
+    const id = Number(row.topic_id);
+    attempts.set(id, (attempts.get(id) ?? 0) + 1);
+  }
+  const completed = new Set<number>();
+  const inProgress = new Set<number>();
+  for (const topicId of topicIds) {
+    const rows = stagesByTopic.get(topicId) ?? [];
+    const required = ["brief", "materials", "practice", "check", "submission"];
+    const stagesComplete = required.every(key => rows.some(row => row.stage_key === key && ["completed", "skipped"].includes(row.status)));
+    if (stagesComplete && submitted.has(topicId) && reported.has(topicId) && (attempts.get(topicId) ?? 0) >= QUIZ_MAX_ATTEMPTS) completed.add(topicId);
+    else if (rows.length || submitted.has(topicId)) inProgress.add(topicId);
+  }
+  const releasedEvents = new Set<number>(historicalRows.map(row => Number(row.topic_id)));
+  const access = resolveSequentialTopicAccess({
+    topics: topicIds.map((id, index) => ({ id, orderIndex: index + 1 })),
+    completedTopicIds: completed,
+    manuallyReleasedTopicIds: releasedEvents,
+    inProgressTopicIds: inProgress,
+    moduleActive,
+  });
+  const released = new Set<number>(access.filter(item => item.released).map(item => item.topicId));
   perfLog("release_history_explicit_events", historyStartedAt, {
     released_count: released.size, release_event_count: historicalRows.length,
     meeting_and_admin_events_only: true,

@@ -18,5 +18,5 @@ export function canUnlockFinalBoss(
   states: QuestNodeState[],
   expectedTopics = SCRATCH_BEGINNER_TOTAL_TOPICS,
 ): boolean {
-  return states.length === expectedTopics && states.every((state) => state === "completed");
+  return expectedTopics > 0 && states.length === expectedTopics && states.every((state) => state === "completed");
 }
