@@ -304,3 +304,18 @@
 :global(html[data-mode="dark"]) .sheet :is(.intro,.description,.footer,.qrBlock) { color:#334155 !important; }
 :global(html[data-theme="dark"]) .sheet :is(.kicker,.tierLabel,.footerMeta span,.signature > span,.signature small),
 :global(html[data-mode="dark"]) .sheet :is(.kicker,.tierLabel,.footerMeta span,.signature > span,.signature small) { color:#64748B !important; }
+
+
+/* Explicit dark-mode ink for the two certificate labels that inherit theme colors. */
+:global(html[data-theme="dark"]) .sheet .brand p,
+:global(html[data-mode="dark"]) .sheet .brand p {
+  color:#102B55 !important;
+}
+:global(html[data-theme="dark"]) .sheet .brand p span,
+:global(html[data-mode="dark"]) .sheet .brand p span {
+  color:#668A12 !important;
+}
+:global(html[data-theme="dark"]) .sheet .tier,
+:global(html[data-mode="dark"]) .sheet .tier {
+  color:var(--tier-secondary, #102B55) !important;
+}
