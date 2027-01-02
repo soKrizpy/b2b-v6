@@ -8,7 +8,15 @@ describe("resolveSequentialTopicAccess", () => {
     expect(resolveSequentialTopicAccess({ topics, completedTopicIds: [], manuallyReleasedTopicIds: [] }).map(x => x.status))
       .toEqual(["Terbuka (Otomatis)", "Terkunci", "Terkunci", "Terkunci"]);
   });
-  it("opens the first published topic automatically even when its order index is zero", () => {\n    const result = resolveSequentialTopicAccess({\n      topics: [{ id: 29, orderIndex: 0 }, { id: 30, orderIndex: 1 }],\n      completedTopicIds: [],\n      manuallyReleasedTopicIds: [],\n    });\n    expect(result.map((item) => item.status)).toEqual(["Terbuka (Otomatis)", "Terkunci"]);\n  });\n  it("opens N+1 automatically when N is completed", () => {
+  it("opens the first published topic automatically even when its order index is zero", () => {
+    const result = resolveSequentialTopicAccess({
+      topics: [{ id: 29, orderIndex: 0 }, { id: 30, orderIndex: 1 }],
+      completedTopicIds: [],
+      manuallyReleasedTopicIds: [],
+    });
+    expect(result.map((item) => item.status)).toEqual(["Terbuka (Otomatis)", "Terkunci"]);
+  });
+  it("opens N+1 automatically when N is completed", () => {
     expect(resolveSequentialTopicAccess({ topics, completedTopicIds: [1, 2], manuallyReleasedTopicIds: [] }).map(x => x.status))
       .toEqual(["Selesai", "Selesai", "Terbuka (Otomatis)", "Terkunci"]);
   });
