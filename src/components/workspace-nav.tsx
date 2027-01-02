@@ -52,7 +52,7 @@ export default function WorkspaceNav({ items, className, mobileAction }: { items
         const active = item.href === activeHref;
         return (
           <Link className={`${className.replace("-nav", "-link")} workspace-nav-link${active ? " is-active" : ""}`}
-            href={item.href} key={item.href} aria-current={active ? "page" : undefined} aria-label={item.label} title={item.label} prefetch>
+            href={item.href} key={item.href} aria-current={active ? "page" : undefined} aria-label={item.label} title={item.label} prefetch={false}>
             <span className="workspace-nav-icon"><NavigationIcon href={item.href} /></span>
             <span className="workspace-nav-copy"><strong>{item.label}</strong><small>{item.description}</small></span>
           </Link>
