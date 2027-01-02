@@ -56,15 +56,16 @@ export default function StudentEditor({ student, mpinEnabled }: { student: Admin
     finally { setBusy(""); }
   }
 
+  const inputStyle = { letterSpacing: "normal" as const };
   return <div className="mpin-manager">
     <form className="mpin-form" onSubmit={saveProfile}>
       <h2>Informasi siswa</h2>
       <label htmlFor="student-full-name">Nama lengkap</label>
-      <input id="student-full-name" value={fullName} onChange={(event) => setFullName(event.target.value)} maxLength={120} required />
+      <input id="student-full-name" style={inputStyle} value={fullName} onChange={(event) => setFullName(event.target.value)} maxLength={120} required />
       <label htmlFor="student-grade">Kelas / jenjang</label>
-      <input id="student-grade" value={grade} onChange={(event) => setGrade(event.target.value)} maxLength={80} />
+      <input id="student-grade" style={inputStyle} value={grade} onChange={(event) => setGrade(event.target.value)} maxLength={80} />
       <label htmlFor="student-whatsapp">WhatsApp</label>
-      <input id="student-whatsapp" value={whatsapp} onChange={(event) => setWhatsapp(event.target.value)} maxLength={32} />
+      <input id="student-whatsapp" style={inputStyle} value={whatsapp} onChange={(event) => setWhatsapp(event.target.value)} maxLength={32} />
       <button className="mpin-button" type="submit" disabled={busy !== "" || !fullName.trim()}>{busy === "profile" ? "Menyimpan..." : "Simpan Data Siswa"}</button>
     </form>
     <section className="mpin-form">

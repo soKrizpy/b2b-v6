@@ -26,29 +26,29 @@ export default function DraftInvoiceGenerator() {
       });
       const payload = await response.json() as { success?: boolean; error?: string; result?: Result };
       if (!response.ok || !payload.success || !payload.result) {
-        setError(payload.error || "Draft invoice belum dapat dibuat."); return;
+        setError(payload.error || "Draf invoice belum dapat dibuat."); return;
       }
       setResult(payload.result);
       router.refresh();
     } catch {
-      setError("Draft invoice belum dapat dibuat. Periksa koneksi lalu coba lagi.");
+      setError("Draf invoice belum dapat dibuat. Periksa koneksi lalu coba lagi.");
     } finally { setBusy(false); }
   }
 
-  return <section className="admin-meeting-card" aria-label="Buat draft invoice bulanan">
+  return <section className="admin-meeting-card" aria-label="Buat draf invoice bulanan">
     <div className="admin-meeting-card-header"><div><p className="mpin-eyebrow">PEMBUATAN INVOICE</p><h2>Buat Draf Bulanan</h2>
       <p>Hanya sesi berstatus Selesai dengan kehadiran Hadir atau Terlambat yang ditagihkan.</p></div></div>
     <div className="admin-tariff-form">
       <label htmlFor="billing-period">Periode invoice</label>
       <input id="billing-period" type="month" value={monthYear} onChange={(event) => setMonthYear(event.target.value)} />
       <button type="button" className="mpin-button" disabled={busy || !/^\d{4}-(0[1-9]|1[0-2])$/.test(monthYear)} onClick={() => void generate()}>
-        {busy ? "Memproses..." : "Buat Draft Invoice"}
+        {busy ? "Memproses..." : "Buat Draf Invoice"}
       </button>
     </div>
     <p className="admin-operations-note">Invoice yang sudah ada tidak akan ditimpa atau dibuat ulang. Siswa tanpa tarif aktif dilewati. Proses aman dijalankan ulang untuk periode yang sama.</p>
     {error ? <p className="mpin-error" role="alert">{error}</p> : null}
     {result ? <p className="mpin-message" role="status">
-      Periode {result.period}: {result.generated ?? 0} draft dibuat; {result.skipped_existing ?? 0} dilewati karena invoice sudah ada; {result.skipped_no_tariff ?? 0} dilewati karena tarif belum diatur; {result.skipped_no_sessions ?? 0} tanpa sesi yang dapat ditagihkan.
+      Periode {result.period}: {result.generated ?? 0} draf dibuat; {result.skipped_existing ?? 0} dilewati karena invoice sudah ada; {result.skipped_no_tariff ?? 0} dilewati karena tarif belum diatur; {result.skipped_no_sessions ?? 0} tanpa sesi yang dapat ditagihkan.
     </p> : null}
   </section>;
 }
