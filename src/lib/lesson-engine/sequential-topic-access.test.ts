@@ -19,7 +19,7 @@ describe("resolveSequentialTopicAccess", () => {
   it("preserves in-progress state and completed status", () => {
     const result = resolveSequentialTopicAccess({ topics, completedTopicIds: [1], manuallyReleasedTopicIds: [4], inProgressTopicIds: [2] });
     expect(result.map(x => x.state)).toEqual(["completed", "in_progress", "locked", "available"]);
-    expect(result.map(x => x.status)).toEqual(["Selesai", "Terkunci", "Terkunci", "Terbuka (Manual)"]);
+    expect(result.map(x => x.status)).toEqual(["Selesai", "Terbuka (Otomatis)", "Terkunci", "Terbuka (Manual)"]);
   });
   it("fails closed for paused modules", () => {
     expect(resolveSequentialTopicAccess({ topics, completedTopicIds: [1], manuallyReleasedTopicIds: [3], moduleActive: false }).every(x => x.status === "Terkunci")).toBe(true);
