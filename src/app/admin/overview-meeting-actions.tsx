@@ -71,7 +71,7 @@ export default function OverviewMeetingActions({ meetingId, version, meetingDate
     {topicId ? <a className="mpin-button mpin-button-secondary" href={`/admin/lessons/topic/${meetingId}`} target="_blank" rel="noopener noreferrer" onClick={() => void releaseTopic()} aria-label="Buka materi di tab baru dan rilis topik untuk siswa">{busy ? "Membuka topik..." : "Buka topik"}</a> : <button type="button" className="mpin-button mpin-button-secondary" disabled title="Topik belum dipilih">Buka topik</button>}
     {editable ? <>
       <Link className="mpin-button mpin-button-secondary" href={`/admin/schedule?month=${month}&edit=${meetingId}`}>Edit</Link>
-      <button type="button" className="mpin-button mpin-button-secondary" onClick={() => void remove()} disabled={busy}>{busy ? "Menghapus..." : "Hapus"}</button>
+      <button type="button" className="mpin-button mpin-button-secondary admin-destructive-button" onClick={() => void remove()} disabled={busy}>{busy ? "Menghapus..." : "Hapus"}</button>
     </> : <small className="admin-operations-note">Jadwal tidak bisa diubah atau dihapus setelah presensi dicatat atau sesi selesai.</small>}
     {releaseMessage ? <p className={releaseError ? "mpin-error" : "mpin-message"} role={releaseError ? "alert" : "status"}>{releaseMessage}</p> : null}
     {error ? <p className="mpin-error" role="alert">{error}</p> : null}
