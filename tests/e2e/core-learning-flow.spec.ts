@@ -433,12 +433,14 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
       // Jalur UI normal: topik masih terkunci, Admin membuka dari dashboard.
       await expect(adminUnlockButton).toBeEnabled();
       await adminUnlockButton.click();
-      await expect(adminTopicRow.getByText("Sudah dibuka")).toBeVisible();
-      await expect(adminTopicRow.getByRole("button", { name: "Terbuka" })).toBeDisabled();
+      await expect(adminTopicRow.locator(".admin-student-module-status")).toHaveText("Terbuka (Manual)");
+      await expect(adminTopicRow.getByText("Sudah terbuka")).toBeVisible();
+      await expect(adminTopicRow.getByRole("button", { name: "Buka Topik", exact: true })).toHaveCount(0);
     } else {
       // Data Joni dapat sudah terbuka oleh run E2E sebelumnya/Tutor. Jangan
       // mereset progres atau mengunci ulang; uji Admin release API secara idempotent.
-      await expect(adminTopicRow.getByText("Sudah dibuka")).toBeVisible();
+      await expect(adminTopicRow.locator(".admin-student-module-status")).toHaveText(/^(Selesai|Terbuka \\(Otomatis\\)|Terbuka \\(Manual\\))$/);
+      await expect(adminTopicRow.locator(".admin-student-module-action")).toHaveText(/^(Selesai|Sudah terbuka)$/);
       const adminReleaseResult = await page.evaluate(async ({ studentId, topicId }) => {
         const response = await fetch(`/api/admin/students/${studentId}/release-topic`, {
           method: "POST",
