@@ -1,4 +1,6 @@
 "use client";
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useEffect, useState } from "react";
 import { MONTHLY_REPORT_RATINGS } from "@/lib/admin/monthly-report-validation";
 import type { MonthlyReportStudent } from "@/lib/admin/monthly-reports";
@@ -31,7 +33,7 @@ export default function MonthlyReportEditor({ student, generatedDraft }: { stude
   async function generateWithAi() {
     setAiBusy(true); setMessage(""); setError(""); setAiRetryable(false);
     try {
-      const response = await fetch("/api/admin/operations/reports/generate", {
+      const response = await fetchWithAdminSessionRecovery("/api/admin/operations/reports/generate", {
         method: "POST", credentials: "same-origin", cache: "no-store",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ studentId: student.studentId, monthYear: student.period }),
@@ -57,7 +59,7 @@ export default function MonthlyReportEditor({ student, generatedDraft }: { stude
   async function save(action: "draft" | "publish") {
     setBusy(true); setMessage(""); setError("");
     try {
-      const response = await fetch("/api/admin/operations/reports", {
+      const response = await fetchWithAdminSessionRecovery("/api/admin/operations/reports", {
         method: "POST", credentials: "same-origin", cache: "no-store",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ studentId: student.studentId, monthYear: student.period, summary, strengths, nextGoals, rating: rating || null, action }),

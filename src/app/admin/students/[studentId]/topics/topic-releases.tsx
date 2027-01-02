@@ -1,4 +1,6 @@
 "use client";
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useState } from "react";
 import type { SequentialTopicAccessStatus } from "@/lib/lesson-engine/sequential-topic-access";
 
@@ -11,7 +13,7 @@ export default function AdminStudentTopicReleases({ studentId, topics }: { stude
   async function release(topicId: number) {
     setBusy(topicId); setError(""); setNotice("");
     try {
-      const response = await fetch(`/api/admin/students/${encodeURIComponent(studentId)}/release-topic`, {
+      const response = await fetchWithAdminSessionRecovery(`/api/admin/students/${encodeURIComponent(studentId)}/release-topic`, {
         method: "POST", cache: "no-store", credentials: "same-origin",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topicId }),
       });

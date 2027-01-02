@@ -1,4 +1,6 @@
 "use client";
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -25,7 +27,7 @@ export default function InvoiceActions({
     setMessage("");
     setError("");
     try {
-      const response = await fetch("/api/admin/operations/billing/share", {
+      const response = await fetchWithAdminSessionRecovery("/api/admin/operations/billing/share", {
         method: "POST",
         cache: "no-store",
         credentials: "same-origin",
@@ -69,7 +71,7 @@ export default function InvoiceActions({
     setMessage("");
     setError("");
     try {
-      const response = await fetch("/api/admin/operations/billing/revoke", {
+      const response = await fetchWithAdminSessionRecovery("/api/admin/operations/billing/revoke", {
         method: "POST",
         cache: "no-store",
         credentials: "same-origin",
@@ -97,7 +99,7 @@ export default function InvoiceActions({
     setMessage("");
     setError("");
     try {
-      const response = await fetch("/api/admin/operations/billing/paid", {
+      const response = await fetchWithAdminSessionRecovery("/api/admin/operations/billing/paid", {
         method: "POST",
         cache: "no-store",
         credentials: "same-origin",

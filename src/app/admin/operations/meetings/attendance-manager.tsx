@@ -1,4 +1,6 @@
 "use client";
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { formatJakartaDateTime } from "@/lib/date-format";
@@ -11,7 +13,7 @@ export default function AttendanceManager({meetingId,meetingStatus,students}:{me
  async function save(student:Student,status:Status){
   setBusyId(student.meetingStudentId);setError("");setNotice("");
   try{
-   const response=await fetch("/api/admin/operations/meetings/attendance",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({meetingStudentId:student.meetingStudentId,attendanceStatus:status})});
+   const response=await fetchWithAdminSessionRecovery("/api/admin/operations/meetings/attendance",{method:"POST",cache:"no-store",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:JSON.stringify({meetingStudentId:student.meetingStudentId,attendanceStatus:status})});
    const result=await response.json() as {success?:boolean;error?:string};
    if(!response.ok||!result.success){setError(result.error||"Presensi belum dapat disimpan.");return;}
    setNotice("Presensi tersimpan.");router.refresh();

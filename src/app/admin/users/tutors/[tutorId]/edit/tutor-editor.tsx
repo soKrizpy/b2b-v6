@@ -1,4 +1,6 @@
 "use client";
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 type Tutor = { id: string; name: string; email?: string; whatsapp?: string };
@@ -11,7 +13,7 @@ export default function TutorEditor({ tutor }: { tutor: Tutor }) {
   async function save(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setBusy(true); setError(""); setNotice("");
     try {
-      const response = await fetch("/api/admin/tutors", { method: "PATCH", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tutorId: tutor.id, fullName, whatsapp }) });
+      const response = await fetchWithAdminSessionRecovery("/api/admin/tutors", { method: "PATCH", cache: "no-store", credentials: "same-origin", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tutorId: tutor.id, fullName, whatsapp }) });
       const result = await response.json() as { success?: boolean; error?: string };
       if (!response.ok || !result.success) { setError(result.error || "Data Tutor belum dapat disimpan."); return; }
       setNotice("Data Tutor berhasil diperbarui.");

@@ -1,5 +1,7 @@
 "use client";
 
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 
@@ -20,7 +22,7 @@ export default function DraftInvoiceGenerator() {
   async function generate() {
     setBusy(true); setError(""); setResult(null);
     try {
-      const response = await fetch("/api/admin/operations/billing/drafts", {
+      const response = await fetchWithAdminSessionRecovery("/api/admin/operations/billing/drafts", {
         method: "POST", cache: "no-store", credentials: "same-origin",
         headers: { "Content-Type": "application/json" }, body: JSON.stringify({ monthYear }),
       });

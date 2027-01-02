@@ -1,5 +1,7 @@
 "use client";
 
+
+import { fetchWithAdminSessionRecovery } from "@/lib/auth/admin-session-fetch";
 import { useState } from "react";
 
 const ratingItems = [
@@ -40,7 +42,7 @@ export default function AdminBackupReportForm(props: {
     if (!complete || busy) return;
     setBusy(true); setMessage(""); setIsError(false);
     try {
-      const response = await fetch(`/api/admin/session-reports/${props.meetingId}/${props.studentId}/backup`, {
+      const response = await fetchWithAdminSessionRecovery(`/api/admin/session-reports/${props.meetingId}/${props.studentId}/backup`, {
         method: "POST", cache: "no-store", credentials: "same-origin",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ evaluation, tutorNote }),
