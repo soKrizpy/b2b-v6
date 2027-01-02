@@ -8660,17 +8660,15 @@ html[data-mode="light"] body .student-sidebar .student-sidebar-nav > .workspace-
 
 
 /* Dark-mode audit polish — Admin, Tutor, and certificate workspace. */
-html[data-theme="dark"] .admin-content .admin-today-class-actions > button.mpin-button:not(.mpin-button-secondary),
-html[data-theme="dark"] .admin-content .admin-today-class-actions > button.mpin-button-secondary,
-html[data-mode="dark"] .admin-content .admin-today-class-actions > button.mpin-button-secondary,
+html[data-theme="dark"] .admin-content .admin-today-class-actions > button.admin-destructive-button,
 html[data-theme="dark"] .tutor-content .tutor-destructive-button,
 html[data-mode="dark"] .tutor-content .tutor-destructive-button {
   background:var(--danger-tint,#3B2028) !important;
   border:1px solid var(--danger-border,#71333E) !important;
   color:var(--danger-strong,#FECACA) !important;
 }
-html[data-theme="dark"] .admin-content .admin-today-class-actions > button.mpin-button-secondary:hover:not(:disabled),
-html[data-mode="dark"] .admin-content .admin-today-class-actions > button.mpin-button-secondary:hover:not(:disabled),
+html[data-theme="dark"] .admin-content .admin-today-class-actions > button.admin-destructive-button:hover:not(:disabled),
+html[data-mode="dark"] .admin-content .admin-today-class-actions > button.admin-destructive-button:hover:not(:disabled),
 html[data-theme="dark"] .tutor-content .tutor-destructive-button:hover:not(:disabled),
 html[data-mode="dark"] .tutor-content .tutor-destructive-button:hover:not(:disabled) {
   background:var(--danger-hover,#512631) !important;
@@ -8729,3 +8727,11 @@ html[data-theme="dark"] .student-content :is(input:not([type="checkbox"]):not([t
 html[data-theme="dark"] .admin-content .admin-billing-list .admin-operations-actions,
 html[data-mode="dark"] .admin-content .admin-billing-list .admin-operations-actions { display:flex; flex-wrap:wrap; gap:10px 12px; align-items:center; }
 html[data-theme="dark"] .admin-content .admin-billing-list .admin-operations-actions > * { min-width:0; }
+
+html[data-theme="dark"] .admin-content .mpin-visibility-button,
+html[data-mode="dark"] .admin-content .mpin-visibility-button {
+  display:inline-flex; align-items:center; justify-content:center; min-width:48px; min-height:48px;
+  border:1px solid #65558B; border-radius:10px; background:#302544; color:#E9DDFF; cursor:pointer;
+}
+html[data-theme="dark"] .admin-content .mpin-visibility-button:hover:not(:disabled),
+html[data-mode="dark"] .admin-content .mpin-visibility-button:hover:not(:disabled) { background:#40315C; border-color:#8B78B5; }
