@@ -8735,3 +8735,20 @@ html[data-mode="dark"] .admin-content .mpin-visibility-button {
 }
 html[data-theme="dark"] .admin-content .mpin-visibility-button:hover:not(:disabled),
 html[data-mode="dark"] .admin-content .mpin-visibility-button:hover:not(:disabled) { background:#40315C; border-color:#8B78B5; }
+
+/* Tutor form and responsive control spacing; preserve existing Light Mode geometry. */
+html[data-theme="dark"] .tutor-content form fieldset > .flex.flex-wrap.gap-2,
+html[data-mode="dark"] .tutor-content form fieldset > .flex.flex-wrap.gap-2 { gap:10px !important; row-gap:10px !important; }
+html[data-theme="dark"] .tutor-content form fieldset > .flex.flex-wrap.gap-2.mb-3,
+html[data-mode="dark"] .tutor-content form fieldset > .flex.flex-wrap.gap-2.mb-3 { margin-bottom:14px !important; }
+html[data-theme="dark"] .tutor-content form fieldset legend,
+html[data-mode="dark"] .tutor-content form fieldset legend { display:table; max-width:100%; padding:0 12px 6px 0 !important; background:var(--palette-surface); line-height:1.5; }
+html[data-theme="dark"] .tutor-content .tutor-class-student > section { flex:1 1 420px; min-width:0; }
+html[data-theme="dark"] .tutor-content .tutor-class-student > section > * { min-width:0; }
+html[data-theme="dark"] .admin-content .admin-schedule-form select,
+html[data-mode="dark"] .admin-content .admin-schedule-form select { padding-right:42px; }
+html[data-theme="dark"] :is(.admin-content,.tutor-content,.student-content) :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select) { font-family:var(--v6-font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif); letter-spacing:normal; }
+html[data-theme="dark"] .tutor-content .tutor-class-report-status { display:inline-flex; align-items:center; gap:6px; padding:5px 9px; border:1px solid var(--palette-border); border-radius:999px; background:var(--palette-surface); color:var(--palette-text); }
+html[data-theme="dark"] .tutor-content .tutor-class-report-status.is-submitted { border-color:#386B54; background:#173A2C; color:#A7F3D0; }
+html[data-theme="dark"] .tutor-content .tutor-class-report-status.is-draft { border-color:#66552E; background:#352B1C; color:#FDE68A; }
+html[data-theme="dark"] .tutor-content .tutor-class-report-status.is-missing { border-color:#4B5870; background:#202B3B; color:#DCE8F8; }
