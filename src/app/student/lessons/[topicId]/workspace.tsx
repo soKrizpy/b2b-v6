@@ -835,7 +835,9 @@ export default function LessonWorkspace({
         </nav>
 
         <p className="mpin-eyebrow" style={{ margin: "14px 0 4px" }}>
-          {stageLabels[currentStage].toUpperCase()} · LANGKAH {stageStepIndex + 1} DARI {stageSteps.length}
+          {currentStage === "challenge"
+            ? "BONUS OPSIONAL · DI LUAR 6 TAHAP WAJIB"
+            : `${stageLabels[currentStage].toUpperCase()} · LANGKAH ${stageStepIndex + 1} DARI ${stageSteps.length}`}
         </p>
         <h2
           className="lesson-current-step-title"

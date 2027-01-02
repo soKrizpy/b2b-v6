@@ -13,7 +13,7 @@ function countdownLabel(milliseconds: number) {
   const minutes = Math.floor((totalSeconds % 3600) / 60);
   const seconds = totalSeconds % 60;
   const clock = [hours, minutes, seconds].map((value) => String(value).padStart(2, "0")).join(":");
-  return days ? `${days} hari ${clock}` : clock;
+  return days ? <><span className="student-countdown-days">{days} hari</span> {clock}</> : clock;
 }
 
 export default function UpcomingMeetingCard({ meeting, isPrimaryJoinTarget = false }: Props) {

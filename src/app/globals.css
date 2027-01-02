@@ -8752,3 +8752,90 @@ html[data-theme="dark"] .tutor-content .tutor-class-report-status { display:inli
 html[data-theme="dark"] .tutor-content .tutor-class-report-status.is-submitted { border-color:#386B54; background:#173A2C; color:#A7F3D0; }
 html[data-theme="dark"] .tutor-content .tutor-class-report-status.is-draft { border-color:#66552E; background:#352B1C; color:#FDE68A; }
 html[data-theme="dark"] .tutor-content .tutor-class-report-status.is-missing { border-color:#4B5870; background:#202B3B; color:#DCE8F8; }
+
+
+/* Student + Parent Hub Dark Mode audit — scoped overrides; preserve Light Mode. */
+html[data-theme="dark"] .lesson-slide-mode,
+html[data-mode="dark"] .lesson-slide-mode {
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px)) !important;
+}
+html[data-theme="dark"] .lesson-slide-mode .lesson-slide-actions,
+html[data-mode="dark"] .lesson-slide-mode .lesson-slide-actions {
+  background: var(--palette-surface, #211B2D) !important;
+  background-color: var(--palette-surface, #211B2D) !important;
+  border-color: var(--palette-border, #514565) !important;
+  box-shadow: 0 10px 30px rgba(0,0,0,.38) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+html[data-theme="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout,
+html[data-mode="dark"] .lesson-workspace .lesson-stage-card .lesson-tips-callout,
+html[data-theme="dark"] .lesson-tips-callout,
+html[data-mode="dark"] .lesson-tips-callout {
+  border: 1px solid #66552E !important;
+  border-left: 4px solid #D6AD55 !important;
+  background: color-mix(in srgb, #8A641F 24%, var(--palette-surface, #211B2D)) !important;
+  background-color: color-mix(in srgb, #8A641F 24%, var(--palette-surface, #211B2D)) !important;
+  color: #F6EBD0 !important;
+}
+html[data-theme="dark"] .lesson-tips-callout strong,
+html[data-mode="dark"] .lesson-tips-callout strong { color: #F5D78E !important; }
+html[data-theme="dark"] .lesson-tips-callout p,
+html[data-mode="dark"] .lesson-tips-callout p { color: #F6EBD0 !important; }
+.lesson-slide-mode .lesson-stage-card--intro { overflow: visible !important; }
+.lesson-slide-mode .lesson-stage-card--intro::before {
+  top: 0;
+  left: 24px;
+  z-index: 2;
+  max-width: calc(100% - 48px);
+}
+.student-dashboard-content-grid {
+  row-gap: 28px !important;
+  margin-top: 28px !important;
+}
+.student-dashboard-content-grid .student-upcoming { margin-top: 0 !important; }
+.quest-adventure-progress-track {
+  background: color-mix(in srgb, var(--palette-text) 25%, var(--palette-surface)) !important;
+}
+@media (min-width: 961px) {
+  .quest-topic-card-top {
+    min-height: 54px;
+    align-content: flex-start;
+    align-items: flex-start;
+  }
+  .quest-topic-card-kicker { min-height: 29px; }
+  .quest-topic-card-status { min-height: 29px; }
+}
+html[data-theme="dark"] .quest-topic-card-locked,
+html[data-mode="dark"] .quest-topic-card-locked {
+  border-color: color-mix(in srgb, var(--palette-border) 82%, var(--palette-text)) !important;
+  background: color-mix(in srgb, var(--palette-surface) 78%, var(--palette-canvas)) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--palette-border) 30%, transparent) !important;
+}
+html[data-theme="dark"] .student-parent-hub .parent-hub-section-disclosure,
+html[data-mode="dark"] .student-parent-hub .parent-hub-section-disclosure {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+html[data-theme="dark"] .student-parent-hub .parent-hub-section-disclosure > summary,
+html[data-mode="dark"] .student-parent-hub .parent-hub-section-disclosure > summary {
+  border-color: color-mix(in srgb, var(--v6-color-border) 72%, transparent) !important;
+}
+
+
+/* Highest-specificity dark override for legacy Tips Belajar light-palette rules. */
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout {
+  background: color-mix(in srgb, #8A641F 24%, var(--palette-surface, #211B2D)) !important;
+  background-color: color-mix(in srgb, #8A641F 24%, var(--palette-surface, #211B2D)) !important;
+  background-image: none !important;
+  border: 1px solid #66552E !important;
+  border-left: 4px solid #D6AD55 !important;
+  color: #F6EBD0 !important;
+}
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout strong {
+  color: #F5D78E !important;
+}
+html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .lesson-tips-callout p {
+  color: #F6EBD0 !important;
+}
