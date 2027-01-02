@@ -53,6 +53,8 @@ const requireRoleForRequest = cache(async (
     // Includes AuthRetryableFetchError, network failures, 429 and 5xx.
     throw new Error("Authentication service temporarily unavailable.", { cause: userError });
   }
+  // Explicit narrowing after handling both error and empty-session cases.
+  if (!user) throw new AuthorizationError("Authentication required.", 401);
 
   const { data: profile, error: profileError } = await sessionClient
     .from("profiles")
