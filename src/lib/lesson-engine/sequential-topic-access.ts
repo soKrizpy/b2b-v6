@@ -31,10 +31,10 @@ export function resolveSequentialTopicAccess(input: {
     const isManual = manual.has(topic.id);
     const isAutomatic = index === 0 || previousCompleted;
     const released = input.moduleActive !== false && (isCompleted || isManual || isAutomatic);
-    const status: SequentialTopicAccessStatus = isCompleted
-      ? "Selesai"
-      : !released
-        ? "Terkunci"
+    const status: SequentialTopicAccessStatus = !released
+      ? "Terkunci"
+      : isCompleted
+        ? "Selesai"
         : isManual
           ? "Terbuka (Manual)"
           : "Terbuka (Otomatis)";

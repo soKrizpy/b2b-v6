@@ -69,7 +69,7 @@ export async function getReleasedBeginToScratchTopicIds(
       { data: module, error: moduleError }] = await Promise.all([
       admin.from("topics").select("id")
         .eq("module_id", moduleId).eq("status", "published")
-        .not("published_at", "is", null),
+        .not("published_at", "is", null).order("order_index", { ascending: true }),
       admin.from("student_modules").select("id")
         .eq("student_id", studentId).eq("module_id", moduleId)
         .eq("status", "active").limit(1).maybeSingle(),
