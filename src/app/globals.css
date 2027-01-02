@@ -8657,3 +8657,98 @@ html[data-mode="light"] body .student-sidebar .student-sidebar-nav > .workspace-
 .admin-schedule-form .admin-schedule-auto-enroll-option { display:flex; align-items:center; gap:10px; width:fit-content; max-width:100%; padding:10px 12px; border:1px solid var(--border, #e2e8f0); border-radius:10px; background:var(--surface-subtle, #f8fafc); }
 .admin-schedule-form .admin-schedule-auto-enroll-option input[type="checkbox"] { flex:0 0 20px; width:20px; min-width:20px; min-height:20px; height:20px; margin:0; padding:0; accent-color:var(--accent-strong, #1d4ed8); }
 .admin-schedule-form .admin-schedule-auto-enroll-option span { line-height:1.45; }
+
+
+/* Dark-mode audit polish — Admin, Tutor, and certificate workspace. */
+html[data-theme="dark"] .admin-content .admin-today-class-actions > button.admin-destructive-button,
+html[data-theme="dark"] .tutor-content .tutor-destructive-button,
+html[data-mode="dark"] .tutor-content .tutor-destructive-button {
+  background:var(--danger-tint,#3B2028) !important;
+  border:1px solid var(--danger-border,#71333E) !important;
+  color:var(--danger-strong,#FECACA) !important;
+}
+html[data-theme="dark"] .admin-content .admin-today-class-actions > button.admin-destructive-button:hover:not(:disabled),
+html[data-mode="dark"] .admin-content .admin-today-class-actions > button.admin-destructive-button:hover:not(:disabled),
+html[data-theme="dark"] .tutor-content .tutor-destructive-button:hover:not(:disabled),
+html[data-mode="dark"] .tutor-content .tutor-destructive-button:hover:not(:disabled) {
+  background:var(--danger-hover,#512631) !important;
+  border-color:var(--danger-border-strong,#9F4655) !important;
+}
+html[data-theme="dark"] :is(.admin-content,.tutor-content) .admin-operations-live,
+html[data-mode="dark"] :is(.admin-content,.tutor-content) .admin-operations-live,
+html[data-theme="dark"] .tutor-content .tutor-dashboard-class-status,
+html[data-mode="dark"] .tutor-content .tutor-dashboard-class-status,
+html[data-theme="dark"] .admin-content .admin-student-module-status,
+html[data-mode="dark"] .admin-content .admin-student-module-status {
+  display:inline-flex;
+  align-items:center;
+  width:fit-content;
+  max-width:100%;
+  padding:5px 10px;
+  border:1px solid var(--palette-border,#4B405E);
+  border-radius:999px;
+  background:var(--palette-surface,#211B2D);
+  color:var(--palette-text,#F4EFFA);
+  line-height:1.35;
+}
+html[data-theme="dark"] :is(.admin-content,.tutor-content) .admin-operations-live,
+html[data-mode="dark"] :is(.admin-content,.tutor-content) .admin-operations-live { border-color:#4B5870; background:#202B3B; color:#DCE8F8; }
+html[data-theme="dark"] .tutor-content .tutor-dashboard-class-status.is-complete,
+html[data-mode="dark"] .tutor-content .tutor-dashboard-class-status.is-complete { border-color:#386B54; background:#173A2C; color:#A7F3D0; }
+html[data-theme="dark"] .admin-content .admin-student-module-status.is-active,
+html[data-mode="dark"] .admin-content .admin-student-module-status.is-active { border-color:#386B54; background:#173A2C; color:#A7F3D0; }
+html[data-theme="dark"] .admin-content .admin-certificate-signature-panel > div > div { align-items:center !important; }
+html[data-theme="dark"] .admin-content .admin-certificate-signature-panel input[type="file"] {
+  box-sizing:border-box; min-height:48px; padding:6px 8px; border:1px solid var(--palette-border,#514565);
+  border-radius:10px; background:var(--palette-input,#171322); color:var(--palette-text,#F4EFFA); font:inherit;
+}
+html[data-theme="dark"] .admin-content .admin-certificate-signature-panel input[type="file"]::file-selector-button {
+  margin-right:10px; padding:7px 12px; border:1px solid #65558B; border-radius:7px;
+  background:#302544; color:#E9DDFF; font:inherit; font-weight:700; cursor:pointer;
+}
+html[data-theme="dark"] .admin-content .admin-certificate-signature-panel input[type="file"]::file-selector-button:hover { background:#40315C; }
+html[data-theme="dark"] .admin-content .admin-certificate-signature-panel .mpin-button { align-self:center; min-height:48px; }
+html[data-theme="dark"] .admin-content .mpin-form input[readonly],
+html[data-theme="dark"] .tutor-content .mpin-form input[readonly] {
+  background:#202A3A !important; border-color:#46566D !important; color:#DCE6F3 !important; opacity:1;
+}
+html[data-theme="dark"] .tutor-content fieldset { min-width:0; }
+html[data-theme="dark"] .tutor-content fieldset legend { display:table; max-width:100%; padding:0 10px 6px 0 !important; background:var(--palette-surface,#211B2D); line-height:1.5; }
+html[data-theme="dark"] .tutor-content .tutor-class-topic-actions { gap:12px 14px; }
+html[data-theme="dark"] .tutor-content .tutor-class-student { gap:14px 18px; padding:18px; }
+html[data-theme="dark"] .tutor-content .tutor-class-student > section { flex:1 1 420px; min-width:min(100%,360px); }
+html[data-theme="dark"] .tutor-content .tutor-class-student > .mpin-button { margin-left:8px; }
+html[data-theme="dark"] .tutor-content .tutor-class-student-list { gap:14px; }
+html[data-theme="dark"] .tutor-content .tutor-dashboard-class-buttons { gap:10px; }
+html[data-theme="dark"] .tutor-content .tutor-dashboard-class-buttons .mpin-button { margin:2px; }
+html[data-theme="dark"] .tutor-content :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select) { font-family:var(--v6-font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif); letter-spacing:normal; }
+html[data-theme="dark"] .admin-content :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select),
+html[data-theme="dark"] .student-content :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select) { font-family:var(--v6-font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif); letter-spacing:normal; }
+html[data-theme="dark"] .admin-content .admin-billing-list .admin-operations-actions,
+html[data-mode="dark"] .admin-content .admin-billing-list .admin-operations-actions { display:flex; flex-wrap:wrap; gap:10px 12px; align-items:center; }
+html[data-theme="dark"] .admin-content .admin-billing-list .admin-operations-actions > * { min-width:0; }
+
+html[data-theme="dark"] .admin-content .mpin-visibility-button,
+html[data-mode="dark"] .admin-content .mpin-visibility-button {
+  display:inline-flex; align-items:center; justify-content:center; min-width:48px; min-height:48px;
+  border:1px solid #65558B; border-radius:10px; background:#302544; color:#E9DDFF; cursor:pointer;
+}
+html[data-theme="dark"] .admin-content .mpin-visibility-button:hover:not(:disabled),
+html[data-mode="dark"] .admin-content .mpin-visibility-button:hover:not(:disabled) { background:#40315C; border-color:#8B78B5; }
+
+/* Tutor form and responsive control spacing; preserve existing Light Mode geometry. */
+html[data-theme="dark"] .tutor-content form fieldset > .flex.flex-wrap.gap-2,
+html[data-mode="dark"] .tutor-content form fieldset > .flex.flex-wrap.gap-2 { gap:10px !important; row-gap:10px !important; }
+html[data-theme="dark"] .tutor-content form fieldset > .flex.flex-wrap.gap-2.mb-3,
+html[data-mode="dark"] .tutor-content form fieldset > .flex.flex-wrap.gap-2.mb-3 { margin-bottom:14px !important; }
+html[data-theme="dark"] .tutor-content form fieldset legend,
+html[data-mode="dark"] .tutor-content form fieldset legend { display:table; max-width:100%; padding:0 12px 6px 0 !important; background:var(--palette-surface); line-height:1.5; }
+html[data-theme="dark"] .tutor-content .tutor-class-student > section { flex:1 1 420px; min-width:0; }
+html[data-theme="dark"] .tutor-content .tutor-class-student > section > * { min-width:0; }
+html[data-theme="dark"] .admin-content .admin-schedule-form select,
+html[data-mode="dark"] .admin-content .admin-schedule-form select { padding-right:42px; }
+html[data-theme="dark"] :is(.admin-content,.tutor-content,.student-content) :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select) { font-family:var(--v6-font-sans,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif); letter-spacing:normal; }
+html[data-theme="dark"] .tutor-content .tutor-class-report-status { display:inline-flex; align-items:center; gap:6px; padding:5px 9px; border:1px solid var(--palette-border); border-radius:999px; background:var(--palette-surface); color:var(--palette-text); }
+html[data-theme="dark"] .tutor-content .tutor-class-report-status.is-submitted { border-color:#386B54; background:#173A2C; color:#A7F3D0; }
+html[data-theme="dark"] .tutor-content .tutor-class-report-status.is-draft { border-color:#66552E; background:#352B1C; color:#FDE68A; }
+html[data-theme="dark"] .tutor-content .tutor-class-report-status.is-missing { border-color:#4B5870; background:#202B3B; color:#DCE8F8; }
