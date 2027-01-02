@@ -97,9 +97,9 @@ describe("getReleasedBeginToScratchTopicIds", () => {
     await expect(getReleasedBeginToScratchTopicIds("student-a")).resolves.toEqual([]);
   });
 
-  it("returns no released topics when Tutor release history is empty", async () => {
+  it("keeps only topic 1 automatically open when release history is empty", async () => {
     setup({ releases: [] });
-    await expect(getReleasedBeginToScratchTopicIds("student-a")).resolves.toEqual([]);
+    await expect(getReleasedBeginToScratchTopicIds("student-a")).resolves.toEqual([101]);
   });
 
   it("fails closed when curriculum, assignment, module, or release history cannot be read", async () => {
