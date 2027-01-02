@@ -100,12 +100,21 @@ describe("getReleasedTopicWorkspace", () => {
       "stage4_test_project_submissions",
       "stage4_test_project_reviews",
     ]) {
-      expect(mocks.calls.find((entry) => entry.table === table)?.calls).toContainEqual([
-        "eq", "student_id", "student-a",
-      ]);
-      expect(mocks.calls.find((entry) => entry.table === table)?.calls).toContainEqual([
-        "eq", "topic_id", 101,
-      ]);
+      const tableQueries = mocks.calls.filter((entry) => entry.table === table);
+      expect(tableQueries.length).toBeGreaterThan(0);
+      expect(tableQueries.every((entry) => entry.calls.some((call) =>
+        call[0] === "eq" && call[1] === "student_id" && call[2] === "student-a"
+      ))).toBe(true);
+      if (table === "stage3_test_student_topic_stage_progress") {
+        // The sequential gate reads scoped progress in bulk, then the workspace
+        // loads the selected topic's detailed stage rows.
+        expect(tableQueries.some((entry) => entry.calls.some((call) =>
+          call[0] === "in" && call[1] === "topic_id" && Array.isArray(call[2]) && call[2].includes(101)
+        ))).toBe(true);
+      }
+      expect(tableQueries.some((entry) => entry.calls.some((call) =>
+        call[0] === "eq" && call[1] === "topic_id" && call[2] === 101
+      ))).toBe(true);
     }
     expect(mocks.calls.find((entry) => entry.table === "topics")?.calls).toContainEqual([
       "eq", "id", 101,
