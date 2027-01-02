@@ -108,3 +108,36 @@
     display: none !important;
   }
 }
+
+
+/* Theme-aware page chrome; the certificate sheet itself remains print-white. */
+.workspace {
+  background:var(--surface-subtle, #F2F5F9);
+  color:var(--text-primary, #17243A);
+}
+.previewHeading h1 { color:var(--text-primary, #102B55); }
+.previewHeading p:last-child { color:var(--text-muted, #64748B); }
+:global(html[data-theme="dark"]) .workspace,
+:global(html[data-mode="dark"]) .workspace {
+  background:var(--surface-canvas, var(--surface-subtle, #120E1F));
+  color:var(--palette-text, var(--text-primary, #F7F3FF));
+}
+:global(html[data-theme="dark"]) .previewHeading h1,
+:global(html[data-mode="dark"]) .previewHeading h1 {
+  color:var(--palette-text, var(--text-primary, #F7F3FF));
+}
+:global(html[data-theme="dark"]) .previewHeading p:last-child,
+:global(html[data-mode="dark"]) .previewHeading p:last-child {
+  color:var(--palette-text-secondary, var(--text-secondary, #D0C5E5));
+}
+:global(html[data-theme="dark"]) .previewActions :global(.mpin-button-secondary),
+:global(html[data-mode="dark"]) .previewActions :global(.mpin-button-secondary) {
+  background:var(--surface-raised, #241D3A);
+  border:1px solid var(--palette-border, #514565);
+  color:var(--palette-text, #F7F3FF);
+}
+:global(html[data-theme="dark"]) .previewActions :global(.mpin-button-secondary):hover,
+:global(html[data-mode="dark"]) .previewActions :global(.mpin-button-secondary):hover {
+  background:var(--surface-overlay, #2D2448);
+  border-color:var(--palette-primary, #BFA4FF);
+}
