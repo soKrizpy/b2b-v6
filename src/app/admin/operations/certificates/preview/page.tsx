@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import type { Metadata } from "next";
 import QRCode from "qrcode";
 import { AuthorizationError, requireAdmin } from "@/lib/auth/require-admin";
-import { getAdminCertificateSignatureUrl } from "@/lib/admin/certificate-signature";
 import CertificateTemplate, { type CertificateTier } from "@/components/certificates/CertificateTemplate";
 import workspace from "@/components/certificates/CertificateWorkspace.module.css";
 import PrintCertificateButton from "../[certificateId]/print/print-button";
@@ -55,14 +54,11 @@ export default async function CertificateTemplatePreviewPage({
     : "excellent";
   const verificationPath = "/verify/certificate/00000000-0000-4000-8000-000000000001";
   const verificationUrl = `${await resolveOrigin()}${verificationPath}`;
-  const [qrDataUrl, signatureImageUrl] = await Promise.all([
-    QRCode.toDataURL(verificationUrl, {
-      margin: 1,
-      width: 180,
-      color: { dark: "#102B55", light: "#FFFFFF" },
-    }),
-    getAdminCertificateSignatureUrl(),
-  ]);
+  const qrDataUrl = await QRCode.toDataURL(verificationUrl, {
+    margin: 1,
+    width: 180,
+    color: { dark: "#102B55", light: "#FFFFFF" },
+  });
 
   return (
     <main className={workspace.workspace}>
@@ -101,7 +97,6 @@ export default async function CertificateTemplatePreviewPage({
           issuedAt="2026-12-31T05:00:00.000Z"
           issuerName={null}
           verificationQrDataUrl={qrDataUrl}
-          signatureImageUrl={signatureImageUrl}
           preview
         />
       </section>
