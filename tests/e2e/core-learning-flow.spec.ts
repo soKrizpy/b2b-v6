@@ -822,12 +822,15 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     ];
     for (const range of reportRanges) {
       const rangeNav = page.getByRole("navigation", { name: "Rentang sesi belum dilaporkan" });
-      await rangeNav.getByRole("link", { name: range.label, exact: true }).click();
+      const rangeLink = rangeNav.getByRole("link", { name: range.label, exact: true });
+      await rangeLink.click();
+      // Wait for the App Router navigation to finish updating the active filter
+      // before reading the URL; this avoids observing the previous range mid-transition.
+      await expect(rangeLink).toHaveAttribute("aria-current", "page");
       await expect.poll(
         () => page.evaluate(() => new URL(window.location.href).searchParams.get("reportRange") ?? "7d"),
       ).toBe(range.value);
       await expect(page.getByRole("heading", { name: "Ringkasan hari ini" })).toBeVisible();
-      await expect(rangeNav.getByRole("link", { name: range.label, exact: true })).toHaveAttribute("aria-current", "page");
       const incompleteReportMetric = page.locator(".admin-operations-metric").filter({
         has: page.locator("span", { hasText: "Sesi belum dilaporkan" }),
       });
@@ -894,11 +897,15 @@ test.describe("Alur inti pembelajaran (khusus akun dummy Joni)", () => {
     for (const tier of certificateTiers) {
       await page.goto(`/admin/operations/certificates/preview?tier=${tier.query}`, { waitUntil: "domcontentloaded", timeout: 30000 });
       await expect(page.getByRole("heading", { level: 1, name: tier.title })).toBeVisible();
-      await expect(page.getByText("PRATINJAU · CONTOH")).toBeVisible();
-      await expect(page.getByText("Nadia Pratama", { exact: true })).toBeVisible();
-      await expect(page.getByText("B2B-20261231-PREVIEW01", { exact: true })).toBeVisible();
-      await expect(page.getByText("Scratch Creative Explorer · Sample Module", { exact: true })).toBeVisible();
-      await expect(page.getByText("Scan to verify score & learning details", { exact: true })).toBeVisible();
+      const certificateSheet = page.getByTestId("certificate-sheet");
+      await expect(certificateSheet).toBeVisible();
+      // Assert the printable sheet's complete sample content as one normalized text
+      // block instead of separate exact-text locators that are sensitive to nested markup.
+      await expect(certificateSheet).toContainText("PRATINJAU · CONTOH");
+      await expect(certificateSheet).toContainText("Nadia Pratama");
+      await expect(certificateSheet).toContainText("B2B-20261231-PREVIEW01");
+      await expect(certificateSheet).toContainText("Scratch Creative Explorer · Sample Module");
+      await expect(certificateSheet).toContainText("Scan to verify score & learning details");
       await expect(page.getByRole("img", { name: "QR Code verifikasi sertifikat" })).toBeVisible();
       await expect(page.getByRole("img", { name: "Logo resmi Bits2Bytes" })).toHaveAttribute("src", "/logo/b2b-green-256.webp");
       await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex.*nofollow|nofollow.*noindex/);

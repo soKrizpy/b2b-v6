@@ -64,6 +64,11 @@ jobs:
     if: (github.event_name == 'push' && github.ref == 'refs/heads/preview') || (github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'preview')
     runs-on: ubuntu-24.04
     timeout-minutes: 35
+    # Push and PR checks share the same Preview database and E2E accounts.
+    # Serialize these runs to avoid concurrent login attempts triggering rate limits.
+    concurrency:
+      group: bits2bytes-e2e-shared-preview
+      cancel-in-progress: false
     env:
       NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
       NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}

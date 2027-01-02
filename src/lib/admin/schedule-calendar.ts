@@ -12,12 +12,13 @@ import { getNextIncompletePublishedTopic } from "@/lib/admin/schedule-next-topic
 
 export type SchedulePerson = { id: string; name: string };
 export type ScheduleTopic = { id: number; title: string; moduleTitle: string; moduleId: number };
+export type ScheduleModule = { id: number; title: string };
 export type StudentScheduleDefault = { moduleId: string; moduleTitle: string; topicId: string | null; topicTitle: string | null };
 
 export type ScheduleCalendarEvent = {
   id: number; title: string; meetingDate: string; durationMinutes: number;
   teacherId: string | null; tutorName: string; studentIds: string[]; studentNames: string[];
-  topicId: number | null; topicTitle: string | null; linkUrl: string | null;
+  topicId: number | null; topicTitle: string | null; moduleId: number | null; linkUrl: string | null;
   status: string | null; version: number; hasAttendance: boolean;
   studentReportStatuses: Array<{ studentId: string; studentName: string; status: "missing" | "draft" | "submitted"; backupAvailable: boolean; backupBlockReason: string | null }>;
   reportStatusVisible: boolean;
@@ -34,7 +35,7 @@ export async function getAdminScheduleCalendar(month: string) {
   const to = new Date(Date.UTC(year, monthNumber, 1) - 7 * 60 * 60 * 1000).toISOString();
   const admin = createSupabaseAdminClient();
 
-  const [meetingsResult, peopleResult, topicsResult] = await Promise.all([
+  const [meetingsResult, peopleResult, topicsResult, modulesResult] = await Promise.all([
     admin.from("meetings").select("id,title,meeting_date,duration_minutes,teacher_id,completion_status,version,topic_id,module_id,link_url")
       .is("deleted_at", null).gte("meeting_date", from).lt("meeting_date", to)
       .order("meeting_date", { ascending: true }).limit(500),
@@ -42,17 +43,13 @@ export async function getAdminScheduleCalendar(month: string) {
       .in("role", ["teacher", "student"]).order("full_name", { ascending: true }),
     admin.from("topics").select("id,title,module_id").eq("status", "published")
       .not("published_at", "is", null).order("order_index", { ascending: true }),
+    admin.from("modules").select("id,title").eq("is_active", true).order("id", { ascending: true }),
   ]);
   if (meetingsResult.error || !meetingsResult.data) throw new Error("Unable to load calendar meetings.");
   if (peopleResult.error || !peopleResult.data) throw new Error("Unable to load calendar participants.");
   if (topicsResult.error || !topicsResult.data) throw new Error("Unable to load published topics.");
-
-  const moduleIds = [...new Set(topicsResult.data.map((topic) => Number(topic.module_id)).filter(Number.isSafeInteger))];
-  const { data: modules, error: modulesError } = moduleIds.length
-    ? await admin.from("modules").select("id,title").in("id", moduleIds).eq("is_active", true)
-    : { data: [], error: null };
-  if (modulesError) throw new Error("Unable to load topic modules.");
-  const activeModules = new Map((modules ?? []).map((module) => [Number(module.id), module.title]));
+  if (modulesResult.error || !modulesResult.data) throw new Error("Unable to load active modules.");
+  const activeModules = new Map(modulesResult.data.map((module) => [Number(module.id), module.title]));
   const topics: ScheduleTopic[] = topicsResult.data
     .filter((topic) => activeModules.has(Number(topic.module_id)))
     .map((topic) => ({
@@ -128,6 +125,7 @@ export async function getAdminScheduleCalendar(month: string) {
       tutorName: meeting.teacher_id ? names.get(meeting.teacher_id) ?? "Tutor tidak ditemukan" : "Belum ditentukan",
       studentIds, studentNames: studentIds.map((id) => names.get(id) ?? "Siswa tidak ditemukan"),
       topicId, topicTitle: topicId ? topicNames.get(topicId) ?? null : null,
+      moduleId: meeting.module_id == null ? topicModuleId : Number(meeting.module_id),
       linkUrl: meeting.link_url, status: meeting.completion_status, version: meeting.version,
       hasAttendance: withAttendance.has(meeting.id),
       reportStatusVisible: new Date(meeting.meeting_date).getTime() <= Date.now() && !["cancelled", "soft_deleted"].includes(String(meeting.completion_status ?? "")),
@@ -148,7 +146,10 @@ export async function getAdminScheduleCalendar(month: string) {
       }),
     };
   });
-  return { events, tutors, students, topics, studentScheduleDefaults };
+  const scheduleModules: ScheduleModule[] = [...activeModules.entries()]
+    .map(([id, title]) => ({ id, title }))
+    .sort((a, b) => a.title.localeCompare(b.title, "id"));
+  return { events, tutors, students, modules: scheduleModules, topics, studentScheduleDefaults };
 }
 
 export async function getAdminIncompleteSessionReportCount(

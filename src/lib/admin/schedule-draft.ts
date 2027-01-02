@@ -5,6 +5,7 @@ export type ScheduleDraft = {
   duration: string;
   tutorId: string;
   studentIds: string[];
+  moduleId?: string;
   topicId: string;
   linkUrl: string;
   seriesCount: string;
@@ -27,6 +28,7 @@ function isScheduleDraft(value: unknown): value is ScheduleDraft {
     && typeof draft.tutorId === "string"
     && Array.isArray(draft.studentIds)
     && draft.studentIds.every((id) => typeof id === "string")
+    && (draft.moduleId === undefined || typeof draft.moduleId === "string")
     && typeof draft.topicId === "string"
     && typeof draft.linkUrl === "string"
     && typeof draft.seriesCount === "string"
