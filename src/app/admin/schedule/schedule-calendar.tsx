@@ -141,9 +141,9 @@ export default function ScheduleCalendar({ month, initialSelectedDate, initialEd
   const startEdit = (item: ScheduleCalendarEvent) => {
     setEditing(item); setPendingRemove(null);
     const key = scheduleDraftStorageKey(month, "edit-" + item.id);
-    const serverDraft = { title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "", seriesCount: "1", autoEnrollModule: true };
+    const serverDraft = { title: item.title, date: dateKey(item.meetingDate), time: timeLabel(item.meetingDate), duration: String(item.durationMinutes), tutorId: item.teacherId ?? "", studentIds: [...item.studentIds], moduleId: item.moduleId ? String(item.moduleId) : String(topics.find(topic => topic.id === item.topicId)?.moduleId ?? ""), topicId: item.topicId ? String(item.topicId) : "", linkUrl: item.linkUrl ?? "", seriesCount: "1", autoEnrollModule: true };
     const savedDraft = readScheduleDraft(getDraftStorage(), key);
-    setDraft(savedDraft ? { ...savedDraft, autoEnrollModule: savedDraft.autoEnrollModule !== false } : serverDraft);
+    setDraft({ ...serverDraft, ...(savedDraft ?? {}), moduleId: savedDraft?.moduleId ?? serverDraft.moduleId, autoEnrollModule: savedDraft?.autoEnrollModule !== false });
     setDraftKey(key); setDraftReady(true);
     setError(""); setNotice(""); setFormOpen(true);
   };
