@@ -8841,7 +8841,7 @@ html[data-theme][data-mode="dark"] body .lesson-workspace .lesson-stage-card .le
 }
 
 /* Keep countdown values together even when dashboard layout rules wrap inline text. */
-html body .student-parent-hub span.student-countdown-days {
+html body span.student-countdown-days {
   display: inline-block !important;
   white-space: nowrap !important;
 }
